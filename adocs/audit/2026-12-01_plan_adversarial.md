@@ -162,7 +162,7 @@ rule's form fits it.
 
 ### 2026-12-01_plan_adversarial-F03 — high — Nothing past the mark exists: the end goal, the own network, parallel search and phase two have no step that can start
 
-Status: planned -- S343
+Status: closed -- S343, 2026-12-01; no audit has re-run it since. Previously: planned -- S343
 
 **Evidence.**
 

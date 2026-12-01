@@ -7,6 +7,25 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
+## 2026-12-01 16:25: S126 is open with phase 1 landed; S343's proposal is in; the guard games are next
+
+**Committed since the section below, none pushed:** `7940af7` (S126 opened with its research pass), `f7c703f`
+(S126's phase 1: `--hold-levels`, `feature_audit`'s free-set line, `verify_fit.py` at 1214; measured on S122's
+corpus: free set 1141 columns, rank 1094, nullity 47, all dead or held, K 1.2171), and S343's proposal.
+- **S126's phase 1 fast check:** the projection is right; two lows, both given to phase 2 with a failing test
+  first: the order of `copy_ties` and `hold_levels` in `fit_step()` is untested and the refit's queen ties depend
+  on it; `mobility_levels_held()` passes a free set with material and mobility free and the tables frozen, which
+  DEC-371's free set is not.
+- **S126's phase 2 is being written in `../chesso-s126b`** (at `f7c703f`): the guard games' stage first, then the
+  tie test, DEC-373's filter, the audit and K on the filtered corpus, the tie list, the king-safety R-squared, the
+  `fit`, `guard` and SPRT scripts. **The coordinator launches every run**: the 12000 guard games (about 1 h 40 m),
+  then the fit, then, after the paste and the goldens by a fresh agent, the one `{0, 5}` SPRT overnight.
+- **S343's fast check** found the proposal had an agent training Net 0, against DEC-015 as amended by DEC-041;
+  fixed before landing, with its options completed to DEC-265's form and C6 split: C6 is the data policy alone
+  (unchanged), **C6n is the generation's node budget, open, and asked of the owner only when S029 un-parks**.
+  DEC-372's Context counts "nine choices"; with C6n they are ten, and its rulings stand as written.
+- Worktrees removed at their steps' close, blobs verified: `../chesso-s267`, `../chesso-s267r`, `../chesso-s352`.
+
 ## 2026-12-01 15:25: S352 is in; S126 opens next with its research pass, then the guard games
 
 **Committed since the section below, none pushed:** S267's record (`5db74d7`) and S352, `datagen` reading mate
