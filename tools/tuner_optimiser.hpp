@@ -2,6 +2,8 @@
 // The tuner's step: the optimiser, then the gauges held. S262 moved it out of
 // tools/tuner_model.hpp, where S275 had put Adam and the hold, when the tuner
 // stopped reading that file's model; the arithmetic of both is unchanged.
+// Since S126 fit_step(), at the end, is the whole of the tuner's step, the
+// ties, S121's levels and S124's box around descend().
 //
 // Two optimisers, chosen by `--optimiser`:
 //
@@ -156,15 +158,14 @@ inline void update(const std::vector<double>& grad,
 }
 
 
-// The step the tuner takes: the optimiser, then every gauge the mask frees put
-// back at the level `start` had. The hold moves only along null directions, so
-// the evaluation of every row -- and with it every gradient and every reported
-// error after this step -- is what the optimiser alone would have produced, to
-// the last bits of rounding. S275. S124's box over the scale factors is the
-// tuner's, after this and the ties (tools/tuner.cpp,
-// tuner_groups::box_scales()), and not this function's: it is no null
-// direction, so a descent compared with the optimiser alone would read the box
-// and not the hold.
+// The optimiser, then every gauge the mask frees put back at the level `start`
+// had. The hold moves only along null directions, so the evaluation of every
+// row -- and with it every gradient and every reported error after this step
+// -- is what the optimiser alone would have produced, to the last bits of
+// rounding. S275. S124's box over the scale factors is fit_step()'s, after
+// this and the ties (tuner_groups::box_scales()), and not this function's: it
+// is no null direction, so a descent compared with the optimiser alone would
+// read the box and not the hold.
 inline void descend(const std::vector<double>& grad,
                     const std::vector<uint8_t>& mask,
                     const double* start,
@@ -174,6 +175,33 @@ inline void descend(const std::vector<double>& grad,
 {
   update(grad, mask, lr, state, params);
   tuner_groups::hold_gauges(tuner_groups::held_gauges(mask), start, params);
+}
+
+
+// The step the tuner takes, whole, since S126: the ties' chain rule into the
+// gradient, descend(), the ties' values, the levels --hold-levels holds, and
+// S124's box. The levels come after the ties because a level's sum counts its
+// tied cells, which hold their anchor's value only once copied; the hold
+// moves every cell of a row alike, so a tie of scale 1 still holds after it.
+// tools/tuner.cpp runs exactly this, so a test that runs it runs the tuner's
+// step.
+inline void fit_step(std::vector<double>* grad,
+                     const std::vector<uint8_t>& mask,
+                     const std::vector<tuner_groups::tie_t>& ties,
+                     const tuner_groups::level_hold_t& levels,
+                     const double* start,
+                     double lr,
+                     state_t* state,
+                     double* params)
+{
+  tuner_groups::fold_ties(ties, grad);
+  descend(*grad, mask, start, lr, state, params);
+  tuner_groups::copy_ties(ties, params);
+  tuner_groups::hold_levels(levels, start, params);
+  // S124's box, after the step and its ties (DEC-350 (5)): every scale factor
+  // back into [0, F] where the step carried it out; a tie there takes scale 1
+  // (parse_ties()), so a copied value is its anchor's, boxed already.
+  tuner_groups::box_scales(params);
 }
 
 }  // namespace tuner_optimiser

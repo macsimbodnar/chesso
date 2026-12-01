@@ -1,13 +1,13 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
 paused_by:
-author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
+author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
 done:
 
 ## Amended 2026-10-08, DEC-258 and DEC-259
@@ -697,3 +697,223 @@ game; every group's movement reported, a group driven to zero a corpus finding t
 header carrying S077's stamp; every golden by its script, the owner's stops in DEC-334's form and a mate-safety property in
 DEC-305's; one `{0, 5}` SPRT of the staged refit against HEAD, recorded whatever it reads, no bisection, and on H0 or no
 verdict the 32+0.32 estimate before the step closes.
+
+## Phase 1, 2026-12-01: the levels' hold, its audit reading, its tests, the verifier
+
+DEC-371, recorded 2026-12-01 by the coordinator on the owner's delegation: (1) to (11) the research draft's, (12) to
+(15) its rulings on this phase's findings, below. Written in `../chesso-s126` at `81db9a3` while S267's match held the
+machine, nothing built or run then; the six C++ files formatted with clang-format-22 (each clean at HEAD, so only the new
+lines moved); two python self-checks. Built, tested and read in phase B the same afternoon, "Phase B, measured" below. No
+`src/` file is touched.
+
+### What was written
+
+- `tools/tuner_groups.hpp`: `level_t` and `levels()`, the eight; `held_levels(mask, ties, start)`, the levels a run can
+  hold; `mobility_levels_held(mask, error, held = {})`, S121's refusal less the held ones, its message naming the option;
+  `kept_t`, `level_hold_t`, `level_hold(levels, gauges)`, M's inverse built once a run; `hold_levels(hold, start, params)`.
+- `tools/tuner_optimiser.hpp`: `fit_step()`, the tuner's whole step -- `fold_ties`, `descend()`, `copy_ties`,
+  `hold_levels`, `box_scales`, the order the loop always took -- so a test runs the tuner's own step. `descend()` is
+  unchanged.
+- `tools/tuner.cpp`: `--hold-levels`; the loop calls `fit_step()`; `levels held by projection: n of 8: ...` after the
+  gauges' line; `// levels     n of 8 mobility levels held by projection` in the header. Without the option every
+  command line fits as before, one stderr line and one header comment more: the hold of no level writes nothing, and
+  every other call is the one it was, in its order.
+- `tools/feature_audit.cpp`: a level the tuner's projection holds is counted held as a gauge is, on its own line; the span
+  line names them (only when there is one, so other reports read as before); a last line over the free set alone.
+- `tests/test_tuner_groups.cpp` "the levels are held by projection only where all of one is free";
+  `tests/test_tuner_gradient.cpp` "the fit holds the eight mobility levels still under --hold-levels".
+- `adocs/data/S126_phase1_plants.{sh,patch}`: five plants, the table below. `tools/mutation_check.py` refuses a mutant
+  outside `src/` (`validate()`), so the plants take S102's form instead.
+- `adocs/data/S126_audit_check.py`: the audit rule, executable, written before the reading.
+- `.tuning/verify_fit.py`: 1190 to 1214, the four outpost and space rows. **It is tracked** (`git ls-files` lists it;
+  `.gitignore` keeps `!.tuning/*.py`), so it is edited here and staged; the copy and diff the brief asked for are in
+  `.tuning/coord/S126/verify_fit.py.{new,diff}`, the same bytes.
+- `DEV_MANUAL.md`: the option, the hold, the two tests and the plants under "What the tuner fits"; the audit's new lines
+  under "Audit what a corpus contains". `MANUAL.md`: checked, nothing changes; it describes the UCI surface, which phase 1
+  does not touch.
+
+### The switch: a flag, `--hold-levels`
+
+The gauges are held automatically because they are exactly null. The levels are null only where the clamp does not bind
+and, for the endgame four, where S124's factor is F, so holding one takes the bound rows' say away: a modelling choice,
+which the command and the emitted header should name. A fit still cannot run with a level free on both sides and unheld:
+without the option the free set is refused before anything is loaded, as since S121, and the message names the option;
+with it, a level the hold cannot serve is refused too. Either way loud. The refit's command gains `--hold-levels`.
+DEC-371 (12) rules it so.
+
+### The mathematics
+
+**The eight directions.** For a piece type t, knight to queen (table index t, row width W = 9, 14, 15, 28) and a half h:
+d = +1 on each of the W cells of `mobility_h[t]`, -1 on each of the 64 squares of `psqt_h[t]`, 0 elsewhere; |d|^2 = W + 64
+(73, 78, 79, 92). The supports are disjoint, so the eight are orthogonal.
+
+**Why null.** Every piece of type t adds one cell of its row and stands on one square, both signed by colour in the same
+half, so d . x = 0 for the design row x of any position with the stage-two clamp left out. Mobility sits on the clamped
+site and the table does not, so where the clamp binds, the cell's +c is cut and the square's -c is not. And S124's factor
+adds (f_c / F - 1) E1 w_eg, E1 the material and the positional endgame sum (`tools/tuner_trace.hpp`): the endgame squares
+are in E1 and the mobility row is not, so off F an endgame level moves the rows whose E1 picks that factor. **Found here,
+not in the draft:** an endgame level is held only while every factor is frozen at F (`held_levels()`), which DEC-371 (2)
+does; the test's own fixture freezes them for that reason.
+
+**What is held.** s(p) = d . p, the row's cells less the table half's squares, kept at s(start).
+
+**Removing the step's component keeps the sum.** A step from p to p' = p + D; its component along d is (d . D / |d|^2) d.
+Removing it gives d . (p' - (d . D / |d|^2) d) = d . p + d . D - d . D = d . p. From p = start, by induction, s stays at
+s(start). Since s(p) = s(start) before the step, d . (p' - start) = d . D, so putting the weights back onto the sum
+measured from the start, p'' = p' - (d . (p' - start) / |d|^2) d, is the same move in exact arithmetic.
+
+**Weights back onto the sums, from the start; gradient and Adam's moments untouched.** Three candidates:
+- *The gradient projected.* Adam's step is m / sqrt(v) coordinate by coordinate, so a projected gradient's step still has
+  a component along d -- S275's finding for the gauges. The test would read the held sums moving, as on plant 1 but
+  smaller.
+- *The step projected, relative to the vector before it.* Exact in exact arithmetic, but each step's rounding stays in the
+  sum and the next measures from it: a walk of about one hold's rounding a step, ~1e-11 on a 92-column sum at |p| up to
+  ~1000, so ~3e-9 at 80000 epochs if random and worse if biased, past the 1e-9 bound.
+- *The weights put back onto the sums measured from the start* (chosen, `hold_levels()`, the form `hold_gauges()` has):
+  each step's sum is off the start's by one hold's rounding however many steps ran. The bound 1e-9 against that estimate
+  is about a hundredfold; phase B measures it on the fixture.
+The moments are left as they are: they keep the bound rows' gradient along d (0.153 % of rows at 275), whose step the
+hold removes, and Adam's per-coordinate scaling spreads a second-order share of it into other directions. If the gradient
+also needed its level component removed, the 1e-9 case could not show it -- it reads sums, which the weight hold keeps
+whatever the moments do; it would show as a held-out loss differing between this fit and one whose gradient's level
+component is taken off before the step, on the corpus, where the bound rows are. Not built and not proposed: a reading if
+the fit's curve gives cause.
+
+**Joint with the gauges.** With material and psqt free, the gauge g of the same piece (+1 on `piece_value[t]`, -1 on all
+128 squares of its two tables) is held on G(p), its squares' sum. s(g) = +64 and G(d) = -64: neither hold keeps the
+other's sum, and applying one after the other leaves the first broken. So the sums kept are the levels' and those four
+gauges', the moves are along d and g, and the amounts a solve M a = r, r the sums' drift from the start and M[i][j] the
+i-th sum of the j-th move: p <- p - N M^-1 C (p - start). Per piece, kept {s_mg, s_eg, G}, moves {d_mg, d_eg, g}:
+
+    M = [[W + 64, 0, 64], [0, W + 64, 64], [-64, -64, -128]],   det M = -128 W (W + 64), never zero
+
+M is built and inverted once a run (Gauss-Jordan with partial pivoting, at most 12 x 12, block diagonal by piece). Every
+move is along a null direction, so no row the clamp does not bind sees the hold and every gauge stays held; the net move
+from the start is orthogonal to every d, so "the step's component along each level removed" holds of the whole step. With
+material frozen no piece gauge is held, M is diagonal and the hold is each level's orthogonal projection, which the
+structural test checks as such: every column moved by s / (W + 64).
+
+**Ties.** S121 ships queen 26 and 27 tied to 25 in both halves. A tie of scale 1 keeps the level a direction of the tied
+parameterisation; the hold moves every cell of a row by one amount, so tied and anchor stay bit-equal, and it runs after
+`copy_ties` so a sum counts its tied cells at their anchor's value. Any other scale is refused on a held row, as
+`box_scales` refuses one on `endgame_scale`.
+
+### The audit rule, written before the reading (DEC-371 (5))
+
+`adocs/data/S126_audit_check.py REPORT` holds it clause by clause: trace 0 differ; the 32 dead pawn squares the only zero
+columns; 16 dependencies by construction (S134 7, S121 8, S124 1), none further; **the whole design rank exactly 1166 of
+1214, nullity 48** (S124's local 1142 and S102's 24, read 1166 on S083's corpus; inferred here for S122's); the eight levels
+each `held by the tuner's projection`; the span 48 of 48 with the eight projected; **the free set 1141 columns, rank
+modulo 2^61-1 1094, nullity 47 = 32 dead + 7 gauges + 8 levels, all spanned**; design and linearisation checks under 1e-6;
+no free column's collinearity at R^2 0.99 or more (the frozen outposts, space and bad bishop printed, deciding nothing).
+Anything else stops for the coordinator before the fit. The free set's rank is read on the Gram matrix restricted to its
+columns, a lower bound on the rational rank; the held vectors, exact and independent, bound the nullity from below; equal,
+the reading is exact.
+
+### The plants (`adocs/data/S126_phase1_plants.sh`, never in a delivered tree)
+
+| plant | what | gradient case | groups case |
+|---|---|---|---|
+| 0 | none | green | green |
+| 1 | `fit_step()` without its `hold_levels()` call (the brief's) | red | green, it never calls `fit_step()` |
+| 2 | a level moved along its cells alone | red, `apart` | red, the null check |
+| 3 | the gauges out of the joint hold | red, a gauge's sum | red, 8 sums kept and not 12 (first written "a gauge's sum"; the REQUIRE before it stops the case) |
+| 4 | a tie of any scale follows its anchor | green, no tie | red, 7 held |
+| 5 | an endgame level held with the factors free or off F | green, factors frozen | red, 8 and 8 held |
+
+### Phase B, in order (`cd /home/max/ws/chesso-s126`; nothing timed is phase 1's)
+
+0. `export CLANG_FORMAT_MAJOR=22`; `git -c protocol.file.allow=always submodule update --init tests/doctest` (empty here).
+1. `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache` and
+   `cmake -S . -B build-tune -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCHESSO_TUNE=ON`.
+2. `adocs/data/S126_phase1_plants.sh` -> 12 rows as the table, `S126-PLANTS-DONE`; `cp .tuning/s126/plants/tally.txt
+   adocs/data/S126_phase1_plants.txt`. About 5 to 15 min, most of it the scratch build.
+3. The gate: `cmake --build build -j8 && ctest --test-dir build -L fast --output-on-failure && cmake --build build-tune -j8
+   && ctest --test-dir build-tune -L fast --output-on-failure && ./clang-format.sh --check`. About 20 to 40 min cold.
+4. `printf 'bench\nquit\n' | build/src/chesso | grep -E '^[0-9]+ nodes [0-9]+ nps$' | tail -1` -> `4707943 nodes ...`.
+5. The audit, 2 to 5 min at 12 threads (S124's identity reading took 1 m 02 s; the collinearity and the free set's rank
+   add to it): `build/tools/feature_audit --data /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv --free
+   material,psqt,mobility,king_safety,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak
+   --no-columns > adocs/data/S126_audit_free.txt 2>&1`, then `python3 adocs/data/S126_audit_check.py
+   adocs/data/S126_audit_free.txt` -> `audit-check: pass`.
+6. K at HEAD's constants, the refit's own mask, 1 to 2 min, about 3 GB: first the refusal, the same command without
+   `--hold-levels`, exit 1 before any load with the message naming the option; then `build/tools/tuner --data
+   /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv --holdout
+   /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation --only all --freeze
+   mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders
+   --hold-levels --epochs 0 --threads 12 --out /home/max/ws/chesso/.tuning/coord/S126/k_head.hpp --vector
+   /home/max/ws/chesso/.tuning/coord/S126/k_head.vector`, both runs' stderr into `adocs/data/S126_k_head.log`. Expected:
+   `1141 free`, `gauges held: 7 of 7`, `levels held by projection: 8 of 8`, `fitted K = 1.2171` (`adocs/data/S122_kcheck.txt`
+   at the same evaluation; S124 at identity and S102 at zero move no score), the start losses, the zero-epoch WARNING S122's
+   `k.log` also has; the header's `// levels     8 of 8`.
+7. `python3 .tuning/verify_fit.py /home/max/ws/chesso/.tuning/coord/S126/k_head.hpp --root /home/max/ws/chesso-s126` ->
+   `1214 parameters compared, 1214 identical`, exit 0; a copy with `outpost_mg`'s first cell 1 -> `MISMATCH outpost_mg`,
+   exit 1; the installed 1190 script on that copy -> exit 0, the gap closed. Into `adocs/data/S126_verify_fit_check.txt`.
+   Read here already on the engine's own sources as the emitted file: 1214 of 1214, exit 0; the plant exit 1 against the
+   old script's exit 0.
+
+### Phase B, measured (2026-12-01, the afternoon, after S267's last match)
+
+In `../chesso-s126`, phase 1 staged on `81db9a3`; other agents' builds beside it, the one-minute load 0.5 to 5.9. Nothing
+timed is read here; the wall times are for the plan.
+
+1. **Both builds** compile clean under GCC, `-Wall -Wextra -Werror` (58 s and 43 s at `-j8`). Clang, stage 6 of
+   `tools/gate_extra.sh`, was not run.
+2. **The plants**, `adocs/data/S126_phase1_plants.sh`: **12 rows as its table, `S126-PLANTS-DONE`**
+   (`adocs/data/S126_phase1_plants.txt`). Plant 1, the call removed, turns the level case red on its first clause, 8 of
+   180 assertions, the held sums; plant 2 on `apart`; plant 3 on a gauge's sum; groups' plant 2 on the null check (32
+   failed), 3 on the kept count, 4 on the 0.5 tie, 5 on the factor rule. **One deviation from the table's notes**: groups'
+   plant 3 was annotated "a gauge's sum" and reads red on the REQUIRE before it, 8 sums kept and not 12; the red the
+   script judges is the table's, the note is corrected in the script's header and the table above.
+3. **The gate**, AGENTS.md's TESTS command with `CLANG_FORMAT_MAJOR=22`: 62 of 62 in `build`, 62 of 62 in `build-tune`,
+   `./clang-format.sh --check` clean. The tune build's three plant entries read 5.3 s, 13.9 s and 22.3 s, no time-out.
+4. **Bench**: `4707943 nodes` in both builds, as at `81db9a3`; no `src/` file is touched.
+5. **The level case's readings** (`-s`): the smallest plain walk 0.0253 a column, over the 0.01 floor by 2.5; the
+   largest held sum 4.83e-13, against 1e-9; the hold's move from the plain run's last vector parts the 92 of 136 fixture
+   rows clear of the clamp at both ends by at most 3.41e-13; every level read by one of them. The 0.0253 is a
+   precondition and not a golden; a refit moving the constants re-reads it with the case.
+6. **The audit**, `build/tools/feature_audit` over `.tuning/s122/prepared/corpus.tsv` with the 31 names of DEC-371 (2),
+   `--no-columns`, 97 s: trace 0 differ, the clamp binding on 9619; **the whole design rank exactly 1166 of 1214, nullity
+   48**, no dependency beyond the 16 by construction; the eight levels each `held by the tuner's projection`; the span 48
+   of 48; **the free set 1141 columns, rank modulo 2^61-1 1094, nullity 47, spanned by the 32 dead columns, the 7 gauges
+   and the 8 levels**; design check 9.09e-13; collinearity on 203462 rows, the highest free column the fifth passer
+   bucket's 0.696, space's count 0.961 frozen. `S126_audit_check.py`: **`audit-check: pass`**
+   (`adocs/data/S126_audit_free.txt`). The 1166 the rule inferred from S102's reading on S083's corpus reads the same
+   on S122's.
+7. **The refusal and K** (`adocs/data/S126_k_head.log`): without `--hold-levels` the refit's mask is refused before any
+   load, exit 1, on the knight middlegame level; with it, `1141 free`, `gauges held: 7 of 7`, `levels held by projection:
+   8 of 8`, **`fitted K = 1.2171`**, S122's kcheck to the four places printed; start train 0.083756, validation 0.084794;
+   the zero-epoch WARNING S122's `k.log` also has; the header's `// levels     8 of 8`. 38 s. The run took no `--tie`,
+   which changes nothing in K: it is fitted at the shipped constants before any tie is copied.
+8. **`verify_fit.py` at 1214** on that header (`adocs/data/S126_verify_fit_check.txt`): 1214 of 1214 identical, exit 0;
+   `outpost_mg`'s first cell planted at 1, `MISMATCH outpost_mg`, exit 1; HEAD's 1190 script on the same copy, 1190
+   identical, exit 0, the gap the four rows close.
+
+Left unread: the clang build; the hold on a real fit, which is the next phase's.
+
+### What the draft or the brief had that the code says otherwise, and the rulings
+
+1. `.tuning/verify_fit.py` is tracked, not untracked (its own docstring says so since S121); edited here and staged.
+2. `feature_audit`'s rank was over the whole design, never the free set; the free set's line is new here.
+3. The draft's (5) and section 3 said `feature_audit`'s collinearity report reads the linear five beside the curve. It does
+   not: it regresses placement, passer, outpost and space columns on table columns, nothing on the curve's inputs.
+   **DEC-371 (14):** phase 2 adds the reading before the fit, the R-squared of each of the five on the curve's inputs over
+   the training rows, and 0.99 or more stops for the coordinator.
+4. Neither the draft nor (3) said an endgame level is null only at F; (2)'s freeze makes it hold, and the hold refuses
+   otherwise. **DEC-371 (12).**
+5. The draft's fit command named no `--tie`, while S121's queen 26 and 27 ship tied to 25 ("S126 inherits the list") and
+   every screen since fitted with a tie list for cells under 1000 games (DEC-326 (5), DEC-084). **DEC-371 (13):** the refit
+   inherits S121's list and adds a tie only where S121's rule, applied by script to this corpus before the fit, names one;
+   the list recorded before the fit. The hold serves those ties, all of scale 1.
+6. The draft said a gauge-style hold "would move the clamped rows" and the projection would not. Both move along d; the
+   projection moves the bound rows by exactly the component it removes, the least any hold of the level can, where a
+   gauge-style hold of the table's sum would move them by the sum's whole drift. DEC-371's Rejected line keeps the
+   draft's wording; the choice is the same either way.
+7. DEC-364's body and title disagreed on S124's cells. **DEC-371 (15):** frozen at F = 128, as (2) has it and as this
+   phase's tests and audit rule assume.
+
+### Tooling the later phases need that phase 1 does not carry
+
+The tie list of DEC-371 (13): S121's shipped ties plus any S121's rule names on this corpus, by script, recorded before
+the fit; the linear five's R-squared on the curve's inputs, DEC-371 (14); `adocs/data/S126_refit.sh` and `.py`, the HEAD
+sample's stage and `S126_sprt.sh` (the research pass's section 8, step 0); the stand-pat offsets of DEC-371 (9).

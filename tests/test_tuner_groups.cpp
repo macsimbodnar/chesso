@@ -1414,3 +1414,261 @@ TEST_CASE("a free set that walks a mobility level is refused")
   pawn_too[tuner_layout::MG_BASE + 20] = 1;
   CHECK(tuner_groups::mobility_levels_held(pawn_too, &why));
 }
+
+
+// S126, `--hold-levels` (DEC-371 (3)). Which levels a mask and a tie list let
+// the tuner hold by projection, the refusal kept for every other level free
+// on both sides, and what the hold writes. From a vector walked off its start
+// on every free column, frozen ones at the start, ties copied and the gauges
+// held, as the tuner's step leaves it: every held level's sum -- its row's
+// cells less its table half's squares -- and every held gauge's back at the
+// start's; no other column written; a tie of scale 1 still exact; and the
+// move along null directions alone. A piece of a held type on any square with
+// any count reads its define, one cell of each row and one square of each
+// table half, so the move is null exactly when each row's cells move by one
+// amount, each half's squares by one amount, and a half's two amounts sum to
+// minus the define's. With the define frozen the gauge is not held and each
+// level's move is its own orthogonal projection: the walk's component along
+// the level, sum / (W + 64) on every column of it, taken off.
+TEST_CASE("the levels are held by projection only where all of one is free")
+{
+  using tuner_layout::EGS_BASE;
+  using tuner_layout::ENDGAME_SCALE_COUNT;
+  using tuner_layout::PARAM_COUNT;
+
+  const std::vector<tuner_groups::level_t> levels = tuner_groups::levels();
+  REQUIRE(levels.size() == 8);
+
+  const std::vector<tuner_groups::tie_t> no_ties;
+  std::vector<uint8_t> all;
+  REQUIRE(tuner_groups::free_mask("all", &all));
+
+  // The refit's form, every group free but S124's factors, frozen at F
+  // (DEC-371 (2)): an endgame level is null only at F.
+  std::vector<uint8_t> refit = all;
+  REQUIRE(tuner_groups::freeze_mask("endgame_scale", &refit));
+
+  // The gauge case's start and walk, every factor at F.
+  std::vector<double> start(PARAM_COUNT);
+  std::vector<double> walked(PARAM_COUNT);
+  for (size_t i = 0; i < PARAM_COUNT; ++i) {
+    start[i] = static_cast<double>(i % 17) - 8.0;
+    walked[i] = start[i] + 0.25 * static_cast<double>(i % 7) + 1.0;
+  }
+  for (size_t c = 0; c < ENDGAME_SCALE_COUNT; ++c) {
+    start[EGS_BASE + c] = static_cast<double>(ENDGAME_SCALE_ONE);
+    walked[EGS_BASE + c] = start[EGS_BASE + c];
+  }
+
+  // Precondition, as the refusal case above has it: without the hold, every
+  // group free is refused. With it the refit's form is held whole, and every
+  // group free keeps the four middlegame levels alone, its factors free, so
+  // it is refused still, on an endgame level.
+  std::string why;
+  CHECK_FALSE(tuner_groups::mobility_levels_held(refit, &why));
+  CHECK(why.find("--hold-levels") != std::string::npos);
+
+  const std::vector<tuner_groups::level_t> refit_held =
+      tuner_groups::held_levels(refit, no_ties, start.data());
+  CHECK(refit_held.size() == 8);
+  why.clear();
+  CHECK(tuner_groups::mobility_levels_held(refit, &why, refit_held));
+
+  const std::vector<tuner_groups::level_t> all_held =
+      tuner_groups::held_levels(all, no_ties, start.data());
+  CHECK(all_held.size() == 4);
+  for (const tuner_groups::level_t& level : all_held) {
+    CHECK_FALSE(level.endgame);
+  }
+  why.clear();
+  CHECK_FALSE(tuner_groups::mobility_levels_held(all, &why, all_held));
+  CHECK(why.find("knight endgame") != std::string::npos);
+
+  // A factor frozen off F is the same refusal.
+  std::vector<double> off = start;
+  off[EGS_BASE + 4] = 100.0;
+  CHECK(tuner_groups::held_levels(refit, no_ties, off.data()).size() == 4);
+
+  for (const char* group : {"mobility", "psqt", "material", "king_safety"}) {
+    CAPTURE(group);
+    std::vector<uint8_t> mask;
+    REQUIRE(tuner_groups::free_mask(group, &mask));
+    CHECK(tuner_groups::held_levels(mask, no_ties, start.data()).empty());
+  }
+
+  std::vector<uint8_t> no_material = refit;
+  REQUIRE(tuner_groups::freeze_mask("material", &no_material));
+  CHECK(tuner_groups::held_levels(no_material, no_ties, start.data()).size() ==
+        8);
+
+  // One cell and one square of the queen's endgame level free: a hold there
+  // would write the frozen rest, so there is none, and the mask is refused.
+  std::vector<uint8_t> part(PARAM_COUNT, 0);
+  part[tuner_layout::MOB_EG_BASE + static_cast<size_t>(MOBILITY_OFFSET[3]) +
+       5] = 1;
+  part[tuner_layout::EG_BASE + 4 * 64 + 27] = 1;
+  const std::vector<tuner_groups::level_t> part_held =
+      tuner_groups::held_levels(part, no_ties, start.data());
+  CHECK(part_held.empty());
+  why.clear();
+  CHECK_FALSE(tuner_groups::mobility_levels_held(part, &why, part_held));
+  CHECK(why.find("queen endgame") != std::string::npos);
+
+  // Ties, each tied cell taken out of the mask as tools/tuner.cpp takes it: a
+  // tie of scale 1 keeps its row holdable, and any other scale does not.
+  const auto tied_mask = [&](const std::vector<tuner_groups::tie_t>& ties) {
+    std::vector<uint8_t> mask = refit;
+    for (const tuner_groups::tie_t& tie : ties) {
+      mask[tie.tied] = 0;
+    }
+    return mask;
+  };
+
+  std::vector<tuner_groups::tie_t> ones;
+  REQUIRE(tuner_groups::parse_ties(
+      "mobility_queen_mg 26 25\nmobility_queen_mg 27 25\n"
+      "mobility_queen_eg 27 25\n",
+      &ones, &why));
+  CHECK(tuner_groups::held_levels(tied_mask(ones), ones, start.data()).size() ==
+        8);
+
+  std::vector<tuner_groups::tie_t> halves;
+  REQUIRE(
+      tuner_groups::parse_ties("mobility_queen_eg 27 25 0.5\n", &halves, &why));
+  const std::vector<uint8_t> halves_mask = tied_mask(halves);
+  const std::vector<tuner_groups::level_t> halves_held =
+      tuner_groups::held_levels(halves_mask, halves, start.data());
+  CHECK(halves_held.size() == 7);
+  why.clear();
+  CHECK_FALSE(
+      tuner_groups::mobility_levels_held(halves_mask, &why, halves_held));
+  CHECK(why.find("queen endgame") != std::string::npos);
+
+  // What the hold writes.
+  struct run_t
+  {
+    std::string label;
+    std::vector<uint8_t> mask;
+    std::vector<tuner_groups::tie_t> ties;
+    size_t kept;  // the levels and the gauges held jointly with them
+  };
+
+  const std::vector<run_t> runs = {
+      {"the refit's form", refit, no_ties, 8 + 4},
+      {"the refit's form, --freeze material", no_material, no_ties, 8},
+      {"the refit's form, the queen's ties of scale 1", tied_mask(ones), ones,
+       8 + 4},
+  };
+
+  for (const run_t& run : runs) {
+    CAPTURE(run.label);
+
+    const std::vector<tuner_groups::level_t> held =
+        tuner_groups::held_levels(run.mask, run.ties, start.data());
+    REQUIRE(held.size() == 8);
+    const std::vector<tuner_groups::gauge_t> gauges =
+        tuner_groups::held_gauges(run.mask);
+    const tuner_groups::level_hold_t hold =
+        tuner_groups::level_hold(held, gauges);
+    REQUIRE(hold.kept.size() == run.kept);
+
+    std::vector<double> params = walked;
+    for (size_t i = 0; i < PARAM_COUNT; ++i) {
+      if (!run.mask[i]) { params[i] = start[i]; }
+    }
+    tuner_groups::copy_ties(run.ties, params.data());
+    tuner_groups::hold_gauges(gauges, start.data(), params.data());
+
+    const std::vector<double> before = params;
+    tuner_groups::hold_levels(hold, start.data(), params.data());
+
+    const auto level_sum = [&](const tuner_groups::level_t& level,
+                               const std::vector<double>& p) {
+      double sum = 0.0;
+      for (const size_t cell : level.cells) {
+        sum += p[cell] - start[cell];
+      }
+      for (const size_t square : level.squares) {
+        sum -= p[square] - start[square];
+      }
+      return sum;
+    };
+
+    std::vector<uint8_t> touched(PARAM_COUNT, 0);
+
+    for (const tuner_groups::level_t& level : held) {
+      CAPTURE(level.name);
+      // Precondition: the walk moved this level, so the hold had work to do.
+      CHECK(std::fabs(level_sum(level, before)) > 1.0);
+      CHECK(std::fabs(level_sum(level, params)) < 1e-9);
+
+      for (const size_t cell : level.cells) {
+        touched[cell] = 1;
+      }
+      for (const size_t square : level.squares) {
+        touched[square] = 1;
+      }
+    }
+
+    // Every held gauge still held; the define of one that shares a square
+    // with a held level is the joint hold's to move.
+    for (const tuner_groups::gauge_t& gauge : gauges) {
+      CAPTURE(gauge.name);
+      double sum = 0.0;
+      bool shared = false;
+      for (const size_t column : gauge.level) {
+        sum += params[column] - start[column];
+        shared = shared || touched[column] != 0;
+      }
+      CHECK(std::fabs(sum) < 1e-9);
+
+      if (shared && gauge.absorb < PARAM_COUNT) { touched[gauge.absorb] = 1; }
+    }
+
+    for (const tuner_groups::tie_t& tie : run.ties) {
+      CHECK(params[tie.tied] == params[tie.anchor]);
+    }
+
+    size_t other_written = 0;
+    for (size_t i = 0; i < PARAM_COUNT; ++i) {
+      if (!touched[i] && params[i] != before[i]) { other_written++; }
+    }
+    CHECK(other_written == 0);
+
+    // The move, level by level: one amount a row, one a table half, and the
+    // two against the define's.
+    for (const tuner_groups::level_t& level : held) {
+      CAPTURE(level.name);
+
+      const double cell_move = params[level.cells[0]] - before[level.cells[0]];
+      const double square_move =
+          params[level.squares[0]] - before[level.squares[0]];
+      const double define_move = params[level.type] - before[level.type];
+
+      double spread = 0.0;
+      for (const size_t cell : level.cells) {
+        spread = std::max(spread,
+                          std::fabs(params[cell] - before[cell] - cell_move));
+      }
+      for (const size_t square : level.squares) {
+        spread = std::max(
+            spread, std::fabs(params[square] - before[square] - square_move));
+      }
+
+      CAPTURE(cell_move);
+      CAPTURE(square_move);
+      CAPTURE(define_move);
+      CHECK(std::fabs(cell_move) > 1e-3);
+      CHECK(spread < 1e-12);
+      CHECK(std::fabs(cell_move + square_move + define_move) < 1e-12);
+
+      if (run.kept == held.size()) {
+        const double columns =
+            static_cast<double>(level.cells.size() + level.squares.size());
+        CHECK(define_move == 0.0);
+        CHECK(std::fabs(cell_move + level_sum(level, before) / columns) <
+              1e-12);
+      }
+    }
+  }
+}

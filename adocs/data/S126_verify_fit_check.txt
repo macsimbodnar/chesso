@@ -1,0 +1,11 @@
+# S126 phase B, 2026-12-01T14:35:07+01:00: .tuning/verify_fit.py at TOTAL 1214 against the tuner's header at the shipped constants (--epochs 0, adocs/data/S126_k_head.log), sha256 1436e6b251077915...
+# 1. the staged script, the worktree's sources:
+1214 parameters compared, 1214 identical to the emitted header
+# exit 0
+# 2. the staged script on a copy with outpost_mg's first cell 1 (1 line changed):
+1214 parameters compared, 1213 identical to the emitted header
+  MISMATCH outpost_mg: 1 of 9 values differ from the emitted header
+# exit 1
+# 3. the installed 1190 script (/home/max/ws/chesso/.tuning/verify_fit.py, HEAD's) on the same copy:
+1190 parameters compared, 1190 identical to the emitted header
+# exit 0

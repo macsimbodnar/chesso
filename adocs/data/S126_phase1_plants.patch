@@ -1,0 +1,67 @@
+--- a/tools/tuner_groups.hpp
++++ b/tools/tuner_groups.hpp
+@@ -32,6 +32,14 @@
+ namespace tuner_groups
+ {
+ 
++// S126's phase 1 plants, picked at run time by S126_PLANT
++// (adocs/data/S126_phase1_plants.sh); never in a delivered tree.
++inline int s126_plant()
++{
++  const char* plant = std::getenv("S126_PLANT");
++  return (plant == nullptr) ? 0 : std::atoi(plant);
++}
++
+ using tuner_layout::EG_BASE;
+ using tuner_layout::KS_MG_BASE;
+ using tuner_layout::MATERIAL_COUNT;
+@@ -1079,7 +1087,9 @@
+ {
+   std::vector<uint8_t> follows(PARAM_COUNT, 0);
+   for (const tie_t& tie : ties) {
+-    if (tie.scale == 1.0 && mask[tie.anchor] != 0) { follows[tie.tied] = 1; }
++    if ((tie.scale == 1.0 || s126_plant() == 4) && mask[tie.anchor] != 0) {
++      follows[tie.tied] = 1;
++    }
+   }
+ 
+   bool factors_at_one = true;
+@@ -1092,7 +1102,7 @@
+   std::vector<level_t> out;
+ 
+   for (const level_t& level : levels()) {
+-    if (level.endgame && !factors_at_one) { continue; }
++    if (level.endgame && !factors_at_one && s126_plant() != 5) { continue; }
+ 
+     bool free = true;
+     for (const size_t cell : level.cells) {
+@@ -1207,6 +1217,7 @@
+       level_square[square] = 1;
+     }
+     kept.along = kept.sum;
++    if (s126_plant() == 2) { kept.along.resize(level.cells.size()); }
+     hold.kept.push_back(kept);
+   }
+ 
+@@ -1215,7 +1226,7 @@
+     for (const size_t column : gauge.level) {
+       shared = shared || level_square[column] != 0;
+     }
+-    if (!shared) { continue; }
++    if (!shared || s126_plant() == 3) { continue; }
+ 
+     // The gauge's own move, as hold_gauges() makes it.
+     kept_t kept;
+--- a/tools/tuner_optimiser.hpp
++++ b/tools/tuner_optimiser.hpp
+@@ -197,7 +197,9 @@
+   tuner_groups::fold_ties(ties, grad);
+   descend(*grad, mask, start, lr, state, params);
+   tuner_groups::copy_ties(ties, params);
+-  tuner_groups::hold_levels(levels, start, params);
++  if (tuner_groups::s126_plant() != 1) {
++    tuner_groups::hold_levels(levels, start, params);
++  }
+   // S124's box, after the step and its ties (DEC-350 (5)): every scale factor
+   // back into [0, F] where the step carried it out; a tie there takes scale 1
+   // (parse_ties()), so a copied value is its anchor's, boxed already.

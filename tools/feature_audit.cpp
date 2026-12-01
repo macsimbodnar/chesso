@@ -54,7 +54,10 @@
 //                Since S275 it ends on what the fit does about them: each
 //                gauge tools/tuner_groups.hpp holds checked null on every row,
 //                and the gauges with the zero columns shown to span the whole
-//                null space.
+//                null space. Since S126 the levels the tuner's projection
+//                holds are counted held as the gauges are, and the last line
+//                asks the same of the free set alone, its rank read on the
+//                free columns.
 //
 //   occurrence   how often each column is non-zero, whole corpus and by phase
 //                band. The coverage form of the corpus hypothesis: a column
@@ -1380,14 +1383,22 @@ void report_identities(const dataset_t& data,
   }
 
   // S121's eight mobility levels are no gauge: they are null only where the
-  // clamp does not bind, so a hold would move the rows where it does. A level
-  // is held when the audited free set freezes either side of it -- its row's
+  // clamp does not bind, so a hold moves the rows where it does. A level is
+  // held when the audited free set freezes either side of it -- its row's
   // cells or its piece's table half -- since no free parameter can then move
-  // along it; every S121 fit is `--only mobility`, the tables frozen. A level
-  // free on both sides (S126's `--only all`) is a direction nothing holds and
-  // fails the span below, as S275's walk did before its gauges, and the tuner
-  // refuses such a mask (tools/tuner_groups.hpp, mobility_levels_held()).
+  // along it; every S121 fit is `--only mobility`, the tables frozen. Since
+  // S126 a level whose every cell and square the free set frees -- an endgame
+  // one with every S124 factor frozen at F -- is held by the tuner's
+  // projection, `tuner --hold-levels`, which refuses that free set without the
+  // option, and it is counted held as a gauge is (tools/tuner_groups.hpp,
+  // held_levels()). Any other level free on both sides is a direction nothing
+  // holds and fails the span below, as S275's walk did before its gauges, and
+  // the tuner refuses such a mask either way (mobility_levels_held()).
   size_t levels_frozen = 0;
+  size_t levels_projected = 0;
+  const std::vector<tuner_groups::level_t> projected =
+      tuner_groups::held_levels(mask, {}, params.data());
+  std::vector<std::vector<std::pair<size_t, int64_t>>> projected_vectors;
 
   for (const known_t& k : known) {
     if (k.what.find("(S121)") == std::string::npos) { continue; }
@@ -1402,6 +1413,31 @@ void report_identities(const dataset_t& data,
       } else {
         table_free = true;
       }
+    }
+
+    // The projected level this one is: the one whose row holds its first
+    // cell, the cells' signs being the positive ones.
+    bool is_projected = false;
+    for (const tuner_groups::level_t& level : projected) {
+      for (const auto& [column, sign] : k.vector) {
+        if (sign <= 0) { continue; }
+        is_projected =
+            is_projected || std::find(level.cells.begin(), level.cells.end(),
+                                      column) != level.cells.end();
+        break;
+      }
+    }
+
+    if (cells_free && table_free && is_projected) {
+      printf(
+          "identities: mobility level, %s: held by the tuner's projection "
+          "under --free %s (tuner --hold-levels, which refuses this free set "
+          "without it)\n",
+          k.what.c_str(), free_name.c_str());
+      pinned.push_back(k.vector);
+      projected_vectors.push_back(k.vector);
+      levels_projected++;
+      continue;
     }
 
     if (cells_free && table_free) {
@@ -1474,13 +1510,21 @@ void report_identities(const dataset_t& data,
   const size_t spanned = rank_of_vectors(pinned);
   const size_t nullity_bound = PARAM_COUNT - full_rank;
 
+  // Named only where there is one, so a report with no projected level reads
+  // as it did before S126.
+  const std::string projected_text =
+      (levels_projected == 0) ? std::string()
+                              : ", " + std::to_string(levels_projected) +
+                                    " mobility levels held by projection";
+
   printf(
       "identities: %zu zero columns, %zu held gauges, %zu frozen mobility "
-      "levels, %zu curve duplicates (%zu held by the freeze, %zu null at "
+      "levels%s, %zu curve duplicates (%zu held by the freeze, %zu null at "
       "the seed only) and %zu frozen mop-up corner pair span %zu of at most "
       "%zu null dimensions: %s\n",
-      zero_count, gauges_null, levels_frozen, seed_frozen + seed_only,
-      seed_frozen, seed_only, corner_frozen, spanned, nullity_bound,
+      zero_count, gauges_null, levels_frozen, projected_text.c_str(),
+      seed_frozen + seed_only, seed_frozen, seed_only, corner_frozen, spanned,
+      nullity_bound,
       (spanned != nullity_bound)
           ? "a null direction the tuner does not hold, pin it or measure it "
             "before a fit"
@@ -1492,6 +1536,65 @@ void report_identities(const dataset_t& data,
             "holds, a mobility level the run's frozen columns hold, a curve "
             "duplicate the freeze or the curve's curvature holds, or the "
             "mop-up corner pair the freeze holds");
+
+  // S126: the same question over the free set alone, the columns a fit with
+  // this --free moves. Its rank is read on the Gram matrix restricted to them,
+  // and its null directions have to be the zero columns among them, the gauges
+  // the tuner holds for this mask and the levels its projection holds, and
+  // nothing else: anything else in the free set is a direction the fit walks
+  // or a dependency it cannot resolve (DEC-371 (5)'s rule). The rank modulo
+  // the prime cannot exceed the rank over the rationals, so its nullity is an
+  // upper bound; the held vectors hold exactly and are independent, a lower
+  // one; equal, the two are the free set's nullity exactly.
+  std::vector<size_t> free_columns;
+  for (size_t i = 0; i < PARAM_COUNT; ++i) {
+    if (mask[i]) { free_columns.push_back(i); }
+  }
+
+  const size_t free_rank = rank_mod_p(gram, free_columns, nullptr);
+  const size_t free_nullity = free_columns.size() - free_rank;
+
+  std::vector<std::vector<std::pair<size_t, int64_t>>> free_held;
+  size_t free_zero = 0;
+  size_t free_gauges = 0;
+
+  for (const size_t i : free_columns) {
+    if (gram[i * PARAM_COUNT + i] == 0) {
+      free_held.push_back({{i, 1}});
+      free_zero++;
+    }
+  }
+
+  for (const tuner_groups::gauge_t& gauge : tuner_groups::held_gauges(mask)) {
+    std::vector<std::pair<size_t, int64_t>> v;
+    if (gauge.absorb < PARAM_COUNT) { v.push_back({gauge.absorb, 1}); }
+    for (const size_t column : gauge.level) {
+      v.push_back({column, -1});
+    }
+
+    if (quadratic_form(gram, v) == 0) {
+      free_held.push_back(v);
+      free_gauges++;
+    }
+  }
+
+  for (const auto& v : projected_vectors) {
+    free_held.push_back(v);
+  }
+
+  const size_t free_spanned = rank_of_vectors(free_held);
+
+  printf(
+      "identities: the free set under --free %s: %zu columns, rank modulo "
+      "2^61-1 %zu, nullity %zu; %zu zero columns, %zu gauges the tuner holds "
+      "and %zu mobility levels its projection holds span %zu of it: %s\n",
+      free_name.c_str(), free_columns.size(), free_rank, free_nullity,
+      free_zero, free_gauges, projected_vectors.size(), free_spanned,
+      (free_spanned == free_nullity)
+          ? "every null direction of the free set is a dead column or one "
+            "the tuner holds"
+          : "a null direction of the free set nothing holds, stop before a "
+            "fit");
 }
 
 
@@ -1507,8 +1610,9 @@ void usage()
       "  --free GROUP   the tuner `--only` group the identity report is read\n"
       "                 for (default all), or a comma-separated list of\n"
       "                 them, their union (S123); S121's eight mobility\n"
-      "                 levels are held only where it freezes one side of\n"
-      "                 each\n");
+      "                 levels are held where it freezes one side of each,\n"
+      "                 or, where it frees every cell and square of one, by\n"
+      "                 the tuner's projection (S126, tuner --hold-levels)\n");
 }
 
 }  // namespace

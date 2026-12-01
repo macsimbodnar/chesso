@@ -1,0 +1,30 @@
+# S126 phase B, 2026-12-01T14:34:15+01:00, tree 81db9a3 + phase 1 staged, build/tools/tuner
+# loadavg before: 5.52 4.11 5.08 3/1015 1273933
+# 1. without --hold-levels:
+$ build/tools/tuner --data /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv --holdout /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders --epochs 0 --threads 12 --out /home/max/ws/chesso/.tuning/coord/S126/k_refused.hpp
+--only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders: the free set walks the mobility level of the knight middlegame half: its row's cells and its piece-square table are both free and nothing holds the level; freeze one side, or hold it with --hold-levels, which needs every cell and square of the level free, every tie on its row at scale 1 and, for an endgame level, every endgame_scale factor frozen at F
+# exit 1
+# ls: cannot access '/home/max/ws/chesso/.tuning/coord/S126/k_refused.hpp': No such file or directory
+# 2. with --hold-levels, loadavg before: 5.23 4.07 5.06 5/1017 1352191
+$ build/tools/tuner --data /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv --holdout /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders --hold-levels --epochs 0 --threads 12 --out /home/max/ws/chesso/.tuning/coord/S126/k_head.hpp --vector /home/max/ws/chesso/.tuning/coord/S126/k_head.vector
+engine 81db9a3-dirty, corpus sha256 04c596de726b5a2886df4e7e41c08fdd958529c669ba98ee69befd6a54676509, 6307294 rows, 484308773 bytes
+trace: 6307294 rows, 259353661 entries (41.12 a row), 9.9 s; 0 differ from evaluate(), the clamp binds on 9619
+held out: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation, sha256 faef5cd415abfb999c77f9754d0d1fbcd81fa572d04680b2b73e1bb9508936eb, 1384182 rows; 0 corpus rows stand on one of its positions
+6307294 positions, 137987 games, 6307294 train, 1384182 validation (17.9963%), 1214 parameters, group all, freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders, 1141 free
+gauges held: 7 of 7: material/table pawn, material/table knight, material/table bishop, material/table rook, material/table queen, psqt_mg[king] sum, psqt_eg[king] sum
+levels held by projection: 8 of 8: knight middlegame, knight endgame, bishop middlegame, bishop endgame, rook middlegame, rook endgame, queen middlegame, queen endgame
+fitted K = 1.2171
+start: train 0.083756  validation 0.084794
+best: train 0.083756  validation 0.084794  (start 0.083756 / 0.084794)
+WARNING: held-out error did not improve on the hand-written constants. Do not ship this.
+constants written to /home/max/ws/chesso/.tuning/coord/S126/k_head.hpp
+vector written to /home/max/ws/chesso/.tuning/coord/S126/k_head.vector
+# exit 0 in 38 s
+# the header's provenance lines:
+// K          1.2171
+// only       all
+// freeze     mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders
+// gauges     7 of 7 held at the levels this started from
+// levels     8 of 8 mobility levels held by projection
+// tie        (nothing)
+// margin     275, the stage-two clamp this fit was read at

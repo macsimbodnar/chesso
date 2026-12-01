@@ -1897,6 +1897,224 @@ TEST_CASE("the fit holds every gauge still and no score sees the hold")
 }
 
 
+// S126, DEC-371 (3). S121's eight mobility levels held by projection, on the
+// tuner's own step, fit_step(), run twice from the shipped constants over the
+// gauge fixture with every group free but S124's factors, frozen at F as the
+// refit freezes them (an endgame level is null only at F): once with the hold
+// `--hold-levels` builds and once without it, the step the tuner takes
+// wherever a side of each level is frozen. The plain run walks along every
+// level -- the precondition, established here rather than assumed, without
+// which a hold that did nothing would pass -- and the held run keeps each
+// level's sum, its row's cells less its table half's squares, within 1e-9 of
+// the start, every gauge held with it. Then the hold's own move, made from the
+// plain run's last vector, moves no score on a row the clamp binds at neither
+// end: it moves along null directions alone.
+//
+// The two runs are not compared row for row, as the gauge case's are: a level
+// is null only where the clamp does not bind, so once a fixture row's
+// stage-two sum reaches the margin in either run the two descents part by the
+// level's walk, which is what the hold is for. Adam alone, the refit's
+// optimiser (DEC-371 (5)); the hold comes after whichever optimiser stepped,
+// and AdaGrad's step in the gauge case is a golden derived for that case.
+TEST_CASE("the fit holds the eight mobility levels still under --hold-levels")
+{
+  const std::string path = fixture_path();
+  REQUIRE(write_gauge_fixture(path));
+
+  dataset_t data;
+  REQUIRE(load_fixture(path, &data));
+
+  std::vector<double> start(PARAM_COUNT, 0.0);
+  tuner_layout::starting_params(start.data());
+
+  const std::vector<uint32_t> index = every_row(data);
+  const std::vector<double> target = results_of(data);
+
+  std::vector<uint8_t> mask;
+  REQUIRE(tuner_groups::free_mask("all", &mask));
+  REQUIRE(tuner_groups::freeze_mask("endgame_scale", &mask));
+
+  // The eight written out here from the layout rather than read from
+  // tuner_groups::levels(), so a level dropped from that list is still
+  // checked: this is the test's own statement of what the hold has to hold.
+  struct level_sum_t
+  {
+    std::string name;
+    std::vector<size_t> cells;
+    std::vector<size_t> squares;
+    bool middlegame;
+  };
+
+  static const char* const pieces[4] = {"knight", "bishop", "rook", "queen"};
+  std::vector<level_sum_t> levels;
+
+  for (int type = 0; type < 4; ++type) {
+    for (const bool middlegame : {true, false}) {
+      level_sum_t level{
+          std::string(pieces[type]) + (middlegame ? " middlegame" : " endgame"),
+          {},
+          {},
+          middlegame};
+
+      const size_t cells = (middlegame ? MOB_MG_BASE : MOB_EG_BASE) +
+                           static_cast<size_t>(MOBILITY_OFFSET[type]);
+      for (int c = 0; c < MOBILITY_WIDTH[type]; ++c) {
+        level.cells.push_back(cells + static_cast<size_t>(c));
+      }
+
+      const size_t table =
+          (middlegame ? MG_BASE : EG_BASE) + static_cast<size_t>(type + 1) * 64;
+      for (size_t square = 0; square < 64; ++square) {
+        level.squares.push_back(table + square);
+      }
+
+      levels.push_back(level);
+    }
+  }
+
+  const auto level_shift = [&](const level_sum_t& level,
+                               const std::vector<double>& params) {
+    double sum = 0.0;
+    for (const size_t cell : level.cells) {
+      sum += params[cell] - start[cell];
+    }
+    for (const size_t square : level.squares) {
+      sum -= params[square] - start[square];
+    }
+    return sum;
+  };
+
+  const std::vector<tuner_groups::gauge_t> gauges =
+      tuner_groups::held_gauges(mask);
+  REQUIRE(gauges.size() == 7);
+
+  const std::vector<tuner_groups::tie_t> no_ties;
+  const tuner_groups::level_hold_t hold = tuner_groups::level_hold(
+      tuner_groups::held_levels(mask, no_ties, start.data()), gauges);
+  const tuner_groups::level_hold_t unheld =
+      tuner_groups::level_hold({}, gauges);
+  REQUIRE(hold.levels.size() == 8);
+  REQUIRE(unheld.kept.empty());
+
+  // K and the step as the gauge case has them, and its 300 epochs.
+  const double k = 1.0;
+  const double lr = 1.0;
+  const int epochs = 300;
+
+  std::vector<double> held = start;
+  std::vector<double> plain = start;
+  tuner_optimiser::state_t held_state(PARAM_COUNT);
+  tuner_optimiser::state_t plain_state(PARAM_COUNT);
+  std::vector<double> grad;
+
+  for (int epoch = 0; epoch < epochs; ++epoch) {
+    tuner_trace::gradient(data, held.data(), k, index, 0, data.size(), 1,
+                          target, &grad);
+    tuner_optimiser::fit_step(&grad, mask, no_ties, hold, start.data(), lr,
+                              &held_state, held.data());
+
+    tuner_trace::gradient(data, plain.data(), k, index, 0, data.size(), 1,
+                          target, &grad);
+    tuner_optimiser::fit_step(&grad, mask, no_ties, unheld, start.data(), lr,
+                              &plain_state, plain.data());
+  }
+
+  // The plain walk's floor is a precondition, not a golden: per column along
+  // the level, the sum over W + 64, it is the gauge case's 0.01 a square.
+  double smallest_walk = 1e300;
+  double largest_held = 0.0;
+
+  for (const level_sum_t& level : levels) {
+    const double columns =
+        static_cast<double>(level.cells.size() + level.squares.size());
+    CAPTURE(level.name);
+    CAPTURE(level_shift(level, plain) / columns);
+    CAPTURE(level_shift(level, held));
+
+    CHECK(std::fabs(level_shift(level, plain)) / columns > 0.01);
+    CHECK(std::fabs(level_shift(level, held)) < 1e-9);
+
+    smallest_walk =
+        std::min(smallest_walk, std::fabs(level_shift(level, plain)) / columns);
+    largest_held = std::max(largest_held, std::fabs(level_shift(level, held)));
+  }
+
+  MESSAGE("level hold: smallest plain walk "
+          << smallest_walk << " a column, largest held sum " << largest_held);
+
+  for (const tuner_groups::gauge_t& gauge : gauges) {
+    double sum = 0.0;
+    for (const size_t column : gauge.level) {
+      sum += held[column] - start[column];
+    }
+    CAPTURE(gauge.name);
+    CAPTURE(sum);
+    CHECK(std::fabs(sum) < 1e-9);
+  }
+
+  // The hold's own move, from the plain run's last vector: every level back
+  // at the start's sum, and no score moved on a row the clamp binds at neither
+  // end. A row counts only for the levels it reads, a cell of the level's row
+  // at a phase whose taper weights that half, so the zero below is not read
+  // over rows the move cannot reach.
+  std::vector<double> moved = plain;
+  tuner_groups::hold_levels(hold, start.data(), moved.data());
+
+  for (const level_sum_t& level : levels) {
+    CAPTURE(level.name);
+    CHECK(std::fabs(level_shift(level, moved)) < 1e-9);
+  }
+
+  const std::vector<tuner_trace::feature_t>& features =
+      tuner_trace::feature_table().features;
+  std::vector<uint8_t> read(levels.size(), 0);
+  size_t compared = 0;
+  double apart = 0.0;
+
+  for (size_t row = 0; row < data.size(); ++row) {
+    const double clear = LAZY_EVAL_MARGIN - 1.0;
+    if (std::fabs(stage_two(data, row, plain.data())) >= clear ||
+        std::fabs(stage_two(data, row, moved.data())) >= clear) {
+      continue;
+    }
+
+    compared++;
+    apart =
+        std::max(apart, std::fabs(tuner_trace::score(data, row, moved.data()) -
+                                  tuner_trace::score(data, row, plain.data())));
+
+    for (uint32_t j = data.offsets[row]; j < data.offsets[row + 1]; ++j) {
+      const tuner_trace::feature_t& f = features[data.entries[j].feature];
+
+      for (size_t l = 0; l < levels.size(); ++l) {
+        const bool weighted = levels[l].middlegame
+                                  ? data.phase[row] > 0
+                                  : data.phase[row] < GAME_PHASE_MAX;
+        const uint32_t column = levels[l].middlegame ? f.mg : f.eg;
+        if (weighted && column >= levels[l].cells.front() &&
+            column <= levels[l].cells.back()) {
+          read[l] = 1;
+        }
+      }
+    }
+  }
+
+  CAPTURE(compared);
+  CAPTURE(apart);
+  MESSAGE("level hold: " << compared << " of " << data.size()
+                         << " rows clear of the clamp at both ends, apart "
+                         << apart);
+
+  for (size_t l = 0; l < levels.size(); ++l) {
+    CAPTURE(levels[l].name);
+    CHECK(read[l] == 1);
+  }
+  CHECK(apart < 1e-9);
+
+  std::filesystem::remove(path);
+}
+
+
 // S100's planted-vector recovery, on the trace path and in the fast suite. The
 // labels are sigmoid(K * score) at a vector that differs from the shipped one
 // in one group -- feature_audit's `--plant` numbers, S100's less the two S134

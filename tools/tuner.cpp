@@ -52,6 +52,10 @@
 // --only and --freeze leave all of it free, so under --only psqt or --freeze
 // material only the two king sums are held and the tables carry what the
 // piece values cannot. tools/tuner_groups.hpp has the seven and the hold.
+// Since S126 `--hold-levels` holds S121's eight mobility levels too, each
+// row's cells less its table half's squares at the start's sum, by projection
+// and jointly with the gauges; without it a free set that frees both sides
+// of a level is refused.
 //
 // The agent runs this itself, without asking, and schedules a long fit for the
 // night when there is better work to do meanwhile. DEC-041, which supersedes
@@ -121,9 +125,9 @@ using tuner_target::sigmoid;
 // full-batch gradient: tools/tuner_trace.hpp since S262, read off the engine's
 // own trace (tools/tuner_model.hpp from S100, over the hand-written mirror in
 // tools/eval_model.hpp). The step, the optimiser and the gauge hold: in
-// tools/tuner_optimiser.hpp. Imported under their old names so the call sites
-// below are unchanged.
-using tuner_optimiser::descend;
+// tools/tuner_optimiser.hpp, the whole step fit_step() since S126. Imported
+// under their old names so the call sites below are unchanged.
+using tuner_optimiser::fit_step;
 using tuner_trace::dataset_t;
 using tuner_trace::error_range;
 using tuner_trace::gradient;
@@ -174,6 +178,8 @@ struct options_t
   std::string holdout;
   unsigned threads = default_threads();
   uint64_t seed = 1;
+  // S126: S121's eight mobility levels held by projection, `--hold-levels`.
+  bool hold_levels = false;
 };
 
 
@@ -228,6 +234,7 @@ void write_tables(const std::string& path,
                   double wdl_validation_error,
                   double start_wdl_validation_error,
                   size_t gauges_held,
+                  size_t levels_held,
                   const tuner_trace::load_report_t& trace,
                   const std::string& tie_line)
 {
@@ -306,6 +313,9 @@ void write_tables(const std::string& path,
       // from. The split between a piece's value and its tables is the gauge's,
       // not the data's, so a table emitted without it is not comparable.
       "// gauges     %zu of %zu held at the levels this started from\n"
+      // S126: which of S121's eight mobility levels --hold-levels kept at the
+      // sum this started from. 0 where the run froze a side of each.
+      "// levels     %zu of %zu mobility levels held by projection\n"
       // S121: which cells shared a parameter, so a table with equal or
       // proportional neighbours says why.
       "// tie        %s\n"
@@ -331,8 +341,9 @@ void write_tables(const std::string& path,
       tuner_optimiser::kind_name(opts.optimiser), opts.epochs, opts.report,
       opts.patience, opts.threads, split.c_str(), opts.only.c_str(),
       opts.freeze.empty() ? "(nothing)" : opts.freeze.c_str(), gauges_held,
-      tuner_groups::gauges().size(), tie_line.c_str(), opts.lambda,
-      static_cast<int>(LAZY_EVAL_MARGIN), wdl_line.c_str());
+      tuner_groups::gauges().size(), levels_held, tuner_groups::levels().size(),
+      tie_line.c_str(), opts.lambda, static_cast<int>(LAZY_EVAL_MARGIN),
+      wdl_line.c_str());
 
   const char* material_names[5] = {"PAWN", "KNIGHT", "BISHOP", "ROOK", "QUEEN"};
 
@@ -774,6 +785,11 @@ void usage()
       "                   or since S102 an outpost or space cell,\n"
       "                   `<outpost|space>_<half> ...`;\n"
       "                   both ends must be free\n"
+      "  --hold-levels    S126: hold S121's eight mobility levels, each row's\n"
+      "                   cells less its table half's squares, at the start's\n"
+      "                   sum by projection, where every cell and square of\n"
+      "                   one is free; without it a free set that frees both\n"
+      "                   sides of a level, --only all among them, is refused\n"
       "  --k VALUE        sigmoid scale; 0 fits it from the data, against\n"
       "                   the game result whatever --lambda says\n"
       "  --lambda F       fit against F * sigma(K * score) + (1 - F) *\n"
@@ -819,6 +835,12 @@ int main(int argc, char** argv)
     if (arg == "--help") {
       usage();
       return 0;
+    }
+
+    // S126: the one option that takes no value.
+    if (arg == "--hold-levels") {
+      opts.hold_levels = true;
+      continue;
     }
 
     if (i + 1 >= argc) {
@@ -981,10 +1003,17 @@ int main(int argc, char** argv)
   }
 
   // S121: a mask that frees both sides of a mobility level walks a direction
-  // no gauge holds -- S275's drift -- so it is refused until the level has a
-  // hold (tools/tuner_groups.hpp, mobility_levels_held()).
+  // no gauge holds -- S275's drift -- so it is refused unless --hold-levels
+  // holds the level (S126; tools/tuner_groups.hpp, held_levels() and
+  // mobility_levels_held()). Taken after the ties, which a level's hold has
+  // to keep, and at the shipped factors, at which an endgame level is null.
+  std::vector<double> shipped(PARAM_COUNT, 0.0);
+  tuner_layout::starting_params(shipped.data());
+  const std::vector<tuner_groups::level_t> levels_held =
+      opts.hold_levels ? tuner_groups::held_levels(mask, ties, shipped.data())
+                       : std::vector<tuner_groups::level_t>();
   std::string level_error;
-  if (!tuner_groups::mobility_levels_held(mask, &level_error)) {
+  if (!tuner_groups::mobility_levels_held(mask, &level_error, levels_held)) {
     fprintf(stderr, "--only %s --freeze %s: %s\n", opts.only.c_str(),
             opts.freeze.empty() ? "(nothing)" : opts.freeze.c_str(),
             level_error.c_str());
@@ -1187,6 +1216,20 @@ int main(int argc, char** argv)
   fprintf(stderr, "gauges held: %zu of %zu%s\n", held.size(),
           tuner_groups::gauges().size(), held_names.c_str());
 
+  // S126: the levels --hold-levels holds, jointly with the gauges whose
+  // squares they share (tools/tuner_groups.hpp, level_hold()).
+  const tuner_groups::level_hold_t level_hold =
+      tuner_groups::level_hold(levels_held, held);
+  std::string level_names;
+
+  for (const tuner_groups::level_t& level : levels_held) {
+    level_names += (level_names.empty() ? ": " : ", ") + level.name;
+  }
+
+  fprintf(stderr, "levels held by projection: %zu of %zu%s\n",
+          levels_held.size(), tuner_groups::levels().size(),
+          level_names.c_str());
+
   // Starting point is what the engine ships with, so a fit that finds nothing
   // reports the error of the hand-written constants rather than of noise.
   std::vector<double> params(PARAM_COUNT, 0.0);
@@ -1301,13 +1344,10 @@ int main(int argc, char** argv)
     gradient(data, params.data(), opts.k, index, 0, train_count, opts.threads,
              train_target, &grad);
 
-    tuner_groups::fold_ties(ties, &grad);
-    descend(grad, mask, start.data(), opts.lr, &optimiser, params.data());
-    tuner_groups::copy_ties(ties, params.data());
-    // S124's box, after the step and its ties (DEC-350 (5)): every scale
-    // factor back into [0, F] where the step carried it out; a tie there takes
-    // scale 1 (parse_ties()), so a copied value is its anchor's, boxed already.
-    tuner_groups::box_scales(params.data());
+    // The ties, the optimiser and the gauges, the levels and S124's box, in
+    // that order (tools/tuner_optimiser.hpp, fit_step(), since S126).
+    fit_step(&grad, mask, ties, level_hold, start.data(), opts.lr, &optimiser,
+             params.data());
 
     if (epoch % opts.report != 0) { continue; }
 
@@ -1380,7 +1420,7 @@ int main(int argc, char** argv)
 
   write_tables(opts.out, best.data(), opts, corpus, data.size(), split,
                final_train, best_validation, best_wdl, start_wdl, held.size(),
-               trace, tie_line);
+               levels_held.size(), trace, tie_line);
 
   if (!opts.vector.empty() && !write_vector(opts.vector, best.data(), opts)) {
     return 1;

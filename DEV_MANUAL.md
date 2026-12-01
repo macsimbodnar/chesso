@@ -6544,6 +6544,25 @@ before it were taken with the mirror's tool, at their own trees.
   identity` is the rule). At the seed the curve's two constant columns are zero
   and its 22 others duplicate a linear cell; at the shipped point they do neither,
   the 24 the rank gains.
+  **Since S126** a level whose every cell and square `--free` frees -- an endgame
+  one only with every `endgame_scale` factor frozen at F -- is counted held by the
+  tuner's projection (`--hold-levels`, under the tuner below), on a line of its own
+  (`held by the tuner's projection under --free ...`), and the span line names how
+  many (`, 8 mobility levels held by projection`; a report with none reads as
+  before). The report ends on one more line, the same question over the free set
+  alone: `the free set under --free LIST: <n> columns, rank modulo 2^61-1 <r>,
+  nullity <z>; <a> zero columns, <b> gauges the tuner holds and <c> mobility levels
+  its projection holds span <s> of it: ...`, the rank read on the Gram matrix
+  restricted to the free columns. Its nullity bounds the free set's from above,
+  the held vectors, exact and independent, from below, so `every null direction of
+  the free set is a dead column or one the tuner holds` when the two meet; S126's
+  refit reads it before its fit (`adocs/data/S126_audit_check.py` is the rule).
+  **At S126's phase 1, 1214 parameters, over S122's regenerated corpus with the
+  refit's free set (DEC-371 (2)): rank exactly 1166 of 1214, nullity 48, and the
+  free set 1094 of 1141, nullity 47** -- the 32 dead pawn columns, the 7 gauges and
+  the 8 levels held by projection, spanning all 47; the highest free column's R² the
+  fifth passer bucket's, 0.696 (97 s at a load of 2 to 6,
+  `adocs/data/S126_audit_free.txt`).
 - **occurrence** reports the share of rows where each column is non-zero, whole
   corpus and by phase band. Split by band because a column can be well covered
   overall and empty in the band whose weight it is: phase 0 has `mg_weight`
@@ -6914,10 +6933,65 @@ no gauge holds those eight directions, so `--only all`, the default, and any
 `--freeze` that leaves a piece's mobility row and its table half both free are
 refused before anything is loaded (`tools/tuner_groups.hpp`
 `mobility_levels_held`). Freeze one side -- `--only mobility`, `--only psqt`,
-`--freeze mobility` -- or give the levels a hold first, which is S126's to
-do. `tools/feature_audit --free GROUP` reads the identity report for a free
-set the same way: a level counts as held only where the group freezes one of
-its sides, and S121's screen audits with `--free mobility`.
+`--freeze mobility` -- or hold the levels with `--hold-levels`, below.
+`tools/feature_audit --free GROUP` reads the identity report for a free set
+the same way: a level counts as held where the group freezes one of its sides,
+or since S126 where the tuner's projection holds it, and S121's screen audits
+with `--free mobility`.
+
+**Since S126 `--hold-levels` holds them instead** (DEC-371 (3), (12)). The option
+takes no value. A level is held when the run frees every cell of its row and
+every square of its table half (`tools/tuner_groups.hpp` `held_levels`): its
+sum, the row's cells less the half's squares, is kept at the shipped sum. After
+every step and its ties the weights are put back onto the held sums, measured
+from the start vector and not from the step before, which removes the step's
+component along each level and carries no rounding from one step to the next
+(`hold_levels`). Where material and psqt are free as well, a level shares its
+squares with its piece's gauge and neither hold keeps the other's sum, so the
+levels and those four gauges are held jointly, the one solution of a small
+linear system built once a run (`level_hold`; the step file has the algebra):
+every gauge stays held, and every move is along a null direction, so no row the
+clamp does not bind sees the hold. On the rows it binds -- 9619 of S122's
+6307294 at margin 275 -- the level is what the data would have moved and the
+hold does not let it. Two more conditions, each refused with a message, flag or
+no flag: a tie on a held row takes scale 1 (S121's queen ties do), because the
+hold moves every cell of a row alike; and an endgame level is held only while
+every `endgame_scale` factor is frozen at F, because the factor scales E1, the
+material and the positional endgame sum, which holds the table's endgame
+squares and not the mobility row. A level free on both sides that cannot be
+held is refused as before. Without the option nothing changes: the hold of no
+level writes nothing, and `--only all` is refused with a message that names
+the option. The whole step is `tools/tuner_optimiser.hpp` `fit_step()` since
+S126 -- the ties' chain rule, `descend()`, the ties' values, the levels, S124's
+box, the order the loop always took -- and the run says what it held after the
+gauges' line, the header after the gauges' comment:
+
+```
+levels held by projection: 8 of 8: knight middlegame, knight endgame, bishop middlegame, bishop endgame, rook middlegame, rook endgame, queen middlegame, queen endgame
+// levels     8 of 8 mobility levels held by projection
+```
+
+`0 of 8` without the option. `test_tuner_groups` "the levels are held by
+projection only where all of one is free" holds the selection, the refusals and
+what one hold writes; `test_tuner_gradient` "the fit holds the eight mobility
+levels still under --hold-levels" runs `fit_step()` with and without the hold
+over the gauge fixture, the plain run walking every level by more than 0.01 a
+column, the held one keeping every level's and every gauge's sum within 1e-9,
+and the hold's own move leaving every score the clamp does not bind where it
+was. At its landing the smallest plain walk is 0.0253 a column, the largest held
+sum 4.83e-13, and the move parts the scores of the 92 of 136 rows clear of the
+clamp by at most 3.41e-13 (`-s` prints all three; the S126 step file).
+`adocs/data/S126_phase1_plants.sh` shows both red on the plants the two
+should catch, the hold's call removed among them. S126's refit form, with the
+tie list DEC-371 (13) has it -- S121's shipped ties and any its rule names on the
+corpus, written before the fit -- still to be given as `--tie`:
+
+```bash
+build/tools/tuner --data .tuning/s122/prepared/corpus.tsv \
+    --holdout .tuning/s122/prepared/pool.tsv.qs.validation --only all \
+    --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders \
+    --hold-levels --threads 12 ...
+```
 
 **Since S135 `--only` and `--freeze` also take a piece placement term**:
 `piece_placement.bishop_pair`, `.rook_open`, `.rook_half_open`, `.bad_bishop`

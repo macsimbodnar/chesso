@@ -17,13 +17,15 @@
 // body.
 //
 // Since S275 it also holds the seven gauges, the null directions a fit keeps
-// still, because whether one is held depends on the same mask.
+// still, because whether one is held depends on the same mask; since S126 the
+// eight mobility levels' hold beside them, for the same reason.
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <string>
+#include <utility>
 #include <vector>
 #include "tuner_layout.hpp"
 
@@ -1010,47 +1012,310 @@ inline void copy_ties(const std::vector<tie_t>& ties, double* params)
 // S121's eight mobility levels, the null directions of a table whose every
 // piece adds one cell: per piece type and half, c on every cell of the row and
 // -c on every square of the piece's table half moves no row the clamp does
-// not bind (tools/feature_audit lists them). No gauge holds them -- a hold
-// would move the clamped rows -- so a free mask that frees both sides of one
-// is a fit that walks it for nothing but the clamped rows, S275's drift in
-// another form. False, with `error` naming the first, for such a mask; true
-// when every level has a frozen side, which is every `--only mobility` and
-// `--only psqt` fit. A fit that frees both (S126's joint refit) must first
-// give the levels a hold of their own.
-inline bool mobility_levels_held(const std::vector<uint8_t>& mask,
-                                 std::string* error)
+// not bind (tools/feature_audit lists them). No gauge holds them: a gauge
+// keeps the table's sum and would move the clamped rows by whatever that sum
+// drifted. A mask that frees both sides of one is a fit that walks it for
+// nothing but the clamped rows, S275's drift in another form, unless
+// `tuner --hold-levels` holds it by projection (S126, below).
+struct level_t
+{
+  std::string name;             // "knight middlegame", as the refusal says it
+  size_t type = 0;              // 1 knight to 4 queen: its table and gauge
+  bool endgame = false;         // the half
+  std::vector<size_t> cells;    // the row's cells, +1 along the level
+  std::vector<size_t> squares;  // the table half's squares, -1 along it
+};
+
+
+// The eight, piece by piece, the middlegame half first.
+inline std::vector<level_t> levels()
 {
   static const char* const pieces[4] = {"knight", "bishop", "rook", "queen"};
+  std::vector<level_t> out;
 
   for (int type = 0; type < 4; ++type) {
     for (int half = 0; half < 2; ++half) {
+      level_t level;
+      level.name = std::string(pieces[type]) +
+                   ((half == 0) ? " middlegame" : " endgame");
+      level.type = static_cast<size_t>(type + 1);
+      level.endgame = (half == 1);
+
       const size_t cells = ((half == 0) ? tuner_layout::MOB_MG_BASE
                                         : tuner_layout::MOB_EG_BASE) +
                            static_cast<size_t>(MOBILITY_OFFSET[type]);
-      const size_t table = ((half == 0) ? MG_BASE : EG_BASE) +
-                           static_cast<size_t>(type + 1) * 64;
-
-      bool cells_free = false;
       for (int c = 0; c < MOBILITY_WIDTH[type]; ++c) {
-        cells_free = cells_free || mask[cells + static_cast<size_t>(c)] != 0;
+        level.cells.push_back(cells + static_cast<size_t>(c));
       }
 
-      bool table_free = false;
+      const size_t table = ((half == 0) ? MG_BASE : EG_BASE) + level.type * 64;
       for (size_t square = 0; square < 64; ++square) {
-        table_free = table_free || mask[table + square] != 0;
+        level.squares.push_back(table + square);
       }
 
-      if (cells_free && table_free) {
-        *error = std::string("the free set walks the mobility level of the ") +
-                 pieces[type] + ((half == 0) ? " middlegame" : " endgame") +
-                 " half: its row's cells and its piece-square table are both "
-                 "free and no gauge holds the level; freeze one side";
-        return false;
-      }
+      out.push_back(level);
+    }
+  }
+
+  return out;
+}
+
+
+// The levels `--hold-levels` holds: those whose every square the mask frees
+// and every cell it frees or ties at scale 1 to a free anchor, and an endgame
+// level only while every S124 factor is frozen at F in `start`.
+// tools/tuner.cpp takes a tied cell out of the mask, so the tie list is what
+// says the cell still moves. The hold moves every cell of a row by one amount,
+// which keeps a tie of scale 1 and breaks any other, and a hold over part of
+// a level would write a column --only or --freeze promised to leave
+// bit-identical. The factor scales E1, the material and the positional
+// endgame sum, which holds a table's endgame squares and not its mobility
+// row, so off F a move along an endgame level moves every row whose E1 picks
+// that factor: there is no null direction left to hold. DEC-371 (2) freezes
+// the thirteen at F.
+inline std::vector<level_t> held_levels(const std::vector<uint8_t>& mask,
+                                        const std::vector<tie_t>& ties,
+                                        const double* start)
+{
+  std::vector<uint8_t> follows(PARAM_COUNT, 0);
+  for (const tie_t& tie : ties) {
+    if (tie.scale == 1.0 && mask[tie.anchor] != 0) { follows[tie.tied] = 1; }
+  }
+
+  bool factors_at_one = true;
+  for (size_t c = 0; c < tuner_layout::ENDGAME_SCALE_COUNT; ++c) {
+    const size_t column = tuner_layout::EGS_BASE + c;
+    factors_at_one = factors_at_one && mask[column] == 0 &&
+                     start[column] == static_cast<double>(ENDGAME_SCALE_ONE);
+  }
+
+  std::vector<level_t> out;
+
+  for (const level_t& level : levels()) {
+    if (level.endgame && !factors_at_one) { continue; }
+
+    bool free = true;
+    for (const size_t cell : level.cells) {
+      free = free && (mask[cell] != 0 || follows[cell] != 0);
+    }
+    for (const size_t square : level.squares) {
+      free = free && mask[square] != 0;
+    }
+
+    if (free) { out.push_back(level); }
+  }
+
+  return out;
+}
+
+
+// False, with `error` naming the first, for a mask that frees both sides of a
+// level `held` does not hold; true when every level has a frozen side or is
+// held. Without --hold-levels `held` is empty: every `--only mobility` and
+// `--only psqt` fit passes and `--only all` is refused, as since S121.
+inline bool mobility_levels_held(const std::vector<uint8_t>& mask,
+                                 std::string* error,
+                                 const std::vector<level_t>& held = {})
+{
+  for (const level_t& level : levels()) {
+    bool cells_free = false;
+    for (const size_t cell : level.cells) {
+      cells_free = cells_free || mask[cell] != 0;
+    }
+
+    bool table_free = false;
+    for (const size_t square : level.squares) {
+      table_free = table_free || mask[square] != 0;
+    }
+
+    bool is_held = false;
+    for (const level_t& h : held) {
+      is_held = is_held || h.name == level.name;
+    }
+
+    if (cells_free && table_free && !is_held) {
+      *error = "the free set walks the mobility level of the " + level.name +
+               " half: its row's cells and its piece-square table are both "
+               "free and nothing holds the level; freeze one side, or hold it "
+               "with --hold-levels, which needs every cell and square of the "
+               "level free, every tie on its row at scale 1 and, for an "
+               "endgame level, every endgame_scale factor frozen at F";
+      return false;
     }
   }
 
   return true;
+}
+
+
+// S126: the levels held by projection, `tuner --hold-levels` (DEC-371 (3)).
+//
+// A level's sum is its row's cells less its table half's squares: d . p, with
+// d +1 on every cell and -1 on every square. After every step the hold puts
+// each held level's sum back at the start's by moving along d alone, which
+// removes the step's component along d: d . (p - start) is that component
+// times |d|^2, and the vector before the step had it at zero. It is measured
+// from `start`, not from the vector before the step, so no rounding carries
+// from one step to the next and a sum is off the start's by one hold's
+// rounding however many steps ran.
+//
+// A held level shares its table half with its piece's gauge, so neither hold
+// alone keeps the other: the gauge's move takes c off every square and puts
+// 64 c onto the level's sum, and the level's move puts its squares' shift
+// into the gauge's sum. A run holding both holds them jointly: the sums kept
+// are the levels' and those gauges', the moves are along the levels and those
+// gauges, and the amounts are the one solution of M a = r, r each sum's drift
+// from the start and M[i][j] the i-th sum of the j-th move. Every move is
+// along a null direction -- an endgame level's only at F, which held_levels()
+// requires -- so no row the clamp does not bind sees the hold, and each
+// gauge's table sum stays where hold_gauges() put it. Per piece M is the
+// 3 x 3 block {{W + 64, 0, 64}, {0, W + 64, 64}, {-64, -64, -128}} for a row W
+// wide, determinant -128 W (W + 64), never zero; 2 x 2 or 1 x 1 where its gauge
+// or a half is not held.
+struct kept_t
+{
+  std::vector<std::pair<size_t, double>> sum;    // the sum kept at the start's
+  std::vector<std::pair<size_t, double>> along;  // the direction keeping it
+};
+
+struct level_hold_t
+{
+  std::vector<level_t> levels;  // the levels held, for the run's report
+  std::vector<kept_t> kept;
+  std::vector<double> inverse;  // M's inverse, kept.size() squared, by row
+};
+
+
+// Built once a run from its held levels and its held gauges; a gauge joins
+// only where it shares a square with a held level. With no level held it is
+// empty and hold_levels() writes nothing.
+inline level_hold_t level_hold(const std::vector<level_t>& held,
+                               const std::vector<gauge_t>& gauges)
+{
+  level_hold_t hold;
+  hold.levels = held;
+
+  std::vector<uint8_t> level_square(PARAM_COUNT, 0);
+
+  for (const level_t& level : held) {
+    kept_t kept;
+    for (const size_t cell : level.cells) {
+      kept.sum.push_back({cell, 1.0});
+    }
+    for (const size_t square : level.squares) {
+      kept.sum.push_back({square, -1.0});
+      level_square[square] = 1;
+    }
+    kept.along = kept.sum;
+    hold.kept.push_back(kept);
+  }
+
+  for (const gauge_t& gauge : gauges) {
+    bool shared = false;
+    for (const size_t column : gauge.level) {
+      shared = shared || level_square[column] != 0;
+    }
+    if (!shared) { continue; }
+
+    // The gauge's own move, as hold_gauges() makes it.
+    kept_t kept;
+    for (const size_t column : gauge.level) {
+      kept.sum.push_back({column, 1.0});
+      kept.along.push_back({column, -1.0});
+    }
+    if (gauge.absorb < PARAM_COUNT) {
+      kept.along.push_back({gauge.absorb, 1.0});
+    }
+    hold.kept.push_back(kept);
+  }
+
+  const size_t n = hold.kept.size();
+  std::vector<double> m(n * n, 0.0);
+  std::vector<double> column(PARAM_COUNT, 0.0);
+
+  for (size_t j = 0; j < n; ++j) {
+    for (const auto& [c, a] : hold.kept[j].along) {
+      column[c] = a;
+    }
+    for (size_t i = 0; i < n; ++i) {
+      double s = 0.0;
+      for (const auto& [c, a] : hold.kept[i].sum) {
+        s += a * column[c];
+      }
+      m[i * n + j] = s;
+    }
+    for (const auto& [c, a] : hold.kept[j].along) {
+      column[c] = 0.0;
+    }
+  }
+
+  // Gauss-Jordan with partial pivoting, the identity beside M.
+  hold.inverse.assign(n * n, 0.0);
+  for (size_t i = 0; i < n; ++i) {
+    hold.inverse[i * n + i] = 1.0;
+  }
+
+  for (size_t col = 0; col < n; ++col) {
+    size_t pivot = col;
+    for (size_t r = col + 1; r < n; ++r) {
+      if (std::fabs(m[r * n + col]) > std::fabs(m[pivot * n + col])) {
+        pivot = r;
+      }
+    }
+
+    for (size_t k = 0; k < n; ++k) {
+      std::swap(m[pivot * n + k], m[col * n + k]);
+      std::swap(hold.inverse[pivot * n + k], hold.inverse[col * n + k]);
+    }
+
+    const double p = m[col * n + col];
+    for (size_t k = 0; k < n; ++k) {
+      m[col * n + k] /= p;
+      hold.inverse[col * n + k] /= p;
+    }
+
+    for (size_t r = 0; r < n; ++r) {
+      const double f = m[r * n + col];
+      if (r == col || f == 0.0) { continue; }
+
+      for (size_t k = 0; k < n; ++k) {
+        m[r * n + k] -= f * m[col * n + k];
+        hold.inverse[r * n + k] -= f * hold.inverse[col * n + k];
+      }
+    }
+  }
+
+  return hold;
+}
+
+
+// Puts every kept sum back where `start` had it. tools/tuner.cpp calls it
+// after each step and its ties (tuner_optimiser::fit_step()), so no vector a
+// fit reports or emits has walked a held level.
+inline void hold_levels(const level_hold_t& hold,
+                        const double* start,
+                        double* params)
+{
+  const size_t n = hold.kept.size();
+  if (n == 0) { return; }
+
+  std::vector<double> drift(n, 0.0);
+  for (size_t i = 0; i < n; ++i) {
+    for (const auto& [c, a] : hold.kept[i].sum) {
+      drift[i] += a * (params[c] - start[c]);
+    }
+  }
+
+  for (size_t j = 0; j < n; ++j) {
+    double amount = 0.0;
+    for (size_t i = 0; i < n; ++i) {
+      amount += hold.inverse[j * n + i] * drift[i];
+    }
+
+    for (const auto& [c, a] : hold.kept[j].along) {
+      params[c] -= amount * a;
+    }
+  }
 }
 
 }  // namespace tuner_groups

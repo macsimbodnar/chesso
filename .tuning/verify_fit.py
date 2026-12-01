@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every one of the 1171 fitted numbers reached the engine's sources.
+"""Check that every one of the 1214 fitted numbers reached the engine's sources.
 
 Re-extracts the weights from src/eval_tables.hpp and src/evaluation.cpp after the
 paste and compares them, one by one, against the emitted header. A half-applied
@@ -55,6 +55,13 @@ three wide, and endgame_scale, thirteen cells of one half each. S124's phase 2b
 found the list at 1171, so a paste of the family would have been checked on the
 other 1171 alone. A fit emitted by a tuner built before S124 lacks them and is
 refused, which is right.
+
+1214 since S102, whose outposts and space are twenty-four more: outpost_mg and
+outpost_eg nine wide, space_mg and space_eg three (src/evaluation.hpp,
+OUTPOST_FEATURE_COUNT and SPACE_FEATURE_COUNT). S126's research pass found the
+list at 1190 since c41996f, so a paste would have been checked on the other
+1190 alone, the class S083 and S124 each found. A fit emitted by a tuner built
+before S102 lacks them and is refused, which is right.
 """
 import re
 import sys
@@ -93,7 +100,7 @@ def arguments(flags):
 
 
 EMITTED, ROOT, _ = arguments(set())
-TOTAL = 1190
+TOTAL = 1214
 
 WIDTHS = [
     ("PAWN", 1),
@@ -172,6 +179,10 @@ WIDTHS = [
     ("mopup_mg", 3),
     ("mopup_eg", 3),
     ("endgame_scale", 13),
+    ("outpost_mg", 9),
+    ("outpost_eg", 9),
+    ("space_mg", 3),
+    ("space_eg", 3),
 ]
 
 

@@ -1,0 +1,19 @@
+test_tuner_gradient plant 0: green, as the table says; [doctest] test cases: 1 | 1 passed | 0 failed | 22 skipped [doctest] assertions: 180 | 180 passed | 0 failed |
+test_tuner_gradient plant 1: red, as the table says; [doctest] test cases: 1 | 0 passed | 1 failed | 22 skipped [doctest] assertions: 180 | 172 passed | 8 failed |
+    first: /home/max/ws/chesso-s126/.tuning/s126/plants/src_tree/tests/test_tuner_gradient.cpp:2035: ERROR: CHECK( std::fabs(level_shift(level, held)) < 1e-9 ) is NOT correct!
+test_tuner_gradient plant 2: red, as the table says; [doctest] test cases: 1 | 0 passed | 1 failed | 22 skipped [doctest] assertions: 180 | 179 passed | 1 failed |
+    first: /home/max/ws/chesso-s126/.tuning/s126/plants/src_tree/tests/test_tuner_gradient.cpp:2112: ERROR: CHECK( apart < 1e-9 ) is NOT correct!
+test_tuner_gradient plant 3: red, as the table says; [doctest] test cases: 1 | 0 passed | 1 failed | 22 skipped [doctest] assertions: 180 | 176 passed | 4 failed |
+    first: /home/max/ws/chesso-s126/.tuning/s126/plants/src_tree/tests/test_tuner_gradient.cpp:2052: ERROR: CHECK( std::fabs(sum) < 1e-9 ) is NOT correct!
+test_tuner_gradient plant 4: green, as the table says; [doctest] test cases: 1 | 1 passed | 0 failed | 22 skipped [doctest] assertions: 180 | 180 passed | 0 failed |
+test_tuner_gradient plant 5: green, as the table says; [doctest] test cases: 1 | 1 passed | 0 failed | 22 skipped [doctest] assertions: 180 | 180 passed | 0 failed |
+test_tuner_groups plant 0: green, as the table says; [doctest] test cases: 1 | 1 passed | 0 failed | 21 skipped [doctest] assertions: 198 | 198 passed | 0 failed |
+test_tuner_groups plant 1: green, as the table says; [doctest] test cases: 1 | 1 passed | 0 failed | 21 skipped [doctest] assertions: 198 | 198 passed | 0 failed |
+test_tuner_groups plant 2: red, as the table says; [doctest] test cases: 1 | 0 passed | 1 failed | 21 skipped [doctest] assertions: 198 | 166 passed | 32 failed |
+    first: /home/max/ws/chesso-s126/.tuning/s126/plants/src_tree/tests/test_tuner_groups.cpp:1663: ERROR: CHECK( std::fabs(cell_move + square_move + define_move) < 1e-12 ) is NOT correct!
+test_tuner_groups plant 3: red, as the table says; [doctest] test cases: 1 | 0 passed | 1 failed | 21 skipped [doctest] assertions: 36 | 35 passed | 1 failed |
+    first: /home/max/ws/chesso-s126/.tuning/s126/plants/src_tree/tests/test_tuner_groups.cpp:1573: FATAL ERROR: REQUIRE( hold.kept.size() == run.kept ) is NOT correct!
+test_tuner_groups plant 4: red, as the table says; [doctest] test cases: 1 | 0 passed | 1 failed | 21 skipped [doctest] assertions: 198 | 195 passed | 3 failed |
+    first: /home/max/ws/chesso-s126/.tuning/s126/plants/src_tree/tests/test_tuner_groups.cpp:1541: ERROR: CHECK( halves_held.size() == 7 ) is NOT correct!
+test_tuner_groups plant 5: red, as the table says; [doctest] test cases: 1 | 0 passed | 1 failed | 21 skipped [doctest] assertions: 202 | 194 passed | 8 failed |
+    first: /home/max/ws/chesso-s126/.tuning/s126/plants/src_tree/tests/test_tuner_groups.cpp:1479: ERROR: CHECK( all_held.size() == 4 ) is NOT correct!
