@@ -25,55 +25,76 @@ the anchor spread and the second control are reported beside it and qualify
 the claim; they do not move the bar. A shortfall at any point leads to more
 hand-crafted work, never to the network early (DEC-179).
 
-## Where chesso stands, 2026-10-08
+## Where chesso stands, 2026-12-01
 
-**Read on 2026-12-01 by S267, and this section is S346's to rewrite from it.** The drift point read +334.88 +/- 18.89 against `1680439` where the gate needs 232, and the anchor mean R read 3043.1 with h 29.8 over six anchors at 10+0.2 (DEC-370): a reading and not the claim, which stays S152's (DEC-366, `adocs/data/S267_gauntlet_reading.txt`). DEC-366 (3)'s outcome (a) is applied by DEC-372.
+**Re-derived on 2026-12-01 by S346 from S267's reading and from the ledger at 67 rows, the last S124's F1
+(`012e2f1`).** The 2026-10-08 text this replaces is in `git`.
 
-**Stale since 2026-11-01, and read again by DEC-360.** The drift point of 2026-11-01 read +293.62 +/- 17.15
-against `1680439`, before S101 (+33.87) and S122 (+19.44) landed and S124's family read H0; the gate needs 232.
-The bullets below are the position of 2026-10-08 and wait on S267's reading to be rewritten.
+**S267 read the engine on 2026-12-01, and it is a reading, not the claim.** Three runs on `81db9a3` (bench 4707943),
+recorded in `adocs/plan_done/S267_evaluation_block_checkpoint.md`, "The reading, 2026-12-01". The claim stays S152's,
+at the standing control with the second control beside it (DEC-258 (1), DEC-366, DEC-369 (6)); nothing here says
+the mark is met or claimed.
 
-- **About 2766** on the list (S240, 2026-09-27, build `1680439`, five
-  anchors, spread 94.1; `adocs/data/rating_2026-09-27_S240_ccrl_blitz.md`).
-  234 short. Leorik 2.4, the top anchor at 2830, still scores above chesso,
-  so the reference set barely brackets it.
-- **Since that build**, four H1s: S113 ProbCut +7.70, S131 quiet queen
-  promotions in quiescence +17.84, S115 the fail-low pull +4.24, S116
-  razoring at depth one +8.36 -- point estimates, which early stopping biases
-  upward (DEC-063). Speed: S020 +1.63 %, S117 +3.47 %. S055 read H0 and was
-  reverted; S120's cache was retired (DEC-257).
-- **The search block is complete, and its refinements are nearly harvested.**
-  Of the 23 verdicts from S231 to S055, 14 were H0 or no verdict.
-- **The evaluation is the thin part**: mobility linear in raw counts, king
-  safety linear in nine counts, the two clamped together at +/-184, five terms
-  held at zero weight, and no threats, outposts, space or endgame scaling.
+- **The drift point**, against `1680439`, the build S240 rated, at the harness's 8+0.08, Hash 16, 2000 games:
+  **Elo +334.88 +/- 18.89**, nElo 472.45 +/- 15.23, where the gate needed 232 (`adocs/data/S267_drift.log`; the
+  third row of `adocs/data/S267_drift.tsv`, +41.26 over 2026-11-01's +293.62, with S101 and S122 landed between).
+- **The 32+0.32 run on the same pair**, Hash 64, 2000 games, an estimate and never a verdict: Elo +342.04 +/- 18.69,
+  **nElo 498.45 +/- 15.23, 1.055 +/- 0.047 of the 8+0.08 nElo** (`adocs/data/S267_ltc.log`; the ratio is S267's
+  record's, by the delta method).
+- **The gauntlet at 10+0.2**, Hash 128, on S264's anchors, read over **six** of them: **R 3043.08, h 29.78**
+  (t(0.975, 5) s / sqrt(6), DEC-369 (1) as DEC-370 (2) applies it), spread 71.1
+  (`adocs/data/S267_gauntlet_reading.txt`, which `adocs/specs.md`'s "Measured strength, 2026-12-01" quotes).
+  `rating.sh` voided the run on Stash v21.0's time forfeits, 10 of its 668 games (1.50 %; every other engine 0), and
+  DEC-370 (2), fixed before that run's first game, removed Stash v21.0's 668 games and solved the other six by hand.
+  The night's first gauntlet was void on the same anchor, 9 of 668, and is read nowhere. **No seven-anchor mean
+  exists.** Per anchor -- list rating, chesso's score, solve: Blunder 7.1.0 2388, 97.9 %, 3062.5; Leorik 2.1 2567,
+  92.8 %, 3016.1; Blunder 8.5.5 2662, 90.2 %, 3051.6; Leorik 2.4 2829, 79.9 %, 3071.0; Weiss 1.1 2987, 59.9 %, 3057.4;
+  Stash v30.0 3153, 29.5 %, 2999.9. **DEC-366 (2)'s two qualifiers, beside R and moving nothing**: the fitted line of
+  solve against list rating reads **3034.4 +/- 45.4 at 3000**, and the mean over the three anchors within 200 of the
+  mark, Leorik 2.4, Weiss 1.1 and Stash v30.0, reads **3042.77** (the same file).
 
-## What the gap needs: arithmetic, not a forecast
+**Against S240, the engine's last list reading before it**: about 2766 on 2026-09-27, the five-anchor mean for
+`1680439` (2765.7, spread 94.1; `adocs/data/rating_2026-09-27_S240_ccrl_blitz.md`). **The two are different anchor
+sets** -- S240's five held Stash v21.0 and neither Weiss 1.1 nor Stash v30.0 -- so 3043.08 less 2765.7 is not a gain
+read on one scale. On the four anchors both runs solved, Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5 and Leorik 2.4,
+the solves' mean moved from 2763.9 to 3050.3, **+286.4**: arithmetic on the two files' per-anchor lines, not a
+rating, with each run's `ordo` fit taken over a different pool and the lists read two months apart (they differ by
+at most 1 on these four).
 
-DEC-019: published figures decide what to try, never what to conclude. The
-table below ranks the risk; it predicts nothing. Its two ratios are the only
-transfers on record. **Published to self-play: 0.54** -- the kept search
-verdicts measured +188 against +345 published (0.52 counting S114's and S188's
-zeros; S183's per-step figures). **Self-play to list: 0.83** -- S240 measured
-+207 on the list where the kept point estimates summed to about +250.
+**The ledger since `1680439`: 35 verdicts**, the rows from S238 on and S055's in `adocs/data/ledger_seed.tsv`
+(`python3 tools/ledger.py`). Each figure is a verdict's point estimate in Elo, which early stopping biases upward
+(DEC-063); the drift point, a fixed match, carries no stopping bias (S267's "The threshold").
 
-| piece | self-play | list |
-|---|---|---|
-| banked since `1680439`: S113, S131, S115, S116 | +38 | +32 |
-| the evaluation block's sourced figures, +91.7 verified to +113.1 raw (`adocs/data/S183_elo_inputs.md`) | +48 to +61 | +40 to +51 |
-| new scope with a figure: S099 +11.35, S265 +4.9 to +7.22, pins +6.15, S023 0 to +4.6, endgame cases about +10 | +17 to +21 | +14 to +17 |
-| after the gate: refits measured +21.10 (S065) and +26.68 (S076), a lane +21.02 (S085), speed | about +50 | about +41 |
-| **total** | **+153 to +170** | **+127 to +141** |
+- **Thirteen H1s landed a gain at the harness, +369.76 summed.** The search: S113 ProbCut +7.70, S131 quiet queen
+  promotions in quiescence +17.84, S115 the fail-low pull +4.24, S116 razoring at depth one +8.36, S119 the cluster
+  table +5.24, S261 the search block's fitted vector +59.78. The evaluation: S083's refit +116.07, and six families,
+  +150.53 between them -- S135 piece placement +5.88, S121 mobility +19.26, S123 passed pawns +49.19, S125 pawn
+  structure +22.89, S101 threats +33.87, S122 king safety +19.44.
+- **Five more H1s, on other terms.** S099's pawn correction read H0 at 8+0.08 (-3.47) and relanded on S283's H1 at
+  32+0.32, +8.51 at `{0, 10}`; S292 +0.35, S293 +2.85 and S296 +0.96 are non-regression guards at `{-5, 0}`, whose H1
+  says no loss of 5 nElo and claims no gain; S272's +75.91 measured S271's table for a client that sends the board
+  as a bare FEN, not the harness.
+- **Fourteen read H0, each candidate reverted or never landed:** S238, S055, S022 v1 (the exchange gate stays),
+  S114 v1, S099 at 8+0.08, S023 v1, S039 (the lazy shortcut and the clamp stay), S110, S111, S289, S136, and S124's
+  three -- the endgame family, mop-up alone, F1's cells alone. **Three ran to the cap with no verdict and are read
+  as zero:** S112, S022 v2 and S114 v2.
+- Behaviour-neutral steps landed beside them with a timing and no match (S020, S117, S268, S269, S273, S118); the
+  drift point holds them with everything else, and no ledger row does.
 
-**On the record's own ratios the plan lands near 2900, about 100 short.** What
-could close the rest: the terms with no published figure (threat extras,
-complexity, trapped pieces, king defenders, the king-relative tables); an
-evaluation that transfers better than search did -- the Stash figures behind
-S121, S123 and S125 were measured at 8+0.08 and 10+0.1 by an engine near this
-band; and the reserve. The opposite risk is on record too: three published
-figures measured 0, 0 and slower here. **S267 exists because of this table**:
-a drift match before the refit says whether the plan is on course, and a
-shortfall stops the order for the owner to re-plan.
+**DEC-366 (3)'s outcome fell as (a)**, by S267's "The outcome, arithmetic only": G 334.88 >= 232, so the order
+continued, and R 3043.08 >= 3000. DEC-372 applied it: S102's screen, S266 and S133 left the order for the reserve,
+each returning only by a decision (DEC-372 (1)); the machine's order became S126's refit, then S152's claim on the
+refit engine at both controls, then S127 while the network is parked (DEC-372 (3)); and three choices are the
+owner's, with nothing done on them until ruled -- the phase transition, when S029 un-parks, and the trainer with
+its dependency (DEC-372 (2)). Whether Stash v21.0 stays an anchor is asked as well, and DEC-370's rule holds for any
+gauntlet until it is ruled (DEC-372 (6)).
+
+**The 2026-10-08 forecast table, "What the gap needs: arithmetic, not a forecast", is retired by DEC-375**, which
+records what this reading made of it; the next number is S152's measurement.
+
+**What is open** is the Open list at the foot of this file: on the machine S126 (DEC-371), S152 and S127; beside them
+the documents and the fillers; S345, on whose reading S129, S032 and S030 are kept, retired or replaced; the
+reserve and the parked entries under "Reserve and parked". What each costs is "What this costs".
 
 ## How this plan was made
 
@@ -88,7 +109,7 @@ file as it stood before the rewrite: `git show a43ef3e:adocs/plan.md`.
 On 2026-10-07 the coordinator wrote a plan from scratch without reading this
 one -- a proposal, its research report and 29 step files -- and compared the
 two; Codex corrected the comparison at the owner's request. On 2026-10-08 an
-adversarial review of that comparison found the gaps the table above shows,
+adversarial review of that comparison found the gaps DEC-258's context lists,
 and the owner answered twelve questions: DEC-258 to DEC-261. The proposal and
 the comparison are in history at `a43ef3e`; what was taken from them lives in
 S261 to S267 and in the dated sections of the amended step files.
@@ -226,29 +247,53 @@ quiescence checks stay refused (DEC-087).
 On the workstation, at the 2110 games an hour DEC-190 measured on
 `noob_3moves.epd`.
 
-| part | verdicts | other machine work |
-|---|---|---|
-| A, search | S119, S261's verification, S099, S023: 4; conditional S110, S111, two correction consumers, S025, S265: up to 6 | S261's lane, about 9 h; two boundary readings, about 4 h 40 m each |
-| B, foundations | S039, S083: 2 | S082's and S083's generation, two to three nights; S264's smoke matches |
-| C, evaluation | eleven families; S118 0, its timing the verdict (DEC-332); bisections on H0 | |
-| gate | none | a drift point, about 1 h, and a 32+0.32 reading, about 3 h 40 m; S267 ran them in 52 m and 3 h 29 m with two 10+0.2 gauntlets of 3 h 12 m, one void: 10 h 45 m of runs, 2026-12-01 02:52 to 13:44 (S347's section (4)) |
-| D, close | S126, S127's verification: 2; S129 0 to 1 | S127's lane, about 9 h; S032 and S030 timings; S152's two gauntlets with the larger manifest, 3.2 h at 10+0.2 as S267 measured it and 6.9 to 28.4 h at the second control (S152's estimate) |
+**Re-derived on 2026-12-01 by S346 for the entries open after S267, from the ledger at 67 rows, the last S124's F1
+(`012e2f1`).** A verdict is priced at the class means `python3 tools/ledger.py` prints in its figures paragraph
+below -- fast class 1 h 39 m, slow class 8 h 23 m, all 67 rows 5 h 46 m -- unless its row names another source; a
+figure no script or ledger row re-derives is marked an estimate. Only the open entries are priced: the done steps
+are in the ledger and in `git`.
 
-**19 verdicts on the main path, up to 27 with the conditional ones**, before
-bisections. At the ledger's slow-class mean -- where single-digit effects run
--- that is 168 to 239 hours; the flat mean gives 120 to 171 as the floor. With
-about 80 hours of lanes, datagen, readings and gauntlets: **roughly 250 to 320
-machine-hours.** An estimate from the ledger,
-re-derived as verdicts land, never a schedule. Until 2026-12-01 this paragraph read "14 to 18 days at 18
-hours a day"; the record does not show that rate. The same hours are 42 to 54 calendar days at the 5.90
-hours of runs a day the workstation gave from 2026-10-08 to 11-13, and 62 to 79 at the 4.05 it gave from
-2026-10-08 to 11-30 with the dark stretch (`adocs/data/S347_machine_hours.txt`, its windows section; S347).
+| entry | verdicts | other machine work | hours, low / middle / high | priced from |
+|---|---|---|---|---|
+| S126, the refit | one `{0, 5}` SPRT (DEC-371 (10)); before it, up to three guard verdicts if a mate-safety property goes red, as S083's paste needed (DEC-371 (9), DEC-305's form); after an H0, one SPRT at 32+0.32 only if the estimate there clears zero | HEAD's 12000 games, 1.7 h; the fit, 1.0 / 3.5 / 31 h; the goldens, `gate_extra`, the Debug self-play and the cost, 2.5 / 3 / 11 h; an A/A if the harness moved; the 32+0.32 estimate on H0, 3.75 h | **7.4 / 21 / 89** | DEC-371, as S126's section 7 tables it and DEC-374 (5) rules; that section marks which inputs are measured and which inferred. Its SPRT, 1.9 / 12.1 / 19.9 h, is DEC-143's formula, not the class means. Its worst case holds S083's record, the ledger's rows: S083's own SPRT 0 h 16 m, after S289 4 h 3 m (H0), S292 11 h 7 m and S293 5 h 7 m, the 20 h 17 m of guard verdicts its paste needed (DEC-305). The 32+0.32 SPRT is not in it: 8 h 48 m on S283's row |
+| S152, the claim | none: two gauntlets | S152's two gauntlets with the larger manifest, 3.2 h at 10+0.2 as S267 measured it and 6.9 to 28.4 h at the second control (S152's estimate) | **10.1 / 13.6 / 31.6** | S347's section (4): 10+0.2 at the 3 h 10 m 55 s `adocs/data/S267_gauntlet_report.txt` prints as its total time; the second control is unchosen, so S152's "Cost with S264's manifest", unmeasured -- 20+0.4 6.9 h, 30+0.6 10.4 h, 120+1 28.4 h |
+| S127, the last lane | two (DEC-368): a `{0, 5}` SPRT at the harness and one at 32+0.32 | the lane, about 9 h | **16.8 / 22.7 / 27.6** | S347's section (4): the lane at S261's 8 h 54 m (`adocs/data/S347_machine_hours.txt`, its lane row); the harness SPRT at the fast, all-rows and slow means; the 32+0.32 SPRT at the ledger's S132 v2 row, 6 h 8 m, the mean of its four 32+0.32 rows (S132 v2, S283, S110, S111), 7.96 h, and S111's row, 10 h 11 m. S347 rounds the middle to 22.8 |
+| **the machine's order, S126, S152, S127 (DEC-372 (3))** | **3; up to 7 with S126's** | | **34.3 / 57.3 / 148.2** | the three rows summed |
+| S345 | none | a profile in a quiet compile window, about half an hour | 0.5 | its step file, an estimate |
+| S032, S030 | none: INV-6 by node counts; S030 an SPRT only where its tree changes | interleaved timings, 30 to 60 minutes each with perturbations (DEC-266) | 1 to 2 | S347's section (4), an estimate; each is kept, retired or replaced on S345's reading |
+| S129 | 0 or 1, if S345 keeps it: its SPRT with adjudication off | | 1 h 39 m to 8 h 23 m | the class means, an underestimate: with adjudication off its games run to their end, longer than any ledger row's, by an amount unmeasured |
+| the fillers S348, S350, S351, S354, S353, S355, S356, S357, S358 and the documents | none | gates in compile windows; S354's Debug self-play (DEC-141); S358's archive pass, disk and not cores | not priced | tooling is outside these tables, as in S347's section (4) |
+| *reserve, each back only by a decision:* S102's screen, S266 and S133 (DEC-372 (1)); S025 and S265 (DEC-258 (8), DEC-273) | up to five, before bisections; S133's only on a passed screen (DEC-374 (4)) | a screen and a cost run each for the first three; S025's timing first | the three 18.5 to 38.7; S025 and S265 1 h 39 m to 8 h 23 m each | S347's section (4) for the three; the class means for the two |
+| *parked:* S029, S311 to S313 | not priced | | | |
+
+**3 verdicts on the machine's order, up to 7 with S126's conditional ones, and up to 9 with S129's and S030's**,
+before bisections -- where this section counted 19 to 27 on 2026-10-08, when it priced the whole plan. **The machine's
+order is 34.3 / 57.3 / 148.2 machine-hours** (low, middle, high) with S126 at DEC-371's price, whose middle is one
+path and not an expectation (S126's section 7); S347's paragraph below states the same order at 30.6 / 61.8 / 94.9
+with S126 at its own earlier row, 3.7 / 25.4 / 35.7, which DEC-374 (5) replaces with DEC-371's. Outside the order's
+figure: S126's 32+0.32 SPRT, S129's and S030's, up to 25.6 h together at S283's row and the slow mean; 1.5 to 2.5 h of
+profile and timings; the reserve. An estimate from the ledger and the step files, re-derived at every verdict
+(DEC-136), never a schedule.
+
+**On 2026-10-08 this section priced the whole plan, parts A to D: 19 verdicts on the main path, up to 27 with the
+conditional ones**, before bisections. At the ledger's slow-class mean as it then stood, 8 h 52 m over 43 rows
+(`git show 629d0b3:adocs/plan.md`) -- where single-digit effects run -- that was 168 to 239 hours; the flat mean, 6 h
+19 m, gave 120 to 171 as the floor. With about 80 hours of lanes, datagen, readings and gauntlets: **roughly 250 to
+320 machine-hours.** An estimate from the ledger of that day, never a schedule; it was not re-derived as the verdicts
+after it landed (`2026-12-01_plan_adversarial-F10`). Until 2026-12-01 this paragraph read "14 to 18 days at 18 hours a
+day"; the record does not show that rate. The same hours are 42 to 54 calendar days at the 5.90 hours of runs a day
+the workstation gave from 2026-10-08 to 11-13, and 62 to 79 at the 4.05 it gave from 2026-10-08 to 11-30 with the dark
+stretch (`adocs/data/S347_machine_hours.txt`, its windows section; S347).
+
+**The gate, S267, closed on 2026-12-01**, its row moved here from the 2026-10-08 table as S347 wrote it: a drift
+point, about 1 h, and a 32+0.32 reading, about 3 h 40 m; S267 ran them in 52 m and 3 h 29 m with two 10+0.2
+gauntlets of 3 h 12 m, one void: 10 h 45 m of runs, 2026-12-01 02:52 to 13:44 (S347's section (4)).
 
 **The machine order after S267 (DEC-372 (3)) -- S126, S152, S127 -- is 30.6 / 61.8 / 94.9 machine-hours
 (low, middle, high; S347's section (4)): 5.2 / 10.5 / 16.1 calendar days at the record's 5.90 hours a day,
 7.6 / 15.3 / 23.4 at 4.05, and 1.7 / 3.4 / 5.3 at 18.** S126's own price, 7.4 / 21 / 89 h (DEC-371), puts the
 high end at 148 h, 25 days at 5.90. The rate is the owner's to change (S347's section (3)); until it changes,
-these are the days. S346 re-derives the rest of this section.
+these are the days.
 
 ### What the formula says before a run, DEC-143
 
@@ -362,7 +407,39 @@ comparison and `adocs/data/ledger_seed.tsv`'s header records it.
 **Re-derived, not restated (DEC-136).** A step that lands a verdict re-runs
 the ledger in its completing commit: the table grows by one row and the
 figures paragraph moves with it. A verdict that lands without moving them is a
-missed edit. The cost estimate above is re-derived at each block boundary.
+missed edit. The cost estimate above and "Where chesso stands" are re-derived with it, as DEC-136 rules; the
+2026-10-08 text said "at each block boundary", which no decision amended.
+
+**A recurrence, named (S346, `2026-12-01_plan_adversarial-F10`).** `2026-09-04_plan_review-F03` found the cost line
+pricing a verdict at 45 to 75 minutes where the runs since S105 had averaged 4 h 40 m, and `-F04` found the Elo
+arithmetic's inputs recorded nowhere; DEC-136 answered both with a rule -- derive both from recorded inputs and
+re-derive them at every verdict -- and S182, S183 and S233 built what it reads. F10 found the class again, the two not
+re-derived for 23 verdicts: the generated table moved at every verdict and the hand-derived sections beside it did
+not, so the cost line still priced the whole plan's 19 to 27 verdicts and the arithmetic beside the standing, which
+DEC-375 retires, still landed "near 2900". **The class is a figure derived by hand from a generated one, with nothing
+that fails when the generated one moves**; a rule in prose has not stopped it twice.
+
+**Proposed, not built, and filed as S359, whose goal is: "`tools/gate.sh` refuses the commit after a verdict until
+`plan.md`'s standing and cost sections are stamped at the ledger that verdict moved."** It builds four things the
+tools do not do today. (a) **A ledger at a revision.** `tools/ledger.py` takes none: it reads `git log` from HEAD and
+the seed and the overrides from the working tree, so "the ledger at the parent" exists only in `--message` mode, and
+under `tools/gate.sh <ref>` the gate would hold `<ref>`'s stamps against HEAD's ledger, S350's class of bug. The step
+adds `tools/ledger.py --rev <commit>`, reading the log, `adocs/data/ledger_seed.tsv` and `tools/ledger_overrides.tsv`
+as they stand at that commit; the gate passes it `HEAD` in `--message` mode and `<ref>^` otherwise. (b) **A start.**
+No commit before the rule carries a stamp, so each would fail `tools/gate.sh <old ref>`; the rule binds from a fixed
+commit on, in DEC-140's form, with a case for a commit before it. (c) **The stamp and the rule.** One stamp line per
+section in the form both carry now, "from the ledger at <n> rows, the last <run> (`<sha>`)"; a fourth rule beside
+DEC-140's, DEC-220's and DEC-235's refuses when either stamp names fewer rows than the parent's ledger prints, or when
+the table and the figures paragraph under "The ledger" differ from its output. The commit that records a verdict still
+passes, its own row not yet in its parent's log; the commit after it re-stamps or is refused. (d) **Its cases in
+`tests/test_gate_script.sh`**, whose sandbox `PATH` holds its stub directory only: `python3` linked in and copies of
+`tools/ledger.py`, the seed and the overrides placed in the throwaway repository; a stamp one row behind refused, the
+message naming the section; the recording commit passing; a matching stamp passing; a hand-edited ledger row refused;
+a commit before the start passing -- each seen red on the gate as it stands. **What it does not cover, plainly: the
+rule covers the figures the ledger moves, and nothing else.** A gauntlet, a drift point or a 32+0.32 reading adds no
+ledger row, S152's gauntlet among them; nor does a decision that reorders the Open list, or a price that moves in a
+step file; and a stamp bumped without a re-derivation passes. Those stay with the step that takes the reading (S152's
+`touches:` names `plan.md`) and with the fast check over each step, which reads whether the sections were re-derived.
 
 ## How this file works
 
@@ -399,11 +476,11 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 ## Done recently
 
+- S346  **`plan.md`'s standing and cost re-derived at S267's reading** -- "Where chesso stands, 2026-12-01" carries the reading with each figure's file and the 35 ledger verdicts since `1680439` as point estimates, and claims nothing; "What this costs" prices only the open entries, the machine's order S126, S152, S127 at 34.3 / 57.3 / 148.2 h; the forecast table "What the gap needs" is retired (DEC-375: its rows before the gate summed to +103 to +120 where the drift point read +334.88); F10's recurrence named and a gate rule filed as S359; fast check two mediums and two lows, fixed first; documents only (`2026-12-01_plan_adversarial-F10`)
 - S344  **fifteen open step files amended to the decisions made since** -- each carries a dated section naming the clause that no longer holds, what replaces it and the decision that made it so; no accepts line rewritten, nothing deleted: S152 (still the claim, behind S126, DEC-370's rule, the Stash v21.0 question whole), S127, S133, S266 (no phase 1 exists anywhere), S102, S029 (parked, C1, C2 and C4 the owner's), S025, S265, S032, S030, S129, S311 to S313, S346; S126's amendment applied with its phase 2; what it found unruled is DEC-374; documents only (`2026-12-01_plan_adversarial-F11`)
 - S347  **machine hours as used, and measurement capacity priced for the owner** -- from 2026-10-08 the workstation gave 5.90 hours of runs a calendar day while active and 4.05 with the dark stretch, 52 % of its up hours busy (`adocs/data/S347_machine_hours.py` and `.txt`); a `Run |` line proposed for non-verdict runs; four options in DEC-265's form, none taken: nights queued, rented cores (a phase-two `{0, 2}` verdict is $66 to $86 on demand at list prices read 2026-12-01), a second machine, as it is; the order after S267 priced at 30.6 / 61.8 / 94.9 h; fast check one medium and three lows, fixed first (`2026-12-01_plan_adversarial-F09`)
 - S343  **a costed proposal for what follows the mark, put to the owner** -- `adocs/past_the_mark_proposal.md`: the network, parallel search and phase two priced on this machine's own measurements, ten choices in DEC-265's form (C1 to C9 and the node budget C6n); every network training, Net 0's included, is the owner's; un-parks nothing; DEC-372 records which choices change nothing and which three are the owner's; fast check: one high (an agent would have trained Net 0), two mediums and four lows, fixed before landing; documents only (`2026-12-01_plan_adversarial-F03`)
 - S352  **`datagen` reads mate before the fifty-move clock** -- `terminal_result()` asks for a legal move, then material, the clock, the repetition, so a mate whose move takes the clock to 100 is the mating side's, as the search plays it; the audit's test registered, a case a terminal kind, one red on the old order and six mutants killed; on one seed 6 of 12000 games change label and nothing else; the recorded corpora can only be bounded: at most 9 of S122's 150000 games, 414 of 6307294 prepared rows, and S126 drops them with the ply cap's 397 (DEC-373); no `src/` change (`2026-12-01_adversarial-F06`)
-- S267  **the reading: the gate passed and the anchor mean read 3043.1 over six anchors, a reading and not the claim** -- the drift point against `1680439` +334.88 +/- 18.89 where the gate needs 232; the 32+0.32 run on the same pair +342.04 +/- 18.69, nElo 498.45 +/- 15.23, 1.055 +/- 0.047 of the 8+0.08 nElo, an estimate; the gauntlet voided twice by `rating.sh` on Stash v21.0's forfeits (9, then 10 of 668), the first read nowhere, the second read over the six other anchors by DEC-370, fixed before its first game: R 3043.08, h 29.78, spread 71.1; DEC-366 (3)'s outcome (a), applied by DEC-372; no `src/` change, no SPRT
 
 ## Open
 
@@ -412,17 +489,17 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 1. S126  **next on the machine (DEC-367, DEC-371)** -- every shipped constant in the evaluation is refitted, 1141 columns, on S122's law-correct corpus guarded by HEAD's own games, K held, the mobility levels held by projection; one `{0, 5}` SPRT, no bisection, the 32+0.32 estimate on H0; the research pass and phase 1 are written
 2. S152  **behind S126 (DEC-372 (3))** -- the rating and the claim, once, on the refit engine: both controls, the anchors as DEC-370 leaves them until the owner rules on Stash v21.0, the claim read as the point estimate at 10+0.2 (DEC-258)
 3. S127  **behind S152 while the network is parked, behind the first shipped net once it is opened, earlier when the machine would idle (DEC-372 (3))** -- the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)
-4. S346  **unpaused by S267's close** -- the cost section and "Where chesso stands" re-derived at the reading (`2026-12-01_plan_adversarial-F10`)
-5. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
-6. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
-7. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
-8. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
-9. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
-10. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
-11. S355  filler (DEC-171) -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
-12. S356  filler (DEC-171) -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
-13. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap (found by S352)
-14. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4))
+4. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
+5. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
+6. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
+7. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
+8. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
+9. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
+10. S355  filler (DEC-171) -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
+11. S356  filler (DEC-171) -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
+12. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap (found by S352)
+13. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4))
+14. S359  filler (DEC-171), after S350 -- `tools/gate.sh` refuses the commit after a verdict until `plan.md`'s standing and cost sections are stamped at the ledger that verdict moved (S346's accept (4), DEC-375)
 15. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback; competes with S345's findings
 16. S030  move_t drops the moving piece and becomes 16 bits; competes with S345's findings
 17. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists; kept or retired on S345's answer

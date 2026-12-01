@@ -18162,3 +18162,41 @@ Rejected:     S152 waiting for S127 after an H0 (the lane's gain is unknown and 
               on other rows).
 Consequences: S152's preparation can start while S126's SPRT plays. S344's amendments carry these readings by
               reference; no step file is rewritten for them.
+
+## DEC-375  2026-12-01  plan.md's forecast table "What the gap needs" is retired: the reading it was written for missed it by more than a factor of two
+Tags:         plan, forecast, elo, transfer, published-figures, rating, s346, s267, s152, s183, s240, s121, s083,
+              s261, dec-019, dec-136, dec-258, dec-063, dec-366, dec-372, 2026-12-01_plan_adversarial-F10,
+              2026-09-04_plan_review-F04
+Context:      `plan.md` carried, from 2026-10-08, a table that forecast the plan's landing from two transfer ratios
+              -- published to self-play 0.54, self-play to list 0.83 -- and concluded "the plan lands near 2900,
+              about 100 short". S267 existed because of that table. S346, re-deriving the plan's standing at the
+              reading, set the table against the record (`adocs/data/S346_retired_forecast_arithmetic.md`, every
+              figure with its file or ledger row):
+              - The table's rows before the gate summed to +103 to +120 self-play Elo. The drift point at the gate
+                read +334.88 +/- 18.89 against `1680439`. The table had no figure for S083's refit (+116.07) or
+                S261's lane (+59.78), both landed before the gate.
+              - It priced the evaluation block at +48 to +61. The six families that landed measured +150.53 as
+                point estimates, which early stopping biases upward (DEC-063).
+              - Published to self-play, on the five evaluation families with a verified published figure, like
+                for like with the pin rule's +6.15 in the denominator (it shipped inside S121's H1): 144.65 /
+                97.81 = 1.48, and 1.21 with the two unverified figures counted at zero. The table had applied the
+                search's 0.54.
+              - Self-play to list: 0.775 in S240's form (+286.4 on the four anchors S240's and S267's sets share,
+                over the +369.76 of summed H1 gains) and 0.855 against the drift point. The table used 0.83.
+              - The 0.54 itself cannot be recomputed: its list of verdicts is in no tracked file.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, on S346's implementer's recommendation,
+              shown to the owner. The section is removed from `plan.md` whole; `git` keeps its text
+              (`git show 41d5c3b:adocs/plan.md`). No transfer ratio is carried in the plan as a planning tool. "Where
+              chesso stands" states measurements only, and the next number is S152's.
+Why:          A forecast table derived by hand from published figures and two ratios is exactly what DEC-019 says
+              decides what to try and never what to conclude; this one concluded, was read against a measurement,
+              and was wrong in both of its ratios and in what it left out.
+Rejected:     Keeping the section with a dated paragraph above it (S346's first form: the bold conclusion stays in
+              the present tense under it, which is the text F10 cited). Re-deriving the table with the new ratios
+              (they moved by block, from 0.54 on the search to 1.48 on the evaluation; a third value would be
+              believed no better). Keeping the ratios in "Where chesso stands" (they are arithmetic on point
+              estimates, recorded here once and nowhere else).
+Consequences: `plan.md` loses the section and two references to its table. S346's proposed gate rule, filed as
+              S359, covers the ledger-moved figures of the standing and the cost and nothing else. A later wish
+              to forecast a rating from self-play gains is answered by a measurement: a drift point costs under an
+              hour.

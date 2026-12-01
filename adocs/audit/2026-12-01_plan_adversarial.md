@@ -491,7 +491,7 @@ them. Put capacity to the owner as a question with its options priced.
 
 ### 2026-12-01_plan_adversarial-F10 — low — The cost and standing sections are not re-derived as DEC-136 requires, and S126 is priced at one verdict where its precedent took four
 
-Status: planned -- S346
+Status: closed -- S346, 2026-12-01; no audit has re-run it since. Previously: planned -- S346
 
 **Evidence.**
 

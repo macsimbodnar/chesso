@@ -30,6 +30,14 @@ corpus: free set 1141 columns, rank 1094, nullity 47, all dead or held, K 1.2171
   fixed before landing, with its options completed to DEC-265's form and C6 split: C6 is the data policy alone
   (unchanged), **C6n is the generation's node budget, open, and asked of the owner only when S029 un-parks**.
   DEC-372's Context counts "nine choices"; with C6n they are ten, and its rulings stand as written.
+- **S346 is in**: `plan.md`'s "Where chesso stands, 2026-12-01" is rewritten from S267's reading and the 35
+  ledger verdicts since `1680439`, and "What this costs" prices only the open entries: the machine's order S126,
+  S152, S127 at 34.3 / 57.3 / 148.2 h with S126 at DEC-371's price, 3 verdicts, up to 9 with the conditional
+  ones. **DEC-375 retires the forecast table "What the gap needs"**: it forecast a landing near 2900 from two
+  transfer ratios, and the reading missed it by more than a factor of two in self-play Elo; the arithmetic is in
+  `adocs/data/S346_retired_forecast_arithmetic.md`. S359 is filed: a gate rule against a stale standing.
+- **The guard games ended 17:07**, `S126-SAMPLE-DONE`: 12000 games, 1509601 rows, 1 h 45 m, in
+  `.tuning/s126/sample/` (pool sha256 `e48834a9...`). The live-run bullet below is history.
 - **S344 is in**: fifteen open step files carry a dated section saying what the decisions since made of them;
   S025 and S265 now have Open entries marked reserve. **DEC-374** rules what it found unruled: if S126 reads H0,
   S152 runs next on the engine at HEAD; a tail screen back from the reserve trains on the rows the shipped
