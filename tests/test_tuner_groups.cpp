@@ -821,6 +821,106 @@ TEST_CASE("the curve's terms partition the curve's group")
 }
 
 
+// S126, DEC-376 (1). The king safety group's terms, the same three properties
+// over the king_safety group, in king_safety_feature_t's order: the linear
+// five -- the four attacker counts and the zone attacks -- that S126's refit
+// freezes beside the curve they nearly duplicate, then the two shield cells and
+// the two open-file cells, which stay free. Read from the layout's bases and
+// the engine's enum, not typed indices. `--freeze king_safety.attackers` under
+// `--only all` holds the ten and leaves the other eight free; a misspelt term
+// is refused by both masks.
+TEST_CASE("the king safety terms partition the king safety group")
+{
+  const std::vector<std::string> terms =
+      parse_group_list(tuner_groups::KING_SAFETY_TERM_LIST);
+
+  REQUIRE(terms.size() == tuner_groups::KING_SAFETY_TERM_COUNT);
+  for (size_t t = 0; t < terms.size(); ++t) {
+    CHECK(terms[t] == tuner_groups::KING_SAFETY_TERMS[t].name);
+  }
+
+  // The five, then the shield, then the files, by the engine's own enum.
+  REQUIRE(terms.size() == 3);
+  CHECK(terms[0] == "king_safety.attackers");
+  CHECK(tuner_groups::KING_SAFETY_TERMS[0].first == KS_KNIGHT_ATTACKERS);
+  CHECK(tuner_groups::KING_SAFETY_TERMS[0].width == KS_ZONE_ATTACKS + 1);
+  CHECK(tuner_groups::KING_SAFETY_TERMS[1].first == KS_SHIELD_NEAR);
+  CHECK(tuner_groups::KING_SAFETY_TERMS[1].width == 2);
+  CHECK(tuner_groups::KING_SAFETY_TERMS[2].first == KS_OPEN_FILE);
+  CHECK(tuner_groups::KING_SAFETY_TERMS[2].width == 2);
+
+  std::vector<uint8_t> group;
+  REQUIRE(tuner_groups::free_mask("king_safety", &group));
+  REQUIRE(
+      static_cast<size_t>(std::count(group.begin(), group.end(), uint8_t{1})) ==
+      2 * tuner_layout::KING_SAFETY_COUNT);
+
+  std::vector<size_t> claims(tuner_layout::PARAM_COUNT, 0);
+
+  for (size_t t = 0; t < terms.size(); ++t) {
+    CAPTURE(terms[t]);
+
+    std::vector<uint8_t> mask;
+    REQUIRE(tuner_groups::free_mask(terms[t], &mask));
+    REQUIRE(mask.size() == tuner_layout::PARAM_COUNT);
+
+    const tuner_groups::placement_term_t& term =
+        tuner_groups::KING_SAFETY_TERMS[t];
+
+    for (size_t i = 0; i < tuner_layout::PARAM_COUNT; ++i) {
+      CAPTURE(i);
+
+      bool expected = false;
+      for (size_t c = term.first; c < term.first + term.width; ++c) {
+        expected = expected || i == tuner_layout::KS_MG_BASE + c ||
+                   i == tuner_layout::KS_EG_BASE + c;
+      }
+
+      CHECK((mask[i] != 0) == expected);
+      if (mask[i] != 0) { claims[i]++; }
+    }
+  }
+
+  for (size_t i = 0; i < tuner_layout::PARAM_COUNT; ++i) {
+    CAPTURE(i);
+    CHECK(claims[i] == (group[i] != 0 ? 1u : 0u));
+  }
+
+  // The five's mask is exactly the ten columns, by the bases and the enum.
+  std::vector<uint8_t> five;
+  REQUIRE(tuner_groups::free_mask("king_safety.attackers", &five));
+  CHECK(std::count(five.begin(), five.end(), uint8_t{1}) == 10);
+  for (int f = KS_KNIGHT_ATTACKERS; f <= KS_ZONE_ATTACKS; ++f) {
+    CAPTURE(f);
+    CHECK(five[tuner_layout::KS_MG_BASE + static_cast<size_t>(f)] == 1);
+    CHECK(five[tuner_layout::KS_EG_BASE + static_cast<size_t>(f)] == 1);
+  }
+
+  // S126's form: every group free, the five frozen, the other eight free.
+  std::vector<uint8_t> refit;
+  REQUIRE(tuner_groups::free_mask("all", &refit));
+  REQUIRE(tuner_groups::freeze_mask("king_safety.attackers", &refit));
+  for (size_t f = 0; f < tuner_layout::KING_SAFETY_COUNT; ++f) {
+    CAPTURE(f);
+    const uint8_t want =
+        (f <= static_cast<size_t>(KS_ZONE_ATTACKS)) ? uint8_t{0} : uint8_t{1};
+    CHECK(refit[tuner_layout::KS_MG_BASE + f] == want);
+    CHECK(refit[tuner_layout::KS_EG_BASE + f] == want);
+  }
+  CHECK(
+      static_cast<size_t>(std::count(refit.begin(), refit.end(), uint8_t{1})) ==
+      tuner_layout::PARAM_COUNT - 10);
+
+  // A misspelt term refuses both masks, and only_mask's list with it.
+  std::vector<uint8_t> misspelt;
+  REQUIRE(tuner_groups::free_mask("all", &misspelt));
+  CHECK_FALSE(tuner_groups::free_mask("king_safety.attacker", &misspelt));
+  CHECK_FALSE(tuner_groups::free_mask("king_safety.", &misspelt));
+  CHECK_FALSE(tuner_groups::freeze_mask("king_safety.shelter", &misspelt));
+  CHECK_FALSE(tuner_groups::only_mask("material,king_safety.file", &misspelt));
+}
+
+
 // S124. The scale factor's three parts, the same three properties over the
 // endgame_scale group, each by the cells DEC-350 (7) names: F1 P 0 d <= 0,
 // P 0 d 1 and OCB_PURE P <= 2; F2 P 0 d >= 2 and every P 1 and P 2 cell; F3
@@ -1413,6 +1513,67 @@ TEST_CASE("a free set that walks a mobility level is refused")
   REQUIRE(tuner_groups::free_mask("mobility", &pawn_too));
   pawn_too[tuner_layout::MG_BASE + 20] = 1;
   CHECK(tuner_groups::mobility_levels_held(pawn_too, &why));
+
+  // S126, phase 2 (phase 1's fast check, finding (b)). A piece's value and its
+  // two mobility rows make a null direction of their own with the table out of
+  // it: the value + c, every cell of both rows - c, the material untapered and
+  // the rows' two taper weights summing to one. It is the gauge less the two
+  // levels, so with the table free the holds above span it; with the table
+  // frozen nothing does. The precondition first, for each mask: the knight's
+  // value and every cell of both its rows free, no square of its table.
+  const size_t knight_value = tuner_groups::gauges()[1].absorb;
+  const auto walks_the_value = [&](const std::vector<uint8_t>& mask) {
+    bool free = mask[knight_value] != 0;
+    for (const tuner_groups::level_t& level : tuner_groups::levels()) {
+      if (level.type != 1) { continue; }
+      for (const size_t cell : level.cells) {
+        free = free && mask[cell] != 0;
+      }
+      for (const size_t square : level.squares) {
+        free = free && mask[square] == 0;
+      }
+    }
+    return free;
+  };
+
+  std::vector<uint8_t> value_rows;
+  REQUIRE(tuner_groups::only_mask("material,mobility", &value_rows));
+  REQUIRE(walks_the_value(value_rows));
+  why.clear();
+  CHECK_FALSE(tuner_groups::mobility_levels_held(value_rows, &why));
+  CHECK(why.find("knight") != std::string::npos);
+  CHECK(why.find("value") != std::string::npos);
+
+  std::vector<uint8_t> tables_frozen = all;
+  REQUIRE(tuner_groups::freeze_mask("psqt,endgame_scale", &tables_frozen));
+  REQUIRE(walks_the_value(tables_frozen));
+  why.clear();
+  CHECK_FALSE(tuner_groups::mobility_levels_held(tables_frozen, &why));
+  CHECK(why.find("knight") != std::string::npos);
+
+  // One piece is enough: the queen's value and rows alone, every other
+  // column frozen.
+  std::vector<uint8_t> queen(tuner_layout::PARAM_COUNT, 0);
+  queen[tuner_groups::gauges()[4].absorb] = 1;
+  for (const tuner_groups::level_t& level : tuner_groups::levels()) {
+    if (level.type != 4) { continue; }
+    for (const size_t cell : level.cells) {
+      queen[cell] = 1;
+    }
+  }
+  why.clear();
+  CHECK_FALSE(tuner_groups::mobility_levels_held(queen, &why));
+  CHECK(why.find("queen") != std::string::npos);
+
+  // And each side of it alone passes: the value with the table (its gauge),
+  // the rows without the value.
+  for (const char* groups : {"material,psqt", "mobility,king_safety"}) {
+    CAPTURE(groups);
+    std::vector<uint8_t> mask;
+    REQUIRE(tuner_groups::only_mask(groups, &mask));
+    std::string none;
+    CHECK(tuner_groups::mobility_levels_held(mask, &none));
+  }
 }
 
 

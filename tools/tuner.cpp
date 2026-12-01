@@ -762,6 +762,7 @@ void usage()
       "                   or one king safety curve term (S122): %s\n"
       "                   or one endgame scale part (S124): %s\n"
       "                   or one outpost or space part (S102): %s\n"
+      "                   or one king safety term (S126): %s\n"
       "                   or a comma-separated list of them, their union\n"
       "                   (S123)\n"
       "  --freeze LIST    hold these groups or terms instead, comma\n"
@@ -819,7 +820,7 @@ void usage()
       GROUP_LIST, tuner_groups::PLACEMENT_TERM_LIST,
       tuner_groups::CURVE_TERM_LIST, tuner_groups::SCALE_TERM_LIST,
       tuner_groups::OUTPOST_SPACE_TERM_LIST,
-      tuner_optimiser::ADAGRAD_DEFAULT_LR);
+      tuner_groups::KING_SAFETY_TERM_LIST, tuner_optimiser::ADAGRAD_DEFAULT_LR);
 }
 
 }  // namespace
@@ -948,10 +949,13 @@ int main(int argc, char** argv)
   // only_mask()); one name frees what it always did.
   if (!tuner_groups::only_mask(opts.only, &mask)) {
     fprintf(stderr,
-            "unknown --only group '%s'; groups are: %s; terms are: %s; a "
-            "comma-separated list of them frees their union, never with "
-            "`all`\n",
-            opts.only.c_str(), GROUP_LIST, tuner_groups::PLACEMENT_TERM_LIST);
+            "unknown --only group '%s'; groups are: %s; terms are: %s, %s, "
+            "%s, %s, %s; a comma-separated list of them frees their union, "
+            "never with `all`\n",
+            opts.only.c_str(), GROUP_LIST, tuner_groups::PLACEMENT_TERM_LIST,
+            tuner_groups::CURVE_TERM_LIST, tuner_groups::SCALE_TERM_LIST,
+            tuner_groups::OUTPOST_SPACE_TERM_LIST,
+            tuner_groups::KING_SAFETY_TERM_LIST);
     return 1;
   }
 
@@ -961,8 +965,11 @@ int main(int argc, char** argv)
   if (!freeze_mask(opts.freeze, &mask)) {
     fprintf(stderr,
             "unusable --freeze list '%s'; it takes a comma-separated subset of "
-            "%s, or of %s, and not `all`\n",
-            opts.freeze.c_str(), GROUP_LIST, tuner_groups::PLACEMENT_TERM_LIST);
+            "%s, or of %s, %s, %s, %s, %s, and not `all`\n",
+            opts.freeze.c_str(), GROUP_LIST, tuner_groups::PLACEMENT_TERM_LIST,
+            tuner_groups::CURVE_TERM_LIST, tuner_groups::SCALE_TERM_LIST,
+            tuner_groups::OUTPOST_SPACE_TERM_LIST,
+            tuner_groups::KING_SAFETY_TERM_LIST);
     return 1;
   }
 

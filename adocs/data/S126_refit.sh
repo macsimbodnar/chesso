@@ -1,0 +1,1123 @@
+#!/usr/bin/env bash
+# S126's refit of every shipped evaluation constant (DEC-371, its item (8) amended by
+# DEC-373): the stages the coordinator launches, each detached under a four-exit
+# watcher (WATCHERS), each ending on one terminal marker line, success and failure
+# both, as its last action.
+#
+#   adocs/data/S126_refit.sh seeds    # the sample's seeds against every recorded range; writes nothing
+#   DATAGEN=<build>/tools/datagen adocs/data/S126_refit.sh sample
+#                                     # DEC-371 (1)'s guard games, 12000 of HEAD's
+#   adocs/data/S126_refit.sh filter   # DEC-373's training corpus, S122's less 406 games
+#   adocs/data/S126_refit.sh audit    # feature_audit's identity reading on it (DEC-373 (4))
+#   adocs/data/S126_refit.sh k        # K at HEAD's constants on it, held (DEC-371 (4))
+#   adocs/data/S126_refit.sh ties     # DEC-371 (13)'s tie list
+#   adocs/data/S126_refit.sh ksr2     # DEC-371 (14)'s R^2 of the linear five on the curve
+#   adocs/data/S126_refit.sh fit      # the refit, its margin's fixed point, its readings
+#   adocs/data/S126_refit.sh guard    # DEC-371 (1)'s side reading on the guard games
+#
+# Markers: S126-<STAGE>-DONE [what], S126-<STAGE>-FAILED <reason>, and for a stage
+# with a pre-registered stop S126-<STAGE>-STOPPED <which stop>, the coordinator's.
+# Run it from any checkout of the repository: the runs' files live in the main
+# checkout's .tuning (DEC-235), found through git's common directory, so a worktree
+# reads and writes the same place; TUNING overrides it. No stage writes over an
+# output it finds; a stage stopped or failed is re-run into an output moved aside.
+#
+# ============================================================================
+# THE SAMPLE -- written 2026-12-01 in S126's phase 2, before any of it ran.
+# DEC-371 (1): before the fit, 12000 games of HEAD's datagen at the corpus's settings,
+# `--leaf qs`, fresh worker seeds checked against every recorded range (S122's `seeds`
+# form). The step file's section 8, step 0: "S122's `sample` stage with a frozen HEAD
+# `datagen` and fresh seeds through `S122_corpus.sh seeds`' check". The guard reading
+# that reads these games is a later stage; this one plays and records them.
+# ============================================================================
+#
+# THE SETTINGS, each with its source. "The corpus's" is the `command` line of
+# .tuning/s122/corpus/generate.log, S122's regenerated corpus (DEC-349), which `sample`
+# reads and refuses to start without, byte for byte the CORPUS_COMMAND below:
+#
+#   --out pool.tsv        the corpus's; with one leaf datagen writes pool.tsv itself
+#   --leaf qs             DEC-371 (1). The corpus's is root,qs,pv: the guard reads the qs
+#                         view only, as the fixed set's qs view and S122's side sample
+#                         (adocs/data/S122_screen.sh sample_run, `--leaf qs`) are read
+#   --games 12000         DEC-371 (1), the size of S122's side sample. The corpus's 150000
+#   --nodes 100000        the corpus's
+#   --threads 12          the corpus's; it is also every hardware thread this machine has
+#                         (the MACHINE rule; `nproc` printed beside it), so the two agree
+#   --seed 2027126000     fresh, below. The corpus's 2026500349
+#   --quiet-limit 30000   the corpus's
+#   --games-out games.tsv the corpus's, recording only
+#   everything else       datagen's defaults, as the corpus's: --random-plies 8,
+#                         --max-plies 400, --opening-limit 400, --resign-score 2000,
+#                         --resign-plies 6, --hash 16 (`datagen --help`). Held by
+#                         `sample`, which refuses unless tools/datagen.cpp, where every
+#                         option and its default is parsed, is byte for byte the file at
+#                         the commit the corpus's frozen datagen was built at (its
+#                         datagen.built, 7fe9f89). Since then only tools/datagen_rules.hpp
+#                         moved, S352's order of mate before the fifty-move clock
+#                         (a49c562), which is HEAD's datagen being HEAD's.
+#
+# THE SEED, 2027126000: S126's number in a block no run has used. The ranges a run
+# takes are [seed, seed + games) games-wide and [seed, seed + threads) per worker:
+# datagen seeds worker w from seed + w (tools/datagen.cpp, play_games()). This one's,
+# [2027126000, 2027138000) and workers [2027126000, 2027126012), sit below the nearest
+# recorded run, S352's compare at 2027352000 (adocs/data/S352_compare.sh), and above
+# every 2026 range. `seeds`, and `sample` before it writes anything, check it as
+# S122_corpus.sh seeds does: every datagen settings line, `datagen: G games, N nodes per
+# move, T threads, seed S, ...`, in any text file under 20 MB and not a *.tsv* under
+# SEED_LOGS (default the main checkout's .tuning and adocs/data, and this checkout's
+# adocs/data if it is another), the sample's own output directory left out; and,
+# beside them, the ranges a script reserves that no log names: S122_corpus.sh's
+# CORPUS_SEED, TOPUP_SEED and SAMPLE_SEED with GAMES and SAMPLE_GAMES (the top-up never
+# ran), and S331_measure.sh's premise (24 games, 2 threads, its log not on disk), each
+# read from that script's own assignment line; since DEC-376 (4) also S352's compare seeds
+# from adocs/data/S352_compare.txt's command lines, and this script's own guard games,
+# which a run other than themselves must not meet. Refused when no settings line is read,
+# when S122's corpus's own line is not among them (SEED_LOGS then misses the main
+# checkout's .tuning), when a reservation cannot be read, and when the sample's ranges
+# meet any of them. SEED and GAMES are overridable for a smoke and for nothing else;
+# a smoke takes a seed of the 990... block the smokes before it took, so the line it
+# leaves under .tuning never meets this run's range.
+#
+# THE ENGINE. `sample` builds nothing. It takes DATAGEN, a datagen of a CMake build
+# directory B (B/tools/datagen), and refuses it unless:
+#   - B is configured Release and not the tune build (B/CMakeCache.txt; S122_generate.sh
+#     freeze's check);
+#   - B/src/chesso, the engine of the same build, answers `id name Chesso <sha> <arch>`
+#     with no ` tune` and no `-dirty`, the stamp cmake/build_info.cmake writes on every
+#     build, parsed as fastchess.sh check_identity and rating.sh parse it (S212, S349).
+#     datagen links the same engine library and carries no stamp of its own, so the
+#     stamp is read from chesso;
+#   - <sha> is a commit of this repository whose src/, tools/, CMakeLists.txt and cmake/
+#     are HEAD's (`git diff --quiet <sha> HEAD -- ...`, the paths S122_generate.sh
+#     freeze holds to HEAD): the engine is HEAD's, and a commit since that touched only
+#     documents does not make the binary another's;
+#   - neither B/src/chesso nor DATAGEN is older than B/src/libchesso_engine.a, the
+#     library both link, which holds chesso.cpp and so the stamp. A rebuild of datagen
+#     alone from edited tracked sources regenerates the stamp as -dirty, recompiles
+#     chesso.o into the library and leaves chesso older than it; refused;
+#   - `chesso bench` prints HEAD's bench total: the first `Bench: <n>` line at or below
+#     HEAD in `git log`, tools/gate.sh's rule for a parent (DEC-140), 4707943 at
+#     f7c703f (the Bench: of 1ffc96e, every src/ commit since `No functional change`).
+# Then it copies DATAGEN into the output directory, frozen, its sha256 recorded and
+# checked before the run, and runs the copy.
+#
+# THE OUTPUT, SAMPLE_OUT, default .tuning/s126/sample: refused if it exists and is not
+# empty; never written over, never resumed. It holds datagen (the frozen copy) and
+# datagen.sha256, run.sh (this script as it ran), generate.log (the frame: the start
+# time, HEAD, the engine's stamp and bench, both sha256, the invocation, the seed
+# reading, the command line; then datagen's own output; then `ended ..., exit N` and,
+# on exit 0, S126-SAMPLE-RUN-DONE), datagen.pid, pool.tsv, games.tsv, and sample.txt
+# (the run's rows, games, results and sha256, written last). The console takes the
+# script's stdout and never datagen's settings line, which the seed check of a later
+# run would read as a range; so the console must not be inside SAMPLE_OUT, which would
+# then not be empty.
+#
+# MACHINE TIME: S122's side sample, 12000 games at these settings by 7fe9f89's datagen,
+# took 5646 s (.tuning/s122/sample/generate.log, 20:43:27 to 22:17:33), 7652 games an
+# hour; HEAD's search is 4.80 % slower in nodes a second (adocs/data/S122_cost_reading.txt,
+# line 95, S122's landing), and the nodes a move are fixed, so about 5646 / 0.952 s,
+# 1 h 39 m, for 12000 games (inferred). Printed before the run for its GAMES. Ceiling for
+# a watcher: 3 h 20 m. Fixed nodes: contention slows the run and moves no row.
+#
+# DISK: S122's side sample wrote pool.tsv 108.9 MB and games.tsv 0.2 MB; about 115 MB
+# with the frozen datagen. `sample` refuses under FREE_GB_FLOOR, 1 GB, free.
+#
+# ============================================================================
+# THE FIT -- PRE-REGISTRATION, written 2026-12-01 in S126's phase 2, before the
+# filter, the readings or the fit ran. DEC-371 and DEC-373 are the rulings it
+# carries, item by item; a change is a dated section in the step file and a decision.
+# ============================================================================
+#
+# THE CORPUS (DEC-371 (1), DEC-373 (2)). `filter`: S122's prepared corpus.tsv (6307294
+# rows, sha256 04c596de...) less every row of 406 games by game id -- the 9 S352 could not
+# clear (adocs/data/S352_count.txt) and the 397 stopped at the 400-ply cap, S352_count.py's
+# rule -- written as CORPUS_OUT/corpus.tsv, ids and digests recorded
+# (adocs/data/S126_filter.py). S122's files are read, never written. The fixed set's three
+# views are not touched (DEC-373 (3)); what they hold of the 406 is counted. Every later
+# stage reads the corpus through filter.txt's sha256 and the views through S122's
+# prepared.txt.
+#
+# BEFORE THE FIT, each a stage, each recorded in PRE_OUT, each refusing to write over:
+#   audit  tools/feature_audit with the refit's free names, `--no-columns`, judged by
+#          adocs/data/S126_audit_check.py, the rule phase 1 wrote as DEC-376 (1) restates it:
+#          the whole design 1166 of 1214, the free set 1131 columns at rank 1084 (1141 and
+#          1094 before the five were frozen), nullity 47 = 32 dead + 7 gauges + 8 levels, no
+#          collinearity at 0.99. A different reading STOPS (DEC-373 (4)).
+#   k      the tuner at the refit's mask, `--hold-levels --margin 275 --epochs 0`: K at HEAD's
+#          constants on the training rows, expected near phase 1's 1.2171; first the same
+#          command without --hold-levels, which must be refused before any load.
+#   ties   adocs/data/S126_ties.py (DEC-376 (2)): every tie that ships -- S121's four queen
+#          ties and S125's phalanx 5 to 4 in both halves, enumerated from the families' own
+#          records -- each under its own step's rule applied to the audit's support lines
+#          (S121_screen.py and S125_screen.py `ties`, 1000 games a half); a free cell under
+#          1000 games no shipped tie covers refuses. S124's `endgame_scale 11 10` sits on a
+#          frozen group, held at F by the freeze. The fit refuses any other list.
+#   ksr2   adocs/data/S126_ks_r2.cpp: R^2 of each of the linear five, each half, on the
+#          curve's 22 free columns at HEAD's weights over every training row. 0.99 or more
+#          STOPS (DEC-371 (14)) for a member of the five that is free; with the five frozen
+#          (FREEZE holds king_safety.attackers, DEC-376 (1)) the ten readings are recorded
+#          and the stage passes on the freeze.
+#
+# THE FIT (`fit`), DEC-371's method, refused unless all four readings above pass on this
+# corpus's sha256 and the two tie-order and level-hold cases of the test binary built in
+# the tuner's own build directory pass (run at the stage's start):
+#   --only all --freeze FREEZE    (2), DEC-376 (1): 1131 free, the 73 that do not ship and
+#                                 the linear five (king_safety.attackers) frozen
+#   --hold-levels                 (3), (12): the eight mobility levels held by projection
+#   --tie PRE_OUT/ties/ties.txt   (13)
+#   --k K                         (4): PRE_OUT/k's K, fitted once at HEAD's constants and
+#                                 HEAD's margin, 275, on the filtered training rows, and held
+#                                 through every margin round: no K rounds (DEC-376 (3))
+#   --optimiser adam --lr 1       (5): full-batch Adam, lr 1
+#   --lambda 0                    (5)
+#   --epochs 20000 --report 100 --patience 20 --threads 12   (5)
+#   --holdout                     (1), (5): the fixed set's qs view, early stopping on it
+#   --margin 275                  (6): the build-tune tuner, whose margin the flag sets
+# Converged means stopped by patience before the cap. A stop on the cap is run again at
+# 80000 from the same start and read there; a stop on the cap at 80000 STOPS. Then
+# tools/margin_census at the fit's vector and S122_screen.py margin-read, DEC-344 (4)'s
+# fixed point: 275 passes if at most 0.5 % of rows bind and the graded set's bound rows
+# hold at most 10 % of its gradient mass; otherwise the smallest multiple of 25 that
+# passes, never below 275 (DEC-371 (6)), refit from the same start at the same K; a third
+# round that does not settle STOPS. At the decided round: the movement of every group against the start
+# (adocs/data/S126_refit.py movement), a free group every column of which is 0 at the
+# candidate while one was not at HEAD STOPS (DEC-371 (7)); DEC-333 (6)'s clamp share past
+# 1.0 % at the candidate's margin STOPS; the fixed set's gain at the rounded vector, by game.
+# The tuner, margin_census and the test binary are frozen into FIT_OUT/bin with their
+# sha256 before the first fit.
+#
+# THE GUARD READING (`guard`, DEC-371 (1)): the guard games split at |column 3| < 1000 and
+# prepared by S122_screen.py sample-prep against the corpus and the fixed set's three views,
+# as S122's side sample was; K on them at HEAD's constants at the candidate's margin (the
+# tuner's own split, S122's side reading's form); the start's and the candidate's losses
+# by game (tools/margin_census --games); the gain jackknifed by game. It must be positive
+# past 1.645 errors and agree with the fixed set's gain within 2.58 errors of the
+# difference, or it STOPS, regeneration by HEAD the recommended answer. S122's side sample,
+# prepared the same way, is read beside it and decides nothing.
+#
+# THE BUILDS. BUILD (feature_audit, the R^2 reading's library) and TUNE_BUILD (the tuner,
+# margin_census, the test binary) are held to HEAD's engine as `sample` holds its datagen
+# (check_build): Release, a clean stamp whose src/, tools/, tests/ and build files are
+# HEAD's, HEAD's bench. DIRTY_OK=1 lets audit, k and ksr2 alone read on a -dirty build whose
+# tree differs from the stamp's commit in nothing under src/ or the build files, the files
+# it does differ in named in the record; never the fit.
+#
+# THE STOPS, each `S126-<STAGE>-STOPPED <which>` for the coordinator: the audit rule; the
+# R^2 at 0.99; the epoch cap at 80000; three margin rounds; a zeroed group; the clamp share;
+# the side reading. A near-collinear pair moved apart at flat gain (DEC-371 (5)) is read by
+# the coordinator from movement.txt and decides by ruling; no script judges it.
+#
+# NOT HERE, the paste's (the step file's section 8, step 4): K re-read at the candidate
+# (`kcheck`), the engine's exact score census, truncation_scan, eval_spread and
+# feature_audit at the candidate, every golden by its script. Nor the density reading of
+# DEC-371 (1), every qs row of the training games: unbuilt.
+#
+# MACHINE TIME, inferred: audit about 1 to 2 min (phase 1's 97 s at 12 threads); K about
+# 40 s (phase 1's 38 s); R^2 one load and a pass, about the same; per fit 40 s to load and
+# 0.30 s an epoch (S102's research pass, from S122's margin fit): a patience stop like
+# S083's and S122's (4400 and 5300 epochs) 22 to 27 min, the 20000 cap 1 h 40 m, 80000
+# 6 h 40 m; a margin round the same again; the guard reading minutes. Worst case, three
+# rounds each run to 80000: about 25 h; DEC-155's night. A watcher's ceiling is twice the
+# expected figure, `fit` 4 h unless the coordinator expects escalation.
+#
+# AFTER LANDING (DEC-376 (6)): the four readings again on the landed tree's clean builds,
+# the dirty ones moved aside first, then the fit and the guard, each from the main checkout:
+#
+#   cd /home/max/ws/chesso && mv .tuning/s126/pre .tuning/s126/pre_phase2_dirty
+#   cd /home/max/ws/chesso && BUILD=/home/max/ws/chesso/build adocs/data/S126_refit.sh audit > .tuning/s126/audit_landed.console 2>&1
+#   cd /home/max/ws/chesso && TUNE_BUILD=/home/max/ws/chesso/build-tune adocs/data/S126_refit.sh k > .tuning/s126/k_landed.console 2>&1
+#   cd /home/max/ws/chesso && adocs/data/S126_refit.sh ties > .tuning/s126/ties_landed.console 2>&1
+#   cd /home/max/ws/chesso && BUILD=/home/max/ws/chesso/build adocs/data/S126_refit.sh ksr2 > .tuning/s126/ksr2_landed.console 2>&1
+#   cd /home/max/ws/chesso && nohup setsid -w env TUNE_BUILD=/home/max/ws/chesso/build-tune adocs/data/S126_refit.sh fit > .tuning/s126/fit_console.txt 2>&1 & echo $!
+#   cd /home/max/ws/chesso && nohup setsid -w env TUNE_BUILD=/home/max/ws/chesso/build-tune adocs/data/S126_refit.sh guard > .tuning/s126/guard_console.txt 2>&1 & echo $!
+#
+# BUILD needs src/chesso, tools/feature_audit and both engine libraries; TUNE_BUILD
+# src/chesso, tools/tuner, tools/margin_census and tests/test_tuner_gradient, all built
+# clean at the landed HEAD (`cmake --build <dir> -j12 --target chesso feature_audit` and
+# `--target chesso tuner margin_census test_tuner_gradient`).
+set -uo pipefail
+
+# The whole body is one brace group, read before any of it runs: bash reads a script as
+# it goes, and S331's measurement failed once on an edit made to its script mid-run.
+{
+
+stage="${1:-}"
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+self="$root/adocs/data/S126_refit.sh"
+# The main checkout, whose .tuning holds every run (DEC-235); a worktree has none.
+main="$(dirname "$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)")"
+TUNING="${TUNING:-$main/.tuning}"
+S122_POOL="$TUNING/s122/corpus"
+SAMPLE_OUT="${SAMPLE_OUT:-$TUNING/s126/sample}"
+
+SAMPLE_SEED=2027126000
+SAMPLE_GAMES=12000
+SEED="${SEED:-$SAMPLE_SEED}"     # overridable for a smoke and nothing else
+GAMES="${GAMES:-$SAMPLE_GAMES}"  # overridable for a smoke and nothing else
+NODES=100000
+THREADS=12
+QUIET=30000
+LEAF=qs
+CORPUS_COMMAND="datagen --out pool.tsv --leaf root,qs,pv --games 150000 --nodes 100000 --threads 12 --seed 2026500349 --quiet-limit 30000 --games-out games.tsv"
+FREE_GB_FLOOR=1
+# S122's side sample: seconds for its games, and HEAD's nps against its engine's.
+RATE_SECONDS=5646
+RATE_GAMES=12000
+NPS_RATIO=0.952
+SETTINGS_RE='datagen: [0-9]+ games, [0-9]+ nodes per move, [0-9]+ threads, seed [0-9]+.*'
+BENCH_RE='^[0-9]+ nodes [0-9]+ nps$'
+
+# Part B's stages (phase 2): their files, all under the main checkout's .tuning.
+S122_PREPARED="$TUNING/s122/prepared/prepared.txt"
+CORPUS_OUT="${CORPUS_OUT:-$TUNING/s126/corpus}"
+PRE_OUT="${PRE_OUT:-$TUNING/s126/pre}"
+FIT_OUT="${FIT_OUT:-$TUNING/s126/fit}"
+GUARD_OUT="${GUARD_OUT:-$TUNING/s126/guard}"
+# A stage's own processes: 0, the machine's, when the coordinator launches it; 19 and
+# fewer threads when a reading shares the machine with a run (FIT_THREADS, below).
+NICE="${NICE:-0}"
+
+marker="S126-$(tr '[:lower:]' '[:upper:]' <<< "${stage:-none}")"
+finished=0
+done_note=""
+reason="the stage stopped before its last check"
+stopped=""
+dpid=""
+trap 'if [[ -n "$stopped" ]]; then echo "$marker-STOPPED $stopped"; elif (( finished )); then echo "$marker-DONE${done_note:+ $done_note}"; else echo "$marker-FAILED $reason"; fi' EXIT
+trap 'reason="stopped by a signal"; [[ -n "$dpid" ]] && kill -TERM "$dpid" 2> /dev/null; exit 143' TERM INT HUP
+
+say() { echo "$*"; }
+fail() { reason="$*"; say "$*"; exit 1; }
+# One of a stage's pre-registered stops: the coordinator's, before anything later.
+stop() { stopped="$*"; say "STOP: $*"; exit 2; }
+
+timeout_cmd=timeout
+command -v timeout > /dev/null 2>&1 || timeout_cmd=gtimeout
+
+# --- the seeds --------------------------------------------------------------------
+
+# The files a seed check reads: text under 20 MB, no *.tsv*, the sample's output left out.
+seed_files() {
+  find "$@" -path "$SAMPLE_OUT" -prune -o -type f -size -20M ! -name '*.tsv*' -print0 2> /dev/null
+}
+
+# A script's default for NAME, from its own assignment line, `NAME=n` or
+# `NAME="${NAME:-n}"`; empty when it has none.
+script_default() {
+  sed -nE "s/^$2=(\"\\\$\\{$2:-)?([0-9]+)(\\}\")?\$/\\2/p" "$1" | head -n 1
+}
+
+# The ranges scripts reserve that no log names, one `seed games threads source` line
+# each: S122's corpus, top-up and side sample, and S331's premise.
+reserved() {
+  local s122="$root/adocs/data/S122_corpus.sh" s331="$root/adocs/data/S331_measure.sh"
+  local games sgames threads cseed tseed sseed pline pgames pthreads pseed
+  games=$(script_default "$s122" GAMES)
+  sgames=$(script_default "$s122" SAMPLE_GAMES)
+  threads=$(script_default "$s122" THREADS)
+  cseed=$(script_default "$s122" CORPUS_SEED)
+  tseed=$(script_default "$s122" TOPUP_SEED)
+  sseed=$(script_default "$s122" SAMPLE_SEED)
+  pline=$(grep -E '^ +GAMES=[0-9]+ NODES=[0-9]+ THREADS=[0-9]+ SEED=[0-9]+ NICE=[0-9]+$' "$s331" | head -n 1)
+  pgames=$(sed -nE 's/.*GAMES=([0-9]+) .*/\1/p' <<< "$pline")
+  pthreads=$(sed -nE 's/.*THREADS=([0-9]+) .*/\1/p' <<< "$pline")
+  pseed=$(sed -nE 's/.*SEED=([0-9]+) .*/\1/p' <<< "$pline")
+  [[ -n "$games" && -n "$sgames" && -n "$threads" && -n "$cseed" && -n "$tseed" && -n "$sseed" ]] ||
+    { say "refused: $s122 gives no GAMES, SAMPLE_GAMES, THREADS, CORPUS_SEED, TOPUP_SEED and SAMPLE_SEED"; return 1; }
+  [[ -n "$pgames" && -n "$pthreads" && -n "$pseed" ]] ||
+    { say "refused: $s331 gives no premise GAMES, THREADS and SEED"; return 1; }
+  echo "$cseed $games $threads S122_corpus.sh CORPUS_SEED"
+  echo "$tseed $games $threads S122_corpus.sh TOPUP_SEED"
+  echo "$sseed $sgames $threads S122_corpus.sh SAMPLE_SEED"
+  echo "$pseed $pgames $pthreads S331_measure.sh premise"
+  # DEC-376 (4). S352's compare runs, whose settings lines left .tuning/ with their run
+  # directories after this sample was checked against them: their `command` lines in the
+  # tracked record, each seed at the most games any of its runs played.
+  local s352="$root/adocs/data/S352_compare.txt" lines
+  lines=$(sed -nE 's/^command +datagen .*--games ([0-9]+) .*--threads ([0-9]+) --seed ([0-9]+) .*/\3 \1 \2/p' "$s352" |
+          sort -k1,1n -k2,2nr | awk '!seen[$1]++')
+  [[ "$(grep -c . <<< "$lines")" == 2 ]] || { say "refused: $s352 gives not the two compare seeds"; return 1; }
+  while read -r pseed pgames pthreads; do
+    echo "$pseed $pgames $pthreads S352_compare.txt"
+  done <<< "$lines"
+  # And this script's own guard games, from their log once they exist; checked against
+  # any run but themselves (seeds_check).
+  echo "$SAMPLE_SEED $SAMPLE_GAMES $THREADS S126_refit.sh sample (.tuning/s126/sample/generate.log)"
+}
+
+# The sample's [SEED, SEED + GAMES) and workers [SEED, SEED + THREADS) against every
+# range above. Writes nothing; non-zero on any meeting or on a check that read nothing.
+seeds_check() {
+  local dirs=() d found logged reserve n met oseed ogames othreads source failed=0
+  read -ra dirs <<< "${SEED_LOGS:-$TUNING $main/adocs/data}"
+  [[ "$root" == "$main" || -n "${SEED_LOGS:-}" ]] || dirs+=("$root/adocs/data")
+  for d in "${dirs[@]}"; do [[ -d "$d" ]] || { say "refused: no directory $d to read logs from"; return 1; }; done
+  found=$(seed_files "${dirs[@]}" | xargs -0 -r grep -IhoE "$SETTINGS_RE" | sed -E 's/[[:space:]]+$//' | LC_ALL=C sort -u)
+  [[ -n "$found" ]] || { say "refused: no datagen settings line under ${dirs[*]}, so no range was checked"; return 1; }
+  grep -qE '^datagen: 150000 games, 100000 nodes per move, 12 threads, seed 2026500349, ' <<< "$found" ||
+    { say "refused: S122's corpus's own settings line is not under ${dirs[*]}: SEED_LOGS misses the main checkout's .tuning"; return 1; }
+  logged=$(sed -E 's/^datagen: ([0-9]+) games, [0-9]+ nodes per move, ([0-9]+) threads, seed ([0-9]+).*/\3 \1 \2/' <<< "$found" |
+           sort -u -k1,1n -k2,2n -k3,3n)
+  reserve=$(reserved) || { echo "$reserve"; return 1; }
+  n=$(grep -c . <<< "$logged")
+  say "seeds     $n runs named by datagen's settings line under ${dirs[*]}, $SAMPLE_OUT left out:"
+  while read -r oseed ogames othreads; do
+    say "seeds       seed $oseed, $ogames games, $othreads threads: [$oseed, $(( oseed + ogames ))), workers [$oseed, $(( oseed + othreads )))"
+  done <<< "$logged"
+  say "seeds     $(grep -c . <<< "$reserve") ranges reserved by a script, beside them:"
+  while read -r oseed ogames othreads source; do
+    say "seeds       $source: seed $oseed, $ogames games, $othreads threads: [$oseed, $(( oseed + ogames ))), workers [$oseed, $(( oseed + othreads )))"
+  done <<< "$reserve"
+  met=""
+  while read -r oseed ogames othreads source; do
+    [[ -n "$oseed" ]] || continue
+    # The guard games' own reservation is not a run this run meets: it is this run.
+    [[ "$source" == "S126_refit.sh sample"* && "$SEED" == "$SAMPLE_SEED" && "$GAMES" == "$SAMPLE_GAMES" ]] && continue
+    (( SEED < oseed + ogames && oseed < SEED + GAMES )) && met+=" [$oseed, $(( oseed + ogames )))"
+    (( SEED < oseed + othreads && oseed < SEED + THREADS )) && met+=" workers [$oseed, $(( oseed + othreads )))"
+  done <<< "$logged"$'\n'"$reserve"
+  if [[ -n "$met" ]]; then
+    say "seeds     refused: the sample's [$SEED, $(( SEED + GAMES ))) or its workers [$SEED, $(( SEED + THREADS ))) meet$met"
+    failed=1
+  else
+    say "seeds     sample [$SEED, $(( SEED + GAMES ))), workers [$SEED, $(( SEED + THREADS ))): meets none of the $n, nor the $(grep -c . <<< "$reserve") reserved"
+  fi
+  return "$failed"
+}
+
+seeds() {
+  [[ "$SEED" == "$SAMPLE_SEED" && "$GAMES" == "$SAMPLE_GAMES" ]] ||
+    say "seeds     SEED $SEED and GAMES $GAMES overridden, a smoke's: the run's are $SAMPLE_SEED and $SAMPLE_GAMES"
+  seeds_check || fail "the seeds meet a recorded range, or no range was read"
+}
+
+# --- the engine -------------------------------------------------------------------
+
+engine_id() {
+  { printf 'uci\nquit\n' | "$timeout_cmd" -k 1 5 "$1" 2> /dev/null | sed -n 's/^id name //p' | head -1 | tr -d '\r'; } || true
+}
+
+bench_of() {
+  printf 'bench\nquit\n' | "$1" 2> /dev/null | grep -E "$BENCH_RE" | tail -1 | cut -d' ' -f1
+}
+
+# HEAD's bench by tools/gate.sh's rule for a parent: the first `Bench: <n>` at or
+# below it (DEC-140).
+head_bench() {
+  git -C "$root" log --format=%B -n 100 HEAD | grep -E '^Bench: [0-9]+$' | head -1 | cut -d' ' -f2 || true
+}
+
+# DATAGEN's engine is HEAD's, or a refusal naming why; sets engine_line, chesso_bin.
+engine_line=""
+chesso_bin=""
+check_engine() {
+  local dg="$1" build cache lib got name rest token bare head bench want
+  [[ -x "$dg" ]] || { say "refused: DATAGEN '$dg' is not an executable"; return 1; }
+  [[ "$(basename "$dg")" == datagen && "$(basename "$(dirname "$dg")")" == tools ]] ||
+    { say "refused: $dg is not <build>/tools/datagen, so its build's engine cannot be found"; return 1; }
+  build="$(dirname "$(dirname "$dg")")"
+  cache="$build/CMakeCache.txt"
+  lib="$build/src/libchesso_engine.a"
+  chesso_bin="$build/src/chesso"
+  [[ -f "$cache" && -f "$lib" && -x "$chesso_bin" ]] ||
+    { say "refused: $build holds no CMakeCache.txt, src/libchesso_engine.a and src/chesso: not a build of this engine"; return 1; }
+  grep -qx 'CMAKE_BUILD_TYPE:STRING=Release' "$cache" || { say "refused: $build is not configured Release"; return 1; }
+  ! grep -qx 'CHESSO_TUNE:BOOL=ON' "$cache" || { say "refused: $build is the tune build (DEC-118)"; return 1; }
+  [[ ! "$chesso_bin" -ot "$lib" ]] ||
+    { say "refused: $chesso_bin is older than $lib, so its stamp does not describe the library datagen links; rebuild $build"; return 1; }
+  [[ ! "$dg" -ot "$lib" ]] ||
+    { say "refused: $dg is older than $lib, the library the stamp is in; rebuild $build"; return 1; }
+  got=$(engine_id "$chesso_bin")
+  [[ -n "$got" ]] || { say "refused: $chesso_bin printed no 'id name' line within 5 s of 'uci'"; return 1; }
+  name="${got%% *}"
+  [[ "$name" == Chesso ]] || { say "refused: $chesso_bin says 'id name $got', which is not this engine"; return 1; }
+  rest="${got#"$name"}"; rest="${rest# }"; token="${rest%% *}"
+  [[ -n "$token" ]] || { say "refused: $chesso_bin says 'id name $got', with no build stamp (before S212)"; return 1; }
+  [[ "$got" != *" tune" ]] || { say "refused: $chesso_bin says 'id name $got': the tune build (DEC-118)"; return 1; }
+  bare="${token%-dirty}"
+  [[ "$bare" == "$token" ]] ||
+    { say "refused: $chesso_bin says '$token': built from uncommitted tracked edits, so what it holds is unknown; rebuild $build from a clean tree"; return 1; }
+  (( ${#bare} >= 7 )) || { say "refused: the stamp '$bare' is under 7 characters, too short to name a commit"; return 1; }
+  git -C "$root" rev-parse --verify --quiet "$bare^{commit}" > /dev/null ||
+    { say "refused: the stamp '$bare' names no commit of $root"; return 1; }
+  head=$(git -C "$root" rev-parse --short HEAD) || { say "refused: git cannot read HEAD in $root"; return 1; }
+  git -C "$root" diff --quiet "$bare" HEAD -- src tools CMakeLists.txt cmake ||
+    { say "refused: $chesso_bin was built at $bare, whose src/, tools/ or build files are not HEAD $head's: not HEAD's engine"; return 1; }
+  want=$(head_bench)
+  [[ "$want" =~ ^[0-9]+$ ]] || { say "refused: no 'Bench: <n>' line in the 100 commits at or below HEAD"; return 1; }
+  bench=$(bench_of "$chesso_bin")
+  [[ "$bench" =~ ^[0-9]+$ ]] || { say "refused: $chesso_bin bench printed no '<nodes> nodes <nps> nps' line"; return 1; }
+  [[ "$bench" == "$want" ]] ||
+    { say "refused: $chesso_bin benches $bench, HEAD $head's Bench: line $want: not HEAD's engine"; return 1; }
+  engine_line="id '$got', built at $bare (src/, tools/ and build files HEAD $head's), bench $bench (HEAD's Bench: $want)"
+  say "engine    $engine_line"
+}
+
+# The corpus's record: its command line is CORPUS_COMMAND, and tools/datagen.cpp at the
+# commit its frozen datagen was built at is HEAD's, so every option and default is the corpus's.
+check_corpus_settings() {
+  local log="$S122_POOL/generate.log" built command
+  [[ -f "$log" && -f "$S122_POOL/datagen.built" ]] ||
+    { say "refused: no $log and $S122_POOL/datagen.built, the corpus's record"; return 1; }
+  command=$(sed -n 's/^command  *//p' "$log" | head -n 1)
+  [[ "$command" == "$CORPUS_COMMAND" ]] ||
+    { say "refused: $log's command line is '$command', not the one this script's settings are read from"; return 1; }
+  built=$(cut -d, -f1 "$S122_POOL/datagen.built")
+  git -C "$root" rev-parse --verify --quiet "$built^{commit}" > /dev/null ||
+    { say "refused: $S122_POOL/datagen.built names '$built', no commit of $root"; return 1; }
+  git -C "$root" diff --quiet "$built" HEAD -- tools/datagen.cpp ||
+    { say "refused: tools/datagen.cpp differs between $built, the corpus's datagen, and HEAD: an option or default may have moved"; return 1; }
+  say "corpus    $log: $command"
+  say "corpus    tools/datagen.cpp at $built, the corpus's datagen, is HEAD's; since then: $(git -C "$root" log --format='%h %s' "$built"..HEAD -- tools/datagen.cpp tools/datagen_rules.hpp | paste -sd ';')"
+}
+
+enough_disk() {
+  local free_gb
+  free_gb=$(df --output=avail -BG "$1" | tail -n 1 | tr -dc '0-9')
+  (( free_gb >= FREE_GB_FLOOR )) ||
+    { say "refused: $free_gb GB free under $1, under the $FREE_GB_FLOOR GB floor (the sample needs about 115 MB)"; return 1; }
+  say "disk      $free_gb GB free under $1; the sample needs about 115 MB"
+}
+
+# --- the sample -------------------------------------------------------------------
+
+sample() {
+  local dg="${DATAGEN:-}" out="$SAMPLE_OUT" log seeds_text frozen sha secs started rc rows games bad
+  [[ -n "$dg" ]] || fail "refused: DATAGEN names no datagen; this stage builds nothing"
+  dg="$(realpath "$dg")"
+  say "S126 sample, DEC-371 (1), $(date -Is)"
+  [[ "$SEED" == "$SAMPLE_SEED" && "$GAMES" == "$SAMPLE_GAMES" ]] ||
+    say "sample    SEED $SEED and GAMES $GAMES overridden, a smoke's: the run's are $SAMPLE_SEED and $SAMPLE_GAMES"
+  if [[ -e "$out" ]]; then
+    [[ -d "$out" && -z "$(ls -A "$out")" ]] ||
+      fail "refused: $out exists and is not empty; a sample is never written over or resumed"
+  fi
+  say "threads   $THREADS, the corpus's; nproc $(nproc 2> /dev/null || sysctl -n hw.ncpu)"
+  check_corpus_settings || fail "refused: the corpus's record"
+  check_engine "$dg" || fail "refused: DATAGEN's engine is not HEAD's"
+  seeds_text=$(seeds_check) || { echo "$seeds_text"; fail "refused: the seeds"; }
+  echo "$seeds_text"
+  mkdir -p "$out" || fail "cannot make $out"
+  enough_disk "$out" || fail "refused: the disk"
+
+  frozen="$out/datagen"
+  cp "$dg" "$frozen.tmp" && chmod +x "$frozen.tmp" || fail "cannot copy $dg into $out"
+  sha=$(sha256sum "$frozen.tmp" | cut -d' ' -f1)
+  [[ "$sha" == "$(sha256sum "$dg" | cut -d' ' -f1)" ]] || fail "the copy of $dg is not its bytes"
+  echo "$sha" > "$out/datagen.sha256" && mv "$frozen.tmp" "$frozen" || fail "cannot freeze $frozen"
+  cp "$self" "$out/run.sh" || fail "cannot copy this script into $out"
+  [[ "$(sha256sum "$frozen" | cut -d' ' -f1)" == "$(cat "$out/datagen.sha256")" ]] ||
+    fail "$frozen is not the datagen frozen"
+
+  secs=$(awk -v g="$GAMES" -v s="$RATE_SECONDS" -v n="$RATE_GAMES" -v r="$NPS_RATIO" 'BEGIN { printf "%d", g * s / n / r + 30 }')
+  say "expected  about $(( secs / 3600 )) h $(( secs % 3600 / 60 )) m for $GAMES games: S122's side sample, $RATE_GAMES games in $RATE_SECONDS s at 7fe9f89, HEAD's nps x $NPS_RATIO (inferred)"
+
+  log="$out/generate.log"
+  started=$(date -Is)
+  {
+    echo "S126 sample, DEC-371 (1)"
+    echo "started   $started"
+    echo "head      $(git -C "$root" rev-parse HEAD), $root"
+    echo "engine    $engine_line"
+    echo "chesso    sha256 $(sha256sum "$chesso_bin" | cut -d' ' -f1)  $chesso_bin"
+    echo "datagen   sha256 $sha  $frozen, frozen from $dg"
+    echo "script    sha256 $(sha256sum "$out/run.sh" | cut -d' ' -f1), adocs/data/S126_refit.sh as it ran, copied to $out/run.sh"
+    echo "invoked   DATAGEN=$dg SAMPLE_OUT=$out TUNING=$TUNING SEED=$SEED GAMES=$GAMES $self sample"
+    echo "$seeds_text"
+    echo "command   datagen --out pool.tsv --leaf $LEAF --games $GAMES --nodes $NODES --threads $THREADS --seed $SEED --quiet-limit $QUIET --games-out games.tsv"
+  } > "$log" || fail "cannot write $log"
+  say "run       $GAMES games into $out, seed $SEED, started $started; datagen's PID in $out/datagen.pid"
+  ( cd "$out" && exec "$frozen" --out pool.tsv --leaf "$LEAF" --games "$GAMES" --nodes "$NODES" \
+      --threads "$THREADS" --seed "$SEED" --quiet-limit "$QUIET" --games-out games.tsv ) >> "$log" 2>&1 &
+  dpid=$!
+  echo "$dpid" > "$out/datagen.pid"
+  wait "$dpid"
+  rc=$?
+  dpid=""
+  echo "ended     $(date -Is), exit $rc" >> "$log"
+  (( rc == 0 )) || fail "datagen exited $rc; $log"
+  echo "S126-SAMPLE-RUN-DONE" >> "$log"
+  grep -q '^repetition: ' "$log" || fail "$log has no 'repetition:' line, datagen's closing one"
+
+  [[ -s "$out/pool.tsv" && -s "$out/games.tsv" ]] || fail "$out holds no pool.tsv or no games.tsv"
+  [[ "$(tail -c 1 "$out/pool.tsv" | wc -l)" -eq 1 ]] || fail "$out/pool.tsv does not end on a newline"
+  read -r rows games bad < <(awk -F'\t' '{ if (NF != 7) bad++; seen[$5] = 1 }
+      END { n = 0; for (g in seen) n++; print NR, n, bad + 0 }' "$out/pool.tsv")
+  (( bad == 0 )) || fail "$out/pool.tsv has $bad rows without seven fields"
+  (( games <= GAMES )) || fail "$out/pool.tsv names $games games, more than the $GAMES played"
+  [[ "$(wc -l < "$out/games.tsv")" -eq "$GAMES" ]] || fail "$out/games.tsv holds $(wc -l < "$out/games.tsv") lines, not $GAMES"
+  {
+    echo "S126 sample $(date -Iseconds): $GAMES games, seed $SEED, datagen sha256 $sha"
+    echo "pool      $rows rows, $games games, sha256 $(sha256sum "$out/pool.tsv" | cut -d' ' -f1)"
+    echo "games     $(awk -F'\t' '{ r[$2]++ } END { printf "%d won by White, %d lost, %d drawn", r["1.0"], r["0.0"], r["0.5"] }' "$out/games.tsv"), sha256 $(sha256sum "$out/games.tsv" | cut -d' ' -f1)"
+  } > "$out/sample.txt" || fail "cannot write $out/sample.txt"
+  cat "$out/sample.txt"
+  done_note="$out"
+}
+
+# --- the filter, DEC-373 (2) ----------------------------------------------------
+
+enough_disk_for() {
+  local free_gb
+  free_gb=$(df --output=avail -BG "$1" | tail -n 1 | tr -dc '0-9')
+  (( free_gb >= $2 )) || { say "refused: $free_gb GB free under $1, under $2 GB: $3"; return 1; }
+  say "disk      $free_gb GB free under $1; $3"
+}
+
+# S122's prepared corpus less the rows of the 406 games, a new file in CORPUS_OUT;
+# adocs/data/S126_filter.py says how, and refuses a CORPUS_OUT holding its outputs.
+filter() {
+  local out="$CORPUS_OUT"
+  [[ -f "$S122_PREPARED" && -f "$S122_POOL/games.tsv" ]] ||
+    fail "refused: no $S122_PREPARED or $S122_POOL/games.tsv"
+  mkdir -p "$out" || fail "cannot make $out"
+  enough_disk_for "$out" 1 "the filtered corpus needs about 485 MB" || fail "refused: the disk"
+  nice -n "$NICE" python3 "$root/adocs/data/S126_filter.py" --prepared "$S122_PREPARED" \
+      --games "$S122_POOL/games.tsv" --bound "$root/adocs/data/S352_count.txt" --out "$out" ||
+    fail "adocs/data/S126_filter.py refused or failed"
+  done_note="$out"
+}
+
+# --- the readings before the fit, the fit and the guard reading -------------------
+
+# DEC-371 (2) as DEC-376 (1) amends it: the 32 names the refit frees, as feature_audit
+# takes them, and the 83 columns it freezes, as the tuner takes them -- DEC-371's 73 and
+# king safety's linear five, the term king_safety.attackers, ten columns.
+FREE_NAMES="material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak"
+FREEZE="mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers"
+SHIPPED_MARGIN=275
+ROUNDS=3
+FIT_EPOCHS="${FIT_EPOCHS:-20000}"            # overridable under SMOKE=1 and nothing else
+ESCALATE_EPOCHS="${ESCALATE_EPOCHS:-80000}"  # the same
+FIT_THREADS="${FIT_THREADS:-12}"             # the fit's 12 but under SMOKE=1; a reading may share
+BUILD="${BUILD:-$root/build}"                # feature_audit's and the R^2 reading's, Release
+TUNE_BUILD="${TUNE_BUILD:-$root/build-tune}" # the tuner's, margin_census's and the tie test's
+TASKSET_CPUS="${TASKSET_CPUS:-}"             # feature_audit takes every thread; this pins it
+SMOKE="${SMOKE:-0}"
+S122_SIDE="${S122_SIDE:-$TUNING/s122/sample}"
+CORPUS="" CORPUS_SHA="" HOLDOUT=""
+VIEWS=()
+build_line=""
+build_commit=""
+dirty_names=""
+
+sha_of() { sha256sum "$1" | cut -d' ' -f1; }
+
+pin() {
+  if [[ -n "$TASKSET_CPUS" ]]; then taskset -c "$TASKSET_CPUS" nice -n "$NICE" "$@"; else nice -n "$NICE" "$@"; fi
+}
+
+# SMOKE=1 is a smoke's and nothing else's: its outputs only under .tuning/coord/, where it
+# may run below the booked epochs and threads, on a build whose stamp is -dirty, and past
+# a reading before the fit that does not pass. Without it every booked setting holds.
+smoke_rules() {
+  if (( SMOKE )); then
+    local dir
+    for dir in "$PRE_OUT" "$FIT_OUT" "$GUARD_OUT"; do
+      [[ "$dir" == "$TUNING/coord/"* ]] || { say "refused: SMOKE=1 writes only under $TUNING/coord/, not $dir"; return 1; }
+    done
+    say "smoke     SMOKE=1: epochs $FIT_EPOCHS and $ESCALATE_EPOCHS, $FIT_THREADS threads, a dirty stamp and a failed reading allowed, never a run's"
+  fi
+}
+
+# The filtered corpus as its record names it (DEC-373 (2)).
+corpus_of() {
+  local record="$CORPUS_OUT/filter.txt" want
+  [[ -f "$record" ]] || { say "refused: no $record: run filter first"; return 1; }
+  want=$(sed -n 's/^after .* sha256 \([0-9a-f]\{64\}\)$/\1/p' "$record")
+  CORPUS="$CORPUS_OUT/corpus.tsv"
+  [[ -n "$want" && -f "$CORPUS" && "$(sha_of "$CORPUS")" == "$want" ]] ||
+    { say "refused: $CORPUS is not the corpus $record records"; return 1; }
+  CORPUS_SHA="$want"
+  say "corpus    $CORPUS, sha256 $want"
+}
+
+# The fixed set's three views as S122's prepared.txt records them; it is not touched
+# (DEC-373 (3)), and the qs view is the fit's --holdout.
+fixed_views() {
+  local v path sha
+  VIEWS=()
+  for v in qs root pv; do
+    path=$(awk -v v="$v" '$1 == "view" && $2 == v { print $3 }' "$S122_PREPARED")
+    sha=$(awk -v v="$v" '$1 == "view" && $2 == v { print $4 }' "$S122_PREPARED")
+    [[ -n "$path" && -f "$path" && "$(sha_of "$path")" == "$sha" ]] ||
+      { say "refused: the fixed set's $v view is not the file $S122_PREPARED records"; return 1; }
+    VIEWS+=("$path")
+  done
+  HOLDOUT="${VIEWS[0]}"
+  say "fixed     the three views' sha256 are $S122_PREPARED's; held out: $HOLDOUT"
+}
+
+# DIR's engine is HEAD's, the sample's check (check_engine) for a build the stages
+# below read: Release, the tune build when WANT is 1 and not otherwise, its chesso's
+# stamp clean at a commit whose src/, tools/, tests/ and build files are HEAD's, its
+# bench HEAD's Bench: line, and each binary named no older than the trace library it
+# links, nor chesso than the engine's. Sets build_line.
+check_build() {
+  local dir="$1" want_tune="$2" lib="$1/src/libchesso_engine_trace.a" got token bare head want bench bin
+  shift 2
+  [[ -f "$dir/CMakeCache.txt" && -x "$dir/src/chesso" && -f "$lib" && -f "$dir/src/libchesso_engine.a" ]] ||
+    { say "refused: $dir holds no CMakeCache.txt, src/chesso and both engine libraries"; return 1; }
+  grep -qx 'CMAKE_BUILD_TYPE:STRING=Release' "$dir/CMakeCache.txt" || { say "refused: $dir is not configured Release"; return 1; }
+  if (( want_tune )); then
+    grep -qx 'CHESSO_TUNE:BOOL=ON' "$dir/CMakeCache.txt" || { say "refused: $dir is not the tune build, which --margin needs"; return 1; }
+  else
+    ! grep -qx 'CHESSO_TUNE:BOOL=ON' "$dir/CMakeCache.txt" || { say "refused: $dir is the tune build"; return 1; }
+  fi
+  [[ ! "$dir/src/chesso" -ot "$dir/src/libchesso_engine.a" ]] || { say "refused: $dir/src/chesso is older than its library; rebuild $dir"; return 1; }
+  for bin in "$@"; do
+    [[ -x "$bin" ]] || { say "refused: no $bin"; return 1; }
+    [[ ! "$bin" -ot "$lib" ]] || { say "refused: $bin is older than $lib; rebuild $dir"; return 1; }
+  done
+  got=$(engine_id "$dir/src/chesso")
+  [[ "$got" == Chesso\ * ]] || { say "refused: $dir/src/chesso says 'id name $got'"; return 1; }
+  token="${got#Chesso }"; token="${token%% *}"
+  if (( want_tune )); then
+    [[ "$got" == *" tune" ]] || { say "refused: $dir/src/chesso says 'id name $got', not the tune build"; return 1; }
+  fi
+  bare="${token%-dirty}"
+  if [[ "$bare" != "$token" ]]; then
+    if (( SMOKE )); then
+      say "smoke     $dir's stamp is '$token', accepted under SMOKE=1 only"
+    elif [[ "${DIRTY_OK:-0}" == 1 && " audit k ksr2 " == *" $stage "* ]]; then
+      # A reading's escape, never the fit's: the tracked files the tree differs in from
+      # the stamp's commit now, named in the record; under src/ or the build files none.
+      dirty_names=$(git -C "$root" diff --name-only "$bare" -- src tools tests CMakeLists.txt cmake | paste -sd ' ')
+      [[ -z "$(git -C "$root" diff --name-only "$bare" -- src CMakeLists.txt cmake)" ]] ||
+        { say "refused: DIRTY_OK=1 and the tree's src/ or build files differ from $bare's"; return 1; }
+      say "dirty     $dir's stamp is '$token', accepted under DIRTY_OK=1 for a reading: the tree differs from $bare in $dirty_names, nothing under src/ or the build files"
+    else
+      say "refused: $dir/src/chesso says '$token': built from uncommitted tracked edits; rebuild $dir from a clean tree"
+      return 1
+    fi
+  fi
+  git -C "$root" rev-parse --verify --quiet "$bare^{commit}" > /dev/null || { say "refused: the stamp '$bare' names no commit"; return 1; }
+  head=$(git -C "$root" rev-parse --short HEAD)
+  git -C "$root" diff --quiet "$bare" HEAD -- src tools tests CMakeLists.txt cmake ||
+    { say "refused: $dir was built at $bare, whose src/, tools/, tests/ or build files are not HEAD $head's"; return 1; }
+  want=$(head_bench)
+  bench=$(bench_of "$dir/src/chesso")
+  [[ "$bench" =~ ^[0-9]+$ && "$bench" == "$want" ]] || { say "refused: $dir/src/chesso benches '$bench', HEAD's Bench: line '$want'"; return 1; }
+  build_commit="$bare"
+  build_line="$dir: id '$got', built at $bare (sources HEAD $head's), bench $bench${dirty_names:+; DIRTY_OK, the tree then differing in $dirty_names}"
+  say "build     $build_line"
+}
+
+# feature_audit over the filtered corpus with DEC-371 (2)'s free set, under the rule
+# phase 1 wrote first (adocs/data/S126_audit_check.py); DEC-373 (4) reads it again here.
+audit() {
+  local dir="$PRE_OUT/audit" fa="$BUILD/tools/feature_audit" rc
+  smoke_rules || fail "refused: SMOKE"
+  corpus_of || fail "refused: the corpus"
+  [[ ! -e "$dir/report.txt" ]] || fail "refused: $dir/report.txt exists; a reading is never written over"
+  check_build "$BUILD" 0 "$fa" || fail "refused: the build"
+  mkdir -p "$dir" || fail "cannot make $dir"
+  {
+    echo "S126 audit, DEC-371 (5), DEC-373 (4), $(date -Is)"
+    echo "corpus    $CORPUS, sha256 $CORPUS_SHA"
+    echo "build     $build_line"
+    echo "audit     sha256 $(sha_of "$fa")  $fa"
+    echo "command   feature_audit --data $CORPUS --free $FREE_NAMES --no-columns"
+    echo "freeze    $FREEZE"
+    [[ -z "$TASKSET_CPUS" ]] || echo "cpus      taskset -c $TASKSET_CPUS, nice $NICE: feature_audit runs a thread per hardware thread"
+  } > "$dir/audit.log"
+  cat "$dir/audit.log"
+  pin "$fa" --data "$CORPUS" --free "$FREE_NAMES" --no-columns > "$dir/report.txt" 2>&1 ||
+    fail "feature_audit failed; $dir/report.txt"
+  python3 "$root/adocs/data/S126_audit_check.py" "$dir/report.txt" > "$dir/check.txt" 2>&1
+  rc=$?
+  cat "$dir/check.txt"
+  grep -E '^identities: (rank over|the free set)' "$dir/report.txt"
+  (( rc == 0 )) && grep -qx 'audit-check: pass' "$dir/check.txt" ||
+    stop "the audit rule fails on the filtered corpus (DEC-373 (4)): $dir/check.txt"
+  done_note="$dir"
+}
+
+# K at HEAD's constants on the filtered corpus's training rows, held for the fit
+# (DEC-371 (4)): the refit's mask, refused first without --hold-levels as phase 1 read it.
+k_stage() {
+  local dir="$PRE_OUT/k" tuner="$TUNE_BUILD/tools/tuner" rc k line
+  smoke_rules || fail "refused: SMOKE"
+  corpus_of || fail "refused: the corpus"
+  fixed_views || fail "refused: the fixed set"
+  [[ ! -e "$dir/k.txt" ]] || fail "refused: $dir/k.txt exists; K is fitted once"
+  check_build "$TUNE_BUILD" 1 "$tuner" || fail "refused: the build"
+  mkdir -p "$dir" || fail "cannot make $dir"
+  pin "$tuner" --data "$CORPUS" --holdout "$HOLDOUT" --only all --freeze "$FREEZE" \
+      --margin "$SHIPPED_MARGIN" --epochs 0 --threads "$FIT_THREADS" --out "$dir/refused.hpp" > "$dir/refused.log" 2>&1
+  rc=$?
+  (( rc != 0 )) && grep -q -- '--hold-levels' "$dir/refused.log" && [[ ! -e "$dir/refused.hpp" ]] ||
+    fail "the refit's mask without --hold-levels was not refused before the load; $dir/refused.log"
+  say "refusal   without --hold-levels: exit $rc, $(head -c 160 "$dir/refused.log")..."
+  {
+    echo "S126 K, DEC-371 (4), DEC-373 (4), $(date -Is)"
+    echo "corpus    $CORPUS, sha256 $CORPUS_SHA"
+    echo "build     $build_line"
+    echo "tuner     sha256 $(sha_of "$tuner")  $tuner"
+    echo "command   tuner --data $CORPUS --holdout $HOLDOUT --only all --freeze $FREEZE --hold-levels --margin $SHIPPED_MARGIN --epochs 0 --threads $FIT_THREADS --out $dir/k.hpp --vector $dir/k.vector"
+  } > "$dir/k.log"
+  pin "$tuner" --data "$CORPUS" --holdout "$HOLDOUT" --only all --freeze "$FREEZE" --hold-levels \
+      --margin "$SHIPPED_MARGIN" --epochs 0 --threads "$FIT_THREADS" --out "$dir/k.hpp" \
+      --vector "$dir/k.vector" >> "$dir/k.log" 2>&1 || fail "the K run failed; $dir/k.log"
+  k=$(sed -n 's/^fitted K = \([0-9.]*\)$/\1/p' "$dir/k.log")
+  [[ "$k" =~ ^[0-9]+\.[0-9]+$ ]] || fail "the K run printed no K; $dir/k.log"
+  for line in 'gauges held: 7 of 7' 'levels held by projection: 8 of 8'; do
+    grep -q "^$line" "$dir/k.log" || fail "$dir/k.log has no '$line'"
+  done
+  grep -qE ', 1131 free$' "$dir/k.log" || fail "$dir/k.log does not free 1131 columns (DEC-376 (1))"
+  echo "$k" > "$dir/k.txt"
+  grep -E '^(engine|trace|held out|gauges held|levels held|fitted K|start:)|free$' "$dir/k.log"
+  done_note="K $k, $dir"
+}
+
+# DEC-371 (13)'s list, by adocs/data/S126_ties.py over the audit's report.
+ties() {
+  local dir="$PRE_OUT/ties" report="$PRE_OUT/audit/report.txt"
+  smoke_rules || fail "refused: SMOKE"
+  [[ -f "$report" ]] || fail "refused: no $report: run audit first"
+  if ! grep -qx 'audit-check: pass' "$PRE_OUT/audit/check.txt" 2> /dev/null; then
+    (( SMOKE )) || fail "refused: $PRE_OUT/audit/check.txt is no pass"
+    say "smoke     the audit is no pass; a smoke goes on"
+  fi
+  [[ ! -e "$dir/ties.txt" ]] || fail "refused: $dir/ties.txt exists; the list is written once, before the fit"
+  mkdir -p "$dir" || fail "cannot make $dir"
+  nice -n "$NICE" python3 "$root/adocs/data/S126_ties.py" "$report" --out "$dir/ties.txt" > "$dir/ties.log" 2>&1
+  cat "$dir/ties.log"
+  grep -qx 'ties: done' "$dir/ties.log" || fail "adocs/data/S126_ties.py refused; $dir/ties.log"
+  echo "list      sha256 $(sha_of "$dir/ties.txt")  $dir/ties.txt" | tee -a "$dir/ties.log"
+  done_note="$dir/ties.txt"
+}
+
+# DEC-371 (14)'s R^2, by adocs/data/S126_ks_r2.cpp built against BUILD's trace library.
+ksr2() {
+  local dir="$PRE_OUT/ksr2" bin rc
+  smoke_rules || fail "refused: SMOKE"
+  corpus_of || fail "refused: the corpus"
+  [[ ! -e "$dir/ks_r2.txt" ]] || fail "refused: $dir/ks_r2.txt exists; a reading is never written over"
+  check_build "$BUILD" 0 || fail "refused: the build"
+  mkdir -p "$dir" || fail "cannot make $dir"
+  bin="$dir/S126_ks_r2"
+  nice -n "$NICE" g++ -O2 -DNDEBUG -std=gnu++20 -march=native -DCHESSO_TRACE -I "$root/src" -I "$root/tools" \
+      "$root/adocs/data/S126_ks_r2.cpp" "$BUILD/src/libchesso_engine_trace.a" -lpthread -o "$bin" > "$dir/build.log" 2>&1 ||
+    fail "adocs/data/S126_ks_r2.cpp did not build; $dir/build.log"
+  {
+    echo "# S126 ks R^2, $(date -Is); build $build_line; binary sha256 $(sha_of "$bin"), adocs/data/S126_ks_r2.cpp sha256 $(sha_of "$root/adocs/data/S126_ks_r2.cpp")"
+    echo "# corpus sha256 $CORPUS_SHA"
+    echo "# freeze $FREEZE"
+  } > "$dir/ks_r2.txt"
+  pin "$bin" "$CORPUS" "$FIT_THREADS" >> "$dir/ks_r2.txt" 2>&1
+  rc=$?
+  cat "$dir/ks_r2.txt"
+  # DEC-376 (1): the bar binds a member of the five that is free. With the five frozen
+  # the ten readings stay in the record and the stage passes on the freeze.
+  if (( rc == 3 )) && [[ ",$FREEZE," == *",king_safety.attackers,"* || ",$FREEZE," == *",king_safety,"* ]]; then
+    echo "rule      pass: the five are frozen (--freeze king_safety.attackers, DEC-376 (1)); their R^2 above is recorded and decides nothing" |
+      tee -a "$dir/ks_r2.txt"
+    rc=0
+  fi
+  (( rc == 3 )) && stop "the linear five's R^2 at or past 0.99 (DEC-371 (14)): $dir/ks_r2.txt"
+  (( rc == 0 )) || fail "the R^2 reading failed; $dir/ks_r2.txt"
+  done_note="$dir/ks_r2.txt"
+}
+
+# The readings the fit stands on (DEC-371 (5), (13), (14); DEC-373 (4); DEC-376), each
+# bound to what it must have been read with -- this corpus, this free set and freeze list,
+# this margin, this tie script's output, this R^2 source -- and to a clean build whose
+# src/ and tools/ are those of TUNER_COMMIT, the commit the fit's tuner was built at.
+# Every failure is named; returns 1 on any (phase 2's fast check, finding A).
+reading_build() {
+  local file="$1" name="$2" tuner_commit="$3" line commit
+  line=$(grep -m1 -E 'build +|; build ' "$file" 2> /dev/null)
+  commit=$(sed -nE 's/.*built at ([0-9a-f]{7,40}) .*/\1/p' <<< "$line" | head -n 1)
+  [[ -n "$commit" ]] || { say "pre       refused: $name names no build commit"; return 1; }
+  if [[ "$line" == *"-dirty"* ]]; then
+    say "pre       refused: $name was read on a -dirty build ($commit-dirty): take it again on a clean one"
+    return 1
+  fi
+  git -C "$root" diff --quiet "$commit" "$tuner_commit" -- src tools ||
+    { say "pre       refused: $name was read on a build at $commit, whose src/ or tools/ differ from $tuner_commit's, the fit's tuner"; return 1; }
+}
+
+pre_check() {
+  local tuner_commit="$1" ok=1 fresh
+  grep -qx 'audit-check: pass' "$PRE_OUT/audit/check.txt" 2> /dev/null || { say "pre       refused: no audit pass in $PRE_OUT/audit/check.txt"; ok=0; }
+  grep -qxF "corpus    $CORPUS, sha256 $CORPUS_SHA" "$PRE_OUT/audit/audit.log" 2> /dev/null || { say "pre       refused: the audit was not read on $CORPUS as it is"; ok=0; }
+  grep -qxF "command   feature_audit --data $CORPUS --free $FREE_NAMES --no-columns" "$PRE_OUT/audit/audit.log" 2> /dev/null &&
+    grep -qxF "freeze    $FREEZE" "$PRE_OUT/audit/audit.log" ||
+    { say "pre       refused: the audit was read with another free set or freeze list than this script's"; ok=0; }
+  reading_build "$PRE_OUT/audit/audit.log" "the audit" "$tuner_commit" || ok=0
+  [[ "$(cat "$PRE_OUT/k/k.txt" 2> /dev/null)" =~ ^[0-9]+\.[0-9]+$ ]] || { say "pre       refused: no K in $PRE_OUT/k/k.txt"; ok=0; }
+  grep -q "corpus sha256 $CORPUS_SHA," "$PRE_OUT/k/k.log" 2> /dev/null || { say "pre       refused: K was not fitted on this corpus"; ok=0; }
+  grep -qF -- "--freeze $FREEZE --hold-levels --margin $SHIPPED_MARGIN " "$PRE_OUT/k/k.log" 2> /dev/null ||
+    { say "pre       refused: K was fitted with another freeze list or margin than this script's"; ok=0; }
+  reading_build "$PRE_OUT/k/k.log" "K" "$tuner_commit" || ok=0
+  grep -qx 'ties: done' "$PRE_OUT/ties/ties.log" 2> /dev/null && [[ -s "$PRE_OUT/ties/ties.txt" ]] || { say "pre       refused: no tie list in $PRE_OUT/ties"; ok=0; }
+  # DEC-376 (2): the list is exactly every tie that ships, and the one this tie script
+  # writes now from the audit's report, byte for byte.
+  python3 "$root/adocs/data/S126_ties.py" --check "$PRE_OUT/ties/ties.txt" > /dev/null 2>&1 ||
+    { say "pre       refused: $PRE_OUT/ties/ties.txt is not exactly the shipped ties (S126_ties.py --check)"; ok=0; }
+  fresh=$(mktemp -u "${TMPDIR:-/tmp}/s126_ties.XXXXXX")
+  if python3 "$root/adocs/data/S126_ties.py" "$PRE_OUT/audit/report.txt" --out "$fresh" > /dev/null 2>&1 &&
+     cmp -s "$fresh" "$PRE_OUT/ties/ties.txt"; then :; else
+    say "pre       refused: $PRE_OUT/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now"
+    ok=0
+  fi
+  rm -f "$fresh"
+  grep -q "^# corpus sha256 $CORPUS_SHA$" "$PRE_OUT/ksr2/ks_r2.txt" 2> /dev/null &&
+    grep -q '^rule      pass' "$PRE_OUT/ksr2/ks_r2.txt" || { say "pre       refused: no R^2 pass on this corpus in $PRE_OUT/ksr2/ks_r2.txt"; ok=0; }
+  grep -qF "adocs/data/S126_ks_r2.cpp sha256 $(sha_of "$root/adocs/data/S126_ks_r2.cpp")" "$PRE_OUT/ksr2/ks_r2.txt" 2> /dev/null &&
+    grep -qxF "# freeze $FREEZE" "$PRE_OUT/ksr2/ks_r2.txt" ||
+    { say "pre       refused: the R^2 reading was taken from another adocs/data/S126_ks_r2.cpp or freeze list than this tree's"; ok=0; }
+  reading_build "$PRE_OUT/ksr2/ks_r2.txt" "the R^2 reading" "$tuner_commit" || ok=0
+  (( ok )) || return 1
+  say "pre       the audit's pass, K $(cat "$PRE_OUT/k/k.txt"), the tie list, the R^2 pass: on sha256 $CORPUS_SHA, this free set and freeze list, clean builds at $tuner_commit's sources"
+}
+
+freeze_into() {
+  cp "$1" "$2.tmp" && chmod +x "$2.tmp" && sha_of "$2.tmp" > "$2.sha256" && mv "$2.tmp" "$2" ||
+    fail "cannot freeze $1 into $2"
+  [[ "$(sha_of "$2")" == "$(cat "$2.sha256")" && "$(sha_of "$1")" == "$(cat "$2.sha256")" ]] ||
+    fail "$2 is not $1's bytes"
+}
+
+# One fit into DIR at margin M, K, EPOCHS: DEC-371 (2) to (5), (12), (13).
+run_fit() {
+  local dir="$1" m="$2" k="$3" epochs="$4"
+  mkdir -p "$dir" || fail "cannot make $dir"
+  echo "command   tuner --data $CORPUS --holdout $HOLDOUT --only all --freeze $FREEZE --hold-levels --tie $TIES --k $k --margin $m --optimiser adam --lr 1 --lambda 0 --epochs $epochs --report 100 --patience 20 --threads $FIT_THREADS --out $dir/fit.hpp --vector $dir/fit.vector" | tee "$dir/command.txt"
+  [[ "$(sha_of "$FIT_OUT/bin/tuner")" == "$(cat "$FIT_OUT/bin/tuner.sha256")" ]] || fail "the frozen tuner changed"
+  # The tuner's own lines into the console as they come, the fit's log beside them: the
+  # start's losses, every report's (each new best marked `*`), the stop and the best.
+  pin "$FIT_OUT/bin/tuner" --data "$CORPUS" --holdout "$HOLDOUT" --only all --freeze "$FREEZE" --hold-levels \
+      --tie "$TIES" --k "$k" --margin "$m" --optimiser adam --lr 1 --lambda 0 --epochs "$epochs" \
+      --report 100 --patience 20 --threads "$FIT_THREADS" --out "$dir/fit.hpp" --vector "$dir/fit.vector" \
+      2>&1 | tee "$dir/fit.log" | grep --line-buffered -E '^(fitted K|start:|epoch |no improvement|best:|WARNING)'
+  (( PIPESTATUS[0] == 0 )) || fail "the fit failed; $dir/fit.log"
+  grep -q '^levels held by projection: 8 of 8' "$dir/fit.log" && grep -q '^gauges held: 7 of 7' "$dir/fit.log" ||
+    fail "$dir/fit.log does not hold the 7 gauges and the 8 levels"
+  python3 "$root/adocs/data/S126_refit.py" fit-read "$dir/fit.log" | tee "$dir/read.txt" || fail "the fit's log is unreadable"
+}
+
+fit() {
+  local out="$FIT_OUT" bin="$FIT_OUT/bin" tb="$TUNE_BUILD" k0 k m round=1 dir decided verdict next secs
+  smoke_rules || fail "refused: SMOKE"
+  if (( ! SMOKE )); then
+    [[ "$FIT_EPOCHS" == 20000 && "$ESCALATE_EPOCHS" == 80000 && "$FIT_THREADS" == 12 ]] ||
+      fail "refused: FIT_EPOCHS, ESCALATE_EPOCHS or FIT_THREADS overridden outside a smoke (DEC-371 (5): 20000, 80000, 12)"
+  fi
+  if [[ -e "$out" ]]; then
+    [[ -d "$out" && -z "$(ls -A "$out")" ]] || fail "refused: $out exists and is not empty; a fit is never written over or resumed"
+  fi
+  corpus_of || fail "refused: the corpus"
+  fixed_views || fail "refused: the fixed set"
+  check_build "$tb" 1 "$tb/tools/tuner" "$tb/tools/margin_census" "$tb/tests/test_tuner_gradient" ||
+    fail "refused: the build"
+  if ! pre_check "$build_commit"; then
+    (( SMOKE )) || fail "refused: a reading before the fit is missing, stale or does not pass (DEC-371 (5), (13), (14); DEC-373 (4); DEC-376)"
+    say "smoke     a reading before the fit does not pass; a smoke goes on"
+  fi
+  k0=$(cat "$PRE_OUT/k/k.txt")
+  TIES="$PRE_OUT/ties/ties.txt"
+  mkdir -p "$bin" || fail "cannot make $bin"
+  enough_disk_for "$out" 1 "a fit writes logs, two headers and two vectors a round, a few MB" || fail "refused: the disk"
+  freeze_into "$tb/tools/tuner" "$bin/tuner"
+  freeze_into "$tb/tools/margin_census" "$bin/margin_census"
+  freeze_into "$tb/tests/test_tuner_gradient" "$bin/test_tuner_gradient"
+
+  # The order of the ties and the hold, and the hold itself, read by the test binary the
+  # tuner's own tree built (phase 1's fast check, finding (a)): both cases, run here.
+  ( cd "$root" && nice -n "$NICE" "$bin/test_tuner_gradient" \
+      "--test-case=the fit copies the ties before it holds the levels,the fit holds the eight mobility levels still under --hold-levels" ) \
+      > "$out/tie_order.txt" 2>&1 || fail "the tie order or the hold reads red; $out/tie_order.txt"
+  grep -qE 'test cases: +2 \| +2 passed' "$out/tie_order.txt" || fail "the two cases did not both run and pass; $out/tie_order.txt"
+  say "tie order $(grep -E 'test cases:' "$out/tie_order.txt")"
+
+  secs=$(( 40 + FIT_EPOCHS * 30 / 100 ))
+  {
+    echo "S126 fit, DEC-371, $(date -Is)"
+    echo "head      $(git -C "$root" rev-parse HEAD), $root"
+    echo "build     $build_line"
+    echo "tuner     sha256 $(cat "$bin/tuner.sha256"), frozen from $tb/tools/tuner"
+    echo "census    sha256 $(cat "$bin/margin_census.sha256"), frozen from $tb/tools/margin_census"
+    echo "test      sha256 $(cat "$bin/test_tuner_gradient.sha256"), frozen from $tb/tests/test_tuner_gradient"
+    echo "corpus    $CORPUS, sha256 $CORPUS_SHA"
+    echo "held out  $HOLDOUT, sha256 $(sha_of "$HOLDOUT")"
+    echo "K         $k0, fitted once at HEAD's constants at $SHIPPED_MARGIN ($PRE_OUT/k), held (DEC-371 (4))"
+    echo "ties      $TIES, sha256 $(sha_of "$TIES")"
+    echo "expected  per fit about 40 s to load and fit K, 0.30 s an epoch: patience stops like S083's and S122's (4400 and 5300 epochs) 22 to 27 min; the cap $FIT_EPOCHS about $(( secs / 3600 )) h $(( secs % 3600 / 60 )) m; $ESCALATE_EPOCHS about $(( (40 + ESCALATE_EPOCHS * 30 / 100) / 3600 )) h; each margin round the same again (inferred)"
+  } | tee "$out/fit.txt"
+
+  m=$SHIPPED_MARGIN
+  while :; do
+    dir="$out/r${round}_m$m"
+    mkdir -p "$dir" || fail "cannot make $dir"
+    # DEC-371 (4), DEC-376 (3): K fitted once, at HEAD's constants and margin, held through
+    # every round; a later round re-reads only the margin's own readings.
+    k=$k0
+    echo "round     $round at margin $m, K $k" | tee -a "$out/fit.txt"
+    run_fit "$dir/e$FIT_EPOCHS" "$m" "$k" "$FIT_EPOCHS"
+    decided="$dir/e$FIT_EPOCHS"
+    if grep -q 'stopped cap' "$decided/read.txt"; then
+      say "cap       the fit stopped on its $FIT_EPOCHS-epoch cap; again at $ESCALATE_EPOCHS from the same start (DEC-371 (5))"
+      run_fit "$dir/e$ESCALATE_EPOCHS" "$m" "$k" "$ESCALATE_EPOCHS"
+      decided="$dir/e$ESCALATE_EPOCHS"
+      grep -q 'stopped cap' "$decided/read.txt" && stop "the epoch cap at $ESCALATE_EPOCHS (DEC-371 (5)): $decided"
+    fi
+    pin "$bin/margin_census" --data "$CORPUS" --vector "$decided/fit.vector" --also "$m" --threads "$FIT_THREADS" \
+        > "$decided/census.txt" 2>&1 || fail "margin_census failed; $decided/census.txt"
+    verdict=$(python3 "$root/adocs/data/S122_screen.py" margin-read "$decided/census.txt" --round "$round" \
+                --margin "$m" --out "$out/rounds.txt" | tail -n 1) || fail "the margin read failed"
+    echo "margin    $verdict" | tee -a "$out/fit.txt"
+    case "$verdict" in
+      MARGIN\ *) break ;;
+      NEXT\ *)
+        next=${verdict#NEXT }
+        # DEC-371 (6): the refit never lowers the margin below what ships.
+        (( next < SHIPPED_MARGIN )) && next=$SHIPPED_MARGIN
+        round=$(( round + 1 ))
+        (( round <= ROUNDS )) || stop "three margin rounds (DEC-371 (6)): $verdict"
+        m=$next ;;
+      *) stop "three margin rounds (DEC-371 (6)): $verdict" ;;
+    esac
+  done
+
+  # The candidate's readings (DEC-371 (6), (7)).
+  python3 "$root/adocs/data/S126_refit.py" movement "$PRE_OUT/k/k.hpp" "$decided/fit.hpp" > "$out/movement.txt" ||
+    fail "the movement reading failed; $out/movement.txt"
+  cat "$out/movement.txt"
+  python3 "$root/adocs/data/S122_screen.py" clamp "$decided/census.txt" --margin "$m" > "$out/clamp.txt" ||
+    fail "the clamp reading failed"
+  cat "$out/clamp.txt"
+  pin "$bin/margin_census" --data "$HOLDOUT" --vector "$PRE_OUT/k/k.vector" --k "$k" --loss-margin "$m" \
+      --games "$out/fixed_start.txt" --threads "$FIT_THREADS" > "$out/fixed_start.log" 2>&1 || fail "the fixed set's start census failed"
+  pin "$bin/margin_census" --data "$HOLDOUT" --vector "$decided/fit.vector" --k "$k" --loss-margin "$m" \
+      --games "$out/fixed_candidate.txt" --threads "$FIT_THREADS" > "$out/fixed_candidate.log" 2>&1 || fail "the fixed set's candidate census failed"
+  python3 "$root/adocs/data/S126_refit.py" gain fixed "$out/fixed_start.txt" "$out/fixed_candidate.txt" > "$out/gain_fixed.txt" ||
+    fail "the fixed set's gain is unreadable"
+  echo "fixed     at the training K $k: $(cat "$out/gain_fixed.txt")"
+  grep -q '^STOP zeroed ' "$out/movement.txt" && stop "a zeroed group (DEC-371 (7)): $(grep '^STOP zeroed ' "$out/movement.txt" | paste -sd ';')"
+  grep -q '^STOP frozen moved ' "$out/movement.txt" && fail "a frozen group moved: $(grep '^STOP frozen' "$out/movement.txt" | paste -sd ';')"
+  grep -q '^STOP' "$out/clamp.txt" && stop "the clamp share past 1.0 % at margin $m (DEC-333 (6))"
+  # Written only past every check (phase 2's fast check, finding D): `guard` reads a fit
+  # through these two files and refuses one without fit.done.
+  {
+    echo "candidate $decided/fit.hpp, sha256 $(sha_of "$decided/fit.hpp")"
+    echo "vector    $decided/fit.vector, sha256 $(sha_of "$decided/fit.vector")"
+    echo "margin    $m"
+    echo "K         $k"
+    echo "rounds    $round"
+    cat "$decided/read.txt"
+    cat "$out/gain_fixed.txt"
+  } | tee "$out/candidate.txt"
+  echo "S126-FIT-DONE $(date -Is), candidate.txt sha256 $(sha_of "$out/candidate.txt")" > "$out/fit.done"
+  done_note="$out (candidate $decided/fit.hpp, margin $m)"
+}
+
+# The readings before the fit held to their inputs, as `fit` holds them, and nothing else:
+# a refusal names the reading. Strict even under SMOKE, so a smoke shows each refusal.
+precheck() {
+  smoke_rules || fail "refused: SMOKE"
+  corpus_of || fail "refused: the corpus"
+  check_build "$TUNE_BUILD" 1 "$TUNE_BUILD/tools/tuner" || fail "refused: the build"
+  pre_check "$build_commit" || fail "refused: a reading before the fit is missing, stale or does not pass"
+  done_note="$PRE_OUT"
+}
+
+# The guard games prepared as S122's side sample was (S122_screen.sh sample_run's split at
+# |column 3| < 1000, then S122_screen.py sample-prep against the corpus and the fixed set's
+# three views), each sample's K at HEAD's constants at the candidate's margin, and the
+# start's and the candidate's losses by game: DEC-371 (1)'s reading, S122's side sample
+# beside it.
+prepare_sample() {
+  local dir="$1" inside="$2"
+  mkdir -p "$dir" || fail "cannot make $dir"
+  python3 "$root/adocs/data/S122_screen.py" sample-prep "$inside" --exclude "$CORPUS" --exclude "${VIEWS[0]}" \
+      --exclude "${VIEWS[1]}" --exclude "${VIEWS[2]}" --out "$dir/sample.tsv" > "$dir/prep.txt" 2>&1 ||
+    stop "sample-prep refused $inside (DEC-345 (5)): $dir/prep.txt"
+  cat "$dir/prep.txt"
+}
+
+# DATA's K at HEAD's constants at margin M (a zero-epoch run, the tuner's own split by
+# game: S122's side reading's probe), then the start's and the candidate's losses on it
+# by game at that K, and the gain, into DIR.
+read_sample() {
+  local dir="$1" name="$2" m="$3" cand="$4" data="${5:-$1/sample.tsv}" k
+  mkdir -p "$dir" || fail "cannot make $dir"
+  pin "$FIT_OUT/bin/tuner" --data "$data" --out "$dir/k.hpp" --margin "$m" --epochs 0 --only material \
+      --threads "$FIT_THREADS" > "$dir/k.log" 2>&1 || fail "the K probe on $data failed"
+  k=$(sed -n 's/^fitted K = \([0-9.]*\)$/\1/p' "$dir/k.log")
+  [[ "$k" =~ ^[0-9]+\.[0-9]+$ ]] || fail "no K on $data"
+  echo "$k" > "$dir/k.txt"
+  pin "$FIT_OUT/bin/margin_census" --data "$data" --vector "$PRE_OUT/k/k.vector" --k "$k" \
+      --loss-margin "$m" --games "$dir/start.txt" --threads "$FIT_THREADS" > "$dir/start.log" 2>&1 || fail "census failed"
+  pin "$FIT_OUT/bin/margin_census" --data "$data" --vector "$cand" --k "$k" \
+      --loss-margin "$m" --games "$dir/candidate.txt" --threads "$FIT_THREADS" > "$dir/candidate.log" 2>&1 || fail "census failed"
+  python3 "$root/adocs/data/S126_refit.py" gain "$name" "$dir/start.txt" "$dir/candidate.txt" > "$dir/gain.txt" ||
+    fail "the $name gain is unreadable"
+  say "$name     K $k: $(cat "$dir/gain.txt")"
+}
+
+guard() {
+  local out="$GUARD_OUT" m cand want
+  smoke_rules || fail "refused: SMOKE"
+  [[ -f "$FIT_OUT/candidate.txt" && -f "$FIT_OUT/gain_fixed.txt" && -f "$FIT_OUT/fit.done" ]] ||
+    fail "refused: $FIT_OUT holds no fit.done: the fit has not finished, or stopped or failed"
+  grep -q "candidate.txt sha256 $(sha_of "$FIT_OUT/candidate.txt")$" "$FIT_OUT/fit.done" ||
+    fail "refused: $FIT_OUT/candidate.txt is not the one fit.done records"
+  [[ -x "$FIT_OUT/bin/tuner" && "$(sha_of "$FIT_OUT/bin/tuner")" == "$(cat "$FIT_OUT/bin/tuner.sha256")" ]] ||
+    fail "refused: $FIT_OUT/bin/tuner is not the fit's frozen tuner"
+  m=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$FIT_OUT/candidate.txt")
+  cand=$(sed -n 's/^vector  *\(.*\), sha256 .*/\1/p' "$FIT_OUT/candidate.txt")
+  want=$(sed -n 's/^vector  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$FIT_OUT/candidate.txt")
+  [[ "$m" =~ ^[0-9]+$ && -f "$cand" && "$(sha_of "$cand")" == "$want" ]] || fail "refused: $FIT_OUT/candidate.txt names no margin and vector as they are"
+  grep -qx 'S126-SAMPLE-RUN-DONE' "$SAMPLE_OUT/generate.log" 2> /dev/null && [[ -f "$SAMPLE_OUT/sample.txt" ]] ||
+    fail "refused: $SAMPLE_OUT holds no finished sample"
+  want=$(sed -n 's/^pool .*, sha256 \([0-9a-f]\{64\}\)$/\1/p' "$SAMPLE_OUT/sample.txt")
+  [[ "$(sha_of "$SAMPLE_OUT/pool.tsv")" == "$want" ]] || fail "refused: $SAMPLE_OUT/pool.tsv is not the pool sample.txt records"
+  [[ "$(sha_of "$S122_SIDE/qs_inside.tsv")" == "$(cat "$S122_SIDE/qs_inside.tsv.done")" ]] ||
+    fail "refused: $S122_SIDE/qs_inside.tsv is not the file its stage wrote"
+  if [[ -e "$out" ]]; then
+    [[ -d "$out" && -z "$(ls -A "$out")" ]] || fail "refused: $out exists and is not empty; a reading is never written over"
+  fi
+  corpus_of || fail "refused: the corpus"
+  fixed_views || fail "refused: the fixed set"
+  mkdir -p "$out/guard" || fail "cannot make $out/guard"
+  # S122_screen.sh sample_run's split of a pool into the recipe's band and the rest.
+  awk -F'\t' -v d="$out/guard" '{ v = $3; if (v < 0) v = -v; print > (d "/qs_" ((v < 1000) ? "inside" : "past") ".tsv") }' \
+      "$SAMPLE_OUT/pool.tsv" || fail "the split failed"
+  say "guard     $(wc -l < "$out/guard/qs_inside.tsv") rows under |column 3| 1000 of $(wc -l < "$SAMPLE_OUT/pool.tsv")"
+  prepare_sample "$out/guard" "$out/guard/qs_inside.tsv"
+  prepare_sample "$out/side" "$S122_SIDE/qs_inside.tsv"
+  read_sample "$out/guard" guard "$m" "$cand"
+  read_sample "$out/side" side "$m" "$cand"
+  # DEC-376 (5): condition 2 reads the fixed set's gain at the fixed set's own K, by the
+  # same probe; the gain at the training K stays the fit's (DEC-371 (7)) and is printed beside.
+  read_sample "$out/fixed" fixed "$m" "$cand" "$HOLDOUT"
+  python3 "$root/adocs/data/S126_refit.py" guard-read "$out/fixed/gain.txt" "$out/guard/gain.txt" \
+      "$out/side/gain.txt" --k-fixed "$(cat "$out/fixed/k.txt")" --k-guard "$(cat "$out/guard/k.txt")" \
+      --k-side "$(cat "$out/side/k.txt")" --fixed-train "$FIT_OUT/gain_fixed.txt" \
+      --k-train "$(sed -n 's/^K  *//p' "$FIT_OUT/candidate.txt")" > "$out/reading.txt" || fail "the guard reading failed"
+  cat "$out/reading.txt"
+  grep -qx 'guard: pass' "$out/reading.txt" || stop "the side reading (DEC-371 (1)): $out/reading.txt"
+  done_note="$out"
+}
+
+case "$stage" in
+  seeds) seeds ;;
+  sample) sample ;;
+  filter) filter ;;
+  audit) audit ;;
+  k) k_stage ;;
+  ties) ties ;;
+  ksr2) ksr2 ;;
+  fit) fit ;;
+  precheck) precheck ;;
+  guard) guard ;;
+  *)
+    reason="usage: $0 seeds | sample | filter | audit | k | ties | ksr2 | precheck | fit | guard"
+    echo "$reason" >&2
+    exit 2 ;;
+esac
+finished=1
+exit 0
+}

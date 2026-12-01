@@ -1,0 +1,51 @@
+# S126 phase 2, DEC-371 (14), DEC-376 (1): `DIRTY_OK=1 BUILD=../chesso-s126b/build-b adocs/data/S126_refit.sh ksr2`, 2026-12-01,
+# the console whole, the freeze list holding king_safety.attackers: the ten R^2 as first read (0.9913 for the eg
+# queen attackers, the STOP line kept), and the stage's pass on the freeze. The first runs, before DEC-376, are in
+# .tuning/coord/S126/ksr2_first, _second and pre_dec371/ksr2.
+
+corpus    /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv, sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e
+dirty     /home/max/ws/chesso-s126b/build-b's stamp is 'f7c703f-dirty', accepted under DIRTY_OK=1 for a reading: the tree differs from f7c703f in tests/test_tuner_gradient.cpp tests/test_tuner_groups.cpp tools/tuner.cpp tools/tuner_groups.hpp, nothing under src/ or the build files
+build     /home/max/ws/chesso-s126b/build-b: id 'Chesso f7c703f-dirty native', built at f7c703f (sources HEAD f7c703f's), bench 4707943; DIRTY_OK, the tree then differing in tests/test_tuner_gradient.cpp tests/test_tuner_groups.cpp tools/tuner.cpp tools/tuner_groups.hpp
+# S126 ks R^2, 2026-12-01T18:00:31+01:00; build /home/max/ws/chesso-s126b/build-b: id 'Chesso f7c703f-dirty native', built at f7c703f (sources HEAD f7c703f's), bench 4707943; DIRTY_OK, the tree then differing in tests/test_tuner_gradient.cpp tests/test_tuner_groups.cpp tools/tuner.cpp tools/tuner_groups.hpp; binary sha256 e2504ad1c8b9316d1f36542984e3aaf61b789a94aa5200363fae263d42f32de6, adocs/data/S126_ks_r2.cpp sha256 08c94c88bb32581c44b4d2798e5ac5089bb4c17155a1a4795529e32031c6a42c
+# corpus sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e
+# freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers
+S126 ks R^2, DEC-371 (14): the linear five on the curve's 22 free columns
+corpus    /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv, 6290136 rows
+trace     6290136 rows, 0 differ from evaluate(), the clamp binds on 9617
+design    feature_audit's, at HEAD's weights, the curve linearised each side at its own x (the local form)
+column    ks_curve_mg[constant]                non-zero on 4317589 rows
+column    ks_curve_mg[knight attackers]        non-zero on 1466298 rows
+column    ks_curve_mg[bishop attackers]        non-zero on 1470335 rows
+column    ks_curve_mg[rook attackers]          non-zero on 1911532 rows
+column    ks_curve_mg[queen attackers]         non-zero on 1224713 rows
+column    ks_curve_mg[zone attacks]            non-zero on 4176966 rows
+column    ks_curve_mg[knight checks]           non-zero on 330393 rows
+column    ks_curve_mg[bishop checks]           non-zero on 296628 rows
+column    ks_curve_mg[rook checks]             non-zero on 1015745 rows
+column    ks_curve_mg[queen checks]            non-zero on 586244 rows
+column    ks_curve_mg[weak]                    non-zero on 3500178 rows
+column    ks_curve_eg[constant]                non-zero on 4203073 rows
+column    ks_curve_eg[knight attackers]        non-zero on 1203253 rows
+column    ks_curve_eg[bishop attackers]        non-zero on 1492318 rows
+column    ks_curve_eg[rook attackers]          non-zero on 1802730 rows
+column    ks_curve_eg[queen attackers]         non-zero on 1694 rows
+column    ks_curve_eg[zone attacks]            non-zero on 3243890 rows
+column    ks_curve_eg[knight checks]           non-zero on 345512 rows
+column    ks_curve_eg[bishop checks]           non-zero on 313953 rows
+column    ks_curve_eg[rook checks]             non-zero on 1234031 rows
+column    ks_curve_eg[queen checks]            non-zero on 307216 rows
+column    ks_curve_eg[weak]                    non-zero on 2842550 rows
+R^2       king_safety_mg[knight attackers]     0.597693  on 22 columns, non-zero on 1333629 rows; alone, ks_curve_mg[knight attackers] r^2 0.510420
+R^2       king_safety_mg[bishop attackers]     0.510285  on 22 columns, non-zero on 1572543 rows; alone, ks_curve_mg[bishop attackers] r^2 0.434903
+R^2       king_safety_mg[rook attackers]       0.679344  on 22 columns, non-zero on 1539763 rows; alone, ks_curve_mg[rook attackers] r^2 0.560561
+R^2       king_safety_mg[queen attackers]      0.773916  on 22 columns, non-zero on 983139 rows; alone, ks_curve_mg[queen attackers] r^2 0.612325
+R^2       king_safety_mg[zone attacks]         0.817921  on 22 columns, non-zero on 3904881 rows; alone, ks_curve_mg[zone attacks] r^2 0.616099
+R^2       king_safety_eg[knight attackers]     0.965877  on 22 columns, non-zero on 1192781 rows; alone, ks_curve_eg[knight attackers] r^2 0.939400
+R^2       king_safety_eg[bishop attackers]     0.970447  on 22 columns, non-zero on 1441208 rows; alone, ks_curve_eg[bishop attackers] r^2 0.954688
+R^2       king_safety_eg[rook attackers]       0.980098  on 22 columns, non-zero on 1521213 rows; alone, ks_curve_eg[rook attackers] r^2 0.965830
+R^2       king_safety_eg[queen attackers]      0.991333  on 22 columns, non-zero on 867594 rows; alone, ks_curve_eg[constant] r^2 0.806323
+R^2       king_safety_eg[zone attacks]         0.960028  on 22 columns, non-zero on 3577983 rows; alone, ks_curve_eg[zone attacks] r^2 0.826971
+largest   king_safety_eg[queen attackers] 0.991333
+rule      STOP: an R^2 of 0.99 or more, DEC-371 (14); the fit stops for a ruling
+rule      pass: the five are frozen (--freeze king_safety.attackers, DEC-376 (1)); their R^2 above is recorded and decides nothing
+S126-KSR2-DONE /home/max/ws/chesso/.tuning/s126/pre/ksr2/ks_r2.txt

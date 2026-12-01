@@ -1,13 +1,13 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md
 excludes:   adding or changing any term, which is what every step above this did
-decisions:  DEC-084, DEC-041, DEC-258, DEC-259
+decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
 paused_by:
-author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
+author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
 done:
 
 ## Amended 2026-10-08, DEC-258 and DEC-259
@@ -25,6 +25,111 @@ rows a draw where the game was decisive (DEC-349 (5) and (6)); the six landed fi
 S121, S123, S125 and S101. It opens with a research pass that states the corpus, what is freed (S124's thirteen
 cells and mop-up's six, at their identity since DEC-364 and DEC-365, and S102's columns if its phase 1 has
 landed), the guards, and a price on S083's record: its paste needed three further verdicts, 20 h 17 m.
+
+## Amended 2026-12-01, DEC-371 and DEC-373: the accepts as the refit's design leaves them
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`) from the research pass's "Proposed accepts, for S344's amendment"
+and the rulings that followed it. No `accepts:` line is rewritten; this section says, clause by clause, what replaces
+what. DEC-371's items are cited by number.
+
+**The goal.** "Every constant in the evaluation" reads as every **shipped** constant, 1141 columns; the 73 that do
+not ship stay frozen at their shipped values (DEC-371 (2)). "Once the search that consumes them has stopped moving"
+no longer holds as an order: S127's lane follows this step (DEC-367, DEC-372 (3)), so the refit is fitted under the
+search as it stands at HEAD.
+
+**The accepts, clause by clause.**
+- *"a fit over the corpus S082 and S083 produce"* is replaced: the corpus is S122's regenerated one, written by
+  S331's `datagen` under the laws (DEC-349 (5), DEC-371 (1)), which leaves out S083's corpus and its old two-fold
+  labels; S082's fixed views stay history, read by no new fit (DEC-349 (6)). Its `corpus.tsv` trains, filtered
+  first by DEC-373 (2): the 9 games S352 could not clear and the 397 stopped at the 400-ply cap, 406 games, leave by
+  a filter on the game id, a script under `adocs/data/` recording the row counts and the sha256 of the corpus before
+  and after; S122's own files are not rewritten and the filtered corpus is a new file. The data preparation writes
+  the filter and its digests before the guard games are read (DEC-373's consequences). Before the fit, 12000 games
+  of HEAD's `datagen` at the corpus's settings, `--leaf qs`, with fresh worker seeds checked against every recorded
+  range, guard it: the refit's held-out gain over HEAD on those games, at their own K, jackknifed by game, must be
+  positive past 1.645 errors and agree with the fixed set's gain within 2.58 errors of the difference, or the fit
+  stops for the coordinator, regeneration by HEAD being the recommended answer (DEC-371 (1)).
+- *"with the held-out figure from the by-game splitter S066 fixed"* is replaced: early stopping and the held-out
+  figure read that corpus's fixed set's qs view, which DEC-373 (3) leaves unfiltered, counting and recording what it
+  holds of the 406. S122's own side sample, 12000 games of `7fe9f89`, is read beside it as the untouched held-out
+  figure. The density reading, every qs row of the same training games, decides nothing unless it beats 46 a game
+  by more than S083's m, a finding for the coordinator (DEC-371 (1)).
+- *"the emitted table carries the provenance stamp S077 added"* holds.
+- *"an SPRT of the whole refit against the incumbent, recorded whatever it comes back as"* is replaced by DEC-371
+  (10): one `{0, 5}` nElo SPRT of the staged refit against HEAD at 8+0.08, Hash 16, `noob_3moves.epd`, concurrency
+  12, in `S122_sprt.sh`'s working-tree form; DEC-143's worst case 41861 games at the midpoint (19.84 h), 25591 on a
+  bound (12.13 h), the cap 20950 rounds, ceiling 40 h; S101's abort rule with DEC-363's bins and DEC-362's resume; an
+  A/A first if the harness moved since 2026-11-12. H1 lands the paste byte for byte, the goldens, the rulings and the
+  documents. H0 or no verdict: nothing lands, the refit is recorded as zero at this control with its diff kept,
+  **no bisection**, and the fixed 1000-pair estimate at 32+0.32, Hash 64, is taken before the step closes, an
+  interval clear of zero on the positive side opening an SPRT there in S283's form. Adjudication is unchanged and
+  read, deciding nothing: `adocs/data/S124_adjudication.py` on the run's PGN against part A's baseline; on H1,
+  S083's Stockfish check of every adjudicated decisive game.
+- *"early stopping is on the held-out split and not on training loss"* holds, in DEC-371 (5)'s form: full-batch
+  Adam at lr 1, `--lambda 0`, `--epochs 20000 --report 100 --patience 20`, `--threads 12`, margin 275, `--holdout`
+  the fixed set, `--hold-levels` (DEC-371 (12)); converged means stopped by patience before the cap; a stop on the
+  cap is run again at 80000 from the same start and read there, and a stop on the cap at 80000 stops for the
+  coordinator. No regularisation (DEC-170): a dependency or collinearity beyond the listed ones in `feature_audit`
+  over the free set, read before the fit under a rule written first, or a near-collinear pair moved apart at flat
+  gain, stops for the coordinator.
+- *"any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as
+  zero"* is sharpened by DEC-371 (7): a group whose every column rounds to 0 at the candidate while one did not at
+  HEAD stops for the coordinator, who ships the zero, stated, or freezes the group at HEAD and refits.
+
+**Added by DEC-371 and DEC-373, each a condition of completion.**
+- (2) Freed: the 1141 shipped columns. Frozen at their shipped values, the 73: `--freeze
+  mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders`
+  -- S124's thirteen cells at F = 128 (DEC-371 (15) settles DEC-364's two wordings), mop-up at 0 (DEC-365), S102's
+  24 at 0.
+- (3) and (12): the mobility levels held by projection, switched on by `--hold-levels`; an endgame level is null only
+  while every `endgame_scale` factor sits at F, which (2) keeps; without the flag the tuner refuses a free set that
+  frees a mobility row with its table half. Phase 1 built it (`f7c703f`).
+- (4) and DEC-373 (4): K fitted once at HEAD's constants on the training rows and held (`--k 0`), re-read at the
+  candidate as the scale reading beside the five piece values, deciding nothing. The feature audit and K are read on
+  the filtered corpus before the fit with DEC-371's expectations unchanged -- rank 1094 of 1141, nullity 47: the 32
+  dead pawn columns, the 7 gauges and the 8 levels, each dead or held -- and a different rank or nullity is a finding
+  that stops the fit.
+- (5) and (14): before the fit, under rules written first, `feature_audit` over the free set, where a dependency
+  or collinearity beyond the listed ones stops for the coordinator, and the R-squared of each of the linear
+  king-safety five on the curve's inputs over the training rows, where 0.99 or more stops for the coordinator; after
+  the fit, a near-collinear pair moved apart at flat gain stops for the coordinator (the clause above).
+- (13) Ties: S121's shipped list, plus a tie only where S121's rule, applied by script to this corpus before the fit,
+  names one; the list recorded before the fit.
+- (6) The margin: DEC-344 (4)'s fixed point from 275 upward, at most three rounds, then the coordinator; DEC-333
+  (6)'s 1.0 % stop at the candidate's margin; the refit never lowers it.
+- (7) Reported before and after: K and its ratio; held-out loss on the fixed set at the start, the float best and the
+  rounded vector; the gain on both side samples by game; per group the L2, the largest move and the columns moved by
+  1 or more; the piece values; the margin and its bound share; the truncation bound and `truncation_scan`'s worst;
+  `feature_audit` at the candidate.
+- (8) as DEC-373 (2) and (5) amend it: the filter above replaces relabelling, and games adjudicated at 2000 cp stay,
+  recorded as unmeasured.
+- (9) Guards: every golden by its script (DEC-142); DEC-344 (9)'s owner's stops carried -- `EXACT_FLOOR` under 157,
+  `MATE_IN_THREE_FLOOR` under 11, a mate-carry ceiling up by more than 2, a recurrence on `test_tuner_gradient`'s
+  1e-6 under DEC-361 -- each in DEC-334's form, the SPRT playing the staged tree and the owner ruling only on H1;
+  inside DEC-299's guard the ceilings and budgets the script answers are applied; a mate-safety property red that
+  is not a golden takes DEC-305's form, no SPRT before the node and rule are found by tool;
+  `POSITIONAL_ROOM` by DEC-059's re-anchor; `CorrHistMax`'s range moving with `PAWN` (DEC-307 (2)); the two
+  stand-pat cases planted at offsets from `QUIET_ROOK_EVAL`, +15 and -85, before any paste; `tools/gate_extra.sh` and
+  the Debug self-play on the staged tree before the run.
+- (11) `2026-09-10_adversarial-F24` closes with this step, on (6) and the tree's clamp derivative, clamp case and
+  share.
+
+**`excludes:`** holds -- "adding or changing any term". By DEC-371 (2) no column that does not ship is freed, so no
+dropped term, unscreened family or cell returns through the refit, and the harness's adjudication is not changed for
+this verdict (DEC-371's Rejected).
+
+**The two sections above.** The 2026-10-08 section's "held-out loss read on S082's fixed validation set" is replaced
+by the fixed set above; its condition on S267's gate is met, +334.88 +/- 18.89 against 232. The 2026-12-01 pointer's
+candidates for freeing -- S124's cells, mop-up's six and S102's columns -- are all frozen by DEC-371 (2).
+
+**Place and price.** First on the machine, then S152's claim (DEC-372 (3)); on H0 or no verdict, S152 runs next on
+the engine then at HEAD, after this step's own 32+0.32 estimate (DEC-374 (1)). 7.4 / 21 / 89 machine-hours with the
+corpus kept, 28 / 42 / 110 regenerated (DEC-371's consequences; section 7 of the research pass), and that price
+stands over S347's table's (DEC-374 (5)).
+
+**Read with DEC-376**, recorded after this section was written (the coordinator, 2026-12-01 evening): the linear king-safety five are
+frozen at their shipped values (1131 free columns, rank 1084, nullity 47), every shipped tie is inherited (S121's four and
+S125's two), K is fitted once, and the guard's second condition reads each set at its own K. "Phase 2" below has each as applied.
 
 ## Why a refit is a step and not a chore
 
@@ -917,3 +1022,245 @@ Left unread: the clang build; the hold on a real fit, which is the next phase's.
 The tie list of DEC-371 (13): S121's shipped ties plus any S121's rule names on this corpus, by script, recorded before
 the fit; the linear five's R-squared on the curve's inputs, DEC-371 (14); `adocs/data/S126_refit.sh` and `.py`, the HEAD
 sample's stage and `S126_sprt.sh` (the research pass's section 8, step 0); the stand-pat offsets of DEC-371 (9).
+
+## Phase 2, 2026-12-01: the tooling for the fit, its readings, the guard and the verdict
+
+Written in `../chesso-s126b` at `f7c703f` by an Opus 5.5 subagent on the coordinator's brief, in two parts: part A, the
+guard games' stage, handed back and launched by the coordinator at 15:22; part B while those games held the machine,
+everything under `nice -n 19`, at most four build jobs, single test binaries, never the gate or a fast suite, no
+`datagen`, no match. No `src/` file is touched. Nothing timed here is a measurement.
+
+### What was written
+
+- `adocs/data/S126_refit.sh`, the refit's stages, each ending on one marker (`-DONE`, `-FAILED`, or `-STOPPED` for a
+  pre-registered stop): `seeds` and `sample` (part A), `filter`, `audit`, `k`, `ties`, `ksr2`, `fit`, `guard`. Its header
+  is the pre-registration of the sample and of the fit, item by item against DEC-371 and DEC-373.
+- `adocs/data/S126_filter.py` (DEC-373 (2)), `adocs/data/S126_ties.py` (DEC-371 (13)), `adocs/data/S126_ks_r2.cpp`
+  (DEC-371 (14)), `adocs/data/S126_refit.py` (the fit's and the guard's readers, and the SPRT's paste check),
+  `adocs/data/S126_sprt.sh` (DEC-371 (10), the estimate of DEC-368 beside it).
+- `tools/tuner_groups.hpp` `mobility_levels_held()`: finding (b)'s refusal. `tests/test_tuner_groups.cpp`: its cases in
+  the existing refusal case. `tests/test_tuner_gradient.cpp`: finding (a)'s case and its fixture rows.
+- `adocs/data/S126_phase2_plants.{patch,txt}`, `S126_sample_smoke.txt`, `S126_filter.txt`, `S126_k_filtered.log`,
+  `S126_ks_r2.txt`, `S126_audit_filtered.txt`, `S126_ties.txt`; `DEV_MANUAL.md`; `adocs/data/README.md`'s rows. `MANUAL.md`: checked, nothing changes:
+  it describes the UCI surface, which no file here touches.
+
+### Part A: the guard games (DEC-371 (1))
+
+The `sample` stage, smoked in the worktree (`adocs/data/S126_sample_smoke.txt`), then launched by the coordinator at
+15:22:19 on the worktree's `build/` (stamp `f7c703f`, bench 4707943), seed 2027126000 against 28 logged runs and 4
+reserved ranges: `S126-SAMPLE-DONE` at 17:07:00, 12000 games, 1509601 qs rows, 5081 won by White, 2853 lost, 4066
+drawn, pool sha256 `e48834a9...`, the frozen datagen `b532f390...`. Its 1 h 45 m against the 1 h 39 m expected shared the
+machine with this phase's nice-19 builds and is no measurement. The engine check is the stamp of `chesso` in the
+datagen's own build directory (datagen carries none), its commit's `src/`, `tools/` and build files HEAD's, HEAD's
+bench, and both binaries no older than the library they link; the settings are held to the corpus's `command` line and
+to `tools/datagen.cpp` at the corpus's build commit byte for byte. Two smoke runs at one seed wrote the same rows,
+games and results with different file digests: twelve threads' rows land in another order (not checked further).
+
+### Phase 1's fast check: findings (a) and (b) (`adocs/data/S126_phase2_plants.txt`)
+
+**(a) The tie order.** "the fit copies the ties before it holds the levels" runs the level case's held run with
+S121's four queen ties, the tied cells out of the mask, the ties copied before the first step. The level case's
+fixture never reaches the queen's last cells, so neither the anchor nor its tied cells would take a step and a wrong
+order would read as a right one; three rows of a lone queen on a bare board are appended in a fixture of the case's
+own, and the case first establishes, from the trace, that a queen cell from 25 up is read at both halves and that
+each anchor takes a step of its own at the last epoch (`descend()` on a copy of the run's state, over 1e-6). Green as
+shipped, 168 assertions, the largest held sum 8.53e-13; red with the two calls swapped (the patch), the queen's sums
+-0.0195 (middlegame) and -0.0236 (endgame) against 1e-9, every other assertion green; green again with the patch
+reverted. The main entry of `test_tuner_gradient`, its six planted-vector cases excluded as ctest excludes them: 18 of
+18, 65317 assertions.
+
+**(b) The refusal's gap: the claim holds.** From `tools/tuner_trace.hpp`: material is `SITE_MATERIAL`, added
+untapered; mobility is `SITE_MOBILITY`, one taper whose two weights sum to one in the smooth score; so `piece_value[t]`
++ c with every cell of both of t's mobility rows - c moves no smooth score but where the clamp binds (mobility is a
+clamped site, material is not) and, off F, through S124's factor, whose E1 holds the material and not the rows. It is
+the piece's gauge less its two levels, and uses no table column. HEAD's tuner fitted `--only material,mobility`
+holding nothing (`gauges held: 0 of 7`, `levels held by projection: 0 of 8`). The new cases -- `--only
+material,mobility`, `--only all --freeze psqt,endgame_scale`, the queen's value and rows alone, each with its
+precondition that the value and every cell are free and no square is -- read 7 failures of 34 on the unchanged
+refusal; with the fix 34 of 34, the whole binary 22 of 22 cases, 43267 assertions, and the tuner refuses the command
+before it hashes the corpus. The fix is general, per piece knight to queen: the null directions a g + b d_mg + e d_eg
+the free set can move (a block with no free column forces its coefficient to zero) against those the held gauge and
+levels span; the levels' own case keeps its message. Recorded commands it would now reject: none (every recorded
+`--only` frees one family's groups, or `--only all` with the tables free; no recorded fit freezes `psqt`).
+`DEV_MANUAL.md`'s "freeze one side" now says the values must not be left free beside the rows with the table frozen.
+DEC-371's own free set passes with `--hold-levels` and is refused without it (the `k` stage reads both, below).
+
+### DEC-373's filter (`adocs/data/S126_filter.txt`)
+
+`corpus.tsv` 6307294 rows of 137991 games (sha256 `04c596de...`) to **6290136 rows of 137618 games**, sha256
+`fd6b2a4c...`: 17158 rows of 373 games removed, the 9 possible games' 414 rows (S352's count) and 16744 rows of 364 of
+the 397 capped games. The fixed set's qs view, untouched, holds **12146 rows of 33 of the capped games** and none of the
+nine; every one of the 406 has rows on one side or the other (the 33 held out, the rest trained on). The ids, each
+with its reason and its rows on each side, are in the record.
+
+### The readings before the fit
+
+Each a stage of `S126_refit.sh`, on the filtered corpus (sha256 `fd6b2a4c...`), under `nice -n 19` at four threads
+(`feature_audit`, which runs a thread per hardware thread, pinned to four CPUs). The builds were this worktree's
+`build-b` (Release) and `build-tune-b` (the tune build), both stamped `f7c703f-dirty`: the tree then differed from
+`f7c703f` in `tools/tuner_groups.hpp` (finding (b)'s refusal) and two test files, nothing under `src/` or the build
+files, and both bench 4707943. The stages refuse such a build; `DIRTY_OK=1`, written for this, lets `audit`, `k` and
+`ksr2` -- never `fit` -- read on one and names the differing files in each record. The coordinator may take the four
+again on the landed tree's clean builds (minutes each) by moving `.tuning/s126/pre/` aside.
+
+- **The audit** (`adocs/data/S126_audit_filtered.txt`, DEC-373 (4)): **`audit-check: pass`**. The trace is
+  `evaluate()` on every row, the clamp binding on 9617 rows (9619 on the unfiltered corpus); the whole design rank exactly **1166 of
+  1214, nullity 48**; the free set **1141 columns, rank 1094, nullity 47**, spanned by the 32 dead columns, the 7 gauges
+  and the 8 projected levels; design check 1.02e-12, linearisation check 1.82e-10; the highest collinearity space's
+  count at 0.961, frozen. The same rank and nullity as phase 1 on the unfiltered corpus, as DEC-373 (4) expects.
+- **K** (`adocs/data/S126_k_filtered.log`): without `--hold-levels` the refit's mask is refused before any load, exit
+  1; with it 1141 free, 7 gauges and 8 levels held, **`fitted K = 1.2240`** against phase 1's 1.2171 on the unfiltered
+  corpus (+0.57 %); start train 0.083713, validation 0.084847.
+- **The tie list** (`adocs/data/S126_ties.txt`, DEC-371 (13)): S121's rule names exactly S121's shipped four,
+  `mobility_queen_mg` and `_eg` 26 and 27 tied to 25 (690 and 740 games a half); the list was those four, and is
+  six under DEC-376 (2), below. Beside it,
+  deciding nothing: `phalanx_mg[5]` and `_eg[5]` read 201 games, a free cell under the threshold that S125's own rule
+  tied to `[4]` and that ships tied (86 and 86, 68 and 68); DEC-371 (13) names S121's rule and list alone, so it is
+  untied here, a finding for the coordinator below. Mop-up's corner, 388 games, is frozen.
+- **The linear five's R^2 on the curve** (`adocs/data/S126_ks_r2.txt`, DEC-371 (14)): **STOP**. The columns are
+  `feature_audit`'s design at HEAD's weights, the curve linearised each side at its own x, every training row:
+  middlegame 0.598, 0.510, 0.679, 0.774, 0.818 (knight, bishop, rook, queen attackers, zone attacks); endgame 0.966,
+  0.970, 0.980, **0.991**, 0.960. `king_safety_eg[queen attackers]` passes 0.99. Alone, the curve's endgame constant
+  column explains 0.806 of it: the shipped curve's endgame queen-attacker weight is -512, so a side whose queen attacks
+  has its endgame x below zero and its curve switched off, and the curve's endgame columns then say which side has the
+  attacking queen; the other endgame attacker columns sit at 0.94 to 0.97 on their own curve column alone, x being
+  near its constant where the curve is on. **The fit stops here for a ruling, as DEC-371 (14) has it**: the `fit` stage
+  refuses on it (`.tuning/coord/S126/fit_refused_console.txt`). The slice the smokes used read the same column at 0.988. Ruled by DEC-376 (1), below:
+  the five frozen by a named term, and the stage passes on the freeze.
+
+### The stages that are not readings yet
+
+- **`fit`**, DEC-371 (2) to (7), (12), (13): refused unless the four readings above pass on the corpus's sha256, and
+  unless the two cases "the fit copies the ties before it holds the levels" and "the fit holds the eight mobility levels
+  still under --hold-levels" pass in the test binary of the tuner's own build directory, run at the stage's start after
+  that binary, the tuner and `margin_census` are frozen into `FIT_OUT/bin` with their sha256. **How the test binary is
+  held to the tuner's tree:** both are read from `TUNE_BUILD`, whose `chesso` stamp must be clean at a commit whose
+  `src/`, `tools/`, `tests/` and build files are HEAD's, and both must be no older than that build's trace library, whose
+  `chesso.o` carries the stamp. That binds them to one tree as far as the directory's own build does, the strength of
+  `sample`'s check of its datagen; a binary copied in by hand from another tree would pass, and only building both in
+  the stage would close that, which the stage, building nothing, does not. Then the fit, `--only all --freeze <the 73 and, since DEC-376 (1), king_safety.attackers>
+  --hold-levels --tie <the list> --k <K> --margin 275 --optimiser adam --lr 1 --lambda 0 --epochs 20000 --report 100
+  --patience 20 --threads 12` against the fixed set's qs view; the cap's re-run at 80000; the margin's fixed point by
+  `margin_census` and `S122_screen.py margin-read`, never below 275, every round at the one K (DEC-376 (3)); the
+  movement, the clamp share and the fixed set's gain at the decided round. Its stops are `S126-FIT-STOPPED`.
+- **`guard`**, DEC-371 (1): S122's side-sample preparation of the guard games, each sample's K, both vectors' losses by
+  game, the two conditions, S122's side sample beside it.
+- **`adocs/data/S126_sprt.sh`**, DEC-371 (10): `{0, 5}` nElo at 8+0.08, Hash 16, cap 20950 rounds, 41861 games at the
+  midpoint (19.84 h) and 25591 on a bound (12.13 h) by the nElo formula; `estimate`, 1000 rounds at 32+0.32, Hash 64,
+  for H0 or no verdict (DEC-368); the abort rule in S267's form; the three outcomes; no bisection. Refuses while the
+  coordinator's pins are unfilled; past them it checks REF against the commit the fit's frozen tuner was built at,
+  the staged paste against the pinned candidate (`S126_refit.py paste-check`) and `src/search_params.hpp`'s diff to
+  the LazyEvalMargin and CorrHistMax rows.
+- **Smokes** (`adocs/data/S126_phase2_smoke.txt`): every stage on a 6000-row slice under `SMOKE=1`; `fit` to its cap's
+  stop and, at the booked epochs, to a patience stop through every reading to `S126-FIT-DONE`; `guard` on the real
+  guard games to its stop (the slice's candidate is its start, so the gain is 0). Not exercised: a second margin round,
+  the three-round stop, a zeroed group, the clamp stop, the guard's pass, `S126_sprt.sh` past its pins. Read beside the
+  guard smoke: HEAD's guard games read K 1.0135 at HEAD's constants by the tuner's own split, against S122's side
+  sample's recorded 1.0080 (`.tuning/s122/screen/side/sample.k`): the all-rows samples read a K near 1.01 where the
+  46-a-game corpus reads 1.22.
+
+### The tree's gate, on the quiet machine
+
+AGENTS.md's TESTS chain in this worktree, `CLANG_FORMAT_MAJOR=22`, its builds `build-b` and `build-tune-b`, 17:31 to
+17:40 after the coordinator's gates: both builds clean, **63 of 63** fast in each, `./clang-format.sh --check` clean
+(`.tuning/coord/S126/phase2_gate.log`). Both benches 4707943. Again after DEC-376 (1)'s terms changed
+`tools/tuner_groups.hpp`, `tools/tuner.cpp` and `tests/test_tuner_groups.cpp`, 18:00 to 18:10: both builds clean, 63 of 63
+in each, format clean (`.tuning/coord/S126/phase2_gate2.log`). The three C++ files changed were clean at HEAD, so
+`clang-format-22 -i` moved only this phase's lines.
+
+### What the brief or the plan had that the code or the corpus says otherwise
+
+1. **DEC-371 (14) fires** (ruled: DEC-376 (1), below): `king_safety_eg[queen attackers]` reads R^2 0.9913 on the curve's 22 free columns. The fit
+   cannot start before a ruling; the `fit` stage refuses. The reading's form is this phase's: DEC-371 (14) says "on the
+   curve's inputs", and the inputs as counts span a linear column exactly (each is a difference of two sides' counts),
+   so the reading is taken against the columns the fit moves, the curve's design at HEAD's weights; the coordinator may
+   rule another form.
+2. **S125's shipped tie, phalanx 5 to 4, is outside DEC-371 (13)** (ruled: DEC-376 (2), below): S125's rule, the same 1000-game threshold, names it
+   on this corpus (201 games) and it ships tied, while (13) names S121's rule and list alone. As written the refit frees
+   `phalanx_mg[5]` and `_eg[5]` on 201 games. For a ruling: tie it (DEC-331 (6), DEC-084), or not.
+3. **The `ksr2` and pre-fit builds were dirty.** The stages hold every build to a clean stamp; a worktree carrying the
+   phase's own staged edits cannot build one without a commit or a stash, neither of which this phase may make, so
+   `DIRTY_OK=1` lets the three readings read on such a build and names the differing files (no `src/` file). The fit has
+   no such escape.
+4. **Margin rounds and K** (ruled: DEC-376 (3), below): DEC-371 (4) holds K and (6) runs DEC-344 (4)'s rounds; S122's rounds fitted K at each round's
+   margin. The `fit` stage does that for a round past the first, K at HEAD's constants at the round's margin, held for
+   the round; round 1's K is the `k` stage's. A ruling may want round 1's K held through every round instead.
+5. **The fixed set holds 33 of the 397 capped games** (12146 rows), untouched by DEC-373 (3); every held-out figure,
+   start and best, reads them.
+6. The brief's expected K "near 1.2171" reads 1.2240 on the filtered corpus; the rank and nullity are phase 1's.
+7. **The seed check no longer sees S352's ranges** (ruled: DEC-376 (4), below). At the sample's launch it read 28 logged runs; at 17:35 it read 24:
+   S352's compare runs (2027352000 at 2, 2400 and 12000 games, 2027352100 at 120) had their settings lines in run
+   directories under `.tuning/` that are gone since, and the tracked `adocs/data/S352_compare.txt` keeps their
+   `command` lines, which S122's mechanism does not read. The sample was checked against them; a later run's check
+   would not be. For a ruling: reserve them in `S126_refit.sh`'s `reserved()` from that record, or read `command`
+   lines too.
+
+### DEC-376's rulings, applied (2026-12-01, the evening)
+
+The coordinator ruled on the stop and the open points above as DEC-376, recorded at landing. Applied here, item by
+item:
+
+- **(1) The linear five frozen, by a named term.** The ruling first named the group `king_safety`; `free_mask()` gives
+  it 18 columns, the five and four more a half -- `KS_SHIELD_NEAR`, `KS_SHIELD_FAR`, `KS_OPEN_FILE`,
+  `KS_HALF_OPEN_FILE`, shipping 16, 7, -47, -25 and -8, -1, -4, 19 -- so it was stopped and ruled again: a term.
+  `tools/tuner_groups.hpp` gains `KING_SAFETY_TERMS`, `king_safety.attackers` (the five, `KS_KNIGHT_ATTACKERS` to
+  `KS_ZONE_ATTACKS`), `king_safety.shield` and `king_safety.files`, the group covered whole, a `static_assert` on the
+  engine's order and width, `--only` and `--freeze` taking them as every other term, the tuner's usage and both
+  refusals listing them. Test first: `test_tuner_groups` "the king safety terms partition the king safety group"
+  (the ten columns by the layout's bases and the engine's enum, `--freeze king_safety.attackers` under `--only all`
+  leaving the eight free, misspelt names refused, the three covering the group once) did not compile before the term
+  existed, and the built tuner refused `--freeze king_safety.attackers` as an unusable list; green after, the whole
+  binary 23 of 23. `FREEZE` gains `king_safety.attackers`. **The audit's rule, restated before its re-read**
+  (`adocs/data/S126_audit_check.py`'s docstring): the free set 1141 less the ten, **1131 columns, rank 1084, nullity
+  47**, the same 32 dead columns, 7 gauges and 8 levels, each dead or held, none of the ten among the 47; no free
+  column's collinearity at 0.99 or more; every other clause as written. The `k` stage's free count, `S126_refit.py`'s
+  `FREE_COLUMNS` and its group table follow; `ksr2` passes on the freeze and keeps the ten readings and the 0.9913.
+  `movement.txt` lists every curve input, start and candidate. Re-read, in this worktree on build-b and build-tune-b (`DIRTY_OK=1`, 12 threads; the
+  first DEC-371 reads moved to `.tuning/coord/S126/pre_dec371/`): **the audit `audit-check: pass`, the free set 1131
+  columns at rank 1084, nullity 47**, the whole design 1166 of 1214 (`adocs/data/S126_audit_filtered.txt`); **K
+  1.2240**, 1131 free, 7 of 7 gauges and 8 of 8 levels held, the mask refused without `--hold-levels`
+  (`adocs/data/S126_k_filtered.log`); `ksr2` passing on the freeze, the 0.9913 kept (`adocs/data/S126_ks_r2.txt`).
+- **Condition 2's K, ruled on the fast check's finding B** (cited "(5)" in that ruling, the number the dirty-build
+  readings carry below; the record of DEC-376 settles it). The guard's condition 2 reads the fixed set's gain at the fixed set's own K, fitted at
+  HEAD's constants by the probe the guard games get (0.9846 on the smoke, the fast check's figure); the gain at the
+  training K stays the fit's reading and is printed beside it, every gain labelled with its K.
+- **The phase's fast check, A to E.** (A) `pre_check` binds each reading to its inputs and refuses by name: the
+  audit's record must name this free set and freeze list, K's command the freeze list and margin 275, the tie list be
+  byte for byte a fresh `S126_ties.py` run, the R^2 record name the current source's sha256 and the freeze list, and
+  every reading come from a clean build at the fit's tuner's `src/` and `tools/`; a `precheck` stage runs it alone,
+  strict under `SMOKE=1`, and refused a stale tie list, a stale free set and the dirty readings by name. (B) as
+  above. (C) `S126_sprt.sh` refuses a tree whose `LazyEvalMargin` is not the candidate header's margin (smoked at 300
+  against 275). (D) `candidate.txt` and a new `fit.done` are written only past every check, and `guard` refuses a fit
+  without `fit.done` (smoked on a stopped fit). (E) `S126_refit.py`'s groups split `king_safety` into its three terms,
+  so the five read frozen and unmoved and a moved one fails the fit; `S126_ks_r2.cpp`'s header says it reads the five
+  alone. Evidence: `adocs/data/S126_phase2_smoke.txt`, blocks 9 to 11.
+- **(2) Ties: every shipped tie.** Six free -- S121's four, S125's `phalanx` 5 to 4 in both halves -- and S124's
+  `endgame_scale 11 10` on a frozen group, held by the freeze; no other family recorded one (S101's 0 of 48, S123's
+  none, S122's tie files empty, S135 has no tie rows, S102's columns frozen). `adocs/data/S126_ties.py` enumerates them
+  from the records and checks them; both rules name the six again on the filtered corpus (queen 690 and 740 games,
+  `phalanx[5]` 201); `fit` refuses any other list (`S126_ties.py --check`). `adocs/data/S126_ties.txt`.
+- **(3) K held through every round**, the `k` stage's 1.2240; the per-round K probe is gone.
+- **(4) Reserved ranges**: S352's two from `adocs/data/S352_compare.txt`'s command lines, the guard games' own,
+  which their own seed skips.
+- **(5)** `DIRTY_OK` unchanged; the four readings are one command each from the main checkout (the stage header).
+- **(6)** The fit's console now carries the tuner's own lines as they come: the start's losses, every report (each
+  new best marked), the stop, the best.
+- **The curve's eg queen-attacker weight, -512, is a lead and not a finding of this step**: under a queen attack the
+  curve's endgame half is switched off by it, and 1694 rows' linearised column sees it; changing a term is outside
+  S126's `excludes:`. It is no bound: the tuner boxes only `endgame_scale`'s factors (`box_scales()`); the engine's
+  one bound on the curve is `ks_curve_reach()` against 46340 (`src/evaluation.cpp`), which the shipped endgame half
+  reaches at 9171; S122's fit `1245_e20000` stopped on patience at epoch 5300, its best 2000 earlier, and -512 is that
+  best rounded to the integer the header emits.
+
+### Still unbuilt or unrun
+
+- The fit and the guard reading, waiting on the ruling of (14) above; the SPRT, on the fit and the paste.
+- The paste and everything read at it (the step file's section 8, step 4): K at the candidate (`kcheck`), the exact-score
+  census, `truncation_scan`, `eval_spread`, `feature_audit` at the candidate, every golden by its script, the owner's
+  stops, `tools/gate_extra.sh` and the Debug self-play.
+- The density reading of DEC-371 (1), every qs row of the training games: unbuilt (it would need DEC-373's filter over
+  `pool.tsv.qs.train` too).
+- The stand-pat offsets of DEC-371 (9): not in this phase's brief, unbuilt.
+- `S126_sprt.sh` past the paste check: a pinned scratch copy was dry-checked to it on this unpasted worktree, which it
+  refuses there as it must; no pasted tree exists yet to take it further.
+

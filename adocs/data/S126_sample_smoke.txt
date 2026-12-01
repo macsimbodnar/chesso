@@ -1,0 +1,111 @@
+S126 phase 2, part A: adocs/data/S126_refit.sh's seeds and sample stages smoked, 2026-12-01, in the worktree
+../chesso-s126b at f7c703f; build/ configured Release (DEV_MANUAL.md's command) and built at -j8 there before
+the script existed, so its chesso answers 'id name Chesso f7c703f native' and benches 4707943. Outputs in
+.tuning/coord/S126/smoke_sample/ (gitignored). Each block: the command, its exit, its lines; the per-run
+'seeds' lines (26 runs, then 27) are in seeds_real.txt there and cut here, the verdicts kept.
+
+== 1. adocs/data/S126_refit.sh seeds    (the run's seed, 2027126000, 12000 games) -> exit 0, 7.5 s
+seeds     26 runs named by datagen's settings line under /home/max/ws/chesso/.tuning /home/max/ws/chesso/adocs/data /home/max/ws/chesso-s126b/adocs/data, /home/max/ws/chesso/.tuning/s126/sample left out:
+seeds     4 ranges reserved by a script, beside them:
+seeds       S122_corpus.sh CORPUS_SEED: seed 2026500349, 150000 games, 12 threads: [2026500349, 2026650349), workers [2026500349, 2026500361)
+seeds       S122_corpus.sh TOPUP_SEED: seed 2026800349, 150000 games, 12 threads: [2026800349, 2026950349), workers [2026800349, 2026800361)
+seeds       S122_corpus.sh SAMPLE_SEED: seed 2026700349, 12000 games, 12 threads: [2026700349, 2026712349), workers [2026700349, 2026700361)
+seeds       S331_measure.sh premise: seed 2026410331, 24 games, 2 threads: [2026410331, 2026410355), workers [2026410331, 2026410333)
+seeds     sample [2027126000, 2027138000), workers [2027126000, 2027126012): meets none of the 26, nor the 4 reserved
+S126-SEEDS-DONE
+
+== 2. SEED=2026700355 adocs/data/S126_refit.sh seeds    (inside S122's side sample, logged and reserved) -> exit 1
+seeds     SEED 2026700355 and GAMES 12000 overridden, a smoke's: the run's are 2027126000 and 12000
+seeds     26 runs named by datagen's settings line under /home/max/ws/chesso/.tuning /home/max/ws/chesso/adocs/data /home/max/ws/chesso-s126b/adocs/data, /home/max/ws/chesso/.tuning/s126/sample left out:
+seeds     4 ranges reserved by a script, beside them:
+seeds     refused: the sample's [2026700355, 2026712355) or its workers [2026700355, 2026700367) meet [2026700349, 2026712349) workers [2026700349, 2026700361) [2026700349, 2026712349) workers [2026700349, 2026700361)
+the seeds meet a recorded range, or no range was read
+S126-SEEDS-FAILED the seeds meet a recorded range, or no range was read
+
+== 3. SEED=2026800400 GAMES=36 adocs/data/S126_refit.sh seeds    (inside S122's top-up, reserved, never logged) -> exit 1
+seeds     SEED 2026800400 and GAMES 36 overridden, a smoke's: the run's are 2027126000 and 12000
+seeds     26 runs named by datagen's settings line under /home/max/ws/chesso/.tuning /home/max/ws/chesso/adocs/data /home/max/ws/chesso-s126b/adocs/data, /home/max/ws/chesso/.tuning/s126/sample left out:
+seeds     4 ranges reserved by a script, beside them:
+seeds     refused: the sample's [2026800400, 2026800436) or its workers [2026800400, 2026800412) meet [2026800349, 2026950349)
+the seeds meet a recorded range, or no range was read
+S126-SEEDS-FAILED the seeds meet a recorded range, or no range was read
+
+== 4. SEED=2027352005 GAMES=36 DATAGEN=<the worktree's build> SAMPLE_OUT=.../collide ... sample    (S352's compare) -> exit 1, nothing written
+S126 sample, DEC-371 (1), 2026-12-01T15:15:37+01:00
+sample    SEED 2027352005 and GAMES 36 overridden, a smoke's: the run's are 2027126000 and 12000
+threads   12, the corpus's; nproc 12
+corpus    /home/max/ws/chesso/.tuning/s122/corpus/generate.log: datagen --out pool.tsv --leaf root,qs,pv --games 150000 --nodes 100000 --threads 12 --seed 2026500349 --quiet-limit 30000 --games-out games.tsv
+corpus    tools/datagen.cpp at 7fe9f89, the corpus's datagen, is HEAD's; since then: a49c562 Read mate before the fifty-move clock in datagen (S352)
+engine    id 'Chesso f7c703f native', built at f7c703f (src/, tools/ and build files HEAD f7c703f's), bench 4707943 (HEAD's Bench: 4707943)
+seeds     26 runs named by datagen's settings line under /home/max/ws/chesso/.tuning /home/max/ws/chesso/adocs/data /home/max/ws/chesso-s126b/adocs/data, /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/collide left out:
+seeds     4 ranges reserved by a script, beside them:
+seeds     refused: the sample's [2027352005, 2027352041) or its workers [2027352005, 2027352017) meet workers [2027352000, 2027352012) [2027352000, 2027354400) workers [2027352000, 2027352012) [2027352000, 2027364000) workers [2027352000, 2027352012)
+refused: the seeds
+S126-SAMPLE-FAILED refused: the seeds
+
+== 5. SEED=990126000 GAMES=36 DATAGEN=/home/max/ws/chesso/build/tools/datagen SAMPLE_OUT=.../dirty ... sample    (the main checkout's build) -> exit 1
+S126 sample, DEC-371 (1), 2026-12-01T15:16:01+01:00
+sample    SEED 990126000 and GAMES 36 overridden, a smoke's: the run's are 2027126000 and 12000
+threads   12, the corpus's; nproc 12
+corpus    /home/max/ws/chesso/.tuning/s122/corpus/generate.log: datagen --out pool.tsv --leaf root,qs,pv --games 150000 --nodes 100000 --threads 12 --seed 2026500349 --quiet-limit 30000 --games-out games.tsv
+corpus    tools/datagen.cpp at 7fe9f89, the corpus's datagen, is HEAD's; since then: a49c562 Read mate before the fifty-move clock in datagen (S352)
+refused: /home/max/ws/chesso/build/src/chesso says '248778d-dirty': built from uncommitted tracked edits, so what it holds is unknown; rebuild /home/max/ws/chesso/build from a clean tree
+refused: DATAGEN's engine is not HEAD's
+S126-SAMPLE-FAILED refused: DATAGEN's engine is not HEAD's
+
+== 6. SEED=990126000 GAMES=36 DATAGEN=<the worktree's build> SAMPLE_OUT=.../nonempty ... sample    (a directory holding one file) -> exit 1
+S126 sample, DEC-371 (1), 2026-12-01T15:16:01+01:00
+sample    SEED 990126000 and GAMES 36 overridden, a smoke's: the run's are 2027126000 and 12000
+refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/nonempty exists and is not empty; a sample is never written over or resumed
+S126-SAMPLE-FAILED refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/nonempty exists and is not empty; a sample is never written over or resumed
+
+== 7. SEED=990126000 GAMES=36 DATAGEN=/home/max/ws/chesso-s126b/build/tools/datagen SAMPLE_OUT=.../run ... sample -> exit 0, 25.2 s
+S126 sample, DEC-371 (1), 2026-12-01T15:17:23+01:00
+sample    SEED 990126000 and GAMES 36 overridden, a smoke's: the run's are 2027126000 and 12000
+threads   12, the corpus's; nproc 12
+corpus    /home/max/ws/chesso/.tuning/s122/corpus/generate.log: datagen --out pool.tsv --leaf root,qs,pv --games 150000 --nodes 100000 --threads 12 --seed 2026500349 --quiet-limit 30000 --games-out games.tsv
+corpus    tools/datagen.cpp at 7fe9f89, the corpus's datagen, is HEAD's; since then: a49c562 Read mate before the fifty-move clock in datagen (S352)
+engine    id 'Chesso f7c703f native', built at f7c703f (src/, tools/ and build files HEAD f7c703f's), bench 4707943 (HEAD's Bench: 4707943)
+seeds     26 runs named by datagen's settings line under /home/max/ws/chesso/.tuning /home/max/ws/chesso/adocs/data /home/max/ws/chesso-s126b/adocs/data, /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run left out:
+seeds     4 ranges reserved by a script, beside them:
+seeds     sample [990126000, 990126036), workers [990126000, 990126012): meets none of the 26, nor the 4 reserved
+disk      11 GB free under /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run; the sample needs about 115 MB
+expected  about 0 h 0 m for 36 games: S122's side sample, 12000 games in 5646 s at 7fe9f89, HEAD's nps x 0.952 (inferred)
+run       36 games into /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run, seed 990126000, started 2026-12-01T15:17:26+01:00; datagen's PID in /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run/datagen.pid
+S126 sample 2026-12-01T15:17:48+01:00: 36 games, seed 990126000, datagen sha256 b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293
+pool      4270 rows, 36 games, sha256 3414b6df4a5d0fefb2c6e5e59a6375a7bf9bd4d79b700c32fa95c450fbe0794e
+games     12 won by White, 10 lost, 14 drawn, sha256 75bd6bf942458d37ad589cc79570d1cf68debb8bb779d3d550f287f8b3a0695d
+S126-SAMPLE-DONE /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run
+
+-- run/generate.log, its frame (the seeds lines cut), then its last lines:
+S126 sample, DEC-371 (1)
+started   2026-12-01T15:17:26+01:00
+head      f7c703f6734771a7538d12af4f2976369d49ef0e, /home/max/ws/chesso-s126b
+engine    id 'Chesso f7c703f native', built at f7c703f (src/, tools/ and build files HEAD f7c703f's), bench 4707943 (HEAD's Bench: 4707943)
+chesso    sha256 49b3b823026728b5023537e7e4f796d5636b97b7a6e2012814f6b43f64e920bf  /home/max/ws/chesso-s126b/build/src/chesso
+datagen   sha256 b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293  /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run/datagen, frozen from /home/max/ws/chesso-s126b/build/tools/datagen
+script    sha256 37ad9d533de347b7cd237dbbcbe477d92d14ba6a6d6a0a2f55055aaf1d3186a7, adocs/data/S126_refit.sh as it ran, copied to /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run/run.sh
+invoked   DATAGEN=/home/max/ws/chesso-s126b/build/tools/datagen SAMPLE_OUT=/home/max/ws/chesso/.tuning/coord/S126/smoke_sample/run TUNING=/home/max/ws/chesso/.tuning SEED=990126000 GAMES=36 /home/max/ws/chesso-s126b/adocs/data/S126_refit.sh sample
+command   datagen --out pool.tsv --leaf qs --games 36 --nodes 100000 --threads 12 --seed 990126000 --quiet-limit 30000 --games-out games.tsv
+datagen: 36 games, 100000 nodes per move, 12 threads, seed 990126000, quiet-limit 30000, leaf qs
+...
+repetition: 17 games reached a position that had occurred before, which drew a game until S331; 4 of them ended other than drawn, 3 won by White and 1 lost; 2312 positions passed in them, a root row each, 1265 before the first recurrence; 0 openings ended on one, discarded until S331
+ended     2026-12-01T15:17:48+01:00, exit 0
+S126-SAMPLE-RUN-DONE
+-- frozen: sha256 of run/datagen and of the build's datagen, then run/datagen.sha256; run/run.sh is this script byte for byte (cmp)
+b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293  run/datagen
+b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293  /home/max/ws/chesso-s126b/build/tools/datagen
+b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293
+
+== 8. SEED=990126100 GAMES=36 ... SAMPLE_OUT=.../term ... sample, datagen's PID sent SIGTERM after about 3 s -> exit 1
+datagen exited 143; /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/term/generate.log
+S126-SAMPLE-FAILED datagen exited 143; /home/max/ws/chesso/.tuning/coord/S126/smoke_sample/term/generate.log
+-- term/generate.log's last line: ended     2026-12-01T15:18:05+01:00, exit 143
+
+
+== 9. adocs/data/S126_refit.sh seeds, again after 7 and 8 -> exit 0: the smokes' own lines are now recorded ranges
+seeds     28 runs named by datagen's settings line under /home/max/ws/chesso/.tuning /home/max/ws/chesso/adocs/data /home/max/ws/chesso-s126b/adocs/data, /home/max/ws/chesso/.tuning/s126/sample left out:
+seeds       seed 990126000, 36 games, 12 threads: [990126000, 990126036), workers [990126000, 990126012)
+seeds       seed 990126100, 36 games, 12 threads: [990126100, 990126136), workers [990126100, 990126112)
+seeds     sample [2027126000, 2027138000), workers [2027126000, 2027126012): meets none of the 28, nor the 4 reserved
+S126-SEEDS-DONE

@@ -1,0 +1,108 @@
+S126 phase 2, 2026-12-01: phase 1's fast check findings (a) and (b), each a failing test observed before
+its fix, in ../chesso-s126b on f7c703f, build-b/ (Release, -j4, nice 19, its stamp f7c703f-dirty, the
+working tree carrying phase 2). Single test binaries, run from the worktree's root.
+
+== (a) the tie order. The new case 'the fit copies the ties before it holds the levels', test_tuner_gradient.
+-- as shipped (fit_step() copies the ties, then holds the levels), -s:
+/home/max/ws/chesso-s126b/tests/test_tuner_gradient.cpp:2298: MESSAGE: tie order: largest held level sum 8.52651e-13
+[doctest] test cases:   1 |   1 passed | 0 failed | 23 skipped
+[doctest] assertions: 168 | 168 passed | 0 failed |
+-- with adocs/data/S126_phase2_plants.patch applied (the two calls swapped), the (b) fix also in the tree:
+===============================================================================
+/home/max/ws/chesso-s126b/tests/test_tuner_gradient.cpp:2155:
+TEST CASE:  the fit copies the ties before it holds the levels
+/home/max/ws/chesso-s126b/tests/test_tuner_gradient.cpp:2278: ERROR: CHECK( std::fabs(sum) < 1e-9 ) is NOT correct!
+  values: CHECK( 0.0195132 <  1e-09 )
+  logged: pieces[type] := (a pointer; the case now captures the name, below)
+          middlegame := true
+          sum := -0.0195132
+/home/max/ws/chesso-s126b/tests/test_tuner_gradient.cpp:2278: ERROR: CHECK( std::fabs(sum) < 1e-9 ) is NOT correct!
+  values: CHECK( 0.0236293 <  1e-09 )
+  logged: pieces[type] := (a pointer; the case now captures the name, below)
+          middlegame := false
+          sum := -0.0236293
+/home/max/ws/chesso-s126b/tests/test_tuner_gradient.cpp:2298: MESSAGE: tie order: largest held level sum 0.0236293
+===============================================================================
+[doctest] test cases:   1 |   0 passed | 1 failed | 23 skipped
+[doctest] assertions: 168 | 166 passed | 2 failed |
+[doctest] Status: FAILURE!
+-- the patch reverted (git apply -R; git diff on tools/tuner_optimiser.hpp empty), the case capturing the
+   piece's name since, the (b) fix in, rebuilt, -s:
+/home/max/ws/chesso-s126b/tests/test_tuner_gradient.cpp:2299: MESSAGE: tie order: largest held level sum 8.52651e-13
+[doctest] test cases:   1 |   1 passed | 0 failed | 23 skipped
+[doctest] assertions: 168 | 168 passed | 0 failed |
+-- the binary's main entry, the six planted-vector cases excluded as ctest's main entry excludes them:
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 65317 | 65317 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+== (b) the refusal's gap. Verified first from tools/tuner_trace.hpp: material is SITE_MATERIAL, added
+untapered; mobility is SITE_MOBILITY, its own taper whose two weights phase/24 and (24 - phase)/24 sum to
+one in the smooth score the fit descends; so per piece of type t, +c on piece_value[t] and -c on every
+cell of mobility_mg[t] and mobility_eg[t] moves no smooth score but where the stage-two clamp binds
+(mobility is a clamped site, material is not) and, off F, through S124's factor (E1 holds the material,
+not the mobility row). It is the gauge less the two levels and uses no table column. The fast check's
+probe read --only material,mobility --freeze endgame_scale and --only all --freeze psqt,endgame_scale as
+passing the refusal with the knight's value and every cell of its rows free.
+-- the unfixed tuner, build-b/tools/tuner --data <200 rows of the filtered corpus> --only material,mobility
+   --epochs 0 --threads 1: accepted, nothing holding the direction:
+engine f7c703f-dirty, corpus sha256 aecef2332a8ba2828b7f74c264b7fb82a15a4ec5181bcde22897eefc3db04fa3, 200 rows, 15913 bytes
+trace: 200 rows, 8054 entries (40.27 a row), 1.1 s; 0 differ from evaluate(), the clamp binds on 0
+200 positions, 5 games, 154 train, 46 validation (23.0000%), 1214 parameters, group material,mobility, freeze (nothing), 137 free
+gauges held: 0 of 7
+levels held by projection: 0 of 8
+-- test_tuner_groups 'a free set that walks a mobility level is refused', the new CHECK_FALSE cases
+   added, the refusal not yet changed:
+===============================================================================
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1374:
+TEST CASE:  a free set that walks a mobility level is refused
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1443: ERROR: CHECK_FALSE( tuner_groups::mobility_levels_held(value_rows, &why) ) is NOT correct!
+  values: CHECK_FALSE( true )
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1444: ERROR: CHECK( why.find("knight") != std::string::npos ) is NOT correct!
+  values: CHECK( 18446744073709551615 != 18446744073709551615 )
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1445: ERROR: CHECK( why.find("value") != std::string::npos ) is NOT correct!
+  values: CHECK( 18446744073709551615 != 18446744073709551615 )
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1451: ERROR: CHECK_FALSE( tuner_groups::mobility_levels_held(tables_frozen, &why) ) is NOT correct!
+  values: CHECK_FALSE( true )
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1452: ERROR: CHECK( why.find("knight") != std::string::npos ) is NOT correct!
+  values: CHECK( 18446744073709551615 != 18446744073709551615 )
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1465: ERROR: CHECK_FALSE( tuner_groups::mobility_levels_held(queen, &why) ) is NOT correct!
+  values: CHECK_FALSE( true )
+/home/max/ws/chesso-s126b/tests/test_tuner_groups.cpp:1466: ERROR: CHECK( why.find("queen") != std::string::npos ) is NOT correct!
+  values: CHECK( 18446744073709551615 != 18446744073709551615 )
+===============================================================================
+[doctest] test cases:  1 |  0 passed | 1 failed | 21 skipped
+[doctest] assertions: 34 | 27 passed | 7 failed |
+[doctest] Status: FAILURE!
+-- the fix (tools/tuner_groups.hpp mobility_levels_held(), per piece knight to queen, the span of the
+   null directions the free blocks can move against the held gauge's and levels'), rebuilt:
+[doctest] test cases:  1 |  1 passed | 0 failed | 21 skipped
+[doctest] assertions: 34 | 34 passed | 0 failed |
+-- the whole test_tuner_groups binary:
+[doctest] test cases:    22 |    22 passed | 0 failed | 0 skipped
+[doctest] assertions: 43267 | 43267 passed | 0 failed |
+[doctest] Status: SUCCESS!
+-- the fixed tuner on the same command: refused before the corpus is hashed or loaded, exit 1:
+--only material,mobility --freeze (nothing): the free set walks a null direction of the knight's value and mobility rows that nothing holds: piece_value[knight] + c with every cell of both its mobility rows - c moves no row the clamp does not bind, the material untapered and the rows' taper weights summing to one; with its piece-square table frozen no hold exists, so freeze material or mobility, or free the table too and hold the levels with --hold-levels
+
+== the recorded commands a refusal could now reject, grepped before the change: adocs/data/*.sh and *.py,
+tests/, DEV_MANUAL.md, tools/. Every --only of a recorded script frees one family's groups (S101's,
+S122's, S123's, S124's, S125's EVERY_GROUP; S122_kcheck.sh's FREE_GROUPS; S121_screen.sh's mobility with
+material frozen; tests/test_tuner_box.sh's endgame_scale), or --only all with psqt free; no --freeze names
+psqt in any recorded fit. None would be rejected. DEV_MANUAL.md's 'Freeze one side' advice is corrected.
+
+== DEC-376 (1): the king safety terms. test_tuner_groups 'the king safety terms partition the king safety group',
+written before the terms existed.
+-- red: the test binary does not compile against the unchanged tools/tuner_groups.hpp (cmake --build build-b
+   --target test_tuner_groups, exit 2), its first errors:
+tests/test_tuner_groups.cpp:835:38: error: ‘KING_SAFETY_TERM_LIST’ is not a member of ‘tuner_groups’
+tests/test_tuner_groups.cpp:837:41: error: ‘KING_SAFETY_TERM_COUNT’ is not a member of ‘tuner_groups’
+tests/test_tuner_groups.cpp:839:37: error: ‘KING_SAFETY_TERMS’ is not a member of ‘tuner_groups’
+-- and the built tuner, unchanged, refuses the name: --only all --freeze king_safety.attackers, exit 1:
+unusable --freeze list 'king_safety.attackers'; it takes a comma-separated subset of all, material, psqt, mobility, king_safety, passed_pawns, pawn_structure, p
+-- green: KING_SAFETY_TERMS added (king_safety.attackers, .shield, .files, the static_assert on the engine's order
+   and width), free_mask() taking them; the case, then the whole binary:
+[doctest] test cases:    1 |    1 passed | 0 failed | 22 skipped
+[doctest] assertions: 4914 | 4914 passed | 0 failed |
+[doctest] test cases:    23 |    23 passed | 0 failed | 0 skipped
+[doctest] assertions: 48181 | 48181 passed | 0 failed |

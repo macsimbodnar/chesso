@@ -1,0 +1,18 @@
+S126 phase 2's plant, never in a delivered tree: fit_step() with copy_ties() and
+hold_levels() swapped, the order phase 1's fast check named (finding (a)). Applied
+to a working tree with `git apply`, test_tuner_gradient rebuilt and its case "the
+fit copies the ties before it holds the levels" run, then reverted with
+`git apply -R`; adocs/data/S126_phase2_plants.txt has the red and the green.
+
+--- a/tools/tuner_optimiser.hpp
++++ b/tools/tuner_optimiser.hpp
+@@ -196,8 +196,8 @@
+ {
+   tuner_groups::fold_ties(ties, grad);
+   descend(*grad, mask, start, lr, state, params);
+-  tuner_groups::copy_ties(ties, params);
+   tuner_groups::hold_levels(levels, start, params);
++  tuner_groups::copy_ties(ties, params);
+   // S124's box, after the step and its ties (DEC-350 (5)): every scale factor
+   // back into [0, F] where the step carried it out; a tie there takes scale 1
+   // (parse_ties()), so a copied value is its anchor's, boxed already.

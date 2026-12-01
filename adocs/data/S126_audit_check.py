@@ -29,11 +29,21 @@ report but `columns`. The rule, clause by clause:
 
 Anything else stops for the coordinator before the fit. Prints the reading
 and `audit-check: pass`, or raises with every clause that failed.
+
+RESTATED 2026-12-01 by DEC-376 (1), before the re-read it judges: the linear
+five of `king_safety` -- the term `king_safety.attackers`, ten columns -- are
+frozen beside the curve that nearly duplicates them (S126_ks_r2.txt), the
+group's shield and file terms staying free. The free set is 1141 less those
+ten, **1131 columns, rank 1084, nullity 47**: the same 32 dead columns, 7
+gauges and 8 levels, each dead or held, none of the ten frozen columns among
+the 47; no free column's collinearity at 0.99 or more. Every other clause
+stands as written.
 """
 import re
 import sys
 
-FREE = ("material,psqt,mobility,king_safety,passed_pawns,pawn_structure,"
+FREE = ("material,psqt,mobility,king_safety.shield,king_safety.files,"
+        "passed_pawns,pawn_structure,"
         "piece_placement.bishop_pair,piece_placement.rook_open,"
         "piece_placement.rook_half_open,piece_placement.trapped,"
         "passed_advance,passed_kings,candidate_passers,isolated_backward,"
@@ -42,7 +52,7 @@ FREE = ("material,psqt,mobility,king_safety,passed_pawns,pawn_structure,"
         "threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,"
         "ks_curve.checks,ks_curve.weak")
 PARAMS, RANK_ALL = 1214, 1166
-FREE_COLUMNS, FREE_RANK = 1141, 1094
+FREE_COLUMNS, FREE_RANK = 1131, 1084  # DEC-376 (1); DEC-371 (2)'s were 1141 and 1094
 DEAD, GAUGES, LEVELS = 32, 7, 8
 BY_CONSTRUCTION = {"S134": 7, "S121": 8, "S124": 1}
 CHECK_BOUND = 1e-6

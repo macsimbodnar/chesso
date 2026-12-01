@@ -7,6 +7,34 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
+## 2026-12-01 18:25: S126's tooling is in and the fit is next; the owner opened the network's agent lane; an audit runs
+
+**The owner, about 18:00:** "Perfect, i authorize to proceed whith the tasks that you think would be beneficial to
+reach the prefixed goal. Also run an adversarial review on the tools and methods ... consult me if you are in
+doubt". **DEC-377** records it as read: phase one continues with the network in it; **the network's agent lane is
+open, no agent runs a training**; Stash v21.0 leaves the anchor set at its next extension; runs are queued for the
+night. **Still asked:** the trainer's dependency (PyTorch and CUDA recommended; DEPS wants a named yes), and the
+generation's node budget when the lane reaches it. S360 writes the lane's step files.
+
+**S126, phase 2 landed** (the stages of `adocs/data/S126_refit.sh`, `adocs/data/S126_sprt.sh`, the tie-order test,
+the refusal's gap closed, the terms `king_safety.attackers`, `.shield`, `.files`):
+- **The fit stopped on its own pre-registered reading and was ruled, DEC-376:** `king_safety_eg[queen attackers]`
+  read R-squared 0.9913 on the curve's columns, past 0.99. The linear king-safety five stay at their shipped
+  values (ten columns; DEC-170's structural answer, DEC-353's precedent); the refit frees **1131 columns, rank
+  1084, nullity 47**. Six ties inherited (S121's four, S125's two). K fitted once, 1.2240 on the filtered corpus
+  (6290136 rows of 137618 games, DEC-373). The guard's agreement test reads each set at its own K.
+- **Next, by the coordinator, from the main tree:** move `.tuning/s126/pre/` aside; `audit`, `k`, `ties`, `ksr2`
+  and `precheck` on the landed tree's clean builds (commands in `S126_refit.sh`'s header); then `fit` detached
+  (markers `^S126-FIT-(DONE|FAILED|STOPPED)`; a patience stop is expected in 22 to 27 min, the cap 1 h 40 m),
+  then `guard`. Read `movement.txt`, the curve's columns first, before any paste. Then a fresh agent pastes the
+  constants and re-derives the goldens in a worktree (the owner's stops read first), and `S126_sprt.sh` plays
+  the one `{0, 5}` SPRT overnight with `.tuning/coord/NO_COMPILE` up.
+- A lead recorded and not acted on: the curve's endgame half is switched off under a queen attack by a weight
+  at -512 that 1694 rows see.
+
+**An adversarial audit of the tools and methods runs** (`adocs/audit/2026-12-01_tools_methods.md`, untracked until
+its triage): on its return every finding becomes a step or a recorded decision and the plan is shown to the owner.
+
 ## 2026-12-01 15:25: S126 is open with phase 1 landed; S343 and S347 are in; the guard games are playing
 
 **Committed since the section below, none pushed:** `7940af7` (S126 opened with its research pass), `f7c703f`

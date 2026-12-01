@@ -1,0 +1,184 @@
+S126 phase 2, 2026-12-01: S126_refit.sh's later stages smoked under SMOKE=1, outputs in .tuning/coord/S126/smoke_fit/
+(gitignored). Inputs: the first 6000 rows of the filtered corpus (132 games) with a filter.txt in the stage's format,
+written by hand and saying it is no filter run; the first 20000 rows of S122's side sample as S122_SIDE; the real
+guard games (.tuning/s126/sample, read only). Builds: ../chesso-s126b's build-b and build-tune-b, f7c703f-dirty,
+accepted under SMOKE=1 only. NICE=19 and FIT_THREADS=4 while the coordinator's gates ran, 12 threads for the guard.
+What each smoke exercised is said with it; what none did is said last.
+
+== 1. the readings before the fit on the slice: audit, k, ksr2, ties
+-- audit: S126-AUDIT-STOPPED the audit rule fails on the filtered corpus (DEC-373 (4)): /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/check.txt
+-- k: S126-K-DONE K 1.4808, /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/k
+-- ksr2: S126-KSR2-DONE /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ksr2/ks_r2.txt
+audit-check: free set read 1141 columns, rank 1072, nullity 69, span 59
+audit-check: the identity rule fails: zero columns 48, 32 of them dead pawn squares; the rule wants the 32 and nothing else; 0 of S124's dependencies by construction, not 1; an exact dependency beyond the ones by construction; the design's rank is not exactly 1166 of 1214, nullity 48; the span line 
+6000 positions, 132 games, 6000 train, 1384182 validation (99.5684%), 1214 parameters, group all, freeze mopup,endgame_s
+fitted K = 1.4808
+largest   king_safety_eg[queen attackers] 0.988097
+rule      pass: every R^2 under 0.99, DEC-371 (14)
+-- ties: S126-TIES-FAILED adocs/data/S126_ties.py refused; /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.log
+refused: no knight mg cell reaches 1000 games: the coordinator's
+   (a slice of 132 games supports no cell to 1000 games; the smoke's fits read the real list, copied into its PRE_OUT)
+
+== 2. the real fit stage refused on the real readings (no FIT_OUT made): .tuning/coord/S126/fit_refused_console.txt,
+   taken before the audit and the ties had run, the R^2 reading already STOPPED
+pre       no audit pass in /home/max/ws/chesso/.tuning/s126/pre/audit/check.txt
+pre       the audit was not read on /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv as it is
+pre       no tie list in /home/max/ws/chesso/.tuning/s126/pre/ties
+pre       no R^2 pass on this corpus in /home/max/ws/chesso/.tuning/s126/pre/ksr2/ks_r2.txt
+refused: a reading before the fit is missing or does not pass (DEC-371 (5), (13), (14); DEC-373 (4))
+S126-FIT-FAILED refused: a reading before the fit is missing or does not pass (DEC-371 (5), (13), (14); DEC-373 (4))
+
+== 3. fit, FIT_EPOCHS=200 ESCALATE_EPOCHS=400: the tie-order cases from build-tune-b's test binary, the tools frozen,
+   the cap, the escalation from the same start, the cap again: STOPPED
+tie order [doctest] test cases:   2 |   2 passed | 0 failed | 22 skipped
+round     1 at margin 275, K 1.4808
+fit /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitA/r1_m275/e200/fit.log: stopped cap, cap 200, best epoch 0, validation 0.087393 -> 0.087393, train 0.077000 -> 0.077000
+cap       the fit stopped on its 200-epoch cap; again at 400 from the same start (DEC-371 (5))
+fit /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitA/r1_m275/e400/fit.log: stopped cap, cap 400, best epoch 0, validation 0.087393 -> 0.087393, train 0.077000 -> 0.077000
+STOP: the epoch cap at 400 (DEC-371 (5)): /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitA/r1_m275/e400
+S126-FIT-STOPPED the epoch cap at 400 (DEC-371 (5)): /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitA/r1_m275/e400
+
+== 4. fit at the booked epochs on the slice: a patience stop, the margin census and margin-read, the movement of every
+   group, the clamp share, the fixed set's gain by game, candidate.txt. The slice's fit never beat its start on the
+   fixed set (best epoch 0), so the candidate is the start and every movement and gain reads 0: the readings ran,
+   their arithmetic on a moved vector was not exercised here (movement read a planted header, below)
+tie order [doctest] test cases:   2 |   2 passed | 0 failed | 22 skipped
+round     1 at margin 275, K 1.4808
+fit /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitB/r1_m275/e20000/fit.log: stopped patience, cap 20000, best epoch 0, validation 0.087393 -> 0.087393, train 0.077000 -> 0.077000
+margin    MARGIN 275
+candidate_passers                   10       0.00        0         0  free
+pieces    PAWN 84 -> 84, KNIGHT 371 -> 371, BISHOP 352 -> 352, ROOK 519 -> 519, QUEEN 983 -> 983
+movement: 41 groups, 0 zeroed, 0 frozen moved
+clamp: binds on 0.133 % of rows at margin 275, against the bound 1.000 %
+candidate /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitB/r1_m275/e20000/fit.hpp, sha256 4da41882884d98c5651978ae5fdd1d3397aceafdb4059c910d3a728333e613f0
+margin    275
+rounds    1
+fit /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitB/r1_m275/e20000/fit.log: stopped patience, cap 20000, best epoch 0, validation 0.087393 -> 0.087393, train 0.077000 -> 0.077000
+gain fixed +0.00000000 0.00000000 12000 1384182
+S126-FIT-DONE /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitB (candidate /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitB/r1_m275/e20000/fit.hpp, margin 275)
+
+== 5. guard on the real guard games, the fit of 4: the split, sample-prep against the slice and the fixed set's three
+   views, each sample's K, both vectors' losses by game, the two conditions; d is 0 (the candidate is the start), so
+   condition 1 fails and the stage STOPS, as it must
+guard     1387977 rows under |column 3| 1000 of 1509601
+sample-prep: 12000 games, 1369706 rows kept, 18271 on an excluded position; 0 games more than half excluded, 1 games another game repeats row for row
+sample-prep: 181 games, 19876 rows kept, 124 on an excluded position; 0 games more than half excluded, 0 games another game repeats row for row
+guard     K 1.0135: gain guard +0.00000000 0.00000000 12000 1369706
+side     K 1.2346: gain side +0.00000000 0.00000000 181 19876
+guard      d +0.00000000 +/- 0.00000000 by game, 12000 games, 1369706 rows, +inf errors
+side       d +0.00000000 +/- 0.00000000 by game, 181 games, 19876 rows, +inf errors
+condition 1, positive past 1.645 errors: d_guard +0.00000000 against 0.00000000: fail
+condition 2, the fixed set's gain within 2.58 errors of the difference: |+0.00000000 - +0.00000000| = 0.00000000 against 0.00000000: pass
+beside it, deciding nothing: S122's side sample d +0.00000000 +/- 0.00000000
+STOP: the side reading, condition 1 (DEC-371 (1)): the fit stops for the coordinator, and regeneration by HEAD is the recommended answer
+STOP: the side reading (DEC-371 (1)): /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/guardB/reading.txt
+S126-GUARD-STOPPED the side reading (DEC-371 (1)): /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/guardB/reading.txt
+
+== 6. readers alone: S126_refit.py movement on phase 1's k_head.hpp against a copy with outpost_mg[0] planted at 1
+   (STOP frozen moved outposts); paste-check on this worktree against k_head.hpp (pass), a copy with KNIGHT 372 and
+   the planted copy (each refused, exit 1); fit-read on adocs/data/S126_k_head.log
+
+== 7. S126_sprt.sh: unpinned, `adocs/data/S126_sprt.sh` refuses on the coordinator's marker and `... bogus` on the mode;
+   a scratch copy pinned to this worktree (REF f7c703f, everything staged, src/ unchanged), the candidate smoke 4's
+   header and frozen tuner: `DRY=1` passes the HEAD, candidate, tuner, REF-against-the-fit's-commit, dirty-tree,
+   unstaged and untracked checks and refuses `the tree's src/ is REF's -- not S126's paste`, in both modes; `REF=abc`
+   in the environment is refused as booked otherwise.
+
+== 8. after DEC-376: fit at the booked epochs on the slice again, the list of six ties (S121's four, S125's two),
+   K held through every round, the tuner's lines streamed to the console (20 report lines here, first and last
+   shown), the curve listed input by input in movement.txt (the eg queen-attacker line shown):
+tie order [doctest] test cases:   2 |   2 passed | 0 failed | 22 skipped
+round     1 at margin 275, K 1.4808
+start: train 0.077000  validation 0.087393
+epoch    100  train 0.030053  validation 0.116053
+...
+epoch   2000  train 0.020110  validation 0.157067
+no improvement in 20 reports, stopping
+best: train 0.077000  validation 0.087393  (start 0.077000 / 0.087393)
+fit /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitC/r1_m275/e20000/fit.log: stopped patience, cap 20000, best epoch 0, validation 0.087393 -> 0.087393, train 0.077000 -> 0.077000
+margin    MARGIN 275
+pieces    PAWN 84 -> 84, KNIGHT 371 -> 371, BISHOP 352 -> 352, ROOK 519 -> 519, QUEEN 983 -> 983
+curve     ks_curve_eg[queen attackers] -512 -> -512  free
+curve     ks_curve_eg[queen checks] 39 -> 39  free
+movement: 41 groups, 0 zeroed, 0 frozen moved
+clamp: binds on 0.133 % of rows at margin 275, against the bound 1.000 %
+margin    275
+rounds    1
+fit /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitC/r1_m275/e20000/fit.log: stopped patience, cap 20000, best epoch 0, validation 0.087393 -> 0.087393, train 0.077000 -> 0.077000
+gain fixed +0.00000000 0.00000000 12000 1384182
+S126-FIT-DONE /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitC (candidate /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitC/r1_m275/e20000/fit.hpp, margin 275)
+-- the seed check's reservations after DEC-376 (4): S352's 2027352000 at 12000 games and 2027352100 at 120, read
+   from adocs/data/S352_compare.txt's command lines, and the guard games' own range, which the run's own seed
+   skips: `seeds` at 2027126000 passes against 24 logged runs and 7 reserved; SEED=2027126005 and SEED=2027352050
+   (GAMES=10) are refused.
+
+== 9. the readings bound to their inputs (fast check A), `precheck` (strict even under SMOKE) on three copies of the
+   real .tuning/s126/pre/ under .tuning/coord/S126/precheck_smoke/, each copy's tie list written again from its own
+   report path but the stale one. Every real reading here was taken on build-b or build-tune-b, f7c703f-dirty, so
+   each copy also reads the dirty refusals:
+-- dirty: as taken
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+S126-PRECHECK-FAILED refused: a reading before the fit is missing, stale or does not pass
+-- stale_ties: the tie list DEC-371 (13) first had, S121's four alone
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/precheck_smoke/pre_stale_ties/ties/ties.txt is not exactly the shipped ties (S126_ties.py --check)
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/precheck_smoke/pre_stale_ties/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+S126-PRECHECK-FAILED refused: a reading before the fit is missing, stale or does not pass
+-- stale_free: the audit.log of the read over DEC-371 (2)'s free set
+pre       refused: the audit was read with another free set or freeze list than this script's
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+S126-PRECHECK-FAILED refused: a reading before the fit is missing, stale or does not pass
+
+== 10. after DEC-376 (1) and (5) and the fast check's D: the slice's readings again with the new freeze list (K's free
+   count 1131), then fit to S126-FIT-DONE with fit.done written last, the five frozen and unmoved; guard refusing
+   the stopped fit of 3; guard on the real guard games with fit 10's start vector, the fixed set read at its own K
+   (0.9846) for condition 2 and at the training K beside it, d = 0, condition 1 failing, STOPPED as it must
+pre       refused: no audit pass in /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/check.txt
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+smoke     a reading before the fit does not pass; a smoke goes on
+tie order [doctest] test cases:   2 |   2 passed | 0 failed | 22 skipped
+round     1 at margin 275, K 1.4808
+margin    MARGIN 275
+king_safety.attackers               10       0.00        0         0  frozen
+king_safety.shield                   4       0.00        0         0  free
+king_safety.files                    4       0.00        0         0  free
+movement: 43 groups, 0 zeroed, 0 frozen moved
+fixed     at the training K 1.4808: gain fixed +0.00000000 0.00000000 12000 1384182
+margin    275
+rounds    1
+S126-FIT-DONE /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitD (candidate /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitD/r1_m275/e20000/fit.hpp, margin 275)
+-- fit.done: S126-FIT-DONE 2026-12-01T18:02:14+01:00, candidate.txt sha256 26b959f65cfd1dfd1308eabfa6fd1be727d8126f87415111d5100817834bb631
+-- guard on fit 3 (stopped on its cap): S126-GUARD-FAILED refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/fitA holds no fit.done: the fit has not finished, or stopped or failed
+fixed     the three views' sha256 are /home/max/ws/chesso/.tuning/s122/prepared/prepared.txt's; held out: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+guard     1387977 rows under |column 3| 1000 of 1509601
+guard     K 1.0135: gain guard +0.00000000 0.00000000 12000 1369706
+side     K 1.2346: gain side +0.00000000 0.00000000 181 19876
+fixed     K 0.9846: gain fixed +0.00000000 0.00000000 12000 1384182
+fixed      d +0.00000000 +/- 0.00000000 by game at K 0.9846 (the fixed set's own K, DEC-376 (5)), 12000 games, 1384182 rows, +inf errors
+guard      d +0.00000000 +/- 0.00000000 by game at K 1.0135 (the guard games' own K), 12000 games, 1369706 rows, +inf errors
+side       d +0.00000000 +/- 0.00000000 by game at K 1.2346 (the side sample's own K), 181 games, 19876 rows, +inf errors
+fixed      d +0.00000000 +/- 0.00000000 by game at K 1.4808 (the training K, the fit's own reading (DEC-371 (7)), deciding nothing here), 12000 games, 1384182 rows, +inf errors
+condition 1, positive past 1.645 errors: d_guard +0.00000000 against 0.00000000: fail
+condition 2, the fixed set's gain at its own K within 2.58 errors of the difference: |+0.00000000 - +0.00000000| = 0.00000000 against 0.00000000: pass
+beside it, deciding nothing: S122's side sample d +0.00000000 +/- 0.00000000 at its own K 1.2346
+STOP: the side reading, condition 1 (DEC-371 (1)): the fit stops for the coordinator, and regeneration by HEAD is the recommended answer
+STOP: the side reading (DEC-371 (1)): /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/guardD/reading.txt
+S126-GUARD-STOPPED the side reading (DEC-371 (1)): /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/guardD/reading.txt
+
+== 11. S126_sprt.sh's margin check (fast check C), pinned scratch copies with a candidate header whose `// margin` line
+   reads 275 and 300 against the worktree's LazyEvalMargin 275 (DRY=1):
+-- 275: passes the margin check and stops at the next (this worktree's unstaged test file at the time)
+-- 300: SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 300
+
+== not exercised by any smoke: a second margin round; three rounds' stop; a zeroed group's stop;
+   the clamp's 1.0 % stop; the guard's pass; sample-prep's refusal; S126_sprt.sh past the paste check (no pasted tree
+   exists to dry-check it on; paste-check itself ran in 6).

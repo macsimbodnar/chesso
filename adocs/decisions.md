@@ -18200,3 +18200,112 @@ Consequences: `plan.md` loses the section and two references to its table. S346'
               S359, covers the ledger-moved figures of the standing and the cost and nothing else. A later wish
               to forecast a rating from self-play gains is answered by a measurement: a drift point costs under an
               hour.
+
+## DEC-376  2026-12-01  S126's fit: the linear king-safety five stay at their shipped values, every shipped tie is inherited, and K is fitted once
+Tags:         evaluation, tuning, refit, king-safety, collinearity, ridge, ties, k, margin, s126, s122, s121, s125,
+              dec-371, dec-373, dec-170, dec-353, dec-344, dec-259, 2026-09-10_adversarial-F34
+Context:      S126's phase 2 read the fit's pre-registered stops on the filtered corpus (DEC-373: 6290136 rows of
+              137618 games, sha256 `fd6b2a4c...`). The audit passes at phase 1's rank and nullity and K reads 1.2240.
+              Four points needed a ruling before any fit.
+              (a) **DEC-371 (14)'s reading stopped.** The R-squared of `king_safety_eg[queen attackers]`, one of the
+              linear five, on the curve's 22 free columns is 0.9913, past the 0.99 written first; the other four of
+              the endgame half read 0.960 to 0.980 and the middlegame five 0.51 to 0.82
+              (`adocs/data/S126_ks_r2.txt`). The curve's own endgame queen-attacker input ships at -512 and its
+              linearised column is non-zero on 1694 rows, where the raw count is non-zero on 867594: with a queen
+              attacking, the curve's endgame half is off, and the linear term carries what the curve's endgame
+              constant column alone explains to 0.806.
+              (b) **A shipped tie the design did not name.** DEC-371 (13) inherits S121's tie list by S121's rule.
+              `phalanx[5]` ships tied to `[4]` in both halves by S125's own rule, and reads 201 games here.
+              (c) **K at a margin round.** The `fit` stage as first written fitted K again at each margin round's
+              margin, as S122's rounds did; DEC-371 (4) says K is fitted once and names no K rounds.
+              (d) **The guard's agreement test compared gains taken at different K** (phase 2's fast check).
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The linear five are frozen at their shipped values, both halves**: ten columns. The
+              `king_safety` group is eighteen columns, the five and the shield and file columns, so the tuner
+              gains named terms, `king_safety.attackers`, `king_safety.shield` and `king_safety.files`, as S135's
+              and S122's terms are named, behind a test seen red first; the shield and file columns and every
+              other column of DEC-371 (2)'s free set stay free. The audit's rule is restated before it is re-read:
+              1131 free, rank 1084, nullity 47 with the same 32 dead, 7 gauges and 8 levels. The R-squared reading
+              stays in the record and its 0.99 bar stays for any member of the five that is ever freed. **The
+              curve stays free whole**, its endgame queen-attacker input included; the fit's movement report names
+              the curve's columns with their shipped and fitted values and the coordinator reads them before any
+              paste. That the curve's endgame half is switched off under a queen attack by a weight 1694 rows see
+              is recorded as a lead, not acted on: changing a term is outside S126. -512 is no bound of the tuner
+              or the engine; it is S122's best epoch rounded.
+              (2) **Every shipped tie is inherited**, each under the rule of the step that shipped it, applied by
+              script to the filtered corpus: S121's four queen ties and S125's `phalanx[5]` to `[4]` in both halves,
+              six in all. The `ties` stage enumerates the shipped ties from the landed families' own records and
+              the fit refuses a list that is not that set. This amends DEC-371 (13).
+              (3) **K is fitted once**, at HEAD's constants and HEAD's margin of 275 on the filtered training rows,
+              and held through every margin round (DEC-371 (4) as written).
+              (4) **The seed check reserves what no log names any more**: S352's two compare ranges and the guard
+              games' own range, each read from the tracked file that records it.
+              (5) **The guard's second condition reads each set at its own K.** DEC-371 (1) reads the guard games
+              at their own K and does not say which K the fixed set's gain uses; the stage as first written read
+              the fixed set at the training K, 1.2240, where its own K at HEAD's constants is 0.9846 and the guard
+              games' 1.0135 (the training rows are 46 a game, both held-out sets keep every qs row). For the
+              agreement within 2.58 errors, and for it only, the fixed set's gain is read at the fixed set's own
+              K, jackknifed by game as the guard's is. The gain at the training K stays what DEC-371 (7) reports
+              and what early stopping reads.
+              (6) **A reading taken on a dirty build is a reading and nothing else.** The fit's pre-check binds
+              each of the four readings to its inputs -- the free names and freeze list, the margin, the tie list
+              byte for byte, the R-squared source -- and to a clean build whose `src/` and `tools/` are the fit
+              tuner's commit, and refuses the fit otherwise by name; the four are re-taken on the landed tree
+              before the fit.
+Why:          DEC-170 answers a ridge by removing it structurally and not by a penalty that biases every other
+              column, and DEC-353 is the precedent on this pair: S122's side reading stopped the linear five's refit
+              beside the curve and the shipped five were kept.
+Rejected:     Freezing the `king_safety` group whole (the coordinator's first ruling, made before the group's
+              width was read: it would hold eight live shield and file columns that are in no near-ridge).
+              Freezing the one column that crossed the bar (its four neighbours in the endgame half read 0.96 to
+              0.98, and DEC-353's precedent is the five). Fitting
+              with the five free and judging the pair afterwards (no regularisation holds a direction the loss
+              cannot see, and "moved apart at flat gain" has no script). A penalty on the five (DEC-170). Freezing
+              the curve's endgame queen-attacker input too (no named term holds it alone, and freezing the curve's
+              core would freeze most of what S122 measured). Retiring the linear five (a term change; DEC-353 calls
+              it a lead).
+Consequences: The refit frees 1131 columns, ten fewer than DEC-371 (2) names. A later step that retires the linear five
+              or reshapes the curve's endgame half starts from this record. The fit, the paste and the SPRT follow
+              DEC-371 otherwise.
+
+## DEC-377  2026-12-01  The owner authorizes the coordinator to proceed on what serves the goal: the network's agent lane opens, and what is still asked
+Tags:         owner, delegation, plan, phase, network, anchors, machine, audit, deps, s029, s152, s343, s347, dec-372,
+              dec-370, dec-179, dec-014, dec-015, dec-041, dec-265, dec-104
+Context:      DEC-372 left three choices of S343's proposal with the owner and asked a fourth and a fifth beside
+              them: whether the network's agent lane starts now (C2), whether phase one continues with the network
+              in it (C1), which trainer and dependency (C4), whether Stash v21.0 stays an anchor, and whether the
+              workstation is left on at night (S347). The coordinator's recap of 2026-12-01, about 18:00, listed
+              them with its recommendations. The owner answered, verbatim: "Perfect, i authorize to proceed whith
+              the tasks that you think would be beneficial to reach the prefixed goal. Also run an adversarial
+              review on the tools and methods that are used to develop, test, evaluate, improve the engine in
+              regards of the repos restriction and if there are improvements prepare a plan to implement them as
+              long as they are compatible with the repo rules. consult me if you are in doubt".
+Decision:     By the owner, 2026-12-01, as the coordinator reads it; the reading was shown to the owner the same
+              hour and the owner may correct any line of it.
+              (1) **C1 (a) and C2 (a): phase one continues and includes the network, and the network's agent lane
+              starts now, beside S126.** S029 is un-parked for agent work only: the lane's steps are written from
+              `adocs/past_the_mark_proposal.md`, section 6, and built by agents. **No agent runs a network
+              training**: every training run, Net 0's included, is the owner's (DEC-015 as amended by DEC-041,
+              unchanged). Phase two is not opened (DEC-014).
+              (2) **The machine's order is unchanged** (DEC-372 (3)): S126, then S152's claim, then the network's
+              first measured net when the owner has trained one; S127 as DEC-372 (3) places it.
+              (3) **Stash v21.0 leaves the anchor set when the set is next extended, replaced by an anchor near
+              2700**; until that step lands DEC-370's rule stands for any gauntlet, S152's included.
+              (4) **Runs are queued for the night** (S347's option A): a run of four hours or more is launched in
+              the evening and the list is the authority while the owner is away.
+              (5) **The adversarial review of the tools and methods** is run under AUDIT's rule
+              (`adocs/audit/2026-12-01_tools_methods.md`); its findings become steps or recorded decisions, and
+              an improvement is planned only where it is compatible with the repository's rules.
+              (6) **Still asked, because a general authorization does not name a dependency (DEPS):** C4, the
+              trainer. The lane starts with the steps that do not depend on it. Also still the owner's when the
+              lane reaches them: C6n, the generation's node budget, and any money or hardware (S347's options B
+              and C).
+Why:          The owner's words delegate what serves the goal and ask to be consulted in doubt; the coordinator's
+              recommendations on C1, C2, the anchor and the nights were on the table when they were said, and a
+              named dependency is the one thing the rules ask a named yes for.
+Rejected:     Reading the authorization as covering the trainer's dependency too (DEPS asks the owner to decide
+              each one with its cost stated; asking once more costs a line). Waiting for S152's formal claim before
+              the lane starts (DEC-179's default, which the owner's answer sets aside for agent work; nothing of
+              the lane touches the machine before S152). Opening phase two (not asked, not recommended).
+Consequences: S029's step file and `plan.md` say un-parked for agent work, training the owner's. A planning step
+              writes the lane's step files. DEC-372 (2) is settled for C1 and C2 and stays open for C4.

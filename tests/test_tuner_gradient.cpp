@@ -1548,6 +1548,27 @@ bool write_gauge_fixture(const std::string& path)
   return out.good();
 }
 
+
+// The gauge fixture with three rows appended in which a lone queen stands in
+// the middle of a bare board, one of them Black's: the curated list's queens
+// never reach their row's last cells, so S121's tied queen cells and their
+// anchor would take no step there, and an order of the ties and the hold that
+// mishandles a tied cell would read as one that does not. S126's tie-order
+// case below establishes the reach from the trace rather than from this
+// comment.
+bool write_queen_fixture(const std::string& path)
+{
+  if (!write_gauge_fixture(path)) { return false; }
+
+  std::ofstream out(path, std::ios::app);
+
+  out << "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 40\t1\t250\t0\n"
+      << "k7/8/8/8/3Q4/8/8/6K1 w - - 0 40\t0.5\t180\t0\n"
+      << "4k3/8/8/3q4/8/8/8/4K3 b - - 0 40\t0\t-250\t0\n";
+
+  return out.good();
+}
+
 }  // namespace
 
 
@@ -2110,6 +2131,169 @@ TEST_CASE("the fit holds the eight mobility levels still under --hold-levels")
     CHECK(read[l] == 1);
   }
   CHECK(apart < 1e-9);
+
+  std::filesystem::remove(path);
+}
+
+
+// S126, phase 2 (phase 1's fast check, finding (a)). fit_step() copies the
+// ties and then holds the levels, because a level's sum counts its tied cells
+// and they hold their anchor's value only once copied. The other way round the
+// hold reads each tied cell at the anchor's value from before this step's
+// move, and the copy after it puts the move back into the row: each queen
+// sum ends off by the anchor's step once per tied cell, every step. The level
+// case above runs with no tie, so it cannot see the order; this is its held
+// run again with S121's shipped ties, mobility_queen_mg and _eg 26 and 27 tied
+// to 25 (DEC-371 (13)), each tied cell out of the mask as tools/tuner.cpp
+// takes it, the ties copied once before the first step as the tuner copies
+// them. The preconditions first: the fixture's rows read a queen cell from 25
+// up at both halves, and at the last epoch each anchor still takes a step of
+// its own -- descend() alone, from a copy of the run's state -- which is what
+// the wrong order would leave in its sum. Then the level case's bound on every
+// level's sum and every gauge's, and each tied cell bit-equal to its anchor.
+// Red with the two calls swapped (adocs/data/S126_phase2_plants.patch).
+TEST_CASE("the fit copies the ties before it holds the levels")
+{
+  const std::string path = fixture_path();
+  REQUIRE(write_queen_fixture(path));
+
+  dataset_t data;
+  REQUIRE(load_fixture(path, &data));
+
+  std::vector<double> start(PARAM_COUNT, 0.0);
+  tuner_layout::starting_params(start.data());
+
+  const std::vector<uint32_t> index = every_row(data);
+  const std::vector<double> target = results_of(data);
+
+  std::vector<uint8_t> mask;
+  REQUIRE(tuner_groups::free_mask("all", &mask));
+  REQUIRE(tuner_groups::freeze_mask("endgame_scale", &mask));
+
+  std::vector<tuner_groups::tie_t> ties;
+  std::string why;
+  REQUIRE(tuner_groups::parse_ties(
+      "mobility_queen_mg 26 25\nmobility_queen_mg 27 25\n"
+      "mobility_queen_eg 26 25\nmobility_queen_eg 27 25\n",
+      &ties, &why));
+  REQUIRE(ties.size() == 4);
+  REQUIRE(tuner_groups::ties_fit_mask(ties, mask, &why));
+  for (const tuner_groups::tie_t& tie : ties) {
+    mask[tie.tied] = 0;
+  }
+
+  const std::vector<tuner_groups::gauge_t> gauges =
+      tuner_groups::held_gauges(mask);
+  REQUIRE(gauges.size() == 7);
+  const tuner_groups::level_hold_t hold = tuner_groups::level_hold(
+      tuner_groups::held_levels(mask, ties, start.data()), gauges);
+  REQUIRE(hold.levels.size() == 8);
+
+  // The queen's two rows, from the layout: table index 3, cells 25 to 27.
+  const size_t queen_mg = MOB_MG_BASE + static_cast<size_t>(MOBILITY_OFFSET[3]);
+  const size_t queen_eg = MOB_EG_BASE + static_cast<size_t>(MOBILITY_OFFSET[3]);
+  REQUIRE(MOBILITY_WIDTH[3] == 28);
+
+  bool reach_mg = false;
+  bool reach_eg = false;
+  const std::vector<tuner_trace::feature_t>& features =
+      tuner_trace::feature_table().features;
+
+  for (size_t row = 0; row < data.size(); ++row) {
+    for (uint32_t j = data.offsets[row]; j < data.offsets[row + 1]; ++j) {
+      const tuner_trace::entry_t e = data.entries[j];
+      if (e.coef == 0) { continue; }
+
+      const tuner_trace::feature_t& f = features[e.feature];
+      reach_mg = reach_mg || (data.phase[row] > 0 && f.mg >= queen_mg + 25 &&
+                              f.mg <= queen_mg + 27);
+      reach_eg = reach_eg || (data.phase[row] < GAME_PHASE_MAX &&
+                              f.eg >= queen_eg + 25 && f.eg <= queen_eg + 27);
+    }
+  }
+
+  CHECK(reach_mg);
+  CHECK(reach_eg);
+
+  // The level case's K, step and epochs.
+  const double k = 1.0;
+  const double lr = 1.0;
+  const int epochs = 300;
+
+  std::vector<double> params = start;
+  tuner_groups::copy_ties(ties, params.data());
+  tuner_optimiser::state_t state(PARAM_COUNT);
+  std::vector<double> grad;
+
+  for (int epoch = 0; epoch < epochs; ++epoch) {
+    tuner_trace::gradient(data, params.data(), k, index, 0, data.size(), 1,
+                          target, &grad);
+
+    if (epoch == epochs - 1) {
+      std::vector<double> own = grad;
+      tuner_groups::fold_ties(ties, &own);
+      std::vector<double> stepped = params;
+      tuner_optimiser::state_t copy = state;
+      tuner_optimiser::descend(own, mask, start.data(), lr, &copy,
+                               stepped.data());
+
+      for (const tuner_groups::tie_t& tie : ties) {
+        const double step = stepped[tie.anchor] - params[tie.anchor];
+        CAPTURE(tie.anchor);
+        CAPTURE(step);
+        CHECK(std::fabs(step) > 1e-6);
+      }
+    }
+
+    tuner_optimiser::fit_step(&grad, mask, ties, hold, start.data(), lr, &state,
+                              params.data());
+  }
+
+  // Every level's sum, from the layout as the level case writes them.
+  static const char* const pieces[4] = {"knight", "bishop", "rook", "queen"};
+  double largest = 0.0;
+
+  for (int type = 0; type < 4; ++type) {
+    for (const bool middlegame : {true, false}) {
+      const size_t cells = (middlegame ? MOB_MG_BASE : MOB_EG_BASE) +
+                           static_cast<size_t>(MOBILITY_OFFSET[type]);
+      const size_t table =
+          (middlegame ? MG_BASE : EG_BASE) + static_cast<size_t>(type + 1) * 64;
+
+      double sum = 0.0;
+      for (int c = 0; c < MOBILITY_WIDTH[type]; ++c) {
+        const size_t cell = cells + static_cast<size_t>(c);
+        sum += params[cell] - start[cell];
+      }
+      for (size_t square = 0; square < 64; ++square) {
+        sum -= params[table + square] - start[table + square];
+      }
+
+      const std::string piece = pieces[type];
+      CAPTURE(piece);
+      CAPTURE(middlegame);
+      CAPTURE(sum);
+      CHECK(std::fabs(sum) < 1e-9);
+      largest = std::max(largest, std::fabs(sum));
+    }
+  }
+
+  for (const tuner_groups::gauge_t& gauge : gauges) {
+    double sum = 0.0;
+    for (const size_t column : gauge.level) {
+      sum += params[column] - start[column];
+    }
+    CAPTURE(gauge.name);
+    CAPTURE(sum);
+    CHECK(std::fabs(sum) < 1e-9);
+  }
+
+  for (const tuner_groups::tie_t& tie : ties) {
+    CAPTURE(tie.tied);
+    CHECK(params[tie.tied] == params[tie.anchor]);
+  }
+
+  MESSAGE("tie order: largest held level sum " << largest);
 
   std::filesystem::remove(path);
 }

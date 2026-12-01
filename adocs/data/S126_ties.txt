@@ -1,0 +1,48 @@
+# S126 phase 2, DEC-371 (13) as DEC-376 (2) rules it: `adocs/data/S126_refit.sh ties`, 2026-12-01 17:49, over
+# .tuning/s126/pre/audit/report.txt (adocs/data/S126_audit_filtered.txt): its console, then the list whole. The list
+# DEC-371 (13) first had, S121's four alone (17:25), is in .tuning/coord/S126/ties_dec371/.
+
+records: 7 ties named in the landed records, each one this list carries:
+  mobility_queen_mg 26 25  (S121, adocs/data/S121_screen_reading.txt)
+  mobility_queen_mg 27 25  (S121, adocs/data/S121_screen_reading.txt)
+  mobility_queen_eg 26 25  (S121, adocs/data/S121_screen_reading.txt)
+  mobility_queen_eg 27 25  (S121, adocs/data/S121_screen_reading.txt)
+  phalanx_mg 5 4  (S125, adocs/plan_done/S125_pawn_structure_completion.md)
+  phalanx_eg 5 4  (S125, adocs/plan_done/S125_pawn_structure_completion.md)
+  endgame_scale 11 10  (S124, adocs/plan_done/S124_endgame_scaling_factors.md)
+rules: S121's and S125's, 1000 games a half, over /home/max/ws/chesso/.tuning/s126/pre/audit/report.txt
+ties: threshold 1000 games a half
+  tie phalanx_mg[5] -> [4]: rows 282, games 201
+  tie phalanx_eg[5] -> [4]: rows 285, games 201
+ties: 2 of 60 cell halves tied, written to /tmp/tmplmj75lzq/ties_P{0..7}.txt
+  S121 names mobility_queen_eg 26 -> 25: rows 973, games 690
+  S121 names mobility_queen_eg 27 -> 25: rows 1048, games 740
+  S121 names mobility_queen_mg 26 -> 25: rows 973, games 690
+  S121 names mobility_queen_mg 27 -> 25: rows 1048, games 740
+  S125 names phalanx_eg 5 -> 4: rows 285, games 201
+  S125 names phalanx_mg 5 -> 4: rows 282, games 201
+under 1000 games in the report: 8 support lines
+  support mobility_mg[queen][26] rows 973 games 690  (free)
+  support mobility_mg[queen][27] rows 1048 games 740  (free)
+  support mobility_eg[queen][26] rows 973 games 690  (free)
+  support mobility_eg[queen][27] rows 1048 games 740  (free)
+  support phalanx_mg[5] rows 282 games 201  (free)
+  support phalanx_eg[5] rows 285 games 201  (free)
+  support mopup_mg[2] rows 6194 games 388  (frozen, DEC-371 (2))
+  support mopup_eg[2] rows 6194 games 388  (frozen, DEC-371 (2))
+ties-check: /home/max/ws/chesso/.tuning/s126/pre/ties/ties.txt holds exactly the 6 shipped ties
+ties: 6 cells tied, every shipped tie and nothing else, written to /home/max/ws/chesso/.tuning/s126/pre/ties/ties.txt
+ties: done
+list      sha256 c1de44cb42caf6d0c8adfd64c2e5207ede606b7c0bbc8a8ff1f55c35c273da5d  /home/max/ws/chesso/.tuning/s126/pre/ties/ties.txt
+S126-TIES-DONE /home/max/ws/chesso/.tuning/s126/pre/ties/ties.txt
+
+== ties.txt
+# S126's tie list, DEC-371 (13) as DEC-376 (2) rules it, by adocs/data/S126_ties.py from /home/max/ws/chesso/.tuning/s126/pre/audit/report.txt
+# every tie that ships, under the rule of the step that shipped it; nothing else
+mobility_queen_mg 26 25  # shipped, S121 (adocs/data/S121_screen_reading.txt); S121's rule names it too, rows 973 games 690
+mobility_queen_mg 27 25  # shipped, S121 (adocs/data/S121_screen_reading.txt); S121's rule names it too, rows 1048 games 740
+mobility_queen_eg 26 25  # shipped, S121 (adocs/data/S121_screen_reading.txt); S121's rule names it too, rows 973 games 690
+mobility_queen_eg 27 25  # shipped, S121 (adocs/data/S121_screen_reading.txt); S121's rule names it too, rows 1048 games 740
+phalanx_mg 5 4  # shipped, S125 (adocs/plan_done/S125_pawn_structure_completion.md); S125's rule names it too, rows 282 games 201
+phalanx_eg 5 4  # shipped, S125 (adocs/plan_done/S125_pawn_structure_completion.md); S125's rule names it too, rows 285 games 201
+# endgame_scale 11 10: shipped, S124 (adocs/plan_done/S124_endgame_scaling_factors.md), on a group DEC-371 (2) freezes at F; held by the freeze, both cells at 128, not passed

@@ -128,6 +128,33 @@ inline constexpr const char* CURVE_TERM_LIST =
     "ks_curve.core, ks_curve.checks, ks_curve.weak, ks_curve.defenders";
 
 
+// The king safety group's terms, S126 (DEC-376 (1)), the same way over the
+// king_safety group's two halves, in king_safety_feature_t's order
+// (src/evaluation.hpp): the linear five -- the four attacker counts and the
+// zone attacks, which S122's curve reads again and nearly duplicates, so S126's
+// refit freezes them -- then the two shield cells and the two open-file cells.
+inline constexpr placement_term_t KING_SAFETY_TERMS[] = {
+    {"king_safety.attackers", KS_KNIGHT_ATTACKERS, KS_ZONE_ATTACKS + 1},
+    {"king_safety.shield", KS_SHIELD_NEAR, 2},
+    {"king_safety.files", KS_OPEN_FILE, 2},
+};
+
+inline constexpr size_t KING_SAFETY_TERM_COUNT =
+    sizeof(KING_SAFETY_TERMS) / sizeof(KING_SAFETY_TERMS[0]);
+
+static_assert(KS_KNIGHT_ATTACKERS == 0 && KS_ZONE_ATTACKS == 4 &&
+                  KS_SHIELD_NEAR == 5 && KS_SHIELD_FAR == 6 &&
+                  KS_OPEN_FILE == 7 && KS_HALF_OPEN_FILE == 8 &&
+                  KING_SAFETY_TERMS[KING_SAFETY_TERM_COUNT - 1].first +
+                          KING_SAFETY_TERMS[KING_SAFETY_TERM_COUNT - 1].width ==
+                      tuner_layout::KING_SAFETY_COUNT,
+              "the engine's king safety features changed order or count: name "
+              "the terms here again");
+
+inline constexpr const char* KING_SAFETY_TERM_LIST =
+    "king_safety.attackers, king_safety.shield, king_safety.files";
+
+
 // S124's scale factor parts, the screen's three (DEC-350 (7), the research
 // pass's order): F1 the classes the tables and the games both read drawn, F2
 // the pawn cells the tables read won, F3 the opposite-bishop cells no five-man
@@ -248,6 +275,20 @@ inline bool free_mask(const std::string& group, std::vector<uint8_t>* mask)
     for (size_t i = 0; i < term.width; ++i) {
       (*mask)[tuner_layout::KSC_MG_BASE + term.first + i] = 1;
       (*mask)[tuner_layout::KSC_EG_BASE + term.first + i] = 1;
+    }
+
+    return true;
+  }
+
+  // A king safety term, S126, the same way over the group's two halves.
+  for (const placement_term_t& term : KING_SAFETY_TERMS) {
+    if (group != term.name) { continue; }
+
+    mask->assign(PARAM_COUNT, 0);
+
+    for (size_t i = 0; i < term.width; ++i) {
+      (*mask)[KS_MG_BASE + term.first + i] = 1;
+      (*mask)[tuner_layout::KS_EG_BASE + term.first + i] = 1;
     }
 
     return true;
@@ -1140,6 +1181,102 @@ inline bool mobility_levels_held(const std::vector<uint8_t>& mask,
                "with --hold-levels, which needs every cell and square of the "
                "level free, every tie on its row at scale 1 and, for an "
                "endgame level, every endgame_scale factor frozen at F";
+      return false;
+    }
+  }
+
+  // S126, phase 2 (phase 1's fast check, finding (b)). The levels are not a
+  // piece's only null directions through its mobility rows. Its value is
+  // untapered and the rows' two taper weights sum to one, so piece_value[t] +
+  // c with every cell of mobility_mg[t] and mobility_eg[t] - c moves no row
+  // the clamp does not bind while S124's factors sit at F: the piece's gauge
+  // less its two levels, g - d_mg - d_eg, which uses no table column. Per
+  // piece, a direction a g + b d_mg + e d_eg moves material by a, the rows by
+  // b and e and the table halves by -(a + b) and -(a + e); the free set can
+  // walk it where every block it moves has a free column, and the run holds
+  // it where it lies in the span of the held gauge and levels. A free set
+  // that can walk one it does not hold is refused: with the table frozen no
+  // hold exists, so it is the value or the rows that must be frozen. The
+  // levels' own case is refused above with its own message.
+  const std::vector<gauge_t> held_g = held_gauges(mask);
+  static const char* const pieces[5] = {"", "knight", "bishop", "rook",
+                                        "queen"};
+
+  for (size_t type = 1; type <= 4; ++type) {
+    bool any_free[5] = {mask[type] != 0, false, false, false, false};
+    bool holds[3] = {false, false, false};
+
+    for (const level_t& level : levels()) {
+      if (level.type != type) { continue; }
+      const size_t half = level.endgame ? 1 : 0;
+      for (const size_t cell : level.cells) {
+        any_free[1 + half] = any_free[1 + half] || mask[cell] != 0;
+      }
+      for (const size_t square : level.squares) {
+        any_free[3 + half] = any_free[3 + half] || mask[square] != 0;
+      }
+      for (const level_t& h : held) {
+        holds[1 + half] = holds[1 + half] || h.name == level.name;
+      }
+    }
+    for (const gauge_t& gauge : held_g) {
+      holds[0] = holds[0] || gauge.absorb == type;
+    }
+
+    // The coefficients (a, b, e) a frozen block forces to zero, a row each;
+    // then the same with each direction the run does not hold forced to zero
+    // as well. The free set walks an unheld direction when the second rank
+    // exceeds the first.
+    static const double block_row[5][3] = {
+        {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {1, 1, 0}, {1, 0, 1}};
+    std::vector<std::vector<double>> rows;
+    for (size_t b = 0; b < 5; ++b) {
+      if (!any_free[b]) {
+        rows.push_back({block_row[b][0], block_row[b][1], block_row[b][2]});
+      }
+    }
+
+    const auto rank = [](std::vector<std::vector<double>> m) {
+      size_t r = 0;
+      for (size_t c = 0; c < 3 && r < m.size(); ++c) {
+        size_t pivot = r;
+        while (pivot < m.size() && std::fabs(m[pivot][c]) < 1e-12) {
+          pivot++;
+        }
+        if (pivot == m.size()) { continue; }
+        std::swap(m[pivot], m[r]);
+        for (size_t i = 0; i < m.size(); ++i) {
+          if (i == r) { continue; }
+          const double f = m[i][c] / m[r][c];
+          for (size_t k = 0; k < 3; ++k) {
+            m[i][k] -= f * m[r][k];
+          }
+        }
+        r++;
+      }
+      return r;
+    };
+
+    const size_t walkable = rank(rows);
+    for (size_t d = 0; d < 3; ++d) {
+      if (!holds[d]) {
+        std::vector<double> unit(3, 0.0);
+        unit[d] = 1.0;
+        rows.push_back(unit);
+      }
+    }
+
+    if (rank(rows) > walkable) {
+      *error = std::string("the free set walks a null direction of the ") +
+               pieces[type] +
+               "'s value and mobility rows that nothing holds: piece_value[" +
+               pieces[type] +
+               "] + c with every cell of both its mobility "
+               "rows - c moves no row the clamp does not bind, the material "
+               "untapered and the rows' taper weights summing to one; with its "
+               "piece-square table frozen no hold exists, so freeze material "
+               "or mobility, or free the table too and hold the levels with "
+               "--hold-levels";
       return false;
     }
   }

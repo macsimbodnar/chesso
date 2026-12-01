@@ -1,0 +1,40 @@
+# S126 phase 2, DEC-371 (4), DEC-376 (1): `DIRTY_OK=1 TUNE_BUILD=../chesso-s126b/build-tune-b adocs/data/S126_refit.sh k`,
+# 2026-12-01, 12 threads, the freeze list with king_safety.attackers: its console, then the refusal's log and the K run's
+# log whole. The first run, 17:12 at four threads over DEC-371 (2)'s 1141, read the same K; .tuning/coord/S126/pre_dec371/k/.
+
+corpus    /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv, sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e
+fixed     the three views' sha256 are /home/max/ws/chesso/.tuning/s122/prepared/prepared.txt's; held out: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+dirty     /home/max/ws/chesso-s126b/build-tune-b's stamp is 'f7c703f-dirty', accepted under DIRTY_OK=1 for a reading: the tree differs from f7c703f in tests/test_tuner_gradient.cpp tests/test_tuner_groups.cpp tools/tuner.cpp tools/tuner_groups.hpp, nothing under src/ or the build files
+build     /home/max/ws/chesso-s126b/build-tune-b: id 'Chesso f7c703f-dirty native tune', built at f7c703f (sources HEAD f7c703f's), bench 4707943; DIRTY_OK, the tree then differing in tests/test_tuner_gradient.cpp tests/test_tuner_groups.cpp tools/tuner.cpp tools/tuner_groups.hpp
+refusal   without --hold-levels: exit 1, --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety...
+engine f7c703f-dirty, corpus sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e, 6290136 rows, 483126212 bytes
+trace: 6290136 rows, 258789386 entries (41.14 a row), 7.8 s; 0 differ from evaluate(), the clamp binds on 9617
+held out: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation, sha256 faef5cd415abfb999c77f9754d0d1fbcd81fa572d04680b2b73e1bb9508936eb, 1384182 rows; 0 corpus rows stand on one of its positions
+6290136 positions, 137614 games, 6290136 train, 1384182 validation (18.0365%), 1214 parameters, group all, freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers, 1131 free
+gauges held: 7 of 7: material/table pawn, material/table knight, material/table bishop, material/table rook, material/table queen, psqt_mg[king] sum, psqt_eg[king] sum
+levels held by projection: 8 of 8: knight middlegame, knight endgame, bishop middlegame, bishop endgame, rook middlegame, rook endgame, queen middlegame, queen endgame
+fitted K = 1.2240
+start: train 0.083713  validation 0.084847
+S126-K-DONE K 1.2240, /home/max/ws/chesso/.tuning/s126/pre/k
+
+== refused.log
+--only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers: the free set walks the mobility level of the knight middlegame half: its row's cells and its piece-square table are both free and nothing holds the level; freeze one side, or hold it with --hold-levels, which needs every cell and square of the level free, every tie on its row at scale 1 and, for an endgame level, every endgame_scale factor frozen at F
+
+== k.log
+S126 K, DEC-371 (4), DEC-373 (4), 2026-12-01T17:59:58+01:00
+corpus    /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv, sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e
+build     /home/max/ws/chesso-s126b/build-tune-b: id 'Chesso f7c703f-dirty native tune', built at f7c703f (sources HEAD f7c703f's), bench 4707943; DIRTY_OK, the tree then differing in tests/test_tuner_gradient.cpp tests/test_tuner_groups.cpp tools/tuner.cpp tools/tuner_groups.hpp
+tuner     sha256 9ff37f810250811445e3f571d993d3e9f7e2030862b066e0959744f5177c09c3  /home/max/ws/chesso-s126b/build-tune-b/tools/tuner
+command   tuner --data /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv --holdout /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers --hold-levels --margin 275 --epochs 0 --threads 12 --out /home/max/ws/chesso/.tuning/s126/pre/k/k.hpp --vector /home/max/ws/chesso/.tuning/s126/pre/k/k.vector
+engine f7c703f-dirty, corpus sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e, 6290136 rows, 483126212 bytes
+trace: 6290136 rows, 258789386 entries (41.14 a row), 7.8 s; 0 differ from evaluate(), the clamp binds on 9617
+held out: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation, sha256 faef5cd415abfb999c77f9754d0d1fbcd81fa572d04680b2b73e1bb9508936eb, 1384182 rows; 0 corpus rows stand on one of its positions
+6290136 positions, 137614 games, 6290136 train, 1384182 validation (18.0365%), 1214 parameters, group all, freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers, 1131 free
+gauges held: 7 of 7: material/table pawn, material/table knight, material/table bishop, material/table rook, material/table queen, psqt_mg[king] sum, psqt_eg[king] sum
+levels held by projection: 8 of 8: knight middlegame, knight endgame, bishop middlegame, bishop endgame, rook middlegame, rook endgame, queen middlegame, queen endgame
+fitted K = 1.2240
+start: train 0.083713  validation 0.084847
+best: train 0.083713  validation 0.084847  (start 0.083713 / 0.084847)
+WARNING: held-out error did not improve on the hand-written constants. Do not ship this.
+constants written to /home/max/ws/chesso/.tuning/s126/pre/k/k.hpp
+vector written to /home/max/ws/chesso/.tuning/s126/pre/k/k.vector
