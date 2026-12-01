@@ -17687,3 +17687,118 @@ Rejected:     Void and replay (12 to 20 h for a verdict the remaining 23698 game
               and reading the rest as the verdict (choosing the sample after seeing it, DEC-063).
 Consequences: A run's record reads each side's nodes per second in ten-minute bins before the verdict is written, so a
               load is found by rule and not by luck; an asymmetric dip, or one with forfeits, is still void.
+
+## DEC-364  2026-12-01  S124 closes at part B: part C is not played unless part B reads H1, and the cells stay at F for the refit
+Tags:         planning, measurement, sprt, bisection, evaluation, endgame, s124, s126, dec-259, dec-350, 2026-12-01_plan_adversarial-F05
+Context:      S124's family read H0 at -13.23 +/- 8.24 and part A, mop-up alone, H0 at -0.27 +/- 2.95 after 11 h 44 m.
+              Part B, F1's three cells, stood at LLR -2.56 of -2.94 after 10802 games when this was written. DEC-259 (c)
+              bisects a family on any H0 and has no rule for a family that reads significantly negative, so part C,
+              F2's ten cells, was pre-registered next at up to 19.86 h. `2026-12-01_plan_adversarial-F05`: nothing
+              measured in play speaks for F2; the only thing that does is the screen, which kept the whole family that
+              then lost; the step's own design note expected the tablebase guard to refuse F2; and a term that scales
+              the reported endgame score changes when its own games are adjudicated, which no part's pre-registration
+              reads.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01 ("pick the best choices you can, show them to
+              me and start working on them"), shown to the owner. Part B plays to its verdict as pre-registered. If it
+              reads H0 or no verdict, part C is not played, S124 completes with the family at its identity, F2 is
+              recorded as not measured alone (not as zero), and the thirteen cells stay free parameters for S126, whose
+              own verdict reads them. If part B reads H1, F1 lands and part C plays against it as pre-registered.
+Why:          Twenty machine-hours buy at best a zero for a part whose family lost thirteen Elo, in front of the
+              reading the whole plan waits on.
+Rejected:     Part C as pre-registered (above). Stopping part B at once (it is within reach of its bound and its games
+              are already paid). Recording F2 as H0 without a run (a verdict nobody played).
+Consequences: DEC-259 (c) gains a stop rule for this family only; a general one is the owner's to write. S124's reds,
+              its two stops and the fixtures its parts moved lapse with the trees that carried them; the trees' diffs
+              stay in `adocs/data/`.
+
+## DEC-365  2026-12-01  Mop-up stays at zero: its SPRT read zero at a measured cost, and tablebases are the exact answer to what it converts
+Tags:         evaluation, mop-up, endgame, s124, s129, dec-358, dec-350, 2026-12-01_plan_adversarial-F05
+Context:      Part A's pre-registered H0 row left to the owner whether mop-up ships for its conversions. P1 measured 759
+              -> 862 of 984 won lone-king starts converted (KRvK 157 -> 199, KBNvK 22 -> 63 of 184, KBBvK 102 -> 126);
+              the SPRT, which the harness's resignation at 400 cp keeps from most of those endings, read nElo -0.39 +/-
+              4.33; the cost is +0.970 % nodes; the held-out loss reads slightly worse. Asked on 2026-11-13 with three
+              options; on 2026-12-01 the owner told the coordinator to pick the best choices and show them.
+Decision:     By the coordinator on the owner's delegation, shown to the owner: mop-up stays at zero. Its code, its
+              tuner columns and P1's instrument stay in the tree.
+Why:          Play is decided by SPRT and this one shows no gain inside an interval that reaches -4.72 nElo; the
+              conversions it buys are the ones a tablebase answers exactly (S129), and every rating instrument the
+              project reads adjudicates before them.
+Rejected:     Shipping it on P1's reading (three fixture reds to repair, a possible loss unmeasured, and no instrument
+              the project reads would see the gain). An SPRT with resignation off first (up to 20 h and an A/A, behind
+              the reading and the refit in value).
+Consequences: Lone-king conversions stay weak wherever nobody adjudicates and no tablebase plays; S129's feasibility
+              check says whether tablebases are reachable at all. The owner can reverse this at any time: part A's tree
+              is `adocs/data/S124_partA_candidate.diff`.
+
+## DEC-366  2026-12-01  The mark is read at part B's verdict: drift point, the 32+0.32 reading and one seven-anchor gauntlet on HEAD, with the outcomes written first
+Tags:         planning, rating, measurement, gate, s267, s152, s264, s126, s029, dec-360, dec-258, dec-108, dec-179, dec-202, dec-143, 2026-12-01_plan_adversarial-F01, 2026-12-01_plan_adversarial-F02, 2026-12-01_plan_adversarial-F08
+Context:      `2026-12-01_plan_adversarial-F01`: the drift point of 2026-11-01 read +293.62 +/- 17.15 against a total
+              need of 282, before S101 (+33.87) and S122 (+19.44) landed, and no commit has changed play since
+              `1ffc96e` (2026-11-05). DEC-360 put the reading behind S124's bisection and S102's verdict because a
+              reading at once "would be stale within days"; it would not have been. F02: neither S267 nor DEC-360
+              says what a reading at or above the mark does. F08: the claim is an anchor mean with five of seven
+              anchors below the mark, and on the project's own compression ratios a true 3000 reads about 2964 to 2981.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner; it amends DEC-360's
+              timing and S267's accepts (3) order clause, and nothing of DEC-258, DEC-108 or DEC-179.
+              (1) When part B has its verdict and the tree is green, S267 is read on `achesso`'s HEAD: its drift point
+              (2000 games at the harness regime against `1680439`), its DEC-202 reading at 32+0.32, Hash 64 (2000
+              games, an estimate), and one gauntlet in S152's form at 10+0.2, Hash 128, on S264's seven anchors, the
+              manifest pinned as `adocs/data/S264_anchors.md` holds it today. About 8.5 h of machine.
+              (2) Reported beside the anchor mean R and its 95 % half-width h: the per-anchor line, the fitted line of
+              solved rating against anchor rating and its value at 3000, and the mean over the anchors within 200 of
+              the mark. They qualify the reading; DEC-258 (1)'s bar is the anchor mean and does not move.
+              (3) The outcomes, written before a game: the gate is S267's as written, G >= 232 continues and G < 232
+              stops the order for the owner. Then by the gauntlet:
+              (a) R >= 3000: the mark is read at the standing control. The coordinator puts the phase question to the
+              owner with S343's costed proposal (DEC-179 keeps the un-parking the owner's); S102's screen, S266 and
+              S133 move to the reserve; S126 runs meanwhile.
+              (b) 3000 - h <= R < 3000: not read as met. S126, then S127, then the gauntlet again, which is S152's;
+              S102's screen, S266 and S133 wait on that second reading.
+              (c) R < 3000 - h: short. S126 and S127 run first as the record's two cheapest large numbers, then S102's
+              screen, S266 and S133 in the written order, each against the refit's constants.
+Why:          The engine has not changed for 26 days and the four hours that say where it stands are worth more than
+              any run queued in front of them; a gauntlet read without stated outcomes can be argued either way after.
+Rejected:     Waiting for S102's verdict (DEC-360 as written). Reading before part B ends (the machine is in a
+              pre-registered run within reach of its bound). Moving the bar to the fitted line (the owner's, DEC-258).
+Consequences: This gauntlet is a reading; the claim, with its second control, stays S152's. DEC-108's "once" is now
+              three readings: this one, S152's, and S240's before them.
+
+## DEC-367  2026-12-01  The refit moves ahead of the evaluation tail: S126 next after the reading, S127 behind it, S102's screen, S266 and S133 conditional on the reading
+Tags:         planning, tuning, evaluation, refit, corpus, s126, s127, s102, s266, s133, dec-349, dec-259, dec-258, dec-138, 2026-12-01_plan_adversarial-F04, 2026-12-01_plan_adversarial-F06
+Context:      `2026-12-01_plan_adversarial-F04`: DEC-349 found 19.74 % of root rows labelled a draw where the game's
+              result is decisive; six landed fits (S083, S135, S121, S123, S125, S101) keep constants fitted to those
+              labels; the repair, S126, stood sixth in the order, and every screen since fits one new term against
+              those frozen constants on the corrected corpus. The record prices a refit at +21.10, +26.68 and +116.07.
+              F06: S102, S266 and S133 each forecast about zero in their own files, at bounds whose cap cannot resolve
+              that; four capped runs already cost 76 h 20 m for no verdict.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner. The Open list becomes:
+              S124 (closing, DEC-364), S102's phase 1 landing only (zero weight, with DEC-361's step), S267 (DEC-366),
+              S126 on the law-correct corpus (DEC-349 (5)), S127, then S102's screen, S266 and S133 as DEC-366's
+              outcome says. S126 opens with a research pass like every family's, which states the corpus, what is
+              freed (S124's thirteen cells and S102's columns among the candidates), the guards, and a price on S083's
+              record (its paste needed three further verdicts, 20 h 17 m). A pre-registration for any of the three
+              tail steps states the smallest effect its run can resolve beside the effect its file forecasts.
+Why:          The refit is the plan's own cheapest large number and removes a known bias from under every later
+              screen; the tail is the low-priced end by construction.
+Rejected:     The written order (a known label bias under three more screens). Dropping the tail now (the reading
+              decides that, DEC-366). Refitting before the reading (the reading is cheaper and says what the refit is
+              for).
+Consequences: If a tail family lands after S126, a second, smaller refit follows it. S126's and S133's step files are
+              amended to the corpus DEC-349 names (S344).
+
+## DEC-368  2026-12-01  A search feature that reads H0 at the harness gets the 32+0.32 estimate before it is closed, and S127's vector is verified at both controls
+Tags:         measurement, sprt, time-control, search, s127, s099, s283, dec-286, dec-270, dec-202, 2026-12-01_plan_adversarial-F07
+Context:      `2026-12-01_plan_adversarial-F07`: three tuned or pruning blocks read 0.56 to 0.65 of their harness figure
+              at 32+0.32, and the one single feature played at both controls reversed sign (S099: H0 at 8+0.08, H1 at
+              32+0.32 in S283). DEC-270 (3) booked the longer estimate for two steps only; S023 and five other search
+              H0s were closed at the harness alone.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner. DEC-286's harness stays
+              the verdict's control. From here on a search feature whose SPRT reads H0 or no verdict takes the fixed
+              1000-pair estimate at 32+0.32, Hash 64 (about 3 h 40 m) before its step closes, and an estimate whose
+              interval excludes zero on the positive side opens an SPRT there in S283's form. S127's vector is
+              verified by SPRT at the harness and at 32+0.32.
+Why:          The claim is read at a longer control than the harness, and the record now holds one feature dropped
+              where it gains.
+Rejected:     Moving every verdict to a longer control (four times the machine). Re-reading the six search H0s already
+              closed (a re-plan may pick one up; none is scheduled).
+Consequences: Evaluation families keep DEC-259's form; their block is read at 32+0.32 once, in S267 (DEC-366 (1)).

@@ -393,18 +393,32 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 ## Open
 
-1. S124  the endgame half of the score is scaled toward a draw by what is on the board, and won lone-king and specialised endgames are scored so they convert -- the family's SPRT read H0 2026-11-12 (`adocs/data/S124_sprt.log`) and part A, mop-up alone, read H0 2026-11-13 in two segments under DEC-362 (`adocs/data/S124_partA_sprt.log`); nothing landed, and whether mop-up ships for its conversions waits on the owner; part B, F1's cells 0, 1 and 9 alone, plays from `../chesso-s124p2` against `7214ce5`, then C = F2, each `{0, 5}` against what has landed
-2. S102  outpost and space terms in the evaluation, one family -- phase 1 staged in `../chesso-s102p1`; B1 ruled (DEC-361), lands in a compile window after S341, rebased
-3. S267  **the gate** -- a drift match against `1680439`, the build S240 rated, read against 232 self-play Elo; below it the order stops for the owner to re-plan; **moved ahead of S266 and S133 by DEC-360**, read once S124's bisection has closed and S102 has its verdict, with one gauntlet in S152's form at 10+0.2 beside it
-4. S266  a complexity term moves the endgame score toward or away from zero, never past it, by how likely the stronger side is to convert, never flipping its sign
-5. S133  the piece-square tables become king-relative -- indexed by a king bucket as well as piece and square -- and every entry is fitted
-6. S126  every constant in the evaluation is refitted once the search that consumes them has stopped moving
-7. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback
-8. S030  move_t drops the moving piece and becomes 16 bits
-9. S127  the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns
-10. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists
-11. S152  the rating, once, near the mark: both controls, the new anchors, the claim read as the point estimate at 10+0.2 (DEC-258)
-12. S029  **parked, DEC-054 and DEC-179** — a perspective network evaluation trained on chesso's own self-play
-13. S311  **parked, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`, which reports what breaks it and proves a comment edit left the code identical
-14. S312  **parked, DEC-342** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
-15. S313  **parked, DEC-342** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included
+**Reordered 2026-12-01 on two adversarial reviews (`adocs/audit/2026-12-01_plan_adversarial.md`, `adocs/audit/2026-12-01_adversarial.md`), DEC-364 to DEC-368.** The machine: S267's reading, then S126, then S127. Beside it, needing no machine: S343, S344, S347, and the fillers in compile windows. S025 and S265 are reserve files and carry no Open entry until S344 rules on them.
+
+1. S124  **closing, DEC-364** -- the endgame half of the score is scaled toward a draw by what is on the board, and won lone-king and specialised endgames are scored so they convert: the family read H0 2026-11-12, part A (mop-up alone) H0 2026-11-13, part B (F1's three cells) H0 2026-12-01; part C is not played, the family stays at its identity, mop-up at zero (DEC-365), the cells free for S126; the record and the close are being written
+2. S102  **phase 1 landing only** -- outpost and space terms in the evaluation, one family: the terms at zero weight with DEC-361's per-column step, rebased in `../chesso-s102p1b`, `No functional change`; **its screen waits on DEC-366's outcome and on S126** (DEC-367)
+3. S349  **ahead of the gauntlet** -- `rating.sh` refuses to rate a binary that is not the commit it reports (`2026-12-01_adversarial-F02`); blocks S267
+4. S267  **the reading, next on the machine (DEC-366)** -- the drift match against `1680439` read against 232, its 32+0.32 reading, and one seven-anchor gauntlet in S152's form at 10+0.2, on HEAD, about 8.5 h, the three outcomes written first
+5. S126  **moved up, DEC-367** -- every constant in the evaluation is refitted once the search that consumes them has stopped moving, on the law-correct corpus (DEC-349); opens with a research pass
+6. S127  the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)
+7. S343  agent lane, beside the machine -- a costed proposal for what follows the mark: the network, parallel search, phase two; documents only, un-parks nothing (`2026-12-01_plan_adversarial-F03`)
+8. S344  filler (DEC-171), documents -- every open step file says what the decisions since made of it (`2026-12-01_plan_adversarial-F11`)
+9. S347  filler, documents -- machine hours as used, and measurement capacity priced for the owner (`2026-12-01_plan_adversarial-F09`)
+10. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
+11. S346  **paused by S267** -- the cost section and "Where chesso stands" re-derived at the reading (`2026-12-01_plan_adversarial-F10`)
+12. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
+13. S352  filler (DEC-171), before S126's fit -- datagen reads mate before the fifty-move clock, and the recorded corpora are counted for it (`2026-12-01_adversarial-F06`)
+14. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
+15. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
+16. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
+17. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
+18. S266  **conditional on DEC-366's outcome, after S126** -- a complexity term moves the endgame score toward or away from zero, never past it, by how likely the stronger side is to convert, never flipping its sign
+19. S133  **conditional on DEC-366's outcome, after S126** -- the piece-square tables become king-relative
+20. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback; competes with S345's findings
+21. S030  move_t drops the moving piece and becomes 16 bits; competes with S345's findings
+22. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists; kept or retired on S345's answer
+23. S152  the rating, once, near the mark: both controls, the new anchors, the claim read as the point estimate at 10+0.2 (DEC-258)
+24. S029  **parked, DEC-054 and DEC-179** — a perspective network evaluation trained on chesso's own self-play
+25. S311  **parked, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`, which reports what breaks it and proves a comment edit left the code identical
+26. S312  **parked, DEC-342** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
+27. S313  **parked, DEC-342** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included

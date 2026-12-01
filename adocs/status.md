@@ -7,6 +7,52 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-11-12, by hand.
 
+## 2026-12-01 01:45: part B read H0 and S124 closes; the plan is reordered on two adversarial reviews
+
+**Nothing plays. Four agents work in the compile window; the next thing on the machine is S267's reading.**
+
+**Part B (F1's cells alone) read H0** 2026-12-01 01:06, pooled over two segments (DEC-362; resumed 00:29 after the
+boot, the regime at its recorded sha256): Elo -2.69 +/- 4.48, nElo -3.84 +/- 6.39, LLR -2.98, 11358 games, 0
+forfeits. Not yet checked or recorded: one agent runs DEC-362 (3) and (4), DEC-363's bins and the record, and
+writes S124's closing sections. **By DEC-364 part C is not played and S124 completes with the family at its
+identity; by DEC-365 mop-up stays at zero.**
+
+**The owner asked on 2026-12-01 for two adversarial reviews on Fable 5.2, a plan from them, shown and started.**
+Both ran on clean contexts, briefed with the audit skill's four facts and the machine rule only.
+- `adocs/audit/2026-12-01_plan_adversarial.md`: 12 findings, 4 high. The engine may have stood at the mark since
+  2026-11-01, unread (F01); no rule for a reading at or above it (F02); nothing exists past the mark (F03); six
+  landed fits rest on labels DEC-349 found wrong, their refit sixth in line (F04). Homes: DEC-364 to DEC-368, S267
+  and S126 moved, new steps S343 to S347.
+- `adocs/audit/2026-12-01_adversarial.md`: 8 findings, 2 medium, 6 low, none in the engine's play. Homes: S348 to
+  S354. F02, `rating.sh` never identifies its own candidate, is S349 and lands before the gauntlet. Its four
+  regression tests are untracked under `tests/`, unregistered, red by design; each lands with its step. Its note
+  that `2026-09-10_adversarial-F16`'s status line reads "planned" did not reproduce: the line reads closed, S122.
+
+**The order now (plan.md's Open list):** S124 closing; S102's phase 1 landing only; S349; **S267, the reading**
+(DEC-366: a seven-anchor gauntlet at 10+0.2, the drift point against `1680439`, the 32+0.32 reading, on HEAD,
+about 8.5 h, outcomes written first); **S126, the refit on the law-correct corpus** (DEC-367); S127, verified at
+both controls (DEC-368). S102's screen, S266 and S133 run only as DEC-366's outcome says. Beside the machine:
+S343 (a costed proposal for what follows the mark), S344, S347, S345, S346 and the audit's fillers.
+
+**Working now, each in its own tree, none committing:**
+- S124's record and close: main tree, documents only, unstaged.
+- S102's phase 1 rebase, resumed: `../chesso-s102p1b`; left were the clang reading, the gates, the landing diff.
+- S349: `../chesso-s349`; landing diff to `.tuning/coord/S349/`.
+- S267's pre-registration, scripts and reading tools: `../chesso-s267`; prep diff to `.tuning/coord/S267/`.
+
+**The coordinator's sequence from here:** gate and commit, in this order, (1) the two audit reports with DEC-364
+to DEC-368, the twelve new step files, the two amended ones and `plan.md` (this file with it); (2) part B's record
+and S124's move to `plan_done`, then `tools/ledger.py`; (3) S349's landing after a fast check; (4) S102's phase 1
+after a fast check, `No functional change`; (5) S267's prep. Then the coordinator fills S267's pin, creates
+`.tuning/coord/NO_COMPILE`, and launches the gauntlet, then the drift point, then the 32+0.32 reading. While they
+play: S343, S344 and S347 start, documents only. A full weekly `tools/gate_extra.sh` is owed in this window too
+(last `GATE-EXTRA-DONE` over every stage 2026-11-05). S124's two worktrees go at its close, blobs verified.
+
+**For the owner, asked 2026-12-01, nothing blocks on it:** measurement capacity. The record shows about 3 hours of
+verdict play a day since October and 18 days with none; the plan's schedules assume 18. Options: the workstation
+left on overnight or around the clock (the coordinator's recommendation), rented cores, or as it is. S347 prices
+them. DEC-364 to DEC-368 were taken on the owner's delegation and shown; any of them is the owner's to reverse.
+
 ## 2026-11-13 12:15: HANDOVER for a fresh session (the owner shuts the workstation down)
 
 **Read this section first; it is enough to act on.** Part B of S124's bisection was stopped on the owner's command

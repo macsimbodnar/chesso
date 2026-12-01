@@ -4,7 +4,7 @@ accepts:    a fit over the corpus S082 and S083 produce, with the held-out figur
 touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259
-closes:     2026-09-10_adversarial-F24
+closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
 paused_by:
 done:
@@ -14,6 +14,16 @@ done:
 The fit runs on S262's trace tuner, with held-out loss read on S082's fixed
 validation set. It starts only after S267's drift gate has passed or the
 owner has ruled past it.
+
+## Amended 2026-12-01, DEC-367 and DEC-349: next after the reading, on the law-correct corpus
+
+The coordinator's pointer; S344 writes the amendment in full. The refit moves ahead of S102's screen, S266 and
+S133 and starts after S267's reading (DEC-367). It reads a corpus S331's datagen wrote under the laws, S122's
+regenerated one being the candidate, and not S082's or S083's, whose two-fold rule labelled about a fifth of root
+rows a draw where the game was decisive (DEC-349 (5) and (6)); the six landed fits it repairs are S083, S135,
+S121, S123, S125 and S101. It opens with a research pass that states the corpus, what is freed (S124's thirteen
+cells and mop-up's six, at their identity since DEC-364 and DEC-365, and S102's columns if its phase 1 has
+landed), the guards, and a price on S083's record: its paste needed three further verdicts, 20 h 17 m.
 
 ## Why a refit is a step and not a chore
 

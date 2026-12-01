@@ -4,11 +4,23 @@ accepts:    (1) the reference is `1680439`, the build S240 rated at about 2766 (
 touches:    adocs/data/ for the drift series and its readings, adocs/plan.md, adocs/status.md
 excludes:   any rating run, which is S152's; any change to the harness or its book; reading a drift point as a verdict on any single change inside it
 decisions:  DEC-258, DEC-108, DEC-143, DEC-179, DEC-202
-closes:
+closes:     2026-12-01_plan_adversarial-F01, 2026-12-01_plan_adversarial-F02, 2026-12-01_plan_adversarial-F08
 blocks:
 paused_by:
 author:
 done:
+
+## Amended 2026-12-01, DEC-366 (and DEC-360 before it): read at S124's close, with a gauntlet and written outcomes
+
+The coordinator's pointer; S344 writes the amendment in full. Accepts (3)'s clause "taken after S133 and before
+S126" is replaced: the reading is taken on `achesso`'s HEAD when S124's part B has its verdict and the tree is
+green (DEC-366 (1)). The threshold 232 and its rule do not move. Beside the drift point and accepts (4)'s 32+0.32
+reading the step now takes one gauntlet in S152's form at 10+0.2 on S264's seven anchors, which `excludes:` used
+to rule out; it is a reading and not the claim. It reports, beside the anchor mean and its half-width, the
+per-anchor line, the fitted line's value at 3000 and the mean over the anchors within 200 of the mark (DEC-366
+(2)). The three outcomes and what each does to the order are DEC-366 (3), written before a game.
+`2026-12-01_adversarial-F02` (the rating script never asks its own candidate what it is) is fixed before the
+gauntlet plays, or the pre-registration checks the candidate's identity by hand and says so.
 
 ## The threshold, and where 232 comes from
 
