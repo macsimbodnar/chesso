@@ -7,6 +7,22 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
+## 2026-12-01 20:25: the methods study is in; S126's two stops are being read by measurement
+
+**S367 is in** (`adocs/methods_study.md`): the second half of the owner's request, what could be better within the
+rules. Its seven proposals, ranked, each with its price and who decides (section 15), **none adopted and no step
+created; they are put to the owner**: (1) the refit holds the directions its data does not determine, a pull
+toward the shipped vector with its strength chosen on fresh games (the coordinator's, and already before S126's
+phase 3); (2) a run record and a queue of pre-registered runs so a night is used to its end; (3) a study of the
+stopping rule on the ledger's own paths, any new rule the owner's; (4) S152's claim read with more anchors near
+the mark at the procedure's 668 games a pairing and a random-effects interval beside R; (5) fresh games decide
+and report a fit, the fixed set only stops it; (6) a near pin beside the drift series' pin; (7) S127's lane at a
+longer control, recommended as no change. Its findings on the way: `datagen`, `margin_census` and `feature_audit`
+parse numbers without an end check (S365's to read), a stale `DEV_MANUAL.md` sentence on S220, and DEC-368's
+trigger would not have fired on the case it cites.
+
+**S126's phase 3** runs in `../chesso-s126c`: the two stops below are read by measurement before any ruling.
+
 ## 2026-12-01 19:40: the fit ended and stopped twice for the coordinator; the audit is triaged
 
 **S126's fit ended 19:24, `S126-FIT-DONE`:** two margin rounds (275, then 325), a patience stop at best epoch 4000,
