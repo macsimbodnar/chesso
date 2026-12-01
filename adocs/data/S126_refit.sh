@@ -13,7 +13,9 @@
 #   adocs/data/S126_refit.sh ties     # DEC-371 (13)'s tie list
 #   adocs/data/S126_refit.sh ksr2     # DEC-371 (14)'s R^2 of the linear five on the curve
 #   adocs/data/S126_refit.sh fit      # the refit, its margin's fixed point, its readings
-#   adocs/data/S126_refit.sh guard    # DEC-371 (1)'s side reading on the guard games
+#   adocs/data/S126_refit.sh guard    # DEC-371 (1)'s side reading on the guard games, into FIT_OUT/guard
+#   adocs/data/S126_refit.sh feasible <fit dir | decided fit dir | header>
+#                                     # DEC-380: can the engine be built with it; no build, about 10 s
 #
 # Markers: S126-<STAGE>-DONE [what], S126-<STAGE>-FAILED <reason>, and for a stage
 # with a pre-registered stop S126-<STAGE>-STOPPED <which stop>, the coordinator's.
@@ -186,14 +188,20 @@
 # The tuner, margin_census and the test binary are frozen into FIT_OUT/bin with their
 # sha256 before the first fit.
 #
-# THE GUARD READING (`guard`, DEC-371 (1)): the guard games split at |column 3| < 1000 and
-# prepared by S122_screen.py sample-prep against the corpus and the fixed set's three views,
-# as S122's side sample was; K on them at HEAD's constants at the candidate's margin (the
-# tuner's own split, S122's side reading's form); the start's and the candidate's losses
-# by game (tools/margin_census --games); the gain jackknifed by game. It must be positive
-# past 1.645 errors and agree with the fixed set's gain within 2.58 errors of the
-# difference, or it STOPS, regeneration by HEAD the recommended answer. S122's side sample,
-# prepared the same way, is read beside it and decides nothing.
+# THE GUARD READING (`guard`, DEC-371 (1)): the guard games split at |column 3| < 1000; K on
+# them at HEAD's constants at the candidate's margin (the tuner's own split, S122's side
+# reading's form); the start's and the candidate's losses by game (tools/margin_census
+# --games); the gain jackknifed by game. It must be positive past 1.645 errors and agree
+# with the fixed set's gain within 2.58 errors of the difference, or it STOPS. S122's side
+# sample is read beside it and decides nothing. THE POPULATION, fixed before any reading
+# since S126's phase 4 (DEC-379 (1)): rows not on a training position -- every row whose
+# position the training corpus holds dropped by S122_screen.py sample-prep -- in every set,
+# the fixed set included; the every-row figures of the three sets are read beside and
+# decide nothing. Phase 3 found the first reading's sets prepared unlike one another (the
+# samples less the corpus's and the fixed set's positions, the fixed set whole). The
+# reading lives with the fit or trial it reads (FIT_OUT/guard) and names its candidate by
+# sha256, header and candidate.txt both; adocs/data/S126_sprt.sh plays no candidate on
+# another's reading. A candidate the engine cannot hold (`feasible`) is refused first.
 #
 # THE BUILDS. BUILD (feature_audit, the R^2 reading's library) and TUNE_BUILD (the tuner,
 # margin_census, the test binary) are held to HEAD's engine as `sample` holds its datagen
@@ -258,6 +266,7 @@ set -uo pipefail
 {
 
 stage="${1:-}"
+CANDIDATE_ARG="${2:-}"   # `feasible`'s candidate, and no other stage's
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 self="$root/adocs/data/S126_refit.sh"
 # The main checkout, whose .tuning holds every run (DEC-235); a worktree has none.
@@ -298,7 +307,13 @@ if [[ -n "$TRIAL" ]]; then
 else
   FIT_OUT="${FIT_OUT:-$TUNING/s126/fit}"
 fi
-GUARD_OUT="${GUARD_OUT:-$TUNING/s126/guard}"
+# A fit's or a trial's guard reading lives with it, in FIT_OUT/guard, so no reading is ever
+# read for another candidate (S126's phase 4, from phase 3's fast check); `guard` refuses a
+# GUARD_OUT the caller sets anywhere else. The main fit's first reading, at s126/guard
+# beside it, stays where it is, a file and a record; S126_sprt.sh reads no reading
+# written before this binding (phase 4's fast check).
+GUARD_ENV="${GUARD_OUT:-}"
+GUARD_OUT="$FIT_OUT/guard"
 # A stage's own processes: 0, the machine's, when the coordinator launches it; 19 and
 # fewer threads when a reading shares the machine with a run (FIT_THREADS, below).
 NICE="${NICE:-0}"
@@ -628,6 +643,9 @@ build_commit=""
 dirty_names=""
 
 sha_of() { sha256sum "$1" | cut -d' ' -f1; }
+# A path with every symlink, `.` and `..` resolved and no trailing slash, whether or not it
+# exists yet: two spellings of one directory compare equal only after this.
+real_of() { python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$1"; }
 
 pin() {
   if [[ -n "$TASKSET_CPUS" ]]; then taskset -c "$TASKSET_CPUS" nice -n "$NICE" "$@"; else nice -n "$NICE" "$@"; fi
@@ -640,7 +658,7 @@ smoke_rules() {
   if (( SMOKE )); then
     local dir
     for dir in "$PRE_OUT" "$FIT_OUT" "$GUARD_OUT"; do
-      [[ "$dir" == "$TUNING/coord/"* ]] || { say "refused: SMOKE=1 writes only under $TUNING/coord/, not $dir"; return 1; }
+      [[ "$(real_of "$dir")" == "$(real_of "$TUNING/coord")/"* ]] || { say "refused: SMOKE=1 writes only under $TUNING/coord/, not $dir"; return 1; }
     done
     say "smoke     SMOKE=1: epochs $FIT_EPOCHS and $ESCALATE_EPOCHS, $FIT_THREADS threads, a dirty stamp and a failed reading allowed, never a run's"
   fi
@@ -941,7 +959,7 @@ trial_check() {
   "$tuner" --help 2>&1 | grep -qE -- "^ +$opt( |$)" ||
     { say "refused: the frozen tuner's usage names no $opt"; return 1; }
   [[ "$value" != --* && -n "$value" ]] || { say "refused: $opt has no value"; return 1; }
-  [[ "$FIT_OUT" != "$MAIN_FIT" ]] || { say "refused: a trial's FIT_OUT is MAIN_FIT, $MAIN_FIT"; return 1; }
+  [[ "$(real_of "$FIT_OUT")" != "$(real_of "$MAIN_FIT")" ]] || { say "refused: a trial's FIT_OUT is MAIN_FIT, $MAIN_FIT"; return 1; }
   [[ -f "$MAIN_FIT/fit.done" && -f "$MAIN_FIT/candidate.txt" ]] &&
     grep -q "candidate.txt sha256 $(sha_of "$MAIN_FIT/candidate.txt")$" "$MAIN_FIT/fit.done" ||
     { say "refused: $MAIN_FIT holds no finished fit (fit.done naming its candidate.txt)"; return 1; }
@@ -989,6 +1007,13 @@ fit() {
   fi
   # Before anything is written, so a refused trial leaves no FIT_OUT behind.
   trial_check "$tb/tools/tuner" || fail "refused: the trial (TRIAL, TRIAL_ARGS)"
+  # DEC-380: the feasibility check must run, and pass HEAD's own constants, before an
+  # hour of fitting depends on it.
+  feasible_check "$PRE_OUT/k/k.hpp" > "${TMPDIR:-/tmp}/s126_feasible_head.$$" 2>&1 ||
+    { cat "${TMPDIR:-/tmp}/s126_feasible_head.$$"; rm -f "${TMPDIR:-/tmp}/s126_feasible_head.$$"
+      fail "refused: the feasibility check does not pass HEAD's own constants ($PRE_OUT/k/k.hpp)"; }
+  rm -f "${TMPDIR:-/tmp}/s126_feasible_head.$$"
+  say "feasible  HEAD's constants pass every proof; the candidate is checked before candidate.txt"
   k0=$(cat "$PRE_OUT/k/k.txt")
   TIES="$PRE_OUT/ties/ties.txt"
   mkdir -p "$bin" || fail "cannot make $bin"
@@ -1077,6 +1102,15 @@ fit() {
   grep -q '^STOP zeroed ' "$out/movement.txt" && stop "a zeroed group (DEC-371 (7)): $(grep '^STOP zeroed ' "$out/movement.txt" | paste -sd ';')"
   grep -q '^STOP frozen moved ' "$out/movement.txt" && fail "a frozen group moved: $(grep '^STOP frozen' "$out/movement.txt" | paste -sd ';')"
   grep -q '^STOP' "$out/clamp.txt" && stop "the clamp share past 1.0 % at margin $m (DEC-333 (6))"
+  # DEC-380: what the engine can hold is part of the fit. A candidate past one of the
+  # engine's overflow proofs stops here, with no candidate.txt and no fit.done.
+  feasible_check "$decided/fit.hpp" > "$out/feasible.txt" 2>&1
+  case $? in
+    0) say "feasible  pass: the engine holds the candidate ($out/feasible.txt)" ;;
+    2) grep -E '^(bound|bounds:|compile|feasible) ' "$out/feasible.txt"
+       stop "the engine cannot hold the candidate: $feasible_verdict ($out/feasible.txt)" ;;
+    *) cat "$out/feasible.txt"; fail "the feasibility check is broken; $out/feasible.txt" ;;
+  esac
   # Written only past every check (phase 2's fast check, finding D): `guard` reads a fit
   # through these two files and refuses one without fit.done.
   {
@@ -1102,18 +1136,26 @@ precheck() {
   done_note="$PRE_OUT"
 }
 
-# The guard games prepared as S122's side sample was (S122_screen.sh sample_run's split at
-# |column 3| < 1000, then S122_screen.py sample-prep against the corpus and the fixed set's
-# three views), each sample's K at HEAD's constants at the candidate's margin, and the
-# start's and the candidate's losses by game: DEC-371 (1)'s reading, S122's side sample
-# beside it.
+# A set restricted to DEC-379 (1)'s population: S122_screen.py sample-prep against the
+# training corpus alone, every row on a position corpus.tsv holds dropped, into
+# DIR/sample.tsv. The fixed set goes through it as the samples do; the corpus was prepared
+# without the fixed set's positions, so it is expected to keep every row, and the count it
+# prints is the record. Then each set's K at HEAD's constants at the candidate's margin
+# and the start's and the candidate's losses by game, the samples' raw rows beside.
 prepare_sample() {
   local dir="$1" inside="$2"
   mkdir -p "$dir" || fail "cannot make $dir"
-  python3 "$root/adocs/data/S122_screen.py" sample-prep "$inside" --exclude "$CORPUS" --exclude "${VIEWS[0]}" \
-      --exclude "${VIEWS[1]}" --exclude "${VIEWS[2]}" --out "$dir/sample.tsv" > "$dir/prep.txt" 2>&1 ||
+  pin python3 "$root/adocs/data/S122_screen.py" sample-prep "$inside" --exclude "$CORPUS" \
+      --out "$dir/sample.tsv" > "$dir/prep.txt" 2>&1 ||
     stop "sample-prep refused $inside (DEC-345 (5)): $dir/prep.txt"
   cat "$dir/prep.txt"
+}
+
+# "<kept> of <rows>" from a prep.txt and the file it read.
+kept_of() {
+  local kept
+  kept=$(sed -n 's/^sample-prep: [0-9]* games, \([0-9]*\) rows kept, .*/\1/p' "$1")
+  echo "$kept of $(grep -c . "$2")"
 }
 
 # DATA's K at HEAD's constants at margin M (a zero-epoch run, the tuner's own split by
@@ -1137,8 +1179,11 @@ read_sample() {
 }
 
 guard() {
-  local out="$GUARD_OUT" m cand want
+  local out="$GUARD_OUT" m cand want header rc
   smoke_rules || fail "refused: SMOKE"
+  if [[ -n "$GUARD_ENV" && "$(real_of "$GUARD_ENV")" != "$(real_of "$GUARD_OUT")" ]]; then
+    fail "refused: GUARD_OUT is $GUARD_ENV; a reading lives with its fit, in $GUARD_OUT"
+  fi
   [[ -f "$FIT_OUT/candidate.txt" && -f "$FIT_OUT/gain_fixed.txt" && -f "$FIT_OUT/fit.done" ]] ||
     fail "refused: $FIT_OUT holds no fit.done: the fit has not finished, or stopped or failed"
   grep -q "candidate.txt sha256 $(sha_of "$FIT_OUT/candidate.txt")$" "$FIT_OUT/fit.done" ||
@@ -1149,6 +1194,13 @@ guard() {
   cand=$(sed -n 's/^vector  *\(.*\), sha256 .*/\1/p' "$FIT_OUT/candidate.txt")
   want=$(sed -n 's/^vector  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$FIT_OUT/candidate.txt")
   [[ "$m" =~ ^[0-9]+$ && -f "$cand" && "$(sha_of "$cand")" == "$want" ]] || fail "refused: $FIT_OUT/candidate.txt names no margin and vector as they are"
+  header=$(feasible_header "$FIT_OUT") || fail "refused: $header"
+  # DEC-380: no guard for a candidate the engine cannot be built with.
+  feasible_check "$header" > "${TMPDIR:-/tmp}/s126_guard_feasible.$$" 2>&1
+  rc=$?
+  grep -E '^(bounds:|feasible )' "${TMPDIR:-/tmp}/s126_guard_feasible.$$"
+  rm -f "${TMPDIR:-/tmp}/s126_guard_feasible.$$"
+  (( rc == 0 )) || fail "refused: the engine cannot hold $header, or the check broke (run the feasible stage on it)"
   grep -qx 'S126-SAMPLE-RUN-DONE' "$SAMPLE_OUT/generate.log" 2> /dev/null && [[ -f "$SAMPLE_OUT/sample.txt" ]] ||
     fail "refused: $SAMPLE_OUT holds no finished sample"
   want=$(sed -n 's/^pool .*, sha256 \([0-9a-f]\{64\}\)$/\1/p' "$SAMPLE_OUT/sample.txt")
@@ -1165,20 +1217,256 @@ guard() {
   awk -F'\t' -v d="$out/guard" '{ v = $3; if (v < 0) v = -v; print > (d "/qs_" ((v < 1000) ? "inside" : "past") ".tsv") }' \
       "$SAMPLE_OUT/pool.tsv" || fail "the split failed"
   say "guard     $(wc -l < "$out/guard/qs_inside.tsv") rows under |column 3| 1000 of $(wc -l < "$SAMPLE_OUT/pool.tsv")"
+  # DEC-379 (1)'s population, fixed before any set is read: rows not on a training
+  # position, in every set, the fixed set included.
   prepare_sample "$out/guard" "$out/guard/qs_inside.tsv"
   prepare_sample "$out/side" "$S122_SIDE/qs_inside.tsv"
+  prepare_sample "$out/fixed" "$HOLDOUT"
   read_sample "$out/guard" guard "$m" "$cand"
   read_sample "$out/side" side "$m" "$cand"
   # DEC-376 (5): condition 2 reads the fixed set's gain at the fixed set's own K, by the
   # same probe; the gain at the training K stays the fit's (DEC-371 (7)) and is printed beside.
-  read_sample "$out/fixed" fixed "$m" "$cand" "$HOLDOUT"
+  read_sample "$out/fixed" fixed "$m" "$cand"
+  # Every row of each set, deciding nothing.
+  read_sample "$out/every_row/guard" guard "$m" "$cand" "$out/guard/qs_inside.tsv"
+  read_sample "$out/every_row/side" side "$m" "$cand" "$S122_SIDE/qs_inside.tsv"
+  read_sample "$out/every_row/fixed" fixed "$m" "$cand" "$HOLDOUT"
   python3 "$root/adocs/data/S126_refit.py" guard-read "$out/fixed/gain.txt" "$out/guard/gain.txt" \
       "$out/side/gain.txt" --k-fixed "$(cat "$out/fixed/k.txt")" --k-guard "$(cat "$out/guard/k.txt")" \
       --k-side "$(cat "$out/side/k.txt")" --fixed-train "$FIT_OUT/gain_fixed.txt" \
-      --k-train "$(sed -n 's/^K  *//p' "$FIT_OUT/candidate.txt")" > "$out/reading.txt" || fail "the guard reading failed"
+      --k-train "$(sed -n 's/^K  *//p' "$FIT_OUT/candidate.txt")" > "$out/decided.txt" || fail "the guard reading failed"
+  python3 "$root/adocs/data/S126_refit.py" guard-read "$out/every_row/fixed/gain.txt" "$out/every_row/guard/gain.txt" \
+      "$out/every_row/side/gain.txt" --k-fixed "$(cat "$out/every_row/fixed/k.txt")" \
+      --k-guard "$(cat "$out/every_row/guard/k.txt")" --k-side "$(cat "$out/every_row/side/k.txt")" \
+      > "$out/every_row.txt" || fail "the every-row reading failed"
+  {
+    echo "S126 guard reading, DEC-371 (1) as DEC-376 (5) and DEC-379 (1) read it, $(date -Is)"
+    echo "candidate $header, sha256 $(sha_of "$header")"
+    echo "candidate.txt $FIT_OUT/candidate.txt, sha256 $(sha_of "$FIT_OUT/candidate.txt")"
+    echo "population rows not on a training position, in every set, the fixed set included (DEC-379 (1)), fixed"
+    echo "           before any set was read: every row whose position the training corpus holds dropped"
+    echo "           ($CORPUS, sha256 $CORPUS_SHA)"
+    echo "kept       guard $(kept_of "$out/guard/prep.txt" "$out/guard/qs_inside.tsv"), side $(kept_of "$out/side/prep.txt" "$S122_SIDE/qs_inside.tsv"), fixed $(kept_of "$out/fixed/prep.txt" "$HOLDOUT")"
+    cat "$out/decided.txt"
+    echo "deciding nothing -- every row of each set, each at its own K:"
+    sed 's/^/  /' "$out/every_row.txt"
+  } > "$out/reading.txt"
   cat "$out/reading.txt"
   grep -qx 'guard: pass' "$out/reading.txt" || stop "the side reading (DEC-371 (1)): $out/reading.txt"
   done_note="$out"
+}
+
+# --- what the engine can hold (DEC-380) ---------------------------------------------
+#
+# A candidate the engine cannot be built with is not a candidate. src/evaluation.cpp and
+# src/eval_tables.hpp prove at compile time that the packed sums cannot overflow at the
+# weights they carry; a paste past a proof does not compile, and it is neither clipped,
+# nor the packing widened, nor the proof rewritten to admit it (DEC-380, DEC-084). Every
+# static_assert whose truth a weight moves -- psqt_fits_packed, stage_one_bound,
+# stage_one_with_mopup, the endgame factors' range, the factor's int32 numerator,
+# mobility's packed sum with the threats, king safety's packed sum, the curve's reach --
+# is checked here three ways, without building the engine:
+#
+#   1. the screens' own readers, each where it lives, as the screens ran them before a
+#      paste: adocs/data/S101_screen.py headroom (mobility with the threats),
+#      S123_screen.py headroom (stage one with S123's passers), S125_screen.py headroom
+#      (stage one with S123's and S125's families), and S122_screen.py headroom (king
+#      safety's packed sum and the curve's x). They cover four of the eight and miss
+#      psqt_fits_packed, the scale factors' range, mop-up's share of
+#      stage_one_with_mopup, the factor's numerator, and S102's outposts and space in
+#      stage one (zero while frozen);
+#   2. adocs/data/S126_refit.py bounds --terms, the eight with each bound's arithmetic
+#      by array (the breakdown), held to the source's text;
+#   3. the compiler, which decides: HEAD's src/ (git archive) in a scratch directory,
+#      the candidate applied by .tuning/apply_fit.py, and src/evaluation.cpp, which
+#      includes src/eval_tables.hpp, compiled -fsyntax-only -Wall -Wextra -Werror under
+#      the four configurations the build compiles it in (plain, CHESSO_TUNE, CHESSO_TRACE,
+#      both): about a second each, one thread. Every static_assert is evaluated there.
+#
+# Pass needs all three to say so. A static_assert the compiler fails is a stop, named
+# with its value and limit (the compiler's reduced comparison, else the reading's); the
+# reading and the readers must agree with the compiler (bounds' failing set equal to its,
+# S101's refusal with mobility's, S125's with stage one's, S122's with king safety's or
+# the curve's), and a disagreement, or a compile failing on anything but a static_assert,
+# fails the check as broken. `feasible` prints all of it and writes nothing but
+# FEASIBLE_OUT, when given (a file it refuses to write over); `fit` runs the same check
+# on its decided candidate into FIT_OUT/feasible.txt before candidate.txt.
+FEASIBLE_CXX="${FEASIBLE_CXX:-c++}"
+feasible_verdict=""
+
+# The header a candidate argument names: a fit's or a trial's directory (its
+# candidate.txt's header, held to its sha256), a decided fit's directory (its fit.hpp),
+# or a header file.
+feasible_header() {
+  local arg="$1" header want
+  if [[ -d "$arg" && -f "$arg/candidate.txt" ]]; then
+    header=$(sed -n 's/^candidate  *\(.*\), sha256 [0-9a-f]*$/\1/p' "$arg/candidate.txt")
+    want=$(sed -n 's/^candidate  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$arg/candidate.txt")
+    [[ -f "$header" && "$(sha_of "$header")" == "$want" ]] ||
+      { say "refused: $arg/candidate.txt names no header as it is"; return 1; }
+  elif [[ -d "$arg" && -f "$arg/fit.hpp" ]]; then
+    header="$arg/fit.hpp"
+  elif [[ -f "$arg" ]]; then
+    header="$arg"
+  else
+    say "refused: '$arg' is no fit's directory (candidate.txt), no decided fit's (fit.hpp) and no header"
+    return 1
+  fi
+  echo "$header"
+}
+
+# The compiler's reduced comparison for a failed assert NAME, "VALUE LIMIT", from the
+# error and note lines of one configuration; empty where it printed none.
+feasible_reduced() {
+  local name="$1" text="$2" message
+  case "$name" in
+    psqt_fits_packed) message="a piece-square sum can overflow" ;;
+    stage_one_with_mopup) message="stage one's packed sum with mop-up" ;;
+    stage_one_bound) message="stage one's packed sum can overflow" ;;
+    endgame_scale_range) message="a scale factor outside" ;;
+    endgame_factor_numerator) message="the endgame factor's numerator" ;;
+    mobility_threats) message="mobility's packed sum" ;;
+    king_safety_packed) message="king safety's packed sum" ;;
+    ks_curve_reach) message="the king safety curve's x" ;;
+  esac
+  grep -A1 -F "$message" <<< "$text" | sed -nE 's/.*comparison reduces to .\(([0-9]+) <=? ([0-9]+)\).*/\1 \2/p' | head -n 1
+}
+
+# feasible_check HEADER: 0 the engine holds it, 2 it does not (feasible_verdict names
+# each bound over), 1 the check itself broke.
+feasible_check() {
+  local header="$1" s rc scratch conf flags log failed=() names=() over reading line i
+  local rc_S101=0 rc_S123=0 rc_S125=0 rc_S122=0
+  feasible_verdict=""
+  command -v "$FEASIBLE_CXX" > /dev/null 2>&1 || { say "refused: no compiler $FEASIBLE_CXX"; return 1; }
+  say "candidate $header, sha256 $(sha_of "$header")"
+  say "tree      $root at $(git -C "$root" rev-parse --short HEAD), its HEAD's src/"
+  for s in S101 S123 S125 S122; do
+    say "== ${s}_screen.py headroom"
+    nice -n "$NICE" python3 "$root/adocs/data/${s}_screen.py" headroom "$header" --tree "$root" 2>&1
+    rc=$?
+    eval "rc_$s=$rc"
+  done
+  say "== S126_refit.py bounds --terms"
+  reading=$(nice -n "$NICE" python3 "$root/adocs/data/S126_refit.py" bounds "$header" --tree "$root" --terms) ||
+    { say "$reading"; say "the bounds reading failed"; return 1; }
+  say "$reading"
+  over=$(sed -n 's/^bounds: //p' <<< "$reading")
+  [[ -n "$over" ]] || { say "the bounds reading printed no verdict"; return 1; }
+
+  say "== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only"
+  scratch=$(mktemp -d "${TMPDIR:-/tmp}/s126_feasible.XXXXXX") || { say "cannot make a scratch directory"; return 1; }
+  git -C "$root" archive HEAD src | tar -x -C "$scratch" ||
+    { rm -rf "$scratch"; say "cannot export HEAD's src/"; return 1; }
+  python3 "$root/.tuning/apply_fit.py" "$header" --root "$scratch" > "$scratch/apply.txt" 2>&1 ||
+    { cat "$scratch/apply.txt"; rm -rf "$scratch"; say "apply_fit.py could not place the candidate"; return 1; }
+  say "applied   $(tail -n 1 "$scratch/apply.txt")"
+  for conf in plain CHESSO_TUNE CHESSO_TRACE "CHESSO_TUNE CHESSO_TRACE"; do
+    flags=()
+    [[ "$conf" == plain ]] || for s in $conf; do flags+=("-D$s"); done
+    log="$scratch/compile_${conf// /_}.txt"
+    nice -n "$NICE" "$FEASIBLE_CXX" -std=gnu++20 -fsyntax-only -Wall -Wextra -Werror ${flags[@]+"${flags[@]}"} \
+        -I "$scratch/src" "$scratch/src/evaluation.cpp" > "$log" 2>&1
+    rc=$?
+    say "compile   $conf: exit $rc"
+    if (( rc != 0 )); then
+      if grep -q 'error: ' "$log" && ! grep 'error: ' "$log" | grep -qv 'error: static assertion failed'; then
+        failed+=("$(grep -E 'error: static assertion failed|comparison reduces' "$log" | sed "s#$scratch/##")")
+      else
+        sed "s#$scratch/##" "$log" | head -n 20
+        rm -rf "$scratch"
+        say "the compile failed on something other than a static_assert"
+        return 1
+      fi
+    fi
+  done
+  rm -rf "$scratch"
+
+  # Which asserts the compiler failed, by the message each carries, in bounds' names.
+  if (( ${#failed[@]} )); then
+    printf '%s\n' "${failed[0]}" | sed 's/^/  /'
+    while IFS= read -r line; do
+      case "$line" in
+        *"a piece-square sum can overflow"*) names+=(psqt_fits_packed) ;;
+        *"stage one's packed sum with mop-up"*) names+=(stage_one_with_mopup) ;;
+        *"stage one's packed sum can overflow"*) names+=(stage_one_bound) ;;
+        *"a scale factor outside [0, F]"*) names+=(endgame_scale_range) ;;
+        *"the endgame factor's numerator"*) names+=(endgame_factor_numerator) ;;
+        *"mobility's packed sum"*) names+=(mobility_threats) ;;
+        *"king safety's packed sum"*) names+=(king_safety_packed) ;;
+        *"the king safety curve's x"*) names+=(ks_curve_reach) ;;
+        *"static assertion failed"*) say "a static_assert this check does not name: $line"; return 1 ;;
+      esac
+    done < <(printf '%s\n' "${failed[@]}" | grep 'static assertion failed' | sort -u)
+    (( ${#failed[@]} == 4 )) || { say "the four configurations disagree: ${#failed[@]} of 4 fail"; return 1; }
+    for (( i = 1; i < ${#failed[@]}; ++i )); do
+      [[ "${failed[$i]}" == "${failed[0]}" ]] || { say "the four configurations disagree"; return 1; }
+    done
+  fi
+
+  # The three agree, or the check is broken.
+  local compiled bounded
+  compiled=$(printf '%s\n' ${names[@]+"${names[@]}"} | sort -u | paste -sd ' ')
+  if [[ "$over" == pass ]]; then bounded=""; else
+    bounded=$(tr ';' '\n' <<< "$over" | awk '{print $1}' | sort -u | paste -sd ' '); fi
+  [[ "$compiled" == "$bounded" ]] ||
+    { say "the compiler fails '${compiled:-nothing}' and the reading '${bounded:-nothing}': they disagree"; return 1; }
+  [[ " $compiled " == *" mobility_threats "* ]] && (( rc_S101 == 0 )) &&
+    { say "S101's reader passes what the compiler fails"; return 1; }
+  [[ " $compiled " != *" mobility_threats "* ]] && (( rc_S101 != 0 )) &&
+    { say "S101's reader refuses what the compiler holds"; return 1; }
+  [[ " $compiled " == *" stage_one_bound "* ]] && (( rc_S125 == 0 )) &&
+    { say "S125's reader passes what the compiler fails"; return 1; }
+  [[ " $compiled " != *" stage_one_bound "* ]] && (( rc_S125 != 0 || rc_S123 != 0 )) &&
+    { say "S123's or S125's reader refuses what the compiler holds"; return 1; }
+  if [[ " $compiled " == *" king_safety_packed "* || " $compiled " == *" ks_curve_reach "* ]]; then
+    (( rc_S122 != 0 )) || { say "S122's reader passes what the compiler fails"; return 1; }
+  else
+    (( rc_S122 == 0 )) || { say "S122's reader refuses what the compiler holds"; return 1; }
+  fi
+
+  if [[ -z "$compiled" ]]; then
+    say "feasible  pass: every proof holds at the candidate's weights"
+    return 0
+  fi
+  # Each failed bound with its value and limit, the compiler's reduced comparison where
+  # it prints one, else the reading's.
+  local parts=() name value limit reduced
+  for name in $compiled; do
+    read -r value limit < <(sed -n "s/^bound $name \([0-9]*\) \([0-9]*\) over .*/\1 \2/p" <<< "$reading")
+    # Where the compiler reduced the comparison it printed the value, and the reading's
+    # must be the same number.
+    reduced=$(feasible_reduced "$name" "${failed[0]}")
+    if [[ -n "$reduced" && "$reduced" != "$value $limit" ]]; then
+      say "the compiler reduces $name to $reduced and the reading to $value $limit: they disagree"
+      return 1
+    fi
+    parts+=("$name $value over $limit")
+  done
+  feasible_verdict=$(printf '%s; ' "${parts[@]}")
+  feasible_verdict="${feasible_verdict%; }"
+  say "feasible  over: $feasible_verdict"
+  return 2
+}
+
+feasible() {
+  local arg="${CANDIDATE_ARG:-}" header rc
+  [[ -n "$arg" ]] || fail "usage: $0 feasible <a fit's or trial's directory | a decided fit's directory | a header>"
+  header=$(feasible_header "$arg") || fail "$header"
+  if [[ -n "${FEASIBLE_OUT:-}" ]]; then
+    [[ ! -e "$FEASIBLE_OUT" ]] || fail "refused: $FEASIBLE_OUT exists; a reading is never written over"
+    feasible_check "$header" 2>&1 | tee "$FEASIBLE_OUT"
+    rc=${PIPESTATUS[0]}
+    feasible_verdict=$(sed -n 's/^feasible  over: //p' "$FEASIBLE_OUT")
+  else
+    feasible_check "$header" 2>&1
+    rc=$?
+  fi
+  case "$rc" in
+    0) done_note="pass" ;;
+    2) stop "$feasible_verdict" ;;
+    *) fail "the check is broken; nothing is read from it" ;;
+  esac
 }
 
 case "$stage" in
@@ -1192,8 +1480,9 @@ case "$stage" in
   fit) fit ;;
   precheck) precheck ;;
   guard) guard ;;
+  feasible) feasible ;;
   *)
-    reason="usage: $0 seeds | sample | filter | audit | k | ties | ksr2 | precheck | fit | guard"
+    reason="usage: $0 seeds | sample | filter | audit | k | ties | ksr2 | precheck | fit | guard | feasible <candidate>"
     echo "$reason" >&2
     exit 2 ;;
 esac

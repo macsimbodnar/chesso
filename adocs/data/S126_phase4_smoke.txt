@@ -1,0 +1,253 @@
+S126 phase 4, 2026-12-01: DEC-380's `feasible` stage and the SPRT's `params-check`, smoked in ../chesso-s126p at
+97d86ff (src/ HEAD's) while the coordinator's trial `lambda_half` held twelve threads: every run here at NICE=19, two
+threads at most, TMPDIR the session's scratch. Outputs .tuning/coord/S126/phase4/{feasible_smoke2,feasible_plants,
+feasible_smoke_fit,params_smoke}/ (gitignored). Nothing here is a timing.
+
+== 1. `adocs/data/S126_refit.sh feasible <candidate>` on the three the coordinator named, each about 4 s
+-- HEAD's constants, .tuning/s126/pre/k/k.hpp (the k stage's zero-epoch header):
+   bound psqt_fits_packed 21152 32767 pass  (src/eval_tables.hpp psqt_fits_packed)
+   bound stage_one_bound 27929 32767 pass  (src/evaluation.cpp stage_one_bound, the eg half (mg 24317, eg 27929))
+   bound stage_one_with_mopup 27929 32767 pass  (src/evaluation.cpp stage_one_with_mopup)
+   bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+   bound endgame_factor_numerator 216892416 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+   bound mobility_threats 7521 32767 pass  (src/evaluation.cpp mobility's packed sum with the threats: 32 x the largest of the four tables' cells (knight 46, bishop 91, rook 99, queen 119); the threats' eg half (mg 2776, eg 3713))
+   bound king_safety_packed 24576 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+   bound ks_curve_reach 11829 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 11829, eg 9171))
+   bounds: pass
+   compile   plain: exit 0
+   compile   CHESSO_TUNE: exit 0
+   compile   CHESSO_TRACE: exit 0
+   compile   CHESSO_TUNE CHESSO_TRACE: exit 0
+   feasible  pass: every proof holds at the candidate's weights
+   S126-FEASIBLE-DONE pass
+   (the readers print stage one's halves 24317 and 27929 and mobility's 6584 and 7521; each assert takes the larger)
+-- tonight's candidate, by its fit directory .tuning/s126/fit (candidate.txt's header, sha256 418c9103...):
+   bound psqt_fits_packed 18464 32767 pass  (src/eval_tables.hpp psqt_fits_packed)
+   bound stage_one_bound 41756 32767 over  (src/evaluation.cpp stage_one_bound, the mg half (mg 41756, eg 25230))
+   bound stage_one_with_mopup 41756 32767 over  (src/evaluation.cpp stage_one_with_mopup)
+   bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+   bound endgame_factor_numerator 303780864 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+   bound mobility_threats 52039 32767 over  (src/evaluation.cpp mobility's packed sum with the threats: 32 x the largest of the four tables' cells (knight 138, bishop 168, rook 293, queen 1502); the threats' mg half (mg 3975, eg 3392))
+   bound king_safety_packed 24670 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+   bound ks_curve_reach 19374 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 19374, eg 10220))
+   bounds: stage_one_bound 41756 over 32767; stage_one_with_mopup 41756 over 32767; mobility_threats 52039 over 32767
+   compile   plain: exit 1
+   compile   CHESSO_TUNE: exit 1
+   compile   CHESSO_TRACE: exit 1
+   compile   CHESSO_TUNE CHESSO_TRACE: exit 1
+     src/evaluation.cpp:764:31: note: the comparison reduces to ‘(41756 <= 32767)’
+     src/evaluation.cpp:2351:36: note: the comparison reduces to ‘(41756 <= 32767)’
+     src/evaluation.cpp:3119:58: note: the comparison reduces to ‘(52039 <= 32767)’
+   feasible  over: mobility_threats 52039 over 32767; stage_one_bound 41756 over 32767; stage_one_with_mopup 41756 over 32767
+   S126-FEASIBLE-STOPPED mobility_threats 52039 over 32767; stage_one_bound 41756 over 32767; stage_one_with_mopup 41756 over 32767
+-- round 1's vector, by its decided directory .tuning/s126/fit/r1_m275/e20000 (its fit.hpp):
+   bounds: stage_one_bound 41926 over 32767; stage_one_with_mopup 41926 over 32767; mobility_threats 48822 over 32767
+   feasible  over: mobility_threats 48822 over 32767; stage_one_bound 41926 over 32767; stage_one_with_mopup 41926 over 32767
+   S126-FEASIBLE-STOPPED mobility_threats 48822 over 32767; stage_one_bound 41926 over 32767; stage_one_with_mopup 41926 over 32767
+-- the candidate again under LC_ALL=C (the compiler's quotes are not ASCII):
+   S126-FEASIBLE-STOPPED mobility_threats 52039 over 32767; stage_one_bound 41756 over 32767; stage_one_with_mopup 41756 over 32767
+
+== 2. the check's own refusals, each a compiler wrapper given as FEASIBLE_CXX (.tuning/coord/S126/phase4/feasible_plants/)
+-- Plant: the compiler's reduced value for stage one moved by one., on the candidate:
+   the compiler reduces stage_one_bound to 41757 32767 and the reading to 41756 32767: they disagree
+   S126-FEASIBLE-FAILED the check is broken; nothing is read from it
+-- Plant: an error that is no static_assert., on the candidate:
+   the compile failed on something other than a static_assert
+   S126-FEASIBLE-FAILED the check is broken; nothing is read from it
+-- Plant: the tune configuration compiles clean, the others as they are., on the candidate:
+   the four configurations disagree: 2 of 4 fail
+   S126-FEASIBLE-FAILED the check is broken; nothing is read from it
+-- Plant: the compiler holds everything., on the candidate:
+   the compiler fails 'nothing' and the reading 'mobility_threats stage_one_bound stage_one_with_mopup': they disagree
+   S126-FEASIBLE-FAILED the check is broken; nothing is read from it
+-- the always-passing wrapper on HEAD's constants: S126-FEASIBLE-DONE pass
+-- a candidate argument that names nothing: S126-FEASIBLE-FAILED refused: '/home/max/ws/chesso/.tuning/s126/nonexistent' is no fit's directory (candidate.txt), no decided fit's (fit.hpp) and no header
+-- FEASIBLE_OUT naming a file that exists: S126-FEASIBLE-FAILED refused: /home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke/head.txt exists; a reading is never written over
+
+== 3. the `fit` stage with the check in it, phase 2's slice smoke (SMOKE=1, PRE_OUT and CORPUS_OUT
+   .tuning/coord/S126/smoke_fit/{pre,corpus}, TUNE_BUILD the main checkout's build-tune at 97d86ff, FIT_THREADS=2):
+-- unplanted, FIT_OUT phase4/feasible_smoke_fit/fitE: the start header passing first, the slice's fit (best epoch 0,
+   the candidate its start) passing, candidate.txt and fit.done written:
+   feasible  HEAD's constants pass every proof; the candidate is checked before candidate.txt
+   feasible  pass: the engine holds the candidate (/home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitE/feasible.txt)
+   S126-FIT-DONE /home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitE (candidate /home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitE/r1_m275/e20000/fit.hpp, margin 275)
+   files: bin candidate.txt clamp.txt feasible.txt fit.done fit.txt fixed_candidate.log fixed_candidate.txt fixed_start.log fixed_start.txt gain_fixed.txt movement.txt r1_m275 rounds.txt tie_order.txt
+-- planted (phase4/feasible_smoke_fit/plant.diff, a throwaway copy of the script removed after the run): the
+   check after the fit reads tonight's candidate's header in place of the decided one; FIT_OUT fitF:
+   feasible  HEAD's constants pass every proof; the candidate is checked before candidate.txt
+   feasible  over: mobility_threats 52039 over 32767; stage_one_bound 41756 over 32767; stage_one_with_mopup 41756 over 32767
+   STOP: the engine cannot hold the candidate: mobility_threats 52039 over 32767; stage_one_bound 41756 over 32767; stage_one_with_mopup 41756 over 32767 (/home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitF/feasible.txt)
+   S126-FIT-STOPPED the engine cannot hold the candidate: mobility_threats 52039 over 32767; stage_one_bound 41756 over 32767; stage_one_with_mopup 41756 over 32767 (/home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitF/feasible.txt)
+   files: bin clamp.txt feasible.txt fit.txt fixed_candidate.log fixed_candidate.txt fixed_start.log fixed_start.txt gain_fixed.txt movement.txt r1_m275 rounds.txt tie_order.txt -- no candidate.txt, no fit.done
+
+== 4. `adocs/data/S126_refit.py params-check TREE --ref 97d86ff --ref-file <97d86ff's src/search_params.hpp>`, each
+   TREE a scratch src/ (phase4/params_smoke/): accept is the red paste's search_params.hpp and eval_tables.hpp (PAWN
+   96) with two pawn sentences restated (lines 255 and 468: "84 since S083's refit, 96 since S126's"; "and S126's put
+   a pawn at 96 and the top with it"); each refusal is accept with one plant: r1 RazorMargin 242 -> 243; r2
+   LazyEvalMargin's max 2000 -> 2500 with "/* a pawn */" added on its line; r2b the comment above that row given
+   "; a pawn." and the row joined onto the comment's closing line with its max at 2500 (a changed comment and a
+   changed value on one line, the comment count unchanged); r3 a sentence naming no pawn changed (DEC-221 -> 222);
+   r4 CorrHistMax's top 96 against REF's PAWN 84; r5 a `//` comment outside the macro given "a pawn".
+   == accept
+   params-check: code REF's but LazyEvalMargin 325 and CorrHistMax's top 96 = PAWN; 2 comment(s) changed, each sentence naming the pawn
+   rc 0
+   == r1_value
+   params-check: code differs at line 442: '242' -> '243'
+   refused: 1 differences beyond the paste's: src/search_params.hpp
+   rc 1
+   == r2_same_line
+   params-check: code differs at line 1096: '2000' -> '2500'
+   params-check: 94 comments against REF's 93: a comment was added or removed
+   refused: 2 differences beyond the paste's: src/search_params.hpp
+   rc 1
+   == r2b_joined
+   params-check: code differs at line 1095: '2000' -> '2500'
+   params-check: the comment at line 1092 changes a sentence that names no pawn: 'src/evaluation.hpp carries what the number means and what it was measured from; '
+   refused: 2 differences beyond the paste's: src/search_params.hpp
+   rc 1
+   == r3_nonpawn
+   params-check: the comment at line 445 changes a sentence that names no pawn: 'Implemented from the description, DEC-221.'
+   params-check: the comment at line 445 changes a sentence that names no pawn: 'Implemented from the description, DEC-222.'
+   refused: 2 differences beyond the paste's: src/search_params.hpp
+   rc 1
+   == r4_pawn
+   params-check: CorrHistMax's top is 96 and the tree's PAWN 84 (DEC-307 (2))
+   refused: 1 differences beyond the paste's: src/search_params.hpp
+   rc 1
+   == r5_outside
+   params-check: the comment at line 14 changed and is no block comment of CHESSO_SEARCH_PARAMS(X)
+   refused: 1 differences beyond the paste's: src/search_params.hpp
+   rc 1
+
+== 5. `guard` with its reading bound to the fit and DEC-379 (1)'s population (SMOKE=1, FIT_OUT the slice fit of 3,
+   phase4/feasible_smoke_fit/fitE, so the reading went to fitE/guard; SAMPLE_OUT phase4/guard_smoke/sample, the first
+   20000 rows of the real guard games with a hand-written sample.txt and generate.log saying they are a slice and no
+   datagen run; S122_SIDE phase 2's 20000-row slice; the fixed set the real one; NICE=19, FIT_THREADS=2). The slice's
+   candidate is its start, so every gain is 0 and the guard stops on condition 1, which a smoke expects. The
+   population line was re-wrapped onto a `kept` line after this run, its words unchanged.
+   bounds: pass
+   feasible  pass: every proof holds at the candidate's weights
+   corpus    /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/corpus/corpus.tsv, sha256 004e8553713af21652a109f8711c5f1537161eda8aa0fcbe9c96b64982e3e05a
+   fixed     the three views' sha256 are /home/max/ws/chesso/.tuning/s122/prepared/prepared.txt's; held out: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+   guard     18460 rows under |column 3| 1000 of 20000
+   sample-prep: 153 games, 18460 rows kept, 0 on an excluded position; 0 games more than half excluded, 0 games another game repeats row for row
+   sample-prep: 181 games, 19999 rows kept, 1 on an excluded position; 0 games more than half excluded, 0 games another game repeats row for row
+   sample-prep: 12000 games, 1384182 rows kept, 0 on an excluded position; 0 games more than half excluded, 0 games another game repeats row for row
+   guard     K 0.9683: gain guard +0.00000000 0.00000000 153 18460
+   side     K 1.2210: gain side +0.00000000 0.00000000 181 19999
+   fixed     K 0.9846: gain fixed +0.00000000 0.00000000 12000 1384182
+   guard     K 0.9683: gain guard +0.00000000 0.00000000 153 18460
+   side     K 1.2210: gain side +0.00000000 0.00000000 181 20000
+   fixed     K 0.9846: gain fixed +0.00000000 0.00000000 12000 1384182
+   S126 guard reading, DEC-371 (1) as DEC-376 (5) and DEC-379 (1) read it, 2026-12-01T21:16:41+01:00
+   candidate /home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitE/r1_m275/e20000/fit.hpp, sha256 93603746396c74174e088df63e57072c297e178ab855b4c5a51a2882d07045f1
+   candidate.txt /home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitE/candidate.txt, sha256 2ae6aa3ce5b0f3e69e8aad338047af51b7f5923e9d55832c24064eabd81c7771
+   population rows not on a training position, in every set, the fixed set included (DEC-379 (1)), fixed
+              before any set was read: every row whose position /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/corpus/corpus.tsv (sha256 004e8553713af21652a109f8711c5f1537161eda8aa0fcbe9c96b64982e3e05a) holds
+              dropped; kept guard 18460 of 18460, side
+              19999 of 20000, fixed 1384182 of 1384182
+   fixed      d +0.00000000 +/- 0.00000000 by game at K 0.9846 (the fixed set's own K, DEC-376 (5)), 12000 games, 1384182 rows, +inf errors
+   guard      d +0.00000000 +/- 0.00000000 by game at K 0.9683 (the guard games' own K), 153 games, 18460 rows, +inf errors
+   side       d +0.00000000 +/- 0.00000000 by game at K 1.2210 (the side sample's own K), 181 games, 19999 rows, +inf errors
+   fixed      d +0.00000000 +/- 0.00000000 by game at K 1.4808 (the training K, the fit's own reading (DEC-371 (7)), deciding nothing here), 12000 games, 1384182 rows, +inf errors
+   condition 1, positive past 1.645 errors: d_guard +0.00000000 against 0.00000000: fail
+   condition 2, the fixed set's gain at its own K within 2.58 errors of the difference: |+0.00000000 - +0.00000000| = 0.00000000 against 0.00000000: pass
+   beside it, deciding nothing: S122's side sample d +0.00000000 +/- 0.00000000 at its own K 1.2210
+   STOP: the side reading, condition 1 (DEC-371 (1)): the fit stops for the coordinator, and regeneration by HEAD is the recommended answer
+   deciding nothing -- every row of each set, each at its own K:
+     fixed      d +0.00000000 +/- 0.00000000 by game at K 0.9846 (the fixed set's own K, DEC-376 (5)), 12000 games, 1384182 rows, +inf errors
+     guard      d +0.00000000 +/- 0.00000000 by game at K 0.9683 (the guard games' own K), 153 games, 18460 rows, +inf errors
+     side       d +0.00000000 +/- 0.00000000 by game at K 1.2210 (the side sample's own K), 181 games, 20000 rows, +inf errors
+     condition 1, positive past 1.645 errors: d_guard +0.00000000 against 0.00000000: fail
+     condition 2, the fixed set's gain at its own K within 2.58 errors of the difference: |+0.00000000 - +0.00000000| = 0.00000000 against 0.00000000: pass
+     beside it, deciding nothing: S122's side sample d +0.00000000 +/- 0.00000000 at its own K 1.2210
+     STOP: the side reading, condition 1 (DEC-371 (1)): the fit stops for the coordinator, and regeneration by HEAD is the recommended answer
+   STOP: the side reading (DEC-371 (1)): /home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitE/guard/reading.txt
+   S126-GUARD-STOPPED the side reading (DEC-371 (1)): /home/max/ws/chesso/.tuning/coord/S126/phase4/feasible_smoke_fit/fitE/guard/reading.txt
+
+== 6. S126_sprt.sh's guard bound to the pinned candidate: pinned scratch copies (phase4/sprt_smoke/pinned_*.sh, REF
+   97d86ff, this worktree, DRY=1), each against a scratch fit directory copied from fitE (its frozen tuner and header,
+   candidate.txt and fit.done rewritten to name the copy) or the main fit; this tree holds no paste, so a case past the
+   guard's checks is refused by the next one (`the tree's src/ is REF's`, or the margin for the main fit's 325):
+   a  a trial with no guard of its own; b  a guard reading of another candidate (fitE's reading beside a header one
+   line longer); c  its own reading, stopped, ruled by DEC-379 naming the reading and the candidate; d  the same ruled
+   by DEC-142, whose Tags name neither s126 nor guard; e  a ruling with no candidate line; f  the main fit's candidate
+   on its first reading at s126/guard and DEC-379's ruling, the old form; g  its own reading with a planted `guard:
+   pass` and no ruling; then realpath on three spellings of one directory, as S126_refit.sh's trial check, SMOKE rule
+   and guard directory and S126_sprt.sh's main-fit test now compare them.
+   == a_trial_without_guard
+   SPRT-RUN-FAILED: no guard reading of this fit's own, /home/max/ws/chesso/.tuning/coord/S126/phase4/sprt_smoke/trialA/guard/reading.txt: run S126_refit.sh guard on /home/max/ws/chesso/.tuning/coord/S126/phase4/sprt_smoke/trialA first
+   == b_guard_of_another_candidate
+   SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/coord/S126/phase4/sprt_smoke/trialB/guard/reading.txt is not a reading of the pinned candidate (no line 'candidate /home/max/ws/chesso/.tuning/coord/S126/phase4/sprt_smoke/trialB/r1_m275/e20000/fit.hpp, sha256 f1081dc9eca0a7f806fe1feecfdfc851fd33176b0b77737aed3b79f1fca73cde')
+   == c_matching_ruled
+   guard     not passed; ruled by DEC-379 (/home/max/ws/chesso/.tuning/coord/S126/phase4/sprt_smoke/trialC/guard/ruling.txt)
+   SPRT-RUN-FAILED: the tree's src/ is REF's -- not S126's paste
+   == d_ruling_dec_without_s126_guard_tags
+   SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/coord/S126/phase4/sprt_smoke/trialD/guard/ruling.txt names DEC-142, whose Tags do not name both s126 and guard: no guard ruling of S126's
+   == e_ruling_without_candidate_line
+   SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/coord/S126/phase4/sprt_smoke/trialE/guard/ruling.txt does not name the pinned candidate (its line 'candidate 93603746396c74174e088df63e57072c297e178ab855b4c5a51a2882d07045f1')
+   == f_main_fit_legacy_reading
+   guard     not passed; ruled by DEC-379 (/home/max/ws/chesso/.tuning/s126/guard/ruling.txt)
+   guard     the main fit's first reading, /home/max/ws/chesso/.tuning/s126/guard/reading.txt, read on its old form for the main fit's candidate alone
+   SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 325
+   == g_matching_passed (a planted 'guard: pass' in the decided block, no ruling)
+   SPRT-RUN-FAILED: the tree's src/ is REF's -- not S126's paste
+   /home/max/ws/chesso/.tuning/s126/fit -> /home/max/ws/chesso/.tuning/s126/fit
+   /home/max/ws/chesso/.tuning/s126/fit/ -> /home/max/ws/chesso/.tuning/s126/fit
+   /home/max/ws/chesso/.tuning/s126/../s126/fit -> /home/max/ws/chesso/.tuning/s126/fit
+
+== 7. `S126_refit.py src-check` (phase 4's fast check, finding 1) on this worktree's src/ holding a paste of the
+   lambda_half trial's candidate (.tuning/s126/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8ead..., which
+   `feasible` passed), src/ restored to 97d86ff's after: A2 the plain apply_fit.py output, A the same formatted by
+   clang-format-22 as a paste is; B to E each A with one plant (evaluation.cpp restored between them).
+   == A2 the trial candidate applied by apply_fit.py, not formatted
+   src-check: src/eval_tables.hpp, src/evaluation.cpp are REF's (97d86ff) with .tuning/s126/trial_lambda_half/r1_m325/e20000/fit.hpp applied, token for token and word for word in the comments; layout aside, nothing else
+   rc 0
+   == A  the same formatted by clang-format-22, a paste as it is made
+   src-check: src/eval_tables.hpp, src/evaluation.cpp are REF's (97d86ff) with .tuning/s126/trial_lambda_half/r1_m325/e20000/fit.hpp applied, token for token and word for word in the comments; layout aside, nothing else
+   rc 0
+   == B  A with stage_one_bound's static_assert limit raised to 65535
+   src-check: src/evaluation.cpp line 766: code replace: '32767' -> '65535'
+   refused: 1 differences: src/eval_tables.hpp, src/evaluation.cpp are not REF's with the candidate pasted
+   rc 1
+   == C  A with piece_placement_reach's rook-on-open-file reach 15 -> 14 (a constant the tuner does not emit)
+   src-check: src/evaluation.cpp line 515: code replace: '15' -> '14'
+   refused: 1 differences: src/eval_tables.hpp, src/evaluation.cpp are not REF's with the candidate pasted
+   rc 1
+   == D  A with one comment word changed (stage_one_bound's: fifteen -> fourteen bishops)
+   src-check: src/evaluation.cpp: a comment's words replace: 'fifteen' -> 'fourteen'
+   refused: 1 differences: src/eval_tables.hpp, src/evaluation.cpp are not REF's with the candidate pasted
+   rc 1
+   == E  A with two comment lines joined into one, the words unchanged (a re-wrap)
+   src-check: src/eval_tables.hpp, src/evaluation.cpp are REF's (97d86ff) with .tuning/s126/trial_lambda_half/r1_m325/e20000/fit.hpp applied, token for token and word for word in the comments; layout aside, nothing else
+   rc 0
+
+== 8. The same wired into S126_sprt.sh, after paste-check and before the build: a pinned scratch copy
+   (phase4/sprt_smoke2/pinned_L.sh, DRY=1) against a scratch copy of the trial (its frozen tuner, header, candidate.txt
+   and fit.done renamed to the copy, a planted `guard: pass` reading naming it), the tree A with LazyEvalMargin 325 and
+   CorrHistMax's top 89 (the trial's PAWN), staged; a `cmake` shim on PATH exits 1, so no engine is built and A's
+   refusal at the build is A passing every check before it. Then F, the main fit's candidate with the legacy branch
+   deleted (finding 2): refused, its only reading being the one at s126/guard beside it.
+   == A  the trial's paste, formatted, LazyEvalMargin 325, CorrHistMax's top 89 (a cmake shim stands in for the build, so no engine is built)
+   params-check: code REF's but LazyEvalMargin 325 and CorrHistMax's top 89 = PAWN; 0 comment(s) changed, each sentence naming the pawn
+   paste-check: every value the candidate emits is the tree's, the frozen ones REF's (97d86ff)
+   src-check: src/eval_tables.hpp, src/evaluation.cpp are REF's (97d86ff) with .tuning/coord/S126/phase4/sprt_smoke2/trialL/r1_m325/e20000/fit.hpp applied, token for token and word for word in the comments; layout aside, nothing else
+   smoke shim: cmake --build /home/max/ws/chesso-s126p/build -j 12 --target chesso, no build
+   SPRT-RUN-FAILED: cmake --build /home/max/ws/chesso-s126p/build --target chesso failed
+   == B  A with stage_one_bound's limit raised
+   params-check: code REF's but LazyEvalMargin 325 and CorrHistMax's top 89 = PAWN; 0 comment(s) changed, each sentence naming the pawn
+   paste-check: every value the candidate emits is the tree's, the frozen ones REF's (97d86ff)
+   src-check: src/evaluation.cpp line 766: code replace: '32767' -> '65535'
+   SPRT-RUN-FAILED: src/eval_tables.hpp or src/evaluation.cpp differs from REF's with the candidate pasted
+   == C  A with piece_placement_reach 15 -> 14
+   params-check: code REF's but LazyEvalMargin 325 and CorrHistMax's top 89 = PAWN; 0 comment(s) changed, each sentence naming the pawn
+   paste-check: every value the candidate emits is the tree's, the frozen ones REF's (97d86ff)
+   src-check: src/evaluation.cpp line 515: code replace: '15' -> '14'
+   SPRT-RUN-FAILED: src/eval_tables.hpp or src/evaluation.cpp differs from REF's with the candidate pasted
+   == D  A with one comment word changed
+   params-check: code REF's but LazyEvalMargin 325 and CorrHistMax's top 89 = PAWN; 0 comment(s) changed, each sentence naming the pawn
+   paste-check: every value the candidate emits is the tree's, the frozen ones REF's (97d86ff)
+   src-check: src/evaluation.cpp: a comment's words replace: 'fifteen' -> 'fourteen'
+   SPRT-RUN-FAILED: src/eval_tables.hpp or src/evaluation.cpp differs from REF's with the candidate pasted
+   == F  the main fit's candidate, whose only reading is the first one at s126/guard (DEC-379's ruling)
+   SPRT-RUN-FAILED: no guard reading of this fit's own, .tuning/s126/fit/guard/reading.txt: run S126_refit.sh guard on .tuning/s126/fit first

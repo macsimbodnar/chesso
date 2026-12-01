@@ -28,7 +28,10 @@
 #         its own script (DEC-142; the step file's section 5 table); the rulings. Checked
 #         below: every value the candidate header emits reads in the tree as emitted, and
 #         every group DEC-371 (2) and DEC-376 (1) freeze reads REF's (S126_refit.py
-#         paste-check), and the tree's LazyEvalMargin is the margin the candidate was fitted at.
+#         paste-check), src/eval_tables.hpp and src/evaluation.cpp are REF's with the candidate
+#         applied and nothing beside it (S126_refit.py src-check, phase 4), src/search_params.hpp
+#         changes as S126_refit.py params-check admits, and the tree's LazyEvalMargin is the
+#         margin the candidate was fitted at.
 #   REF   WORKTREE's HEAD, the engine the fit started from: its src/ and build files are
 #         those of the commit the fit's frozen tuner was built at (checked, below).
 #
@@ -210,14 +213,22 @@ fit_dir="$(cd "$(dirname "$candidate")/../.." && pwd)"
 git diff --quiet "$fit_built" "$ref" -- src tools CMakeLists.txt cmake ||
   fail "REF's src/, tools/ or build files differ from $fit_built's, the tree the fit ran from"
 
-# THE FIT FINISHED AND ITS GUARD PASSED, OR WAS RULED (S126's phase 3, from phase 2's second
-# fast check). The pinned candidate is the one the fit's candidate.txt names, and
-# candidate.txt the one its fit.done records, written only past every check of the fit
-# stage. The guard's reading beside the fit, GUARD/reading.txt (GUARD the fit's sibling
-# `guard`), says `guard: pass`; or else the coordinator's ruling file GUARD/ruling.txt rules
-# on that reading as it is: its first line `S126-GUARD-RULED DEC-<nnn>`, a decision whose
-# heading adocs/decisions.md holds, and a line `reading <sha256 of GUARD/reading.txt>`.
-guard_dir="$(dirname "$fit_dir")/guard"
+# THE FIT FINISHED AND ITS OWN GUARD PASSED, OR WAS RULED (S126's phase 3, from phase 2's
+# second fast check; bound to the candidate in phase 4, from phase 3's). The pinned
+# candidate is the one the fit's candidate.txt names, and candidate.txt the one its
+# fit.done records, written only past every check of the fit stage. The guard's reading
+# lives with the fit or trial, GUARD = FIT/guard (S126_refit.sh guard), and names the
+# candidate it read: its lines `candidate <the pinned header>, sha256 <the pinned sha256>`
+# and `candidate.txt <path>, sha256 <the sha256 of FIT/candidate.txt>`. It says `guard:
+# pass`; or else the coordinator's ruling file GUARD/ruling.txt rules on that reading for
+# that candidate: its first line `S126-GUARD-RULED DEC-<nnn>`, a decision adocs/decisions.md
+# holds whose Tags name both `s126` and `guard`, a line `reading <sha256 of
+# GUARD/reading.txt>` and a line `candidate <the pinned sha256>`. No reading written before
+# this binding is read: the main fit's first one, at s126/guard beside it with DEC-379's
+# ruling, belongs to a candidate the engine cannot be built with (DEC-380), and a branch
+# that read it for whatever .tuning/s126/fit held would let a later fit there play on it
+# (phase 4's fast check). It stays a file and a record.
+guard_dir="$fit_dir/guard"
 [[ -f "$fit_dir/fit.done" && -f "$fit_dir/candidate.txt" ]] ||
   fail "$fit_dir holds no fit.done and candidate.txt: the fit has not finished, or stopped or failed"
 grep -q "candidate.txt sha256 $(sha256sum "$fit_dir/candidate.txt" | cut -d' ' -f1)$" "$fit_dir/fit.done" ||
@@ -225,15 +236,29 @@ grep -q "candidate.txt sha256 $(sha256sum "$fit_dir/candidate.txt" | cut -d' ' -
 grep -qxF "candidate $candidate, sha256 $candidate_sha" "$fit_dir/candidate.txt" ||
   fail "$fit_dir/candidate.txt names another candidate than $candidate, sha256 $candidate_sha"
 reading="$guard_dir/reading.txt"
-[[ -f "$reading" ]] || fail "no guard reading $reading: run S126_refit.sh guard first"
+[[ -f "$reading" ]] || fail "no guard reading of this fit's own, $reading: run S126_refit.sh guard on $fit_dir first"
+grep -qxF "candidate $candidate, sha256 $candidate_sha" "$reading" ||
+  fail "$reading is not a reading of the pinned candidate (no line 'candidate $candidate, sha256 $candidate_sha')"
+grep -qE "^candidate\.txt .*, sha256 $(sha256sum "$fit_dir/candidate.txt" | cut -d' ' -f1)$" "$reading" ||
+  fail "$reading names another candidate.txt than $fit_dir/candidate.txt as it is"
 if ! grep -qx 'guard: pass' "$reading"; then
   ruling="$guard_dir/ruling.txt"
   [[ -f "$ruling" ]] || fail "the guard did not pass ($reading) and there is no ruling file $ruling"
   dec="$(sed -nE '1s/^S126-GUARD-RULED (DEC-[0-9]+)$/\1/p' "$ruling")"
   [[ -n "$dec" ]] || fail "$ruling's first line is not 'S126-GUARD-RULED DEC-<nnn>'"
   grep -qE "^## $dec( |$)" adocs/decisions.md || fail "$ruling names $dec, which adocs/decisions.md does not hold"
+  # The decision's Tags, its `Tags:` line and the indented lines that continue it.
+  tags="$(awk -v h="## $dec" 'index($0, h) == 1 && (length($0) == length(h) || substr($0, length(h) + 1, 1) == " ") { e = 1; next }
+                               e && /^## DEC-/ { exit }
+                               e && /^Tags:/ { t = 1; print; next }
+                               t && /^[A-Z][A-Za-z ]*:/ { exit }
+                               t { print }' adocs/decisions.md | tr ',' '\n' | sed 's/^Tags://; s/^[[:space:]]*//; s/[[:space:]]*$//')"
+  grep -qx 's126' <<< "$tags" && grep -qx 'guard' <<< "$tags" ||
+    fail "$ruling names $dec, whose Tags do not name both s126 and guard: no guard ruling of S126's"
   grep -qx "reading $(sha256sum "$reading" | cut -d' ' -f1)" "$ruling" ||
     fail "$ruling does not name $reading as it is (its line 'reading <sha256>')"
+  grep -qx "candidate $candidate_sha" "$ruling" ||
+    fail "$ruling does not name the pinned candidate (its line 'candidate $candidate_sha')"
   echo "guard     not passed; ruled by $dec ($ruling)"
 fi
 
@@ -258,8 +283,13 @@ untracked="$(git ls-files --others --exclude-standard -- src cmake | head -5)"
 git diff --quiet "$ref" -- cmake CMakeLists.txt ||
   fail "cmake/ or CMakeLists.txt differs between the tree and REF"
 
-# THE PASTE: three files under src/ at most, and in src/search_params.hpp, outside comments,
-# only the LazyEvalMargin and CorrHistMax rows.
+# THE PASTE: three files under src/ at most, and in src/search_params.hpp only what
+# S126_refit.py params-check admits (phase 4, finding 2): read as C++ tokens, the code is
+# REF's but LazyEvalMargin's default and CorrHistMax's top, which must equal the tree's
+# PAWN; the comments pair with REF's one for one, and one that differs is a block comment
+# of CHESSO_SEARCH_PARAMS(X) whose every changed sentence names the pawn. The grep this
+# replaces exempted `//` and blank lines only, so a paste restating the pawn sentences
+# inside the X-macro's /* */ comments could not be played.
 changed="$(git diff --name-only "$ref" -- src)"
 [[ -n "$changed" ]] || fail "the tree's src/ is REF's -- not S126's paste"
 while IFS= read -r file; do
@@ -268,13 +298,18 @@ while IFS= read -r file; do
     *) fail "the tree changes $file under src/ beyond the paste" ;;
   esac
 done <<< "$changed"
-rows="$(git diff -U0 "$ref" -- src/search_params.hpp | grep -E '^[-+]' | grep -vE '^(\+\+\+|---) ' |
-        grep -vE '^[-+][[:space:]]*(//.*)?$' |
-        grep -vE '^[-+][[:space:]]*X\((LAZY_EVAL_MARGIN|CORRHIST_MAX),[[:space:]]+"(LazyEvalMargin|CorrHistMax)",' || true)"
-[[ -z "$rows" ]] || fail "src/search_params.hpp changes more than the LazyEvalMargin and CorrHistMax rows: $(head -c 200 <<< "$rows")"
+python3 adocs/data/S126_refit.py params-check . --ref "$ref" ||
+  fail "src/search_params.hpp changes more than LazyEvalMargin's default, CorrHistMax's top at PAWN and the pawn's sentences"
 
 python3 adocs/data/S126_refit.py paste-check . --ref "$ref" --candidate "$candidate" ||
   fail "the tree is not the pinned candidate's paste, or moves a frozen group"
+# AND NOTHING BESIDE IT (phase 4's fast check): paste-check reads values, so a code edit
+# or a constant the tuner does not emit would pass it. src/eval_tables.hpp and
+# src/evaluation.cpp must be REF's src/ with the candidate applied by REF's own
+# .tuning/apply_fit.py, token for token and word for word in the comments, clang-format's
+# layout aside; a paste differs from that in nothing.
+python3 adocs/data/S126_refit.py src-check . --ref "$ref" --candidate "$candidate" ||
+  fail "src/eval_tables.hpp or src/evaluation.cpp differs from REF's with the candidate pasted"
 
 # BUILD/ WAS BUILT FROM THIS TREE.
 binary="$worktree/build/src/chesso"

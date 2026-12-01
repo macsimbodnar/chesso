@@ -18419,3 +18419,137 @@ Rejected:     Regenerating the corpus by HEAD, DEC-371 (1)'s recommended answer 
               matches at once (one change at a time).
 Consequences: The SPRT's pre-registration names the scale by phase. `adocs/data/S126_refit.sh` gains a trial
               option for a later candidate. S367's proposals 1 and 5 are settled for S126 as above.
+
+## DEC-380  2026-12-01  S126's candidate cannot be built: what the engine can hold is part of the fit, and the next candidates come from trial fits
+Tags:         evaluation, tuning, refit, paste, overflow, headroom, static-assert, lambda, target, feasibility, s126,
+              s101, s123, s125, s075, s083, dec-379, dec-371, dec-376, dec-064, dec-084, dec-170, dec-142
+Context:      DEC-379 (3) ruled the fitted candidate pasted and played as fitted. The paste (phase 4) placed all
+              1214 columns, `verify_fit.py` read identity, and the engine did not compile: three `static_assert`s
+              in `src/evaluation.cpp`, the proofs that the packed evaluation's 16-bit halves cannot overflow, fail
+              and nothing else does. `stage_one_bound` reads 41756 in the middlegame half where 32767 is the limit
+              and HEAD reads 24317 (the passers' king-distance terms +7770, `passed_pawn_mg[4]` at 243 against 38
+              +6150, the tables' spread +1320, placement +1152); the same sum with mop-up, 41756; the mobility sum
+              packed with the threats reads 52039 where HEAD reads 6584, the queen's cells 25 to 27 at 1502 giving
+              32 x 1502 = 48064 alone. Round 1's vector fails the same proofs. S101's, S123's and S125's fits each
+              read their family's headroom before a paste; the refit freed all three families and its fit stage
+              read none (`adocs/data/S126_paste_headroom.txt`). Nothing was clipped or edited.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The candidate is not pasted and DEC-379 (3) cannot be carried out.** It is recorded as the
+              fit's unconstrained optimum: held-out gain +0.0022 to +0.0029, not representable in the engine.
+              (2) **What the engine can hold is part of the fit.** The fit stage gains a `feasible` reading, the
+              engine's own headroom proofs run on the candidate before any paste, and a candidate that fails them
+              stops the stage and is not a candidate. No constant is clipped, re-anchored or edited by hand
+              (DEC-084's spirit: a constant is fitted or it is not shipped).
+              (3) **The next candidates are trial fits, one change each from the fit that ran**, started with what
+              the tuner already has: the target blended with the corpus's own search score (`--lambda`, S075's
+              option, DEC-064's rules: K fitted on the result and held, lambdas compared on held-out error against
+              the game result). `--lambda 0.5` runs first. DEC-371 (5) wrote `--lambda 0` beside "no
+              regularisation"; the option is a blend of targets and no penalty, and DEC-170 does not bind it.
+              (4) **Selection, written before the first trial ends**: only candidates that pass `feasible` are
+              read; among them the one with the largest gain against the game result on S122's side sample, rows
+              not on a training position, each vector at its own K, paired by game; HEAD's guard games stay unread
+              until the chosen candidate's final guard (DEC-379 (1)'s population). If no trial of the existing
+              options is feasible, the next change is DEC-379 (4)'s K held per phase, then a constraint in the
+              tuner, each behind its tests.
+              (5) **The packed halves are not widened and the proofs are not rewritten tonight.** Whether a
+              tighter sound proof exists is read and reported as a lead for a behaviour-neutral step.
+              (6) The one `{0, 5}` SPRT of DEC-371 (10) is played on the chosen feasible candidate, its
+              pre-registration saying which trial it is and why the first candidate was not played.
+              (7) **Corrections to DEC-379's record, from its fast check**, the action unchanged: three king squares
+              of the middlegame table read flat or slightly negative when their halves are collapsed (stake under
+              5e-6), so DEC-371 (5)'s stop fired on those three at a negligible stake and "nothing moved at flat
+              gain" overstates it; the agreement of the three sets on rows not on a training position reads 1.88
+              and 1.24 errors and on the recurring rows 1.11, which DEC-379 (a) did not quote beside the lower
+              ones; the cost of setting all fifty far movers back measures a co-adapted vector broken, not fifty
+              walks each earning.
+              (8) **The labels are read before any candidate is chosen.** The same fast check found that rows of
+              five men or fewer are about 9 % of the fixed set and carry about 65 % of the candidate's gain, about
+              27 % of it on rows a tablebase calls decisive in games the engine drew, most of them winnable inside
+              the fifty-move rule; HEAD's guard games show the same. A fit on such results lowers the endgame
+              scores to match games the engine failed to win, which in a measured match are adjudicated as wins
+              (`fastchess.sh`'s resign rule at 400 for three moves). Phase 5 measures it from the engine's own
+              records, with the tablebase as a measuring tool and not as a label, and proposes the remedy; until it
+              is ruled, the trial fits are read and none is pasted.
+Why:          An evaluation the engine cannot represent is not a result, and the fit that produced it had no
+              reading that would have said so; the cheapest honest next step is to measure candidates the engine
+              can hold and choose among them on fresh games.
+Rejected:     Clipping the offending cells to fit (a hand edit of fitted constants). Widening the packed halves to
+              64 bits for this candidate (an engine change with a speed cost and its own verdict, for cells worth
+              three hundredths of the gain). Rewriting the proofs tighter until 1502 passes (it may be sound, and
+              is read as a lead, but it would be done to admit one fit's thin cells). Closing S126 as not pastable
+              (the gain on fresh games is real and half of it is not in the thin cells).
+              (9) **The first trial, `--lambda 0.5`, is a candidate the engine can hold, and only just**: one
+              round at margin 325, best epoch 2600, gain on the fixed set at the training K +0.001756 +/- 0.000078
+              where the unblended fit read +0.003080; pawn 84 to 89; the queen's largest mobility cell 526; stage
+              one 32270 of 32767. A second trial at 0.25 was stopped by the coordinator at epoch 6100 to free the
+              machine for S369 and is read nowhere. Neither is chosen: (8) and DEC-381 come first. The proofs read
+              tighter and still soundly would give 18913 where the source proves 27929 at HEAD; S368 is filed.
+Consequences: No SPRT of the refit on 2026-12-01. S126's fit stage cannot again emit a candidate the engine cannot hold. The
+              record of the unconstrained optimum stays under `.tuning/s126/fit/` and in the step file.
+
+## DEC-381  2026-12-01  The engine drawing won elementary endings is a defect under the BUGS rule: S369 fixes it first, S126 is paused, and DEC-365 is reopened
+Tags:         bugs, endgame, mop-up, conversion, corpus, labels, datagen, adjudication, refit, tablebase, copying,
+              s369, s126, s124, s129, s152, dec-365, dec-380, dec-379, dec-373, dec-349, dec-171, dec-016, dec-104,
+              dec-084, dec-143, 2026-12-01_adversarial-F06
+Context:      S126's phase 5 read the corpus's results against the engine's own recorded scores and, as a measuring
+              tool, a tablebase (`adocs/data/S126_phase5_games.txt`, `adocs/data/S126_phase5_fit.txt`).
+              **The engine does not win what it has won.** At 100000 nodes a move with no adjudication, games that
+              enter a position the tablebase calls won inside the fifty-move rule are drawn: rook against bare king
+              in 1450 of 4835 at `7fe9f89` (30.0 %) and 104 of 379 at HEAD (27.4 %); two bishops 22 and 27 %; bishop
+              and knight 85 and 82 %; queen against rook 50 and 70 %; rook and pawn against rook 36 and 46 %; queen
+              against bare king 5 of 4166. None is lost; nearly all end on the fifty-move clock. A tablebase win is
+              reached and then drawn in 2.7 % of all games.
+              **The corpus's results differ from how the engine's games are scored when it is measured.**
+              `fastchess.sh` adjudicates at 400 centipawns agreed for three moves; `datagen` plays on to the rules'
+              end or its own 2000. Applying the harness's rule to each game's own scores changes the result of 5523
+              of the pool's 150000 games (3.68 %) and 4902 of the 137618 training games, 225439 rows (3.58 %): 5357
+              draws become wins, 77 wins draws, 89 reverse. The tablebase agrees with the harness's rule in 61 % of
+              the draws it rescores and contradicts it in 30 % (rook and minor against rook mostly), where the
+              engine's own score is the error.
+              **What it does to the refit:** about 40 % of the unblended candidate's gain on fresh games sits on
+              those 3.7 % of games; with them out the gain reads +0.00159 where it read +0.00268, and the endgame K
+              over the middlegame's 0.50 where it read 0.34. Rows the tablebase calls drawn in drawn games, labels
+              that are right, still carry 37 to 42 % of the gain: the rescale is partly true.
+              DEC-365, this morning, left S124's mop-up at zero on an SPRT that read zero (nElo -0.39 +/- 4.33, part
+              A) because "every rating instrument the project reads adjudicates before" the endings it converts,
+              and recorded that lone-king conversions would stay weak wherever nobody adjudicates. It did not weigh
+              that `datagen` does not adjudicate, so the weakness is in the labels every fit reads. S124's P1 read
+              759 of 984 won lone-king starts converted without mop-up and 862 with it, rook against king 157 to 199.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **It is a defect under the BUGS rule**: reachable in ordinary play whenever no adjudicator ends
+              the game, and it moves a measurement, the corpus's labels. It is fixed before the refit goes on.
+              (2) **S369 is created as S126's blocker and S126 is paused by it.** S369 turns mop-up on at S124's own
+              fitted weights and nothing else, behind a direct guard test seen red first with its mutant, measures
+              conversion with and without it at P1's budget and at the corpus's, and prepares one non-regression
+              SPRT, `{-5, 0}` nElo at 8+0.08. **DEC-365 is reopened and decided by that run:** H1, mop-up ships,
+              kept for its conversions with the zero in adjudicated play stated (the MEASUREMENT rule's own
+              clause); H0, it stays at zero and the labels are handled by a filter alone; no verdict at the cap, the
+              coordinator rules with part A's games beside it. The run can show a loss and cannot show the gain,
+              because the harness's resignation rule hides the endings, and its pre-registration says so.
+              (3) **What mop-up does not fix stays a finding**: bishop and knight, queen against rook, rook and pawn
+              against rook. S129's tablebase probing is the exact answer to them and stays where S345 leaves it.
+              (4) **The refit's labels, for when S126 resumes**, ruled after S369's verdict and written here so the
+              choice is not made on a candidate: if mop-up ships, the corpus is regenerated by the engine that
+              converts, S122's recipe with fresh seeds and S352's rules, once the disk allows it (about 20 hours and
+              12.5 GB; 8 GB is free and S358 comes first); until then, and if mop-up does not ship, the training
+              rows drop every game whose result the harness's rule would change (phase 5's option L2, a filter in
+              DEC-373's form: 3.58 % of rows, no label changed), the fresh sets drop the same games at read time,
+              and the fixed validation file stays untouched. A candidate is selected on S122's side sample under
+              that filter, each vector at its own K per phase.
+              (5) **A tablebase's results are not used as labels.** They are another project's data, and the
+              COPYING rule's sentence on training data is the owner's to interpret, not the coordinator's; the
+              tablebase is used here as the CHESS rule uses it, to measure. Not proposed, not asked.
+              (6) **Rescoring the corpus by the harness's rule is not done either** (phase 5's L1): in 30 % of the
+              draws it would turn into wins the tablebase says the draw was right.
+Why:          An engine that cannot mate with a rook has a defect whether or not a match hides it, and a corpus
+              that records those draws teaches the evaluation to expect them.
+Rejected:     Going on with the refit on the labels as they are (two fifths of its gain is the defect's echo).
+              Leaving DEC-365 as decided (it was decided on what the SPRT can see). Shipping mop-up tonight on P1's
+              reading without a match (a possible loss stays unmeasured; a night's non-regression run costs nothing
+              the machine would otherwise use). An SPRT with resignation off (DEC-143 owes an A/A for a changed
+              adjudication, and the conversion is measured directly at a fraction of the price). Tablebase labels
+              ((5)). Dropping every row of five men or fewer (it throws away the drawn endings whose labels are
+              right).
+Consequences: S126 is paused by S369. S152's claim is read through `rating.sh`, which adjudicates, so the defect
+              does not move it; S152 stays behind S126 unless the coordinator reorders. `datagen`'s resignation at
+              2000 ended at least 40856 of the pool's 99994 decisive games, counted for the first time.

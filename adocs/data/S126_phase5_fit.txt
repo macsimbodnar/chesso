@@ -1,0 +1,463 @@
+S126 phase 5, 2026-12-01: item 4, what the disputed results do to K and to the candidate's gain. adocs/data/S126_phase5_fit.py
+over phase 3's --rows files (adocs/data/S126_phase3_rows.cpp, a = HEAD's constants .tuning/s126/pre/k/k.vector, b = the
+candidate .tuning/s126/fit/r2_m325/e20000/fit.vector, margin 325) and the S126_phase5.py games and rows files of
+S126_phase5_games.txt. No fit; every label below lives only in the reader's memory. The tb label is a DIAGNOSTIC, NOT A
+CANDIDATE LABEL. Rule H is read under its policy hold. Labels: a as recorded; b the games H scores differently left out;
+c H's result; c2 H's result and the rows from H's event on left out; d rows of five men or fewer left out.
+Check: label a reproduces phase 3 to the last digit (train K 1.2266 / 1.2241, gain +0.00161419 and +0.00121779;
+fixed +0.00286461 and +0.00147215, S126_phase3_scale.txt).
+
+== inputs (sha256)
+30155ec692a65ff19baf1cc07fa14271104c3733875289b8445ba0735bb9c895  .tuning/coord/S126/phase3/train.rows
+67cf97f8c8b39c456714c11d920ceccce2131a32c48f779383d80891efb04469  .tuning/coord/S126/phase3/fixed.rows
+8047ac5a05aa987151cff795afd7cc9cf1a30efe3c3c6a8ddd941cf8f6bb9123  .tuning/coord/S126/phase3/guard_raw.rows
+26af8b15c1b97f58e8944a7f0123aaafd8e06408073b58980141b3612cc59b67  .tuning/coord/S126/phase3/side_raw.rows
+90bb4d445d7ac82d342af96d5f33d6df6b746dea1fda100aa617559296cc8a03  .tuning/s126/pre/k/k.vector
+0f57f9aa517d27f32ad084dcaad6e682a3da875f0ee68f6c041120272dfcd4a0  .tuning/s126/fit/r2_m325/e20000/fit.vector
+dc50299bdbe3a71778f7922028c11f0226be86e341fb725083b50e4a2fbc09b7  pool.games
+449c56568867a6be8dca8f8d472a5d09cbe3635524f9e1c3b1f62a8d044d5516  side.games
+23f36f0b4ad4d97d9d2eaa62b6fd574aa811e4c4390b64f40bd356a643867d33  guard.games
+437346aefee2a20d09bd1d7572e34301e91a8fdc7528574a564e83eaf0a97431  fixed_qs.games
+7337be273fd80f91618b651a18e924c68e7f76c245f2c37c35be93d0472c7a3e  train.classes
+b3c61313eaeec1cc46791efcd88b672f61cf8c46b516382771ba94f66e8a5acb  fixed.classes
+781c1307e3d757a83223800e257c219f18ab9320ec87e77d328a55163d3abea2  guard.classes
+164b6cfa8efd06d9d03e99f1c780125fdc04258c86edfc1dff5cb2821e56acc0  side.classes
+
+== commands, from .tuning/coord/S126/phase5 (R=.tuning/coord/S126/phase3)
+PY adocs/data/S126_phase5_fit.py --set train=R/train.rows:train.classes:pool.games --out fit_train
+PY adocs/data/S126_phase5_fit.py --set fixed=R/fixed.rows:fixed.classes:pool.games
+PY adocs/data/S126_phase5_fit.py --set guard=R/guard_raw.rows:guard.classes:guard.games --set side=R/side_raw.rows:side.classes:side.games --fresh guard,side --out fit_fresh
+
+
+== train: /home/max/ws/chesso/.tuning/coord/S126/phase3/train.rows
+   rows 6290136; per label: kept, relabelled; K of HEAD (a) and the candidate (b), one K, then per bucket 0-3 .. 24
+   a: kept 6290136, relabelled 0; K a 1.2266 b 1.2241
+      K a per bucket 0.809 1.087 1.421 1.413 1.369 1.337 1.188
+      K b per bucket 1.020 1.224 1.435 1.345 1.257 1.193 1.108
+      gain train a own_single_K     +0.00161419 +/- 0.00003458 (+46.7 errors), 137618 games, 6290136 rows
+      gain train a own_K_per_bucket +0.00121779 +/- 0.00003053 (+39.9 errors), 137618 games, 6290136 rows
+   b: kept 6064697, relabelled 0; K a 1.3112 b 1.3131
+      K a per bucket 0.945 1.263 1.503 1.467 1.416 1.377 1.216
+      K b per bucket 1.194 1.420 1.518 1.397 1.300 1.229 1.134
+      gain train b own_single_K     +0.00117457 +/- 0.00003601 (+32.6 errors), 132716 games, 6064697 rows
+      gain train b own_K_per_bucket +0.00100860 +/- 0.00003201 (+31.5 errors), 132716 games, 6064697 rows
+   c: kept 6290136, relabelled 225439; K a 1.3321 b 1.3387
+      K a per bucket 0.973 1.325 1.527 1.475 1.422 1.379 1.216
+      K b per bucket 1.234 1.497 1.542 1.405 1.305 1.231 1.134
+      gain train c own_single_K     +0.00096731 +/- 0.00003573 (+27.1 errors), 137618 games, 6290136 rows
+      gain train c own_K_per_bucket +0.00089022 +/- 0.00003152 (+28.2 errors), 137618 games, 6290136 rows
+   c2: kept 5291427, relabelled 139927; K a 1.3072 b 1.2968
+      K a per bucket 0.808 1.277 1.511 1.462 1.407 1.373 1.216
+      K b per bucket 1.031 1.427 1.523 1.391 1.292 1.226 1.134
+      gain train c2 own_single_K     +0.00142669 +/- 0.00004127 (+34.6 errors), 137614 games, 5291427 rows
+      gain train c2 own_K_per_bucket +0.00117522 +/- 0.00003685 (+31.9 errors), 137614 games, 5291427 rows
+   d: kept 5999869, relabelled 0; K a 1.3117 b 1.3004
+      K a per bucket 1.147 1.268 1.440 1.413 1.369 1.337 1.188
+      K b per bucket 1.421 1.409 1.454 1.345 1.257 1.193 1.108
+      gain train d own_single_K     +0.00079092 +/- 0.00003500 (+22.6 errors), 137618 games, 5999869 rows
+      gain train d own_K_per_bucket +0.00089275 +/- 0.00003173 (+28.1 errors), 137618 games, 5999869 rows
+   tb (DIAGNOSTIC, NOT A CANDIDATE LABEL): kept 6290136, relabelled 34616; K a 1.2367 b 1.2385
+      K a per bucket 0.850 1.122 1.419 1.413 1.369 1.337 1.188
+      K b per bucket 1.074 1.268 1.434 1.345 1.257 1.193 1.108
+      gain train tb own_single_K     +0.00141129 +/- 0.00003421 (+41.2 errors), 137618 games, 6290136 rows
+      gain train tb own_K_per_bucket +0.00107840 +/- 0.00003031 (+35.6 errors), 137618 games, 6290136 rows
+   label a at each vector's own single K: share of the summed e_a^2 - e_b^2 (+10153.46) by row class
+      <=5 men, tables D, game drawn              rows   191350 (  3.04 %), gain share   +41.03 %
+      <=5 men, tables W/L, game drawn            rows    30506 (  0.48 %), gain share   +10.66 %
+      <=5 men, tables S/E, game drawn            rows    14040 (  0.22 %), gain share    +4.79 %
+      <=5 men, tables W/L, result opposite       rows       38 (  0.00 %), gain share    +0.00 %
+      <=5 men, tables S/E, game decisive         rows      120 (  0.00 %), gain share    -0.01 %
+      <=5 men, tables D, game decisive           rows     3994 (  0.06 %), gain share    -0.40 %
+      <=5 men, tables W/L, result matches        rows    50219 (  0.80 %), gain share    -3.74 %
+      >5 men                                     rows  5999869 ( 95.39 %), gain share   +47.67 %
+      H: as recorded                             rows  6064697 ( 96.42 %), gain share   +69.10 %
+      H: drawn game scored decisive              rows   218159 (  3.47 %), gain share   +31.67 %
+      H: decisive game scored drawn              rows     3450 (  0.05 %), gain share    -0.04 %
+      H: decisive game reversed                  rows     3830 (  0.06 %), gain share    -0.72 %
+   the blend at K 1.224: target lambda*sigma(K*search) + (1-lambda)*result, mean over the rows; |target - reference| and |target - result| (reference: H's result on H's rows, the tables' on the table rows, the result elsewhere)
+      every other row (6061890 rows)
+         lambda 0.00: mean target 0.5909, |target - reference| 0.0000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5888, |target - reference| 0.0473, |target - result| 0.0473
+         lambda 0.50: mean target 0.5868, |target - reference| 0.0946, |target - result| 0.0946
+         lambda 0.75: mean target 0.5848, |target - reference| 0.1420, |target - result| 0.1420
+         lambda 1.00: mean target 0.5827, |target - reference| 0.1893, |target - result| 0.1893
+      rows of games H scores differently (225439 rows)
+         lambda 0.00: mean target 0.4963, |target - reference| 0.5085, |target - result| 0.0000
+         lambda 0.25: mean target 0.5130, |target - reference| 0.4368, |target - result| 0.0765
+         lambda 0.50: mean target 0.5296, |target - reference| 0.3651, |target - result| 0.1531
+         lambda 0.75: mean target 0.5463, |target - reference| 0.2935, |target - result| 0.2296
+         lambda 1.00: mean target 0.5629, |target - reference| 0.2225, |target - result| 0.3061
+      table W/L rows of drawn games H leaves drawn (2807 rows)
+         lambda 0.00: mean target 0.5000, |target - reference| 0.5000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5084, |target - reference| 0.4325, |target - result| 0.0700
+         lambda 0.50: mean target 0.5169, |target - reference| 0.3651, |target - result| 0.1401
+         lambda 0.75: mean target 0.5253, |target - reference| 0.2976, |target - result| 0.2101
+         lambda 1.00: mean target 0.5337, |target - reference| 0.2302, |target - result| 0.2801
+   K of HEAD per bucket against the lambda 0.5 target (deciding nothing): 0.996 1.170 1.291 1.258 1.237 1.210 1.083; one K 1.1830
+
+
+== fixed: /home/max/ws/chesso/.tuning/coord/S126/phase3/fixed.rows
+   rows 1384182; per label: kept, relabelled; K of HEAD (a) and the candidate (b), one K, then per bucket 0-3 .. 24
+   a: kept 1384182, relabelled 0; K a 0.9751 b 1.0101
+      K a per bucket 0.433 0.846 1.254 1.310 1.288 1.239 1.049
+      K b per bucket 0.579 0.978 1.267 1.249 1.191 1.105 0.980
+      gain fixed a own_single_K     +0.00286461 +/- 0.00012529 (+22.9 errors), 12000 games, 1384182 rows
+      gain fixed a own_K_per_bucket +0.00147215 +/- 0.00009039 (+16.3 errors), 12000 games, 1384182 rows
+   b: kept 1283495, relabelled 0; K a 1.1322 b 1.1767
+      K a per bucket 0.711 1.078 1.388 1.388 1.364 1.299 1.100
+      K b per bucket 0.924 1.230 1.402 1.321 1.261 1.161 1.027
+      gain fixed b own_single_K     +0.00182137 +/- 0.00012741 (+14.3 errors), 11548 games, 1283495 rows
+      gain fixed b own_K_per_bucket +0.00104526 +/- 0.00009850 (+10.6 errors), 11548 games, 1283495 rows
+   c: kept 1384182, relabelled 100687; K a 1.1817 b 1.2353
+      K a per bucket 0.785 1.181 1.441 1.403 1.370 1.310 1.105
+      K b per bucket 1.028 1.358 1.456 1.334 1.267 1.171 1.029
+      gain fixed c own_single_K     +0.00126769 +/- 0.00013009 (+9.7 errors), 12000 games, 1384182 rows
+      gain fixed c own_K_per_bucket +0.00071914 +/- 0.00010099 (+7.1 errors), 12000 games, 1384182 rows
+   c2: kept 1163534, relabelled 54877; K a 1.1402 b 1.1723
+      K a per bucket 0.558 1.112 1.421 1.390 1.357 1.304 1.105
+      K b per bucket 0.747 1.261 1.431 1.320 1.255 1.167 1.029
+      gain fixed c2 own_single_K     +0.00202882 +/- 0.00014553 (+13.9 errors), 12000 games, 1163534 rows
+      gain fixed c2 own_K_per_bucket +0.00108115 +/- 0.00011176 (+9.7 errors), 12000 games, 1163534 rows
+   d: kept 1259273, relabelled 0; K a 1.1380 b 1.1594
+      K a per bucket 0.798 1.084 1.287 1.310 1.288 1.239 1.049
+      K b per bucket 1.017 1.218 1.302 1.249 1.191 1.105 0.980
+      gain fixed d own_single_K     +0.00126808 +/- 0.00012194 (+10.4 errors), 12000 games, 1259273 rows
+      gain fixed d own_K_per_bucket +0.00095639 +/- 0.00009798 (+9.8 errors), 12000 games, 1259273 rows
+   tb (DIAGNOSTIC, NOT A CANDIDATE LABEL): kept 1384182, relabelled 21464; K a 1.0104 b 1.0555
+      K a per bucket 0.577 0.906 1.253 1.310 1.288 1.239 1.049
+      K b per bucket 0.759 1.049 1.266 1.249 1.191 1.105 0.980
+      gain fixed tb own_single_K     +0.00227892 +/- 0.00011884 (+19.2 errors), 12000 games, 1384182 rows
+      gain fixed tb own_K_per_bucket +0.00118802 +/- 0.00008872 (+13.4 errors), 12000 games, 1384182 rows
+   label a at each vector's own single K: share of the summed e_a^2 - e_b^2 (+3965.14) by row class
+      <=5 men, tables D, game drawn              rows    80437 (  5.81 %), gain share   +36.92 %
+      <=5 men, tables W/L, game drawn            rows    19809 (  1.43 %), gain share   +17.28 %
+      <=5 men, tables S/E, game drawn            rows     6793 (  0.49 %), gain share    +6.85 %
+      <=5 men, tables W/L, result opposite       rows        7 (  0.00 %), gain share    -0.00 %
+      <=5 men, tables S/E, game decisive         rows       60 (  0.00 %), gain share    -0.01 %
+      <=5 men, tables D, game decisive           rows     1607 (  0.12 %), gain share    -0.44 %
+      <=5 men, tables W/L, result matches        rows    16196 (  1.17 %), gain share    -3.58 %
+      >5 men                                     rows  1259273 ( 90.98 %), gain share   +42.97 %
+      H: as recorded                             rows  1283495 ( 92.73 %), gain share   +56.97 %
+      H: drawn game scored decisive              rows    99804 (  7.21 %), gain share   +43.44 %
+      H: decisive game scored drawn              rows      358 (  0.03 %), gain share    -0.14 %
+      H: decisive game reversed                  rows      525 (  0.04 %), gain share    -0.27 %
+   the blend at K 1.224: target lambda*sigma(K*search) + (1-lambda)*result, mean over the rows; |target - reference| and |target - result| (reference: H's result on H's rows, the tables' on the table rows, the result elsewhere)
+      every other row (1282471 rows)
+         lambda 0.00: mean target 0.5718, |target - reference| 0.0000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5710, |target - reference| 0.0484, |target - result| 0.0484
+         lambda 0.50: mean target 0.5702, |target - reference| 0.0967, |target - result| 0.0967
+         lambda 0.75: mean target 0.5694, |target - reference| 0.1451, |target - result| 0.1451
+         lambda 1.00: mean target 0.5687, |target - reference| 0.1935, |target - result| 0.1935
+      rows of games H scores differently (100687 rows)
+         lambda 0.00: mean target 0.4973, |target - reference| 0.5026, |target - result| 0.0000
+         lambda 0.25: mean target 0.5165, |target - reference| 0.4260, |target - result| 0.0803
+         lambda 0.50: mean target 0.5358, |target - reference| 0.3493, |target - result| 0.1606
+         lambda 0.75: mean target 0.5550, |target - reference| 0.2727, |target - result| 0.2410
+         lambda 1.00: mean target 0.5743, |target - reference| 0.1963, |target - result| 0.3213
+      table W/L rows of drawn games H leaves drawn (1024 rows)
+         lambda 0.00: mean target 0.5000, |target - reference| 0.5000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5379, |target - reference| 0.4203, |target - result| 0.0821
+         lambda 0.50: mean target 0.5757, |target - reference| 0.3405, |target - result| 0.1643
+         lambda 0.75: mean target 0.6136, |target - reference| 0.2608, |target - result| 0.2464
+         lambda 1.00: mean target 0.6514, |target - reference| 0.1810, |target - result| 0.3286
+   K of HEAD per bucket against the lambda 0.5 target (deciding nothing): 0.739 1.029 1.205 1.207 1.192 1.153 1.007; one K 1.0574
+
+
+== guard: /home/max/ws/chesso/.tuning/coord/S126/phase3/guard_raw.rows
+   rows 1387977; per label: kept, relabelled; K of HEAD (a) and the candidate (b), one K, then per bucket 0-3 .. 24
+   a: kept 1387977, relabelled 0; K a 0.9882 b 1.0161
+      K a per bucket 0.432 0.852 1.255 1.329 1.271 1.263 1.114
+      K b per bucket 0.574 0.981 1.261 1.263 1.164 1.117 1.030
+      gain guard a own_single_K     +0.00261005 +/- 0.00012610 (+20.7 errors), 12000 games, 1387977 rows
+      gain guard a own_K_per_bucket +0.00116562 +/- 0.00009098 (+12.8 errors), 12000 games, 1387977 rows
+   b: kept 1287848, relabelled 0; K a 1.1463 b 1.1835
+      K a per bucket 0.700 1.086 1.387 1.406 1.340 1.335 1.167
+      K b per bucket 0.907 1.233 1.391 1.336 1.227 1.180 1.079
+      gain guard b own_single_K     +0.00150925 +/- 0.00012466 (+12.1 errors), 11550 games, 1287848 rows
+      gain guard b own_K_per_bucket +0.00065974 +/- 0.00009764 (+6.8 errors), 11550 games, 1287848 rows
+   c: kept 1387977, relabelled 100129; K a 1.1929 b 1.2404
+      K a per bucket 0.775 1.182 1.440 1.428 1.364 1.338 1.158
+      K b per bucket 1.013 1.355 1.444 1.357 1.249 1.186 1.070
+      gain guard c own_single_K     +0.00103893 +/- 0.00012626 (+8.2 errors), 12000 games, 1387977 rows
+      gain guard c own_K_per_bucket +0.00041262 +/- 0.00009870 (+4.2 errors), 12000 games, 1387977 rows
+   c2: kept 1163680, relabelled 51599; K a 1.1524 b 1.1763
+      K a per bucket 0.541 1.111 1.420 1.416 1.347 1.333 1.158
+      K b per bucket 0.718 1.254 1.420 1.344 1.234 1.181 1.070
+      gain guard c2 own_single_K     +0.00173143 +/- 0.00014201 (+12.2 errors), 12000 games, 1163680 rows
+      gain guard c2 own_K_per_bucket +0.00070998 +/- 0.00011045 (+6.4 errors), 12000 games, 1163680 rows
+   d: kept 1263384, relabelled 0; K a 1.1499 b 1.1626
+      K a per bucket 0.796 1.075 1.287 1.329 1.271 1.263 1.114
+      K b per bucket 1.015 1.201 1.293 1.263 1.164 1.117 1.030
+      gain guard d own_single_K     +0.00097285 +/- 0.00012180 (+8.0 errors), 12000 games, 1263384 rows
+      gain guard d own_K_per_bucket +0.00061648 +/- 0.00009735 (+6.3 errors), 12000 games, 1263384 rows
+   tb (DIAGNOSTIC, NOT A CANDIDATE LABEL): kept 1387977, relabelled 20496; K a 1.0193 b 1.0575
+      K a per bucket 0.565 0.907 1.253 1.329 1.271 1.263 1.114
+      K b per bucket 0.740 1.045 1.260 1.263 1.164 1.117 1.030
+      gain guard tb own_single_K     +0.00205408 +/- 0.00011820 (+17.4 errors), 12000 games, 1387977 rows
+      gain guard tb own_K_per_bucket +0.00087842 +/- 0.00008833 (+9.9 errors), 12000 games, 1387977 rows
+   label a at each vector's own single K: share of the summed e_a^2 - e_b^2 (+3622.69) by row class
+      <=5 men, tables D, game drawn              rows    81582 (  5.88 %), gain share   +41.83 %
+      <=5 men, tables W/L, game drawn            rows    18803 (  1.35 %), gain share   +18.24 %
+      <=5 men, tables S/E, game drawn            rows     6664 (  0.48 %), gain share    +7.96 %
+      <=5 men, tables W/L, result opposite       rows        6 (  0.00 %), gain share    -0.00 %
+      <=5 men, tables S/E, game decisive         rows       79 (  0.01 %), gain share    -0.01 %
+      <=5 men, tables D, game decisive           rows     1638 (  0.12 %), gain share    -0.77 %
+      <=5 men, tables W/L, result matches        rows    15821 (  1.14 %), gain share    -4.19 %
+      >5 men                                     rows  1263384 ( 91.02 %), gain share   +36.94 %
+      H: as recorded                             rows  1287848 ( 92.79 %), gain share   +51.29 %
+      H: drawn game scored decisive              rows    98642 (  7.11 %), gain share   +49.50 %
+      H: decisive game scored drawn              rows      479 (  0.03 %), gain share    +0.02 %
+      H: decisive game reversed                  rows     1008 (  0.07 %), gain share    -0.81 %
+   the blend at K 1.224: target lambda*sigma(K*search) + (1-lambda)*result, mean over the rows; |target - reference| and |target - result| (reference: H's result on H's rows, the tables' on the table rows, the result elsewhere)
+      every other row (1286904 rows)
+         lambda 0.00: mean target 0.5796, |target - reference| 0.0000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5784, |target - reference| 0.0473, |target - result| 0.0473
+         lambda 0.50: mean target 0.5773, |target - reference| 0.0945, |target - result| 0.0945
+         lambda 0.75: mean target 0.5762, |target - reference| 0.1418, |target - result| 0.1418
+         lambda 1.00: mean target 0.5751, |target - reference| 0.1890, |target - result| 0.1890
+      rows of games H scores differently (100129 rows)
+         lambda 0.00: mean target 0.4956, |target - reference| 0.5050, |target - result| 0.0000
+         lambda 0.25: mean target 0.5143, |target - reference| 0.4266, |target - result| 0.0822
+         lambda 0.50: mean target 0.5331, |target - reference| 0.3481, |target - result| 0.1645
+         lambda 0.75: mean target 0.5518, |target - reference| 0.2697, |target - result| 0.2467
+         lambda 1.00: mean target 0.5706, |target - reference| 0.1915, |target - result| 0.3290
+      table W/L rows of drawn games H leaves drawn (944 rows)
+         lambda 0.00: mean target 0.5000, |target - reference| 0.5000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5103, |target - reference| 0.4314, |target - result| 0.0698
+         lambda 0.50: mean target 0.5206, |target - reference| 0.3628, |target - result| 0.1396
+         lambda 0.75: mean target 0.5309, |target - reference| 0.2943, |target - result| 0.2094
+         lambda 1.00: mean target 0.5412, |target - reference| 0.2257, |target - result| 0.2792
+   K of HEAD per bucket against the lambda 0.5 target (deciding nothing): 0.732 1.030 1.218 1.228 1.195 1.176 1.055; one K 1.0691
+
+== side: /home/max/ws/chesso/.tuning/coord/S126/phase3/side_raw.rows
+   rows 1375360; per label: kept, relabelled; K of HEAD (a) and the candidate (b), one K, then per bucket 0-3 .. 24
+   a: kept 1375360, relabelled 0; K a 0.9638 b 0.9941
+      K a per bucket 0.433 0.813 1.252 1.287 1.260 1.225 1.056
+      K b per bucket 0.580 0.941 1.268 1.221 1.154 1.083 0.975
+      gain side a own_single_K     +0.00274477 +/- 0.00012372 (+22.2 errors), 12000 games, 1375360 rows
+      gain side a own_K_per_bucket +0.00134434 +/- 0.00008960 (+15.0 errors), 12000 games, 1375360 rows
+   b: kept 1278000, relabelled 0; K a 1.1120 b 1.1516
+      K a per bucket 0.712 1.030 1.370 1.371 1.323 1.278 1.103
+      K b per bucket 0.923 1.175 1.387 1.300 1.212 1.131 1.018
+      gain side b own_single_K     +0.00167265 +/- 0.00012262 (+13.6 errors), 11568 games, 1278000 rows
+      gain side b own_K_per_bucket +0.00090048 +/- 0.00009741 (+9.2 errors), 11568 games, 1278000 rows
+   c: kept 1375360, relabelled 97360; K a 1.1584 b 1.2085
+      K a per bucket 0.784 1.126 1.417 1.393 1.334 1.280 1.108
+      K b per bucket 1.027 1.297 1.436 1.321 1.223 1.133 1.024
+      gain side c own_single_K     +0.00119964 +/- 0.00012386 (+9.7 errors), 12000 games, 1375360 rows
+      gain side c own_K_per_bucket +0.00065493 +/- 0.00009825 (+6.7 errors), 12000 games, 1375360 rows
+   c2: kept 1157526, relabelled 51488; K a 1.1151 b 1.1422
+      K a per bucket 0.557 1.048 1.398 1.378 1.318 1.273 1.108
+      K b per bucket 0.738 1.190 1.412 1.305 1.209 1.128 1.024
+      gain side c2 own_single_K     +0.00195284 +/- 0.00013877 (+14.1 errors), 12000 games, 1157526 rows
+      gain side c2 own_K_per_bucket +0.00101735 +/- 0.00010936 (+9.3 errors), 12000 games, 1157526 rows
+   d: kept 1255325, relabelled 0; K a 1.1209 b 1.1373
+      K a per bucket 0.825 1.033 1.278 1.287 1.260 1.225 1.056
+      K b per bucket 1.051 1.159 1.294 1.221 1.154 1.083 0.975
+      gain side d own_single_K     +0.00108638 +/- 0.00011735 (+9.3 errors), 12000 games, 1255325 rows
+      gain side d own_K_per_bucket +0.00078819 +/- 0.00009678 (+8.1 errors), 12000 games, 1255325 rows
+   tb (DIAGNOSTIC, NOT A CANDIDATE LABEL): kept 1375360, relabelled 20098; K a 0.9973 b 1.0368
+      K a per bucket 0.579 0.867 1.252 1.287 1.260 1.225 1.056
+      K b per bucket 0.761 1.002 1.269 1.221 1.154 1.083 0.975
+      gain side tb own_single_K     +0.00214630 +/- 0.00011725 (+18.3 errors), 12000 games, 1375360 rows
+      gain side tb own_K_per_bucket +0.00104638 +/- 0.00008863 (+11.8 errors), 12000 games, 1375360 rows
+   label a at each vector's own single K: share of the summed e_a^2 - e_b^2 (+3775.05) by row class
+      <=5 men, tables D, game drawn              rows    78460 (  5.70 %), gain share   +40.43 %
+      <=5 men, tables W/L, game drawn            rows    18549 (  1.35 %), gain share   +17.90 %
+      <=5 men, tables S/E, game drawn            rows     6378 (  0.46 %), gain share    +6.71 %
+      <=5 men, tables W/L, result opposite       rows       10 (  0.00 %), gain share    +0.00 %
+      <=5 men, tables S/E, game decisive         rows       77 (  0.01 %), gain share    -0.01 %
+      <=5 men, tables D, game decisive           rows     1494 (  0.11 %), gain share    -0.35 %
+      <=5 men, tables W/L, result matches        rows    15067 (  1.10 %), gain share    -3.60 %
+      >5 men                                     rows  1255325 ( 91.27 %), gain share   +38.93 %
+      H: as recorded                             rows  1278000 ( 92.92 %), gain share   +54.53 %
+      H: drawn game scored decisive              rows    96306 (  7.00 %), gain share   +45.72 %
+      H: decisive game scored drawn              rows      650 (  0.05 %), gain share    -0.01 %
+      H: decisive game reversed                  rows      404 (  0.03 %), gain share    -0.24 %
+   the blend at K 1.224: target lambda*sigma(K*search) + (1-lambda)*result, mean over the rows; |target - reference| and |target - result| (reference: H's result on H's rows, the tables' on the table rows, the result elsewhere)
+      every other row (1276889 rows)
+         lambda 0.00: mean target 0.5725, |target - reference| 0.0000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5721, |target - reference| 0.0483, |target - result| 0.0483
+         lambda 0.50: mean target 0.5717, |target - reference| 0.0966, |target - result| 0.0966
+         lambda 0.75: mean target 0.5713, |target - reference| 0.1448, |target - result| 0.1448
+         lambda 1.00: mean target 0.5709, |target - reference| 0.1931, |target - result| 0.1931
+      rows of games H scores differently (97360 rows)
+         lambda 0.00: mean target 0.5021, |target - reference| 0.5021, |target - result| 0.0000
+         lambda 0.25: mean target 0.5186, |target - reference| 0.4251, |target - result| 0.0808
+         lambda 0.50: mean target 0.5351, |target - reference| 0.3481, |target - result| 0.1615
+         lambda 0.75: mean target 0.5516, |target - reference| 0.2711, |target - result| 0.2423
+         lambda 1.00: mean target 0.5681, |target - reference| 0.1943, |target - result| 0.3230
+      table W/L rows of drawn games H leaves drawn (1111 rows)
+         lambda 0.00: mean target 0.5000, |target - reference| 0.5000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5044, |target - reference| 0.4233, |target - result| 0.0778
+         lambda 0.50: mean target 0.5088, |target - reference| 0.3465, |target - result| 0.1556
+         lambda 0.75: mean target 0.5132, |target - reference| 0.2698, |target - result| 0.2334
+         lambda 1.00: mean target 0.5176, |target - reference| 0.1931, |target - result| 0.3112
+   K of HEAD per bucket against the lambda 0.5 target (deciding nothing): 0.740 1.003 1.207 1.196 1.173 1.145 1.008; one K 1.0483
+
+== fresh: guard + side pooled by game, each set at its own K
+   gain fresh a  own_single_K     +0.00267710 +/- 0.00008833 (+30.3 errors), 24000 games, 2763337 rows
+   gain fresh a  own_K_per_bucket +0.00125457 +/- 0.00006385 (+19.6 errors), 24000 games, 2763337 rows
+   gain fresh b  own_single_K     +0.00159064 +/- 0.00008743 (+18.2 errors), 23118 games, 2565848 rows
+   gain fresh b  own_K_per_bucket +0.00077965 +/- 0.00006897 (+11.3 errors), 23118 games, 2565848 rows
+   gain fresh c  own_single_K     +0.00111892 +/- 0.00008844 (+12.7 errors), 24000 games, 2763337 rows
+   gain fresh c  own_K_per_bucket +0.00053322 +/- 0.00006964 (+7.7 errors), 24000 games, 2763337 rows
+   gain fresh c2 own_single_K     +0.00184184 +/- 0.00009928 (+18.6 errors), 24000 games, 2321206 rows
+   gain fresh c2 own_K_per_bucket +0.00086326 +/- 0.00007773 (+11.1 errors), 24000 games, 2321206 rows
+   gain fresh d  own_single_K     +0.00102943 +/- 0.00008457 (+12.2 errors), 24000 games, 2518709 rows
+   gain fresh d  own_K_per_bucket +0.00070206 +/- 0.00006864 (+10.2 errors), 24000 games, 2518709 rows
+   gain fresh tb own_single_K     +0.00209998 +/- 0.00008324 (+25.2 errors), 24000 games, 2763337 rows (DIAGNOSTIC, NOT A CANDIDATE LABEL)
+   gain fresh tb own_K_per_bucket +0.00096202 +/- 0.00006257 (+15.4 errors), 24000 games, 2763337 rows (DIAGNOSTIC, NOT A CANDIDATE LABEL)
+
+== the selection population: the prepared samples (.tuning/s126/guard/side/sample.tsv sha256 8a442272..., guard/sample.tsv
+   b9d5e8c3...; rows not on a training position, phase 3's side.rows and guard.rows), classes side_prep.classes ea8bb536...,
+   guard_prep.classes 7cee89e9...
+PY adocs/data/S126_phase5_fit.py --set side_prep=R/side.rows:side_prep.classes:side.games --set guard_prep=R/guard.rows:guard_prep.classes:guard.games --fresh side_prep,guard_prep --out fit_prep
+Check: label a reproduces phase 3's calibration-free gains to the last digit (side +0.00122073, guard +0.00104386).
+
+
+== side_prep: /home/max/ws/chesso/.tuning/coord/S126/phase3/side.rows
+   rows 1345945; per label: kept, relabelled; K of HEAD (a) and the candidate (b), one K, then per bucket 0-3 .. 24
+   a: kept 1345945, relabelled 0; K a 0.9994 b 1.0327
+      K a per bucket 0.569 0.845 1.253 1.288 1.260 1.225 1.056
+      K b per bucket 0.744 0.970 1.269 1.221 1.154 1.083 0.975
+      gain side_prep a own_single_K     +0.00230219 +/- 0.00011879 (+19.4 errors), 12000 games, 1345945 rows
+      gain side_prep a own_K_per_bucket +0.00122073 +/- 0.00009093 (+13.4 errors), 12000 games, 1345945 rows
+   b: kept 1262606, relabelled 0; K a 1.1277 b 1.1633
+      K a per bucket 0.727 1.057 1.371 1.372 1.323 1.278 1.104
+      K b per bucket 0.939 1.201 1.388 1.300 1.212 1.131 1.019
+      gain side_prep b own_single_K     +0.00154445 +/- 0.00012232 (+12.6 errors), 11568 games, 1262606 rows
+      gain side_prep b own_K_per_bucket +0.00086066 +/- 0.00009810 (+8.8 errors), 11568 games, 1262606 rows
+   c: kept 1345945, relabelled 83339; K a 1.1725 b 1.2163
+      K a per bucket 0.786 1.152 1.418 1.394 1.334 1.279 1.109
+      K b per bucket 1.021 1.319 1.437 1.321 1.223 1.133 1.025
+      gain side_prep c own_single_K     +0.00113278 +/- 0.00012411 (+9.1 errors), 12000 games, 1345945 rows
+      gain side_prep c own_K_per_bucket +0.00065670 +/- 0.00009933 (+6.6 errors), 12000 games, 1345945 rows
+   c2: kept 1146211, relabelled 51246; K a 1.1321 b 1.1555
+      K a per bucket 0.582 1.081 1.399 1.379 1.318 1.273 1.109
+      K b per bucket 0.767 1.220 1.414 1.306 1.209 1.128 1.025
+      gain side_prep c2 own_single_K     +0.00179900 +/- 0.00013826 (+13.0 errors), 12000 games, 1146211 rows
+      gain side_prep c2 own_K_per_bucket +0.00097278 +/- 0.00011012 (+8.8 errors), 12000 games, 1146211 rows
+   d: kept 1253857, relabelled 0; K a 1.1216 b 1.1380
+      K a per bucket 0.826 1.034 1.278 1.288 1.260 1.225 1.056
+      K b per bucket 1.052 1.161 1.295 1.221 1.154 1.083 0.975
+      gain side_prep d own_single_K     +0.00108307 +/- 0.00011733 (+9.2 errors), 12000 games, 1253857 rows
+      gain side_prep d own_K_per_bucket +0.00078780 +/- 0.00009685 (+8.1 errors), 12000 games, 1253857 rows
+   tb (DIAGNOSTIC, NOT A CANDIDATE LABEL): kept 1345945, relabelled 11425; K a 1.0184 b 1.0553
+      K a per bucket 0.613 0.892 1.253 1.288 1.260 1.225 1.056
+      K b per bucket 0.800 1.025 1.270 1.221 1.154 1.083 0.975
+      gain side_prep tb own_single_K     +0.00194062 +/- 0.00011605 (+16.7 errors), 12000 games, 1345945 rows
+      gain side_prep tb own_K_per_bucket +0.00098154 +/- 0.00008958 (+11.0 errors), 12000 games, 1345945 rows
+   label a at each vector's own single K: share of the summed e_a^2 - e_b^2 (+3098.63) by row class
+      <=5 men, tables D, game drawn              rows    64165 (  4.77 %), gain share   +39.64 %
+      <=5 men, tables W/L, game drawn            rows    10159 (  0.75 %), gain share   +12.02 %
+      <=5 men, tables S/E, game drawn            rows     4301 (  0.32 %), gain share    +5.31 %
+      <=5 men, tables W/L, result opposite       rows       10 (  0.00 %), gain share    +0.00 %
+      <=5 men, tables S/E, game decisive         rows       54 (  0.00 %), gain share    -0.01 %
+      <=5 men, tables D, game decisive           rows     1224 (  0.09 %), gain share    -0.31 %
+      <=5 men, tables W/L, result matches        rows    12175 (  0.90 %), gain share    -3.60 %
+      >5 men                                     rows  1253857 ( 93.16 %), gain share   +46.95 %
+      H: as recorded                             rows  1262606 ( 93.81 %), gain share   +62.40 %
+      H: drawn game scored decisive              rows    82285 (  6.11 %), gain share   +37.91 %
+      H: decisive game scored drawn              rows      650 (  0.05 %), gain share    -0.01 %
+      H: decisive game reversed                  rows      404 (  0.03 %), gain share    -0.29 %
+   the blend at K 1.224: target lambda*sigma(K*search) + (1-lambda)*result, mean over the rows; |target - reference| and |target - result| (reference: H's result on H's rows, the tables' on the table rows, the result elsewhere)
+      every other row (1261582 rows)
+         lambda 0.00: mean target 0.5731, |target - reference| 0.0000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5726, |target - reference| 0.0484, |target - result| 0.0484
+         lambda 0.50: mean target 0.5722, |target - reference| 0.0968, |target - result| 0.0968
+         lambda 0.75: mean target 0.5717, |target - reference| 0.1453, |target - result| 0.1453
+         lambda 1.00: mean target 0.5713, |target - reference| 0.1937, |target - result| 0.1937
+      rows of games H scores differently (83339 rows)
+         lambda 0.00: mean target 0.5025, |target - reference| 0.5024, |target - result| 0.0000
+         lambda 0.25: mean target 0.5178, |target - reference| 0.4312, |target - result| 0.0756
+         lambda 0.50: mean target 0.5331, |target - reference| 0.3600, |target - result| 0.1513
+         lambda 0.75: mean target 0.5484, |target - reference| 0.2887, |target - result| 0.2269
+         lambda 1.00: mean target 0.5637, |target - reference| 0.2177, |target - result| 0.3025
+      table W/L rows of drawn games H leaves drawn (1024 rows)
+         lambda 0.00: mean target 0.5000, |target - reference| 0.5000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5045, |target - reference| 0.4241, |target - result| 0.0771
+         lambda 0.50: mean target 0.5091, |target - reference| 0.3481, |target - result| 0.1542
+         lambda 0.75: mean target 0.5136, |target - reference| 0.2722, |target - result| 0.2313
+         lambda 1.00: mean target 0.5182, |target - reference| 0.1962, |target - result| 0.3084
+   K of HEAD per bucket against the lambda 0.5 target (deciding nothing): 0.821 1.023 1.208 1.197 1.173 1.145 1.008; one K 1.0658
+
+== guard_prep: /home/max/ws/chesso/.tuning/coord/S126/phase3/guard.rows
+   rows 1359817; per label: kept, relabelled; K of HEAD (a) and the candidate (b), one K, then per bucket 0-3 .. 24
+   a: kept 1359817, relabelled 0; K a 1.0207 b 1.0511
+      K a per bucket 0.543 0.882 1.255 1.329 1.271 1.263 1.114
+      K b per bucket 0.709 1.008 1.262 1.263 1.164 1.117 1.030
+      gain guard_prep a own_single_K     +0.00221202 +/- 0.00012172 (+18.2 errors), 12000 games, 1359817 rows
+      gain guard_prep a own_K_per_bucket +0.00104386 +/- 0.00009148 (+11.4 errors), 12000 games, 1359817 rows
+   b: kept 1273040, relabelled 0; K a 1.1603 b 1.1936
+      K a per bucket 0.708 1.112 1.387 1.406 1.340 1.335 1.167
+      K b per bucket 0.914 1.257 1.392 1.336 1.227 1.180 1.079
+      gain guard_prep b own_single_K     +0.00140106 +/- 0.00012481 (+11.2 errors), 11550 games, 1273040 rows
+      gain guard_prep b own_K_per_bucket +0.00062458 +/- 0.00009821 (+6.4 errors), 11550 games, 1273040 rows
+   c: kept 1359817, relabelled 86777; K a 1.2055 b 1.2469
+      K a per bucket 0.770 1.207 1.440 1.428 1.364 1.338 1.158
+      K b per bucket 1.001 1.375 1.445 1.357 1.249 1.186 1.070
+      gain guard_prep c own_single_K     +0.00098244 +/- 0.00012643 (+7.8 errors), 12000 games, 1359817 rows
+      gain guard_prep c own_K_per_bucket +0.00041047 +/- 0.00009923 (+4.1 errors), 12000 games, 1359817 rows
+   c2: kept 1153686, relabelled 51351; K a 1.1675 b 1.1876
+      K a per bucket 0.560 1.141 1.420 1.416 1.347 1.333 1.158
+      K b per bucket 0.741 1.281 1.420 1.344 1.234 1.181 1.070
+      gain guard_prep c2 own_single_K     +0.00159895 +/- 0.00014191 (+11.3 errors), 12000 games, 1153686 rows
+      gain guard_prep c2 own_K_per_bucket +0.00066822 +/- 0.00011101 (+6.0 errors), 12000 games, 1153686 rows
+   d: kept 1262700, relabelled 0; K a 1.1505 b 1.1630
+      K a per bucket 0.796 1.076 1.287 1.329 1.271 1.263 1.114
+      K b per bucket 1.016 1.202 1.293 1.263 1.164 1.117 1.030
+      gain guard_prep d own_single_K     +0.00096850 +/- 0.00012175 (+8.0 errors), 12000 games, 1262700 rows
+      gain guard_prep d own_K_per_bucket +0.00061501 +/- 0.00009738 (+6.3 errors), 12000 games, 1262700 rows
+   tb (DIAGNOSTIC, NOT A CANDIDATE LABEL): kept 1359817, relabelled 12378; K a 1.0385 b 1.0738
+      K a per bucket 0.585 0.931 1.254 1.329 1.271 1.263 1.114
+      K b per bucket 0.763 1.066 1.260 1.263 1.164 1.117 1.030
+      gain guard_prep tb own_single_K     +0.00187206 +/- 0.00011777 (+15.9 errors), 12000 games, 1359817 rows
+      gain guard_prep tb own_K_per_bucket +0.00081381 +/- 0.00008912 (+9.1 errors), 12000 games, 1359817 rows
+   label a at each vector's own single K: share of the summed e_a^2 - e_b^2 (+3007.94) by row class
+      <=5 men, tables D, game drawn              rows    68272 (  5.02 %), gain share   +41.55 %
+      <=5 men, tables W/L, game drawn            rows    10876 (  0.80 %), gain share   +12.78 %
+      <=5 men, tables S/E, game drawn            rows     4683 (  0.34 %), gain share    +6.52 %
+      <=5 men, tables W/L, result opposite       rows        6 (  0.00 %), gain share    -0.00 %
+      <=5 men, tables S/E, game decisive         rows       39 (  0.00 %), gain share    -0.00 %
+      <=5 men, tables D, game decisive           rows     1471 (  0.11 %), gain share    -0.77 %
+      <=5 men, tables W/L, result matches        rows    11770 (  0.87 %), gain share    -4.11 %
+      >5 men                                     rows  1262700 ( 92.86 %), gain share   +44.04 %
+      H: as recorded                             rows  1273040 ( 93.62 %), gain share   +58.53 %
+      H: drawn game scored decisive              rows    85302 (  6.27 %), gain share   +42.42 %
+      H: decisive game scored drawn              rows      467 (  0.03 %), gain share    +0.02 %
+      H: decisive game reversed                  rows     1008 (  0.07 %), gain share    -0.97 %
+   the blend at K 1.224: target lambda*sigma(K*search) + (1-lambda)*result, mean over the rows; |target - reference| and |target - result| (reference: H's result on H's rows, the tables' on the table rows, the result elsewhere)
+      every other row (1272222 rows)
+         lambda 0.00: mean target 0.5803, |target - reference| 0.0000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5792, |target - reference| 0.0474, |target - result| 0.0474
+         lambda 0.50: mean target 0.5780, |target - reference| 0.0949, |target - result| 0.0949
+         lambda 0.75: mean target 0.5769, |target - reference| 0.1423, |target - result| 0.1423
+         lambda 1.00: mean target 0.5757, |target - reference| 0.1897, |target - result| 0.1897
+      rows of games H scores differently (86777 rows)
+         lambda 0.00: mean target 0.4950, |target - reference| 0.5058, |target - result| 0.0000
+         lambda 0.25: mean target 0.5113, |target - reference| 0.4324, |target - result| 0.0778
+         lambda 0.50: mean target 0.5277, |target - reference| 0.3589, |target - result| 0.1555
+         lambda 0.75: mean target 0.5441, |target - reference| 0.2855, |target - result| 0.2333
+         lambda 1.00: mean target 0.5605, |target - reference| 0.2123, |target - result| 0.3110
+      table W/L rows of drawn games H leaves drawn (818 rows)
+         lambda 0.00: mean target 0.5000, |target - reference| 0.5000, |target - result| 0.0000
+         lambda 0.25: mean target 0.5158, |target - reference| 0.4333, |target - result| 0.0681
+         lambda 0.50: mean target 0.5315, |target - reference| 0.3666, |target - result| 0.1362
+         lambda 0.75: mean target 0.5473, |target - reference| 0.2999, |target - result| 0.2043
+         lambda 1.00: mean target 0.5630, |target - reference| 0.2332, |target - result| 0.2724
+   K of HEAD per bucket against the lambda 0.5 target (deciding nothing): 0.802 1.049 1.218 1.228 1.195 1.176 1.055; one K 1.0853
+
+== fresh: side_prep + guard_prep pooled by game, each set at its own K
+   gain fresh a  own_single_K     +0.00225688 +/- 0.00008505 (+26.5 errors), 24000 games, 2705762 rows
+   gain fresh a  own_K_per_bucket +0.00113184 +/- 0.00006450 (+17.5 errors), 24000 games, 2705762 rows
+   gain fresh b  own_single_K     +0.00147246 +/- 0.00008738 (+16.9 errors), 23118 games, 2535646 rows
+   gain fresh b  own_K_per_bucket +0.00074214 +/- 0.00006942 (+10.7 errors), 23118 games, 2535646 rows
+   gain fresh c  own_single_K     +0.00105722 +/- 0.00008859 (+11.9 errors), 24000 games, 2705762 rows
+   gain fresh c  own_K_per_bucket +0.00053296 +/- 0.00007021 (+7.6 errors), 24000 games, 2705762 rows
+   gain fresh c2 own_single_K     +0.00169865 +/- 0.00009906 (+17.1 errors), 24000 games, 2299897 rows
+   gain fresh c2 own_K_per_bucket +0.00082001 +/- 0.00007820 (+10.5 errors), 24000 games, 2299897 rows
+   gain fresh d  own_single_K     +0.00102558 +/- 0.00008455 (+12.1 errors), 24000 games, 2516557 rows
+   gain fresh d  own_K_per_bucket +0.00070110 +/- 0.00006867 (+10.2 errors), 24000 games, 2516557 rows
+   gain fresh tb own_single_K     +0.00190616 +/- 0.00008267 (+23.1 errors), 24000 games, 2705762 rows (DIAGNOSTIC, NOT A CANDIDATE LABEL)
+   gain fresh tb own_K_per_bucket +0.00089724 +/- 0.00006318 (+14.2 errors), 24000 games, 2705762 rows (DIAGNOSTIC, NOT A CANDIDATE LABEL)

@@ -1,13 +1,13 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
-paused_by:
-author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
+paused_by:  S369
+author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 5 (the labels: the corpus's results against the harness's adjudication and the tablebase, read by measurement) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
 done:
 
 ## Amended 2026-10-08, DEC-258 and DEC-259
@@ -1485,3 +1485,338 @@ the recurring rows' high gain is the rescale or the positions; the trajectory be
 vector kept); a full Hessian's small eigenvalues beyond the mg/eg pairs (the reader reads each pair's cosine, not the
 spectrum); `--lambda`'s effect on the tilt (T2). The uniform-mean piece values are one weighting of several; the slopes
 by phase bucket are the model-free reading.
+
+## Phase 4, 2026-12-01: the paste, stopped at three static_asserts
+
+Written in `../chesso-s126p` at `97d86ff` by an Opus 5.5 subagent on the coordinator's brief. No suite, `gate_extra`,
+self-play, reading or match ran: the pasted tree does not compile. Evidence `adocs/data/S126_paste_headroom.txt`;
+scratch `.tuning/coord/S126/phase4/`. No constant was edited, clipped or re-anchored (DEC-084).
+
+**The paste.** The candidate's digests read as `candidate.txt` records them (`fit.hpp` `418c9103...`, `fit.vector`
+`0f57f9aa...`, `candidate.txt` the one `fit.done` names). `.tuning/apply_fit.py` placed 5 defines, 2 tables, 71 arrays and
+2 scalars; clang-format-22 over `src/eval_tables.hpp` and `src/evaluation.cpp`; `LAZY_EVAL_MARGIN` 275 -> 325 and
+`CorrHistMax`'s top 84 -> 96 (DEC-307 (2)) in `src/search_params.hpp`. `.tuning/verify_fit.py`: 1214 of 1214 identical;
+`S126_refit.py paste-check`: every emitted value the tree's, the frozen groups REF's.
+
+**The stop.** Both builds fail on the same three asserts of `src/evaluation.cpp`, and on nothing else:
+- `stage_one_bound <= 32767`, reading 41756 (the middlegame half; HEAD 24317). Of the 17439 more: the passers' king
+  distances +7770 (210 times the largest own plus enemy weight, `passed_king_own_mg` -41 against 7), `passed_pawn_mg[4]`
+  243 against 38 +6150 (30 times), the pieces' table spread +1320 (the queen's g2 577), placement +1152, the rest +1047;
+  the endgame half 25230.
+- `stage_one_with_mopup <= 32767`, the same 41756 (mop-up at 0).
+- mobility's packed sum with the threats, 52039 (HEAD 6584): 32 times the largest mobility cell, the queen's 25 to 27 at
+  1502 (48064 alone), against 119 at HEAD.
+The screens' `headroom` readers agree with the compiler figure for figure (S125's and S101's); king safety's packed sum
+(24670) and the curve's reach (19374, of 46340) pass. Round 1's vector fails the same two (41926, 48822). Centring the
+mobility rows along their level directions would bring the mobility bound under (32 x 685 + 3975) and raise stage one's
+to 52526, the queen's squares taking the shift (read, deciding nothing). Each assert's own comment and the screens'
+pre-registrations since S101 say a fit past it "is not clipped and not pasted: the coordinator's (DEC-084)".
+
+**Findings beside the stop.**
+1. `adocs/data/S126_refit.sh`'s `fit` stage reads no headroom. S101's, S123's and S125's screens each refused a fit past
+   its assert before a paste; the refit freed all three families at once and no stage read the asserts.
+2. `adocs/data/S126_sprt.sh`'s guard on `src/search_params.hpp` exempts `//` lines and blank lines only, so an edit to a
+   `/* */` comment line inside the X-macro, where every pawn sentence sits ("84 since S083's refit", lines about 254,
+   423, 468, 673, 954, 1044), is refused as a row change, though its header says "outside comments". As written, a paste
+   that restates the pawn sentences cannot be played.
+
+**What a later paste can reuse.** The owner's stops at HEAD (item 1 of the brief): `EXACT_FLOOR` 157 (HEAD's ends 166 and
+156, S122), `MATE_IN_THREE_FLOOR` 11 (12 and 11), `short_line_ceiling` 2, 13, 4, 1, 3, 3, `test_tuner_gradient`'s 1e-6.
+The harness has not moved since 2026-11-12's A/A (`adocs/data/S124_aa_20261112.txt`): kernel 7.2.15 then and now, fastchess
+alpha 1.8.1 20260720-daa3ea2, `noob_3moves.epd` sha256 `2011193b...`, `fastchess.sh` last changed 2026-11-02 and
+`tools/forfeit_report.py` not since; the governor reads `powersave`, unrecorded in that A/A's file, whose 2063 games an hour
+match the `powersave` rate (2110) and not `performance`'s (2277), inferred. So no A/A is owed on today's machine. The open
+DEC-171 fillers at `97d86ff` (`plan.md`'s Open list): S364, S356, S348, S350, S351, S354, S353, S355, S357, S359, S365,
+S366. `S126_sprt.sh` is left unpinned: its candidate, the fit's tuner and the commit it was built at depend on the ruling.
+
+### DEC-380, applied: the paste out, what the engine can hold checked, the SPRT's guard made precise
+
+The coordinator recorded the stop as DEC-380: what the engine can hold is part of the fit; nothing is clipped, the
+packed halves are not widened, the proofs are not rewritten to admit the candidate, and the next candidates come from
+trial fits. Applied here while the trial `lambda_half` held the machine (everything at `nice -n 19`, two threads at most,
+no engine build, no suite):
+
+1. **The paste is out of the tree.** `src/` is `97d86ff`'s byte for byte (`git restore --staged --worktree -- src/`).
+   The three pasted files are kept as evidence in `.tuning/coord/S126/phase4/pasted_src/` with their sha256
+   (`eval_tables.hpp` `69d41600...`, `evaluation.cpp` `de31a52a...`, `search_params.hpp` `04514bb9...`, in its
+   `SHA256SUMS`) and their diff against `97d86ff`, `pasted_src.diff` (`7b5383af...`).
+2. **Finding 1: `adocs/data/S126_refit.sh feasible <candidate>`** and the `fit` stage calls it (DEV_MANUAL.md, "S126's
+   refit, stage by stage"). The eight `static_assert`s whose truth a weight moves are `psqt_fits_packed`
+   (`src/eval_tables.hpp`), and in `src/evaluation.cpp` `stage_one_bound`, `stage_one_with_mopup`, the scale factors'
+   range, the factor's int32 numerator, mobility's packed sum with the threats, king safety's packed sum and the
+   curve's reach; every other `static_assert` in `src/`, `tools/` and `tests/` reads a width or a layout, which a paste
+   does not move. The screens' readers, run as they stand, cover four: S101's (mobility with the threats), S123's and
+   S125's (stage one, S125's the whole of it but S102's outposts and space, zero while frozen) and S122's (king safety
+   and the curve). They miss `psqt_fits_packed`, the factors' range, mop-up's share, the numerator and the outpost and
+   space terms. The cheapest sound check for those, and for all eight, is the compiler's: `src/evaluation.cpp` with
+   the candidate applied to HEAD's `src/`, `-fsyntax-only` in the four configurations the build compiles it in, about a
+   second each. `S126_refit.py bounds` writes all eight out by array; the readers, the reading and the compiler must
+   agree or the check fails as broken. `fit` refuses to start unless the check passes HEAD's constants, and stops a
+   candidate past a proof with `S126-FIT-STOPPED the engine cannot hold the candidate: ...`, no `candidate.txt`, no
+   `fit.done`. Smoked (`adocs/data/S126_phase4_smoke.txt`): HEAD's constants pass (stage one 27929, the eg half, 24317
+   the mg; mobility 7521, 6584 the mg half); tonight's candidate stops on stage one 41756 and mobility 52039; round 1's
+   on 41926 and 48822; four planted compilers each fail the check by name; the slice's fit passes through it to
+   `S126-FIT-DONE`, and with the check planted on tonight's header stops with neither file written.
+3. **Finding 2: `adocs/data/S126_sprt.sh`'s guard on `src/search_params.hpp`** is now `S126_refit.py params-check`:
+   the file read as C++ tokens, the code REF's but LazyEvalMargin's default and CorrHistMax's top, which must equal
+   the tree's `PAWN` (DEC-307 (2)); the comments paired with REF's one for one, a changed one only a block comment of
+   `CHESSO_SEARCH_PARAMS(X)` whose every changed sentence names the pawn. Smoked: the red paste with two pawn
+   sentences restated passes; a value elsewhere changed, a value and a comment changed on one line (added, and
+   joined onto an existing comment's line), a sentence naming no pawn, a top off `PAWN` and a `//` comment outside the
+   macro are each refused. `S126_sprt.sh` itself was not run past its pins: no pasted tree stands to take it there.
+
+### DEC-380's readings, and the guard bound to its candidate
+
+Items 4 to 6 of the coordinator's brief, the same evening, the trial still holding the machine (all at `nice -n 19`,
+two threads at most, no engine build). Nothing here changes a proof, a constant or the corpus.
+
+4. **How the three bounds are formed, and a tighter one** (`adocs/data/S126_paste_proofs.txt`, a lead and not built).
+   Each assert bounds every partial sum of an int32 packed pair, the endgame half high, so a partial past 32767 is
+   wrong or overflows. `stage_one_bound` is `board->psqt` (kept by make_move's hooks) plus the pawn entry and the
+   outside pawn terms, all White's less Black's; mobility is White's knights to queens adding one cell each, then
+   Black's subtracting, the threats a second accumulator added last. The engine's `load_FEN` accepts 15 pawns or 15
+   queens a side and refuses a seventeenth man and a back-rank pawn; python-chess counts 8 pawns and 16 men a side
+   legal, a square distance at most 7 and a lone queen's 27 squares, and does not check promotions (nine queens beside
+   six pawns read valid). Two slacks a sound proof can drop over the boards `load_FEN` accepts: the sign (each side's
+   men add one cell of a half, so N x (highest or 0 - lowest or 0), `pawn_cells_reach()`'s form, in place of 2 x N x
+   the largest magnitude, and for mobility 15 men a side over one half's cells in place of 32 x the largest of either
+   half) and one man a square (the fifteen largest per-square maxima over the five tables in place of 15 x the one
+   largest entry). With both, stage one reads 18913 at HEAD and 31046 at tonight's candidate, mobility 6353 and 26505,
+   all under 32767 (the source proves 27929, 41756, 7521, 52039). A third, a `load_FEN` refusal of a ninth pawn, is a
+   UCI-surface change: 14524 and 22016. The source change each needs is listed there; no line that runs would move.
+5. **The shares and the uniform factor** (`adocs/data/S126_paste_headroom_shares.txt`, `S126_refit.py shares`):
+   every term of the three bounds at HEAD and the candidate, its share and its room alone. From HEAD's magnitudes a
+   uniform growth of **1.173** keeps every bound, set by stage one's endgame half (27929); mobility alone allows
+   4.357, king safety's packed sum 1.333. Stage one's middlegame half went 24317 -> 41756 mostly by
+   `passed_king_own_mg` (7 -> 41, room alone 47), `passed_pawn_mg` (38 -> 243, room 319) and
+   the five piece tables' spread (670 -> 758, room 1233); mobility 7521 -> 52039 by the queen's cells 25 to 27 (119 -> 1502, room 937).
+6. **The guard bound to its candidate** (phase 3's fast check). `S126_refit.sh guard` writes `FIT_OUT/guard`, a trial's
+   with the trial, refuses a `GUARD_OUT` elsewhere and a candidate `feasible` does not pass, reads DEC-379 (1)'s
+   population on all three sets -- rows not on a training position, the fixed set through the same `sample-prep`
+   against the corpus alone -- states it in the reading's header with each set's kept rows, and prints the every-row
+   figures beneath as deciding nothing; `reading.txt` names the candidate by the header's and `candidate.txt`'s
+   sha256. `S126_sprt.sh` reads the pinned fit's own guard, requires the reading to name the pinned candidate, a
+   ruling to name it too and to cite a decision tagged `s126` and `guard`, and compares directories after
+   `realpath`, as `S126_refit.sh` now does for a trial's `FIT_OUT` against `MAIN_FIT` and for `SMOKE`'s directories.
+   The main fit's first reading was first read on its old form for the main fit's candidate; the fast check below
+   removed that branch. Smoked (`adocs/data/S126_phase4_smoke.txt` blocks 5 and 6): the guard on the slice fit to its
+   expected stop with the new header and both populations; a trial without a guard, another candidate's reading, a
+   ruling by an untagged decision and a ruling without the candidate refused; its own ruled reading and its own
+   passing reading past the check (and, before the fast check, the main fit's old reading).
+
+### Phase 4's fast check, fixed
+
+The fast check over the diff `7b37781e...` found the `feasible` stage, the guard's sets, `params-check` and the shares
+sound, and three things to fix, each verified first and fixed in this worktree (`src/` is `97d86ff`'s throughout):
+
+1. **Medium: `S126_sprt.sh` did not hold the code of the two evaluation files to REF.** `paste-check` reads the values
+   of the arrays the candidate emits, so a code edit (a relaxed `static_assert`, a widened pack, any logic) or a
+   constant the tuner does not emit (`piece_placement_reach`, `outpost_reach`, `space_reach`, mop-up's reach, the
+   curve's `most`) passed it, and its docstring said otherwise. `S126_refit.py src-check` now takes REF's `src/` by
+   `git archive` into scratch, applies the pinned candidate there with REF's own `.tuning/apply_fit.py`, and compares
+   the tree's `src/eval_tables.hpp` and `src/evaluation.cpp` with that through the same token reader as
+   `params-check`: code tokens one for one, the comments' words in order, clang-format's layout aside. **A paste
+   differs from that in nothing**: a comment that states a pasted value stays as REF wrote it, a dated record.
+   `S126_sprt.sh` runs it after `paste-check`, before the build; `paste-check`'s docstring says what it reads.
+   Smoked (`adocs/data/S126_phase4_smoke.txt` blocks 7 and 8) on a paste of the lambda_half trial's candidate: the
+   plain and the formatted paste pass, and a comment re-wrapped over two lines passes; a `static_assert`'s limit
+   raised, `piece_placement_reach`'s 15 lowered to 14 and one comment word changed are each refused, alone and
+   through `S126_sprt.sh` (DRY, a `cmake` shim in place of the build), where the plain paste passes every check to
+   the build.
+2. **Low: the legacy branch is deleted.** It read the main fit's first reading for whatever `.tuning/s126/fit` held,
+   bound to a directory and not to a candidate. That reading belongs to `418c9103...` alone, which cannot be built
+   and will not be played (DEC-380 (1)); it stays a file under `.tuning/s126/guard/` and a record here. The main
+   fit's candidate pinned now is refused, its fit having no guard of its own.
+3. **Low: (b) of the tighter-proof lead read the pawn's back-rank cells out.** `board->psqt` passes through a pawn on
+   the eighth rank during a promotion (`make_move_impl` moves the pawn before removing it; the undo puts it back on
+   the promotion square), so those cells belong in the per-square maxima. `tight` now reads them and counts them: 0
+   of 32 nonzero at HEAD and at tonight's candidate (and at the trial), and every figure it prints is unchanged.
+   `adocs/data/S126_paste_proofs.txt` says a proof from this lead must read them or assert them zero.
+
+## Phase 5, 2026-12-01: the labels, read by measurement
+
+Written in `../chesso-s126l` at `97d86ff` by an Opus 5.5 subagent on the coordinator's brief, while trial fits held the
+machine (nice 19, at most two processes). No fit, no `datagen`, no match; no label written into any corpus; nothing written
+under `.tuning/s122/` or `.tuning/s126/`. Instruments: `adocs/data/S126_phase5.py` (`probe`, `games`, `rows`, `read`,
+`compare`) and `adocs/data/S126_phase5_fit.py`, which reuses phase 3's `--rows` files, `S126_phase3.py`'s buckets and
+`S126_refit.py`'s `gain_of`; the Syzygy 3-4-5 tables through python-chess as a measuring tool (the CHESS rule), never a
+label. Every input's sha256 matches the digest its own preparation recorded. Readings: `adocs/data/S126_phase5_games.txt`
+(items 1 to 3) and `adocs/data/S126_phase5_fit.txt` (items 4 and 6); scratch `.tuning/coord/S126/phase5/` (554 MB). Label
+a of the fit reader reproduces phase 3's training, fixed-set and prepared-sample gains to the last digit. No position was
+judged by the agent.
+
+Sets: **pool**, S122's corpus, 150000 games of `7fe9f89` (its root view: every searched ply's position and score but the
+in-check and mate-found ones); **side**, S122's side sample, 12000 games of `7fe9f89`; **guard**, HEAD's guard games, 12000
+of `f7c703f` (bench 4707943). The last two have only a qs view; the method that reads them, run on the fixed set's 12000
+pool games through their qs rows, gives the same harness result as the root view on 11999 of 12000 (`compare`).
+
+### The rules, written before any game was read (the header of `S126_phase5.py`)
+
+**Rule H, the harness's own adjudication on a game's own records.** fastchess `daa3ea2`'s trackers, read from its own source at
+that commit (its match header's resign and draw trackers and its match loop's adjudication): after each move the mover's own score
+updates two counters; resignation, two-sided: |s| >= 400 adds one, else reset (the sign is not read: with one engine on
+both sides, "both agree" is six consecutive plies at |s| >= 400, three by each side), and the last mover loses once the
+counter is 6 and its own score is below zero; draw: reset when the move left the clock at 0, |s| <= 10 adds one, else reset,
+a draw at 16 from fullmove 41. On a datagen game s at ply p is the row's root score turned to the side to move; checks run
+before every later move, at the end ply only when the rules did not end the game there. A ply with no row (in check, mate
+found, a refused leaf) is `hold` (neither adds nor resets; the reading), `low` (resets) or `high` (adds): the bounds.
+**The grid**: the longest sign-agreeing run at T = 200, 300, 400, 600, 1000, 2000 cp, flagged at N = 6, 12, 20, 40 plies.
+**The tables' verdict at the row's own clock**: W/L, won inside the fifty-move rule (`S124_tb_probe.py`'s `law_verdict`,
+c + |dtz| + 1 <= 100); S/E, |wdl| 2 spoiled or at the rounding edge; D drawn. **The end**: lines from the last root row to
+the end ply, read in the playing datagen's order (`s331` for `7fe9f89`'s runs, `s352` for HEAD's).
+
+### Item 1: how the games end, and how many the harness would score differently
+
+**Datagen's own resignation is not rare: it ended at least 40856 of the pool's 99994 decisive games** (a row at or one ply
+before the end, so no mate; 27.2 % of all games) and at most 99578; only 416 are certainly mates (the rest, 58722, end with
+the last plies unrecorded, a mate or the 2000 cp resignation, `MATE|RESIGN`). DEC-371 (8)'s "games adjudicated at 2000 cp,
+uncounted" is now counted. Draws: repetition 20858 (+7663 a perpetual in check the rows cannot verify), insufficient material
+11891, fifty moves 8689, the cap 397, stalemate 232, mixed 242, unresolved 34. Median length 128 plies.
+
+| set | games, drawn | H scores differently: hold [low, high] | rows of the view | draw -> 1-0 / 0-1 | decisive -> draw | reversed |
+|---|---|---|---|---|---|---|
+| pool, root view, `7fe9f89` | 150000, 50006 | **5523, 3.68 %** [5203, 5631] | 1256311 of 18786043, 6.69 % | 3182 / 2175 | 77 | 89 |
+| side, qs view, `7fe9f89` | 12000, 4001 | 432, 3.60 % [404, 446] | 98998 of 1495802 | 253 / 171 | 4 | 4 |
+| guard, qs view, HEAD | 12000, 4066 | 450, 3.75 % [426, 459] | 101468 of 1509601 | 255 / 181 | 3 | 11 |
+
+On the rows a fit reads: the training corpus, **4902 of 137618 games, 225439 of 6290136 rows (3.58 %)**; the fixed set 452
+games, 100687 rows (7.27 %); the guard games' qs rows inside the band 100129 (7.21 %), the side sample's 97360 (7.08 %). So
+**about one drawn game in nine (5357 of 50006, 10.71 %) is a game the harness would have scored won**, by a resignation a
+median 111 plies before the recorded draw; they ended by the fifty-move clock 3827, insufficient material 750, repetition
+438, the cap 176, stalemate 105; their last material KRvK 1582, KQvKR 591, KRBvKR 472, KBNvK 361, KRNvKR 239, KBPvK 209,
+KRvKR 150. The reverse is small: 77 decisive games the draw rule would have stopped, 89 the resignation would have given to
+the other side. The sign-agreeing grid at 400 cp and 6 plies flags 5448 drawn games (H 5357); at 600, 2901; at 1000, 269; at
+2000, none (datagen resigns there); at 400 the flags fall slowly with N (4984 at 12 plies, 4114 at 40): these are long runs,
+not blips.
+
+### Item 2: the tables, as a measuring tool, against the results and against rule H
+
+Rows of five men or fewer: the fixed set 9.02 % of rows, the training rows 4.61 %; no such row holds a castling right. Fixed
+set: tables W/L in a drawn game 19809 rows, S/E in a drawn game 6793 (together the lead's 26602; **74.5 % winnable inside the
+fifty-move rule from the row's own clock**), D in a drawn game 80437, W/L matching 16196, opposite 7. KRvK: 17533 rows, 8836
+of them W/L in drawn games; KQvKR 4309, 2250; KBNvK 3095, 1685. The guard and side sets read the same shares.
+
+**Cross-table, drawn games (pool):** 4023 reached a position the tables call won inside the fifty-move rule; **rule H
+catches 3302 of them (82.1 %**; low 3232, high 3306), and in 3296 of those its winner is the tables' winning side. H also
+flags 2055 drawn games that reach no such position. **From H's event on**, of the 5357 drawn games H scores won: the tables
+call a root row won for H's winner in **3273 (61.1 %)**; **every table row drawn in 1614 (30.1 %)** -- KRBvKR 444, KRNvKR
+228, KRvKR 141, KBPvK 120, KBPvKB 69, KNNvK 63: there the engine held 400 cp for six plies in an ending the tables call a
+draw, and H's label would be the engine's own misjudgment; no table row in 464 (8.7 %, more than five men to the end).
+Side: 304 reached, 250 caught; 249 / 139 / 36. Guard: 314 reached, 263 caught; 260 / 143 / 32. **A rule made of the
+engine's own scores finds four in five of the games the tables find, and one in three of its own finds the tables contradict.**
+
+### Item 3: the engine's conversion, at 100000 nodes a move (counts; the BUGS ruling is the coordinator's)
+
+A game counts once per material at its first root row the tables call won inside the fifty-move rule at that row's clock
+(winner first); not converted = drawn (no game was lost).
+
+| material | pool, `7fe9f89` | side, `7fe9f89` | guard, HEAD |
+|---|---|---|---|
+| KRvK | 4835 games, **1450 drawn (30.0 %)** | 389, 111 (28.5 %) | 379, **104 (27.4 %)** |
+| KQvK | 4166, 5 (0.1 %) | 333, 0 | 332, 0 |
+| KBNvK | 419, 357 (85.2 %) | 32, 28 (87.5 %) | 34, 28 (82.4 %) |
+| KBBvK | 134, 29 (21.6 %) | 6, 2 | 11, 3 |
+| KRBvK / KRNvK | 1477, 99 (6.7 %) / 1250, 75 (6.0 %) | 119, 11 / 87, 2 | 121, 4 / 87, 5 |
+| KQvKR | 1233, 617 (50.0 %) | 64, 50 (78.1 %) | 80, 56 (70.0 %) |
+| KRPvKR | 4961, 1782 (35.9 %) | 273, 135 (49.5 %) | 281, 129 (45.9 %) |
+| any, by the first such row | 35783 (23.9 % of games), 4023 drawn (11.2 %) | 2851, 304 (10.7 %) | 2814, 314 (11.2 %) |
+
+KRvK's failures end by the fifty-move clock (1353 of 1450 in the pool), a mean 99 plies after entry at a clock of 0.1:
+the engine had its 50 moves from a fresh clock and did not mate. HEAD and `7fe9f89` read alike. S124's P0, from zeroed-clock
+starts at HEAD and the same budget, read KRvK 157 of 200 converted (DEC-365): the game records agree. In 2.7 % of all games
+(4023 of 150000) a table win was reached and drawn. The harness never sees these: its 400 cp resignation scores them first.
+
+### Item 4: what the results do to a fit (`S126_phase5_fit.txt`)
+
+Labels, fixed first: (a) as recorded; (b) the games H scores differently left out; (c) H's result on every row of a game;
+(c2) H's result and every row from H's event on left out (L4's population); (d) rows of five men or fewer left out; (tb)
+**diagnostic, not a candidate label**: table rows labelled by the tables' verdict at their own clock. K of HEAD's scores
+(phase 3's margin-325 rows), one K and per phase bucket (0-3 endgame, 8-11 middlegame shown); the candidate's gain over HEAD
+by game, each vector at its own K, and at its own K per bucket (calibration-free). Fresh = guard + side raw rows pooled.
+
+| label | training K (eg / mg) | training gain, one K / per bucket | fixed gain | fresh K guard (eg / mg) | fresh gain, one K / per bucket |
+|---|---|---|---|---|---|
+| a | 1.2266 (0.809 / 1.421) | +0.00161 / +0.00122 | +0.00286 / +0.00147 | 0.988 (0.432 / 1.255) | **+0.00268 / +0.00125** |
+| b | 1.3112 (0.945 / 1.503) | +0.00117 / +0.00101 | +0.00182 / +0.00105 | 1.146 (0.700 / 1.387) | **+0.00159 / +0.00078** (59 % / 62 %) |
+| c | 1.3321 (0.973 / 1.527) | +0.00097 / +0.00089 | +0.00127 / +0.00072 | 1.193 (0.775 / 1.440) | +0.00112 / +0.00053 (42 % / 43 %) |
+| c2 | 1.3072 (0.808 / 1.511) | +0.00143 / +0.00118 | +0.00203 / +0.00108 | 1.152 (0.541 / 1.420) | +0.00184 / +0.00086 (69 % / 69 %) |
+| d | 1.3117 (1.147 / 1.440) | +0.00079 / +0.00089 | +0.00127 / +0.00096 | 1.150 (0.796 / 1.287) | +0.00103 / +0.00070 (38 % / 56 %) |
+| tb, diagnostic | 1.2367 (0.850 / 1.419) | +0.00141 / +0.00108 | +0.00228 / +0.00119 | 1.019 (0.565 / 1.253) | +0.00210 / +0.00096 |
+
+Every gain stays positive by 4 errors or more. **About 40 % of the candidate's gain on fresh games (41 % at one K, 38 % per
+bucket) is on the 3.7 % of games the harness would score differently**; at one K the drawn-games-scored-won rows, 7 % of the
+held-out rows, carry 43 to 50 % of it (training: 3.5 % of rows, 32 %). **The endgame rescale's cause survives in part**: the
+endgame K against the middlegame K is 0.34 on the fresh rows as labelled, 0.50 without H's games, 0.54 under H's results,
+0.62 without the small endings, so a fit on any of these labels would still tilt, less. The rest of the tilt's demand is on
+correct labels: at one K the rows the tables call drawn in drawn games carry 37 % (fixed) to 42 % (guard) of the gain, the
+candidate scoring KRPvKR, KRBvKR, KRNvKR, KBPvKB draws nearer zero; rows of five men or fewer carry 57 % (fixed) to 63 %
+(guard) of it, 52 % on the training rows (the lead's 65 % on the fixed set reads 57 % at each vector's own K here).
+
+### Item 5: the options (DEC-265's form)
+
+**Why a question:** the fit's labels are the recorded results; one in nine drawn games is one the measuring harness scores
+won, and a third of those the tables call drawn. No recorded decision rules which wins; DEC-349 (5) and DEC-350 (9) rule out
+only tablebase relabelling.
+
+1. **L2, recommended: the games rule H scores differently leave every fit and every reading, whole.** Changes 3.58 % of the
+   training rows (4902 games), no label. Tooling: a filter stage in DEC-373's form -- `S126_phase5.py games` over S122's
+   root view gives the ids (5523; minutes), a script under `adocs/data/` writes the filtered corpus as a new file with the
+   counts and the sha256 before and after; S122's files untouched. Risks: it also drops the 1614 games whose draw the tables
+   support, so the fit no longer sees that a sustained 400 cp in KRBvKR or KRNvKR is a draw; it selects on the score
+   trajectory, so K rises (fresh 0.99 to 1.15) and the remaining data says a 400 cp run always ends decisive -- exactly the
+   harness's world. Leaves unmeasured: a fit on it (a trial, about 35 min, phase 3's inference), its play (the SPRT).
+2. **L7, the durable answer: make the engine convert, then regenerate.** KRvK drawn from a won entry 27 to 30 %, KQvKR 50 to
+   78 %, KBNvK 82 to 88 %, at both engines (item 3). Mop-up converts 759 -> 862 of P1's 984 starts and read zero in play
+   under the harness (DEC-365); S129 is the tablebase feasibility. A corpus from an engine that converts has these games
+   decisive under every reading. Cost: a measured search or evaluation change, an SPRT, about 20 h of datagen, about 12.5 GB
+   against **8.0 GB free on `/` tonight**.
+3. **L4: regenerate with datagen adjudicating as the harness.** `--resign-score 400 --resign-plies 6` exist (sign-agreeing,
+   mates counted, every ply searched; the grid's 400/6 flags 5448 drawn games against H's 5357); the move-40 draw rule needs
+   a new option and a test. About 20 h (shorter games, inferred) and the disk above. Its population is (c2): 69 % of the
+   gain kept, the 30 % self-confirmation inherited, and no row past a resignation, so the evaluation is never fitted on a
+   played-out ending.
+4. **L1: rescore by rule H** (c): keeps every row, aligns the label with what the SPRT scores; but 1614 of the 5357 rescored
+   draws become wins the tables contradict, the engine's own misjudgment as the target (`tools/tuner_target.hpp`'s fixed-point
+   hazard). Lowest kept gain, 42 %.
+5. **L3: rows of five men or fewer out** (d): 4.6 % of training rows, no outside data; removes the correct table-drawn rows
+   too (41 % of the training gain), leaves the flagged games' larger-material rows drawn, and leaves the small endings the
+   engine plays unfitted. Endgame K 0.62 of the middlegame's.
+6. **L5, `--lambda`**: on H's rows the target's mean distance to H's result falls 0.50 -> 0.35 at lambda 0.5 (0.19 at 1),
+   while every undisputed row moves 0.095 off its result; it treats the 1614 contradicted games alike. A global blend, not a
+   remedy for these rows; T2 is its trial.
+7. **L6, the tables' verdicts as labels: not proposed.** It would relabel 34616 training rows (0.55 %) and covers only
+   positions of five men or fewer. It meets DEC-016 ("Tables are never copied ... No NNUE training data derived from another
+   engine's evaluation or search, ever"), DEC-104 ("its own NNUE ... trained by this project on its own data"; "Nothing is
+   copy-pasted from another open-source project"), AGENTS.md COPYING ("no NNUE training data derived from another engine's
+   evaluation or search"), and DEC-349 (5) / DEC-350 (9) ("No fit replaces a label by a tablebase's"; "an owner question").
+   The owner's, if anyone's.
+
+**The rule, for L2, written before it is applied to anything.** For each game, from its rows (the root view where it exists,
+else the qs view): s_p the root search score at ply p, White relative; rule H exactly as above (400 cp, six consecutive
+plies two-sided by |s|, the last mover with a negative own score resigns; the draw from fullmove 41 after 16 plies at
+|s| <= 10, reset at clock 0; a ply with no row neither adds nor resets). **A game leaves when H's result differs from its
+recorded result; every row of it leaves, before and after H's event; no row of a kept game is touched.** The fixed set is
+not touched as a file (DEC-373 (3)); its held-out readings are taken with the same games left out at read time (452 games,
+100687 rows); whether early stopping reads a filtered copy is the coordinator's (it currently rewards the disputed rows).
+**A guard on fresh games under L2**: DEC-379 (1)'s population (rows not on a training position) in every set, less each
+set's games rule H scores differently (the guard and side games from their own qs rows), the recorded results of the rest,
+each vector at its own K and its own K per phase bucket, condition 2's form. Today's candidate reads there, on the two
+prepared samples pooled, +0.00074214 +/- 0.00006942 per bucket (10.7 errors), against the fixed set's +0.00104526 under the
+same rule (every fixed-set row is off the training positions, phase 3's question 1).
+
+### Item 6: the selection reading
+
+Phase 3's rule (i) reads the prepared side sample with each vector at its own K per phase bucket. For the as-fitted candidate
+against HEAD it reads +0.00122073; **without the 432 games rule H scores differently, +0.00086066 (70 %)**: 30 % of today's
+reading pays for predicting the engine's own conversion failures. **Proposed: the same rows and calibration, less the games
+rule H scores differently, results as recorded** (label b); (c2) printed beside, deciding nothing. On the prepared guard
+games: +0.00104386 -> +0.00062458. A trial whose advantage over another lives on those games is then not rewarded for it.
+
+### Not established
+
+Why HEAD's evaluation holds 400 cp for six plies in endings the tables call drawn (KRBvKR, KRNvKR): a reading of the score's
+terms, not done. The in-check plies' scores (no row): bounded by the low and high policies, 5203 to 5631 games. The
+`MATE|RESIGN` split (58722 decisive games end on plies the records do not show). What the harness would have scored in games
+whose disputed stretch has more than five men (464 of H's draws reach no table row). The recurrence lead ("rook against a
+bare king, 18 % of recurring rows") was not re-derived. Anything in play: L2's fit and its SPRT are unmeasured. DEV_MANUAL.md
+and MANUAL.md read: no command, option or output moves with this phase.

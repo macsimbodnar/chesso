@@ -6094,7 +6094,8 @@ output it finds. The header is the pre-registration.
 | `ksr2` | `adocs/data/S126_ks_r2.cpp` built against `BUILD`'s trace library: the linear five's R^2 on the curve's columns | `BUILD` |
 | `precheck` | the four readings held to their inputs as `fit` holds them, and nothing else; strict even under `SMOKE=1` | the four above, `TUNE_BUILD` |
 | `fit` | the refit, its margin's fixed point and its readings | all four above, `TUNE_BUILD` |
-| `guard` | DEC-371 (1)'s side reading on the guard games, S122's side sample beside it | `sample`, `fit` |
+| `guard` | DEC-371 (1)'s side reading on the guard games, S122's side sample beside it, into `FIT_OUT/guard` | `sample`, `fit` |
+| `feasible <candidate>` | DEC-380: whether the engine can be built with a candidate, every weight-reading `static_assert` checked without building the engine; `fit` runs it before `candidate.txt` | a C++ compiler (`FEASIBLE_CXX`, default `c++`) |
 
 **The engine every stage reads is HEAD's, checked, never built.** `sample` takes
 the datagen of a Release build; the others `BUILD` (default `build/`, Release)
@@ -6177,7 +6178,11 @@ and candidate. At the decided round
 columns moved by 1 or more against the start and the five piece values; a free
 group zeroed, or the clamp share past 1.0 % (`S122_screen.py clamp`), is
 `STOPPED`; the fixed set's gain at the rounded vector is read by game
-(`margin_census --games`, `S126_refit.py gain`). `candidate.txt` names the
+(`margin_census --games`, `S126_refit.py gain`). Then `feasible`'s check
+(below) on the decided header, into `FIT_OUT/feasible.txt`: a candidate past
+one of the engine's overflow proofs is `S126-FIT-STOPPED the engine cannot hold
+the candidate: <bound> <value> over <limit>; ...` (DEC-380); the stage also
+refuses to start unless the check passes HEAD's own constants. `candidate.txt` names the
 header, vector, margin, K, rounds and gain, and `fit.done` follows it; both are
 written only once every stop and failure check has passed. `FIT_EPOCHS`, `ESCALATE_EPOCHS` and
 `FIT_THREADS` other than 20000, 80000 and 12 are refused without `SMOKE=1`.
@@ -6202,9 +6207,46 @@ candidate by `adocs/data/S126_phase3_rows.cpp` (`--a` the candidate's vector, `-
 the trial's) and `adocs/data/S126_phase3.py scale` on S122's side sample, the rule
 in the step file's "Phase 3".
 
-**The guard reading** splits the guard games at |column 3| < 1000 as S122's side
-sample was split, runs `S122_screen.py sample-prep` against the corpus and the
-fixed set's three views, fits K on each sample at HEAD's constants at the
+**What the engine can hold** (DEC-380, S126's phase 4): `adocs/data/S126_refit.sh
+feasible <candidate>`, the candidate a fit's or a trial's directory (the header its
+`candidate.txt` names, held to its sha256), a decided fit's directory (its
+`fit.hpp`) or a header. It builds nothing and takes about ten seconds on one
+thread. It prints the screens' readers as they stand -- `adocs/data/S101_screen.py
+headroom` (mobility's packed sum with the threats), `S123_screen.py headroom` and
+`S125_screen.py headroom` (stage one with S123's, then S123's and S125's,
+families) and `S122_screen.py headroom` (king safety's packed sum and the curve's
+x) -- then `adocs/data/S126_refit.py bounds --terms`, every weight-reading
+`static_assert` with its bound's arithmetic by array, and then asks the compiler:
+HEAD's `src/` (`git archive`) in a scratch directory, the candidate applied by
+`.tuning/apply_fit.py`, `src/evaluation.cpp` (which includes
+`src/eval_tables.hpp`) compiled `-fsyntax-only -Wall -Wextra -Werror` plain,
+with `CHESSO_TUNE`, with `CHESSO_TRACE` and with both, about a second each. The
+compiler decides; the readers cover four of the eight asserts and miss
+`psqt_fits_packed`, the scale factors' range, mop-up's share of
+`stage_one_with_mopup`, the factor's int32 numerator and S102's outposts and
+space in stage one, which `bounds` and the compile carry. All three must agree --
+`bounds`' failing set the compiler's, its value the compiler's reduced comparison
+where one is printed, S101's refusal with mobility's, S125's with stage one's,
+S122's with king safety's or the curve's -- or the stage is `FAILED` as broken,
+as it is on a compile error that is no `static_assert`. It ends `S126-FEASIBLE-DONE
+pass` or `S126-FEASIBLE-STOPPED <bound> <value> over <limit>; ...`, writes nothing
+but `FEASIBLE_OUT` when given (never over a file), and `FEASIBLE_CXX` names the
+compiler. `bounds` holds the constants written inside the source's functions to
+their text and refuses when the source's arithmetic has moved.
+
+**The guard reading** lives with the fit or trial it reads, `FIT_OUT/guard`
+(`FIT_OUT=<a trial's directory> adocs/data/S126_refit.sh guard` for a trial;
+a `GUARD_OUT` set anywhere else is refused), and refuses a candidate `feasible`
+does not pass. It splits the guard games at |column 3| < 1000 as S122's side
+sample was split and reads every set on **DEC-379 (1)'s population, fixed before
+any of it is read**: rows not on a training position, each set -- the guard
+games, S122's side sample and the fixed set -- through `S122_screen.py
+sample-prep` against the training corpus alone, the rows it keeps counted in the
+reading's header. (The first reading prepared the samples against the corpus and
+the fixed set's views and read the fixed set whole: phase 3 found that gap.) The
+every-row figures of the three sets are read too and printed beneath, deciding
+nothing. `reading.txt` opens with the candidate it read, `candidate <header>,
+sha256 <sha>` and `candidate.txt <path>, sha256 <sha>`. It fits K on each set at HEAD's constants at the
 candidate's margin (a zero-epoch tuner run with the tuner's own split, S122's
 side reading's form), reads both vectors' losses by game, and applies DEC-371
 (1)'s two conditions with `S126_refit.py guard-read`; S122's side sample is read
@@ -6230,8 +6272,12 @@ fastchess.sh's working-tree mode, `{0, 5}` nElo at 8+0.08, Hash 16, cap 20950
 rounds; `adocs/data/S126_sprt.sh estimate` is DEC-368's 1000-round estimate at
 32+0.32, Hash 64, booked for H0 or no verdict. Both refuse to start while the
 coordinator's bracketed pins are unfilled, refuse a tree whose `src/` differs
-from HEAD's in more than `src/eval_tables.hpp`, `src/evaluation.cpp` and the
-LazyEvalMargin and CorrHistMax rows of `src/search_params.hpp`, and run
+from HEAD's in more than `src/eval_tables.hpp`, `src/evaluation.cpp` and
+`src/search_params.hpp`, hold that last to `S126_refit.py params-check` -- read as
+C++ tokens, its code HEAD's but LazyEvalMargin's default and CorrHistMax's top,
+which must equal the tree's `PAWN` (DEC-307 (2)), and its comments paired with
+HEAD's one for one, a changed one only a block comment of
+`CHESSO_SEARCH_PARAMS(X)` whose every changed sentence names the pawn -- and run
 `S126_refit.py paste-check`, which holds every value the candidate header emits
 to the tree and every frozen group to HEAD's, and refuse a tree whose
 `LazyEvalMargin` row is not the margin the candidate header's `// margin` line
@@ -6241,7 +6287,21 @@ the one its `fit.done` records -- and its guard passed: the fit's sibling
 `guard/reading.txt` says `guard: pass`, or the coordinator's ruling file
 `guard/ruling.txt` rules on that reading as it is, its first line
 `S126-GUARD-RULED DEC-<nnn>` (a decision `adocs/decisions.md` holds) and a line
-`reading <sha256 of guard/reading.txt>`. `DRY=1` runs every check and
+`reading <sha256 of guard/reading.txt>`. Since S126's phase 4 the guard is the
+pinned fit's or trial's own, `<FIT>/guard`, its reading must name the pinned
+candidate (the header's sha256 and `candidate.txt`'s), and a ruling must also
+carry `candidate <the pinned sha256>` and name a decision whose Tags hold both
+`s126` and `guard`. No reading from before that binding is read: the main fit's
+first one, at `s126/guard` beside it, belongs to a candidate that cannot be built
+(DEC-380) and stays a file. `src/eval_tables.hpp` and `src/evaluation.cpp` are
+held whole by `S126_refit.py src-check`: HEAD's `src/` by `git archive` into
+scratch, the pinned candidate applied there by HEAD's own `.tuning/apply_fit.py`,
+and the tree's two files compared with that token for token and word for word in
+the comments, clang-format's layout aside -- so a code edit, a relaxed assert or a
+constant the tuner does not emit (`piece_placement_reach`, `outpost_reach`,
+`space_reach`, mop-up's reach, the curve's `most`) is refused, which
+`paste-check`, reading values, does not do. A paste differs from that in nothing;
+a comment that states a pasted value stays as HEAD wrote it. `DRY=1` runs every check and
 prints `DRY-RUN-WOULD-EXEC` in place of the exec.
 
 ### Deduplicate a corpus by position

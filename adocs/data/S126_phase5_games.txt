@@ -1,0 +1,548 @@
+S126 phase 5, 2026-12-01: items 1 to 3, the corpus's results against the harness's adjudication on the engine's own
+scores (rule H) and against the Syzygy 3-4-5 tables (a measuring tool, never a label). adocs/data/S126_phase5.py,
+python-chess 1.11.2 (~/.venv/chess), tables ~/syzygy (290 files), worktree ../chesso-s126l at 97d86ff, nice 19, at most
+two processes; scratch .tuning/coord/S126/phase5/. Nothing written under .tuning/s122/ or .tuning/s126/; no position judged
+by the agent. Sets: pool = S122's corpus, 150000 games of 7fe9f89 (root view); side = S122's side sample, 12000 games of
+7fe9f89 (qs view); guard = HEAD's guard games, 12000 games of f7c703f, bench 4707943 (qs view).
+
+== inputs (sha256; each matches the digest its own preparation recorded where one was recorded)
+30155ec692a65ff19baf1cc07fa14271104c3733875289b8445ba0735bb9c895  .tuning/coord/S126/phase3/train.rows
+67cf97f8c8b39c456714c11d920ceccce2131a32c48f779383d80891efb04469  .tuning/coord/S126/phase3/fixed.rows
+8047ac5a05aa987151cff795afd7cc9cf1a30efe3c3c6a8ddd941cf8f6bb9123  .tuning/coord/S126/phase3/guard_raw.rows
+26af8b15c1b97f58e8944a7f0123aaafd8e06408073b58980141b3612cc59b67  .tuning/coord/S126/phase3/side_raw.rows
+90bb4d445d7ac82d342af96d5f33d6df6b746dea1fda100aa617559296cc8a03  .tuning/s126/pre/k/k.vector
+0f57f9aa517d27f32ad084dcaad6e682a3da875f0ee68f6c041120272dfcd4a0  .tuning/s126/fit/r2_m325/e20000/fit.vector
+53470ee1fb21c471048e035d6d500872d16e825df50de1cadfd19d5f8443d985  .tuning/s122/corpus/games.tsv
+32d6254c635fb71abde7955a43b859d6c325140731dd531f63d8b24f2cd1a0de  .tuning/s122/sample/games.tsv
+bdd3011c9cb60c7c02fd3406df672586349227fd4b683d8000255e11bd17696b  .tuning/s126/sample/games.tsv
+e5189391e061e975c85a92ef3dd6ec2e7efdaa415395bfeae521582e72e15934  .tuning/s126/guard/guard/qs_inside.tsv
+5c0944ba6c6d979b14dba54d36608979604257e33297733710edb8450f2f43ce  .tuning/s122/sample/qs_inside.tsv
+1896092a2c489d2fcbf0b422ecb44f548fb491c02a851513aad5436ab312cecd  .tuning/s122/sample/pool.tsv
+e48834a9adfe40272c3238d141218540112269d9986d6bb044d87235d6c78bfc  .tuning/s126/sample/pool.tsv
+14b9f494f75e894144e12e924a659b40ed0a8e64a2b1e896830c1a86764701dc  .tuning/coord/S126/phase5/tb_cache.tsv
+a0a36b5fae98c05f71ee6cf9d60b038ffffb8459ab259f844dbe716aba35e8f2  .tuning/s122/corpus/pool.tsv.root
+cdc26aeceeb2a27e0adeaa8ca082e598e27301ae8ea8b60c016629a94f9079fc  .tuning/s122/corpus/pool.tsv.qs
+fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e  .tuning/s126/corpus/corpus.tsv
+faef5cd415abfb999c77f9754d0d1fbcd81fa572d04680b2b73e1bb9508936eb  .tuning/s122/prepared/pool.tsv.qs.validation
+
+== commands, from .tuning/coord/S126/phase5 (PY=~/.venv/chess/bin/python, S=adocs/data/S126_phase5.py, T=.tuning)
+PY S probe --out tb_cache.tsv --workers 2 T/s122/corpus/pool.tsv.root T/s126/corpus/corpus.tsv T/s122/prepared/pool.tsv.qs.validation T/s122/sample/pool.tsv T/s126/sample/pool.tsv
+PY S games --view root --data T/s122/corpus/pool.tsv.root --games T/s122/corpus/games.tsv --order s331 --cache tb_cache.tsv --out pool.games
+PY S games --view qs --data T/s122/sample/pool.tsv --games T/s122/sample/games.tsv --order s331 --cache tb_cache.tsv --out side.games
+PY S games --view qs --data T/s126/sample/pool.tsv --games T/s126/sample/games.tsv --order s352 --cache tb_cache.tsv --out guard.games
+PY S rows --data T/s126/corpus/corpus.tsv --cache tb_cache.tsv --out train.classes   (and fixed: T/s122/prepared/pool.tsv.qs.validation,
+   guard: T/s126/guard/guard/qs_inside.tsv, side: T/s122/sample/qs_inside.tsv)
+the method check: the fixed set's 12000 games' rows cut from T/s122/corpus/pool.tsv.qs by game id (awk), their games.tsv lines
+   likewise, PY S games --view qs ... --order s331 --out fixed_qs.games; PY S compare --root pool.games --qs fixed_qs.games
+PY S read --set pool=pool.games --set side=side.games --set guard=guard.games
+PY S read --rows train=T/s126/corpus/corpus.tsv:train.classes --rows fixed=T/s122/prepared/pool.tsv.qs.validation:fixed.classes \
+   --rows guard=T/s126/guard/guard/qs_inside.tsv:guard.classes --rows side=T/s122/sample/qs_inside.tsv:side.classes
+
+== outputs (sha256, scratch)
+dc50299bdbe3a71778f7922028c11f0226be86e341fb725083b50e4a2fbc09b7  pool.games
+449c56568867a6be8dca8f8d472a5d09cbe3635524f9e1c3b1f62a8d044d5516  side.games
+23f36f0b4ad4d97d9d2eaa62b6fd574aa811e4c4390b64f40bd356a643867d33  guard.games
+437346aefee2a20d09bd1d7572e34301e91a8fdc7528574a564e83eaf0a97431  fixed_qs.games
+7337be273fd80f91618b651a18e924c68e7f76c245f2c37c35be93d0472c7a3e  train.classes
+b3c61313eaeec1cc46791efcd88b672f61cf8c46b516382771ba94f66e8a5acb  fixed.classes
+781c1307e3d757a83223800e257c219f18ab9320ec87e77d328a55163d3abea2  guard.classes
+164b6cfa8efd06d9d03e99f1c780125fdc04258c86edfc1dff5cb2821e56acc0  side.classes
+
+== probe
+probe: /home/max/ws/chesso/.tuning/s122/corpus/pool.tsv.root: 18786043 rows, 1337007 distinct table positions so far
+probe: /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv: 6290136 rows, 1348141 distinct table positions so far
+probe: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation: 1384182 rows, 1351057 distinct table positions so far
+probe: /home/max/ws/chesso/.tuning/s122/sample/pool.tsv: 1495802 rows, 1444752 distinct table positions so far
+probe: /home/max/ws/chesso/.tuning/s126/sample/pool.tsv: 1509601 rows, 1541680 distinct table positions so far
+probe: 1541680 positions written to tb_cache.tsv
+PROBE-DONE
+   wdl for the side to move over the 1541680 positions: 0 849914, 2 369230, -2 321938, 1 266, -1 332; no position unanswered
+
+== the method check: the qs method (side, guard) against the root method (pool) on the fixed set's 12000 games
+compare: 12000 games of fixed_qs.games against pool.games
+   H's event, high              same   11965, different    35
+   H's event, hold              same   11993, different     7
+   H's event, low               same   11992, different     8
+   H's ply, hold                same   11977, different    23
+   H's result, high             same   11999, different     1
+   H's result, hold             same   11999, different     1
+   H's result, low              same   11999, different     1
+   a table win reached          same   11938, different    62
+   end class                    same   11294, different   706
+
+
+== pool: 150000 games; White won 63093, drawn 50006, Black won 36901
+-- the end, by class and result (THE END in the header)
+   MATE|RESIGN                  1-0   36112  draw       0  0-1   22610
+   RESIGN                       1-0   26708  draw       0  0-1   14148
+   REPETITION                   1-0       0  draw   20858  0-1       0
+   MATERIAL                     1-0       0  draw   11891  0-1       0
+   FIFTY                        1-0       0  draw    8689  0-1       0
+   REPETITION?                  1-0       0  draw    7663  0-1       0
+   MATE                         1-0     273  draw       0  0-1     143
+   CAP                          1-0       0  draw     397  0-1       0
+   STALEMATE                    1-0       0  draw     232  0-1       0
+   MATERIAL|REPETITION          1-0       0  draw     136  0-1       0
+   FIFTY|MATERIAL               1-0       0  draw      46  0-1       0
+   UNRESOLVED                   1-0       0  draw      34  0-1       0
+   REPETITION|STALEMATE         1-0       0  draw      31  0-1       0
+   MATERIAL|STALEMATE           1-0       0  draw      23  0-1       0
+   FIFTY|STALEMATE              1-0       0  draw       6  0-1       0
+   length in plies: median 128, p10 79, p90 220
+   men at the last root row (7 = 7 or more): 2: 0 decisive / 0 drawn, 3: 7643 decisive / 6305 drawn, 4: 12096 decisive / 11117 drawn, 5: 12021 decisive / 4524 drawn, 6: 13971 decisive / 3244 drawn, 7: 54263 decisive / 24816 drawn
+-- rule H (the harness's adjudication on the game's own scores), recorded -> H, per policy
+   hold : scored differently 5523 games (  3.68 %), 1256311 rows of the view; draw->1-0 3182, draw->0-1 2175, 1-0->draw 43, 0-1->draw 34, 1-0->0-1 19, 0-1->1-0 70
+   low  : scored differently 5203 games (  3.47 %), 1197703 rows of the view; draw->1-0 3009, draw->0-1 2051, 1-0->draw 35, 0-1->draw 31, 1-0->0-1 16, 0-1->1-0 61
+   high : scored differently 5631 games (  3.75 %), 1275408 rows of the view; draw->1-0 3225, draw->0-1 2212, 1-0->draw 58, 0-1->draw 45, 1-0->0-1 19, 0-1->1-0 72
+   drawn games H (hold) scores decisive: 5357 of 50006 ( 10.71 %); by end class: FIFTY 3827, MATERIAL 750, REPETITION 256, REPETITION? 182, CAP 176, STALEMATE 105, REPETITION|STALEMATE 19, MATERIAL|REPETITION 18, FIFTY|MATERIAL 15, UNRESOLVED 3, FIFTY|STALEMATE 3, MATERIAL|STALEMATE 3
+   plies from H's resignation to the recorded draw: median 111, p10 73, p90 194
+   their material at the last root row: KRvK 1582, KQvKR 591, KRBvKR 472, KBNvK 361, KRNvKR 239, KBPvK 209, KRvKR 150, KQvKN 107, KRBvK 104, KRBvKB 72, KNNvK 71, KBPvKB 69, KRNvK 66, KRvKB 56, KRNvKB 55
+   decisive games H (hold) scores a draw: 77 of 99994 (  0.08 %); reversed: 89
+-- the grid: drawn games with a run of N plies at >= T for one side (hold); decisive games by direction
+   T \ N         drawn  win dir loss dir |    drawn  win dir loss dir |    drawn  win dir loss dir |    drawn  win dir loss dir |  N = 6, 12, 20, 40
+     200         17063    99126     1616 |    15026    98004     1064 |    13135    95594      630 |    10719    79561      167 |
+     300          9143    98724      397 |     8327    96957      262 |     7703    92933      161 |     6906    64953       40 |
+     400          5448    98204       93 |     4984    95623       52 |     4585    88891       24 |     4114    47326        6 |
+     600          2901    96743        6 |     2848    90987        5 |     2812    73343        1 |     2765    17921        0 |
+    1000           269    85776        0 |      242    63774        0 |      223    26002        0 |      202     1449        0 |
+    2000             0    11235        0 |        0        1        0 |        0        0        0 |        0        0        0 |
+-- the tables on the game's own positions (root rows, or qs rows at distance 0)
+   games with a table row 53706; drawn games reaching a position the tables call won inside the fifty-move rule at its clock (W or L): 4023 of 50006
+   cross-table, drawn games:            H scores decisive   H leaves drawn
+     reached a table win (W or L)               3302              721
+     reached none                               2055            43928
+   of the 3302 in both, H's winner is a side the tables call winning at some row: 3296
+   (low: H catches 3232 of the 4023)
+   (high: H catches 3306 of the 4023)
+   the drawn games H scores decisive, by the tables' word on their root rows at or after H's event:
+     a table win for H's winner (inside the fifty-move rule at its clock)       3273  last material: KRvK 1479, KQvKR 590, KBNvK 354, KQvKN 102, KRBvK 98, KBPvK 89, KRBvKB 72, KRNvK 62
+     table rows, every one drawn (D, S or E): the tables contradict H           1614  last material: KRBvKR 444, KRNvKR 228, KRvKR 141, KBPvK 120, KRvK 101, KBPvKB 69, KNNvK 63, KBNvKN 47
+     no table row (more than five men to the end)                                464  last material: KBPPvKBP 21, KRPPvKR 16, KRBNvKR 14, KBPvKBP 10, KBPPvKBPP 10, KRPPPvKR 9, KRBvKBP 9, KRNNvKR 8
+     a table win for H's loser only                                                6  last material: KRvK 2, KQvK 1, KQvKN 1, KBNvK 1, KQvKR 1
+-- item 3: games whose root rows reach a table win inside the fifty-move rule, by the first such row's material (winner first), and their results
+   all: 35783 games, won 31760, drawn 4023, lost 0 (not converted  11.24 %)
+   KRPvKR       4957 games: won   3175, drawn  1782, lost    0, not converted  35.95 %; won by [MATE 5, MATE|RESIGN 3170]; drawn by [CAP 21, FIFTY 1228, FIFTY|MATERIAL 3, FIFTY|STALEMATE 2, MATERIAL 412, MATERIAL|REPETITION 7, REPETITION 94, REPETITION? 14, STALEMATE 1]
+   KRPPvK       2038 games: won   2038, drawn     0, lost    0, not converted   0.00 %; won by [MATE 5, MATE|RESIGN 1272, RESIGN 761]; drawn by []
+   KRPvKP       1964 games: won   1899, drawn    65, lost    0, not converted   3.31 %; won by [MATE 11, MATE|RESIGN 1888]; drawn by [CAP 1, FIFTY 58, MATERIAL 5, REPETITION 1]
+   KRBPvK       1247 games: won   1243, drawn     4, lost    0, not converted   0.32 %; won by [MATE 4, MATE|RESIGN 536, RESIGN 703]; drawn by [FIFTY 4]
+   KPPvKP       1198 games: won   1175, drawn    23, lost    0, not converted   1.92 %; won by [MATE 5, MATE|RESIGN 784, RESIGN 386]; drawn by [FIFTY 2, MATERIAL 14, MATERIAL|STALEMATE 1, REPETITION 4, REPETITION? 2]
+   KRPvKB       1059 games: won    954, drawn   105, lost    0, not converted   9.92 %; won by [MATE 6, MATE|RESIGN 948]; drawn by [CAP 3, FIFTY 93, FIFTY|MATERIAL 2, MATERIAL 6, REPETITION 1]
+   KBPPvK       1006 games: won   1005, drawn     1, lost    0, not converted   0.10 %; won by [MATE|RESIGN 401, RESIGN 604]; drawn by [CAP 1]
+   KQPvKP        933 games: won    932, drawn     1, lost    0, not converted   0.11 %; won by [MATE|RESIGN 459, RESIGN 473]; drawn by [REPETITION? 1]
+   KQPPvK        927 games: won    927, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 119, RESIGN 808]; drawn by []
+   KBPvKP        875 games: won    844, drawn    31, lost    0, not converted   3.54 %; won by [MATE 4, MATE|RESIGN 840]; drawn by [CAP 7, FIFTY 10, MATERIAL 9, STALEMATE 5]
+   KRPvKN        861 games: won    793, drawn    68, lost    0, not converted   7.90 %; won by [MATE 7, MATE|RESIGN 786]; drawn by [FIFTY 60, FIFTY|MATERIAL 1, MATERIAL 7]
+   KNPPvK        822 games: won    822, drawn     0, lost    0, not converted   0.00 %; won by [MATE 1, MATE|RESIGN 355, RESIGN 466]; drawn by []
+   KRBvKR        754 games: won    650, drawn   104, lost    0, not converted  13.79 %; won by [MATE 1, MATE|RESIGN 649]; drawn by [CAP 5, FIFTY 91, MATERIAL 6, REPETITION 1, REPETITION? 1]
+   KRNPvK        751 games: won    749, drawn     2, lost    0, not converted   0.27 %; won by [MATE 2, MATE|RESIGN 310, RESIGN 437]; drawn by [FIFTY 2]
+   KPPPvK        663 games: won    663, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 152, RESIGN 511]; drawn by []
+   KQPvKR        631 games: won    623, drawn     8, lost    0, not converted   1.27 %; won by [MATE|RESIGN 420, RESIGN 203]; drawn by [FIFTY 7, MATERIAL 1]
+   KRNvKR        620 games: won    574, drawn    46, lost    0, not converted   7.42 %; won by [MATE|RESIGN 574]; drawn by [FIFTY 44, MATERIAL 1, REPETITION? 1]
+   KPPvKR        589 games: won    525, drawn    64, lost    0, not converted  10.87 %; won by [MATE|RESIGN 389, RESIGN 136]; drawn by [FIFTY 50, FIFTY|MATERIAL 1, MATERIAL 9, MATERIAL|REPETITION 2, REPETITION 2]
+   KRRvKR        517 games: won    415, drawn   102, lost    0, not converted  19.73 %; won by [MATE|RESIGN 415]; drawn by [CAP 2, FIFTY 92, FIFTY|MATERIAL 1, MATERIAL 6, REPETITION 1]
+   KNPvKP        493 games: won    482, drawn    11, lost    0, not converted   2.23 %; won by [MATE|RESIGN 482]; drawn by [FIFTY 3, FIFTY|MATERIAL 1, FIFTY|STALEMATE 1, MATERIAL 4, MATERIAL|REPETITION 1, REPETITION 1]
+   KRBvKP        450 games: won    429, drawn    21, lost    0, not converted   4.67 %; won by [MATE|RESIGN 429]; drawn by [FIFTY 21]
+   KBNPvK        427 games: won    400, drawn    27, lost    0, not converted   6.32 %; won by [MATE|RESIGN 336, RESIGN 64]; drawn by [FIFTY 23, FIFTY|MATERIAL 1, MATERIAL 2, STALEMATE 1]
+   KQBPvK        393 games: won    393, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 72, RESIGN 321]; drawn by []
+   KBPvKB        372 games: won    358, drawn    14, lost    0, not converted   3.76 %; won by [MATE 3, MATE|RESIGN 355]; drawn by [CAP 2, FIFTY 5, MATERIAL 4, REPETITION 2, STALEMATE 1]
+   KPPvKN        367 games: won    343, drawn    24, lost    0, not converted   6.54 %; won by [MATE|RESIGN 223, RESIGN 120]; drawn by [FIFTY 16, MATERIAL 7, STALEMATE 1]
+   KQvK           10 games: won     10, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 10]; drawn by []
+   KRvK            6 games: won      5, drawn     1, lost    0, not converted  16.67 %; won by [MATE|RESIGN 5]; drawn by [FIFTY 1]
+   KBBvK          20 games: won     15, drawn     5, lost    0, not converted  25.00 %; won by [MATE|RESIGN 15]; drawn by [FIFTY 5]
+   KBNvK          46 games: won      5, drawn    41, lost    0, not converted  89.13 %; won by [MATE|RESIGN 5]; drawn by [FIFTY 37, MATERIAL 3, STALEMATE 1]
+   KQRvK          65 games: won     65, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 65]; drawn by []
+   KRRvK          29 games: won     29, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 29]; drawn by []
+   KQBvK          42 games: won     42, drawn     0, lost    0, not converted   0.00 %; won by [MATE 1, MATE|RESIGN 41]; drawn by []
+   KQNvK          28 games: won     28, drawn     0, lost    0, not converted   0.00 %; won by [MATE 1, MATE|RESIGN 27]; drawn by []
+   KRBvK         186 games: won    171, drawn    15, lost    0, not converted   8.06 %; won by [MATE 1, MATE|RESIGN 170]; drawn by [FIFTY 15]
+   KRNvK         207 games: won    192, drawn    15, lost    0, not converted   7.25 %; won by [MATE|RESIGN 192]; drawn by [CAP 1, FIFTY 12, STALEMATE 2]
+   KQvKR          19 games: won     11, drawn     8, lost    0, not converted  42.11 %; won by [MATE|RESIGN 11]; drawn by [FIFTY 6, MATERIAL 2]
+-- item 3, by every material a game's root rows stand on while the tables call them won inside the fifty-move rule at the row's clock (winner first; a game counts once a material), and the game's result
+   KRPvKR       4961 games: won   3179, drawn  1782, lost    0, not converted  35.92 %; mean clock at entry 2.0, plies from entry to the end when not won: mean 122; not won by [CAP 21, FIFTY 1228, FIFTY|MATERIAL 3, FIFTY|STALEMATE 2, MATERIAL 412, MATERIAL|REPETITION 7, REPETITION 94, REPETITION? 14, STALEMATE 1]
+   KRvK         4835 games: won   3385, drawn  1450, lost    0, not converted  29.99 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 99; not won by [CAP 15, FIFTY 1353, FIFTY|MATERIAL 1, MATERIAL 57, REPETITION 24]
+   KQvK         4166 games: won   4161, drawn     5, lost    0, not converted   0.12 %; mean clock at entry 0.3, plies from entry to the end when not won: mean 20; not won by [CAP 5]
+   KRPvK        3517 games: won   3468, drawn    49, lost    0, not converted   1.39 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 101; not won by [FIFTY 44, MATERIAL 3, REPETITION 2]
+   KQPvK        2120 games: won   2120, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KQRvKR       2048 games: won   1451, drawn   597, lost    0, not converted  29.15 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 101; not won by [CAP 8, FIFTY 549, MATERIAL 28, REPETITION 12]
+   KRPPvK       2038 games: won   2038, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KRPvKP       1964 games: won   1899, drawn    65, lost    0, not converted   3.31 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 102; not won by [CAP 1, FIFTY 58, MATERIAL 5, REPETITION 1]
+   KPvK         1909 games: won   1905, drawn     4, lost    0, not converted   0.21 %; mean clock at entry 0.0, plies from entry to the end when not won: mean 23; not won by [CAP 4]
+   KRvKR        1744 games: won   1124, drawn   620, lost    0, not converted  35.55 %; mean clock at entry 0.0, plies from entry to the end when not won: mean 100; not won by [CAP 6, FIFTY 574, MATERIAL 29, REPETITION 11]
+   KBPvK        1627 games: won   1553, drawn    74, lost    0, not converted   4.55 %; mean clock at entry 3.0, plies from entry to the end when not won: mean 140; not won by [CAP 19, FIFTY 29, MATERIAL 10, REPETITION|STALEMATE 4, STALEMATE 12]
+   KQPvKP       1479 games: won   1470, drawn     9, lost    0, not converted   0.61 %; mean clock at entry 0.2, plies from entry to the end when not won: mean 77; not won by [FIFTY 1, MATERIAL 4, MATERIAL|STALEMATE 1, REPETITION 1, REPETITION? 2]
+   KRBvK        1477 games: won   1378, drawn    99, lost    0, not converted   6.70 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 98; not won by [CAP 3, FIFTY 96]
+   KPPvK        1466 games: won   1466, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.0; not won by []
+   KQBvK        1421 games: won   1421, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.4; not won by []
+   KQPPvK       1270 games: won   1270, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KRNvK        1250 games: won   1175, drawn    75, lost    0, not converted   6.00 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 101; not won by [CAP 2, FIFTY 71, STALEMATE 2]
+   KRBPvK       1249 games: won   1245, drawn     4, lost    0, not converted   0.32 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 101; not won by [FIFTY 4]
+   KQvKR        1233 games: won    616, drawn   617, lost    0, not converted  50.04 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 99; not won by [CAP 12, FIFTY 442, FIFTY|MATERIAL 5, FIFTY|STALEMATE 2, MATERIAL 145, MATERIAL|REPETITION 3, REPETITION 3, REPETITION? 1, STALEMATE 3, UNRESOLVED 1]
+   KPPvKP       1198 games: won   1175, drawn    23, lost    0, not converted   1.92 %; mean clock at entry 0.0, plies from entry to the end when not won: mean 68; not won by [FIFTY 2, MATERIAL 14, MATERIAL|STALEMATE 1, REPETITION 4, REPETITION? 2]
+   KBBvK         134 games: won    105, drawn    29, lost    0, not converted  21.64 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 100; not won by [FIFTY 26, MATERIAL 3]
+   KBNvK         419 games: won     62, drawn   357, lost    0, not converted  85.20 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 100; not won by [CAP 1, FIFTY 332, FIFTY|MATERIAL 1, MATERIAL 17, STALEMATE 6]
+   KQRvK         629 games: won    629, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.4; not won by []
+   KRRvK         175 games: won    169, drawn     6, lost    0, not converted   3.43 %; mean clock at entry 0.3, plies from entry to the end when not won: mean 101; not won by [FIFTY 6]
+   KQNvK        1127 games: won   1127, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.3; not won by []
+
+== side: 12000 games; White won 5038, drawn 4001, Black won 2961
+-- the end, by class and result (THE END in the header)
+   MATE|RESIGN                  1-0    3013  draw       0  0-1    1912
+   RESIGN                       1-0    2005  draw       0  0-1    1036
+   REPETITION                   1-0       0  draw    1485  0-1       0
+   FIFTY                        1-0       0  draw     685  0-1       0
+   MATERIAL                     1-0       0  draw     645  0-1       0
+   REPETITION?                  1-0       0  draw     612  0-1       0
+   UNRESOLVED                   1-0       0  draw     505  0-1       0
+   MATE                         1-0      20  draw       0  0-1      13
+   CAP                          1-0       0  draw      26  0-1       0
+   MATERIAL|REPETITION          1-0       0  draw      16  0-1       0
+   STALEMATE                    1-0       0  draw      11  0-1       0
+   FIFTY|MATERIAL               1-0       0  draw       9  0-1       0
+   MATERIAL|STALEMATE           1-0       0  draw       3  0-1       0
+   REPETITION|STALEMATE         1-0       0  draw       2  0-1       0
+   FIFTY|MATERIAL|STALEMATE     1-0       0  draw       1  0-1       0
+   FIFTY|STALEMATE              1-0       0  draw       1  0-1       0
+   length in plies: median 127, p10 79, p90 218
+   men at the last root row (7 = 7 or more): 2: 0 decisive / 0 drawn, 3: 617 decisive / 166 drawn, 4: 971 decisive / 1071 drawn, 5: 959 decisive / 459 drawn, 6: 1079 decisive / 315 drawn, 7: 4373 decisive / 1990 drawn
+-- rule H (the harness's adjudication on the game's own scores), recorded -> H, per policy
+   hold : scored differently 432 games (  3.60 %), 98998 rows of the view; draw->1-0 253, draw->0-1 171, 1-0->draw 3, 0-1->draw 1, 1-0->0-1 2, 0-1->1-0 2
+   low  : scored differently 404 games (  3.37 %), 93263 rows of the view; draw->1-0 239, draw->0-1 157, 1-0->draw 3, 0-1->draw 1, 1-0->0-1 2, 0-1->1-0 2
+   high : scored differently 446 games (  3.72 %), 101612 rows of the view; draw->1-0 261, draw->0-1 176, 1-0->draw 3, 0-1->draw 2, 1-0->0-1 2, 0-1->1-0 2
+   drawn games H (hold) scores decisive: 424 of 4001 ( 10.60 %); by end class: FIFTY 298, MATERIAL 55, UNRESOLVED 22, REPETITION? 15, REPETITION 12, CAP 11, FIFTY|MATERIAL 5, STALEMATE 4, MATERIAL|REPETITION 1, REPETITION|STALEMATE 1
+   plies from H's resignation to the recorded draw: median 113, p10 85, p90 196
+   their material at the last root row: KRvK 111, KQvKR 50, KRBvKR 32, KBNvK 28, KRNvKR 25, KRvKR 21, KBPvK 19, KRBvK 11, KQvKN 10, KQPvKQ 6, KNNvK 6, KRBvKB 5, KBNvKN 4, KRNvKB 4, KRBvKBP 4
+   decisive games H (hold) scores a draw: 4 of 7999 (  0.05 %); reversed: 4
+-- the grid: drawn games with a run of N plies at >= T for one side (hold); decisive games by direction
+   T \ N         drawn  win dir loss dir |    drawn  win dir loss dir |    drawn  win dir loss dir |    drawn  win dir loss dir |  N = 6, 12, 20, 40
+     200          1354     7928      115 |     1198     7835       72 |     1063     7639       40 |      861     6272        9 |
+     300           738     7905       24 |      664     7753       14 |      618     7430        7 |      556     5142        0 |
+     400           436     7859        4 |      390     7643        3 |      363     7089        1 |      331     3742        0 |
+     600           235     7744        0 |      232     7235        0 |      228     5783        0 |      224     1377        0 |
+    1000            25     6802        0 |       16     4997        0 |       15     1981        0 |       14      112        0 |
+    2000             0      896        0 |        0        0        0 |        0        0        0 |        0        0        0 |
+-- the tables on the game's own positions (root rows, or qs rows at distance 0)
+   games with a table row 4243; drawn games reaching a position the tables call won inside the fifty-move rule at its clock (W or L): 304 of 4001
+   cross-table, drawn games:            H scores decisive   H leaves drawn
+     reached a table win (W or L)                250               54
+     reached none                                174             3523
+   of the 250 in both, H's winner is a side the tables call winning at some row: 250
+   (low: H catches 244 of the 304)
+   (high: H catches 250 of the 304)
+   the drawn games H scores decisive, by the tables' word on their root rows at or after H's event:
+     a table win for H's winner (inside the fifty-move rule at its clock)        249  last material: KRvK 111, KQvKR 50, KBNvK 28, KRBvK 11, KQvKN 10, KRBvKB 5, KRNvKB 4, KBPvK 4
+     table rows, every one drawn (D, S or E): the tables contradict H            139  last material: KRBvKR 32, KRNvKR 24, KRvKR 20, KBPvK 15, KNNvK 5, KBNvKN 4, KBPvKB 4, KBvKB 3
+     no table row (more than five men to the end)                                 36  last material: KRBvKBP 4, KRPPvKR 2, KRNNvKR 2, KBPPvKB 2, KRBNvKR 2, KRBPvKR 1, KRPPvKRP 1, KQNPPPPvKQP 1
+-- item 3: games whose root rows reach a table win inside the fifty-move rule, by the first such row's material (winner first), and their results
+   all: 2851 games, won 2547, drawn 304, lost 0 (not converted  10.66 %)
+   KRPvKR        273 games: won    138, drawn   135, lost    0, not converted  49.45 %; won by [MATE|RESIGN 138]; drawn by [CAP 1, FIFTY 94, MATERIAL 23, REPETITION 7, UNRESOLVED 10]
+   KRPPvK        142 games: won    142, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 100, RESIGN 42]; drawn by []
+   KRPvK         132 games: won    132, drawn     0, lost    0, not converted   0.00 %; won by [MATE 3, MATE|RESIGN 129]; drawn by []
+   KRPvKP        130 games: won    129, drawn     1, lost    0, not converted   0.77 %; won by [MATE 2, MATE|RESIGN 127]; drawn by [FIFTY 1]
+   KQPvKP         97 games: won     97, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 50, RESIGN 47]; drawn by []
+   KBPPvK         92 games: won     92, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 38, RESIGN 54]; drawn by []
+   KRBvK          87 games: won     80, drawn     7, lost    0, not converted   8.05 %; won by [MATE 1, MATE|RESIGN 79]; drawn by [FIFTY 7]
+   KRBPvK         85 games: won     85, drawn     0, lost    0, not converted   0.00 %; won by [MATE 1, MATE|RESIGN 39, RESIGN 45]; drawn by []
+   KRPvKB         80 games: won     71, drawn     9, lost    0, not converted  11.25 %; won by [MATE|RESIGN 71]; drawn by [FIFTY 8, MATERIAL 1]
+   KBPvK          74 games: won     72, drawn     2, lost    0, not converted   2.70 %; won by [MATE 1, MATE|RESIGN 71]; drawn by [FIFTY 2]
+   KQPPvK         74 games: won     74, drawn     0, lost    0, not converted   0.00 %; won by [MATE 1, MATE|RESIGN 7, RESIGN 66]; drawn by []
+   KBPvKP         67 games: won     65, drawn     2, lost    0, not converted   2.99 %; won by [MATE 1, MATE|RESIGN 64]; drawn by [MATERIAL 2]
+   KPPvKP         67 games: won     62, drawn     5, lost    0, not converted   7.46 %; won by [MATE|RESIGN 48, RESIGN 14]; drawn by [FIFTY 2, MATERIAL 1, REPETITION 1, STALEMATE 1]
+   KRNvK          59 games: won     57, drawn     2, lost    0, not converted   3.39 %; won by [MATE|RESIGN 57]; drawn by [FIFTY 2]
+   KQPvKR         57 games: won     56, drawn     1, lost    0, not converted   1.75 %; won by [MATE 1, MATE|RESIGN 45, RESIGN 10]; drawn by [FIFTY 1]
+   KRvKP          55 games: won     46, drawn     9, lost    0, not converted  16.36 %; won by [MATE|RESIGN 46]; drawn by [FIFTY 7, UNRESOLVED 2]
+   KRPvKN         54 games: won     51, drawn     3, lost    0, not converted   5.56 %; won by [MATE 1, MATE|RESIGN 50]; drawn by [FIFTY 3]
+   KPPvK          52 games: won     52, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 32, RESIGN 20]; drawn by []
+   KNPPvK         52 games: won     52, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 19, RESIGN 33]; drawn by []
+   KRNPvK         51 games: won     51, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 14, RESIGN 37]; drawn by []
+   KRvK           46 games: won     41, drawn     5, lost    0, not converted  10.87 %; won by [MATE|RESIGN 41]; drawn by [FIFTY 5]
+   KNPvKP         43 games: won     41, drawn     2, lost    0, not converted   4.65 %; won by [MATE|RESIGN 41]; drawn by [MATERIAL 1, UNRESOLVED 1]
+   KNPvK          38 games: won     38, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 38]; drawn by []
+   KQPvK          37 games: won     37, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 6, RESIGN 31]; drawn by []
+   KRRvKR         35 games: won     27, drawn     8, lost    0, not converted  22.86 %; won by [MATE|RESIGN 27]; drawn by [FIFTY 7, MATERIAL 1]
+   KQvK           21 games: won     21, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 21]; drawn by []
+   KBBvK           3 games: won      2, drawn     1, lost    0, not converted  33.33 %; won by [MATE|RESIGN 2]; drawn by [FIFTY 1]
+   KBNvK          19 games: won      3, drawn    16, lost    0, not converted  84.21 %; won by [MATE|RESIGN 3]; drawn by [FIFTY 16]
+   KQRvK           9 games: won      9, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 9]; drawn by []
+   KRRvK          12 games: won     12, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 12]; drawn by []
+   KQBvK           8 games: won      8, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 8]; drawn by []
+   KQNvK          15 games: won     15, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 15]; drawn by []
+   KQvKR           7 games: won      4, drawn     3, lost    0, not converted  42.86 %; won by [MATE|RESIGN 4]; drawn by [FIFTY 3]
+-- item 3, by every material a game's root rows stand on while the tables call them won inside the fifty-move rule at the row's clock (winner first; a game counts once a material), and the game's result
+   KRvK          389 games: won    278, drawn   111, lost    0, not converted  28.53 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 99; not won by [CAP 1, FIFTY 101, MATERIAL 7, REPETITION 2]
+   KQvK          333 games: won    333, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KRPvKR        273 games: won    138, drawn   135, lost    0, not converted  49.45 %; mean clock at entry 2.6, plies from entry to the end when not won: mean 121; not won by [CAP 1, FIFTY 94, MATERIAL 23, REPETITION 7, UNRESOLVED 10]
+   KRPvK         242 games: won    242, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KQPvK         152 games: won    152, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KRPPvK        142 games: won    142, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KRPvKP        130 games: won    129, drawn     1, lost    0, not converted   0.77 %; mean clock at entry 0.0, plies from entry to the end when not won: mean 105; not won by [FIFTY 1]
+   KBPvK         126 games: won    124, drawn     2, lost    0, not converted   1.59 %; mean clock at entry 2.1, plies from entry to the end when not won: mean 109; not won by [FIFTY 2]
+   KRBvK         119 games: won    108, drawn    11, lost    0, not converted   9.24 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 100; not won by [FIFTY 11]
+   KQBvK         115 games: won    115, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.4; not won by []
+   KQPvKP        113 games: won    113, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KPvK          101 games: won    101, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.0; not won by []
+   KQvKP          99 games: won     98, drawn     1, lost    0, not converted   1.01 %; mean clock at entry 0.3, plies from entry to the end when not won: mean 58; not won by [MATERIAL 1]
+   KBPPvK         92 games: won     92, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KQPPvK         90 games: won     90, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KRNvK          87 games: won     85, drawn     2, lost    0, not converted   2.30 %; mean clock at entry 0.2, plies from entry to the end when not won: mean 100; not won by [FIFTY 2]
+   KQNvK          86 games: won     86, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.3; not won by []
+   KRBPvK         85 games: won     85, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KRvKP          83 games: won     71, drawn    12, lost    0, not converted  14.46 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 90; not won by [FIFTY 9, MATERIAL 1, UNRESOLVED 2]
+   KRPvKB         80 games: won     71, drawn     9, lost    0, not converted  11.25 %; mean clock at entry 0.6, plies from entry to the end when not won: mean 113; not won by [FIFTY 8, MATERIAL 1]
+   KBBvK           6 games: won      4, drawn     2, lost    0, not converted  33.33 %; mean clock at entry 0.0, plies from entry to the end when not won: mean 100; not won by [FIFTY 2]
+   KBNvK          32 games: won      4, drawn    28, lost    0, not converted  87.50 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 100; not won by [FIFTY 27, MATERIAL 1]
+   KQRvK          54 games: won     54, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.4; not won by []
+   KRRvK          19 games: won     19, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KQvKR          64 games: won     14, drawn    50, lost    0, not converted  78.12 %; mean clock at entry 0.2, plies from entry to the end when not won: mean 100; not won by [FIFTY 34, MATERIAL 15, REPETITION 1]
+
+== guard: 12000 games; White won 5081, drawn 4066, Black won 2853
+-- the end, by class and result (THE END in the header)
+   MATE|RESIGN                  1-0    2920  draw       0  0-1    1712
+   RESIGN                       1-0    2145  draw       0  0-1    1124
+   REPETITION                   1-0       0  draw    1521  0-1       0
+   FIFTY                        1-0       0  draw     680  0-1       0
+   REPETITION?                  1-0       0  draw     653  0-1       0
+   MATERIAL                     1-0       0  draw     620  0-1       0
+   UNRESOLVED                   1-0       0  draw     496  0-1       0
+   CAP                          1-0       0  draw      48  0-1       0
+   MATE                         1-0      16  draw       0  0-1      17
+   MATERIAL|REPETITION          1-0       0  draw      21  0-1       0
+   STALEMATE                    1-0       0  draw      12  0-1       0
+   FIFTY|MATERIAL               1-0       0  draw       8  0-1       0
+   REPETITION|STALEMATE         1-0       0  draw       3  0-1       0
+   MATERIAL|STALEMATE           1-0       0  draw       3  0-1       0
+   MATERIAL|REPETITION|STALEMATE 1-0       0  draw       1  0-1       0
+   length in plies: median 128, p10 80, p90 220
+   men at the last root row (7 = 7 or more): 2: 0 decisive / 0 drawn, 3: 616 decisive / 174 drawn, 4: 947 decisive / 1040 drawn, 5: 937 decisive / 498 drawn, 6: 1089 decisive / 335 drawn, 7: 4345 decisive / 2019 drawn
+-- rule H (the harness's adjudication on the game's own scores), recorded -> H, per policy
+   hold : scored differently 450 games (  3.75 %), 101468 rows of the view; draw->1-0 255, draw->0-1 181, 1-0->draw 1, 0-1->draw 2, 1-0->0-1 1, 0-1->1-0 10
+   low  : scored differently 426 games (  3.55 %), 96828 rows of the view; draw->1-0 242, draw->0-1 171, 1-0->draw 1, 0-1->draw 1, 1-0->0-1 1, 0-1->1-0 10
+   high : scored differently 459 games (  3.83 %), 102798 rows of the view; draw->1-0 259, draw->0-1 185, 1-0->draw 2, 0-1->draw 2, 1-0->0-1 1, 0-1->1-0 10
+   drawn games H (hold) scores decisive: 436 of 4066 ( 10.72 %); by end class: FIFTY 313, MATERIAL 38, UNRESOLVED 21, CAP 20, REPETITION 18, REPETITION? 11, STALEMATE 6, FIFTY|MATERIAL 4, REPETITION|STALEMATE 2, MATERIAL|REPETITION 2, MATERIAL|REPETITION|STALEMATE 1
+   plies from H's resignation to the recorded draw: median 113, p10 83, p90 206
+   their material at the last root row: KRvK 104, KQvKR 56, KRBvKR 37, KBNvK 28, KRNvKR 26, KRvKR 21, KBPvK 17, KRBvKB 11, KBPvKB 10, KQvKN 10, KQNvKQ 7, KQPvKQ 6, KRNvK 5, KRvKB 5, KRBvKN 5
+   decisive games H (hold) scores a draw: 3 of 7934 (  0.04 %); reversed: 11
+-- the grid: drawn games with a run of N plies at >= T for one side (hold); decisive games by direction
+   T \ N         drawn  win dir loss dir |    drawn  win dir loss dir |    drawn  win dir loss dir |    drawn  win dir loss dir |  N = 6, 12, 20, 40
+     200          1366     7888      132 |     1202     7816       87 |     1056     7662       46 |      865     6471       19 |
+     300           720     7868       32 |      665     7752       19 |      618     7480       14 |      557     5280        8 |
+     400           439     7826       11 |      408     7666       10 |      386     7148        7 |      351     3804        1 |
+     600           221     7740        2 |      218     7288        1 |      218     5895        0 |      215     1441        0 |
+    1000            15     6866        0 |       13     5052        0 |       13     2073        0 |       11      123        0 |
+    2000             0      907        0 |        0        0        0 |        0        0        0 |        0        0        0 |
+-- the tables on the game's own positions (root rows, or qs rows at distance 0)
+   games with a table row 4212; drawn games reaching a position the tables call won inside the fifty-move rule at its clock (W or L): 314 of 4066
+   cross-table, drawn games:            H scores decisive   H leaves drawn
+     reached a table win (W or L)                263               51
+     reached none                                173             3579
+   of the 263 in both, H's winner is a side the tables call winning at some row: 262
+   (low: H catches 258 of the 314)
+   (high: H catches 263 of the 314)
+   the drawn games H scores decisive, by the tables' word on their root rows at or after H's event:
+     a table win for H's winner (inside the fifty-move rule at its clock)        260  last material: KRvK 104, KQvKR 55, KBNvK 28, KRBvKB 11, KQvKN 10, KBPvK 7, KRNvK 5, KRBvKN 5
+     table rows, every one drawn (D, S or E): the tables contradict H            143  last material: KRBvKR 35, KRNvKR 24, KRvKR 20, KBPvK 10, KBPvKB 10, KQNvKQ 7, KQBvKQ 4, KQvKQ 3
+     no table row (more than five men to the end)                                 32  last material: KRPPvKR 4, KBPPvKBP 3, KRBvKBP 3, KBPPvKBPP 2, KRBPvKR 2, KBBvKBP 1, KQRRPPvKQBPPPP 1, KRRBPPvKRRPP 1
+     a table win for H's loser only                                                1  last material: KQvKR 1
+-- item 3: games whose root rows reach a table win inside the fifty-move rule, by the first such row's material (winner first), and their results
+   all: 2814 games, won 2500, drawn 314, lost 0 (not converted  11.16 %)
+   KRPvKR        281 games: won    152, drawn   129, lost    0, not converted  45.91 %; won by [MATE|RESIGN 152]; drawn by [CAP 2, FIFTY 92, MATERIAL 17, MATERIAL|REPETITION 2, REPETITION 4, REPETITION? 1, UNRESOLVED 11]
+   KRPPvK        158 games: won    158, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 103, RESIGN 55]; drawn by []
+   KRPvKP        132 games: won    127, drawn     5, lost    0, not converted   3.79 %; won by [MATE|RESIGN 127]; drawn by [FIFTY 5]
+   KRPvK         114 games: won    114, drawn     0, lost    0, not converted   0.00 %; won by [MATE 1, MATE|RESIGN 113]; drawn by []
+   KRBPvK        101 games: won    101, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 57, RESIGN 44]; drawn by []
+   KQPvKP         94 games: won     94, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 31, RESIGN 63]; drawn by []
+   KRBvK          82 games: won     80, drawn     2, lost    0, not converted   2.44 %; won by [MATE|RESIGN 80]; drawn by [FIFTY 2]
+   KBPPvK         76 games: won     76, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 28, RESIGN 48]; drawn by []
+   KRPvKN         73 games: won     65, drawn     8, lost    0, not converted  10.96 %; won by [MATE|RESIGN 65]; drawn by [FIFTY 8]
+   KPPvKP         73 games: won     73, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 46, RESIGN 27]; drawn by []
+   KQPPvK         72 games: won     72, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 12, RESIGN 60]; drawn by []
+   KBPvK          72 games: won     68, drawn     4, lost    0, not converted   5.56 %; won by [MATE|RESIGN 68]; drawn by [FIFTY 3, STALEMATE 1]
+   KRPvKB         64 games: won     53, drawn    11, lost    0, not converted  17.19 %; won by [MATE|RESIGN 53]; drawn by [FIFTY 10, MATERIAL 1]
+   KRNPvK         64 games: won     64, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 33, RESIGN 31]; drawn by []
+   KRNvK          62 games: won     59, drawn     3, lost    0, not converted   4.84 %; won by [MATE|RESIGN 59]; drawn by [FIFTY 3]
+   KQPvKR         61 games: won     61, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 48, RESIGN 13]; drawn by []
+   KNPPvK         61 games: won     61, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 28, RESIGN 33]; drawn by []
+   KBPvKP         54 games: won     51, drawn     3, lost    0, not converted   5.56 %; won by [MATE|RESIGN 51]; drawn by [CAP 2, MATERIAL 1]
+   KRvKP          54 games: won     48, drawn     6, lost    0, not converted  11.11 %; won by [MATE|RESIGN 48]; drawn by [FIFTY 5, MATERIAL 1]
+   KPPvK          49 games: won     49, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 25, RESIGN 24]; drawn by []
+   KRvK           42 games: won     36, drawn     6, lost    0, not converted  14.29 %; won by [MATE|RESIGN 36]; drawn by [FIFTY 4, MATERIAL|REPETITION 1, REPETITION 1]
+   KNPvK          39 games: won     39, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 39]; drawn by []
+   KQPvK          37 games: won     37, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 5, RESIGN 32]; drawn by []
+   KBNPvK         37 games: won     37, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 22, RESIGN 15]; drawn by []
+   KQPvKN         35 games: won     35, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 24, RESIGN 11]; drawn by []
+   KQvK           21 games: won     21, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 21]; drawn by []
+   KBBvK           7 games: won      5, drawn     2, lost    0, not converted  28.57 %; won by [MATE|RESIGN 5]; drawn by [FIFTY 2]
+   KBNvK          21 games: won      3, drawn    18, lost    0, not converted  85.71 %; won by [MATE|RESIGN 3]; drawn by [FIFTY 17, MATERIAL 1]
+   KQRvK          11 games: won     11, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 11]; drawn by []
+   KRRvK          14 games: won     14, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 14]; drawn by []
+   KQBvK           7 games: won      7, drawn     0, lost    0, not converted   0.00 %; won by [MATE 1, MATE|RESIGN 6]; drawn by []
+   KQNvK          16 games: won     16, drawn     0, lost    0, not converted   0.00 %; won by [MATE|RESIGN 16]; drawn by []
+   KQvKR          12 games: won      4, drawn     8, lost    0, not converted  66.67 %; won by [MATE|RESIGN 4]; drawn by [FIFTY 7, MATERIAL 1]
+-- item 3, by every material a game's root rows stand on while the tables call them won inside the fifty-move rule at the row's clock (winner first; a game counts once a material), and the game's result
+   KRvK          379 games: won    275, drawn   104, lost    0, not converted  27.44 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 99; not won by [CAP 1, FIFTY 95, MATERIAL 5, MATERIAL|REPETITION 2, REPETITION 1]
+   KQvK          332 games: won    332, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KRPvKR        281 games: won    152, drawn   129, lost    0, not converted  45.91 %; mean clock at entry 2.7, plies from entry to the end when not won: mean 121; not won by [CAP 2, FIFTY 92, MATERIAL 17, MATERIAL|REPETITION 2, REPETITION 4, REPETITION? 1, UNRESOLVED 11]
+   KRPvK         225 games: won    225, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KQPvK         165 games: won    165, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KRPPvK        158 games: won    158, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KRPvKP        132 games: won    127, drawn     5, lost    0, not converted   3.79 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 107; not won by [FIFTY 5]
+   KRBvK         121 games: won    117, drawn     4, lost    0, not converted   3.31 %; mean clock at entry 0.2, plies from entry to the end when not won: mean 100; not won by [FIFTY 4]
+   KQPvKP        117 games: won    117, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.3; not won by []
+   KBPvK         116 games: won    111, drawn     5, lost    0, not converted   4.31 %; mean clock at entry 0.9, plies from entry to the end when not won: mean 202; not won by [CAP 1, FIFTY 3, STALEMATE 1]
+   KQBvK         109 games: won    109, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.5; not won by []
+   KRBPvK        101 games: won    101, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.1; not won by []
+   KQNvK          96 games: won     96, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.5; not won by []
+   KPvK           94 games: won     94, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.0; not won by []
+   KRNvK          87 games: won     82, drawn     5, lost    0, not converted   5.75 %; mean clock at entry 0.2, plies from entry to the end when not won: mean 100; not won by [FIFTY 5]
+   KPPvK          85 games: won     85, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.0; not won by []
+   KQPPvK         85 games: won     85, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.3; not won by []
+   KQvKP          81 games: won     81, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.2; not won by []
+   KQvKR          80 games: won     24, drawn    56, lost    0, not converted  70.00 %; mean clock at entry 0.2, plies from entry to the end when not won: mean 99; not won by [CAP 1, FIFTY 44, MATERIAL 7, REPETITION 1, UNRESOLVED 3]
+   KBPPvK         76 games: won     76, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.0; not won by []
+   KBBvK          11 games: won      8, drawn     3, lost    0, not converted  27.27 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 100; not won by [FIFTY 3]
+   KBNvK          34 games: won      6, drawn    28, lost    0, not converted  82.35 %; mean clock at entry 0.1, plies from entry to the end when not won: mean 100; not won by [FIFTY 27, MATERIAL 1]
+   KQRvK          52 games: won     52, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.3; not won by []
+   KRRvK          21 games: won     21, drawn     0, lost    0, not converted   0.00 %; mean clock at entry 0.6; not won by []
+
+== item 2 at the row level: each table row's verdict at its own clock against its game's result (W/L decisive inside the
+   fifty-move rule; S/E spoiled or at the rounding edge; D drawn); per material the rows, W/L in a drawn game, W/L matching,
+   D in a drawn game
+
+== rows of train: 6290136 rows, 290267 table rows (  4.61 %)
+   decisive, game drawn            30506 (  0.48 % of the rows)
+   decisive, result matches        50219 (  0.80 % of the rows)
+   decisive, result opposite          38 (  0.00 % of the rows)
+   spoiled/edge, game drawn        14040 (  0.22 % of the rows)
+   spoiled/edge, game decisive       120 (  0.00 % of the rows)
+   drawn, game drawn              191350 (  3.04 % of the rows)
+   drawn, game decisive             3994 (  0.06 % of the rows)
+   by material (most rows first): rows, decisive & drawn game, decisive & matching, table draw & drawn game
+   KRPvKR        53768     6959     8136    37332
+   KRvKR         26256      216       39    25989
+   KRvK          22492     5688    11736        0
+   KRNvKR        16362       36       64    16125
+   KRBvKR        15078       50      140    14543
+   KBPvKB        12360      115      171    12029
+   KQvKR          9177     4488     1215       37
+   KRvKN          8938      227      463     7883
+   KNPvKB         7972       16      101     7812
+   KRvKB          7857       60      165     7479
+   KNvKB          7345        0        0     7345
+   KBvKP          7231       47        9     7173
+   KBNvK          6535     3254      449        3
+   KQPvKQ         5905      416     1427     3351
+   KRvKBP         5648       13       14     5616
+   KNvKP          5230       59       10     5160
+   KRPvKB         3976      354     3241      205
+   KRvKP          3501      303     1782     1384
+   KNPvKN         3491       83      301     3069
+   KRvKNP         2989       27       29     2886
+   KRPvKN         2952      212     2577      114
+   KBPvK          2948       28      295     2393
+   KPvK           2607      263      492     1840
+   KBPvKN         2472       44      151     2215
+   KPPvKP         2419      233     1149      954
+
+== rows of fixed: 1384182 rows, 124909 table rows (  9.02 %)
+   decisive, game drawn            19809 (  1.43 % of the rows)
+   decisive, result matches        16196 (  1.17 % of the rows)
+   decisive, result opposite           7 (  0.00 % of the rows)
+   spoiled/edge, game drawn         6793 (  0.49 % of the rows)
+   spoiled/edge, game decisive        60 (  0.00 % of the rows)
+   drawn, game drawn               80437 (  5.81 % of the rows)
+   drawn, game decisive             1607 (  0.12 % of the rows)
+   by material (most rows first): rows, decisive & drawn game, decisive & matching, table draw & drawn game
+   KRPvKR        20247     2933     2567    14293
+   KRvK          17533     8836     5941        0
+   KRvKR          8944       48        6     8886
+   KBPvKB         7488        6       34     7447
+   KRBvKR         6825        5       70     6730
+   KRNvKR         6383       10       64     6276
+   KQvKR          4309     2250      324       34
+   KRvKN          4010       33      179     3652
+   KNvKB          3639        0        0     3639
+   KBPvK          3532       11      105     3031
+   KRvKBP         3472       20        4     3394
+   KRvKB          3425        3       71     3195
+   KBNvK          3095     1685       34        3
+   KNPvKB         2939        4       10     2921
+   KBvKP          2598       19        2     2574
+   KQPvKQ         1900      103      402     1258
+   KQvKRP         1761      570       53     1053
+   KNvKP          1693       10        3     1680
+   KRPvKB         1654      208     1000      373
+   KBPvKN         1213       17       73     1025
+   KRvKNP         1122        3        6     1111
+   KRBvKB         1078      738       93        0
+   KBvKB          1033        0        0     1033
+   KRvKP           954       98      440      399
+   KQvKN           953      536      250        0
+
+== rows of guard: 1387977 rows, 124593 table rows (  8.98 %)
+   decisive, game drawn            18803 (  1.35 % of the rows)
+   decisive, result matches        15821 (  1.14 % of the rows)
+   decisive, result opposite           6 (  0.00 % of the rows)
+   spoiled/edge, game drawn         6664 (  0.48 % of the rows)
+   spoiled/edge, game decisive        79 (  0.01 % of the rows)
+   drawn, game drawn               81582 (  5.88 % of the rows)
+   drawn, game decisive             1638 (  0.12 % of the rows)
+   by material (most rows first): rows, decisive & drawn game, decisive & matching, table draw & drawn game
+   KRPvKR        20242     2379     2535    14785
+   KRvK          16063     7780     5869        0
+   KRvKR          7961       80        8     7870
+   KBPvKB         7430       23       35     7312
+   KRNvKR         7278       80       14     7088
+   KRBvKR         5047        6       81     4884
+   KNvKB          4748        0        0     4748
+   KQvKR          4578     2315      388       19
+   KRvKN          3856       15      157     3541
+   KBPvK          3372       11       79     3203
+   KRvKB          3361       46      138     3120
+   KNPvKB         2976       17       34     2804
+   KBNvK          2909     1538      158        0
+   KBvKP          2842       29       10     2803
+   KRvKBP         2772        6        2     2762
+   KRvKNP         1835        8        3     1821
+   KNPvKN         1829       83       31     1706
+   KQPvKQ         1771      138      298     1137
+   KNvKP          1697       18        7     1672
+   KRPvKB         1480      189      923      342
+   KRBvKB         1104      788       53        0
+   KQvKN          1055      651      164        0
+   KBPvKN         1001        7       53      889
+   KRPvKN          977       85      738       68
+   KRvKP           954       82      472      390
+
+== rows of side: 1375360 rows, 120035 table rows (  8.73 %)
+   decisive, game drawn            18549 (  1.35 % of the rows)
+   decisive, result matches        15067 (  1.10 % of the rows)
+   decisive, result opposite          10 (  0.00 % of the rows)
+   spoiled/edge, game drawn         6378 (  0.46 % of the rows)
+   spoiled/edge, game decisive        77 (  0.01 % of the rows)
+   drawn, game drawn               78460 (  5.70 % of the rows)
+   drawn, game decisive             1494 (  0.11 % of the rows)
+   by material (most rows first): rows, decisive & drawn game, decisive & matching, table draw & drawn game
+   KRPvKR        18518     2903     2278    12820
+   KRvK          15708     8313     4818        0
+   KRvKR          8775       49        7     8717
+   KRNvKR         8372       11       17     8328
+   KRBvKR         5840        4       23     5649
+   KBPvKB         5808        5       80     5718
+   KRvKN          4133       64       54     3953
+   KQvKR          3961     2086      296       17
+   KNvKB          3600        0        0     3600
+   KBvKP          3495       27        1     3462
+   KBPvK          3449        5       58     3237
+   KNPvKB         3315        8       68     3234
+   KRvKB          3181        8       86     2950
+   KBNvK          2894     1461      138        3
+   KQPvKQ         2115      166      568     1197
+   KRvKBP         2106        1        0     2103
+   KNvKP          1854       19        5     1829
+   KBPvKN         1352       34       21     1296
+   KRPvKB         1319      134      892      114
+   KQvKN          1168      595      345        6
+   KNPvKN         1118       57       15     1046
+   KBPvKP         1012       28      210      726
+   KRvKP          1007       66      520      412
+   KRvKNP          933        3        9      918
+   KQvKRP          825      365       13      370

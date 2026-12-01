@@ -1,0 +1,115 @@
+# S126 phase 4, 2026-12-01: the paste stops at three static_asserts of src/evaluation.cpp. Worktree chesso-s126p at
+# 97d86ff; the candidate .tuning/s126/fit/r2_m325/e20000/fit.hpp, sha256 418c9103...388e9 (candidate.txt's), applied by
+# `.tuning/apply_fit.py <candidate> --root <worktree>` (5 defines, 2 tables, 71 arrays, 2 scalars), clang-format-22 over the
+# two files, LazyEvalMargin 275 -> 325 and CorrHistMax's top 84 -> 96 in src/search_params.hpp. Before any build:
+# `.tuning/verify_fit.py` 1214 of 1214 identical; `S126_refit.py paste-check` passes (the frozen groups REF's).
+# Neither build compiles: `cmake --build build -j8` (Release) and `cmake --build build-tune -j8` (CHESSO_TUNE=ON) each stop on
+# the three asserts below, nothing else. Not clipped, not re-anchored, not pasted further (DEC-084; the brief's stop).
+# DEC-380 (2026-12-01): src/ was then restored to 97d86ff's; the pasted files are kept in .tuning/coord/S126/phase4/pasted_src/.
+#
+# == The compiler, both builds (each line twice in each log: chesso_engine and chesso_engine_trace)
+  src/evaluation.cpp:2353:36: error: static assertion failed: stage one's packed sum with mop-up can overflow a 16-bit half
+  src/evaluation.cpp:2353:36: note: the comparison reduces to ‘(41756 <= 32767)’
+  src/evaluation.cpp:3137:58: error: static assertion failed: mobility's packed sum, with the threats in it, can overflow a 16-bit half
+  src/evaluation.cpp:3137:58: note: the comparison reduces to ‘(52039 <= 32767)’
+  src/evaluation.cpp:765:31: error: static assertion failed: stage one's packed sum can overflow a 16-bit half
+  src/evaluation.cpp:765:31: note: the comparison reduces to ‘(41756 <= 32767)’
+
+# == The screens' own headroom readers, which repeat each assert's arithmetic for a header (S101: mobility with the
+#    threats; S122: king safety's packed sum and the curve's x; S125: stage one with S123's and S125's families),
+#    `python3 adocs/data/S1nn_screen.py headroom <header> --tree /home/max/ws/chesso`: the candidate, HEAD's constants
+#    (the k stage's zero-epoch header, .tuning/s126/pre/k/k.hpp), and round 1's vector (margin 275, epoch 3700).
+== S101_screen.py headroom, candidate (.tuning/s126/fit/r2_m325/e20000/fit.hpp)
+S101_screen: refused: .tuning/s126/fit/r2_m325/e20000/fit.hpp would fail the packed sum's static_assert; the pre-registered branch applies, the weights are not clipped
+mobility's packed sum, mg: 52039 of 32767, headroom -19272
+mobility's packed sum, eg: 51456 of 32767, headroom -18689
+rc 1
+== S122_screen.py headroom, candidate (.tuning/s126/fit/r2_m325/e20000/fit.hpp)
+king safety's packed sum: 24670 of 32767
+the curve's x: mg 19374, eg 10220 of 46340
+rc 0
+== S125_screen.py headroom, candidate (.tuning/s126/fit/r2_m325/e20000/fit.hpp)
+S125_screen: refused: .tuning/s126/fit/r2_m325/e20000/fit.hpp would fail stage_one_bound's static_assert; the pre-registered branch applies, the weights are not clipped
+stage-one bound, mg: 41756 of 32767, headroom -8989
+stage-one bound, eg: 25230 of 32767, headroom 7537
+rc 1
+== S101_screen.py headroom, HEAD (.tuning/s126/pre/k/k.hpp)
+mobility's packed sum, mg: 6584 of 32767, headroom 26183
+mobility's packed sum, eg: 7521 of 32767, headroom 25246
+rc 0
+== S122_screen.py headroom, HEAD (.tuning/s126/pre/k/k.hpp)
+king safety's packed sum: 24576 of 32767
+the curve's x: mg 11829, eg 9171 of 46340
+rc 0
+== S125_screen.py headroom, HEAD (.tuning/s126/pre/k/k.hpp)
+stage-one bound, mg: 24317 of 32767, headroom 8450
+stage-one bound, eg: 27929 of 32767, headroom 4838
+rc 0
+== S101_screen.py headroom, round 1 (.tuning/s126/fit/r1_m275/e20000/fit.hpp)
+S101_screen: refused: .tuning/s126/fit/r1_m275/e20000/fit.hpp would fail the packed sum's static_assert; the pre-registered branch applies, the weights are not clipped
+mobility's packed sum, mg: 48822 of 32767, headroom -16055
+mobility's packed sum, eg: 48179 of 32767, headroom -15412
+rc 1
+== S122_screen.py headroom, round 1 (.tuning/s126/fit/r1_m275/e20000/fit.hpp)
+king safety's packed sum: 24670 of 32767
+the curve's x: mg 19684, eg 10296 of 46340
+rc 0
+== S125_screen.py headroom, round 1 (.tuning/s126/fit/r1_m275/e20000/fit.hpp)
+S125_screen: refused: .tuning/s126/fit/r1_m275/e20000/fit.hpp would fail stage_one_bound's static_assert; the pre-registered branch applies, the weights are not clipped
+stage-one bound, mg: 41926 of 32767, headroom -9159
+stage-one bound, eg: 25130 of 32767, headroom 7637
+rc 1
+
+# == Where the bound comes from, by array (stdlib python over S135_screen.weights_of; the arithmetic the readers and
+#    stage_one_half() use). Deciding nothing.
+stage one's per-array 15 x (max(hi,0) - min(lo,0)), the family arrays S123's and S125's headroom add, mg and eg
+HEAD family sum mg 6840 eg 4740
+   passed_free 1140/345; passed_safe 510/795; passed_king_own 150/285; passed_king_enemy 135/390; candidate_passer 390/885; isolated_backward 90/0; isolated_file 180/90; doubled_file 0/0; backward_rank 0/0; phalanx 1290/1035; supported 2805/825; weak_unopposed 150/90
+candidate family sum mg 8610 eg 5250
+   passed_free 1590/300; passed_safe 240/1350; passed_king_own 810/195; passed_king_enemy 225/405; candidate_passer 630/960; isolated_backward 30/120; isolated_file 255/210; doubled_file 0/0; backward_rank 0/0; phalanx 1380/1170; supported 3270/450; weak_unopposed 180/90
+
+mobility: 32 x the largest |cell| of either half, per table
+HEAD knight 46 -> 1472; bishop 91 -> 2912; rook 99 -> 3168; queen 119 -> 3808
+candidate knight 138 -> 4416; bishop 168 -> 5376; rook 293 -> 9376; queen 1502 -> 48064
+candidate cells with |w| > 899 (32 x 899 = 28768, the room the threat half leaves is about 28792): 6
+   mobility_queen_mg[27] 1502
+   mobility_queen_mg[26] 1502
+   mobility_queen_mg[25] 1502
+   mobility_queen_eg[27] -980
+   mobility_queen_eg[26] -980
+   mobility_queen_eg[25] -980
+   mobility_queen_mg[23] 643
+   mobility_queen_eg[23] -533
+   mobility_queen_mg[24] 421
+   mobility_queen_eg[24] -377
+   mobility_queen_mg[21] 314
+   mobility_queen_mg[22] 304
+   mobility_rook_mg[14] 293
+   mobility_queen_eg[0] -281
+   mobility_queen_eg[21] -270
+   mobility_queen_eg[22] -250
+
+stage one, S135_screen.py half_bound's terms (psqt kings' spread, 15 x the pieces' spread, passed pawns, structure, placement)
+HEAD mg: kings 880; pieces 15 x (431 at psqt_mg[queen][54] - -239 at psqt_mg[bishop][5]) = 10050; passed 1140; structure 315; placement 727; sum 13112
+HEAD eg: kings 345; pieces 15 x (262 at psqt_eg[pawn][14] - -234 at psqt_eg[queen][54]) = 7440; passed 3570; structure 900; placement 764; sum 13019
+candidate mg: kings 412; pieces 15 x (577 at psqt_mg[queen][54] - -181 at psqt_mg[knight][5]) = 11370; passed 7290; structure 630; placement 1879; sum 21581
+candidate eg: kings 179; pieces 15 x (97 at psqt_eg[rook][9] - -397 at psqt_eg[queen][62]) = 7410; passed 1110; structure 855; placement 676; sum 10230
+
+stage one, S123_screen.py half_bound's passer terms: 30 x (free + safe) + 210 x (king_own + king_enemy) + 30 x candidate, each the largest |w|
+HEAD mg: largest {'passed_free': 76, 'passed_safe': 33, 'passed_king_own': 7, 'passed_king_enemy': 7, 'candidate_passer': 16}; passer terms 6690; passed_king_own_mg = [2, 5, 7, 3, -2, -3]
+HEAD eg: largest {'passed_free': 23, 'passed_safe': 53, 'passed_king_own': 19, 'passed_king_enemy': 23, 'candidate_passer': 59}; passer terms 12870; passed_king_own_eg = [-3, -5, -13, -16, -17, -19]
+candidate mg: largest {'passed_free': 103, 'passed_safe': 12, 'passed_king_own': 41, 'passed_king_enemy': 10, 'candidate_passer': 30}; passer terms 15060; passed_king_own_mg = [2, 4, 13, -6, -34, -41]
+candidate eg: largest {'passed_free': 12, 'passed_safe': 90, 'passed_king_own': 12, 'passed_king_enemy': 26, 'candidate_passer': 64}; passer terms 12960; passed_king_own_eg = [-2, -5, -12, -8, 0, 1]
+
+mobility rows at the candidate, min and max a row, and the largest |cell| if the row were centred (a level shift; deciding nothing)
+  mobility_knight_mg: min 67 max 132, centred 33
+  mobility_knight_eg: min -138 max -67, centred 36
+  mobility_bishop_mg: min 87 max 168, centred 41
+  mobility_bishop_eg: min -112 max -38, centred 37
+  mobility_rook_mg: min 141 max 293, centred 76
+  mobility_rook_eg: min -163 max -82, centred 41
+  mobility_queen_mg: min 132 max 1502, centred 685
+  mobility_queen_eg: min -980 max -87, centred 447
+  32 x the largest centred |cell|: 21920 ; the threat half adds 52039 - 48064 = 3975 (mg)
+
+the eight rows centred through their level directions (cells - mid, the piece's 64 squares + mid; exact off the clamp): stage-one bound by S125_screen.py's arithmetic, {'mg': 52526, 'eg': 32310} of 32767 -- the level shift trades the mobility assert for a worse stage-one one (deciding nothing)

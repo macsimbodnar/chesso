@@ -1,0 +1,277 @@
+# S126 phase 4, item 4 of the coordinator's DEC-380 brief, 2026-12-01: how each of the three bounds the candidate
+# breaks is formed, whether a board can reach each multiplicity, and the tightest bound this reading can prove soundly.
+# A LEAD for a later behaviour-neutral step, reported and not built: no proof, no source and no constant was changed.
+# Code read at 97d86ff; board facts from the engine (`position fen` + `fen` on build-tune's chesso 97d86ff) and
+# python-chess 1.11.2, never from a position reasoned out; the bounds by `python3 adocs/data/S126_refit.py tight <HEAD
+# header> <candidate> --tree <worktree> --terms` (stdlib, S126_refit.py's arithmetic, held to the source's text).
+#
+# == 1. How each bound is formed, and the order evaluate() builds the packed sums in
+#
+# The packed score (src/data_structures.hpp make_score, mg_value, eg_value): one int32, the endgame half high and the
+# middlegame half low; exact while each half stays in [-32767, 32767]. The sums are int32 additions, so a partial sum
+# past that range is wrong in the low half and, past it in the high half, signed overflow: every partial sum must
+# stay in range, not only the last. Each assert bounds every subset of a sum's terms, which covers the partials.
+#
+# stage_one_bound (src/evaluation.cpp stage_one_half(), per half, the larger asserted <= 32767) =
+#   table_reach(psqt): the kings' spread + 15 x (the five piece tables' highest entry or 0 - lowest or 0)
+#   + 30 x the largest |passed_pawn|  + 3 x 15 x the largest |pawn_structure|
+#   + sum over the seven placement features of reach x |w| (reach 1, 15, 15, 56, 56, 6, 4)
+#   + passer_family_half: 30 x (largest |passed_free| + largest |passed_safe|) + 210 x (largest |passed_king_own|
+#     + largest |passed_king_enemy|) + 30 x largest |candidate_passer|
+#   + structure_family_half: 15 x spread of each of the seven S125 arrays
+#   + outpost_space_half: reach x |w| (zero while frozen).
+# Built (cheap_score()): board->psqt, kept by make_move's add, remove and move hooks, so its values are the sums of the
+# men on the board, every subset make_move passes through included; `pawns`, the pawn entry's score (passer buckets,
+# structure, S125's family) plus outside_pawn_terms() (placement, S123's family with the kings' distances); then
+# pair = board->psqt + pawns, mop-up added into it (zero). Every term is White's less Black's.
+# stage_one_with_mopup = stage_one_bound + mop-up's larger half (6, 12, 7 x |w|), zero at both vectors.
+#
+# mobility's packed sum (the assert after threat_family_half()) =
+#   32 x the largest |cell| of the four tables, either half  +  the larger half of threat_family_half().
+# Built (the stage-two loop): colour White then Black, type knight to queen, one cell a man, `mobility_sum +=
+# mover * mobility_score[cell]`, White adding and Black subtracting; the threats are their own accumulator,
+# threat_sum, and taper(mobility_sum + threat_sum) adds them last. No pawn and no king enters the loop.
+#
+# == 2. Each multiplicity: what the asserts assume, what the engine accepts, what is legal
+#
+# The asserts' own comments bound over "what load_FEN accepts, not what a game reaches". The engine's answers:
+#   engine: id name Chesso 97d86ff native tune
+#   == position fen 7k/8/8/8/PPPPPPPP/PPPPPPP1/8/K7 w - - 0 1
+#      7k/8/8/8/PPPPPPPP/PPPPPPP1/8/K7 w - - 0 1
+#   == position fen 7k/8/8/8/pppppppp/ppppppp1/8/K7 b - - 0 1
+#      7k/8/8/8/pppppppp/ppppppp1/8/K7 b - - 0 1
+#   == position fen QQQQQQQQ/QQQQQQQ1/8/8/8/8/8/K6k b - - 0 1
+#      QQQQQQQQ/QQQQQQQ1/8/8/8/8/8/K6k b - - 0 1
+#   == position fen 1QQQQQQQ/QQQQQQQQ/8/8/8/8/8/K6k b - - 0 1
+#      1QQQQQQQ/QQQQQQQQ/8/8/8/8/8/K6k b - - 0 1
+#   == position fen QQQQQQQQ/QQQQQQQQ/8/8/8/8/8/K6k b - - 0 1
+#      info string refused [position fen] QQQQQQQQ/QQQQQQQQ/8/8/8/8/8/K6k b - - 0 1, more than 16 pieces of one colour (17 white, 1 black)
+#      rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+#   == position fen P6k/8/8/8/8/8/8/K7 w - - 0 1
+#      info string refused [position fen] P6k/8/8/8/8/8/8/K7 w - - 0 1, a pawn on rank 1 or rank 8
+#      rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+#   == position fen 7k/8/8/8/8/8/8/K6P w - - 0 1
+#      info string refused [position fen] 7k/8/8/8/8/8/8/K6P w - - 0 1, a pawn on rank 1 or rank 8
+#      rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+# python-chess's answers (status() and its attack tables):
+#   python-chess 1.11.2
+#   7k/8/8/8/PPPPPPPP/PPPPPPP1/8/K7 w - - 0 1: STATUS_TOO_MANY_WHITE_PAWNS
+#   QQQQQQQQ/QQQQQQQ1/8/8/8/8/8/K6k b - - 0 1: STATUS_VALID
+#   QQQQQQQQ/QQQQQQQQ/8/8/8/8/8/K6k b - - 0 1: STATUS_TOO_MANY_WHITE_PIECES
+#   QQQQQQQQ/Q7/8/8/8/8/PPPPPP2/K6k b - - 0 1: STATUS_VALID
+#   rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1: STATUS_VALID
+#   largest square distance on the board: 7
+#   smallest distance between two different squares: 1
+#   most squares a lone knight attacks on an empty board: 8
+#   most squares a lone bishop attacks on an empty board: 13
+#   most squares a lone rook attacks on an empty board: 14
+#   most squares a lone queen attacks on an empty board: 27
+#   most squares a lone king attacks on an empty board: 8
+#
+# | multiplicity | the assert | load_FEN | a legal position |
+# |---|---|---|---|
+# | men a side beside the king, in the table | 15, each on the table's single best square | 15 (15 queens accepted, 17 men refused) | 15 (16 men a side, python-chess) |
+# | one man a square | not used: 15 x the one best entry | holds | holds |
+# | pawns, passers a side | 15 each side, 30 in all, each at the array's largest magnitude | 15 pawns accepted; with no enemy pawn every one is a passer (pawn_pass(): passers are own pawns off the enemy's stop squares) | 8 (python-chess: TOO_MANY_WHITE_PAWNS at 15) |
+# | a passer's king distance | 7 | 7 | 7 (python-chess's largest square distance) |
+# | men in mobility | 32 (each at the largest cell of either half) | 15 a side, 30 in all: 16 men a colour with the king, and pawns and kings outside the loop | 15 a side needs every pawn promoted; python-chess's status() does not check promotions (9 queens and 6 pawns read VALID), so no tool here certifies it |
+# | a mobility cell | the largest of either half, at every man | a queen reaches 27 squares alone (python-chess), the queen's top cell | 15 men all at their top cells at once: not read; no instrument here |
+# | sign | 2 x the largest magnitude or 32 x it, as if both sides pushed one way with the largest weight | each side's men add one cell of the same half: White's sum lies in N x [lowest or 0, highest or 0] and Black's is subtracted | the same |
+#
+# The two slacks the source keeps and a sound proof can drop: (a) the sign -- N x (highest or 0 - lowest or 0), the
+# form pawn_cells_reach() already uses for S125's arrays, in place of 2 x N x the largest magnitude, and for mobility
+# 15 men a side over the four tables' cells of one half in place of 32 x the largest of either; (b) one man a square
+# -- the fifteen largest per-square maxima over the five tables in place of 15 x the one largest entry, every square
+# read, the pawn's cells on ranks 1 and 8 included. (c), a third, needs a behaviour change: load_FEN refusing more than
+# 8 pawns a side, which S161's and S208's comments say is deliberately not checked; then every pawn multiplicity 15 -> 8.
+#
+# AMENDED, phase 4's fast check (the same evening): the first version of (b) read the pawn's cells off ranks 1 and 8
+# because load_FEN refuses a pawn there. That does not bound every partial sum: board->psqt passes through a state
+# with a pawn on the eighth rank during a promotion (make_move_impl moves the pawn before it removes it, and the undo
+# path puts the pawn back on the promotion square). A proof built from this lead must read those cells, or state that
+# they are zero and assert it. Here all 32 of them read 0 at HEAD, at tonight's candidate and at the lambda_half
+# trial (dead columns), and `tight` re-run with them read prints every figure below unchanged (its new line counts
+# them, 0 of 32 nonzero at both vectors).
+#
+# == 3. The tighter bounds, HEAD and tonight's candidate (`S126_refit.py tight ... --terms`, the back-rank cells read)
+#
+== HEAD: .tuning/s126/pre/k/k.hpp, sha256 00908ee990bd6b4a01875392a138e20853489f537340aa3f26017f96922f59c6
+   the pawn's cells on ranks 1 and 8, read in the per-square maxima and minima: 0 of 32 nonzero
+   stage one mg, pawns a side 15: 18913
+          6285  psqt_mg the 15 largest per-square maxima, positive
+          2805  supported_mg: 15 x spread
+          1616  psqt_mg the 15 largest per-square minima, negated
+          1290  phalanx_mg: 15 x spread
+          1140  passed_free_mg: 15 x spread
+          1050  passed_king_own_mg: 15 x 7 x spread
+           945  passed_king_enemy_mg: 15 x 7 x spread
+           880  psqt_mg kings, highest or 0 less lowest or 0
+           727  piece_placement_mg: reach x |w| (unchanged)
+           645  passed_pawn_mg: 15 x spread
+           510  passed_safe_mg: 15 x spread
+           390  candidate_passer_mg: 15 x spread
+           210  pawn_structure_mg: 15 x each feature's own weight
+           180  isolated_file_mg: 15 x spread
+           150  weak_unopposed_mg: 15 x spread
+            90  isolated_backward_mg: 15 x spread
+   stage one eg, pawns a side 15: 17411
+          2790  psqt_eg the 15 largest per-square minima, negated
+          2730  passed_king_enemy_eg: 15 x 7 x spread
+          2472  psqt_eg the 15 largest per-square maxima, positive
+          1995  passed_king_own_eg: 15 x 7 x spread
+          1785  passed_pawn_eg: 15 x spread
+          1035  phalanx_eg: 15 x spread
+           885  candidate_passer_eg: 15 x spread
+           825  supported_eg: 15 x spread
+           795  passed_safe_eg: 15 x spread
+           764  piece_placement_eg: reach x |w| (unchanged)
+           465  pawn_structure_eg: 15 x each feature's own weight
+           345  psqt_eg kings, highest or 0 less lowest or 0
+           345  passed_free_eg: 15 x spread
+            90  isolated_file_eg: 15 x spread
+            90  weak_unopposed_eg: 15 x spread
+   stage one mg, pawns a side 8: 14524
+          6285  psqt_mg the 15 largest per-square maxima, positive
+          1616  psqt_mg the 15 largest per-square minima, negated
+          1496  supported_mg: 8 x spread
+           880  psqt_mg kings, highest or 0 less lowest or 0
+           727  piece_placement_mg: reach x |w| (unchanged)
+           688  phalanx_mg: 8 x spread
+           608  passed_free_mg: 8 x spread
+           560  passed_king_own_mg: 8 x 7 x spread
+           504  passed_king_enemy_mg: 8 x 7 x spread
+           344  passed_pawn_mg: 8 x spread
+           272  passed_safe_mg: 8 x spread
+           208  candidate_passer_mg: 8 x spread
+           112  pawn_structure_mg: 8 x each feature's own weight
+            96  isolated_file_mg: 8 x spread
+            80  weak_unopposed_mg: 8 x spread
+            48  isolated_backward_mg: 8 x spread
+   stage one eg, pawns a side 8: 12259
+          2790  psqt_eg the 15 largest per-square minima, negated
+          2472  psqt_eg the 15 largest per-square maxima, positive
+          1456  passed_king_enemy_eg: 8 x 7 x spread
+          1064  passed_king_own_eg: 8 x 7 x spread
+           952  passed_pawn_eg: 8 x spread
+           764  piece_placement_eg: reach x |w| (unchanged)
+           552  phalanx_eg: 8 x spread
+           472  candidate_passer_eg: 8 x spread
+           440  supported_eg: 8 x spread
+           424  passed_safe_eg: 8 x spread
+           345  psqt_eg kings, highest or 0 less lowest or 0
+           248  pawn_structure_eg: 8 x each feature's own weight
+           184  passed_free_eg: 8 x spread
+            48  isolated_file_eg: 8 x spread
+            48  weak_unopposed_eg: 8 x spread
+   mobility mg: 4456
+          1680  mobility_mg: 15 x spread of the four tables' cells (-13 to 99)
+          2776  threats_mg: threat_family_half() (unchanged)
+   mobility eg: 6353
+          2640  mobility_eg: 15 x spread of the four tables' cells (-57 to 119)
+          3713  threats_eg: threat_family_half() (unchanged)
+
+== candidate: .tuning/s126/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9
+   the pawn's cells on ranks 1 and 8, read in the per-square maxima and minima: 0 of 32 nonzero
+   stage one mg, pawns a side 15: 31046
+          8366  psqt_mg the 15 largest per-square maxima, positive
+          5670  passed_king_own_mg: 15 x 7 x spread
+          4155  passed_pawn_mg: 15 x spread
+          3270  supported_mg: 15 x spread
+          1879  piece_placement_mg: reach x |w| (unchanged)
+          1590  passed_free_mg: 15 x spread
+          1575  passed_king_enemy_mg: 15 x 7 x spread
+          1380  phalanx_mg: 15 x spread
+          1039  psqt_mg the 15 largest per-square minima, negated
+           630  candidate_passer_mg: 15 x spread
+           412  psqt_mg kings, highest or 0 less lowest or 0
+           375  pawn_structure_mg: 15 x each feature's own weight
+           255  isolated_file_mg: 15 x spread
+           240  passed_safe_mg: 15 x spread
+           180  weak_unopposed_mg: 15 x spread
+            30  isolated_backward_mg: 15 x spread
+   stage one eg, pawns a side 15: 17465
+          4973  psqt_eg the 15 largest per-square minima, negated
+          2835  passed_king_enemy_eg: 15 x 7 x spread
+          1365  passed_king_own_eg: 15 x 7 x spread
+          1350  passed_safe_eg: 15 x spread
+          1287  psqt_eg the 15 largest per-square maxima, positive
+          1170  phalanx_eg: 15 x spread
+           990  passed_pawn_eg: 15 x spread
+           960  candidate_passer_eg: 15 x spread
+           676  piece_placement_eg: reach x |w| (unchanged)
+           510  pawn_structure_eg: 15 x each feature's own weight
+           450  supported_eg: 15 x spread
+           300  passed_free_eg: 15 x spread
+           210  isolated_file_eg: 15 x spread
+           179  psqt_eg kings, highest or 0 less lowest or 0
+           120  isolated_backward_eg: 15 x spread
+            90  weak_unopposed_eg: 15 x spread
+   stage one mg, pawns a side 8: 22016
+          8366  psqt_mg the 15 largest per-square maxima, positive
+          3024  passed_king_own_mg: 8 x 7 x spread
+          2216  passed_pawn_mg: 8 x spread
+          1879  piece_placement_mg: reach x |w| (unchanged)
+          1744  supported_mg: 8 x spread
+          1039  psqt_mg the 15 largest per-square minima, negated
+           848  passed_free_mg: 8 x spread
+           840  passed_king_enemy_mg: 8 x 7 x spread
+           736  phalanx_mg: 8 x spread
+           412  psqt_mg kings, highest or 0 less lowest or 0
+           336  candidate_passer_mg: 8 x spread
+           200  pawn_structure_mg: 8 x each feature's own weight
+           136  isolated_file_mg: 8 x spread
+           128  passed_safe_mg: 8 x spread
+            96  weak_unopposed_mg: 8 x spread
+            16  isolated_backward_mg: 8 x spread
+   stage one eg, pawns a side 8: 12635
+          4973  psqt_eg the 15 largest per-square minima, negated
+          1512  passed_king_enemy_eg: 8 x 7 x spread
+          1287  psqt_eg the 15 largest per-square maxima, positive
+           728  passed_king_own_eg: 8 x 7 x spread
+           720  passed_safe_eg: 8 x spread
+           676  piece_placement_eg: reach x |w| (unchanged)
+           624  phalanx_eg: 8 x spread
+           528  passed_pawn_eg: 8 x spread
+           512  candidate_passer_eg: 8 x spread
+           272  pawn_structure_eg: 8 x each feature's own weight
+           240  supported_eg: 8 x spread
+           179  psqt_eg kings, highest or 0 less lowest or 0
+           160  passed_free_eg: 8 x spread
+           112  isolated_file_eg: 8 x spread
+            64  isolated_backward_eg: 8 x spread
+            48  weak_unopposed_eg: 8 x spread
+   mobility mg: 26505
+         22530  mobility_mg: 15 x spread of the four tables' cells (67 to 1502)
+          3975  threats_mg: threat_family_half() (unchanged)
+   mobility eg: 18092
+         14700  mobility_eg: 15 x spread of the four tables' cells (-980 to -38)
+          3392  threats_eg: threat_family_half() (unchanged)
+
+vector     bound                                   as the source proves it  tighter, sound  limit
+HEAD       stage_one_bound, 15 pawns a side                          27929           18913  32767 holds
+HEAD       stage_one_bound, 8 pawns a side                           27929           14524  32767 holds
+HEAD       mobility_threats, 15 men a side                            7521            6353  32767 holds
+candidate  stage_one_bound, 15 pawns a side                          41756           31046  32767 holds
+candidate  stage_one_bound, 8 pawns a side                           41756           22016  32767 holds
+candidate  mobility_threats, 15 men a side                           52039           26505  32767 holds
+stage_one_with_mopup is stage_one_bound plus mop-up's term, 0 at both vectors, so it reads the same.
+
+# == 4. What would have to change in the source for the compiler to check them (not done; a step of its own)
+#
+# - src/evaluation.cpp table_reach(): the per-square maximum and minimum over the five piece tables on every square,
+#   the pawn's cells on ranks 1 and 8 included (a promotion's partial sum stands a pawn there), or a static_assert that
+#   those cells are zero; the fifteen largest of each summed (std::sort is constexpr since C++20); the kings' spread as
+#   now.
+# - stage_one_half(): `2 * 15 * largest_entry(passed)` -> pawn_cells_reach(passed); `PS_FEATURE_COUNT * 15 *
+#   largest_entry(structure)` -> 15 x the sum of the three |w|.
+# - passer_family_half(): pawn_cells_reach() of free, safe and candidate, and 7 x pawn_cells_reach() of king_own and
+#   king_enemy, in place of the 2 x 15 (x 7) x largest forms.
+# - the mobility assert: per half, pawn_cells_reach() over the four tables' cells of that half plus that half's
+#   threat_family_half(), the larger half against 32767, in place of 32 x the largest of either half plus the larger
+#   threat half.
+# - The comments that state each bound, and the readers that repeat them -- S101_screen.py, S123_screen.py and
+#   S125_screen.py `headroom`, S126_refit.py `bounds` and its SNIPPETS (which refuse a moved source by design) -- in
+#   the same change. No line that runs moves, so bench and every node count are the parent's (INV-6), and the test is
+#   the compile: HEAD's constants pass both forms, a header between the two forms passes the new one only.
+# - (c) only with a load_FEN refusal of a ninth pawn and its test, a change on the UCI surface (specs.md, MANUAL.md).
+# Read at tonight's candidate: (a) and (b) alone bring stage one to 31046 and mobility to 26505, both under 32767.
