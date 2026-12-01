@@ -7,7 +7,7 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
-## 2026-12-01 16:25: S126 is open with phase 1 landed; S343's proposal is in; the guard games are next
+## 2026-12-01 15:25: S126 is open with phase 1 landed; S343 and S347 are in; the guard games are playing
 
 **Committed since the section below, none pushed:** `7940af7` (S126 opened with its research pass), `f7c703f`
 (S126's phase 1: `--hold-levels`, `feature_audit`'s free-set line, `verify_fit.py` at 1214; measured on S122's
@@ -16,6 +16,12 @@ corpus: free set 1141 columns, rank 1094, nullity 47, all dead or held, K 1.2171
   first: the order of `copy_ties` and `hold_levels` in `fit_step()` is untested and the refit's queen ties depend
   on it; `mobility_levels_held()` passes a free set with material and mobility free and the tables frozen, which
   DEC-371's free set is not.
+- **Live: S126's guard games**, 12000 games of HEAD's `datagen` at the corpus's settings, `--leaf qs`, seed
+  2027126000 (checked against 28 logged runs), launched 15:22:16 by `adocs/data/S126_refit.sh sample` from
+  `../chesso-s126b` (engine `f7c703f`, bench 4707943, the binary frozen in the output): console
+  `.tuning/s126/sample_console.txt`, output `.tuning/s126/sample/`, markers `S126-SAMPLE-(DONE|FAILED)`, due
+  about 17:00. **No gate passes while it holds the cores** (the tune build's plant tests time out), so nothing
+  is committed until it ends.
 - **S126's phase 2 is being written in `../chesso-s126b`** (at `f7c703f`): the guard games' stage first, then the
   tie test, DEC-373's filter, the audit and K on the filtered corpus, the tie list, the king-safety R-squared, the
   `fit`, `guard` and SPRT scripts. **The coordinator launches every run**: the 12000 guard games (about 1 h 40 m),
@@ -24,13 +30,18 @@ corpus: free set 1141 columns, rank 1094, nullity 47, all dead or held, K 1.2171
   fixed before landing, with its options completed to DEC-265's form and C6 split: C6 is the data policy alone
   (unchanged), **C6n is the generation's node budget, open, and asked of the owner only when S029 un-parks**.
   DEC-372's Context counts "nine choices"; with C6n they are ten, and its rulings stand as written.
+- **S344 is in**: fifteen open step files carry a dated section saying what the decisions since made of them;
+  S025 and S265 now have Open entries marked reserve. **DEC-374** rules what it found unruled: if S126 reads H0,
+  S152 runs next on the engine at HEAD; a tail screen back from the reserve trains on the rows the shipped
+  constants were last fitted on; S133's SPRT is owed only on a passed screen; S126's price is DEC-371's. S126's
+  own amendment is in `.tuning/coord/S344/S126_amendment.md` and is pasted when phase 2 lands.
 - **S347 is in**: the hours the machine ran, and capacity priced in four options for the owner, none taken. Its
   fast check corrected the recommendation's price: renting through phase two is $66 to $86 a `{0, 2}` verdict on
   demand, not $2 to $6, so only a qualifying test of a few dollars is recommended before phase two, and queued
   nights stay the first recommendation. `plan.md`'s cost paragraph now states days at the record's rate.
 - Worktrees removed at their steps' close, blobs verified: `../chesso-s267`, `../chesso-s267r`, `../chesso-s352`.
 
-## 2026-12-01 15:25: S352 is in; S126 opens next with its research pass, then the guard games
+## 2026-12-01 14:50: S352 is in; S126 opens next with its research pass, then the guard games
 
 **Committed since the section below, none pushed:** S267's record (`5db74d7`) and S352, `datagen` reading mate
 before the fifty-move clock (fast check: one low, a recorded command that did not reproduce, fixed first). DEC-373
@@ -38,7 +49,7 @@ records that S352's count is a bound, at most 9 of S122's 150000 games, and that
 those 9 with the 397 games stopped at the ply cap, by a filter on game id; the fixed validation set is not
 touched. In the section below, the S352 bullet under "In hand" is done; the rest stands.
 
-## 2026-12-01 14:30: S267 is read and closed; S126's refit is next; three questions wait on the owner
+## 2026-12-01 14:40: S267 is read and closed; S126's refit is next; three questions wait on the owner
 
 **The reading (S267, in `plan_done`; `adocs/data/S267_*`):**
 - **The gate passed.** Drift point, HEAD `81db9a3` against `1680439`, 8+0.08, Hash 16, 2000 games: Elo +334.88

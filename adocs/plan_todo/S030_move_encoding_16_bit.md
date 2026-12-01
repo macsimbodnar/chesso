@@ -3,11 +3,30 @@ goal:       move_t drops the moving piece and becomes 16 bits
 accepts:    perft node counts unchanged; identical tools/search_bench.py node counts and best moves against the preceding commit, or an SPRT verdict where the tree changes (INV-6); the speed change measured against the benchmark's own reported resolution and the keep-or-revert call made from that number — a zero is recorded as zero and does not block completion; the opening book and UCI layer still round-trip every move
 touches:    the encoding macros, src/bitboard.cpp, move ordering, the opening book, the UCI layer
 excludes:
-decisions:
+decisions:  DEC-266
 closes:
 blocks:
 paused_by:
 done:
+
+## Amended 2026-12-01, DEC-266 and S345: how its speed is read, and what it competes with
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`). No `accepts:` line is rewritten.
+
+- **The speed clause under 2 %.** Replaces the accepts' "the speed change measured against the benchmark's own
+  reported resolution and the keep-or-revert call made from that number" wherever the change is under 2 %: the
+  owner ruled on 2026-10-11 (DEC-266) that a behaviour-neutral speed verdict under 2 % on the workstation is read by
+  S270's method -- both sides built padded; an A/A of byte copies in the same session; interleaved pairs on
+  `bench 16` and S020's 300 positions with `tools/perf_counters` and hyperfine wall; a change counts only when its
+  cycles intervals on both workloads and its wall interval clear that A/A's floor the same way, and it is credited
+  if instructions move the same way, otherwise only if two layout perturbations of both sides agree; anything else
+  is recorded as zero. The section below estimates 1 to 3 %, so the method covers most of the range. The accepts'
+  "a zero is recorded as zero and does not block completion" stands, and so do the perft, INV-6 and round-trip
+  clauses.
+- **It competes with S345's findings** (`plan.md`'s Open entry; `2026-12-01_plan_adversarial-F12`). S345 ranks this
+  step against a second profile audit's findings on expected gain over risk, each against DEC-266's floor, and the
+  three low-priced steps at the end of the order are kept, retired or replaced on that reading. This step sits
+  behind S345 in the Open list, and an entry's dependencies are the entries above it.
 
 ## Estimate and risk
 

@@ -3,12 +3,55 @@ goal:       a complexity term moves the endgame score toward or away from zero, 
 accepts:    (1) complexity is a fitted linear sum of features `evaluate()` already holds -- pawn count, pawns on both flanks, a pawn-ending flag, a constant -- applied to the endgame half as `E + sign(E) * max(C, -|E|)`, the form the paper describes, except where either king stands alone (amended 2026-11-05, DEC-352: E is E1, and a lone king is mop-up's domain); (2) a test, with each precondition established first: the adjusted endgame score never has the opposite sign of `E`, it is zero where `E` is zero, and it **may** reach zero where `C <= -|E|` -- the 2026-10-07 proposal's "zero only where the unadjusted one is" contradicts its own formula and is not the contract; (3) the group is fitted through S262's nonlinear-group support with its gradient checked, every other constant frozen, from a nondegenerate seed (DEC-134 form b); (4) the term passes DEC-259's offline screen -- held-out loss on S122's regenerated corpus's own held-out qs view (amended 2026-11-05, DEC-352, as DEC-350 (7) for S124: DEC-349 made S082's set history) below the model without it by the pre-registered margin -- before any match, and a term that fails the screen is recorded and not measured; (5) one `{0, 5}` nElo SPRT, worst case and abort rule pre-registered (DEC-143); (6) INV-4 and INV-5 hold: nothing recomputed from bitboards that the stage does not already have, and the mirror case in `tests/test_evaluation.cpp` extended; (7) `adocs/specs.md` gains the term
 touches:    src/evaluation.cpp, src/evaluation.hpp, src/eval_tables.hpp, tools/tuner_groups.hpp, tests/test_evaluation.cpp, adocs/specs.md, src/eval_trace.hpp, tools/tuner_trace.hpp, tools/tuner_layout.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tools/truncation_scan.cpp, tools/eval_spread.cpp, tests/test_eval_trace.cpp, tests/test_eval_model.cpp, tests/test_walked_counts.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, tests/test_eval_positions.hpp (widened 2026-11-05, DEC-352)
 excludes:   the endgame scale factor and mop-up, which are S124's family; any change to the tapered PSQT
-decisions:  DEC-258, DEC-259, DEC-192, DEC-134, DEC-221, DEC-349, DEC-350, DEC-352
+decisions:  DEC-258, DEC-259, DEC-192, DEC-134, DEC-221, DEC-349, DEC-350, DEC-352, DEC-364, DEC-366, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374
 closes:
 blocks:
 paused_by:
 author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-11-05
 done:
+
+## Amended 2026-12-01, DEC-367 and DEC-372: reserve, and what of it exists
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`). No `accepts:` line is rewritten and DEC-352 is not changed;
+this section says what of the 2026-11-05 ruling no longer holds as written and what holds instead.
+
+**Reserve.** DEC-367 made this step conditional on S267's reading, and the reading fell in DEC-366 (3)'s outcome
+(a): DEC-372 (1) moved it, with S102's screen and S133, out of the open order into the reserve, from which each
+"returns only by a decision". Its file sat in `plan_current/` from 2026-11-05 with no `paused_by:` and went back to
+`plan_todo/`, where a reserve file lives, with S267's record (`5db74d7`); `plan_current/` no longer holds it.
+
+**What exists, looked at on 2026-12-01.**
+- Phase 0, committed in `260edde`: this file's research pass and ruling, and under `adocs/data/` the census
+  (`S266_census.cpp`, `S266_census.sh`, `S266_census.txt`) and the cost reading (`S266_cost.sh`,
+  `S266_cost_sink.patch`, `S266_cost.txt`).
+- On the workstation only, gitignored, under `.tuning/coord/S266/`: `brief.md`, `decision_draft.md` (the draft
+  DEC-352 took, items (1) to (13)), `S266_phase0.diff` with its `.sha256`, and `commit_phase0.txt`.
+- **No phase 1 exists.** No branch, worktree, staged diff or commit holds S266 code: of the commits naming S266,
+  `260edde` is phase 0 and `3c91ba6`, `e6ef283` and `5db74d7` are plan and record commits; no worktree and no
+  directory under `.tuning/` holds S266 work beside `coord/S266/`. The ruling's "Phase 1 is built on S102's landed
+  tree" was an order, not a build.
+
+**The base the ruling names.** Qualifies the ruling's "Order" paragraph, "Phase 1 is built on S102's landed tree, the
+screen after S102's". The phrase predates DEC-367's split of S102's landing into phase 1 alone. S102's phase 1
+landed at zero weight (`c41996f`), and the research pass's own count, `PARAM_COUNT` 1214 to 1218 on S102's landed
+tree, matches that tree; it is the second half, the screen after S102's, that needs S102's screen, which is reserve
+with this step (DEC-372 (1)). DEC-374 (2) leaves S266 as DEC-352 left it: a decision returning it from the reserve
+names its base tree and says whether S102's screen is played first, and until one does it cannot start.
+
+**The readings the ruling rests on.** Qualifies the ruling's "K" paragraph. Every reading of the research pass is
+at `2bf3ad4` and at K refit at S124's twelve cells, 1.3578. S124 closed with its family at its identity (DEC-364),
+and S126 keeps the thirteen cells frozen at F = 128 (DEC-371 (2), (15)): those cells never landed off F. DEC-352
+already has every reading re-read on the tree the screen runs on, at K refit there with K at the identity beside it;
+that tree is now one after S126, whose refit moves every shipped constant.
+- The instrument stays S122's regenerated corpus's own held-out qs view (accepts (4)); DEC-373 (3) leaves that set
+  untouched, while S126 trains on a copy of the corpus filtered by DEC-373 (2). DEC-374 (3) rules the training rows:
+  those the shipped constants were last fitted on, S126's filtered corpus if the refit landed and S122's
+  `corpus.tsv` if it did not, with the fixed validation set read in both cases.
+- DEC-352's consequence, that with a cell off F or C non-zero no mobility-level hold is null: S126 holds the levels
+  by projection, null only while every endgame factor sits at F (DEC-371 (12)). A C fitted non-zero ends that null
+  for any later refit, and DEC-367 puts a second, smaller refit after any tail family that lands after S126.
+- DEC-367: the pre-registration states the smallest effect its run can resolve beside the effect this file
+  forecasts.
 
 ## Why
 

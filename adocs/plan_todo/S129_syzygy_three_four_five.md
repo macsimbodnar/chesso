@@ -3,7 +3,7 @@ goal:       three, four and five man tablebase probing, written from the format 
 accepts:    written from the published format description and **not** derived from any existing prober, which is a large part of what this step costs (DEC-016, DEC-084); win-draw-loss probed in the search under a piece-count and depth bound, distance-to-zero at the root; **the five-valued result is honoured** -- cursed wins and blessed losses are not collapsed into win and loss, which is a real bug that throws away won games; SyzygyPath is a UCI option, because the rating list supplies the files rather than the engine; the SPRT that measures it is run with **adjudication off**, since adjudication is what makes tablebases look worthless in a normal harness run; a verdict of zero is recorded as zero
 touches:    src/, MANUAL.md
 excludes:   six and seven man, which are 149 GB and 17 TB
-decisions:  DEC-016, DEC-084, DEC-258
+decisions:  DEC-016, DEC-084, DEC-258, DEC-143, DEC-365, DEC-368
 closes:
 blocks:
 paused_by:
@@ -17,6 +17,29 @@ independent description of the compressed format exists that is enough to
 implement from without reading a prober. If none does, the step stops and is
 retired by a decision; Fathom (MIT) would need an explicit exception to the
 COPYING rule and DEPS approval, which the owner did not give.
+
+## Amended 2026-12-01, DEC-365 and S345: the feasibility check is S345's, and what DEC-365 adds
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`). No `accepts:` line is rewritten.
+
+- **The first act moved.** The feasibility check above is S345's accepts (1): whether a description of the
+  three-to-five-man compressed format exists that is independent of any engine's or prober's source and whose
+  licence consents, each source named and read, with "retire", "keep" or "keep as a different step" put to the
+  coordinator. This step is kept or retired on that answer (`plan.md`'s Open entry; `2026-12-01_plan_adversarial-F12`),
+  S345 may write into this file, and the step sits behind S345 in the Open list. A retirement is still a decision,
+  as the section above says.
+- **DEC-365** (2026-12-01): mop-up stays at zero, and the conversions it was built for are "the ones a tablebase
+  answers exactly (S129)"; lone-king conversions stay weak wherever nobody adjudicates and no tablebase plays. That
+  adds a use and no figure: the three-to-five-man worth is still unmeasured, as the section below says.
+- **Adjudication off is a harness change.** The accepts' SPRT "with adjudication off" owes DEC-143's fixed-rounds
+  A/A of 1000 games before its verdict; DEC-365 priced a resignation-off SPRT for mop-up at "up to 20 h and an A/A".
+  The rule predates this file's last amendment; `2026-12-01_plan_adversarial-F12` is where it was found missing here.
+- **DEC-368 on an H0: not settled by its text.** DEC-368 gives "a search feature whose SPRT reads H0 or no verdict"
+  the fixed 1000-pair estimate at 32+0.32, Hash 64, before its step closes. The accepts probe win-draw-loss "in the
+  search" and distance-to-zero at the root, so the probe sits in the search; but DEC-368 neither defines a search
+  feature nor names tablebases, and it says nothing of adjudication, while this step's SPRT must run with it off.
+  Whether the estimate is owed here, and whether it plays with adjudication off, is not ruled; S344 reported it to
+  the coordinator rather than deciding it.
 
 ## Last, and optional, and the reason is the licence rather than the Elo
 

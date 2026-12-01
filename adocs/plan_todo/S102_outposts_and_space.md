@@ -3,7 +3,7 @@ goal:       outpost and space terms in the evaluation, fitted like every other c
 accepts:    one SPRT verdict for the family -- outposts and space, each screened first (DEC-259), and a family H0 bisected into the two; each fitted with every other constant frozen, held-out error reported before and after; each reads a pawn-derived fill from `pawn_entry_t` or builds it itself at every evaluation, and the step states which and prices it, adding no second pawn pass (amended 2026-11-01 on S118's landing, DEC-332 (3)); INV-5 holds, asserted by the mirror case in tests/test_evaluation.cpp; the taper keeps the divisions HEAD has (S055 read H0) and the model guard's bound still holds; the trace (tools/tuner_trace.hpp, tools/tuner_layout.hpp) gains each feature, tools/eval_model.hpp having gone at S276 (amended 2026-11-04, DEC-351), and tools/tuner_groups.hpp a group per term with the partition properties intact; the fast suite green
 touches:    src/evaluation.cpp, src/evaluation.hpp, tools/tuner_trace.hpp, tools/tuner_groups.hpp, tests/test_evaluation.cpp, src/data_structures.hpp, src/eval_trace.hpp, tools/tuner_layout.hpp, tools/feature_audit.cpp, tools/truncation_scan.cpp, tools/eval_spread.cpp, tests/test_eval_trace.cpp, tests/test_eval_model.cpp, tests/test_walked_counts.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, tests/test_eval_positions.hpp (widened 2026-11-04, DEC-351 (12)), tools/tuner.cpp, tools/mutants/S118_pawn_cache.py, tests/test_tuner_box.sh, DEV_MANUAL.md, adocs/data/S124_coverage_rows.cpp, adocs/data/S124_factor_gradient_rows.cpp (widened 2026-11-11, the coordinator's ruling on phase 1's question 2), adocs/data/S083_tuner_preconditions.cpp, adocs/data/S101_gradient_rows.cpp, adocs/data/S124_gradient_rows.cpp (widened 2026-12-01, the coordinator's ruling: B1, DEC-361, edits these three other steps' programs, each a copy of the case's finite difference)
 excludes:   threat terms, which are S101; mobility, which exists; any term that needs a pass over the board that is not already being made -- a fixed sequence of shifts and masks over sets the term already builds, as P6's knight moves of the outpost squares, is not such a pass (amended 2026-11-04, DEC-351)
-decisions:  DEC-071, DEC-259, DEC-332, DEC-351
+decisions:  DEC-071, DEC-259, DEC-332, DEC-351, DEC-349, DEC-352, DEC-361, DEC-364, DEC-366, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374
 closes:
 blocks:
 paused_by:
@@ -27,6 +27,39 @@ a term here that needs one builds it once per evaluation. S039 read H0 (record `
 revert `74d0adf`): the lazy shortcut and the clamp are kept. S122's design
 waits on the owner's amendment before S121 starts (DEC-258), and that
 amendment binds here.
+
+## Amended 2026-12-01, DEC-371 and DEC-372: phase 1 landed, the screen and its SPRT reserve
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`). No `accepts:` line is rewritten; this section says what
+replaces what, and adds to the landing section's own account of DEC-366 and DEC-367 near the end of this file.
+
+**What is done and what is not.** Phase 1 landed at `c41996f` on 2026-12-01: the twelve cells, 24 tuner columns,
+in the tree at zero weight, with DEC-361's per-column finite-difference step (B1). The accepts are not met -- no part
+is screened, no SPRT is played -- and the step stays pending. The section above names S082's fixed validation set;
+DEC-351 (7) to (10) put the screen on S122's regenerated corpus and its own held-out qs view instead (DEC-349 (6)),
+as the draft below has it.
+
+**Reserve.** S267's reading fell in DEC-366 (3)'s outcome (a), and DEC-372 (1) moved S102's screen out of the open
+order into the reserve with S266 and S133: "S102's phase 1 stays landed and its file says so", the file is back in
+`plan_todo/`, and the screen with its SPRT "returns only by a decision". The terms stay in the tree at zero weight.
+
+**S126 does not fit them.** Replaces the landing section's "S126's research pass names S102's columns among the
+parameters it may free, so the refit may fit them before any screen does". DEC-371 (2) freezes S102's 24 at zero in
+S126's refit with every other column that does not ship: freed, they would put an unscreened family inside a
+constants verdict, +6.74 % instructions with no attribution (DEC-371's Rejected). DEC-371 (2) placed the screen after
+S126 and S127 against the refit's constants; DEC-372 (1) then moved it to the reserve.
+
+**What a return re-reads.** Adds to the landing section's list "Stale in the draft since 2026-11-11", which already
+names K, the identity rule's expected rank, its dependencies and every corpus figure:
+- the base is the tree after S126, and after S127 if its lane has run: the refit moves every shipped constant
+  (DEC-371 (2)), and K is refit there with K at the identity beside it (DEC-352's rule);
+- the draft names S122's `corpus.tsv` as it stands; S126 trains on a copy filtered by DEC-373 (2), 406 games out, and
+  reads the fixed set untouched (DEC-373 (3)); DEC-374 (3) rules that a returned screen trains on the rows the
+  shipped constants were last fitted on -- S126's filtered corpus if the refit landed, S122's `corpus.tsv` if it
+  did not -- and reads the fixed validation set in both cases;
+- if the family lands after S126, a second, smaller refit follows it (DEC-367's consequences);
+- the pre-registration states the smallest effect its run can resolve beside the effect this file forecasts
+  (DEC-367, already noted in the landing section).
 
 ## Why these two and not a longer list
 

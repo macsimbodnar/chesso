@@ -18123,3 +18123,42 @@ Rejected:     Leaving the corpus as it is (the reading nearest DEC-371 (8)'s sec
               figure on record).
 Consequences: S126's data preparation writes the filter and its digests before the guard games are read. S357
               fixes the ply cap's unread last position for later corpora.
+
+## DEC-374  2026-12-01  What S344 found unruled: S152 after a refit that reads H0, and what a return from the reserve reads
+Tags:         plan, reserve, rating, claim, corpus, screen, s344, s152, s126, s127, s102, s266, s133, s346, s347,
+              dec-372, dec-371, dec-373, dec-352, dec-259, dec-349, dec-258, 2026-12-01_plan_adversarial-F11
+Context:      S344 amended the open step files to the decisions in force and reported where no decision says what
+              an implementer does. (a) DEC-372 (3) puts S152 "on the refit engine", and if S126 reads H0 nothing of
+              it lands (DEC-371 (10)). (b) DEC-352 builds S266's phase 1 on S102's landed tree and screens it after
+              S102's screen, and S102's screen is reserve (DEC-372 (1)). (c) Which training rows a tail screen
+              returned from the reserve reads is not ruled: S122's `corpus.tsv` or S126's copy filtered by DEC-373
+              (2). (d) S133's accepts say "an SPRT verdict, recorded whatever it is", and DEC-259 (a) says a term
+              that fails the screen plays no match. (e) Two prices for S126 are on record: DEC-371's 7.4 / 21 / 89 h
+              and S347's table at 3.7 / 25.4 / 35.7 h. (f) DEC-368 does not say whether it binds S129.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **If S126 reads H0 or no verdict and nothing lands, S152 runs next on the engine then at HEAD**,
+              after S126's own 32+0.32 estimate (DEC-371). The claim is read on the engine as it stands, at both
+              controls; it does not wait for S127 or another strength step.
+              (2) **S266 stays as DEC-352 left it.** A decision returning it from the reserve names its base tree
+              and says whether S102's screen is played first; until one does, it cannot start.
+              (3) **A tail screen returned from the reserve (S102, S266, S133) trains on the rows the shipped
+              constants were last fitted on**: S126's filtered corpus if the refit landed, S122's `corpus.tsv` if
+              it did not, and reads S122's corpus's own fixed set, its qs view, in both cases (DEC-373 (3)
+              leaves that set untouched).
+              (4) **S133's accepts are read under DEC-259 (a)**: a family that fails the offline screen plays no
+              match and its zero is recorded; the SPRT its accepts name is owed only on a passed screen.
+              (5) **S126's price is DEC-371's**; S347's row was computed before the design was fixed, and S346
+              states DEC-371's when it re-derives the cost section.
+              (6) **Not ruled here:** whether DEC-368's 32+0.32 estimate is owed if S129's SPRT reads H0, and
+              whether it plays with adjudication off as S129's own SPRT must. DEC-368's text names neither
+              tablebases nor adjudication. S129's pre-registration states both before its first game, if
+              S345 keeps the step.
+Why:          The list is the authority while the owner is away, and a run that ends in the night must find its
+              successor written; the other four are readings an implementer would otherwise have to guess.
+Rejected:     S152 waiting for S127 after an H0 (the lane's gain is unknown and S152 is what the owner's question
+              on the phase waits for; S127 still runs earlier whenever the machine would idle). Returning S266 on
+              S102's zero-weight tree now (a return is a decision of its own, DEC-372 (1)). Fixing a tail screen's
+              rows to S122's corpus whatever the refit did (the screen would then be read against constants fitted
+              on other rows).
+Consequences: S152's preparation can start while S126's SPRT plays. S344's amendments carry these readings by
+              reference; no step file is rewritten for them.

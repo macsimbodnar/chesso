@@ -20,7 +20,7 @@ touches:    rating.sh, adocs/data/, adocs/specs.md, adocs/plan.md
 excludes:   changing the reference manifest or the rating procedure, which S087 and
             S088 fixed; any conclusion about an individual patch, which a gauntlet
             cannot attribute
-decisions:  DEC-019, DEC-020, DEC-072, DEC-074, DEC-077, DEC-108, DEC-258
+decisions:  DEC-019, DEC-020, DEC-072, DEC-074, DEC-077, DEC-108, DEC-258, DEC-366, DEC-369, DEC-370, DEC-371, DEC-372, DEC-374
 closes:     2026-08-21_adversarial-F04
 blocks:
 paused_by:
@@ -35,6 +35,80 @@ control are reported beside it and qualify the claim; they do not move the
 bar. S264 installs the anchors this run needs and recomputes its cost with
 the larger manifest. S267's drift gate sits before S126, so this run is
 reached only if that gate passed or the owner ruled past it.
+
+## Amended 2026-12-01, DEC-366, DEC-369, DEC-370 and DEC-372: what S267's reading leaves this step
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`). No `accepts:` line is rewritten; this section says which
+clauses no longer hold as written and what holds instead.
+
+**Still the claim.** S267 read the anchor mean R 3043.08 with h 29.78 over six anchors at 10+0.2
+(`adocs/data/S267_gauntlet_reading.txt`): DEC-366 (3)'s outcome (a), and a dated reading at the standing control
+that is expressly not the claim, which stays this step's (DEC-366, DEC-369 (6), DEC-372). DEC-258 (1)'s bar does not
+move: the claim is this step's anchor-mean point estimate at 10+0.2, with its interval and the second control
+reported beside it.
+
+**When, and on which engine.** Replaces the accepts' "when the pending order is close to exhausted and a 3000 claim
+is in reach". The 2026-10-08 section's condition on S267's gate is met: it passed, G +334.88 +/- 18.89 against 232.
+DEC-372 (3) puts this step on the machine directly behind S126 -- "S152's claim on the refit engine at both
+controls" -- and ahead of S127 while the network is parked, so the order is not close to exhausted when it runs.
+DEC-108's "once" now reads as three readings: S240's, S267's and this one (DEC-366's consequences). The engine is
+the tree S126 leaves: its paste on H1. On S126's H0 or no verdict nothing lands (DEC-371 (10)), and DEC-374 (1)
+rules that this step then runs next on the engine at HEAD, after S126's own 32+0.32 estimate, at both controls,
+without waiting for S127 or another strength step.
+
+**The anchors.** Qualifies `excludes:` "changing the reference manifest or the rating procedure". The manifest is
+S264's seven, as `adocs/data/S264_anchors.md` holds it. Until the owner rules on Stash v21.0 (below), DEC-370's rule
+stands for any gauntlet (DEC-372 (6)), so for both of this step's controls: Stash v21.0 within DEC-075's 1.0 % and no
+other breach, the seven-anchor reading; `rating.sh` void on the forfeit rate, Stash v21.0 the only engine over
+1.0 % and no other clause of the abort rule firing, the reading taken over the six other anchors -- its 668 games
+removed from the PGN, the sweep issued by hand in `S088_solve.sh`'s form (`adocs/data/S267_gauntlet_solve.sh` is
+S267's), R the mean of the six solves, h with t at 5, and the record saying six anchors wherever R appears; any
+other breach, void and restart from zero. DEC-370 was written for 10+0.2, and the five runs its context lists are
+all at 10+0.2: Stash v21.0's forfeit rate at the second control has not been read.
+
+**Asked of the owner on 2026-12-01, not ruled (DEC-372 (6)): does Stash v21.0 stay in the anchor set?** *Why:* in
+five gauntlets at 10+0.2 it lost on time 3, 5, 3, 9 and 10 of its 668 games, every other anchor 0 -- 0.45 to
+1.50 %, two of five runs over DEC-075's 1.0 % -- each forfeit a hang in its own process, DEC-076's kind (DEC-370);
+the anchor set is outside this step's own scope (`excludes:`), so no implementer can settle it.
+- *Drop it, and add a replacement near 2700 when the set is next extended* (the coordinator's recommendation).
+  Changes: this step reads six anchors, unless a replacement is installed first, which is a manifest change and a
+  step of S264's kind. Costs: none in machine time; 668 games fewer a control, about 30 minutes at 10+0.2 (the cost
+  section below). Risks: R over six is not the seven-anchor quantity, and h is about 13 % wider at an equal spread
+  (DEC-370 (2)). Unmeasured: the engine against an anchor near 2700, until a replacement is in.
+- *Keep it under DEC-370's rule.* Changes: nothing. Costs: its 668 games a control are played either way and read
+  nowhere when the run falls back. Risks: the anchor count is not known before a run; at its pooled rate a run
+  falls back about one time in four, and at the rate of S267's first run 79 % of the time (DEC-370). Unmeasured:
+  its rate at the second control.
+- *Raise its forfeit limit.* Changes: DEC-075's abort rule, for one anchor. Costs: none in machine time. Risks:
+  the hang's free points enter R (DEC-370's Why; in S267's second gauntlet 10 of chesso's 585.5 points against it
+  came from forfeits). Unmeasured: nothing new.
+- The recommendation's reason, from DEC-370's Why: leaving the anchor out lets none of the hang's points into R,
+  and a dropped anchor voids no run.
+
+**How R and h are read.** `rating.sh` prints one ordo solve per anchor and neither an anchor mean nor an interval
+(DEC-369's context). DEC-369 (1) defined R as the plain mean of the solves and h as t(0.975, n-1) s / sqrt(n) for
+S267's reading, and S267's reader, `adocs/data/S267_gauntlet_reading.py`, prints both with DEC-366 (2)'s qualifiers:
+the per-anchor line, the fitted line's value at 3000 and the mean over the anchors within 200 of the mark. R and h
+reach this step through the anchors paragraph above: DEC-372 (6) carries DEC-370's rule to any gauntlet until the
+owner rules, and DEC-370 (1) and (2) read R and h as DEC-369 (1) has them, over seven solves or six. So the
+accepts' "its interval" is DEC-369 (1)'s h. No decision applies DEC-366 (2)'s qualifiers, the fitted line and the
+near-mark mean, to this step; whether it reports them is its pre-registration's to state. The list's ratings:
+DEC-369 (2) solved S267's anchors against the list as computed on the day, fetched before the first game by the
+reading script's own plain request. `rating.sh` fetches after the games, through a request that names the project, until S355 lands, and
+DEC-369's consequences say the script's fetch stands in until then.
+
+**The second control** is not chosen, and no decision chooses it. S267's 32+0.32 run on the drift's pair read
+1.055 +/- 0.047 of the 8+0.08 nElo, recorded for this step's second control and entering no outcome; it is
+self-play, not a gauntlet.
+
+**The price.** Beside the cost section below: S267's second gauntlet played the same 4676 games at 10+0.2 in
+3 h 10 m 55 s, about 1470 games an hour against the 1349 measured there. S347's record, section (4), prices this step
+at 10.1 / 13.6 / 31.6 machine-hours (low, middle, high): the 10+0.2 gauntlet at 3.18 h, the second control from this
+file's own table, unmeasured -- 20+0.4 6.9 h, 30+0.6 10.4 h, 120+1 28.4 h.
+
+**The network.** DEC-179 un-parks S029 "by a decision taken when S152 reads the mark, not before". DEC-372 (2) has
+put that timing to the owner, restated whole in S029's file; until the owner rules, DEC-179 stands and nothing in
+this step changes.
 
 ## Cost with S264's manifest (written by S264, 2026-10-13)
 

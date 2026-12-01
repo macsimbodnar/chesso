@@ -6,11 +6,28 @@ accepts:    fixed-depth time measured against the two-stage build on all three s
             step's own evidence predicts the timing may well be worse again.)
 touches:    src/search.cpp move picker and staging, src/evaluation.cpp score_move
 excludes:   attempting it before S023 and S024 exist, which is the whole reason it was set aside
-decisions:  DEC-022, DEC-258
+decisions:  DEC-022, DEC-258, DEC-273, DEC-368
 closes:
 blocks:
 paused_by:
 done:
+
+## Amended 2026-12-01, DEC-273 and DEC-368: reserve since S023's verdict 1 read H0
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`). No `accepts:` line is rewritten.
+
+- **The condition.** Replaces the section below's "run only if S023 is kept": DEC-273 (2026-10-13) split S023 into
+  two verdicts, the capture-history margins first and the ordering key in `score_move` second, and made this step
+  conditional on verdict 2's H1. Verdict 1 read H0 on 2026-10-15 and was reverted (`0cdd39a`); verdict 2 never ran,
+  and this step returned to the reserve, as the section below says it would. `plan.md`'s "Reserve and parked" lists
+  it there with S265, returned on S023 verdict 1's H0.
+- **The goal's premise.** "Now that capture history exists" does not hold: capture history is not in the tree.
+  `excludes:` binds as written, and S023's half of it is not met.
+- **No decision returns it**, and `plan.md` gives it no Open entry; S344 handed the coordinator the sentence that
+  settles which of the two the plan's rule wants (an Open entry marked reserve, or the rule naming the exemption).
+- **DEC-368** (2026-12-01), if it ever plays: should its SPRT read H0 or no verdict, the fixed 1000-pair estimate at
+  32+0.32, Hash 64, is taken before the step closes, and an interval clear of zero on the positive side opens an
+  SPRT there in S283's form. The timing gate in front of the SPRT is unchanged.
 
 ## Promoted 2026-10-08, DEC-258
 

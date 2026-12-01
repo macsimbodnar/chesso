@@ -3,11 +3,49 @@ goal:       the piece-square tables become king-relative -- indexed by a king bu
 accepts:    an SPRT verdict, recorded whatever it is; the bucket scheme is stated and deliberately small -- enemy-king-side mirroring (two buckets) or own-king file buckets (up to four), chosen by held-out fit error before any match is played, and the choice recorded with the error figures; INV-4 holds across a king move that crosses a bucket boundary -- the accumulators are rebuilt there, and the existing accumulator-equals-recompute test gains exactly that case; the nps cost of the rebuild is measured and recorded next to the verdict, with the bucket-crossing frequency counted over a real search; tools/eval_model.hpp carries the same buckets (S262's trace once it has landed, DEC-259), tools/tuner_groups.hpp gains the groups, and the partition properties hold; every entry is fitted on the S082 corpus with the S077 provenance stamp
 touches:    src/eval_tables.hpp, src/evaluation.cpp, src/bitboard.cpp add_piece/remove_piece/move_piece, tools/tuner_trace.hpp, tools/tuner_groups.hpp, tests/test_evaluation.cpp
 excludes:   NNUE, parked at DEC-054 -- this is a table indexed by a bucket, not a network; any change to the terms around the tables
-decisions:  DEC-071, DEC-084, DEC-087, DEC-259
+decisions:  DEC-071, DEC-084, DEC-087, DEC-259, DEC-349, DEC-366, DEC-367, DEC-372, DEC-373, DEC-374
 closes:
 blocks:
 paused_by:
 done:
+
+## Amended 2026-12-01, DEC-349, DEC-367 and DEC-372: reserve, on the law-correct corpus, after the refit
+
+Written by S344 (`2026-12-01_plan_adversarial-F11`). No `accepts:` line is rewritten; this section says what
+replaces what.
+
+**Reserve.** S267's reading fell in DEC-366 (3)'s outcome (a), and DEC-372 (1) moved this step, with S102's screen
+and S266, out of the open order into the reserve; each "returns only by a decision". Nothing below starts it.
+
+**The corpus and the held-out set.** Replaces the accepts' "every entry is fitted on the S082 corpus" and section
+3's sentence of the same words, as to the corpus; S077's provenance stamp holds. DEC-349 (6) makes S082's fixed
+views history, read by no new fit, and DEC-349 (5) puts the refit on a corpus S331's `datagen` wrote under the laws;
+DEC-367 amends this step to that corpus. The held-out error that chooses the bucket scheme is read on that corpus's
+own held-out set, not on S082's fixed validation set, which DEC-259 (a) named and DEC-349 (6) made history. On disk
+today that corpus is S122's regenerated one, the corpus S124's, S102's and S266's screens were ruled onto (DEC-350
+(7), DEC-351, DEC-352); S126 trains on a copy of it filtered by DEC-373 (2) and reads its fixed set untouched
+(DEC-373 (3)). DEC-374 (3) rules which: a returned S133 trains on the rows the shipped constants were last fitted
+on -- S126's filtered corpus if the refit landed, S122's `corpus.tsv` if it did not -- and reads the fixed
+validation set in both cases.
+
+**The screen before the match.** DEC-259 has been in `decisions:` since 2026-10-08 and its form never reached the
+accepts. The king-relative tables are a family of one: the scheme the held-out error chooses is kept only if it
+lowers held-out loss by more than the margin the pre-registration states, and one that fails "is recorded with its
+figures and plays no match" (DEC-259 (a)). DEC-374 (4) rules the reading: the accepts are read under DEC-259 (a),
+so a scheme that fails the screen plays no match and its zero is recorded, and the SPRT the accepts name, one
+`{0, 5}` nElo run with DEC-143's worst case and abort rule (DEC-259 (b)), is owed only on a passed screen. DEC-367
+adds that the pre-registration states the smallest effect its run can resolve beside the effect this file
+forecasts (section 6: single digits per bucketed feature, and two failures out of four attempts).
+
+**The order.** Replaces "It sits directly ahead of S126 so the full refit covers whatever it ships" and section 7's
+"S126 (immediately after)". S126 runs before this step (DEC-367). If S133 returns and lands after S126, "a second,
+smaller refit follows it" (DEC-367's consequences), and its screen reads against the tree then in force, which holds
+the refit's constants if S126 lands them. Section 7's S029 line holds: the network is still parked (DEC-179, DEC-372
+(2)).
+
+**The mirror the accepts name.** `tools/eval_model.hpp` went at S276; the accepts' own parenthesis, "S262's trace
+once it has landed", is what applies: the trace carries the buckets, as DEC-351 recorded the same change for S102,
+and `touches:` already names `tools/tuner_trace.hpp`.
 
 ## Created by the second review, DEC-087, on the owner's explicit approval
 

@@ -521,7 +521,7 @@ entries only, with S126 priced on S083's record.
 
 ### 2026-12-01_plan_adversarial-F11 — low — Four open step files contradict decisions that moved them, and two pending files are outside the Open list
 
-Status: planned -- S344
+Status: closed -- S344, 2026-12-01; no audit has re-run it since. Previously: planned -- S344
 
 **Evidence.**
 
