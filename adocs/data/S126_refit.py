@@ -126,6 +126,9 @@ BEST = re.compile(r"^best: train ([0-9.]+)\s+validation ([0-9.]+)\s+.*\(start ([
 EPOCH = re.compile(r"^epoch\s+(\d+)\s+train (\S+)\s+validation (\S+).*?(\*)?$")
 PATIENCE = "no improvement in "
 RUN = re.compile(r"^// run\s+(\d+) epochs max")
+# Under --lambda above 0 (a phase 3 trial) the tuner adds a `wdl` column, the held-out
+# error against the game result, which the checkpoint and the stop read; fit-read prints it.
+WDL = re.compile(r"^best: .*\swdl ([0-9.]+)\s+\(start .*\swdl ([0-9.]+)\)")
 SIGNIFICANCE = 1.645
 AGREEMENT = 2.58
 
@@ -169,6 +172,7 @@ def fit_read(args):
     best_epoch = 0
     patience = False
     best = None
+    wdl = None
     cap = None
     for line in open(args.log, encoding="utf-8", errors="replace"):
         m = EPOCH.match(line.rstrip("\n"))
@@ -179,6 +183,9 @@ def fit_read(args):
         m = BEST.match(line)
         if m:
             best = m.groups()
+        m = WDL.match(line)
+        if m:
+            wdl = m.groups()
     header = args.log[:-len(".log")] + ".hpp"
     if os.path.exists(header):
         for line in open(header, encoding="utf-8"):
@@ -188,7 +195,8 @@ def fit_read(args):
     if best is None:
         raise Refused(f"{args.log} has no best: line; the fit did not finish")
     print(f"fit {args.log}: stopped {'patience' if patience else 'cap'}, cap {cap}, best epoch "
-          f"{best_epoch}, validation {best[3]} -> {best[1]}, train {best[2]} -> {best[0]}")
+          f"{best_epoch}, validation {best[3]} -> {best[1]}, train {best[2]} -> {best[0]}"
+          + (f"; against the result (wdl, what the stop read) {wdl[1]} -> {wdl[0]}" if wdl else ""))
     return 0
 
 

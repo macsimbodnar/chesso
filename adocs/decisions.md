@@ -18346,3 +18346,76 @@ Rejected:     Keeping the lane open for documents only, S360's planning (it is n
 Consequences: `plan.md` and S029's standing return to parked; `adocs/past_the_mark_proposal.md` stays as the
               proposal it is. The next time the network is raised is S152's reading, with the proposal's choices
               restated whole.
+
+## DEC-379  2026-12-01  S126's two stops are answered by measurement: the guard's gap is the population read, nothing moved at flat gain, and the candidate is played as fitted
+Tags:         evaluation, tuning, refit, guard, held-out, population, scale, phase, k, adam, sprt, s126, s122, s083,
+              s127, s367, dec-371, dec-373, dec-376, dec-170, dec-349, dec-299, dec-368, dec-063
+Context:      S126's fit ended on its marker at 19:24 (two margin rounds, 275 then 325; best epoch 4000; validation
+              0.084846 to 0.081738 at the training K) and two stops were open before any paste.
+              **The guard's second condition failed** (DEC-371 (1), DEC-376 (5)): the candidate's gain on HEAD's guard
+              games read +0.002197 +/- 0.000127, on the fixed set at its own K +0.002852 +/- 0.000133, 0.000655
+              apart against 0.000474 allowed; S122's side sample, fresh games of the corpus's own engine, read
+              +0.002274. **The movement report showed far movers** (DEC-371 (5)): 50 columns by 200 or more, the
+              queen's mobility at 25 to 27 from 79 to 1502 and -22 to -980, whole mobility rows shifted against each
+              other by half, pawn 84 to 96.
+              Phase 3 read both by measurement (`adocs/data/S126_phase3_guard.txt`, `_counterfactuals.txt`,
+              `_movers.txt`, `_scale.txt`, `_adam.txt`):
+              (a) The gap is neither selection (the validation loss stays within 0.081738 to 0.081752 from epoch
+              2900 to 6000; round 1's vector shows the same gap) nor K (it stays at any common K). It is the
+              population. About 3.7 % of every set's rows stand on positions that recur in other games, 99 % of them
+              endgames and 86 % from drawn games, and on those rows the gain is about ten times the average, +0.024
+              in all three sets. The corpus's preparation took the fixed set's positions out of the training rows
+              and `sample-prep` takes training positions out of the fresh samples, so the fixed set keeps all its
+              recurring rows and the prepared samples half of theirs. Read on one population the three sets agree:
+              every qs row, guard +0.002635 and side +0.002769 against +0.002852 (1.15 and 0.44 errors); rows that
+              recur nowhere, +0.001871 and +0.001933 against +0.002011 (0.82 and 0.47 errors). HEAD's games and the
+              corpus's engine's agree within 0.36 to 0.71 errors.
+              (b) No group moved at flat gain and none fitted the training run: set back to its start values, the
+              queen's cells 25 to 27 cost +0.000064 on fresh games (8 errors), the cells under 5000 games of support
+              +0.00013 (8 errors), all 50 far movers +0.0023 (28 errors). Only one king square reads inside 1.645
+              errors. The mechanism is Adam's step, about the learning rate whatever the gradient's size, which
+              carries a thin near-collinear pair to an optimum 23 times further than either half alone.
+              (c) The whole-row shift is the piece values tilted by phase, a change of scale by phase that nothing
+              holds: the candidate's score against HEAD's has slope 0.79 at phase 0 to 3 rising to 1.155 at phase 20
+              to 23, with the global K unchanged (ratio 1.002). Its cause is in the labels: K fitted per phase at
+              HEAD's constants reads 0.81 in the endgame and 1.42 in the middlegame. **About half the held-out gain
+              is that recalibration**: with each vector at its own K per phase the gain is +0.00147 on the fixed
+              set, +0.00104 on the guard games, +0.00122 on the side sample. None of DEC-371 (9)'s guards reads a
+              scale; S083's paste hid a mate after a global move of about a tenth.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The guard's stop is answered and the corpus is not regenerated.** The failed condition compared
+              two populations; on one population it passes, and the two engines' fresh games agree. The ruling file
+              `.tuning/s126/guard/ruling.txt` names this decision and the reading's sha256, which
+              `adocs/data/S126_sprt.sh` requires. **A later guard fixes its population before it is read**: rows
+              not on a training position, in every set, the fixed set included.
+              (2) **DEC-371 (5)'s stop did not fire.** Nothing moved apart at flat gain; the far movers stay as
+              fitted.
+              (3) **The candidate is pasted and played as fitted**, DEC-371's one `{0, 5}` SPRT at 8+0.08, with the
+              change of scale by phase named in its pre-registration as the risk it carries: the endgame scores
+              fall by about a fifth and the middlegame's rise by about a seventh against search margins set on the
+              old scale. The paste reads, beside DEC-371 (7)'s and (9)'s list: K per phase at HEAD and at the
+              candidate, the score slope by phase, and `S124_adjudication.py`'s reading of the resignations, since a
+              smaller endgame score meets the harness's adjudication (DEC-371 (10)).
+              (4) **On H0 or no verdict**, after DEC-371's 32+0.32 estimate, the next candidate is the same fit
+              with K held per phase at HEAD's constants, so that the scale by phase stays HEAD's and only the shape
+              is fitted; it needs a tuner option behind three tests (a constant table reproduces today's fit bit for
+              bit; the finite-difference gradient check with a varying table; a planted phase-dependent K tilts
+              today's tuner and not the new one) and is chosen on S122's side sample, each vector at its own K per
+              phase, HEAD's guard games unread until the final guard. It is written, unbuilt, while the SPRT plays.
+              **On H1** the candidate ships and S127's lane refits the search on the new scale, as planned.
+              (5) **The methods study's first proposal, a pull toward the shipped vector, is not adopted**: its
+              premise, cells walking at flat loss, is contradicted by (b), and a pull toward constants fitted on
+              labels DEC-349 found wrong is DEC-170's objection as written. In DEC-170's terms this is not a second
+              ridge. Its fifth proposal's design stands for refits by (1): fresh games on a fixed population decide
+              and report, the fixed set stops the fit.
+Why:          The fit did what its design asks of it and both stops rested on comparisons the readings corrected;
+              the open question, whether a rescale by phase helps a search tuned on the old scale, is one only the
+              pre-registered match can answer.
+Rejected:     Regenerating the corpus by HEAD, DEC-371 (1)'s recommended answer to a failed guard (the two engines'
+              fresh games agree; about 21 hours for nothing the readings ask for). Fitting with K held per phase
+              first and playing that (a design change after the result, on a diagnosis; it is the fallback, not the
+              experiment that was registered). A ridge, more ties, a lower learning rate or a larger epsilon (each
+              gives up gain measured on fresh games). Playing the as-fitted candidate and the per-phase one in two
+              matches at once (one change at a time).
+Consequences: The SPRT's pre-registration names the scale by phase. `adocs/data/S126_refit.sh` gains a trial
+              option for a later candidate. S367's proposals 1 and 5 are settled for S126 as above.

@@ -1,0 +1,120 @@
+S126 phase 3, 2026-12-01: the script items' smokes.
+
+== 1. S126_sprt.sh line 3 (DEC-376 (1)):
+# S126: THE REFIT -- every shipped constant of the hand-crafted evaluation, 1131 columns,
+
+== 2. S126_refit.sh pre_check's audit clause (S126_audit_check.py run on the report, not check.txt grepped):
+S126 phase 3: pre_check's audit clause, smoked. Two copies of .tuning/s126/pre under /home/max/ws/chesso/.tuning/coord/S126/phase3/precheck_smoke: pre_ok as it is, and pre_edited
+with report.txt's free-set line edited to 'rank modulo 2^61-1 1083, nullity 48' while its stored check.txt still says
+'audit-check: pass' (the old clause grepped check.txt and would have passed it). Each copy's ties.txt header line names
+its own report's path, as the ties stage writes it, since pre_check compares the list byte for byte with a fresh run.
+SMOKE=1 (the outputs' rule), TUNE_BUILD this worktree's build-tune, clean at e3846e4.
+== precheck, PRE_OUT=pre_ok
+pre       the audit's pass, K 1.2240, the tie list, the R^2 pass: on sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e, this free set and freeze list, clean builds at e3846e4's sources
+S126-PRECHECK-DONE /home/max/ws/chesso/.tuning/coord/S126/phase3/precheck_smoke/pre_ok
+== precheck, PRE_OUT=pre_edited
+pre       refused: adocs/data/S126_audit_check.py does not pass /home/max/ws/chesso/.tuning/coord/S126/phase3/precheck_smoke/pre_edited/audit/report.txt now: audit-check: the identity rule fails: the free set reads ('material,psqt
+S126-PRECHECK-FAILED refused: a reading before the fit is missing, stale or does not pass
+
+== 3. S126_sprt.sh refuses without the fit's fit.done and the guard's pass or a ruling (a pinned scratch copy in
+   /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke, DRY=1, the real candidate header, tuner and guard reading copied into a scratch fit/ and guard/ beside it,
+   candidate.txt rewritten to name the copy; REF e3846e4, this worktree, no paste: a run past the new checks stops at the
+   next one, the margin):
+== a: no fit.done
+SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/fit holds no fit.done and candidate.txt: the fit has not finished, or stopped or failed
+== b: fit.done present, the guard's reading STOP, no ruling file
+SPRT-RUN-FAILED: the guard did not pass (/home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/guard/reading.txt) and there is no ruling file /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/guard/ruling.txt
+== c: a ruling naming DEC-999, which decisions.md does not hold
+SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/guard/ruling.txt names DEC-999, which adocs/decisions.md does not hold
+== d: a ruling on another reading (DEC-376 borrowed for the smoke only)
+SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/guard/ruling.txt does not name /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/guard/reading.txt as it is (its line 'reading <sha256>')
+== e: a ruling on this reading: past the check, refused by the next (no paste in the tree)
+guard     not passed; ruled by DEC-376 (/home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/guard/ruling.txt)
+SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 325
+== f: a reading that passes, no ruling: past the check likewise
+SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 325
+== g: candidate.txt changed after fit.done
+SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/fit/candidate.txt is not the one /home/max/ws/chesso/.tuning/coord/S126/phase3/sprt_smoke/fit/fit.done records
+
+== 4. S126_refit.sh fit's TRIAL option (phase 3's trial stage), on phase 2's slice:
+S126 phase 3: the fit stage's TRIAL option, smoked on phase 2's 6000-row slice (/home/max/ws/chesso/.tuning/coord/S126/smoke_fit/corpus, its readings /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre, which
+SMOKE=1 lets a stale reading pass), FIT_EPOCHS=200 ESCALATE_EPOCHS=400, TUNE_BUILD this worktree's build-tune (e3846e4),
+MAIN_FIT the real .tuning/s126/fit, read only (its candidate.txt's margin 325 and its fit.done).
+== refusal: TRIAL_ARGS=--lambda_0.5
+pre       refused: adocs/data/S126_audit_check.py does not pass /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/report.txt now: audit-check: the identity rule fails: zero columns 48, 32 of 
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+refused: TRIAL_ARGS without TRIAL
+refused: the trial (TRIAL, TRIAL_ARGS)
+S126-FIT-FAILED refused: the trial (TRIAL, TRIAL_ARGS)
+   (no FIT_OUT written)
+== refusal: TRIAL=bad TRIAL_ARGS=--epochs_5
+pre       refused: adocs/data/S126_audit_check.py does not pass /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/report.txt now: audit-check: the identity rule fails: zero columns 48, 32 of 
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+refused: TRIAL_ARGS sets --epochs, part of the fit's frame; a trial changes one other thing
+refused: the trial (TRIAL, TRIAL_ARGS)
+S126-FIT-FAILED refused: the trial (TRIAL, TRIAL_ARGS)
+   (no FIT_OUT written)
+== refusal: TRIAL=bad TRIAL_ARGS=--bogus_1
+pre       refused: adocs/data/S126_audit_check.py does not pass /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/report.txt now: audit-check: the identity rule fails: zero columns 48, 32 of 
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+refused: the frozen tuner's usage names no --bogus
+refused: the trial (TRIAL, TRIAL_ARGS)
+S126-FIT-FAILED refused: the trial (TRIAL, TRIAL_ARGS)
+   (no FIT_OUT written)
+== refusal: TRIAL=bad TRIAL_ARGS=--lambda_0.5_--lr_2
+pre       refused: adocs/data/S126_audit_check.py does not pass /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/report.txt now: audit-check: the identity rule fails: zero columns 48, 32 of 
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+refused: TRIAL_ARGS '--lambda 0.5 --lr 2' is not one option and its value
+refused: the trial (TRIAL, TRIAL_ARGS)
+S126-FIT-FAILED refused: the trial (TRIAL, TRIAL_ARGS)
+   (no FIT_OUT written)
+== refusal: TRIAL=Bad! TRIAL_ARGS=--lambda_0.5
+pre       refused: adocs/data/S126_audit_check.py does not pass /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/report.txt now: audit-check: the identity rule fails: zero columns 48, 32 of 
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+refused: TRIAL 'Bad!' is not a name of [a-z0-9_]
+refused: the trial (TRIAL, TRIAL_ARGS)
+S126-FIT-FAILED refused: the trial (TRIAL, TRIAL_ARGS)
+   (no FIT_OUT written)
+== refusal: TRIAL=bad TRIAL_ARGS=--lambda_0.5 MAIN_FIT=/home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/nofit
+pre       refused: adocs/data/S126_audit_check.py does not pass /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/audit/report.txt now: audit-check: the identity rule fails: zero columns 48, 32 of 
+pre       refused: the audit was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: K was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+pre       refused: /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/pre/ties/ties.txt is not what adocs/data/S126_ties.py writes from the audit's report now
+pre       refused: the R^2 reading was read on a -dirty build (f7c703f-dirty): take it again on a clean one
+refused: /home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/nofit holds no finished fit (fit.done naming its candidate.txt)
+refused: the trial (TRIAL, TRIAL_ARGS)
+S126-FIT-FAILED refused: the trial (TRIAL, TRIAL_ARGS)
+   (no FIT_OUT written)
+== the trial: TRIAL=smoke TRIAL_ARGS='--lambda 0.5'
+trial     smoke: --lambda 0.5, from /home/max/ws/chesso/.tuning/s126/fit's margin 325, into /home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/fit
+trial     smoke: TRIAL_ARGS '--lambda 0.5' added to the fit's command; from /home/max/ws/chesso/.tuning/s126/fit's margin 325
+round     1 at margin 325, K 1.4808
+command   tuner --data /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/corpus/corpus.tsv --holdout /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers --hold-levels --tie /home/max/ws/chesso/.tuning/coord/S126/smoke
+start: train 0.027868  validation 0.030922  wdl 0.087393
+best: train 0.027868  validation 0.030922  wdl 0.087393  (start 0.027868 / 0.030922  wdl 0.087393)
+fit /home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/fit/r1_m325/e200/fit.log: stopped cap, cap 200, best epoch 0, validation 0.030922 -> 0.030922, train 0.027868 -> 0.027868
+command   tuner --data /home/max/ws/chesso/.tuning/coord/S126/smoke_fit/corpus/corpus.tsv --holdout /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers --hold-levels --tie /home/max/ws/chesso/.tuning/coord/S126/smoke
+start: train 0.027868  validation 0.030922  wdl 0.087393
+best: train 0.027868  validation 0.030922  wdl 0.087393  (start 0.027868 / 0.030922  wdl 0.087393)
+fit /home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/fit/r1_m325/e400/fit.log: stopped cap, cap 400, best epoch 0, validation 0.030922 -> 0.030922, train 0.027868 -> 0.027868
+STOP: the epoch cap at 400 (DEC-371 (5)): /home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/fit/r1_m325/e400
+S126-FIT-STOPPED the epoch cap at 400 (DEC-371 (5)): /home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/fit/r1_m325/e400
+   S126_refit.py fit-read on that trial's log, and on round 2's (unchanged):
+   fit /home/max/ws/chesso/.tuning/coord/S126/phase3/trial_smoke/fit/r1_m325/e400/fit.log: stopped cap, cap 400, best epoch 0, validation 0.030922 -> 0.030922, train 0.027868 -> 0.027868; against the result (wdl, what the stop read) 0.087393 -> 0.087393
+   fit /home/max/ws/chesso/.tuning/s126/fit/r2_m325/e20000/fit.log: stopped patience, cap 20000, best epoch 4000, validation 0.084846 -> 0.081738, train 0.083710 -> 0.082090
+   bash -n on both scripts clean; the trial's refusals each left no FIT_OUT.

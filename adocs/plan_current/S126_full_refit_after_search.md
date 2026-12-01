@@ -1,13 +1,13 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
 paused_by:
-author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
+author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
 done:
 
 ## Amended 2026-10-08, DEC-258 and DEC-259
@@ -1264,3 +1264,224 @@ item:
 - `S126_sprt.sh` past the paste check: a pinned scratch copy was dry-checked to it on this unpasted worktree, which it
   refuses there as it must; no pasted tree exists yet to take it further.
 
+
+## Phase 3, 2026-12-01: the fit's two stops, read by measurement
+
+Written in `../chesso-s126c` at `e3846e4` by an Opus 5.5 subagent on the coordinator's brief, after `S126-FIT-DONE` (round
+2 at margin 325, best epoch 4000) and the guard's `S126-GUARD-STOPPED` (condition 2). No fit, no paste, no match, no
+`datagen`; nothing written under `.tuning/s126/` or `.tuning/s122/`. The unit of measurement is a zero-epoch score of a
+vector on a set: `tools/margin_census --games` (the fit's frozen copy) and `adocs/data/S126_phase3_rows.cpp`, a reader
+against the tune build's trace library whose per-row exact scores reproduce `margin_census` to 5e-11 a game on all three
+held-out sets (`S126_phase3.py census-check`). Every gain is `S126_refit.py`'s `gain_of`, jackknifed by game; no second
+jackknife was written. Scratch and every intermediate file: `.tuning/coord/S126/phase3/`. No chess position was judged.
+
+### Question 1: why the fixed set reads higher (`adocs/data/S126_phase3_guard.txt`)
+
+**(a) Selection, ruled out.** Round 2's log: validation 0.081738 at epoch 4000, 0.081746 at the stop, every report from
+2900 to 6000 inside 0.081738 to 0.081752, so choosing the epoch on the fixed set is worth at most about 1e-5 of its
+gain, under 2 % of the 0.00065. The fit kept no earlier vector (re-emitting one is a fit). Round 1's vector (epoch 3700,
+margin 275) shows the same gap: fixed +0.00282884, guard +0.00217086, side +0.00225579.
+
+**(d) K, ruled out.** At one common K the gap stays: at 1.2240 fixed +0.00307976, guard +0.00237532, side +0.00250641;
+at 1.0 +0.00287523, +0.00216236, +0.00227760.
+
+**(b), (c), (e) Population: the whole gap.** Rows classed by where their position recurs (the corpus, every view of the
+training and held-out games, the other samples, a second game of their own set; `S126_phase3.py classes`):
+
+| population | fixed | guard games (raw) | side sample (raw) | condition 2's form |
+|---|---|---|---|---|
+| every qs row | +0.00285151 +/- 0.00013323 | +0.00263526 +/- 0.00013386 | +0.00276922 +/- 0.00013202 | pass, 1.15 and 0.44 errors |
+| rows not on a training position | the same (the corpus dropped the fixed set's positions) | +0.00250039 | +0.00262099 | pass, 1.88 and 1.24 |
+| rows on a position that recurs nowhere (96 %) | +0.00201105 +/- 0.00011943 | +0.00187135 +/- 0.00012203 | +0.00193256 +/- 0.00011782 | pass, 0.82 and 0.47 |
+| rows on a position that recurs (3.6 to 3.8 %) | +0.02411747 | +0.02283788 | +0.02410678 | pass, 1.12 and 0.01 |
+
+The recurring rows are the same share of every set (fixed 0.0380, guard 0.0364, side 0.0377), 97 to 99 % at phase under
+8, 86 to 88 % from drawn games, mean |score| at HEAD's constants 367 to 376 (the candidate's 269 to 277), and carry about
+ten times the average gain in all three. **S122's preparation dropped from the corpus the rows standing on the fixed
+set's positions, and `sample-prep` drops from a fresh sample the rows standing on the corpus's or the fixed set's**: the
+rows it dropped, 28160 and 29415 (its own counts, matched to the row), are all recurring and read +0.0238 and +0.0254
+(the rows it kept read the guard stage's own +0.00219676 and +0.00227417 to the last digit), so
+the prepared samples keep 0.0165 and 0.0167 of recurring rows against the fixed set's 0.0380. That removal is 0.000438
+of the guard's 0.000655 gap and 0.000495 of the side sample's 0.000578; what remains, 0.00022 and 0.00008, is 1.15 and
+0.44 errors. Counts (e): results 0.420/0.331/0.248 (fixed), 0.423/0.339/0.238 (guard), 0.420/0.333/0.247 (side), median
+last ply 119 in all three, games reaching ply 390 45, 56 and 36, carrying about 0.02 a row in each.
+
+**The answer.** Neither reading the brief offered: the corpus played by `7fe9f89` generalises to HEAD's games (guard
+against side 0.36 to 0.71 errors on every population), and the fixed set does not flatter the fit by selection; the two
+sets were prepared asymmetrically, so condition 2 compared a population with its recurring endgames kept against two
+with half of them removed. Regeneration would not change the reading. **Proposed ruling:** the stop is answered by
+measurement, regeneration not needed; condition 2 read like for like passes at 0.44 to 1.88 errors on every population
+above. For the final guard on the chosen vector, the coordinator rules the population once (recommended: every row not
+on a training position, the fresh samples raw less the corpus's positions against the fixed set as it stands), written
+before it is read. Could not separate: how much of the recurring rows' gain is the endgame rescale of question 2 rather
+than anything about those positions; the reader's classes are by position key, not by game history.
+
+**S367's study, sections 8.5 and Proposal 5, read against this** (the coordinator's input; its numbers unverified there):
+it reads the same gap as a candidate for adaptive reuse of the fixed set. Measured here, reuse is not what it is: the
+epoch's choice is worth under 1e-5, and on like-for-like rows the fixed set reads what fresh games read. The design it
+proposes -- the fixed set stops a fit, a fresh sample decides and reports -- is sound and the trial selection below
+uses it; its reason for S126 is the preparation, not the selection, and any such comparison is read on one population.
+
+### Question 2: what moved, on which sets (`S126_phase3_counterfactuals.txt`, `S126_phase3_movers.txt`, `S126_phase3_scale.txt`)
+
+The rule was written into `S126_phase3.py`'s docstring before any counterfactual was scored: the candidate with a group put
+back to HEAD's values, e = gain(counterfactual -> candidate) on each set at its K, fresh = guard games and side sample
+pooled by game (24000 games); |e| <= se flat, e < -se fitting the training run. Groups: the brief's six named cells (N1 to
+N6); the 50 far movers (|move| >= 200) by kind (F1 mobility 32, F2 table squares 15, F3 the curve's two, F4
+`passed_pawn_mg[4]`, FA all); T100 (237), T50 (336); S1000 (9) and S5000 (83) by training support; W each piece's two
+values per phase put back; M the five values. Support, curvature and gradients: `S126_phase3_rows --columns --pairs` on the
+training rows. The brief's counts hold: 336, 237, 50, 12; no frozen column moved.
+
+- **List 1, moved at flat gain on the fresh samples (|e| <= se): none.** The one group inside 1.645 errors is N4,
+  `psqt_mg[king][7]` 661 -> -55 (982 games): fresh +0.0000046 +/- 0.0000034, training +0.0000050 +/- 0.0000016.
+- **List 2, fitting the training run (the reset raises the fresh gain): none.** N1 queen mobility 25 to 27 (2564, 690
+  and 740 games): fresh +0.0000644 +/- 0.0000078 against training +0.0000292; N2 queen 23 (6210 games) +0.0000648;
+  N3 rook 14 +0.000527; N5 the curve's mg constant and queen attackers +0.000138; N6 +0.00000093; S1000 +0.0000224
+  +/- 0.0000046; S5000 +0.000131; FA +0.002286 +/- 0.000082; every group past 4.9 errors on the fresh samples.
+- **DEC-371 (5)'s words, read literally** (post hoc, labelled so): the queen pairs 21 to 27 are near-collinear (cosine in
+  the loss's metric 0.85 to 0.97; queen 25's two eigen-curvatures 6.3e-10 and 1.3e-11, ratio 48) and moved apart by 487
+  to 2381; collapsing their moving apart onto their row's (C1) costs the fresh samples +0.0000547 +/- 0.0000075 (7.3
+  errors), outright (C3, N1's) +0.0000347 (7.3). So they were not moved apart at flat gain; the king's squares 1, 7 and 12
+  (cos 0.84 to 0.86) are the only near-collinear pairs whose move reads flat, and their stake is under 1e-5.
+
+**The whole-row shift is the piece values tilted by phase, and it is the scale.** By the tuner's identities each piece's
+gauge and two levels are held (`tools/tuner_groups.hpp` `hold_gauges`, `hold_levels`), which fixes three sums a piece
+(the level sums and the table squares' total; checked: knight 116 -> 114, bishop 966, rook 1200 -> 1201, queen 2173 for
+mobility middlegame plus endgame), so a piece's middlegame value can rise against its endgame value only as opposite
+whole-row shifts of its mobility rows and table halves; nothing holds that direction, which is no null direction. The
+values (material plus mean live square plus mean mobility cell) moved: pawn mg 112 -> 177, eg 143 -> 103; knight 394 ->
+488, 331 -> 227; bishop 437 -> 514, 356 -> 244; rook 545 -> 689, 629 -> 477; queen 1395 -> 1892, 935 -> 522 (uniform
+means, `S126_phase3_columns.py values`, in `S126_phase3_scale.txt`). In the engine's scores (`S126_phase3_scale.txt`): the
+slope of the candidate's score on HEAD's by phase bucket is 0.789, 0.867, 0.966, 1.041, 1.096, 1.155, 1.072 on the
+training rows (phase 0-3 to 24), 0.760 to 1.154 on the fixed set; K on the training rows 1.2266 at HEAD, 1.2241 at the
+candidate (ratio 1.0021): **K held keeps the global scale and lets the fit move it by phase**, endgame scores about a
+fifth smaller and late-middlegame ones about a seventh larger. The reason is in the labels: K fitted per phase bucket at
+HEAD's constants on the training rows reads 0.809, 1.087, 1.421, 1.413, 1.369, 1.337, 1.188, so one K mis-calibrates
+the endgame, and the fit rescales the evaluation to emulate a K by phase (the candidate's own per-phase K, 1.020 to
+1.108, are flatter). **Half the held-out gain is that recalibration**: with each vector at its own K per phase bucket the
+gain is fixed +0.00147215 +/- 0.00009039, guard +0.00104386 +/- 0.00009148, side +0.00122073 +/- 0.00009093, against
++0.0029, +0.0022, +0.0023 at one K; on the training rows +0.00121779 against +0.00161419. W's reset costs the fresh
+samples 0.00241, more than the whole gain: in this parameterisation the shape the fit found is not separable from the
+tilt by a uniform shift. By result the gain is the drawn games' (+0.0055 to +0.0068 a row), the White wins' about
++0.0003 to +0.0006 and the Black wins' negative (-0.0008 to -0.0012) on all three sets (`S126_phase3_guard.txt`).
+**DEC-371 (9) against this:** its guards (`EXACT_FLOOR`, `MATE_IN_THREE_FLOOR`, the mate-carry ceilings, DEC-305's form
+for a mate-safety red, `POSITIONAL_ROOM`, `CorrHistMax` with `PAWN`) are read at the paste, and none of them reads a
+scale; S083's paste hid a mate the parent found after a global move of about a tenth (pawn 94 -> 84) against margins set
+in centipawns. Here `PAWN` moves 84 -> 96 (+14 %, `CorrHistMax`'s range follows it by DEC-307 (2)) while the pawn's
+endgame value falls about 28 % and every endgame score about 21 %; so `CorrHistMax` would follow the material define the
+opposite way to the endgame scale. The harness's 400 cp resignation and the search's centipawn margins all read
+endgame scores about a fifth smaller. Unmeasured: what that does in play.
+
+### Question 3: why they moved (`S126_phase3_adam.txt`)
+
+`tools/tuner_optimiser.hpp` `adam_update()`: the step is lr m/(sqrt(v) + 1e-8), about lr in size for a column whose
+gradient keeps its sign whatever the gradient's size, so long as |g| is well above epsilon (queen 25's start gradients
+3.4e-9 and 9.4e-9 give steps of 0.25 and 0.48 cp an epoch). The experiment, the tuner's own `adam_update()` on the
+quadratic the loss is near the start over the pawn's value and queen 25's pair, every input the training rows' own: the
+pair's optimum lies at +486 / -278, 23 times further than either half alone (+21 / -19), along the pair's flat eigen-
+direction; Adam reaches +289 / -170 by epoch 1000 and +479 / -274 (98 %) by epoch 4000, while plain gradient descent at a
+rate that converges the dense column by epoch 1000 has moved the pair +0.02 / -0.04 by 4000. Over the fit's 1099 reached
+free columns, the move's rank correlation with |start gradient| is **-0.295** (gradient descent's would be strongly
+positive), with curvature -0.348, with support in games -0.248; columns whose start gradient is under epsilon moved a
+median 42 against the others' 22. Round 1 reached the same places (queen 25 mg 1401). S121's own fit of these cells
+(`--only mobility`, S083's labels, 5000-epoch cap) moved queen 25 from its identity seed by about 29 / -122; S083's fit
+moved 2 table squares by 200 or more (`psqt_mg[king][7]` 841 -> 661 was S083's), tonight's 15. S121's tie threshold
+already names the mechanism ("an optimiser that steps every coordinate at its learning rate fits a cell a few games reach
+to those games' results", its step file, item 5). **Mechanism:** a near-collinear pair (a cell whose rows sit in a narrow
+band of phase) has a flat direction whose optimum is far; Adam walks it at its learning rate as if it were steep, and
+early stopping on a global held-out loss does not stop it, because the direction's held-out loss falls with it. The tilt
+is a different mechanism: a steep, well-supported direction, moved because a single K cannot be right for every phase.
+Not singled out: how far the pair's distance grows from the start's +486 to the fit's +1423 through its coupling with the
+tilt (the experiment holds everything else still).
+
+### Question 4: remedies, ranked
+
+1. **Hold the scale by phase: K per phase fitted once at HEAD's constants and held** (DEC-371 (4)'s own argument, per
+   phase). Tuner code: `--k-phase FILE` (a K a phase 0 to 24, or a bucket of four, read by `tuner_target::sigmoid`'s
+   callers in the loss, the gradient and the held-out readers) and a `k` stage reading that writes the table. Tests that
+   pin it: a constant table reproduces today's error and gradient bit for bit on `test_tuner_gradient`'s fixture; the
+   finite-difference case at 1e-6 with a varying table; a plant whose labels are drawn at a phase-dependent K, on which
+   today's tuner tilts (slopes off 1) and the new one does not. Changes the objective's calibration, not its labels.
+   Risks: a 25-value knob read on the training rows (fitted at HEAD like K, nothing chosen on held-out); the shape it
+   finds is unmeasured. Cost: a small step and one trial fit.
+2. **As it is.** The far movers and the tilt all earn on fresh games of both engines; the SPRT decides. Risks: a scale
+   move larger and phase-dependent where S083's was global, read by no guard; an H0 attributes nothing (no bisection);
+   an H1 ships endgame scores a fifth smaller that S127 then retunes margins against.
+3. **`--lambda F`** (existing): it penalises nothing and pulls toward no vector; it blends the target toward
+   sigma(K x the row's datagen search score), the engine's own search (`tools/tuner_target.hpp`); the checkpoint and the
+   stop still read the result (`wdl`). It may weaken the tilt, whose rows are drawn games with large search scores;
+   the result-only criterion favours lambda 0 on the fit's own objective, so it is a trial and not a remedy by itself.
+4. **The study's Proposal 1, a ridge toward the start weighted to thin columns** (S367, read critically): tuner code,
+   `--ridge LAMBDA` with weights from the support, a term lambda sum w_j (x_j - s_j)^2 in the gradient and not in the
+   reported errors; tests: lambda 0 bit for bit, the finite-difference case on the penalised objective, a planted
+   duplicate pair held near the start with it and walked without. **My readings disagree with its premise**: the study
+   says the walked cells moved "at flat held-out gain"; measured, they earn on fresh games (N1 8 errors, S5000 8, C1 7),
+   so a ridge strong enough to hold them costs measured gain, and it does not reach the tilt, which lives in
+   well-supported whole rows. **DEC-170's objection applies to a pull toward the start as written**: it biases every
+   column it weights toward HEAD's values, fitted on the labels DEC-349 found wrong; inverse-support weights shrink that
+   on the dense columns and do not remove it. And in DEC-170's own terms this is no second ridge: the near-collinear
+   pairs are directions the held-out loss sees (cosines 0.85 to 0.97, not 1), and the king's three squares are the only
+   flat ones, at under 1e-5.
+5. **Adam's epsilon raised** (tuner code, `--adam-epsilon`): steps go as g / epsilon below it, gradient descent's implicit
+   pull toward the start on flat directions; same cost as 4, no penalty term. **`--lr`**: Adam is per-coordinate
+   scale-free, so a smaller rate slows every column alike and the stop comes later at about the same place (the
+   experiment's travel scales as lr x epochs). **`--patience`** shorter: truncates the walks (60 % of the way at 1000
+   epochs in the experiment) by a knob read on the set that stops it. **`--optimiser adagrad`**: per-coordinate
+   normalised too. **Ties at a higher threshold**: within a half only, so they cannot hold a middlegame-endgame pair, and
+   DEC-376 (2) fixes the list. None recommended.
+
+**Recommendation: 1, then the selection rule below; 2 if the coordinator rules the scale move acceptable on the evidence
+that it earns.** The thin walks need no remedy on the loss's evidence; their play effect is the SPRT's.
+
+### Question 5: trial fits, and the rule that selects, written before any trial runs
+
+The stage option is built and smoked (`S126_refit.sh fit` with `TRIAL`, `TRIAL_ARGS`, `MAIN_FIT`; DEV_MANUAL.md "A trial
+fit"; `S126_phase3_smoke.txt` block 4): round 2's command with one tuner option added, from round 2's margin 325, its own
+rounds, stops and readings, into `.tuning/s126/trial_<name>`. Each about 35 minutes at round 2's 0.31 s an epoch and its
+4000-to-6000-epoch stop (inferred; a second margin round doubles it), the watcher's ceiling 2 h.
+
+| trial | command, from the main checkout | needs | shows |
+|---|---|---|---|
+| T1 `k_phase` | `nohup setsid -w env TUNE_BUILD=/home/max/ws/chesso/build-tune TRIAL=k_phase TRIAL_ARGS="--k-phase /home/max/ws/chesso/.tuning/s126/pre/k/k_phase.txt" adocs/data/S126_refit.sh fit > .tuning/s126/trial_k_phase_console.txt 2>&1 & echo $!` | remedy 1's step first (the option and the table) | the shape gain without the tilt |
+| T2 `lambda_half` | `nohup setsid -w env TUNE_BUILD=/home/max/ws/chesso/build-tune TRIAL=lambda_half TRIAL_ARGS="--lambda 0.5" adocs/data/S126_refit.sh fit > .tuning/s126/trial_lambda_half_console.txt 2>&1 & echo $!` | nothing; launchable now | how much of the tilt follows the drawn games' results |
+| T3 `ridge` | as T1 with `TRIAL_ARGS="--ridge <lambda>"` | remedy 4's code; only if the coordinator wants Proposal 1 measured | what holding the thin columns costs |
+
+**The selection rule.** (i) The reading: S122's side sample as the guard stage prepared it
+(`.tuning/s126/guard/side/sample.tsv`), each trial's vector against tonight's candidate, paired by game, each vector at
+its own margin and **its own K per phase bucket fitted on the side sample** -- the calibration-free gain, which no vector
+earns by rescaling its phases (`S126_phase3_rows --a <candidate vector> --b <trial vector>` at the shared margin, then
+`S126_phase3.py scale`; at different margins, each vector's per-game sse from its own rows file and `gain_of` between
+them); the one-K gain beside it, deciding nothing. HEAD's guard games stay unread until the chosen vector's final guard.
+I agree with the coordinator's design and add only the per-phase K: at one K the reading rewards the tilt itself.
+(ii) A remedy worked if its own measure holds -- T1: the slope of its score on HEAD's within 0.95 to 1.05 in every phase
+bucket on the training rows (tonight's 0.789 to 1.155); T3: no free column moved by 400 or more (tonight's 12); T2 has no
+remedy measure and is read for the record -- and its calibration-free side gain over tonight's candidate is not below
+zero by more than one jackknife error. (iii) Among the trials that worked, the largest calibration-free gain; within one
+error of each other, T1. (iv) The unremedied candidate is pasted as it is if no trial meets (ii), or if the coordinator
+rules the per-phase scale move acceptable, named then in the SPRT's pre-registration as a known risk beside DEC-371 (9).
+
+### Question 6: the three script items (`S126_phase3_smoke.txt`)
+
+1. `S126_sprt.sh` line 3: 1131 columns (DEC-376 (1)).
+2. `S126_refit.sh pre_check` runs `adocs/data/S126_audit_check.py` on the audit's report and requires its pass; smoked on
+   a copy of `.tuning/s126/pre` (`S126-PRECHECK-DONE`) and on one with the report's free-set line edited and its stored
+   `check.txt` still saying pass (refused by name).
+3. `S126_sprt.sh` refuses unless the pinned candidate is the one the fit's `candidate.txt` names, `fit.done` records that
+   `candidate.txt`, and the fit's sibling `guard/reading.txt` says `guard: pass` or `guard/ruling.txt` rules on it:
+   first line `S126-GUARD-RULED DEC-<nnn>` (a heading `adocs/decisions.md` holds), and a line `reading <sha256 of
+   guard/reading.txt>`. Smoked on a pinned scratch copy, `DRY=1`: no fit.done, a stopped guard without a ruling, a
+   ruling on DEC-999, a ruling on another reading and a `candidate.txt` changed after `fit.done` each refused by name; a
+   correct ruling and a passing reading each past the check to the next.
+
+Also, found here and fixed: `S126_refit.py fit-read` printed the blended target's error as `validation` under a trial's
+`--lambda`; it prints the result's (`wdl`) pair too, unchanged at lambda 0. And `pre_check`'s tie clause compares the tie
+list byte for byte with a fresh run whose header names the report's path, so a copied `PRE_OUT` never passes it (the
+smoke edited the copies' header lines); harmless in place, a note for anyone smoking a copy.
+
+### Not established
+
+What the tilt or the thin cells do in play (the SPRT's); whether a K by phase leaves the shape gain intact (T1); whether
+the recurring rows' high gain is the rescale or the positions; the trajectory between the start and epoch 4000 (no
+vector kept); a full Hessian's small eigenvalues beyond the mg/eg pairs (the reader reads each pair's cosine, not the
+spectrum); `--lambda`'s effect on the tilt (T2). The uniform-mean piece values are one weighting of several; the slopes
+by phase bucket are the model-free reading.

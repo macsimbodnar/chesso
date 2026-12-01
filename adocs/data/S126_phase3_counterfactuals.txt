@@ -1,0 +1,180 @@
+S126 phase 3, 2026-12-01: question 2's counterfactuals, S126_phase3.py counterfactuals (the rule in its docstring, written
+before any was scored; the C groups after the first table was read, labelled post hoc). tools/margin_census, the fit's frozen
+copy, --games at margin 325, each set at its K: the training rows 1.2240, the fixed set 0.9845, the guard games 1.0245, the
+side sample 0.9978; fresh = the guard games and the side sample pooled by game. e = gain_of(counterfactual, candidate): what
+the group's move is worth, positive when it helps. Support: S126_phase3_rows --columns --pairs on the training rows.
+
+== run a
+counterfactuals: start /home/max/ws/chesso/.tuning/s126/pre/k/k.vector, candidate /home/max/ws/chesso/.tuning/s126/fit/r2_m325/e20000/fit.vector, margin 325
+set train: /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv at K 1.2240; gain candidate-over-start +0.00161429 0.00003457 137618 6290136
+set fixed: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation at K 0.9845; gain candidate-over-start +0.00285151 0.00013323 12000 1384182
+set guard: /home/max/ws/chesso/.tuning/s126/guard/guard/sample.tsv at K 1.0245; gain candidate-over-start +0.00219676 0.00012667 12000 1359817
+set side: /home/max/ws/chesso/.tuning/s126/guard/side/sample.tsv at K 0.9978; gain candidate-over-start +0.00227417 0.00012346 12000 1345945
+set fresh (guard+side pooled): gain candidate-over-start +0.00223527 0.00008845 24000 2705762
+
+group N1 queen mobility 25-27: 6 columns, sum |move| 7143, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00002919 +/- 0.00000243  (+12.00 errors)
+   fixed    e +0.00006223 +/- 0.00001110  (+5.61 errors)
+   guard    e +0.00006834 +/- 0.00001116  (+6.13 errors)
+   side     e +0.00006042 +/- 0.00001094  (+5.52 errors)
+   fresh    e +0.00006440 +/- 0.00000781  (+8.24 errors): earns on the fresh samples; past 1.645 errors
+
+group N2 queen mobility 23: 2 columns, sum |move| 1088, the largest mobility_queen_mg[23] 96->643, mobility_queen_eg[23] 8->-533
+   train    e +0.00003252 +/- 0.00000238  (+13.67 errors)
+   fixed    e +0.00008371 +/- 0.00001319  (+6.35 errors)
+   guard    e +0.00006547 +/- 0.00001037  (+6.31 errors)
+   side     e +0.00006406 +/- 0.00001280  (+5.00 errors)
+   fresh    e +0.00006477 +/- 0.00000823  (+7.87 errors): earns on the fresh samples; past 1.645 errors
+
+group N3 rook mobility 14: 2 columns, sum |move| 354, the largest mobility_rook_mg[14] 99->293, mobility_rook_eg[14] 25->-135
+   train    e +0.00042726 +/- 0.00000904  (+47.25 errors)
+   fixed    e +0.00074230 +/- 0.00004818  (+15.41 errors)
+   guard    e +0.00057431 +/- 0.00004057  (+14.16 errors)
+   side     e +0.00047860 +/- 0.00003815  (+12.55 errors)
+   fresh    e +0.00052670 +/- 0.00002786  (+18.91 errors): earns on the fresh samples; past 1.645 errors
+
+group N4 psqt_mg[king][7]: 1 columns, sum |move| 716, the largest psqt_mg[king][7] 661->-55
+   train    e +0.00000501 +/- 0.00000158  (+3.16 errors)
+   fixed    e +0.00000350 +/- 0.00000775  (+0.45 errors)
+   guard    e +0.00000070 +/- 0.00000515  (+0.14 errors)
+   side     e +0.00000846 +/- 0.00000447  (+1.89 errors)
+   fresh    e +0.00000456 +/- 0.00000341  (+1.34 errors): earns on the fresh samples; inside 1.645 errors
+
+group N5 curve mg constant, queen attackers: 2 columns, sum |move| 1057, the largest ks_curve_mg[0] -96->-670, ks_curve_mg[4] 175->658
+   train    e +0.00018355 +/- 0.00000887  (+20.69 errors)
+   fixed    e +0.00016432 +/- 0.00002510  (+6.55 errors)
+   guard    e +0.00011121 +/- 0.00002513  (+4.43 errors)
+   side     e +0.00016420 +/- 0.00002582  (+6.36 errors)
+   fresh    e +0.00013757 +/- 0.00001801  (+7.64 errors): earns on the fresh samples; past 1.645 errors
+
+group N6 curve eg queen attackers: 1 columns, sum |move| 191, the largest ks_curve_eg[4] -512->-703
+   train    e +0.00000061 +/- 0.00000005  (+11.29 errors)
+   fixed    e +0.00000079 +/- 0.00000026  (+3.08 errors)
+   guard    e +0.00000089 +/- 0.00000018  (+5.02 errors)
+   side     e +0.00000098 +/- 0.00000018  (+5.39 errors)
+   fresh    e +0.00000093 +/- 0.00000013  (+7.36 errors): earns on the fresh samples; past 1.645 errors
+
+group F1 far mobility cells: 32 columns, sum |move| 13924, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00077133 +/- 0.00001565  (+49.29 errors)
+   fixed    e +0.00079307 +/- 0.00006893  (+11.51 errors)
+   guard    e +0.00085177 +/- 0.00005786  (+14.72 errors)
+   side     e +0.00069641 +/- 0.00006227  (+11.18 errors)
+   fresh    e +0.00077449 +/- 0.00004249  (+18.23 errors): earns on the fresh samples; past 1.645 errors
+
+group F2 far table squares: 15 columns, sum |move| 4445, the largest psqt_mg[king][7] 661->-55, psqt_mg[pawn][15] 82->409, psqt_mg[pawn][14] 32->357, psqt_mg[pawn][13] 39->362
+   train    e +0.00054967 +/- 0.00001625  (+33.83 errors)
+   fixed    e +0.00067140 +/- 0.00006404  (+10.48 errors)
+   guard    e +0.00056527 +/- 0.00006288  (+8.99 errors)
+   side     e +0.00065021 +/- 0.00006241  (+10.42 errors)
+   fresh    e +0.00060752 +/- 0.00004430  (+13.71 errors): earns on the fresh samples; past 1.645 errors
+
+group F3 far curve inputs: 2 columns, sum |move| 1057, the largest ks_curve_mg[0] -96->-670, ks_curve_mg[4] 175->658
+   train    e +0.00018355 +/- 0.00000887  (+20.69 errors)
+   fixed    e +0.00016432 +/- 0.00002510  (+6.55 errors)
+   guard    e +0.00011121 +/- 0.00002513  (+4.43 errors)
+   side     e +0.00016420 +/- 0.00002582  (+6.36 errors)
+   fresh    e +0.00013757 +/- 0.00001801  (+7.64 errors): earns on the fresh samples; past 1.645 errors
+
+== run b
+counterfactuals: start /home/max/ws/chesso/.tuning/s126/pre/k/k.vector, candidate /home/max/ws/chesso/.tuning/s126/fit/r2_m325/e20000/fit.vector, margin 325
+set train: /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv at K 1.2240; gain candidate-over-start +0.00161429 0.00003457 137618 6290136
+set fixed: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation at K 0.9845; gain candidate-over-start +0.00285151 0.00013323 12000 1384182
+set guard: /home/max/ws/chesso/.tuning/s126/guard/guard/sample.tsv at K 1.0245; gain candidate-over-start +0.00219676 0.00012667 12000 1359817
+set side: /home/max/ws/chesso/.tuning/s126/guard/side/sample.tsv at K 0.9978; gain candidate-over-start +0.00227417 0.00012346 12000 1345945
+set fresh (guard+side pooled): gain candidate-over-start +0.00223527 0.00008845 24000 2705762
+
+group F4 far, the rest: 1 columns, sum |move| 205, the largest passed_pawn_mg[4] 38->243
+   train    e +0.00104319 +/- 0.00002737  (+38.11 errors)
+   fixed    e +0.00065562 +/- 0.00007386  (+8.88 errors)
+   guard    e +0.00075053 +/- 0.00007424  (+10.11 errors)
+   side     e +0.00077972 +/- 0.00007148  (+10.91 errors)
+   fresh    e +0.00076505 +/- 0.00005154  (+14.84 errors): earns on the fresh samples; past 1.645 errors
+
+group FA all far movers: 50 columns, sum |move| 19631, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00253463 +/- 0.00003710  (+68.32 errors)
+   fixed    e +0.00228530 +/- 0.00012029  (+19.00 errors)
+   guard    e +0.00227517 +/- 0.00011679  (+19.48 errors)
+   side     e +0.00229731 +/- 0.00011569  (+19.86 errors)
+   fresh    e +0.00228618 +/- 0.00008220  (+27.81 errors): earns on the fresh samples; past 1.645 errors
+
+group T100 moved >= 100: 237 columns, sum |move| 46244, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00217371 +/- 0.00003749  (+57.97 errors)
+   fixed    e +0.00295200 +/- 0.00015035  (+19.63 errors)
+   guard    e +0.00253833 +/- 0.00014360  (+17.68 errors)
+   side     e +0.00233373 +/- 0.00013449  (+17.35 errors)
+   fresh    e +0.00243655 +/- 0.00009841  (+24.76 errors): earns on the fresh samples; past 1.645 errors
+
+group T50 moved >= 50: 336 columns, sum |move| 53400, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00282280 +/- 0.00004566  (+61.82 errors)
+   fixed    e +0.00366205 +/- 0.00015901  (+23.03 errors)
+   guard    e +0.00316721 +/- 0.00015881  (+19.94 errors)
+   side     e +0.00300612 +/- 0.00015036  (+19.99 errors)
+   fresh    e +0.00308708 +/- 0.00010938  (+28.22 errors): earns on the fresh samples; past 1.645 errors
+
+group S1000 support < 1000 games: 9 columns, sum |move| 5651, the largest mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[26] -22->-980, mobility_queen_eg[27] -22->-980
+   train    e +0.00001499 +/- 0.00000192  (+7.83 errors)
+   fixed    e +0.00002318 +/- 0.00000856  (+2.71 errors)
+   guard    e +0.00002068 +/- 0.00000682  (+3.03 errors)
+   side     e +0.00002418 +/- 0.00000604  (+4.00 errors)
+   fresh    e +0.00002242 +/- 0.00000456  (+4.92 errors): earns on the fresh samples; past 1.645 errors
+
+group S5000 support < 5000 games: 83 columns, sum |move| 12450, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00011343 +/- 0.00000722  (+15.70 errors)
+   fixed    e +0.00013971 +/- 0.00002208  (+6.33 errors)
+   guard    e +0.00011351 +/- 0.00002139  (+5.31 errors)
+   side     e +0.00014834 +/- 0.00002322  (+6.39 errors)
+   fresh    e +0.00013084 +/- 0.00001578  (+8.29 errors): earns on the fresh samples; past 1.645 errors
+
+group W piece values per phase back: 228 columns, sum |move| 30464, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00190830 +/- 0.00004745  (+40.22 errors)
+   fixed    e +0.00259924 +/- 0.00012616  (+20.60 errors)
+   guard    e +0.00243871 +/- 0.00012860  (+18.96 errors)
+   side     e +0.00237209 +/- 0.00012846  (+18.47 errors)
+   fresh    e +0.00240557 +/- 0.00009088  (+26.47 errors): earns on the fresh samples; past 1.645 errors
+
+group M material back: 5 columns, sum |move| 80, the largest QUEEN[0] 983->1025, BISHOP[0] 352->335, PAWN[0] 84->96, KNIGHT[0] 371->366
+   train    e +0.00042932 +/- 0.00002131  (+20.15 errors)
+   fixed    e +0.00045245 +/- 0.00006775  (+6.68 errors)
+   guard    e +0.00043615 +/- 0.00007059  (+6.18 errors)
+   side     e +0.00049115 +/- 0.00007044  (+6.97 errors)
+   fresh    e +0.00046351 +/- 0.00004986  (+9.30 errors): earns on the fresh samples; past 1.645 errors
+
+== run c
+posthoc C1 queen 21-27 pairs onto their row (post hoc): mobility_queen_mg[21] cos 0.854 w 0.400 +236/-318 -> +127/-245; mobility_queen_mg[22] cos 0.875 w 0.398 +212/-275 -> +143/-229; mobility_queen_mg[23] cos 0.906 w 0.359 +547/-541 -> +88/-284; mobility_queen_mg[24] cos 0.908 w 0.358 +382/-419 -> +107/-266; mobility_queen_mg[25] cos 0.943 w 0.326 +1423/-958 -> +70/-303; mobility_queen_mg[26] cos 0.915 w 0.337 +1423/-958 -> +91/-282; mobility_queen_mg[27] cos 0.968 w 0.301 +1423/-958 -> +19/-354
+posthoc C2 near-collinear pairs apart from their row (post hoc): psqt_mg[king][1] cos 0.855 w 0.206 -215/-11 -> -42/-56; psqt_mg[king][7] cos 0.835 w 0.224 -716/+125 -> -53/-67; psqt_mg[king][12] cos 0.840 w 0.176 -186/+10 -> -13/-27; mobility_queen_mg[23] cos 0.906 w 0.359 +547/-541 -> +88/-284; mobility_queen_mg[24] cos 0.908 w 0.358 +382/-419 -> +107/-266; mobility_queen_mg[25] cos 0.943 w 0.326 +1423/-958 -> +70/-303; mobility_queen_mg[26] cos 0.915 w 0.337 +1423/-958 -> +91/-282; mobility_queen_mg[27] cos 0.968 w 0.301 +1423/-958 -> +19/-354
+posthoc C3 N1's pairs collapsed (post hoc): mobility_queen_mg[25] cos 0.943 w 0.326 +1423/-958 -> -181/-181; mobility_queen_mg[26] cos 0.915 w 0.337 +1423/-958 -> -156/-156; mobility_queen_mg[27] cos 0.968 w 0.301 +1423/-958 -> -242/-242
+posthoc C4 every far pair collapsed (post hoc): psqt_mg[pawn][8] cos 0.643 w 0.287 +287/-226 -> -79/-79; psqt_mg[pawn][9] cos 0.604 w 0.308 +259/-203 -> -61/-61; psqt_mg[pawn][10] cos 0.636 w 0.319 +257/-204 -> -57/-57; psqt_mg[pawn][11] cos 0.676 w 0.315 +317/-179 -> -23/-23; psqt_mg[pawn][12] cos 0.664 w 0.300 +308/-183 -> -36/-36; psqt_mg[pawn][13] cos 0.549 w 0.301 +323/-196 -> -40/-40; psqt_mg[pawn][14] cos 0.522 w 0.304 +325/-231 -> -62/-62; psqt_mg[pawn][15] cos 0.564 w 0.285 +327/-247 -> -84/-84; and 30 more
+counterfactuals: start /home/max/ws/chesso/.tuning/s126/pre/k/k.vector, candidate /home/max/ws/chesso/.tuning/s126/fit/r2_m325/e20000/fit.vector, margin 325
+set train: /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv at K 1.2240; gain candidate-over-start +0.00161429 0.00003457 137618 6290136
+set fixed: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation at K 0.9845; gain candidate-over-start +0.00285151 0.00013323 12000 1384182
+set guard: /home/max/ws/chesso/.tuning/s126/guard/guard/sample.tsv at K 1.0245; gain candidate-over-start +0.00219676 0.00012667 12000 1359817
+set side: /home/max/ws/chesso/.tuning/s126/guard/side/sample.tsv at K 0.9978; gain candidate-over-start +0.00227417 0.00012346 12000 1345945
+set fresh (guard+side pooled): gain candidate-over-start +0.00223527 0.00008845 24000 2705762
+
+group C1 queen 21-27 pairs onto their row (post hoc): 14 columns, sum |move| 10073, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00002849 +/- 0.00000262  (+10.89 errors)
+   fixed    e +0.00006237 +/- 0.00001168  (+5.34 errors)
+   guard    e +0.00006710 +/- 0.00001042  (+6.44 errors)
+   side     e +0.00004207 +/- 0.00001079  (+3.90 errors)
+   fresh    e +0.00005465 +/- 0.00000750  (+7.29 errors): earns on the fresh samples; past 1.645 errors
+
+group C2 near-collinear pairs apart from their row (post hoc): 16 columns, sum |move| 10295, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00002951 +/- 0.00000248  (+11.90 errors)
+   fixed    e +0.00005702 +/- 0.00001052  (+5.42 errors)
+   guard    e +0.00005719 +/- 0.00000998  (+5.73 errors)
+   side     e +0.00003979 +/- 0.00000967  (+4.12 errors)
+   fresh    e +0.00004854 +/- 0.00000695  (+6.99 errors): earns on the fresh samples; past 1.645 errors
+
+group C3 N1's pairs collapsed (post hoc): 6 columns, sum |move| 7143, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00002178 +/- 0.00000185  (+11.77 errors)
+   fixed    e +0.00003139 +/- 0.00000615  (+5.11 errors)
+   guard    e +0.00004159 +/- 0.00000684  (+6.08 errors)
+   side     e +0.00002783 +/- 0.00000667  (+4.17 errors)
+   fresh    e +0.00003474 +/- 0.00000478  (+7.27 errors): earns on the fresh samples; past 1.645 errors
+
+group C4 every far pair collapsed (post hoc): 76 columns, sum |move| 23432, the largest mobility_queen_mg[25] 79->1502, mobility_queen_mg[26] 79->1502, mobility_queen_mg[27] 79->1502, mobility_queen_eg[25] -22->-980
+   train    e +0.00303869 +/- 0.00004146  (+73.29 errors)
+   fixed    e +0.00272490 +/- 0.00012163  (+22.40 errors)
+   guard    e +0.00266362 +/- 0.00012426  (+21.44 errors)
+   side     e +0.00243987 +/- 0.00011414  (+21.38 errors)
+   fresh    e +0.00255232 +/- 0.00008441  (+30.24 errors): earns on the fresh samples; past 1.645 errors

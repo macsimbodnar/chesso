@@ -1,0 +1,103 @@
+S126 phase 3, 2026-12-01: question 1, why the fixed set reads the candidate's gain higher than both fresh samples.
+Instruments: adocs/data/S126_phase3_rows.cpp (built against build-tune's trace library at HEAD's sources, e6037c2 = e3846e4
+under src/ and tools/), --a .tuning/s126/pre/k/k.vector (HEAD's constants) --b the candidate, round 2's fit.vector, at margin
+325 on each set; its rows reproduce tools/margin_census --games to 5e-11 a game on the fixed set, the guard games and the side
+sample (S126_phase3.py census-check, three passes). Gains are S126_refit.py's gain_of, jackknifed by game.
+
+== (a) selection: the fixed set chose the stopping epoch
+fit.log, round 2: validation at the best report (epoch 4000) 0.081738, at the stop (6000) 0.081746, the 31 reports from 2900
+to 6000 within 0.081738 to 0.081752: choosing the epoch on the fixed set is worth at most about 1e-5 of its gain, under 2 %
+of the 0.00065 gap. The fit kept no earlier vector; re-emitting one is a fit (the coordinator's). Round 1's vector, best
+epoch 3700 at margin 275, read at 275 (S126_phase3_rows --margin 275, then games and gain), shows the same gap:
+   gain r1_fixed +0.00282884 0.00013333 12000 1384182
+   gain r1_guard +0.00217086 0.00012663 12000 1359817
+   gain r1_side +0.00225579 0.00012328 12000 1345945
+
+== (d) K: the gain at each set's own K and at one common K
+K own (0.9845): gain fixed +0.00285151 0.00013323 12000 1384182
+K own (1.0245): gain guard +0.00219676 0.00012667 12000 1359817
+K own (0.9978): gain side +0.00227417 0.00012346 12000 1345945
+K 1.2240 (1.2240): gain fixed +0.00307976 0.00014409 12000 1384182
+K 1.2240 (1.2240): gain guard +0.00237532 0.00013698 12000 1359817
+K 1.2240 (1.2240): gain side +0.00250641 0.00013613 12000 1345945
+K 1.0000 (1.0000): gain fixed +0.00287523 0.00013399 12000 1384182
+K 1.0000 (1.0000): gain guard +0.00216236 0.00012525 12000 1359817
+K 1.0000 (1.0000): gain side +0.00227760 0.00012360 12000 1345945
+K 0.9845 (0.9845): gain fixed +0.00285151 0.00013323 12000 1384182
+K 0.9845 (0.9845): gain guard +0.00213897 0.00012433 12000 1359817
+K 0.9845 (0.9845): gain side +0.00225288 0.00012263 12000 1345945
+
+== (b), (c), (e): rows by where their position recurs (S126_phase3.py classes), every qs row of each set
+command: S126_phase3.py classes --set fixed=/home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation --set guard_raw=/home/max/ws/chesso/.tuning/s126/guard/guard/qs_inside.tsv
+  --set side_raw=.tuning/s122/sample/qs_inside.tsv --source 1=/home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv --source 2=/home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.train
+  --source 4=/home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.root.validation --source 8=/home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.pv.validation --source 16=/home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.root.train
+  --source 32=/home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.pv.train --source 256=/home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+classes: source bit 1 /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv, 6290136 rows streamed
+classes: source bit 2 /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.train, 15857005 rows streamed
+classes: source bit 4 /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.root.validation, 1385493 rows streamed
+classes: source bit 8 /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.pv.validation, 1316166 rows streamed
+classes: source bit 16 /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.root.train, 15872237 rows streamed
+classes: source bit 32 /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.pv.train, 15077022 rows streamed
+classes: source bit 256 /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation, 1384182 rows streamed
+classes: fixed, 1384182 rows
+classes: guard_raw, 1387977 rows
+classes: side_raw, 1375360 rows
+guard_raw and side_raw are the fresh samples before S122_screen.py sample-prep; the rows sample-prep dropped are those
+with bit 1, 4, 8 or 256: guard 28160 and side 29415, sample-prep's own counts (prep.txt) to the row. Recurring rows left
+after it: guard 22411 of 1359817 (0.0165), side 22479 of 1345945 (0.0167); the fixed set keeps all of its 52625 (0.0380):
+S122's preparation dropped from the corpus the rows standing on the fixed set's positions, and sample-prep drops from a
+fresh sample the rows standing on the corpus's or the fixed set's.
+command: S126_phase3.py populations --rows fixed=<fixed.rows>:0.9845:<fixed.classes>:243:0
+  --rows guard_raw=<guard_raw.rows>:1.0245:<guard_raw.classes>:511:269 --rows side_raw=<side_raw.rows>:0.9978:<side_raw.classes>:511:269
+(the kept rows' gains are the guard stage's own, +0.00219676 and +0.00227417, to the last digit)
+population: every row
+   fixed      d +0.00285151 +/- 0.00013323 at K 0.9845, 12000 games, 1384182 rows (1.0000 of the set)
+   guard_raw  d +0.00263526 +/- 0.00013386 at K 1.0245, 12000 games, 1387977 rows (1.0000 of the set)
+   side_raw   d +0.00276922 +/- 0.00013202 at K 0.9978, 12000 games, 1375360 rows (1.0000 of the set)
+   condition 2's form, guard_raw against fixed: |+0.00263526 - +0.00285151| = 0.00021625 against 2.58 x 0.00018886 = 0.00048727: pass (1.15 errors)
+   condition 2's form, side_raw against fixed: |+0.00276922 - +0.00285151| = 0.00008229 against 2.58 x 0.00018756 = 0.00048391: pass (0.44 errors)
+population: rows not on a training position
+   fixed      d +0.00285151 +/- 0.00013323 at K 0.9845, 12000 games, 1384182 rows (1.0000 of the set)
+   guard_raw  d +0.00250039 +/- 0.00013108 at K 1.0245, 12000 games, 1378076 rows (0.9929 of the set)
+   side_raw   d +0.00262099 +/- 0.00012878 at K 0.9978, 12000 games, 1364587 rows (0.9922 of the set)
+   condition 2's form, guard_raw against fixed: |+0.00250039 - +0.00285151| = 0.00035113 against 2.58 x 0.00018690 = 0.00048221: pass (1.88 errors)
+   condition 2's form, side_raw against fixed: |+0.00262099 - +0.00285151| = 0.00023052 against 2.58 x 0.00018530 = 0.00047806: pass (1.24 errors)
+population: rows on a position that recurs nowhere
+   fixed      d +0.00201105 +/- 0.00011943 at K 0.9845, 11991 games, 1331557 rows (0.9620 of the set)
+   guard_raw  d +0.00187135 +/- 0.00012203 at K 1.0245, 11998 games, 1337406 rows (0.9636 of the set)
+   side_raw   d +0.00193256 +/- 0.00011782 at K 0.9978, 11983 games, 1323466 rows (0.9623 of the set)
+   condition 2's form, guard_raw against fixed: |+0.00187135 - +0.00201105| = 0.00013971 against 2.58 x 0.00017075 = 0.00044053: pass (0.82 errors)
+   condition 2's form, side_raw against fixed: |+0.00193256 - +0.00201105| = 0.00007849 against 2.58 x 0.00016776 = 0.00043283: pass (0.47 errors)
+population: rows on a position that recurs
+   fixed      d +0.02411747 +/- 0.00080477 at K 0.9845, 1752 games, 52625 rows (0.0380 of the set)
+   guard_raw  d +0.02283788 +/- 0.00080692 at K 1.0245, 1804 games, 50571 rows (0.0364 of the set)
+   side_raw   d +0.02410678 +/- 0.00081174 at K 0.9978, 1802 games, 51894 rows (0.0377 of the set)
+   condition 2's form, guard_raw against fixed: |+0.02283788 - +0.02411747| = 0.00127960 against 2.58 x 0.00113964 = 0.00294028: pass (1.12 errors)
+   condition 2's form, side_raw against fixed: |+0.02410678 - +0.02411747| = 0.00001069 against 2.58 x 0.00114305 = 0.00294908: pass (0.01 errors)
+population: rows S122_screen.py sample-prep drops, and the rows it keeps
+   fixed      none: no exclusion of its own
+   guard_raw  dropped d +0.02381012 +/- 0.00090028, 28160 rows
+   guard_raw  kept    d +0.00219676 +/- 0.00012667, 1359817 rows
+   guard_raw  recurring rows it keeps: 22411 of 1359817 (0.0165)
+   side_raw   dropped d +0.02542129 +/- 0.00089649, 29415 rows
+   side_raw   kept    d +0.00227417 +/- 0.00012346, 1345945 rows
+   side_raw   recurring rows it keeps: 22479 of 1345945 (0.0167)
+by game result and length, every row
+   fixed: 12000 games, White won 5042 (0.420), drawn 3976 (0.331), Black won 2982 (0.248); 115.3 rows a game; 45 games reach ply 390
+      White won games: 494883 rows, d +0.000632 +/- 0.000155
+      drawn     games: 578035 rows, d +0.006824 +/- 0.000221
+      Black won games: 311264 rows, d -0.000997 +/- 0.000257
+      games reaching ply 390: 16461 rows, d +0.020327 +/- 0.001989
+      recurring rows: 52625, phase under 8 0.987, from drawn games 0.860, mean |score| start 376, candidate 277
+   guard_raw: 12000 games, White won 5081 (0.423), drawn 4066 (0.339), Black won 2853 (0.238); 115.7 rows a game; 56 games reach ply 390
+      White won games: 502001 rows, d +0.000263 +/- 0.000157
+      drawn     games: 587858 rows, d +0.006600 +/- 0.000219
+      Black won games: 298118 rows, d -0.001188 +/- 0.000269
+      games reaching ply 390: 20992 rows, d +0.020846 +/- 0.001920
+      recurring rows: 50571, phase under 8 0.994, from drawn games 0.858, mean |score| start 369, candidate 271
+   side_raw: 12000 games, White won 5038 (0.420), drawn 4001 (0.333), Black won 2961 (0.247); 114.6 rows a game; 36 games reach ply 390
+      White won games: 491903 rows, d +0.000496 +/- 0.000161
+      drawn     games: 577010 rows, d +0.006637 +/- 0.000216
+      Black won games: 306447 rows, d -0.000865 +/- 0.000258
+      games reaching ply 390: 13289 rows, d +0.022354 +/- 0.002609
+      recurring rows: 51894, phase under 8 0.972, from drawn games 0.881, mean |score| start 367, candidate 269

@@ -7,6 +7,28 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
+## 2026-12-01 20:50: S126's two stops are answered (DEC-379); the candidate is pasted next and played as fitted
+
+**Phase 3 read both stops by measurement, and both of the coordinator's first readings were wrong:**
+- **The guard's gap is the population read, not the corpus.** Rows on positions that recur across games (3.7 % of
+  rows, drawn endgames) gain ten times the average, and the fixed set keeps all of them where the prepared samples
+  keep half. On one population the three sets agree (0.44 to 1.88 errors); HEAD's games and the corpus's engine's
+  agree. **No regeneration.** `.tuning/s126/guard/ruling.txt` carries the ruling for the SPRT script.
+- **Nothing moved at flat gain.** Every far mover earns on fresh games (the queen's cells 25 to 27 at 8 errors).
+- **About half the gain is a change of scale by phase**: the endgame scores fall by about a fifth and the
+  middlegame's rise by about a seventh, because K per phase at HEAD reads 0.81 in the endgame and 1.42 in the
+  middlegame on the law-correct labels. The search's margins were set on the old scale. That is the named risk of
+  the SPRT.
+- **DEC-379:** the candidate (`.tuning/s126/fit/r2_m325/e20000/fit.hpp`, sha256 `418c9103...`, margin 325) is pasted
+  and played as fitted, DEC-371's one `{0, 5}` SPRT. On H0, after the 32+0.32 estimate, the next candidate holds K
+  per phase (a tuner option behind three tests, written unbuilt while the SPRT plays). On H1 it ships and S127
+  refits the search on the new scale. The methods study's first proposal (a pull toward the shipped vector) is not
+  adopted: its premise is contradicted by the readings.
+- **Next:** a fresh agent pastes the constants and the margin in a worktree, re-derives the goldens by their
+  scripts, runs both suites and DEC-371 (9)'s guards, and fills `adocs/data/S126_sprt.sh`; the coordinator
+  launches the SPRT with `.tuning/coord/NO_COMPILE` up. S362 (the gate's own test) is being written in
+  `../chesso-s362` and stops compiling while the match plays.
+
 ## 2026-12-01 20:25: the methods study is in; S126's two stops are being read by measurement
 
 **S367 is in** (`adocs/methods_study.md`): the second half of the owner's request, what could be better within the

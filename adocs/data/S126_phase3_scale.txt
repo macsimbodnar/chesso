@@ -1,0 +1,67 @@
+S126 phase 3, 2026-12-01: question 2, what the candidate does to the evaluation's scale, on the training rows (K 1.2240's
+corpus) and the three held-out sets: S126_phase3.py scale on each S126_phase3_rows --rows file (a HEAD's constants, b the
+candidate, margin 325). Every K here is fitted over the set's rows by ternary search on the exact integer scores; the
+tuner's own K at HEAD's constants on the training rows, from the smooth score, is 1.2240.
+scale train: 6290136 rows; K on the set: start 1.2266, candidate 1.2241, ratio start/candidate 1.0021
+   phase bucket              0-3     4-7    8-11   12-15   16-19   20-23      24
+   rows share              0.083   0.228   0.134   0.099   0.104   0.200   0.151
+   slope cand on start     0.789   0.867   0.966   1.041   1.096   1.155   1.072
+   K per bucket, start     0.809   1.087   1.421   1.413   1.369   1.337   1.188
+   K per bucket, cand      1.020   1.224   1.435   1.345   1.257   1.193   1.108
+   |score| start     mean  206.8, median 142, p90 493, p99 794
+   |score| candidate mean  202.5, median 145, p90 470, p99 751
+   gain train, each vector at its own_single_K +0.00161419 0.00003458 137618 6290136
+   gain train, each vector at its own_K_per_phase_bucket +0.00121779 0.00003053 137618 6290136
+scale fixed: 1384182 rows; K on the set: start 0.9751, candidate 1.0101, ratio start/candidate 0.9654
+   phase bucket              0-3     4-7    8-11   12-15   16-19   20-23      24
+   rows share              0.129   0.270   0.128   0.089   0.087   0.168   0.128
+   slope cand on start     0.760   0.854   0.965   1.039   1.095   1.154   1.066
+   K per bucket, start     0.433   0.846   1.254   1.310   1.288   1.239   1.049
+   K per bucket, cand      0.579   0.978   1.267   1.249   1.191   1.105   0.980
+   |score| start     mean  203.9, median 142, p90 487, p99 775
+   |score| candidate mean  192.1, median 140, p90 447, p99 709
+   gain fixed, each vector at its own_single_K +0.00286461 0.00012529 12000 1384182
+   gain fixed, each vector at its own_K_per_phase_bucket +0.00147215 0.00009039 12000 1384182
+scale guard: 1359817 rows; K on the set: start 1.0207, candidate 1.0511, ratio start/candidate 0.9711
+   phase bucket              0-3     4-7    8-11   12-15   16-19   20-23      24
+   rows share              0.117   0.270   0.133   0.092   0.088   0.169   0.131
+   slope cand on start     0.774   0.856   0.965   1.039   1.094   1.154   1.075
+   K per bucket, start     0.543   0.882   1.255   1.329   1.271   1.263   1.114
+   K per bucket, cand      0.709   1.008   1.262   1.263   1.164   1.117   1.030
+   |score| start     mean  198.6, median 140, p90 464, p99 770
+   |score| candidate mean  189.2, median 138, p90 436, p99 703
+   gain guard, each vector at its own_single_K +0.00221202 0.00012172 12000 1359817
+   gain guard, each vector at its own_K_per_phase_bucket +0.00104386 0.00009148 12000 1359817
+scale side: 1345945 rows; K on the set: start 0.9994, candidate 1.0327, ratio start/candidate 0.9678
+   phase bucket              0-3     4-7    8-11   12-15   16-19   20-23      24
+   rows share              0.114   0.266   0.137   0.091   0.089   0.170   0.133
+   slope cand on start     0.770   0.854   0.965   1.043   1.097   1.155   1.069
+   K per bucket, start     0.569   0.845   1.253   1.288   1.260   1.225   1.056
+   K per bucket, cand      0.744   0.970   1.269   1.221   1.154   1.083   0.975
+   |score| start     mean  199.4, median 140, p90 467, p99 780
+   |score| candidate mean  190.2, median 139, p90 439, p99 718
+   gain side, each vector at its own_single_K +0.00230219 0.00011879 12000 1345945
+   gain side, each vector at its own_K_per_phase_bucket +0.00122073 0.00009093 12000 1345945
+
+== each piece's two values, S126_phase3_columns.py values .tuning/s126/pre/k/k.vector <round 2's fit.vector>
+values: start /home/max/ws/chesso/.tuning/s126/pre/k/k.vector, candidate /home/max/ws/chesso/.tuning/s126/fit/r2_m325/e20000/fit.vector
+   pawn   mg: value   112.2 ->   176.6 (  +64.4); material 84 -> 96, mean square +28.2 -> +80.6, mean mobility cell +0.0 -> +0.0
+   pawn   eg: value   143.0 ->   102.6 (  -40.4); material 84 -> 96, mean square +59.0 -> +6.6, mean mobility cell +0.0 -> +0.0
+   knight mg: value   394.0 ->   488.1 (  +94.0); material 371 -> 366, mean square +5.2 -> +17.4, mean mobility cell +17.9 -> +104.7
+   knight eg: value   331.0 ->   226.8 ( -104.3); material 371 -> 366, mean square -35.0 -> -47.2, mean mobility cell -5.0 -> -92.0
+   bishop mg: value   436.9 ->   514.2 (  +77.3); material 352 -> 335, mean square +32.5 -> +49.5, mean mobility cell +52.4 -> +129.7
+   bishop eg: value   355.6 ->   244.3 ( -111.2); material 352 -> 335, mean square -13.1 -> -30.0, mean mobility cell +16.6 -> -60.7
+   rook   mg: value   545.2 ->   689.3 ( +144.1); material 519 -> 515, mean square -39.7 -> -11.6, mean mobility cell +65.9 -> +185.9
+   rook   eg: value   629.2 ->   477.1 ( -152.1); material 519 -> 515, mean square +96.1 -> +67.9, mean mobility cell +14.1 -> -105.9
+   queen  mg: value  1395.0 ->  1892.4 ( +497.4); material 983 -> 1025, mean square +388.9 -> +527.5, mean mobility cell +23.0 -> +339.9
+   queen  eg: value   935.1 ->   521.6 ( -413.5); material 983 -> 1025, mean square -102.5 -> -241.2, mean mobility cell +54.6 -> -262.2
+   king   mg: value     7.1 ->     7.1 (   +0.0); material 0 -> 0, mean square +7.1 -> +7.1, mean mobility cell +0.0 -> +0.0
+   king   eg: value    66.5 ->    66.5 (   +0.0); material 0 -> 0, mean square +66.5 -> +66.5, mean mobility cell +0.0 -> +0.0
+   knight start     held: level mg -169, level eg 2192, gauge squares -1907; so mobility mg + eg 116
+   knight candidate held: level mg -172, level eg 2194, gauge squares -1908; so mobility mg + eg 114
+   bishop start     held: level mg -1349, level eg 1070, gauge squares 1245; so mobility mg + eg 966
+   bishop candidate held: level mg -1350, level eg 1067, gauge squares 1249; so mobility mg + eg 966
+   rook   start     held: level mg 3529, level eg -5939, gauge squares 3610; so mobility mg + eg 1200
+   rook   candidate held: level mg 3531, level eg -5935, gauge squares 3605; so mobility mg + eg 1201
+   queen  start     held: level mg -24246, level eg 8089, gauge squares 18330; so mobility mg + eg 2173
+   queen  candidate held: level mg -24245, level eg 8093, gauge squares 18325; so mobility mg + eg 2173

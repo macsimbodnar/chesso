@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# S126: THE REFIT -- every shipped constant of the hand-crafted evaluation, 1141 columns,
+# S126: THE REFIT -- every shipped constant of the hand-crafted evaluation, 1131 columns,
 # refitted by the project's tuner on S122's law-correct corpus less DEC-373's 406 games
 # (adocs/data/S126_refit.sh's fit), pasted into the working tree, against the HEAD it was
 # fitted from: one SPRT at the harness's 8+0.08, Hash 16, {0, 5} nElo (DEC-371 (10), DEC-259
@@ -209,6 +209,33 @@ fit_dir="$(cd "$(dirname "$candidate")/../.." && pwd)"
   fail "$fit_dir/bin/tuner is not the fit's frozen tuner, sha256 $fit_tuner_sha"
 git diff --quiet "$fit_built" "$ref" -- src tools CMakeLists.txt cmake ||
   fail "REF's src/, tools/ or build files differ from $fit_built's, the tree the fit ran from"
+
+# THE FIT FINISHED AND ITS GUARD PASSED, OR WAS RULED (S126's phase 3, from phase 2's second
+# fast check). The pinned candidate is the one the fit's candidate.txt names, and
+# candidate.txt the one its fit.done records, written only past every check of the fit
+# stage. The guard's reading beside the fit, GUARD/reading.txt (GUARD the fit's sibling
+# `guard`), says `guard: pass`; or else the coordinator's ruling file GUARD/ruling.txt rules
+# on that reading as it is: its first line `S126-GUARD-RULED DEC-<nnn>`, a decision whose
+# heading adocs/decisions.md holds, and a line `reading <sha256 of GUARD/reading.txt>`.
+guard_dir="$(dirname "$fit_dir")/guard"
+[[ -f "$fit_dir/fit.done" && -f "$fit_dir/candidate.txt" ]] ||
+  fail "$fit_dir holds no fit.done and candidate.txt: the fit has not finished, or stopped or failed"
+grep -q "candidate.txt sha256 $(sha256sum "$fit_dir/candidate.txt" | cut -d' ' -f1)$" "$fit_dir/fit.done" ||
+  fail "$fit_dir/candidate.txt is not the one $fit_dir/fit.done records"
+grep -qxF "candidate $candidate, sha256 $candidate_sha" "$fit_dir/candidate.txt" ||
+  fail "$fit_dir/candidate.txt names another candidate than $candidate, sha256 $candidate_sha"
+reading="$guard_dir/reading.txt"
+[[ -f "$reading" ]] || fail "no guard reading $reading: run S126_refit.sh guard first"
+if ! grep -qx 'guard: pass' "$reading"; then
+  ruling="$guard_dir/ruling.txt"
+  [[ -f "$ruling" ]] || fail "the guard did not pass ($reading) and there is no ruling file $ruling"
+  dec="$(sed -nE '1s/^S126-GUARD-RULED (DEC-[0-9]+)$/\1/p' "$ruling")"
+  [[ -n "$dec" ]] || fail "$ruling's first line is not 'S126-GUARD-RULED DEC-<nnn>'"
+  grep -qE "^## $dec( |$)" adocs/decisions.md || fail "$ruling names $dec, which adocs/decisions.md does not hold"
+  grep -qx "reading $(sha256sum "$reading" | cut -d' ' -f1)" "$ruling" ||
+    fail "$ruling does not name $reading as it is (its line 'reading <sha256>')"
+  echo "guard     not passed; ruled by $dec ($ruling)"
+fi
 
 # THE TREE PLAYS AT THE CANDIDATE'S MARGIN (phase 2's fast check, finding C): the
 # LazyEvalMargin row of src/search_params.hpp, X(LAZY_EVAL_MARGIN, "LazyEvalMargin", <m>, ...),

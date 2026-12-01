@@ -220,6 +220,22 @@
 # rounds each run to 80000: about 25 h; DEC-155's night. A watcher's ceiling is twice the
 # expected figure, `fit` 4 h unless the coordinator expects escalation.
 #
+# TRIAL FITS (S126's phase 3, written 2026-12-01 after the fit's two stops, before any trial
+# ran). `TRIAL=<name> TRIAL_ARGS="<option> <value>" adocs/data/S126_refit.sh fit` runs this
+# stage as it ran the fit, every reading before it held as the fit held them, with one tuner
+# option and its value added after the fit's own (the tuner takes the last of a repeated
+# option, so `--lambda 0.5` replaces the fit's `--lambda 0`), into FIT_OUT, default
+# .tuning/s126/trial_<name>, starting at the margin MAIN_FIT's finished fit decided (default
+# .tuning/s126/fit, 325 tonight) and never below 275; its own margin rounds, epochs,
+# escalation, stops and readings are the fit's. Refused: TRIAL_ARGS without TRIAL, a name
+# outside [a-z0-9_], anything but one option and its value, an option the frozen tuner's
+# usage does not name, an option that sets the fit's frame (--data, --holdout, --only,
+# --freeze, --tie, --hold-levels, --k, --margin, --epochs, --report, --patience,
+# --threads, --out, --vector, --validation, --seed), FIT_OUT equal to MAIN_FIT, and a
+# MAIN_FIT without fit.done. Every check runs before FIT_OUT is written. The step file's
+# "Phase 3" has the trials proposed and the rule that selects among them
+# (adocs/data/S126_phase3.py scale on the side sample, the candidate as A).
+#
 # AFTER LANDING (DEC-376 (6)): the four readings again on the landed tree's clean builds,
 # the dirty ones moved aside first, then the fit and the guard, each from the main checkout:
 #
@@ -271,7 +287,17 @@ BENCH_RE='^[0-9]+ nodes [0-9]+ nps$'
 S122_PREPARED="$TUNING/s122/prepared/prepared.txt"
 CORPUS_OUT="${CORPUS_OUT:-$TUNING/s126/corpus}"
 PRE_OUT="${PRE_OUT:-$TUNING/s126/pre}"
-FIT_OUT="${FIT_OUT:-$TUNING/s126/fit}"
+# S126's phase 3: TRIAL=<name> runs the fit stage as one trial fit, TRIAL_ARGS (one tuner
+# option and its value) added to the fit's command, into its own FIT_OUT, starting at the
+# margin MAIN_FIT's finished fit decided; see "TRIAL FITS" above.
+TRIAL="${TRIAL:-}"
+TRIAL_ARGS="${TRIAL_ARGS:-}"
+MAIN_FIT="${MAIN_FIT:-$TUNING/s126/fit}"
+if [[ -n "$TRIAL" ]]; then
+  FIT_OUT="${FIT_OUT:-$TUNING/s126/trial_$TRIAL}"
+else
+  FIT_OUT="${FIT_OUT:-$TUNING/s126/fit}"
+fi
 GUARD_OUT="${GUARD_OUT:-$TUNING/s126/guard}"
 # A stage's own processes: 0, the machine's, when the coordinator launches it; 19 and
 # fewer threads when a reading shares the machine with a run (FIT_THREADS, below).
@@ -839,8 +865,15 @@ reading_build() {
 }
 
 pre_check() {
-  local tuner_commit="$1" ok=1 fresh
-  grep -qx 'audit-check: pass' "$PRE_OUT/audit/check.txt" 2> /dev/null || { say "pre       refused: no audit pass in $PRE_OUT/audit/check.txt"; ok=0; }
+  local tuner_commit="$1" ok=1 fresh verdict
+  # The audit rule judged again here on the report itself, not read from the check.txt the
+  # audit stage stored beside it (phase 2's second fast check): a report edited or swapped
+  # since, or a rule tightened since, is judged as it is now.
+  verdict=$(python3 "$root/adocs/data/S126_audit_check.py" "$PRE_OUT/audit/report.txt" 2>&1)
+  if (( $? != 0 )) || ! grep -qx 'audit-check: pass' <<< "$verdict"; then
+    say "pre       refused: adocs/data/S126_audit_check.py does not pass $PRE_OUT/audit/report.txt now: $(tail -n 1 <<< "$verdict")"
+    ok=0
+  fi
   grep -qxF "corpus    $CORPUS, sha256 $CORPUS_SHA" "$PRE_OUT/audit/audit.log" 2> /dev/null || { say "pre       refused: the audit was not read on $CORPUS as it is"; ok=0; }
   grep -qxF "command   feature_audit --data $CORPUS --free $FREE_NAMES --no-columns" "$PRE_OUT/audit/audit.log" 2> /dev/null &&
     grep -qxF "freeze    $FREEZE" "$PRE_OUT/audit/audit.log" ||
@@ -880,18 +913,56 @@ freeze_into() {
     fail "$2 is not $1's bytes"
 }
 
+# TRIAL and TRIAL_ARGS held to their form (phase 3): a name of lower-case letters, digits
+# and underscores; one option and its value, an option the frozen tuner's usage names and
+# none of those that set the fit's frame (its data, held-out set, mask, ties, K, margin,
+# budget, stops, threads or outputs), so a trial changes one thing; MAIN_FIT's fit finished
+# (its fit.done naming its candidate.txt), whose margin the trial starts from. Sets
+# trial_words and trial_margin; with TRIAL empty, TRIAL_ARGS must be too.
+trial_words=()
+trial_margin=""
+trial_check() {
+  local tuner="$1" opt value
+  if [[ -z "$TRIAL" ]]; then
+    [[ -z "$TRIAL_ARGS" ]] || { say "refused: TRIAL_ARGS without TRIAL"; return 1; }
+    return 0
+  fi
+  [[ "$TRIAL" =~ ^[a-z0-9_]+$ ]] || { say "refused: TRIAL '$TRIAL' is not a name of [a-z0-9_]"; return 1; }
+  read -r -a trial_words <<< "$TRIAL_ARGS"
+  (( ${#trial_words[@]} == 2 )) || { say "refused: TRIAL_ARGS '$TRIAL_ARGS' is not one option and its value"; return 1; }
+  opt="${trial_words[0]}"
+  value="${trial_words[1]}"
+  case "$opt" in
+    --data|--holdout|--only|--freeze|--tie|--hold-levels|--k|--margin|--epochs|--report|--patience|--threads|--out|--vector|--validation|--seed)
+      say "refused: TRIAL_ARGS sets $opt, part of the fit's frame; a trial changes one other thing"; return 1 ;;
+    --*) ;;
+    *) say "refused: TRIAL_ARGS '$TRIAL_ARGS' does not start with an option"; return 1 ;;
+  esac
+  "$tuner" --help 2>&1 | grep -qE -- "^ +$opt( |$)" ||
+    { say "refused: the frozen tuner's usage names no $opt"; return 1; }
+  [[ "$value" != --* && -n "$value" ]] || { say "refused: $opt has no value"; return 1; }
+  [[ "$FIT_OUT" != "$MAIN_FIT" ]] || { say "refused: a trial's FIT_OUT is MAIN_FIT, $MAIN_FIT"; return 1; }
+  [[ -f "$MAIN_FIT/fit.done" && -f "$MAIN_FIT/candidate.txt" ]] &&
+    grep -q "candidate.txt sha256 $(sha_of "$MAIN_FIT/candidate.txt")$" "$MAIN_FIT/fit.done" ||
+    { say "refused: $MAIN_FIT holds no finished fit (fit.done naming its candidate.txt)"; return 1; }
+  trial_margin=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$MAIN_FIT/candidate.txt")
+  [[ "$trial_margin" =~ ^[0-9]+$ ]] && (( trial_margin >= SHIPPED_MARGIN )) ||
+    { say "refused: $MAIN_FIT/candidate.txt names no margin of $SHIPPED_MARGIN or more"; return 1; }
+  say "trial     $TRIAL: $opt $value, from $MAIN_FIT's margin $trial_margin, into $FIT_OUT"
+}
+
 # One fit into DIR at margin M, K, EPOCHS: DEC-371 (2) to (5), (12), (13).
 run_fit() {
   local dir="$1" m="$2" k="$3" epochs="$4"
   mkdir -p "$dir" || fail "cannot make $dir"
-  echo "command   tuner --data $CORPUS --holdout $HOLDOUT --only all --freeze $FREEZE --hold-levels --tie $TIES --k $k --margin $m --optimiser adam --lr 1 --lambda 0 --epochs $epochs --report 100 --patience 20 --threads $FIT_THREADS --out $dir/fit.hpp --vector $dir/fit.vector" | tee "$dir/command.txt"
+  echo "command   tuner --data $CORPUS --holdout $HOLDOUT --only all --freeze $FREEZE --hold-levels --tie $TIES --k $k --margin $m --optimiser adam --lr 1 --lambda 0 --epochs $epochs --report 100 --patience 20 --threads $FIT_THREADS --out $dir/fit.hpp --vector $dir/fit.vector${TRIAL_ARGS:+ $TRIAL_ARGS}" | tee "$dir/command.txt"
   [[ "$(sha_of "$FIT_OUT/bin/tuner")" == "$(cat "$FIT_OUT/bin/tuner.sha256")" ]] || fail "the frozen tuner changed"
   # The tuner's own lines into the console as they come, the fit's log beside them: the
   # start's losses, every report's (each new best marked `*`), the stop and the best.
   pin "$FIT_OUT/bin/tuner" --data "$CORPUS" --holdout "$HOLDOUT" --only all --freeze "$FREEZE" --hold-levels \
       --tie "$TIES" --k "$k" --margin "$m" --optimiser adam --lr 1 --lambda 0 --epochs "$epochs" \
       --report 100 --patience 20 --threads "$FIT_THREADS" --out "$dir/fit.hpp" --vector "$dir/fit.vector" \
-      2>&1 | tee "$dir/fit.log" | grep --line-buffered -E '^(fitted K|start:|epoch |no improvement|best:|WARNING)'
+      "${trial_words[@]}" 2>&1 | tee "$dir/fit.log" | grep --line-buffered -E '^(fitted K|start:|epoch |no improvement|best:|WARNING)'
   (( PIPESTATUS[0] == 0 )) || fail "the fit failed; $dir/fit.log"
   grep -q '^levels held by projection: 8 of 8' "$dir/fit.log" && grep -q '^gauges held: 7 of 7' "$dir/fit.log" ||
     fail "$dir/fit.log does not hold the 7 gauges and the 8 levels"
@@ -916,6 +987,8 @@ fit() {
     (( SMOKE )) || fail "refused: a reading before the fit is missing, stale or does not pass (DEC-371 (5), (13), (14); DEC-373 (4); DEC-376)"
     say "smoke     a reading before the fit does not pass; a smoke goes on"
   fi
+  # Before anything is written, so a refused trial leaves no FIT_OUT behind.
+  trial_check "$tb/tools/tuner" || fail "refused: the trial (TRIAL, TRIAL_ARGS)"
   k0=$(cat "$PRE_OUT/k/k.txt")
   TIES="$PRE_OUT/ties/ties.txt"
   mkdir -p "$bin" || fail "cannot make $bin"
@@ -948,6 +1021,12 @@ fit() {
   } | tee "$out/fit.txt"
 
   m=$SHIPPED_MARGIN
+  # A trial is one change from the fit that ran: it starts at the margin that fit decided,
+  # and the fixed point runs on from there, never below what ships (DEC-371 (6)).
+  if [[ -n "$TRIAL" ]]; then
+    m=$trial_margin
+    echo "trial     $TRIAL: TRIAL_ARGS '$TRIAL_ARGS' added to the fit's command; from $MAIN_FIT's margin $m" | tee -a "$out/fit.txt"
+  fi
   while :; do
     dir="$out/r${round}_m$m"
     mkdir -p "$dir" || fail "cannot make $dir"

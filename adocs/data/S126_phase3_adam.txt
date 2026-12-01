@@ -1,0 +1,27 @@
+S126 phase 3, 2026-12-01: question 3. (1) adocs/data/S126_phase3_adam.cpp: tools/tuner_optimiser.hpp adam_update() at lr 1,
+and plain gradient descent at a matched rate, on the quadratic the loss is near the start over the pawn's value and the
+pair queen mobility 25 mg/eg, every input the training rows' own (S126_phase3_movers.txt, column 0 and 836/902):
+  S126_phase3_adam 1.498730e-06 -9.814704e-06 7.806089e-11 2.446053e-10 0.9434 -3.353717e-09 9.362987e-09
+model: dense curvature 1.5e-06 gradient -9.81e-06; pair curvatures 7.81e-11 2.45e-10, cosine 0.9434, gradients -3.35e-09 +9.36e-09
+optimum from the start: dense +3.27; queen25 mg +485.86 eg -278.08, apart +763.94 (each half alone: +21.48, -19.14)
+the pair's eigen-curvatures: 6.32e-10 and 1.33e-11, their ratio 47.6
+adam epoch     1  dense     +1.00 ( 30.5 % of its way, step +0.999)  queen25 mg     +0.25 eg     -0.48 (steps +0.251, -0.484)  apart     +0.73
+adam epoch    10  dense     +4.40 (134.5 % of its way, step -0.274)  queen25 mg     +2.64 eg     -4.70 (steps +0.277, -0.455)  apart     +7.34
+adam epoch   100  dense     +3.28 (100.0 % of its way, step -0.00614)  queen25 mg    +35.41 eg    -31.39 (steps +0.388, -0.22)  apart    +66.79
+adam epoch  1000  dense     +3.27 (100.0 % of its way, step +0)  queen25 mg   +288.58 eg   -170.32 (steps +0.193, -0.105)  apart   +458.89
+adam epoch  4000  dense     +3.27 (100.0 % of its way, step +0)  queen25 mg   +479.20 eg   -274.43 (steps +0.00828, -0.00453)  apart   +753.62
+gd's lr 1150 matches Adam's dense share 1.0000 at epoch 4000
+gd   epoch     1  dense     +0.01 (  0.3 % of its way, step +0.0113)  queen25 mg     +0.00 eg     -0.00 (steps +3.86e-06, -1.08e-05)  apart     +0.00
+gd   epoch    10  dense     +0.11 (  3.4 % of its way, step +0.0109)  queen25 mg     +0.00 eg     -0.00 (steps +3.86e-06, -1.08e-05)  apart     +0.00
+gd   epoch   100  dense     +0.96 ( 29.2 % of its way, step +0.00802)  queen25 mg     +0.00 eg     -0.00 (steps +3.86e-06, -1.08e-05)  apart     +0.00
+gd   epoch  1000  dense     +3.17 ( 96.8 % of its way, step +0.000358)  queen25 mg     +0.00 eg     -0.01 (steps +3.86e-06, -1.08e-05)  apart     +0.01
+gd   epoch  4000  dense     +3.27 (100.0 % of its way, step +1.13e-08)  queen25 mg     +0.02 eg     -0.04 (steps +3.87e-06, -1.08e-05)  apart     +0.06
+
+(2) the fit's own columns:
+S126 phase 3, question 3: over the 1099 free columns the training rows reach, Spearman's rank correlation of each
+column's move |candidate - start| with its start gradient |g|, its curvature c and its support in games (S126_phase3_rows --columns):
+  move against |g|      -0.295
+  move against c        -0.348
+  move against games    -0.248
+  move against |g| / c  +0.165  (the coordinate's own Newton distance)
+  columns whose start |g| is under Adam's epsilon 1e-8: 132 of 1099; their median move 42, the others' 22

@@ -6158,7 +6158,9 @@ K's command its freeze list and margin 275, the tie list is byte for byte what
 `S126_ties.py` writes from the audit's report now, the R^2 record names the
 current `S126_ks_r2.cpp`'s sha256 and the freeze list, and each reading was taken
 on a clean build whose `src/` and `tools/` are those of the commit the fit's
-tuner was built at; each failure is named (`precheck` runs these alone). It fits
+tuner was built at; each failure is named (`precheck` runs these alone).
+Since S126's phase 3 the audit's clause runs `adocs/data/S126_audit_check.py` on
+the audit's report itself, not a stored `check.txt`. It fits
 `--only all --freeze <the 73 and king_safety.attackers>
 --hold-levels --tie <the list> --k <K> --margin <m> --optimiser adam --lr 1
 --lambda 0 --epochs 20000 --report 100 --patience 20 --threads 12` against the
@@ -6179,6 +6181,26 @@ group zeroed, or the clamp share past 1.0 % (`S122_screen.py clamp`), is
 header, vector, margin, K, rounds and gain, and `fit.done` follows it; both are
 written only once every stop and failure check has passed. `FIT_EPOCHS`, `ESCALATE_EPOCHS` and
 `FIT_THREADS` other than 20000, 80000 and 12 are refused without `SMOKE=1`.
+
+**A trial fit** (S126's phase 3): `TRIAL=<name> TRIAL_ARGS="<option> <value>"
+adocs/data/S126_refit.sh fit` runs this stage as the fit ran, every reading before
+it held the same way, with one tuner option and its value added after the fit's
+own -- the tuner takes the last of a repeated option, so `--lambda 0.5` replaces
+`--lambda 0` -- into `FIT_OUT`, by default `s126/trial_<name>`, starting at the
+margin `MAIN_FIT`'s finished fit decided (default `s126/fit`), never below 275;
+its margin rounds, escalation, stops and readings are the fit's. Refused before
+anything is written: `TRIAL_ARGS` without `TRIAL`, a name outside `[a-z0-9_]`,
+anything but one option and its value, an option the frozen tuner's usage does
+not name, one that sets the fit's frame (`--data`, `--holdout`, `--only`,
+`--freeze`, `--tie`, `--hold-levels`, `--k`, `--margin`, `--epochs`, `--report`,
+`--patience`, `--threads`, `--out`, `--vector`, `--validation`, `--seed`), a
+`FIT_OUT` equal to `MAIN_FIT`, and a `MAIN_FIT` without `fit.done`. Under
+`--lambda` above 0 the tuner's `validation` column is the blended target's and the
+checkpoint and the stop read its `wdl` column, the held-out error against the
+result; `S126_refit.py fit-read` prints that pair too. A trial is read against the
+candidate by `adocs/data/S126_phase3_rows.cpp` (`--a` the candidate's vector, `--b`
+the trial's) and `adocs/data/S126_phase3.py scale` on S122's side sample, the rule
+in the step file's "Phase 3".
 
 **The guard reading** splits the guard games at |column 3| < 1000 as S122's side
 sample was split, runs `S122_screen.py sample-prep` against the corpus and the
@@ -6213,7 +6235,13 @@ LazyEvalMargin and CorrHistMax rows of `src/search_params.hpp`, and run
 `S126_refit.py paste-check`, which holds every value the candidate header emits
 to the tree and every frozen group to HEAD's, and refuse a tree whose
 `LazyEvalMargin` row is not the margin the candidate header's `// margin` line
-records. `DRY=1` runs every check and
+records. Since S126's phase 3 both also refuse unless the fit finished -- the
+pinned candidate is the one the fit's `candidate.txt` names and `candidate.txt`
+the one its `fit.done` records -- and its guard passed: the fit's sibling
+`guard/reading.txt` says `guard: pass`, or the coordinator's ruling file
+`guard/ruling.txt` rules on that reading as it is, its first line
+`S126-GUARD-RULED DEC-<nnn>` (a decision `adocs/decisions.md` holds) and a line
+`reading <sha256 of guard/reading.txt>`. `DRY=1` runs every check and
 prints `DRY-RUN-WOULD-EXEC` in place of the exec.
 
 ### Deduplicate a corpus by position
