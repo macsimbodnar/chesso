@@ -125,10 +125,20 @@ add_doctest_target(test_leaf_walk)
 
 # S331: what ends a datagen self-play game, tools/datagen_rules.hpp's
 # terminal_result(), which tools/datagen.cpp plays every game by: a draw on the
-# third occurrence of a position, never on the second. No game is played, so
-# it is a fast test like the rest.
+# third occurrence of a position, never on the second; and since S352 the order
+# its rules are read in, the laws', one case a kind. No game is played, so it
+# is a fast test like the rest.
 add_doctest_target(test_datagen)
 target_include_directories(test_datagen PRIVATE ../tools)
+
+# S352: a mate whose move takes the halfmove clock to 100 ends the datagen game
+# as a win, as the search has played it since S162, and not as the draw
+# terminal_result() scored while it read the fifty-move clock first.
+# 2026-12-01_adversarial-F06 wrote this file and observed it red at d10092f,
+# and left it out of this file for the fix to register. No game is played, so
+# it is a fast test like the rest.
+add_doctest_target(test_audit_datagen_mate_on_hundredth)
+target_include_directories(test_audit_datagen_mate_on_hundredth PRIVATE ../tools)
 
 # S082: tools/corpus_split.py, which builds the fixed validation set every later
 # fit and screen reads (DEC-259) and samples the corpora fitted against it. No

@@ -1,0 +1,115 @@
+# S352: the red half, 2026-12-01. tests/test_audit_datagen_mate_on_hundredth and tests/test_datagen as the step
+# writes them, built against tools/datagen_rules.hpp as 81db9a3 has it: the step's diff to that file and
+# tools/datagen.cpp reversed in the worktree (git apply -R of the staged diff, each file checked equal to 81db9a3's
+# by cmp), built Release into a build directory of its own, then the diff applied again (git diff empty).
+
+## the unfixed header
+
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+/home/max/ws/chesso-s352/tests/test_audit_datagen_mate_on_hundredth.cpp:34:
+TEST SUITE: audit: what ends a datagen game
+TEST CASE:  a mate on the hundredth halfmove is a win, not a draw
+
+/home/max/ws/chesso-s352/tests/test_audit_datagen_mate_on_hundredth.cpp:66: ERROR: CHECK( terminal_result(&game) == 1.0 ) is NOT correct!
+  values: CHECK( 0.5 == 1 )
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed | 0 skipped
+[doctest] assertions: 8 | 7 passed | 1 failed |
+[doctest] Status: FAILURE!
+audit exit 1
+
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:183:
+TEST SUITE: datagen: the order the rules are read in
+TEST CASE:  a mate on the hundredth halfmove is the mating side's too
+
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:198: ERROR: CHECK_EQ( terminal_result(&game), 0.0 ) is NOT correct!
+  values: CHECK_EQ( 0.5, 0 )
+
+===============================================================================
+[doctest] test cases:   8 |   7 passed | 1 failed | 0 skipped
+[doctest] assertions: 175 | 174 passed | 1 failed |
+[doctest] Status: FAILURE!
+test_datagen exit 1
+
+## six planted mutants of the fixed header, one at a time, each into the same build directory; the header restored
+## after (git diff empty). Each case's ERROR lines, then each binary's tally.
+##   M1 stalemate scored as mate (the not-in-check test removed)    M2 the clock test removed
+##   M3 the clock read as > 100                                    M4 the material test removed
+##   M5 the mate's sign flipped                                     M6 the repetition read before the clock
+
+== M1_stalemate_scored_as_mate
+TEST CASE:  a stalemate is a draw, at any clock
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:222: ERROR: CHECK_EQ( terminal_result(&game), 0.5 ) is NOT correct!
+  values: CHECK_EQ( 1, 0.5 )
+TEST CASE:  a stalemate is a draw, at any clock
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:222: ERROR: CHECK_EQ( terminal_result(&game), 0.5 ) is NOT correct!
+  values: CHECK_EQ( 1, 0.5 )
+[doctest] test cases:   8 |   7 passed | 1 failed | 0 skipped
+test_datagen exit 1
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+audit exit 0
+== M2_clock_removed
+TEST CASE:  the hundredth halfmove alone ends the game, drawn
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:240: ERROR: CHECK_EQ( terminal_result(&game), 0.5 ) is NOT correct!
+  values: CHECK_EQ( -1, 0.5 )
+TEST CASE:  the clock is read before the repetition
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:284: ERROR: CHECK_EQ( terminal_result(&game, &recurred), 0.5 ) is NOT correct!
+  values: CHECK_EQ( -1, 0.5 )
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:285: ERROR: CHECK_FALSE( recurred ) is NOT correct!
+  values: CHECK_FALSE( true )
+[doctest] test cases:   8 |   6 passed | 2 failed | 0 skipped
+test_datagen exit 1
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+audit exit 0
+== M3_clock_past_100
+TEST CASE:  the hundredth halfmove alone ends the game, drawn
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:240: ERROR: CHECK_EQ( terminal_result(&game), 0.5 ) is NOT correct!
+  values: CHECK_EQ( -1, 0.5 )
+TEST CASE:  the clock is read before the repetition
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:284: ERROR: CHECK_EQ( terminal_result(&game, &recurred), 0.5 ) is NOT correct!
+  values: CHECK_EQ( -1, 0.5 )
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:285: ERROR: CHECK_FALSE( recurred ) is NOT correct!
+  values: CHECK_FALSE( true )
+[doctest] test cases:   8 |   6 passed | 2 failed | 0 skipped
+test_datagen exit 1
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+audit exit 0
+== M4_material_removed
+TEST CASE:  material that cannot mate ends the game, drawn
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:254: ERROR: CHECK_EQ( terminal_result(&game), 0.5 ) is NOT correct!
+  values: CHECK_EQ( -1, 0.5 )
+[doctest] test cases:   8 |   7 passed | 1 failed | 0 skipped
+test_datagen exit 1
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+audit exit 0
+== M5_mate_sign_flipped
+TEST CASE:  a mate before the hundredth halfmove is the mating side's
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:180: ERROR: CHECK_EQ( terminal_result(&game), white_result ) is NOT correct!
+  values: CHECK_EQ( 0, 1 )
+TEST CASE:  a mate before the hundredth halfmove is the mating side's
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:180: ERROR: CHECK_EQ( terminal_result(&game), white_result ) is NOT correct!
+  values: CHECK_EQ( 1, 0 )
+TEST CASE:  a mate on the hundredth halfmove is the mating side's too
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:198: ERROR: CHECK_EQ( terminal_result(&game), 0.0 ) is NOT correct!
+  values: CHECK_EQ( 1, 0 )
+[doctest] test cases:   8 |   6 passed | 2 failed | 0 skipped
+test_datagen exit 1
+TEST CASE:  a mate on the hundredth halfmove is a win, not a draw
+/home/max/ws/chesso-s352/tests/test_audit_datagen_mate_on_hundredth.cpp:66: ERROR: CHECK( terminal_result(&game) == 1.0 ) is NOT correct!
+  values: CHECK( 0 == 1 )
+[doctest] test cases: 1 | 0 passed | 1 failed | 0 skipped
+audit exit 1
+== M6_repetition_before_clock
+TEST CASE:  the clock is read before the repetition
+/home/max/ws/chesso-s352/tests/test_datagen.cpp:285: ERROR: CHECK_FALSE( recurred ) is NOT correct!
+  values: CHECK_FALSE( true )
+[doctest] test cases:   8 |   7 passed | 1 failed | 0 skipped
+test_datagen exit 1
+[doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+audit exit 0

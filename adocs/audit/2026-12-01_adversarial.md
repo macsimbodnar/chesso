@@ -320,7 +320,7 @@ test.
 
 ### 2026-12-01_adversarial-F06 — low — datagen labels a checkmate delivered on the hundredth halfmove a draw
 
-Status: planned -- S352
+Status: closed -- S352, 2026-12-01; no audit has re-run it since. Previously: planned -- S352
 
 **Evidence.** `tools/datagen_rules.hpp:44`: `terminal_result()` returns 0.5 on
 `halfmove_clock >= 100` as its first test. The mate test is twelve lines

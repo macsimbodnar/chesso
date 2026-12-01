@@ -390,41 +390,40 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 ## Done recently
 
+- S352  **`datagen` reads mate before the fifty-move clock** -- `terminal_result()` asks for a legal move, then material, the clock, the repetition, so a mate whose move takes the clock to 100 is the mating side's, as the search plays it; the audit's test registered, a case a terminal kind, one red on the old order and six mutants killed; on one seed 6 of 12000 games change label and nothing else; the recorded corpora can only be bounded: at most 9 of S122's 150000 games, 414 of 6307294 prepared rows, and S126 drops them with the ply cap's 397 (DEC-373); no `src/` change (`2026-12-01_adversarial-F06`)
 - S267  **the reading: the gate passed and the anchor mean read 3043.1 over six anchors, a reading and not the claim** -- the drift point against `1680439` +334.88 +/- 18.89 where the gate needs 232; the 32+0.32 run on the same pair +342.04 +/- 18.69, nElo 498.45 +/- 15.23, 1.055 +/- 0.047 of the 8+0.08 nElo, an estimate; the gauntlet voided twice by `rating.sh` on Stash v21.0's forfeits (9, then 10 of 668), the first read nowhere, the second read over the six other anchors by DEC-370, fixed before its first game: R 3043.08, h 29.78, spread 71.1; DEC-366 (3)'s outcome (a), applied by DEC-372; no `src/` change, no SPRT
 - S349  **`rating.sh` refuses to rate a binary that is not the commit it reports** -- its snapshot is asked for `id name` before any game; a wrong sha, a short or missing stamp, the tune build in a rated run and a `-dirty` that disagrees with the stamp's own test are refused; the played diff is saved when a dirty build plays; the fastchess command line moves in the candidate's name alone (`2026-12-01_adversarial-F02`)
 - S124  **the endgame half scaled toward a draw, and mop-up, closed at its identity on three H0 verdicts (DEC-364)** -- family H0 -13.23 (`7f3acee`), mop-up alone H0 -0.27 (`390a043`), F1's three cells alone H0 -2.69 over two segments under DEC-362; part C (F2 alone) not played, recorded as not measured; the code, the tuner's 19 columns, P1's instrument and the screen's tools stay; mop-up at zero (DEC-365); cells and mop-up free for S126; no `src/` change
 - S341  **the fast label is green under clang with libc++** -- `placements()` draws with the tree's own shuffle over `mt19937`'s raw output, one population under both libraries; DEC-356's pair replaced by its rule's two pairs on the owner's option A (DEC-359), 8.30801e-7 at 435 over 5721 rows under g++ and clang++; `STAGES=clang` ends `GATE-EXTRA-DONE`; `tools/datagen.cpp`'s draw left alone on purpose
-- S340  **the tree builds under clang with `-Werror` whatever S124's family ships** -- `[[maybe_unused]]` on `mopup_terms` and `scaled_taper` (`5048611`), no functional change; completed by S341's landing, the clang stage `GATE-EXTRA-DONE` at the identity, both bisection shapes compiling
 
 ## Open
 
 **Reordered 2026-12-01 on S267's reading (DEC-372), after the two adversarial reviews of the same day (`adocs/audit/2026-12-01_plan_adversarial.md`, `adocs/audit/2026-12-01_adversarial.md`, DEC-364 to DEC-368).** The machine: S126's refit (DEC-371), then S152's claim on the refit engine at both controls, then S127 while the network is parked (behind the first shipped net once the owner opens it) -- earlier whenever the machine would otherwise idle. Beside it, needing no machine: the documents and the fillers in compile windows. S102's screen, S266 and S133 are reserve since DEC-372 (1); S025 and S265 are reserve files and carry no Open entry until S344 rules on them. **Three questions are the owner's and nothing is done on them until ruled (DEC-372 (2)):** the phase transition, when S029 un-parks, and the trainer with its dependency.
 
 1. S126  **next on the machine (DEC-367, DEC-371)** -- every shipped constant in the evaluation is refitted, 1141 columns, on S122's law-correct corpus guarded by HEAD's own games, K held, the mobility levels held by projection; one `{0, 5}` SPRT, no bisection, the 32+0.32 estimate on H0; the research pass and phase 1 are written
-2. S352  filler (DEC-171), before S126's fit -- datagen reads mate before the fifty-move clock, and the recorded corpora are counted for it (`2026-12-01_adversarial-F06`)
-3. S152  **behind S126 (DEC-372 (3))** -- the rating and the claim, once, on the refit engine: both controls, the anchors as DEC-370 leaves them until the owner rules on Stash v21.0, the claim read as the point estimate at 10+0.2 (DEC-258)
-4. S127  **behind S152 while the network is parked, behind the first shipped net once it is opened, earlier when the machine would idle (DEC-372 (3))** -- the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)
-5. S343  agent lane, beside the machine -- a costed proposal for what follows the mark: the network, parallel search, phase two; documents only, un-parks nothing (`2026-12-01_plan_adversarial-F03`)
-6. S347  filler, documents -- machine hours as used, and measurement capacity priced for the owner (`2026-12-01_plan_adversarial-F09`)
-7. S344  filler (DEC-171), documents -- every open step file says what the decisions since made of it (`2026-12-01_plan_adversarial-F11`)
-8. S346  **unpaused by S267's close** -- the cost section and "Where chesso stands" re-derived at the reading (`2026-12-01_plan_adversarial-F10`)
-9. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
-10. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
-11. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
-12. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
-13. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
-14. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
-15. S355  filler (DEC-171) -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
-16. S356  filler (DEC-171) -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
-17. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap (found by S352)
-18. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4))
-19. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback; competes with S345's findings
-20. S030  move_t drops the moving piece and becomes 16 bits; competes with S345's findings
-21. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists; kept or retired on S345's answer
-22. S102  **reserve, DEC-372 (1); phase 1 landed 2026-12-01** -- outpost and space terms in the evaluation, one family: the terms are in the tree at zero weight, 24 tuner columns, frozen in S126's fit (DEC-371); the screen and its SPRT return only by a decision; no screen script exists yet
-23. S266  **reserve, DEC-372 (1)** -- a complexity term moves the endgame score toward or away from zero, never past it, by how likely the stronger side is to convert, never flipping its sign
-24. S133  **reserve, DEC-372 (1)** -- the piece-square tables become king-relative
-25. S029  **parked, DEC-054 and DEC-179** — a perspective network evaluation trained on chesso's own self-play
-26. S311  **parked, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`, which reports what breaks it and proves a comment edit left the code identical
-27. S312  **parked, DEC-342** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
-28. S313  **parked, DEC-342** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included
+2. S152  **behind S126 (DEC-372 (3))** -- the rating and the claim, once, on the refit engine: both controls, the anchors as DEC-370 leaves them until the owner rules on Stash v21.0, the claim read as the point estimate at 10+0.2 (DEC-258)
+3. S127  **behind S152 while the network is parked, behind the first shipped net once it is opened, earlier when the machine would idle (DEC-372 (3))** -- the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)
+4. S343  agent lane, beside the machine -- a costed proposal for what follows the mark: the network, parallel search, phase two; documents only, un-parks nothing (`2026-12-01_plan_adversarial-F03`)
+5. S347  filler, documents -- machine hours as used, and measurement capacity priced for the owner (`2026-12-01_plan_adversarial-F09`)
+6. S344  filler (DEC-171), documents -- every open step file says what the decisions since made of it (`2026-12-01_plan_adversarial-F11`)
+7. S346  **unpaused by S267's close** -- the cost section and "Where chesso stands" re-derived at the reading (`2026-12-01_plan_adversarial-F10`)
+8. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
+9. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
+10. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
+11. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
+12. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
+13. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
+14. S355  filler (DEC-171) -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
+15. S356  filler (DEC-171) -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
+16. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap (found by S352)
+17. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4))
+18. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback; competes with S345's findings
+19. S030  move_t drops the moving piece and becomes 16 bits; competes with S345's findings
+20. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists; kept or retired on S345's answer
+21. S102  **reserve, DEC-372 (1); phase 1 landed 2026-12-01** -- outpost and space terms in the evaluation, one family: the terms are in the tree at zero weight, 24 tuner columns, frozen in S126's fit (DEC-371); the screen and its SPRT return only by a decision; no screen script exists yet
+22. S266  **reserve, DEC-372 (1)** -- a complexity term moves the endgame score toward or away from zero, never past it, by how likely the stronger side is to convert, never flipping its sign
+23. S133  **reserve, DEC-372 (1)** -- the piece-square tables become king-relative
+24. S029  **parked, DEC-054 and DEC-179** — a perspective network evaluation trained on chesso's own self-play
+25. S311  **parked, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`, which reports what breaks it and proves a comment edit left the code identical
+26. S312  **parked, DEC-342** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
+27. S313  **parked, DEC-342** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included

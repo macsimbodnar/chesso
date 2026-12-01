@@ -5,10 +5,11 @@
 #include "datagen_rules.hpp"
 
 // 2026-12-01_adversarial-F06. Written by the audit at d10092f, before any fix.
-// Not registered in tests/CMakeLists.txt: the fix registers it and observes it
-// green. It needs `../tools` on the include path, as test_datagen does, and no
-// dataset.
+// Left out of tests/CMakeLists.txt for the fix to register it. It needs
+// `../tools` on the include path, as test_datagen does, and no dataset.
 // Observed red at d10092f on 2026-12-01, Release, preconditions green.
+// Registered by the fix, S352, which observed it red on the unfixed header,
+// `CHECK( 0.5 == 1 )`, and green on the fix, both on 2026-12-01.
 //
 // tools/datagen_rules.hpp terminal_result() is the rule tools/datagen.cpp ends
 // every self-play game by, and so the label of every row that game writes. It

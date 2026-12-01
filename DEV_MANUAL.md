@@ -5898,6 +5898,20 @@ generated under that rule, S082's, S083's and S122's among them;
 every run prints the same figures for its own games (the `repetition:` line
 below).
 
+**Since S352 the rules are read in the laws' order**: no legal move first --
+mate or stalemate, which FIDE 5.1.1 and 5.2.1 end the game on at once and 9.6.2
+puts above the move-count rule -- then insufficient material, a dead position
+under 5.2.2, then the fifty-move rule, then the repetition. **Until S352 the
+clock was read first**, so a game whose mating move took the halfmove clock to
+100 was scored 0.5, though the search plays that mate for the win (S162;
+`2026-12-01_adversarial-F06`). Every corpus before S352 was written under that
+order. No corpus keeps its games' final positions, so the games it touched
+cannot be listed; `adocs/data/S352_count.py` bounds them from a corpus's root
+leaf and `--games-out` file, and `adocs/data/S352_compare.sh` shows on a fixed
+seed that the two orders play the same games and differ only in those labels.
+The clock stays ahead of the repetition so that the `repetition:` line keeps
+S331's meaning; the laws rank neither draw above the other.
+
 **Which position a row names is `--leaf`'s choice**, S082:
 
 | `--leaf` | the row's FEN |

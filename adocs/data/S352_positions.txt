@@ -1,0 +1,114 @@
+python-chess 1.11.2
+
+mate by White, clock 1
+  loaded        7k/6pp/8/8/8/7n/6P1/R6K w - - 0 60
+  played        a1a8
+  position      R6k/6pp/8/8/8/7n/6P1/7K b - - 1 60
+  status        0
+  legal moves   0
+  in check      True
+  checkmate     True
+  stalemate     False
+  insufficient  False
+  clock         1
+  outcome       Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)
+
+mate by Black, clock 1 -- the mirror of 7k/6pp/8/8/8/7n/6P1/R6K w - - 0 60
+  loaded        r6k/6p1/7N/8/8/8/6PP/7K b - - 0 60
+  played        a8a1
+  position      7k/6p1/7N/8/8/8/6PP/r6K w - - 1 61
+  status        0
+  legal moves   0
+  in check      True
+  checkmate     True
+  stalemate     False
+  insufficient  False
+  clock         1
+  outcome       Outcome(termination=<Termination.CHECKMATE: 1>, winner=False)
+
+mate by Black, clock 100 -- the mirror of 7k/6pp/8/8/8/7n/6P1/R6K w - - 99 60
+  loaded        r6k/6p1/7N/8/8/8/6PP/7K b - - 99 60
+  played        a8a1
+  position      7k/6p1/7N/8/8/8/6PP/r6K w - - 100 61
+  status        0
+  legal moves   0
+  in check      True
+  checkmate     True
+  stalemate     False
+  insufficient  False
+  clock         100
+  outcome       Outcome(termination=<Termination.CHECKMATE: 1>, winner=False)
+
+mate by White, clock 100 (the audit's)
+  loaded        7k/6pp/8/8/8/7n/6P1/R6K w - - 99 60
+  played        a1a8
+  position      R6k/6pp/8/8/8/7n/6P1/7K b - - 100 60
+  status        0
+  legal moves   0
+  in check      True
+  checkmate     True
+  stalemate     False
+  insufficient  False
+  clock         100
+  outcome       Outcome(termination=<Termination.CHECKMATE: 1>, winner=True)
+
+stalemate, clock 0
+  loaded        7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+  position      7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
+  status        0
+  legal moves   0
+  in check      False
+  checkmate     False
+  stalemate     True
+  insufficient  False
+  clock         0
+  outcome       Outcome(termination=<Termination.STALEMATE: 2>, winner=None)
+
+stalemate, clock 100
+  loaded        7k/5Q2/6K1/8/8/8/8/8 b - - 100 60
+  position      7k/5Q2/6K1/8/8/8/8/8 b - - 100 60
+  status        0
+  legal moves   0
+  in check      False
+  checkmate     False
+  stalemate     True
+  insufficient  False
+  clock         100
+  outcome       Outcome(termination=<Termination.STALEMATE: 2>, winner=None)
+
+the clock alone, clock 100
+  loaded        7k/6pp/8/8/8/7n/6P1/R6K w - - 99 60
+  played        a1b1
+  position      7k/6pp/8/8/8/7n/6P1/1R5K b - - 100 60
+  status        0
+  legal moves   9
+  in check      False
+  checkmate     False
+  stalemate     False
+  insufficient  False
+  clock         100
+  outcome       Outcome(termination=<Termination.FIFTY_MOVES: 6>, winner=None)
+
+insufficient material
+  loaded        7k/8/8/8/8/8/8/KN6 w - - 0 1
+  position      7k/8/8/8/8/8/8/KN6 w - - 0 1
+  status        0
+  legal moves   5
+  in check      False
+  checkmate     False
+  stalemate     False
+  insufficient  True
+  clock         0
+  outcome       Outcome(termination=<Termination.INSUFFICIENT_MATERIAL: 3>, winner=None)
+
+the start position, clock 96
+  loaded        rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 96 1
+  position      rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 96 1
+  status        0
+  legal moves   20
+  in check      False
+  checkmate     False
+  stalemate     False
+  insufficient  False
+  clock         96
+  outcome       None

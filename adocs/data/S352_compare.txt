@@ -1,0 +1,178 @@
+# S352 accept (5): adocs/data/S352_compare.sh, 2026-12-01, the parent's datagen against S352's on one seed.
+# BEFORE: built from 81db9a3's tools/datagen.cpp and tools/datagen_rules.hpp (the worktree with the step's diff to
+# those two files reversed, each checked equal to 81db9a3's by cmp), Release, g++ 13.3, into a build directory of its
+# own. AFTER: the step's build/. The machine shared with one other agent's build; no match running. Each stage's
+# console verbatim; the two runs' times are datagen's wall seconds.
+
+## small, 2400 games
+$ BEFORE=<scratch>/datagen.before AFTER=build/tools/datagen OUT=<scratch>/compare/small adocs/data/S352_compare.sh small
+
+S352 compare, small, 2026-12-01T13:59:25+01:00
+before    sha256 6ffedc7c4db5792bb6444a1cdb3c76f7b2cfee7fdf2cdee49aa0016cae294e6b  /home/max/ws/chesso/.tuning/coord/S352/datagen.before
+after     sha256 b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293  /home/max/ws/chesso-s352/build/tools/datagen
+command   datagen --out pool.tsv --leaf root,qs --games 2400 --nodes 2000 --threads 12 --seed 2027352000 --quiet-limit 30000 --resign-plies 100000 --games-out games.tsv
+before    45 s, exit 0
+  repetition: 869 games reached a position that had occurred before, which drew a game until S331; 514 of them ended other than drawn, 290 won by White and 224 lost; 115461 positions passed in them, a root row each, 69178 before the first recurrence; 1 openings ended on one, discarded until S331
+after    45 s, exit 0
+  repetition: 869 games reached a position that had occurred before, which drew a game until S331; 514 of them ended other than drawn, 290 won by White and 224 lost; 115461 positions passed in them, a root row each, 69178 before the first recurrence; 1 openings ended on one, discarded until S331
+games: 2400 in each run, 0 changed (0 to 1.0, 0 to 0.0)
+leaf root: 243509 rows in each run, the same but 0 labels, all in the changed games
+leaf qs: 243344 rows in each run, the same but 0 labels, all in the changed games
+log: 20 settings, filter, leaf, coverage and walk lines, the same
+repetition: before [869, 514, 290, 224, 115461, 69178, 1], after [869, 514, 290, 224, 115461, 69178, 1]; 0 changed games recurred, the difference
+S352-COMPARE: HOLDS
+  S352 count, python-chess 1.11.2
+  root    /home/max/ws/chesso/.tuning/coord/S352/compare/small/before/pool.tsv.root
+  games   /home/max/ws/chesso/.tuning/coord/S352/compare/small/before/games.tsv
+  rows    none
+  max-plies 400, depth 3
+  root: 243509 rows from 2400 games
+  games: 2400 lines
+  result 0.5: 387 games
+    ended at --max-plies, the stop never read by terminal_result: 1
+    no root row, unresolved: 0
+    the clock not at 100 at the end, cleared: 281
+    the clock at 100 at the end:
+      more than 100 plies after the last row, unresolved: 0
+      more than 3 plies after the last row, unresolved: 0
+      no line of reversible moves ends on a mate, cleared: 105
+      a line ends on a mate, possible: 0
+        by plies after the last row: none
+    of the --max-plies games, ending with the clock at 100 by the same reading: 0
+  bound: 0 games the records cannot clear
+    /home/max/ws/chesso/.tuning/coord/S352/compare/small/before/pool.tsv.root: 0 of 243509 rows, 0.0000 %
+  ids     /home/max/ws/chesso/.tuning/coord/S352/compare/small/bound_ids.tsv, 0 lines
+  S352-COUNT-DONE
+bound: every changed game is in it (none changed); 0 of its 0 games did not change
+S352-COMPARE: HOLDS
+S352-COMPARE-SMALL-DONE
+
+## small, 12000 games (no game changed in 2400)
+$ GAMES=12000 BEFORE=... AFTER=... OUT=<scratch>/compare/small12000 adocs/data/S352_compare.sh small
+
+S352 compare, small, 2026-12-01T14:01:15+01:00
+before    sha256 6ffedc7c4db5792bb6444a1cdb3c76f7b2cfee7fdf2cdee49aa0016cae294e6b  /home/max/ws/chesso/.tuning/coord/S352/datagen.before
+after     sha256 b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293  /home/max/ws/chesso-s352/build/tools/datagen
+command   datagen --out pool.tsv --leaf root,qs --games 12000 --nodes 2000 --threads 12 --seed 2027352000 --quiet-limit 30000 --resign-plies 100000 --games-out games.tsv
+before    235 s, exit 0
+  repetition: 4470 games reached a position that had occurred before, which drew a game until S331; 2595 of them ended other than drawn, 1453 won by White and 1142 lost; 608370 positions passed in them, a root row each, 357132 before the first recurrence; 2 openings ended on one, discarded until S331
+after    233 s, exit 0
+  repetition: 4470 games reached a position that had occurred before, which drew a game until S331; 2601 of them ended other than drawn, 1456 won by White and 1145 lost; 608370 positions passed in them, a root row each, 357132 before the first recurrence; 2 openings ended on one, discarded until S331
+games: 12000 in each run, 6 changed (3 to 1.0, 3 to 0.0)
+leaf root: 1239522 rows in each run, the same but 1236 labels, all in the changed games
+leaf qs: 1238621 rows in each run, the same but 1236 labels, all in the changed games
+log: 20 settings, filter, leaf, coverage and walk lines, the same
+repetition: before [4470, 2595, 1453, 1142, 608370, 357132, 2], after [4470, 2601, 1456, 1145, 608370, 357132, 2]; 6 changed games recurred, the difference
+S352-COMPARE: HOLDS
+  S352 count, python-chess 1.11.2
+  root    /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/before/pool.tsv.root
+  games   /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/before/games.tsv
+  rows    none
+  max-plies 400, depth 3
+  root: 1239522 rows from 11999 games
+  games: 12000 lines
+  result 0.5: 2029 games
+    ended at --max-plies, the stop never read by terminal_result: 4
+    no root row, unresolved: 0
+    the clock not at 100 at the end, cleared: 1386
+    the clock at 100 at the end:
+      more than 100 plies after the last row, unresolved: 0
+      more than 3 plies after the last row, unresolved: 6
+      no line of reversible moves ends on a mate, cleared: 633
+      a line ends on a mate, possible: 0
+        by plies after the last row: none
+    of the --max-plies games, ending with the clock at 100 by the same reading: 0
+  bound: 6 games the records cannot clear
+    /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/before/pool.tsv.root: 1236 of 1239522 rows, 0.0997 %
+  ids     /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/bound_ids.tsv, 6 lines
+  S352-COUNT-DONE
+bound: every changed game is in it (past depth 6); 0 of its 6 games did not change
+S352-COMPARE: HOLDS
+S352-COMPARE-SMALL-DONE
+
+## the same 12000-game pair, counted again at --depth 6 (the run above at 3 left the six changed games unresolved,
+## five to six plies past their last row), then compared with that bound: each changed game the count finds a mating
+## line for has to carry that mate's result. By hand, the commands DEPTH=6 now gives the script:
+$ ~/.venv/chess/bin/python -B adocs/data/S352_count.py --root <small12000>/before/pool.tsv.root \
+    --games <small12000>/before/games.tsv --depth 6 --ids <small12000>/bound_ids_depth6.tsv
+$ python3 -B adocs/data/S352_compare.py <small12000>/before <small12000>/after <small12000>/bound_ids_depth6.tsv
+
+S352 count, python-chess 1.11.2
+root    /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/before/pool.tsv.root
+games   /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/before/games.tsv
+rows    none
+max-plies 400, depth 6
+root: 1239522 rows from 11999 games
+games: 12000 lines
+result 0.5: 2029 games
+  ended at --max-plies, the stop never read by terminal_result: 4
+  no root row, unresolved: 0
+  the clock not at 100 at the end, cleared: 1386
+  the clock at 100 at the end:
+    more than 100 plies after the last row, unresolved: 0
+    more than 6 plies after the last row, unresolved: 1
+    no line of reversible moves ends on a mate, cleared: 633
+    a line ends on a mate, possible: 5
+      by plies after the last row: 5: 4, 6: 1
+      game 2502, end ply 283, 5 after 8/8/5K2/6Q1/8/7k/8/8 w - - 95 140: f6f5 h3h2 f5f4 h2h3 g5g3, 1.0
+      game 7047, end ply 280, 5 after 8/8/K7/8/1q6/2k5/8/8 b - - 95 138: b4f8 a6b5 f8c8 b5a4 c8a6, 0.0
+      game 9035, end ply 219, 5 after 8/8/8/5K2/6Q1/8/8/7k w - - 95 108: f5f4 h1h2 g4g8 h2h3 g8g3, 1.0
+      game 9181, end ply 228, 5 after K7/8/8/1q6/2k5/8/8/8 b - - 95 112: b5e8 a8b7 c4c5 b7a6 e8a8, 0.0
+      game 9848, end ply 223, 6 after 8/8/1QK5/8/k7/8/8/8 b - - 94 109: a4a3 c6d5 a3a4 d5c4 a4a3 b6b3, 1.0
+  of the --max-plies games, ending with the clock at 100 by the same reading: 0
+bound: 6 games the records cannot clear
+  /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/before/pool.tsv.root: 1236 of 1239522 rows, 0.0997 %
+ids     /home/max/ws/chesso/.tuning/coord/S352/compare/small12000/bound_ids_depth6.tsv, 6 lines
+S352-COUNT-DONE
+1.86 s 23176 kB
+games: 12000 in each run, 6 changed (3 to 1.0, 3 to 0.0)
+leaf root: 1239522 rows in each run, the same but 1236 labels, all in the changed games
+leaf qs: 1238621 rows in each run, the same but 1236 labels, all in the changed games
+log: 20 settings, filter, leaf, coverage and walk lines, the same
+repetition: before [4470, 2595, 1453, 1142, 608370, 357132, 2], after [4470, 2601, 1456, 1145, 608370, 357132, 2]; 6 changed games recurred, the difference
+bound: every changed game is in it (past depth 1, possible 5); 0 of its 6 games did not change
+S352-COMPARE: HOLDS
+compare exit 0
+
+## corpus, 120 games at S122's settings
+$ BEFORE=... AFTER=... OUT=<scratch>/compare/corpus adocs/data/S352_compare.sh corpus
+
+S352 compare, corpus, 2026-12-01T14:10:20+01:00
+before    sha256 6ffedc7c4db5792bb6444a1cdb3c76f7b2cfee7fdf2cdee49aa0016cae294e6b  /home/max/ws/chesso/.tuning/coord/S352/datagen.before
+after     sha256 b532f390852f2693975788543599fdc407b10806d5823a1c7f1505a5cb77e293  /home/max/ws/chesso-s352/build/tools/datagen
+command   datagen --out pool.tsv --leaf root,qs --games 120 --nodes 100000 --threads 12 --seed 2027352100 --quiet-limit 30000 --games-out games.tsv
+before    77 s, exit 0
+  repetition: 67 games reached a position that had occurred before, which drew a game until S331; 22 of them ended other than drawn, 13 won by White and 9 lost; 10330 positions passed in them, a root row each, 5835 before the first recurrence; 0 openings ended on one, discarded until S331
+after    78 s, exit 0
+  repetition: 67 games reached a position that had occurred before, which drew a game until S331; 22 of them ended other than drawn, 13 won by White and 9 lost; 10330 positions passed in them, a root row each, 5835 before the first recurrence; 0 openings ended on one, discarded until S331
+games: 120 in each run, 0 changed (0 to 1.0, 0 to 0.0)
+leaf root: 16002 rows in each run, the same but 0 labels, all in the changed games
+leaf qs: 15993 rows in each run, the same but 0 labels, all in the changed games
+log: 20 settings, filter, leaf, coverage and walk lines, the same
+repetition: before [67, 22, 13, 9, 10330, 5835, 0], after [67, 22, 13, 9, 10330, 5835, 0]; 0 changed games recurred, the difference
+S352-COMPARE: HOLDS
+  S352 count, python-chess 1.11.2
+  root    /home/max/ws/chesso/.tuning/coord/S352/compare/corpus/before/pool.tsv.root
+  games   /home/max/ws/chesso/.tuning/coord/S352/compare/corpus/before/games.tsv
+  rows    none
+  max-plies 400, depth 3
+  root: 16002 rows from 120 games
+  games: 120 lines
+  result 0.5: 47 games
+    ended at --max-plies, the stop never read by terminal_result: 1
+    no root row, unresolved: 0
+    the clock not at 100 at the end, cleared: 37
+    the clock at 100 at the end:
+      more than 100 plies after the last row, unresolved: 0
+      more than 3 plies after the last row, unresolved: 0
+      no line of reversible moves ends on a mate, cleared: 9
+      a line ends on a mate, possible: 0
+        by plies after the last row: none
+    of the --max-plies games, ending with the clock at 100 by the same reading: 0
+  bound: 0 games the records cannot clear
+    /home/max/ws/chesso/.tuning/coord/S352/compare/corpus/before/pool.tsv.root: 0 of 16002 rows, 0.0000 %
+  ids     /home/max/ws/chesso/.tuning/coord/S352/compare/corpus/bound_ids.tsv, 0 lines
+  S352-COUNT-DONE
+bound: every changed game is in it (none changed); 0 of its 0 games did not change
+S352-COMPARE: HOLDS
+S352-COMPARE-CORPUS-DONE

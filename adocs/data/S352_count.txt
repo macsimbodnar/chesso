@@ -1,0 +1,77 @@
+# S352 accept (3): S352_count.py over the two recorded corpora, 2026-12-01, python-chess 1.11.2,
+# run from /home/max/ws/chesso-s352 at nice 10. Paths are the main tree's .tuning/ (gitignored).
+# The S122 reading took 5:02.93 (m:ss) wall, 93544 kB peak; the S083 reading's time is its own last lines.
+
+## S122's regenerated corpus: its root leaf and games file; rows counted in the pool's qs leaf, the prepared
+## corpus S126 is to read (prepared/corpus.tsv, sha256 04c596de...) and the held-out qs view
+
+$ ~/.venv/chess/bin/python -B adocs/data/S352_count.py --root .tuning/s122/corpus/pool.tsv.root \
+    --games .tuning/s122/corpus/games.tsv --rows .tuning/s122/corpus/pool.tsv.qs \
+    .tuning/s122/prepared/corpus.tsv .tuning/s122/prepared/pool.tsv.qs.validation --ids <scratch>/s122_bound_ids.tsv
+
+S352 count, python-chess 1.11.2
+root    /home/max/ws/chesso/.tuning/s122/corpus/pool.tsv.root
+games   /home/max/ws/chesso/.tuning/s122/corpus/games.tsv
+rows    /home/max/ws/chesso/.tuning/s122/corpus/pool.tsv.qs /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+max-plies 400, depth 3
+root: 18786043 rows from 150000 games
+games: 150000 lines
+result 0.5: 50006 games
+  ended at --max-plies, the stop never read by terminal_result: 397
+  no root row, unresolved: 0
+  the clock not at 100 at the end, cleared: 40868
+  the clock at 100 at the end:
+    more than 100 plies after the last row, unresolved: 0
+    more than 3 plies after the last row, unresolved: 0
+    no line of reversible moves ends on a mate, cleared: 8732
+    a line ends on a mate, possible: 9
+      by plies after the last row: 2: 9
+      game 188, end ply 239, 2 after 6k1/4R2p/7P/6P1/8/7K/3r4/8 b - - 98 119: g8h8 e7e8, 1.0
+      game 266, end ply 266, 2 after 4R3/8/8/5k1K/5P2/8/8/6r1 w - - 98 133: e8h8 g1h1, 0.0
+      game 20111, end ply 210, 2 after 7r/8/8/8/2p5/2k5/K5R1/8 w - - 98 105: a2a3 h8a8, 0.0
+      game 54816, end ply 206, 2 after 1K6/B7/2k5/1R6/8/8/4r3/8 w - - 98 103: b8c8 e2e8, 0.0
+      game 69931, end ply 178, 2 after 1R6/8/8/8/4p1p1/2k2pP1/1r3P1P/5K2 w - - 98 89: b8h8 b2b1, 0.0
+      game 90007, end ply 293, 2 after 8/Q7/4k1p1/4p3/5n1P/5P2/5K2/7r b - - 98 146: e6f5 a7f7, 1.0
+      game 118152, end ply 227, 2 after 8/5K2/7k/6R1/7B/8/1r6/8 b - - 98 113: h6h7 g5h5, 1.0
+      game 127814, end ply 337, 2 after 7R/1B4K1/8/8/8/8/2r5/6k1 b - - 98 168: c2f2 h8h1, 1.0
+      game 130509, end ply 239, 2 after 2k5/3r4/1K6/1Q6/8/8/8/8 b - - 98 119: d7h7 b5e8, 1.0
+  of the --max-plies games, ending with the clock at 100 by the same reading: 5
+bound: 9 games the records cannot clear
+  /home/max/ws/chesso/.tuning/s122/corpus/pool.tsv.root: 1817 of 18786043 rows, 0.0097 %
+  /home/max/ws/chesso/.tuning/s122/corpus/pool.tsv.qs: 1817 of 18768364 rows, 0.0097 %
+  /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv: 414 of 6307294 rows, 0.0066 %
+  /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation: 0 of 1384182 rows, 0.0000 %
+ids     /home/max/ws/chesso/.tuning/coord/S352/s122_bound_ids.tsv, 9 lines
+S352-COUNT-DONE
+exit 0
+
+--ids, the bound's games:
+188	possible 1.0
+266	possible 0.0
+20111	possible 0.0
+54816	possible 0.0
+69931	possible 0.0
+90007	possible 1.0
+118152	possible 1.0
+127814	possible 1.0
+130509	possible 1.0
+
+## S083's corpus: S082's pool, which has no games file; rows counted in S083's sampled corpus and S082's held-out qs view
+
+$ ~/.venv/chess/bin/python -B adocs/data/S352_count.py --root .tuning/s082/pool.tsv.root \
+    --rows .tuning/s083/curve/s0/cand_6226944_s1.tsv .tuning/s082/pool.tsv.qs.validation
+
+S352 count, python-chess 1.11.2
+root    /home/max/ws/chesso/.tuning/s082/pool.tsv.root
+games   none
+rows    /home/max/ws/chesso/.tuning/s083/curve/s0/cand_6226944_s1.tsv /home/max/ws/chesso/.tuning/s082/pool.tsv.qs.validation
+max-plies 400, depth 3
+root: 12708457 rows from 149998 games
+result 0.5: 81740 games with a root row; no end ply is known, so none can be cleared
+bound: 81740 games the records cannot clear
+  /home/max/ws/chesso/.tuning/s082/pool.tsv.root: 6688553 of 12708457 rows, 52.6307 %
+  /home/max/ws/chesso/.tuning/s083/curve/s0/cand_6226944_s1.tsv: 3364440 of 6226944 rows, 54.0304 %
+  /home/max/ws/chesso/.tuning/s082/pool.tsv.qs.validation: 535343 of 1015332 rows, 52.7259 %
+S352-COUNT-DONE
+15.90 s 64416 kB
+exit 0

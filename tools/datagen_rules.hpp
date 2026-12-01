@@ -24,6 +24,15 @@ inline bool has_legal_move(game_t* game)
 
 // 1.0, 0.5 or 0.0 from White's point of view, or -1 when the game is not over.
 //
+// The rules are read in the laws' order. No legal move comes first: FIDE 5.1.1
+// and 5.2.1 end the game the moment mate or stalemate is on the board, and
+// 9.6.2 says in so many words that a mate outranks the move-count rule. Then
+// material that cannot mate, a dead position under 5.2.2. Then the two draws
+// of Article 9, which no law ranks against each other. Until S352 the clock
+// came first, so a mate whose move took the halfmove clock to 100 was scored a
+// draw, while the search plays that mate for the win (S162,
+// 2026-12-01_adversarial-F06).
+//
 // A repetition ends the game on the third occurrence of the position on the
 // board, the one FIDE 9.2 lets a player claim and the match harness ends a
 // game on. It is classify_repetition()'s answer with the history's own size as
@@ -37,12 +46,22 @@ inline bool has_legal_move(game_t* game)
 // `recurred`, when given, says whether the position on the board occurred
 // before in the game: where the rule before S331 ended the game as a draw. It
 // stays false when the fifty-move rule or insufficient material decides
-// first, as they decided before the repetition test then too.
+// first, as they decided before the repetition test then too, which is why the
+// clock stays ahead of the repetition. Moving mate and stalemate ahead of it
+// changes no game's flag: a datagen game ends at its first position with no
+// legal move, so no such position can have occurred before in it.
 inline double terminal_result(game_t* game, bool* recurred = nullptr)
 {
   if (recurred != nullptr) { *recurred = false; }
-  if (game->board.halfmove_clock >= 100) { return 0.5; }
+
+  if (!has_legal_move(game)) {
+    // Stalemate is a draw; mate is a loss for the side that has to move.
+    if (!is_check(game)) { return 0.5; }
+    return (game->board.active_color == WHITE) ? 0.0 : 1.0;
+  }
+
   if (is_insufficient_material(&game->board)) { return 0.5; }
+  if (game->board.halfmove_clock >= 100) { return 0.5; }
 
   const repetition_kind_t repetition =
       classify_repetition(&game->history, &game->board, game->history.size);
@@ -52,12 +71,6 @@ inline double terminal_result(game_t* game, bool* recurred = nullptr)
   }
 
   if (repetition == repetition_kind_t::DRAW) { return 0.5; }
-
-  if (!has_legal_move(game)) {
-    // Stalemate is a draw; mate is a loss for the side that has to move.
-    if (!is_check(game)) { return 0.5; }
-    return (game->board.active_color == WHITE) ? 0.0 : 1.0;
-  }
 
   return -1.0;
 }

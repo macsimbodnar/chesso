@@ -7,6 +7,14 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
+## 2026-12-01 15:25: S352 is in; S126 opens next with its research pass, then the guard games
+
+**Committed since the section below, none pushed:** S267's record (`5db74d7`) and S352, `datagen` reading mate
+before the fifty-move clock (fast check: one low, a recorded command that did not reproduce, fixed first). DEC-373
+records that S352's count is a bound, at most 9 of S122's 150000 games, and that S126's training corpus drops
+those 9 with the 397 games stopped at the ply cap, by a filter on game id; the fixed validation set is not
+touched. In the section below, the S352 bullet under "In hand" is done; the rest stands.
+
 ## 2026-12-01 14:30: S267 is read and closed; S126's refit is next; three questions wait on the owner
 
 **The reading (S267, in `plan_done`; `adocs/data/S267_*`):**

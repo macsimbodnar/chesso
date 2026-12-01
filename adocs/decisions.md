@@ -18086,3 +18086,40 @@ Consequences: `plan.md`'s Open list: S126 first; S102, S266 and S133 to the rese
               behind S152 while the network is parked, as (3) says. New steps: S357, the `--max-plies` stop in `datagen` that never reads its last
               position (found by S352), and S358, the archiving of finished runs under `.tuning/` (C5 (b)).
               S346 is unpaused by S267's close.
+
+## DEC-373  2026-12-01  S352's count is an upper bound, and S126's corpus drops the games it cannot clear together with the ply cap's
+Tags:         datagen, corpus, labels, fifty-move, tuning, refit, s352, s126, s122, s083, s357, dec-371, dec-349, dec-171,
+              dec-142, 2026-12-01_adversarial-F06
+Context:      S352's accept (3) asks for the number of games in the recorded corpora that ended on a mate with the
+              halfmove clock at 100 and were labelled a draw. The corpora keep no final position and no move list, so
+              the number cannot be counted. `adocs/data/S352_count.py` clears what it can of S122's corpus: of 50006
+              games scored 0.5 among 150000, 397 stopped at `--max-plies`, 40868 cannot have had the clock at exactly
+              100 at their end, and 8732 have no line of reversible moves from their last root row to a mate. Nine
+              games stay possible and none unresolved: 1817 of 18786043 root rows, 414 of the prepared corpus's
+              6307294 rows (0.0066 %), none in the held-out view. The true number is between 0 and 9. S083's corpus
+              has no games file and cannot be cleared at all. DEC-371 (8) was written for a count: relabel the
+              counted games and drop the cap's 397 in the same preparation change, or leave the corpus as it is if
+              the count is zero. A bound of nine fits neither branch.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **Accept (3) is met by an upper bound and not a count**, and the step file says what it bounds:
+              at most 9 games and 414 prepared rows of S122's corpus; S083's corpus is not counted; no corpus is
+              regenerated. The `accepts:` line keeps its wording.
+              (2) **DEC-371 (8) is amended.** The nine possible games cannot be relabelled, because which of them
+              ended in mate is not known, so their rows leave S126's training corpus, and the 397 games stopped at
+              the ply cap leave with them: 406 games, by a filter on the game id over the prepared corpus, written
+              as a script under `adocs/data/` with the row counts and the sha256 of the corpus before and after.
+              S122's own files are not rewritten; the filtered corpus is a new file.
+              (3) **The fixed validation set is not touched**, whatever it holds of the 406: it is the instrument
+              every screen was read on. What it holds of them is counted and recorded.
+              (4) The feature audit and K are read on the filtered corpus before the fit, with DEC-371's
+              expectations unchanged; a different rank or nullity is a finding that stops the fit.
+              (5) Games adjudicated at 2000 cp stay, unmeasured, as DEC-371 (8) left them.
+Why:          Nine games whose label may be wrong and 397 whose game never ended cost 0.3 % of the rows to drop
+              and nothing to the fit, and keeping them buys only a digest that matches S122's.
+Rejected:     Leaving the corpus as it is (the reading nearest DEC-371 (8)'s second branch; it keeps up to 414 rows
+              labelled a draw that were a mate, and the cap's rows, for no gain but an unchanged digest). Relabelling
+              the nine (a guess at which ended in mate). Regenerating the corpus with S352's `datagen` (about 20
+              hours for at most nine games' labels). Filtering the validation set too (it would move every held-out
+              figure on record).
+Consequences: S126's data preparation writes the filter and its digests before the guard games are read. S357
+              fixes the ply cap's unread last position for later corpora.
