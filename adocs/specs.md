@@ -263,6 +263,11 @@ DEC-068 and nothing ran against chesso: a PGN's engine names were the
 harness's assertion about what it meant to build, the class DEC-020 cost +301
 Elo. A binary answering the bare literal `Chesso` predates the stamp and
 plays, with the run printing that the check did not happen.
+`rating.sh` asks its own candidate since S349 and refuses a sha other than
+HEAD's, a stamp under 7 characters, a bare `Chesso`, the tune build in a rated
+run, and a `-dirty` that disagrees with `git diff --quiet HEAD`, the stamp's own
+test, either way; the PGN names the candidate `chesso-<sha>[-dirty][-tune]`
+(2026-12-01, S349, 2026-12-01_adversarial-F02).
 `tests/test_uci_surface.cpp` "the uci reply carries the identification a GUI
 needs" holds the form as a token check -- `<regex>` left the test on 2026-09-13 because gcc 13 under `-Werror` with the sanitizer flags cannot compile libstdc++'s regex, which had broken `build-sanitize` since S212. (2026-09-13, S212,
 2026-09-10_adversarial-F05.)

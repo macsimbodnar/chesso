@@ -31,6 +31,33 @@
 #      scale concedes alone. 514 of 2627 decisive adjudications in the S088
 #      rating run were one-sided, 19.6 % (2026-09-10 adversarial F04,
 #      DEC-174)
+#   8. the candidate is asked what it is (S349, 2026-12-01_adversarial-F02):
+#      the banner's candidate line is the binary's `id name`, and fastchess
+#      names it `chesso-<its stamp>`, so the PGN carries the commit
+#   9. a candidate stamped with an earlier commit than HEAD is refused before
+#      fastchess is invoked, the marker naming both shas
+#  10. a candidate stamped `-dirty` on a clean tree is refused the same way
+#  11. a tree whose only edit is staged is dirty: a `-dirty` candidate plays,
+#      the banner counts what is uncommitted, and candidate.diff is saved
+#      beside the report with its blob id on the banner
+#  12. a candidate that answers another engine's name, a bare `Chesso` with
+#      no stamp, or no `id name` at all, is refused
+#  13. an untracked note does not let a `-dirty` candidate play: `-dirty` is
+#      held to the stamp's own test, `git diff --quiet HEAD`
+#  14. a clean candidate on a tree with a tracked edit is refused
+#  15. a file changed inside a submodule: a `-dirty` candidate plays, a clean
+#      one is refused
+#  16. a tune build is refused in a rated run and named `-tune` in a bracket
+#  17. a stamp under 7 characters is refused; HEAD's full sha plays
+#  18. a candidate that never answers is refused, under a probe limit of
+#      `-k 1 5`, in about a second
+#
+# 2026-12-01, S349: the sandbox's commit was set up under "The banner asks git
+# for the candidate's commit", which was the behaviour F02 found and no case
+# asserted. That behaviour is removed, not dropped silently: cases 8 to 12
+# replace it, and each was red on the unchanged script before the fix. Cases
+# 13 to 17 come from S349's fast check and were red on S349's first version;
+# case 18 was red on the unchanged script, which never probed the candidate.
 #
 # No game is played. Everything happens in a throwaway directory whose PATH
 # holds only the utilities linked in below, so the result does not depend on
@@ -86,9 +113,8 @@ chmod +x "$tmp/tools/trim_console.py"
 
 # What the script derives from its own location: a candidate, a manifest and
 # the book. Three stub engines answer `uci` with the name the manifest gives
-# them, which is all identify() asks.
-printf '#!/bin/sh\nexit 0\n' > "$tmp/build/src/chesso"
-chmod +x "$tmp/build/src/chesso"
+# them, which is all identify() asks. The candidate is written once the
+# sandbox has a commit, below, because what it answers is that commit.
 : > "$tmp/books/8moves_v3.pgn"
 
 for name in alpha bravo charlie; do
@@ -98,21 +124,59 @@ for name in alpha bravo charlie; do
     >> "$tmp/references.tsv"
 done
 
-# The banner asks git for the candidate's commit.
+# The candidate's stamp is checked against HEAD and the tree's state (cases 8
+# to 18), so the sandbox is a repository with two commits -- the first is the
+# stale build's -- and a clean tree: `.gitignore` ignores everything the
+# sandbox writes, so rating.sh's `git add -A` finds nothing beyond HEAD. A
+# `.md` file is not ignored, so a case can leave an untracked note. `sub` is a
+# nested repository committed as a gitlink, as tests/doctest is in the tree:
+# a file changed inside it makes `git diff HEAD` dirty and leaves the
+# `git add -A` tree clean (case 15).
 git -C "$tmp" init -q
-: > "$tmp/tracked.txt"
-git -C "$tmp" add tracked.txt
-git -C "$tmp" -c user.email=smoke@example.invalid -c user.name=smoke \
-  commit -q -m "smoke"
+printf '*\n!*.md\n' > "$tmp/.gitignore"
+echo one > "$tmp/tracked.txt"
+commit_sandbox()
+{
+  git -C "$tmp" add -f .gitignore tracked.txt
+  git -C "$tmp" -c user.email=smoke@example.invalid -c user.name=smoke \
+    commit -q -m "$1"
+}
+commit_sandbox "smoke, the stale build's commit"
+old_sha="$(git -C "$tmp" rev-parse --short HEAD)"
+echo two > "$tmp/tracked.txt"
+mkdir -p "$tmp/sub"
+git -C "$tmp/sub" init -q
+echo inside > "$tmp/sub/inside.txt"
+git -C "$tmp/sub" add inside.txt
+git -C "$tmp/sub" -c user.email=smoke@example.invalid -c user.name=smoke \
+  commit -q -m "submodule"
+git -C "$tmp" add -f sub 2> /dev/null
+commit_sandbox "smoke"
+head_sha="$(git -C "$tmp" rev-parse --short HEAD)"
+head_full="$(git -C "$tmp" rev-parse HEAD)"
+
+# A candidate that answers `id name` with the argument, as chesso's stamp does
+# since S212: `Chesso <sha>[-dirty] <arch>`.
+plant_candidate()
+{
+  printf '#!/bin/sh\nprintf "id name %s\\nuciok\\n"\n' "$1" > "$tmp/build/src/chesso"
+  chmod +x "$tmp/build/src/chesso"
+}
+plant_candidate "Chesso $head_sha smoke"
 
 # Runs the sandboxed script and prints its exit status; output lands in
 # out.txt inside the sandbox. PATH is the stub directory and nothing else.
+# `--bracket` unless an argument is given; an empty one is a rated run. The
+# run directory is emptied first, so a file in it is this run's.
 run_sandbox()
 {
+  local mode_arg="${1-${sandbox_mode---bracket}}"
+  rm -rf "$tmp/out/run"
   (
     cd "$tmp" || exit 127
     export PATH="$tmp/stub" OUT="$tmp/out/run" TMPDIR="$tmp/out"
-    ./rating.sh --bracket
+    # Unquoted on purpose: an empty mode is no argument, a rated run.
+    ./rating.sh $mode_arg
   ) > "$tmp/out.txt" 2>&1
   echo $?
 }
@@ -271,6 +335,225 @@ else
     fail "7: the banner does not say where the unfiltered console is"; show
   fi
 fi
+
+# 8. The candidate line is what the binary answered, and the name fastchess
+#    writes into the PGN carries its stamp. Read off case 7's run, whose
+#    candidate answers HEAD's sha on a clean tree, so the banner has no
+#    `uncommitted` line, no `diff` line and the run no candidate.diff. Until
+#    S349 the line was git's `rev-parse` and the name the literal `chesso`
+#    (2026-12-01_adversarial-F02).
+if ! grep -q -x "candidate   Chesso $head_sha smoke" "$tmp/out.txt" \
+   || ! grep -q -x "candidate   Chesso $head_sha smoke" "$report"; then
+  fail "8: the banner's candidate line is not the binary's 'id name'"; show
+fi
+if ! grep -q -x "pgn name    chesso-$head_sha" "$tmp/out.txt"; then
+  fail "8: the banner does not name the candidate as the PGN will"; show
+fi
+if grep -q -E '^(uncommitted|diff) ' "$tmp/out.txt" \
+   || [[ -e "$tmp/out/run/candidate.diff" ]]; then
+  fail "8: a clean tree and a clean build printed an uncommitted or diff line, or saved a diff"; show
+fi
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x -- "name=chesso-$head_sha" "$tmp/fastchess_args"; then
+  fail "8: fastchess was not handed the candidate as 'name=chesso-$head_sha'"; show
+fi
+
+# A refusal: non-zero, one marker, which is a FAILED one carrying every
+# pattern given, and fastchess never invoked -- the refusal is before the
+# first game, not after a run that happened to die.
+expect_refused()
+{
+  local label="$1" pattern
+  shift
+  rm -f "$tmp/fastchess_args"
+  status="$(run_sandbox)"
+  if [[ "$status" -eq 0 ]]; then
+    fail "$label: exited 0"; show
+  fi
+  if [[ "$(markers)" -ne 1 || "$(failed_markers)" -ne 1 ]]; then
+    fail "$label: expected exactly one RATING-RUN-FAILED line, got $(markers) marker(s)"; show
+  fi
+  for pattern in "$@"; do
+    if ! grep -q "RATING-RUN-FAILED:.*$pattern" "$tmp/out.txt"; then
+      fail "$label: the marker does not name '$pattern'"; show
+    fi
+  done
+  if [[ -e "$tmp/fastchess_args" ]]; then
+    fail "$label: fastchess was invoked, so the refusal came after the games started"; show
+  fi
+}
+
+# 9. A build left from the earlier commit: the stamp is not HEAD's.
+plant_candidate "Chesso $old_sha smoke"
+expect_refused "9 (stale build)" "'$old_sha'.*'$head_sha'"
+
+# 10. A `-dirty` build on a clean tree: built from a state that no longer
+#     exists on disk.
+plant_candidate "Chesso $head_sha-dirty smoke"
+expect_refused "10 (dirty build, clean tree)" "'$head_sha-dirty'" "$head_sha"
+
+# 11. A tree whose only edit is staged is dirty, so the same `-dirty` build
+#     plays; the banner counts what is uncommitted, and the diff it played
+#     is saved beside the report with its blob id on the banner (DEC-254's
+#     candidate.diff). The precondition first: `git diff --quiet`, the
+#     banner's test until S349, reads this tree as clean, so the case tells
+#     the two tests apart. Until S349's fast check the candidate line ended
+#     `+ uncommitted changes` here, which read as if the edits were rated.
+echo three > "$tmp/tracked.txt"
+git -C "$tmp" add tracked.txt
+if ! git -C "$tmp" diff --quiet; then
+  fail "11: precondition: 'git diff --quiet' should read a fully staged tree as clean"
+fi
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if ! grep -q -x "candidate   Chesso $head_sha-dirty smoke" "$tmp/out.txt"; then
+  fail "11: the candidate line is not the -dirty build's answer"; show
+fi
+if ! grep -q -x "uncommitted at launch: 1 tracked file(s) differ from HEAD, 0 untracked" "$tmp/out.txt"; then
+  fail "11: the banner does not count the staged edit as uncommitted"; show
+fi
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x -- "name=chesso-$head_sha-dirty" "$tmp/fastchess_args"; then
+  fail "11: a -dirty build on a dirty tree did not reach fastchess as 'name=chesso-$head_sha-dirty'"; show
+fi
+diff_file="$tmp/out/run/candidate.diff"
+if [[ ! -s "$diff_file" ]] || ! grep -q -x '+three' "$diff_file"; then
+  fail "11: no candidate.diff holding the staged edit beside the report"; show
+else
+  blob="$(git -C "$tmp" hash-object --no-filters "$diff_file")"
+  if ! grep -q "^diff        candidate.diff beside this report, blob $blob: " "$tmp/out.txt"; then
+    fail "11: the banner does not carry candidate.diff's blob id $blob"; show
+  fi
+fi
+git -C "$tmp" checkout -q HEAD -- tracked.txt
+
+# 12. Not this engine, a bare `Chesso` with no stamp, and no answer at all.
+plant_candidate "Stockfish 17"
+expect_refused "12 (another engine)" "Stockfish 17" "not this engine"
+plant_candidate "Chesso"
+expect_refused "12 (no stamp)" "no build stamp" "$head_sha"
+printf '#!/bin/sh\nexit 0\n' > "$tmp/build/src/chesso"
+expect_refused "12 (no id name)" "no 'id name'"
+plant_candidate "Chesso $head_sha smoke"
+
+# Cases 13 to 15 hold `-dirty` to the stamp's own test, `git diff --quiet
+# HEAD` (cmake/build_info.cmake), in both directions. S349's first version
+# keyed it on the `git add -A` tree, and the two disagree on untracked files
+# and on submodules; its fast check found all three holes below.
+
+# 13. An untracked note makes the `git add -A` tree dirty and leaves the
+#     tracked files clean: a `-dirty` build is still refused, and a clean one
+#     plays with the note counted on the banner and no diff saved.
+echo note > "$tmp/note.md"
+if [[ "$(git -C "$tmp" ls-files --others --exclude-standard)" != "note.md" ]] \
+   || ! git -C "$tmp" diff --quiet HEAD; then
+  fail "13: precondition: the note should be the one untracked file and the tracked files clean"
+fi
+plant_candidate "Chesso $head_sha-dirty smoke"
+expect_refused "13 (untracked note, -dirty build)" "'$head_sha-dirty'" "git diff HEAD"
+plant_candidate "Chesso $head_sha smoke"
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x -- "name=chesso-$head_sha" "$tmp/fastchess_args"; then
+  fail "13: a clean build beside an untracked note did not play as 'name=chesso-$head_sha'"; show
+fi
+if ! grep -q -x "uncommitted at launch: 0 tracked file(s) differ from HEAD, 1 untracked" "$tmp/out.txt" \
+   || [[ -e "$tmp/out/run/candidate.diff" ]]; then
+  fail "13: the untracked note is not counted on the banner, or a diff was saved for a clean build"; show
+fi
+rm -f "$tmp/note.md"
+
+# 14. A tracked edit the build does not have: a clean stamp on a tree
+#     `git diff HEAD` reads dirty is refused, the remedy a rebuild.
+echo four > "$tmp/tracked.txt"
+expect_refused "14 (tracked edit, clean build)" "'$head_sha'" "built without" "cmake --build build"
+git -C "$tmp" checkout -q HEAD -- tracked.txt
+
+# 15. A file changed inside the submodule: `git diff HEAD` reads dirty and
+#     the `git add -A` tree is HEAD's. A `-dirty` build plays, its diff empty
+#     and the banner saying why; a clean build is refused, as in 14.
+echo changed >> "$tmp/sub/inside.txt"
+if [[ "$(git -C "$tmp" diff --name-only HEAD)" != "sub" ]] \
+   || [[ -n "$(git -C "$tmp" ls-files --others --exclude-standard)" ]]; then
+  fail "15: precondition: 'git diff HEAD' should name the submodule alone, and nothing be untracked"
+fi
+plant_candidate "Chesso $head_sha-dirty smoke"
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x -- "name=chesso-$head_sha-dirty" "$tmp/fastchess_args"; then
+  fail "15: a -dirty build beside a changed submodule did not play"; show
+fi
+if [[ ! -e "$tmp/out/run/candidate.diff" || -s "$tmp/out/run/candidate.diff" ]] \
+   || ! grep -q "^diff        candidate.diff beside this report is empty: .*inside a submodule" "$tmp/out.txt"; then
+  fail "15: the submodule-only diff is not saved empty with the banner saying why"; show
+fi
+plant_candidate "Chesso $head_sha smoke"
+expect_refused "15 (changed submodule, clean build)" "'$head_sha'" "built without"
+git -C "$tmp/sub" checkout -q -- inside.txt
+
+# 16. The tune build (` tune` closing its `id name`) is a different program
+#     under CHESSO_TUNE=ON (DEC-118): refused in a rated run, and played in a
+#     bracket run under a name that says so.
+plant_candidate "Chesso $head_sha smoke tune"
+sandbox_mode=""
+expect_refused "16 (tune build, rated)" "tune" "DEC-118"
+unset sandbox_mode
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x -- "name=chesso-$head_sha-tune" "$tmp/fastchess_args"; then
+  fail "16: a tune build in a bracket run did not play as 'name=chesso-$head_sha-tune'"; show
+fi
+plant_candidate "Chesso $head_sha smoke"
+
+# 17. A stamp names a commit only at 7 characters or more: one character and
+#     six of HEAD's own are refused, HEAD's full sha plays.
+plant_candidate "Chesso ${head_sha:0:1} smoke"
+expect_refused "17 (1-character stamp)" "under 7 characters"
+plant_candidate "Chesso ${head_sha:0:6} smoke"
+expect_refused "17 (6-character stamp)" "under 7 characters"
+plant_candidate "Chesso $head_full smoke"
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x -- "name=chesso-$head_full" "$tmp/fastchess_args"; then
+  fail "17: a stamp of HEAD's full sha did not play"; show
+fi
+plant_candidate "Chesso $head_sha smoke"
+
+# 18. A candidate that never answers. The `gtimeout` stub above strips the
+#     limit, so a silent engine would hang this test; this one records the
+#     limit rating.sh asks for and enforces it in one second rather than
+#     five, killing the probe after two at the latest, so the case costs about
+#     a second and cannot hang. The probe ends empty and the candidate is
+#     refused as one that did not answer.
+cat > "$tmp/stub/gtimeout" << 'STUB'
+#!/bin/sh
+printf '%s %s %s\n' "$1" "$2" "$3" >> "$(dirname "$0")/../timeout_args"
+shift 3
+exec 3<&0
+"$@" <&3 3<&- &
+pid=$!
+( sleep 1; kill -TERM "$pid" 2> /dev/null; sleep 1; kill -KILL "$pid" 2> /dev/null ) > /dev/null 2>&1 &
+watch=$!
+wait "$pid"
+status=$?
+kill "$watch" 2> /dev/null
+exit "$status"
+STUB
+chmod +x "$tmp/stub/gtimeout"
+printf '#!/bin/sh\nexec sleep 30\n' > "$tmp/build/src/chesso"
+rm -f "$tmp/timeout_args"
+expect_refused "18 (candidate never answers)" "no 'id name' line within 5s"
+if [[ "$(grep -c -x -- '-k 1 5' "$tmp/timeout_args" 2> /dev/null)" -ne 4 ]] \
+   || [[ "$(grep -c '' "$tmp/timeout_args" 2> /dev/null)" -ne 4 ]]; then
+  fail "18: expected four probes, three opponents and the candidate, each under '-k 1 5'"
+  sed 's/^/    /' "$tmp/timeout_args" >&2 2> /dev/null
+fi
+printf '#!/bin/sh\nshift 3\nexec "$@"\n' > "$tmp/stub/gtimeout"
+plant_candidate "Chesso $head_sha smoke"
 
 # 5. Static: no bare nproc, and both scripts parse.
 for script in "$rating_script" "$release_script"; do

@@ -39,6 +39,7 @@ marked=0
 fail() { marked=1; echo "RATING-RUN-FAILED: $*" >&2; exit 1; }
 trap 'status=$?
       [[ -n "${snapshot:-}" ]] && rm -f "$snapshot"
+      [[ -n "${tree_index:-}" ]] && rm -f "$tree_index"
       if ((marked == 0)); then
         echo "RATING-RUN-FAILED: exited $status before the run could report" >&2
         ((status != 0)) || status=1
@@ -198,6 +199,144 @@ cp "$candidate" "$snapshot"
 chmod +x "$snapshot"
 # Removed on every exit by the trap armed at the top.
 
+# WHAT THE CANDIDATE IS, ASKED OF THE SNAPSHOT BEFORE THE FIRST GAME. Until
+# S349 the opponents above were asked and chesso was not: the banner printed
+# git's HEAD, so a build/ left from an earlier commit was rated under the
+# checkout's sha, and nothing in the report or the PGN could show it -- the
+# PGN's name was the literal `chesso` (2026-12-01_adversarial-F02). S349 saw
+# it happen: a 7214ce5 binary planted in build/ under HEAD d10092f was played
+# and the banner read `candidate   d10092f`. DEC-020's +301 Elo is what the
+# class costs when it fires, and S212 closed it for fastchess.sh only.
+#
+# The parse is fastchess.sh's check_identity. The engine answers
+# `id name Chesso <sha>[-dirty] <arch>[ tune]`, the sha stamped by
+# cmake/build_info.cmake on every build. Refused: no answer, or another
+# engine's name; a stamp under 7 characters, which names no commit; a sha
+# that is not HEAD's, compared as prefixes as fastchess.sh does; a `-dirty`
+# that disagrees with the tree, below; and, in a rated run, the tune build,
+# whose search parameters are UCI options -- a different program (DEC-118)
+# and never the binary a figure is taken from. A bracket run plays it under a
+# `-tune` name. One answer differs from fastchess.sh: it plays a bare `Chesso`
+# because every commit before S212 answers it and its references reach them,
+# but this script rates build/ of a checkout that stamps, so a bare answer is
+# a binary older than the tree.
+#
+# `-dirty` IS CHECKED BY THE STAMP'S OWN TEST, IN BOTH DIRECTIONS.
+# cmake/build_info.cmake appends it when `git diff --quiet HEAD` fails:
+# tracked files against HEAD, staged or not, submodules included, untracked
+# files not. The same command is asked here, so a `-dirty` binary where it
+# finds nothing was built from edits no longer on disk, and a clean binary
+# where it finds something was built before those edits -- each refused, and
+# each cleared by a rebuild, because the rebuild stamps by this same test.
+# S349's first version keyed this on the `git add -A` test below instead, and
+# the two disagree: one untracked note let a stale `<HEAD>-dirty` binary
+# play, a clean binary played on unbuilt tracked edits, and a file changed
+# inside the tests/doctest submodule made a refusal no rebuild clears.
+#
+# The `git add -A` reading is fastchess.sh's since S256 and serves the banner
+# and the saved diff only: the tree is what `git add -A` would commit,
+# written through a scratch copy of the index so the real one is untouched,
+# and dirty when it is not HEAD's. Untracked files count there because
+# src/CMakeLists.txt globs `*.cpp`. The banner's old `git diff --quiet`
+# compared the working tree with the index, so a fully staged tree read
+# clean; S349 saw it. Every step fails loudly: an unknown answer must not
+# read as clean.
+head_sha="$(git -C "$repo" rev-parse --short HEAD)" \
+  || fail "git cannot read HEAD in $repo, so the commit to rate is unknown"
+stamp_status=0
+git -C "$repo" diff --quiet HEAD || stamp_status=$?
+case "$stamp_status" in
+  0) tracked_dirty=0 ;;
+  1) tracked_dirty=1 ;;
+  *) fail "git diff --quiet HEAD exited $stamp_status, so whether the candidate's stamp should read -dirty is unknown" ;;
+esac
+tree_index="$(mktemp "${TMPDIR:-/tmp}/chesso-index.XXXXXX")"
+real_index="$(git -C "$repo" rev-parse --absolute-git-dir)/index" \
+  || fail "git cannot name the index in $repo, so whether the tree is clean is unknown"
+if [[ -f "$real_index" ]]; then
+  cp "$real_index" "$tree_index"
+else
+  GIT_INDEX_FILE="$tree_index" git -C "$repo" read-tree HEAD \
+    || fail "could not read HEAD into a scratch index, so whether the tree is clean is unknown"
+fi
+GIT_INDEX_FILE="$tree_index" git -C "$repo" add -A \
+  || fail "git add -A into a scratch index failed, so whether the tree is clean is unknown"
+wt_tree="$(GIT_INDEX_FILE="$tree_index" git -C "$repo" write-tree)" \
+  || fail "git write-tree from the scratch index failed, so whether the tree is clean is unknown"
+rm -f "$tree_index"
+tree_index=""
+head_tree="$(git -C "$repo" rev-parse 'HEAD^{tree}')" \
+  || fail "git cannot read HEAD's tree, so whether the tree is clean is unknown"
+tree_dirty=0
+[[ "$wt_tree" == "$head_tree" ]] || tree_dirty=1
+
+cand_id="$(identify "$snapshot")"
+[[ -n "$cand_id" ]] \
+  || fail "the candidate $candidate printed no 'id name' line within 5s of 'uci'"
+cand_engine="${cand_id%% *}"
+[[ "$cand_engine" == "Chesso" ]] \
+  || fail "the candidate $candidate says 'id name $cand_id', which is not this engine"
+cand_rest="${cand_id#"$cand_engine"}"
+cand_rest="${cand_rest# }"
+cand_token="${cand_rest%% *}"
+rebuild="rebuild it -- 'cmake --build build' -- and run again"
+[[ -n "$cand_token" ]] \
+  || fail "the candidate says 'id name $cand_id', with no build stamp: it predates S212, so it is not HEAD $head_sha; $rebuild"
+cand_tune=0
+if [[ "$cand_id" == *" tune" ]]; then
+  cand_tune=1
+fi
+if ((cand_tune)) && [[ "$mode" == "rated" ]]; then
+  fail "the candidate says 'id name $cand_id': the tune build, whose search parameters are UCI options (DEC-118), is never rated; rebuild build/ with -DCHESSO_TUNE=OFF and run again"
+fi
+cand_sha="${cand_token%-dirty}"
+cand_dirty=0
+[[ "$cand_sha" == "$cand_token" ]] || cand_dirty=1
+if ((${#cand_sha} < 7)); then
+  fail "the candidate's stamp '$cand_sha' is under 7 characters, too short to name a commit; $rebuild"
+fi
+if [[ "$cand_sha" != "$head_sha"* && "$head_sha" != "$cand_sha"* ]]; then
+  fail "the candidate says it was built from '$cand_sha', but HEAD is '$head_sha' -- $candidate is not the commit this run would report; $rebuild"
+fi
+if ((cand_dirty && !tracked_dirty)); then
+  fail "the candidate says '$cand_token', but 'git diff HEAD', the test its stamp is made by, finds nothing uncommitted, so it was built from edits no longer on disk; $rebuild"
+fi
+if ((!cand_dirty && tracked_dirty)); then
+  fail "the candidate says '$cand_token', but 'git diff HEAD', the test its stamp is made by, finds uncommitted changes it was built without; rebuild it -- 'cmake --build build' -- to rate them, or revert them, and run again"
+fi
+
+# The candidate's name in the PGN, ordo's tables and fastchess's console: the
+# binary's own stamp, so a PGN separated from its report still says what
+# played. Prefixed `chesso-` so the solve loop's `chesso` match below holds.
+cand_name="chesso-$cand_token"
+if ((cand_tune)); then
+  cand_name="$cand_name-tune"
+fi
+
+# WHAT A `-dirty` CANDIDATE PLAYED, SAVED BESIDE THE REPORT AS fastchess.sh
+# SAVES IT (S256, DEC-254): HEAD against the tree the `git add -A` reading
+# wrote, by `diff-tree`, plumbing, so untracked sources are in it and no
+# diff.* setting in someone's config can change its bytes or its blob id. It
+# pins the tree at launch, not the build: the stamp proves the binary was
+# built on HEAD with tracked edits, and nothing proves which. A change only
+# inside a submodule leaves it empty, and the banner says so.
+diff_file=""
+diff_blob=""
+if ((cand_dirty)); then
+  diff_file="$outdir/candidate.diff"
+  git -C "$repo" diff-tree -r -p --binary --full-index HEAD "$wt_tree" > "$diff_file" \
+    || fail "git diff-tree failed, so the candidate's diff is unknown"
+  diff_blob="$(git -C "$repo" hash-object --no-filters "$diff_file")" \
+    || fail "git hash-object failed on $diff_file"
+fi
+
+# What is uncommitted, for the banner: counted, so the line says what it is
+# and cannot read as "these edits were rated" -- what played is the stamp.
+changed_tracked="$(git -C "$repo" diff --name-only HEAD | awk 'END { print NR }')" \
+  || fail "git diff --name-only HEAD failed, so what is uncommitted is unknown"
+changed_untracked="$(git -C "$repo" ls-files --others --exclude-standard -- ':/' | awk 'END { print NR }')" \
+  || fail "git ls-files --others failed, so what is uncommitted is unknown"
+
 # The one-minute load average against the core count, and not the sum of
 # `ps -A -o %cpu=`, which is each process's average over its own lifetime: at a
 # load average of 0.79 that sum read 255 here, so the guard fired on every run
@@ -227,14 +366,26 @@ else
   fi
 fi
 
-engine_args=(-engine "cmd=$snapshot" name=chesso)
+engine_args=(-engine "cmd=$snapshot" "name=$cand_name")
 for i in "${!names[@]}"; do
   engine_args+=(-engine "cmd=${bins[$i]}" "name=${names[$i]}")
 done
 
 {
   echo "mode        $mode"
-  echo "candidate   $(git -C "$repo" rev-parse --short HEAD)$(git -C "$repo" diff --quiet || echo ' + uncommitted changes')"
+  echo "candidate   $cand_id"
+  echo "pgn name    $cand_name"
+  if [[ -n "$diff_file" ]]; then
+    if [[ -s "$diff_file" ]]; then
+      echo "diff        candidate.diff beside this report, blob $diff_blob: HEAD against the tree at launch"
+    else
+      echo "diff        candidate.diff beside this report is empty: what 'git diff HEAD' finds is inside a submodule"
+    fi
+  fi
+  if ((tree_dirty || tracked_dirty)); then
+    echo "uncommitted at launch: $changed_tracked tracked file(s) differ from HEAD, $changed_untracked untracked"
+    echo "            what played is the candidate line above; its stamp covers tracked files only"
+  fi
   echo "opponents   ${names[*]}"
   echo "tc $tc  hash ${hash_mb}MB  concurrency $concurrency of $all_cores cores"
   echo "rounds $rounds  -> $((rounds * ${#names[@]} * 2)) games"

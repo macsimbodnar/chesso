@@ -5165,6 +5165,57 @@ the first install of this set put the Rustic workspace development build
 (`id name engine 3.99.36`) at `/usr/games/rustic`, which has no published rating
 and would have been anchored at the tag build's.
 
+**The candidate is asked too, since S349, and refused unless it is `HEAD`.**
+`rating.sh` plays a snapshot of `build/src/chesso` and does not build it, so
+build it first. Before a game it asks the snapshot for `id name` --
+`Chesso <sha>[-dirty] <arch>[ tune]`, stamped by `cmake/build_info.cmake` on
+every build -- and parses it as `fastchess.sh`'s `check_identity` does. Each
+of these is refused as `RATING-RUN-FAILED`, before fastchess starts, naming
+what the binary said and what `HEAD` is:
+
+- no `id name` within 5 s of `uci`, or one that is not `Chesso`;
+- a bare `Chesso` with no stamp: a build from before S212, so not `HEAD`.
+  `fastchess.sh` plays that one, because its references reach those commits;
+  this script rates `build/` of a checkout that stamps;
+- a stamp under 7 characters, which names no commit;
+- a sha that is not `HEAD`'s, compared as prefixes: a `build/` left from an
+  earlier commit;
+- a `-dirty` that disagrees with `git diff --quiet HEAD`, the test the stamp
+  itself is made by (tracked files against `HEAD`, staged or not, submodules
+  included, untracked files not): `-dirty` where it finds nothing was built
+  from edits no longer on disk, and no `-dirty` where it finds something was
+  built before those edits;
+- in a rated run, the tune build, whose `id name` ends ` tune`, e.g.
+  `Chesso d10092f native tune`: its search parameters are UCI options, a
+  different program (DEC-118). A bracket run plays it as `chesso-<sha>-tune`.
+
+Every refusal but the tune one is cleared by `cmake --build build` and a
+rerun, because the rebuild stamps by the same test; a clean build refused for
+tracked edits can also be cleared by reverting them. So a `-dirty` build plays
+only on a tree whose tracked files differ from `HEAD`, and the stamp proves it
+was built from some such state, never which: the run saves `HEAD` against the
+tree at launch as `candidate.diff` beside the report, by the plumbing
+`fastchess.sh` uses (S256, DEC-254), untracked sources included, with its blob
+id on the banner. A change only inside a submodule leaves it empty and the
+banner says so. When anything is uncommitted, tracked or untracked, the
+banner counts both on an `uncommitted at launch` line and says that what
+played is the candidate line. **A run whose figure is attributed to a commit
+is taken on a tree with nothing uncommitted and a build that answers that
+commit**; untracked documents do not reach the stamp, but they put the line on
+the banner. The banner's old `git diff --quiet` read a fully staged tree as
+clean.
+
+Until S349 the banner printed git's `HEAD` and the PGN named the candidate
+`chesso`, so a stale build was rated under the checkout's commit with nothing
+on record able to show it (`2026-12-01_adversarial-F02`, the DEC-020 class):
+S349 planted a 7214ce5 binary in `build/` under `HEAD` d10092f and the script
+played it as `candidate   d10092f`. Now the banner's `candidate` line is the
+binary's own `id name`, and the line under it, `pgn name`, is the name
+fastchess writes into the PGN, the console and ordo's tables:
+`chesso-<sha>[-dirty][-tune]`. Runs before S349 say `chesso`; the solve's
+match on `chesso` reads both, and S240's PGN solved to the same table under
+either name (S349's step file).
+
 **The set is seven rungs from four families, 2389 to 3153 on the list read
 2026-10-12**: Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Stash v21.0, Leorik
 2.4 (S087, S088), then Weiss 1.1 at 2987 and Stash v30.0 at 3153 (S264). The
