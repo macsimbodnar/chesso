@@ -18269,6 +18269,7 @@ Consequences: The refit frees 1131 columns, ten fewer than DEC-371 (2) names. A 
               DEC-371 otherwise.
 
 ## DEC-377  2026-12-01  The owner authorizes the coordinator to proceed on what serves the goal: the network's agent lane opens, and what is still asked
+**VOID as to its items (1), (2) and (6), 2026-12-01 -- superseded by DEC-378.** The owner corrected the reading within the half hour: no network is built before the 3000 mark. Items (3), (4) and (5) stand, (3) and (4) as the coordinator's own decisions on delegation and not as the owner's rulings.
 Tags:         owner, delegation, plan, phase, network, anchors, machine, audit, deps, s029, s152, s343, s347, dec-372,
               dec-370, dec-179, dec-014, dec-015, dec-041, dec-265, dec-104
 Context:      DEC-372 left three choices of S343's proposal with the owner and asked a fourth and a fifth beside
@@ -18309,3 +18310,39 @@ Rejected:     Reading the authorization as covering the trainer's dependency too
               the lane touches the machine before S152). Opening phase two (not asked, not recommended).
 Consequences: S029's step file and `plan.md` say un-parked for agent work, training the owner's. A planning step
               writes the lane's step files. DEC-372 (2) is settled for C1 and C2 and stays open for C4.
+
+## DEC-378  2026-12-01  The owner's correction: no network work before the 3000 mark; DEC-377's reading of the authorization is withdrawn
+Tags:         owner, correction, network, phase, plan, delegation, s029, s360, s152, s343, dec-377, dec-372, dec-179,
+              dec-054, dec-014, dec-015, dec-041, dec-265
+Context:      DEC-377 read the owner's authorization of 2026-12-01 ("proceed whith the tasks that you think would be
+              beneficial to reach the prefixed goal ... consult me if you are in doubt") as accepting the
+              coordinator's recommendations on the questions DEC-372 had left with the owner, and recorded the
+              network's agent lane as open. It was committed with S126's phase 2 at 18:19 and shown to the owner.
+              The owner answered at about 18:22, verbatim: "Ciirection. we are not bulding network yet, only after
+              the 3000 Elo". Nothing had been started on it: no agent, no code, no data; only the record said the
+              lane was open, and S360 had been filed to write its steps.
+Decision:     By the owner, 2026-12-01.
+              (1) **No network work starts before the 3000 mark.** S029 stays parked as DEC-054 and DEC-179 have
+              it: it is un-parked by the owner's decision taken when S152 reads the mark, and not before. That
+              holds for agent work as for the machine: no trainer, no network data, no engine-side code.
+              (2) **DEC-377's items (1), (2) and (6) are void.** DEC-372 (2) stands again as written: the phase
+              (C1), the un-parking (C2) and the trainer with its dependency (C4) are the owner's, not ruled, and
+              **not asked again until S152's reading**; the question on the trainer's dependency put to the owner
+              at about 18:10 is withdrawn.
+              (3) **S360 is parked with S029**: its file stays, unstarted, and returns with the un-parking.
+              (4) **The machine's order is DEC-372 (3)'s**: S126, then S152's claim, then S127 while the network
+              is parked.
+              (5) Read by the coordinator from the correction, as a rule for itself: **a general authorization
+              covers work inside the recorded plan and rules and answers no question put beside it.** An owner's
+              stop -- the network's un-parking (DEC-179), a phase transition (DEC-014), a dependency (DEPS), money
+              or hardware -- is lifted only by an answer that names it. DEC-377's items (3) and (4), the anchor and
+              the nights, are therefore the coordinator's own decisions on delegation, which the owner may reverse,
+              and not the owner's rulings.
+Why:          The goal the owner fixed is 3000 on the list without a network (DEC-071, DEC-089, DEC-179), and the
+              authorization was for the work toward it.
+Rejected:     Keeping the lane open for documents only, S360's planning (it is network work, and the owner's words
+              leave no part of it). Asking whether the correction also covers planning (it says "not building
+              network yet"; the conservative reading costs nothing before S152).
+Consequences: `plan.md` and S029's standing return to parked; `adocs/past_the_mark_proposal.md` stays as the
+              proposal it is. The next time the network is raised is S152's reading, with the proposal's choices
+              restated whole.

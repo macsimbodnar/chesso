@@ -7,6 +7,22 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
+## 2026-12-01 18:30: the owner's correction: no network before the 3000 mark; the fit is running
+
+**The owner, about 18:22:** "Ciirection. we are not bulding network yet, only after the 3000 Elo". **DEC-378**: S029
+stays parked until S152 reads the mark, for agent work as for the machine; DEC-377's items (1), (2) and (6) are
+void; S360 is parked with S029; the question on the trainer's dependency is withdrawn and the three choices of
+DEC-372 (2) are next raised at S152's reading. Nothing had been started. **In the section below, every sentence
+that says the network's agent lane is open is void**; the rest stands. The coordinator's rule for itself, from
+the correction: a general authorization covers work inside the recorded plan and answers no question put beside
+it.
+
+**Live: S126's fit**, launched 18:22 from the main tree at `e6037c2` (`adocs/data/S126_refit.sh fit`, wrapper PID
+2784132, console `.tuning/s126/fit_console.txt`, markers `^S126-FIT-(DONE|FAILED|STOPPED)`): round 1 at margin
+275, K 1.2240 held, 1131 free columns, the readings re-taken on clean builds first (`S126-PRECHECK-DONE`). A
+patience stop is expected in 22 to 27 min, the cap at 1 h 40 m. **No gate passes while it holds the cores.** Then
+`guard`, the movement reading, the paste and the goldens by a fresh agent, and the one SPRT overnight.
+
 ## 2026-12-01 18:25: S126's tooling is in and the fit is next; the owner opened the network's agent lane; an audit runs
 
 **The owner, about 18:00:** "Perfect, i authorize to proceed whith the tasks that you think would be beneficial to
