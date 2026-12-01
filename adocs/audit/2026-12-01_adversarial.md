@@ -146,7 +146,7 @@ generator's own or 0. Register the test.
 
 ### 2026-12-01_adversarial-F02 — medium — `rating.sh` never asks its own candidate what it is, so the commit it reports is git's and not the binary's
 
-Status: planned -- S349, ahead of S267's gauntlet
+Status: closed -- S349, 2026-12-01; no audit has re-run it since. Previously: planned -- S349, ahead of S267's gauntlet
 
 **Evidence (from the script's text; not run).** `rating.sh:25` sets `candidate="$repo/build/src/chesso"`;
 `:133` checks only that it is executable; `:197` copies it to a snapshot and

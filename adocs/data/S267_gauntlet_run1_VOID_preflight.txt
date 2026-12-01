@@ -1,0 +1,25 @@
+S267 gauntlet, run, 2026-12-01 02:52:32 +0100
+pins        head=81db9a3 bench=4707943 cand_sha256=c7bee3484686f5d70f8ae65b301ba9b4150f0acbd67bfecb78c2c662d81b61af
+pins file   /home/max/ws/chesso/.tuning/coord/S267/pins.env, sha256 1756935efd12a5bd490b65fd8bf036d9de0ac835374945c743d0bcf6b733a694
+head        81db9a3 (2026-12-01 02:52:12 +0100)
+machine     kernel 7.2.15-76070215-generic, 12 cores, governor powersave (read, not set), load 1.12
+fastchess   fastchess alpha 1.8.1 20260720-daa3ea2; ordo 1.2.6
+candidate   /home/max/ws/chesso/build/src/chesso: id name Chesso 81db9a3 native, bench 4707943, sha256 c7bee3484686f5d70f8ae65b301ba9b4150f0acbd67bfecb78c2c662d81b61af
+anchor      Blunder 7.1.0  md5 294d3252a337c7b3814d169227de7082  answers its name
+anchor      Leorik 2.1  md5 8300612936009ae7298aa1e59e6c3c7a  answers its name
+anchor      Blunder 8.5.5  md5 e354234b0929cf9d8f2b42b149509065  answers its name
+anchor      Stash v21.0  md5 5117fbc26f9eb0b91480b8328985f435  answers its name
+anchor      Leorik 2.4  md5 8e53f8903322383a831e1e0a8a8630bc  answers its name
+anchor      Weiss 1.1  md5 a7868b74724741e357ae6c3ea23f3ecf  answers its name
+anchor      Stash v30.0  md5 36cc28332b5bad10c05589d474c165cb  answers its name
+list        https://computerchess.org.uk/ccrl/404/rating_list_all.html, 2456305 bytes, md5 a6031c00d32633dbf0765e787ea0a221, Computed on November 28, 2026
+            Blunder 7.1.0	2388	+17	−17	2026-12-01
+            Leorik 2.1	2567	+18	−18	2026-12-01
+            Blunder 8.5.5	2662	+11	−11	2026-12-01
+            Stash 21.0	2713	+14	−14	2026-12-01
+            Leorik 2.4	2829	+11	−11	2026-12-01
+            Weiss 1.1	2987	+18	−18	2026-12-01
+            Stash 30.0	3153	+16	−16	2026-12-01
+cwd         /home/max/ws/chesso/.tuning/s267_gauntlet_20261201_025232 (fastchess's config.json lands here)
+command     env OUT=/home/max/ws/chesso/.tuning/s267_gauntlet_20261201_025232 /home/max/ws/chesso/rating.sh
+load        1.11 1.52 2.04 at launch, after 0 s

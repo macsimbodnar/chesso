@@ -1,0 +1,4 @@
+# S267 pins, written after the last commit and the clean build
+head=81db9a3
+bench=4707943
+cand_sha256=c7bee3484686f5d70f8ae65b301ba9b4150f0acbd67bfecb78c2c662d81b61af

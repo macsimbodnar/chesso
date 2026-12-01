@@ -1,0 +1,46 @@
+# S267's DEC-363 bins over the two fastchess.sh runs, the abort rule (4)'s reading for each.
+# Each block: the command, its paths relative to the main tree, then its output verbatim. Node rates and counts only.
+
+## drift: HEAD 81db9a3 against 1680439, 8+0.08, Hash 16, noob_3moves.epd, read 2026-12-01
+$ python3 -I adocs/data/S267_bins.py .tuning/s267_drift_20261201_060743/games.pgn
+2000 games; the run: cand 1909.4 knps, ref 1846.1 knps, cand/ref +3.42 %
+  2026-12-01 06:00   89 games  cand  1918 knps (+0.43 %)  ref  1858 knps (+0.67 %)  cand/ref +3.18 %
+  2026-12-01 06:10  384 games  cand  1911 knps (+0.09 %)  ref  1847 knps (+0.03 %)  cand/ref +3.48 %
+  2026-12-01 06:20  387 games  cand  1905 knps (-0.22 %)  ref  1845 knps (-0.04 %)  cand/ref +3.24 %
+  2026-12-01 06:30  388 games  cand  1905 knps (-0.25 %)  ref  1848 knps (+0.11 %)  cand/ref +3.05 %
+  2026-12-01 06:40  390 games  cand  1898 knps (-0.58 %)  ref  1831 knps (-0.84 %)  cand/ref +3.69 %
+  2026-12-01 06:50  362 games  cand  1926 knps (+0.88 %)  ref  1857 knps (+0.61 %)  cand/ref +3.71 %
+6 bins; cand/ref sd 0.25 % about the run's +3.42 %
+bins LOW: none
+bins RATIO: none
+S267-BINS: STANDS
+
+## ltc: the same pair at 32+0.32, Hash 64, noob_3moves.epd, read 2026-12-01
+$ python3 -I adocs/data/S267_bins.py .tuning/s267_ltc_20261201_101615/games.pgn
+2000 games; the run: cand 1909.1 knps, ref 1816.8 knps, cand/ref +5.08 %
+  2026-12-01 10:10   41 games  cand  1915 knps (+0.31 %)  ref  1820 knps (+0.18 %)  cand/ref +5.22 %
+  2026-12-01 10:20   97 games  cand  1914 knps (+0.26 %)  ref  1810 knps (-0.38 %)  cand/ref +5.75 %
+  2026-12-01 10:30  100 games  cand  1875 knps (-1.80 %)  ref  1799 knps (-0.96 %)  cand/ref +4.19 %
+  2026-12-01 10:40   95 games  cand  1900 knps (-0.49 %)  ref  1813 knps (-0.20 %)  cand/ref +4.77 %
+  2026-12-01 10:50   97 games  cand  1908 knps (-0.07 %)  ref  1827 knps (+0.57 %)  cand/ref +4.41 %
+  2026-12-01 11:00   96 games  cand  1915 knps (+0.30 %)  ref  1805 knps (-0.64 %)  cand/ref +6.07 %
+  2026-12-01 11:10   99 games  cand  1880 knps (-1.53 %)  ref  1794 knps (-1.27 %)  cand/ref +4.80 %
+  2026-12-01 11:20   93 games  cand  1908 knps (-0.04 %)  ref  1822 knps (+0.30 %)  cand/ref +4.73 %
+  2026-12-01 11:30  101 games  cand  1872 knps (-1.96 %)  ref  1786 knps (-1.69 %)  cand/ref +4.79 %
+  2026-12-01 11:40   94 games  cand  1931 knps (+1.13 %)  ref  1811 knps (-0.33 %)  cand/ref +6.62 %
+  2026-12-01 11:50   96 games  cand  1924 knps (+0.77 %)  ref  1838 knps (+1.17 %)  cand/ref +4.66 %
+  2026-12-01 12:00   95 games  cand  1911 knps (+0.09 %)  ref  1816 knps (-0.04 %)  cand/ref +5.21 %
+  2026-12-01 12:10   97 games  cand  1916 knps (+0.36 %)  ref  1818 knps (+0.09 %)  cand/ref +5.36 %
+  2026-12-01 12:20   99 games  cand  1896 knps (-0.70 %)  ref  1803 knps (-0.77 %)  cand/ref +5.15 %
+  2026-12-01 12:30   98 games  cand  1907 knps (-0.13 %)  ref  1808 knps (-0.46 %)  cand/ref +5.43 %
+  2026-12-01 12:40   99 games  cand  1900 knps (-0.50 %)  ref  1809 knps (-0.40 %)  cand/ref +4.98 %
+  2026-12-01 12:50   99 games  cand  1879 knps (-1.58 %)  ref  1790 knps (-1.50 %)  cand/ref +4.99 %
+  2026-12-01 13:00   90 games  cand  1934 knps (+1.30 %)  ref  1842 knps (+1.38 %)  cand/ref +4.99 %
+  2026-12-01 13:10   99 games  cand  1911 knps (+0.13 %)  ref  1825 knps (+0.47 %)  cand/ref +4.71 %
+  2026-12-01 13:20   89 games  cand  1924 knps (+0.77 %)  ref  1835 knps (+1.01 %)  cand/ref +4.83 %
+  2026-12-01 13:30   98 games  cand  1898 knps (-0.55 %)  ref  1819 knps (+0.11 %)  cand/ref +4.38 %
+  2026-12-01 13:40   28 games  cand  2168 knps (+13.54 %)  ref  2043 knps (+12.43 %)  cand/ref +6.12 %
+22 bins; cand/ref sd 0.59 % about the run's +5.08 %
+bins LOW: none
+bins RATIO: none
+S267-BINS: STANDS

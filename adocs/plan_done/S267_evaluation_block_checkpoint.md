@@ -8,7 +8,7 @@ closes:     2026-12-01_plan_adversarial-F01, 2026-12-01_plan_adversarial-F02, 20
 blocks:
 paused_by:
 author:     the coordinator runs it; the pre-registration, scripts and readers by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
-done:
+done:       2026-12-01 14:17 -- G +334.88 +/- 18.89 against 232, the order continues; the gauntlet played twice at 81db9a3, the first void on Stash v21.0's 9 of 668 forfeits and read nowhere, the second read over six anchors under DEC-370 (2) (Stash v21.0's 668 games removed, its 10 forfeits 1.50 %): R 3043.08, h_t 29.78 (t at 5), spread 71.1, DEC-366 (3) (a) by arithmetic; fitted line 3034.4 +/- 45.4 at 3000, near-mark mean 3042.77, beside; 32+0.32 on the drift's pair nElo 498.45 +/- 15.23, 1.055 +/- 0.047 of the 8+0.08 nElo, an estimate; 0 forfeits and DEC-363's bins STANDS on both fastchess.sh runs; records in adocs/data/S267_*, runs in chesso_S267_reading_2026-12-01.tar.xz; fast suite 62/62 in both builds (the tune build's three plant tests timed out under another agent's datagen and passed on a quiet machine), format clean
 
 ## Amended 2026-12-01, DEC-366 (and DEC-360 before it): read at S124's close, with a gauntlet and written outcomes
 
@@ -541,3 +541,219 @@ with another head, another sha256 and another bench; a tracked edit is refused b
 Only the pins file, steps 1 to 5 above. The coordinator's sentence and the rulings are in the
 committed script, filled from DEC-369 on 2026-12-01; no bracketed marker stands in it, and the
 script still refuses one if it ever does.
+
+## The reading, 2026-12-01
+
+Recorded by the record's implementing agent (Opus 5.5, briefed by the coordinator) in two
+phases. Phase 1 ran while the 32+0.32 run still played: nothing compiled, no engine started, no
+network, every reader under `nice -n 19`. **One load is owed a name:** the hand solve of the
+second gauntlet ran `ordo` six times with `-n 12` from 10:25:21 to 10:25:29, about eight
+seconds on twelve threads inside the 32+0.32 run's ninth minute (the file times under
+`.tuning/coord/S267/record/solve_six/`; found by the fast check). Phase 2 ran after it ended
+(13:44:48): the 32+0.32 figures, the archive and the suite.
+
+### What was played, in order
+
+All four at HEAD `81db9a3`, bench 4707943, the candidate `c7bee348...`, the pins file sha256
+`1756935e...` (`adocs/data/S267_pins.txt`, byte for byte; every run's `$OUT` copy the same).
+The machine booted 2026-12-01 00:23:15 and did not reboot until the record.
+
+| # | run | OUT under `.tuning/` | played | marker |
+|---|---|---|---|---|
+| 1 | gauntlet | `s267_gauntlet_20261201_025232` | 02:52:32 to 06:04, 4676 games | `RATING-RUN-INVALID`: void |
+| 2 | drift | `s267_drift_20261201_060743` | 06:07:51 to 07:00:03, 2000 games, 52 m 14 s | `SPRT-RUN-DONE full` |
+| 3 | gauntlet, from zero | `s267_gauntlet_20261201_070037` | 07:01:35 to 10:12:27, 4676 games, 3 h 10 m 55 s | `RATING-RUN-INVALID`: read under DEC-370 (2) |
+| 4 | 32+0.32 | `s267_ltc_20261201_101615` | 10:16:15 to 13:44:48, 2000 games, 3 h 28 m 35 s | `SPRT-RUN-DONE full` |
+
+### The first gauntlet: void, read nowhere
+
+Stash v21.0 lost 9 of its 668 games on time, 1.35 % against DEC-075's 1.0 %; every other anchor
+0 of 668, chesso 0 of 4676. Terminations 4056 adjudication, 611 normal, 9 time forfeit; 0 log
+lines for a disconnect, stall, illegal move or crash. The abort rule (2): void, nothing read. No
+solve of it exists and none was made. The record takes its forfeit census and preflight
+(`S267_gauntlet_run1_VOID_forfeits.txt`, `_preflight.txt`) and its forfeits' signatures:
+Stash's own last comment 0.00 at depth 79 to 255, the late move 0.37 to 5.93 s, overruns 10 to
+3008 ms, rounds 690 to 2188, starts 03:49 to 05:51 (`S267_gauntlet_forfeit_signatures.txt`).
+Its watcher kept no load log.
+
+### The rule for the second gauntlet, fixed before its first game
+
+The coordinator wrote `.tuning/coord/S267/gauntlet_rerun_prereg.md` at 06:09:39 (birth and
+modify time), 51 minutes before the second run's first game, blind to any R; sha256
+`96ef3e597ba5cfe03f4a81d5ad85a62064a4184bd96fd62ab0cd3efef96cd4fb`, committed byte for byte as
+`adocs/data/S267_gauntlet_rerun_prereg.md`. It is DEC-370, proposed there and recorded by the
+coordinator on the owner's delegation; the owner may still rule otherwise. Its (2): `rating.sh`
+voids on the forfeit rate, Stash v21.0 is the only engine over 1.0 %, and no other clause of the
+abort rule fires -> the reading is taken over the six other anchors, Stash v21.0's 668 games
+removed from the PGN, the sweep solved by hand in `S088_solve.sh`'s form, R the mean of the six
+solves, h = t(0.975, 5) s / sqrt(6).
+
+### The second gauntlet: rule (2)'s conditions, checked on its files
+
+- `forfeits.txt` and the PGN: Stash v21.0 10 of 668, 1.50 %, the only engine over 1.0 %; every
+  other anchor 0 of 668; chesso 0 of 4676; `FORFEIT-RATE-EXCEEDED: Stash v21.0` alone.
+- Terminations over the PGN's 4676 games: 4047 adjudication, 619 normal, 10 time forfeit; 0
+  outside the three. 0 lines in `fastchess.log` for a disconnect, stall, illegal move or crash;
+  fastchess's own `Player: Stash v21.0  Timeouts: 10  Crashed: 0`. The console's other warnings:
+  `PV continues after` (threefold 35238, fifty-move 3634, the trimmed report's counts) and 22
+  `Bestmove does not match beginning of last PV`, all from Stash v30.0; neither is a clause of
+  the abort rule.
+- The banner: the console reads `candidate   Chesso 81db9a3 native`, `pgn name    chesso-81db9a3`,
+  no `diff` and no `uncommitted at launch` line; the preflight's candidate sha256 is the pin.
+  `S267-BANNER-OK` itself is in the coordinator's notes, not in a file.
+- The forfeits' signatures: nine of ten carry Stash's last comment 0.00 at depth 77 to 255, one
+  (round 1985) -3.49 at depth 44; overruns 20 to 10322 ms. In round 1166 Stash sent no move at
+  all: the `loses on time` comment sits on chesso's move, and Stash's last report is its move
+  before (0.00 at depth 97, 0.453 s). Engine-reported numbers, quoted.
+- The load (abort rule (4)), from `.tuning/s267_gauntlet2.load`, one reading a minute, 191
+  minutes from 07:01:50 to 10:11:52: one-minute load median 13.64, p10 13.03, p90 14.48 (nearest
+  rank and interpolated agree), max 15.50, min 12.60 after the first three minutes' ramp (5.12,
+  10.89, 12.35). Thirty-minute blocks hold medians 13.45 to 13.73. The two highest minutes are
+  near the end, 10:09:52 15.26 and 10:10:52 15.50; the five-minute figure there is 14.16, under
+  the run's own 14.27 at 07:24 and 08:46, and the one-minute figure is back to 13.56 at 10:11:52.
+  The drift's log,
+  chesso's binaries alone, reads median 12.27, p10 12.09, p90 12.47, max 12.71. The gauntlet's
+  level sits about 1.4 above it throughout, which the anchors' runtime threads would account for
+  (the coordinator saw `blunder-7.1.0.bin` at 6 to 7 threads); the files name no other process.
+  The coordinator's 10:14 check that left `blunder-7.1.0.bin` spinning came after the last game
+  ended: its PID, 3829122, is 692 below the 32+0.32 wrapper's (3829814, 10:16:15), and the
+  gauntlet used about 47 PIDs a second. The cause of the 10:09 to 10:10 rise is not in the files.
+  Read as the gauntlet's own level; the abort rule (4) is not taken to fire.
+- No stop, no power loss, no reboot: fastchess `Finished match`, the load log continuous.
+
+All of (2)'s conditions hold. `adocs/data/S267_gauntlet_solve.sh` checks the forfeit,
+termination and log conditions again before it solves, and refuses otherwise.
+
+### The figures
+
+**The drift point, G.** HEAD `81db9a3` against `1680439`, 8+0.08, Hash 16, `noob_3moves.epd`,
+2000 games: Elo **+334.88 +/- 18.89**, nElo 472.45 +/- 15.23, W 1605 L 113 D 282, Ptnml
+[2, 17, 113, 223, 645], pair variance 0.1505, 52 m 14 s. 0 forfeits on either side; terminations
+1812 adjudication, 188 normal. `S267_bins.py`: 6 bins, cand/ref sd 0.25 % about +3.42 %, no
+`LOW`, no `RATIO`, `S267-BINS: STANDS`. The load log as above. The row is the series' third:
++41.26 +/- 25.51 Elo over 2026-11-01's, with S101 and S122 landed since.
+
+**The gauntlet, R and h, six anchors** (`adocs/data/S267_gauntlet_reading.txt`), the list
+computed November 28, 2026, read from the run's saved page:
+
+| anchor | list | games | chesso's score | solve | ordo95 |
+|---|---|---|---|---|---|
+| Blunder 7.1.0 | 2388 | 668 | 97.9 % | 3062.5 | 71.4 |
+| Leorik 2.1 | 2567 | 668 | 92.8 % | 3016.1 | 38.2 |
+| Blunder 8.5.5 | 2662 | 668 | 90.2 % | 3051.6 | 35.3 |
+| Leorik 2.4 | 2829 | 668 | 79.9 % | 3071.0 | 27.8 |
+| Weiss 1.1 | 2987 | 668 | 59.9 % | 3057.4 | 22.7 |
+| Stash v30.0 | 3153 | 668 | 29.5 % | 2999.9 | 24.1 |
+
+- **R 3043.08** over six; sd 28.38; **h_t 29.78** = t(0.975, 5) 2.5706 x 28.38 / sqrt(6), the h
+  (DEC-369 (1)); spread 71.1. Beside it, deciding nothing: h_stat 17.57, the floor 60.
+- The fitted line, beside and not moving the bar: solve = 3145.35 - 0.0370 x list, **3034.4
+  +/- 45.4 at 3000** (t at 4), 1 - slope 1.037, residual sd 29.52.
+- Within 200 of 3000: Leorik 2.4, Weiss 1.1, Stash v30.0, mean **3042.77**.
+- Re-read on the 2026-10-12 ratings: R 3043.75 (+0.67), h_t 30.00.
+- **Side reading, CONTAMINATED and NOT R**: the unfiltered PGN, all 4676 games with Stash
+  v21.0's ten forfeits, solved on Stash v21.0 at 2713 as `rating.sh`'s sweep would have: 3057.1
+  +/- 31.4; chesso scored 585.5 of 668 against it, 10 of those points from the forfeits.
+- Removing the 668 games moved ordo's fitted white advantage and draw rate (17.75 and 31.03 %
+  against 17.22 and 30.66 % unfiltered) and moved no solve by more than ordo's printed 0.1.
+
+**The 32+0.32 reading** (`adocs/data/S267_ltc.log`), the drift's pair, HEAD `81db9a3` against
+`1680439` (DEC-369 (4)), 32+0.32, Hash 64, `noob_3moves.epd`, 2000 games, an estimate and never a
+verdict (DEC-202 (3)): Elo **+342.04 +/- 18.69**, nElo **+498.45 +/- 15.23**, W 1586 L 76 D 338,
+Ptnml [2, 15, 95, 247, 641], 3 h 28 m 35 s (the pre-registration's estimate was 3 h 40 m to
+4 h 00 m). 0 forfeits on either side (`S267_ltc_forfeits.txt`, exit 0); terminations 1769
+adjudication, 231 normal; no `Incomplete mating PV` and no `PV continues after` block;
+`fastchess.log` empty. `S267_bins.py`: 22 bins, cand/ref sd 0.59 % about +5.08 %, no `LOW`, no
+`RATIO`, `S267-BINS: STANDS`; the last bin, 13:40, holds the 28 games that ended as the run wound
+down, both sides up together (+13.54 and +12.43 %). The load log, 209 minutes from 10:16:31 to
+13:44:33: median 12.11, p10 12.03, p90 12.27, max 12.99 (10:25:31), 30-minute block medians 12.08
+to 12.18, the ramp at the start and the wind-down at the end the only readings outside 12.0 to
+13.0. The maximum is the minute of the hand solve named above (12.21 before it, 12.99, then
+12.63); the bin that holds it, 10:20, reads cand +0.26 % and ref -0.38 %, inside the run's own
+scatter, and DEC-363's bins are what the abort rule's clause (4) is read by. Nothing in the
+abort rule fires.
+
+The ratio the pre-registration records, the 32+0.32 nElo over the 8+0.08 nElo: 498.45 / 472.45 =
+**1.055 +/- 0.047** (95 %, by the delta method over the two independent intervals, each +/- 15.23;
+Fieller's interval reads 1.009 to 1.103). In logistic Elo the same ratio is 342.04 / 334.88 =
+1.021 +/- 0.080. The difference is +26.00 +/- 21.54 nElo. Recorded beside G for S152's second
+control and DEC-368; it enters no outcome (accepts (4), DEC-202 (3)).
+
+### The outcome, arithmetic only
+
+G = 334.88 >= 232: the gate continues the order (DEC-369 (3): (a) to (c) apply). R = 3043.08
+>= 3000, so by DEC-366 (3) the reading is **(a)**: "R >= 3000: the mark is read at the standing
+control. The coordinator puts the phase question to the owner with S343's costed proposal
+(DEC-179 keeps the un-parking the owner's); S102's screen, S266 and S133 move to the reserve;
+S126 runs meanwhile." (3000 - h = 2970.22; R is above 3000 itself, so h does not enter.) R is a
+six-anchor mean under DEC-370 (2), not the seven-anchor quantity DEC-366 names; what that means
+for the phase question is the owner's. The 32+0.32 reading enters no outcome.
+
+### Deviations from the pre-registration
+
+- **The order became gauntlet, drift, gauntlet, 32+0.32**, not gauntlet, drift, 32+0.32: the
+  first gauntlet was void and the second restarted from zero after the drift point, as DEC-369
+  (5) and the abort rule have a void restart.
+- **The first gauntlet's watcher kept no load log**; it is void and read nowhere either way.
+- **The second gauntlet's console is `.tuning/s267_gauntlet2.console`**, not the
+  pre-registered `.tuning/s267_gauntlet.console`, which keeps the first run's.
+- **The reading is over six anchors** (DEC-370 (2)), not seven: R, h with t at 5,
+  the fitted line with t at 4.
+- **The reader ran on the hand solve's directory, not on `rating.sh`'s OUT**, and without
+  `--console`: the run printed no `RATING-RUN-DONE rated OK`, and `rating.sh` wrote no
+  `anchors.tsv` or ordo tables. `S267_gauntlet_solve.sh` writes those files under
+  `rating.sh`'s names from the run's own saved list page, so the reader runs unchanged with all
+  its cross-checks; `S267_gauntlet_anchors.tsv` is the solve's, not the run's.
+- **The coordinator's thread-count check left `blunder-7.1.0.bin` spinning for about two
+  minutes at 10:14**, after the second gauntlet's last game and before the 32+0.32 run's check,
+  while nothing played; killed before that check.
+- The coordinator's load figures for the second gauntlet (median 13.61, p90 14.44) differ from
+  this record's (13.64, 14.48) by the quantile method or the rows taken; the reading is the same.
+
+### Files added by the record
+
+`S267_gauntlet_solve.sh`, `S267_gauntlet_reading.txt`, `S267_gauntlet_report.txt` (run 2's
+`report.txt`, 985867 bytes), `S267_gauntlet_anchors.tsv`, `S267_gauntlet_forfeits.txt`,
+`S267_gauntlet_preflight.txt`, `S267_gauntlet_run1_VOID_forfeits.txt`,
+`S267_gauntlet_run1_VOID_preflight.txt`, `S267_forfeit_signatures.py`,
+`S267_gauntlet_forfeit_signatures.txt`, `S267_pins.txt`, `S267_gauntlet_rerun_prereg.md`,
+`S267_drift.log`, `S267_drift_forfeits.txt`, `S267_bins.txt` (both halves), `S267_ltc.log`,
+`S267_ltc_forfeits.txt`, and the third row of `S267_drift.tsv`. No existing script changed.
+
+### The archive (DEC-235)
+
+`chesso_S267_reading_2026-12-01.tar.xz` in the owner's archive, built under `.tuning/`, `xz -t`
+and `sha256sum -c` there, then moved in; its bare-name `.sha256` beside it. 17490496 bytes
+(240.8 MiB unpacked), sha256
+`1a09a4a0020f67dc9286be2a383bb2c017e839c9e6f79cffa890fcb94d8276f0`. It holds the four run
+directories (the first gauntlet's marked VOID in the manifest), the four consoles, the three load
+logs, `pins.env`, the rerun pre-registration, the four pre-launch `check` directories, the hand
+solve's directory and console, and a snapshot of the coordinator's `RUNNING.md`, the one place the
+`S267-BANNER-OK` lines were written. `coord/S267/record/S267_reading_MANIFEST.txt` inside it
+names each part and carries the sha256 of all 63 files; every member was read back from the
+archive against it. No run directory was deleted.
+
+### Tests and docs
+
+In the record's worktree, `tests/doctest` initialised from the main tree's clone (no network),
+`build` and `build-tune` configured as `DEV_MANUAL.md` gives them, `CLANG_FORMAT_MAJOR=22`:
+
+- `build`, fast label: **62/62** (192.9 s), and again on the tree with this section's
+  placeholder in place, 62/62 (259.6 s).
+- `build-tune`, fast label: first run 59/62, three `Timeout`s at 60 s --
+  `test_tuner_gradient_plants_pawns`, `_threats`, `_king_safety` -- while another agent's
+  `datagen` held about eleven cores (`../chesso-s352`, 1060 % CPU); `_base` took 36.8 s there
+  against 5.4 s in `build`. Rerun once, the three alone but the machine still under a second
+  `datagen` (1139 %): `_pawns` 44.0 s and `_king_safety` 13.0 s passed, `_threats` timed out
+  again. Rerun with the machine quiet: all three passed, 14.1, 20.1 and 7.2 s, their `build`
+  times. Then the whole suite with the machine quiet: **62/62** (182.3 s).
+- `./clang-format.sh --check`: clean.
+- `tools/plan_prose_check.py --citations` and `--touches` on this file: 0 flagged.
+- `S267_gauntlet_reading.py --self-test`, run directly: 0 failures (the reader is unchanged).
+- `MANUAL.md` and `DEV_MANUAL.md` checked: no flag, default, output path or behaviour changed,
+  and the new script is a record under `adocs/data/` with its own header and index row, as
+  `S088_solve.sh` is; neither needs a change.
+- No DEC-220 block is owed: none of the four runs is an SPRT, and `tools/gate.sh` checks the
+  block only when the message carries an `SPRT |` line. No `Bench:` line is owed: the record
+  touches no `src/`. Every added file is under 1 MB (the largest, `S267_gauntlet_report.txt`,
+  985867 bytes), against the gate's 20 MB.

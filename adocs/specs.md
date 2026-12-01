@@ -26,6 +26,23 @@ Phase one is to reach the level the published literature describes, by reading
 documented technique and implementing it here. Phase two is to experiment.
 `adocs/plan.md` is phase one. DEC-014.
 
+**Measured strength, 2026-12-01, a reading and not the claim: the anchor mean R
+over six anchors is 3043.1 on the CCRL Blitz scale, h +/- 29.8, spread 71.1**
+(S267, DEC-366, DEC-369, DEC-370, `adocs/data/S267_gauntlet_reading.txt`). 4676
+games of `81db9a3` at 10+0.2, Hash 128, against S264's seven anchors, on the
+list computed 2026-11-28. `rating.sh` voided the run on Stash v21.0's forfeit
+rate (10 of 668, 1.50 %, every other engine 0), so under DEC-370 (2), fixed
+before the run's first game, Stash v21.0's 668 games were removed and the other
+4008 solved with `ordo` anchored on each of the six in turn: Blunder 7.1.0
+(2388) 3062.5, Leorik 2.1 (2567) 3016.1, Blunder 8.5.5 (2662) 3051.6, Leorik
+2.4 (2829) 3071.0, Weiss 1.1 (2987) 3057.4, Stash v30.0 (3153) 2999.9. h is
+t(0.975, 5) s / sqrt(6) over those six solves (DEC-369 (1)); a six-anchor mean
+is not the seven-anchor quantity DEC-366 names. The set is S264's, not S240's
+five, and the first run of the night is void and read nowhere. **This is not
+the 3000 claim**, which is S152's, with its second control (DEC-258 (1),
+DEC-366): it is the newest measurement, dated. The 2026-09-27 figure below is
+kept as the history it is compared against.
+
 **Measured strength, 2026-09-27: chesso is approximately 2766 on the CCRL Blitz
 scale, the five-anchor mean, spread 94.1 -- +207 over S088 on the same five
 anchors** (S240, DEC-234, `adocs/data/rating_2026-09-27_S240_ccrl_blitz.md`).

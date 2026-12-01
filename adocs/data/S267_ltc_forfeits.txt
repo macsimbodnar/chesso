@@ -1,0 +1,5 @@
+# S267's 32+0.32 reading, the per-side forfeit census (the abort rule (2): over 1.0 % of a side's games voids). Exit 0.
+$ python3 tools/forfeit_report.py --max-pct 1.0 .tuning/s267_ltc_20261201_101615/games.pgn
+  cand-81db9a3      2000 games, 0 forfeits, 0.00 %
+  ref-1680439       2000 games, 0 forfeits, 0.00 %
+exit 0

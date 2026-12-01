@@ -55,7 +55,7 @@ suggested resolution that is stated and not applied.
 
 ### 2026-12-01_plan_adversarial-F01 — high — By the plan's own conversion the engine has stood at the mark since 2026-11-01; the reading that would confirm or refute it has waited a month behind a family that read H0
 
-Status: planned -- S267, moved to S124's close by DEC-366
+Status: closed -- S267, 2026-12-01; no audit has re-run it since. Previously: planned -- S267, moved to S124's close by DEC-366
 
 **Evidence.**
 
@@ -118,7 +118,7 @@ first (F02).
 
 ### 2026-12-01_plan_adversarial-F02 — high — No rule says what happens when the early reading comes back at or above the mark; the un-parking decision is bound to S152, seven steps later
 
-Status: planned -- S267, its outcomes written by DEC-366 (3)
+Status: closed -- S267, 2026-12-01; no audit has re-run it since. Previously: planned -- S267, its outcomes written by DEC-366 (3)
 
 **Evidence.**
 
@@ -411,7 +411,7 @@ evaluation block beside F01's gauntlet; S267's accepts (4) already owes it.
 
 ### 2026-12-01_plan_adversarial-F08 — medium — The claim is an anchor mean, and on the project's own compression figures the manifest reads a true 3000 as about 2964 to 2981 -- and reads differently on five anchors than on seven
 
-Status: planned -- S267, DEC-366 (2)
+Status: closed -- S267, 2026-12-01; no audit has re-run it since. Previously: planned -- S267, DEC-366 (2)
 
 **Evidence.**
 

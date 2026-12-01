@@ -6,7 +6,7 @@ excludes:   the calendar and capacity half, which is S347's; any change to the l
 decisions:  DEC-136, DEC-220, DEC-258, DEC-366, DEC-367
 closes:     2026-12-01_plan_adversarial-F10
 blocks:
-paused_by:  S267
+paused_by:
 author:
 done:
 

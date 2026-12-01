@@ -1,0 +1,29 @@
+# S267's gauntlet forfeits, both runs, 2026-12-01. Written by:
+#   python3 -I adocs/data/S267_forfeit_signatures.py run1_VOID=.tuning/s267_gauntlet_20261201_025232/games.pgn run2=.tuning/s267_gauntlet_20261201_070037/games.pgn
+# run1_VOID is the first run, void under the abort rule (2) and never read: only its forfeits are listed.
+# Time-forfeited games, one line each. Engine-reported and fastchess-reported numbers,
+# quoted from the PGN; no chess judgement. "report" is the forfeiting side's last
+# comment: "late" when its forfeited move itself carries it (the move arrived after its
+# flag fell), "before" when it sent no move and the report is its previous one.
+run	round	white	black	forfeits	plies	start	duration	report	ply	score	depth	move_time_s	overrun_ms
+run1_VOID	690	Stash v21.0	chesso-81db9a3	White	175	2026-12-01T03:49:35 +0100	00:00:49	late	175	0.00	133	4.084	2831
+run1_VOID	718	Stash v21.0	chesso-81db9a3	White	253	2026-12-01T03:51:57 +0100	00:01:01	late	253	0.00	79	0.372	58
+run1_VOID	1684	chesso-81db9a3	Stash v21.0	Black	274	2026-12-01T05:09:50 +0100	00:01:05	late	274	0.00	109	1.477	963
+run1_VOID	1915	Stash v21.0	chesso-81db9a3	White	173	2026-12-01T05:29:22 +0100	00:00:44	late	173	0.00	122	2.999	1479
+run1_VOID	1964	Stash v21.0	chesso-81db9a3	White	247	2026-12-01T05:33:16 +0100	00:01:01	late	247	0.00	144	1.825	811
+run1_VOID	2034	Stash v21.0	chesso-81db9a3	White	195	2026-12-01T05:39:34 +0100	00:00:46	late	195	0.00	140	0.640	10
+run1_VOID	2090	chesso-81db9a3	Stash v21.0	Black	220	2026-12-01T05:43:44 +0100	00:00:52	late	220	0.00	255	1.219	106
+run1_VOID	2181	Stash v21.0	chesso-81db9a3	White	117	2026-12-01T05:51:11 +0100	00:00:35	late	117	0.00	255	5.933	3008
+run1_VOID	2188	chesso-81db9a3	Stash v21.0	Black	322	2026-12-01T05:51:50 +0100	00:01:14	late	322	0.00	153	1.359	713
+# run1_VOID: 9 forfeited game(s) in /home/max/ws/chesso/.tuning/s267_gauntlet_20261201_025232/games.pgn
+run2	123	Stash v21.0	chesso-81db9a3	White	197	2026-12-01T07:11:37 +0100	00:00:47	late	197	0.00	86	0.434	56
+run2	508	Stash v21.0	chesso-81db9a3	White	287	2026-12-01T07:43:07 +0100	00:01:06	late	287	0.00	77	0.291	79
+run2	1166	chesso-81db9a3	Stash v21.0	Black	233	2026-12-01T08:36:01 +0100	00:01:07	before	232	0.00	97	0.453	10322
+run2	1278	chesso-81db9a3	Stash v21.0	Black	228	2026-12-01T08:45:13 +0100	00:00:52	late	228	0.00	96	0.782	36
+run2	1607	Stash v21.0	chesso-81db9a3	White	133	2026-12-01T09:11:53 +0100	00:00:37	late	133	0.00	115	3.610	2569
+run2	1642	chesso-81db9a3	Stash v21.0	Black	238	2026-12-01T09:14:37 +0100	00:01:00	late	238	0.00	118	0.400	29
+run2	1796	chesso-81db9a3	Stash v21.0	Black	324	2026-12-01T09:27:20 +0100	00:01:12	late	324	0.00	255	0.903	145
+run2	1985	Stash v21.0	chesso-81db9a3	White	229	2026-12-01T09:42:44 +0100	00:00:57	late	229	-3.49	44	0.294	60
+run2	2258	Stash v21.0	chesso-81db9a3	White	177	2026-12-01T10:05:05 +0100	00:00:45	late	177	0.00	88	0.358	20
+run2	2328	Stash v21.0	chesso-81db9a3	White	163	2026-12-01T10:10:48 +0100	00:00:42	late	163	0.00	102	1.358	98
+# run2: 10 forfeited game(s) in /home/max/ws/chesso/.tuning/s267_gauntlet_20261201_070037/games.pgn

@@ -1,0 +1,173 @@
+# S267's gauntlet reading, 2026-12-01: the second run, read over SIX anchors (DEC-370 (2))
+#
+# Produced on 2026-12-01 by these two commands, run in the record's worktree (81db9a3 plus
+# S267_gauntlet_solve.sh) on the main tree's .tuning/, the paths below relative to the main
+# tree, ordo 1.2.6, no network, no engine started:
+#
+#   nice -n 19 adocs/data/S267_gauntlet_solve.sh .tuning/s267_gauntlet_20261201_070037 \
+#     "Stash v21.0" .tuning/coord/S267/record/solve_six
+#   python3 -I adocs/data/S267_gauntlet_reading.py .tuning/coord/S267/record/solve_six \
+#     --head 81db9a3 --ratings adocs/data/S267_anchor_ratings_2026-10-12.tsv
+#
+# The step file's command also passes `--console`, which checks for `RATING-RUN-DONE rated OK`.
+# The second run's console, `.tuning/s267_gauntlet2.console`, ends `RATING-RUN-DONE rated INVALID`,
+# so it is not passed; the solve script checks rule (2)'s conditions on the run's own files
+# instead and refuses if one fails. The reader itself is unchanged.
+#
+# Why six anchors. rating.sh voided the second run: Stash v21.0 lost 10 of its 668 games on
+# time, 1.50 % against DEC-075's 1.0 %. No other engine forfeited a game, no game ended outside
+# normal, adjudication and time forfeit, and no log line names a crash, disconnect, stall or
+# illegal move. The rule written before the run's first game (DEC-370 (2),
+# `S267_gauntlet_rerun_prereg.md`, sha256 96ef3e59...) then takes the reading over the six
+# other anchors: Stash v21.0's 668 games are removed from the PGN, the sweep rating.sh would
+# have issued is issued by hand over the 4008 games left, R is the mean of the six solves and
+# h = t(0.975, 5) s / sqrt(6). R over six is not the seven-anchor quantity DEC-366 and DEC-369
+# name. One anchor's solve is absent from the mean. At equal s, h is about 13 % wider
+# (t(0.975, 5) / sqrt(6) = 1.0494 against t(0.975, 6) / sqrt(7) = 0.9249). ordo fits the white
+# advantage and the draw rate (-W -D) over all the games it reads, and the removal moved both
+# (17.75 and 31.03 % here, 17.22 and 30.66 % over all 4676 in the side table). On this run that
+# moved no solve by more than ordo's printed 0.1: chesso's difference to each of the six is the
+# same in the filtered tables and in the unfiltered side table.
+# The first run is void under the abort rule (2) and is read nowhere, here included.
+#
+# What follows: the solve's console (its last block is a side reading on the left-out anchor
+# over the unfiltered PGN, CONTAMINATED and NOT R), then the reader's output.
+
+=== the solve, S267_gauntlet_solve.sh ===
+S267 gauntlet solved by hand, DEC-370 (2): Stash v21.0 left out
+run         /home/max/ws/chesso/.tuning/s267_gauntlet_20261201_070037
+run void    FORFEIT-RATE-EXCEEDED: Stash v21.0
+            rating.sh voided the run on that forfeit rate and stopped before its sweep
+candidate   Chesso 81db9a3 native
+pgn name    chesso-81db9a3
+tc 10+0.2  hash 128MB  concurrency 12 of 12 cores
+games       4676 in the run's PGN; 668 removed (every game of Stash v21.0); 4008 kept in /home/max/ws/chesso/.tuning/coord/S267/record/solve_six/games.pgn
+list        the run's saved page, md5 17663f0013c6f963105e786b2e7c6a5d, Computed on November 28, 2026
+ordo        ordo 1.2.6
+
+=== terminations, the run's PGN ===
+   4047 [Termination "adjudication"]
+    619 [Termination "normal"]
+     10 [Termination "time forfeit"]
+terminations outside normal/adjudication/time forfeit  0
+log lines matching disconnect, stall, illegal move or crash  0
+
+=== time forfeits per engine, the run's PGN, against 1.0 % of its own games ===
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 56ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 79ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 10322ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 36ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 2569ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 29ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 145ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 60ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 20ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 98ms
+
+  Blunder 7.1.0      668 games, 0 forfeits, 0.00 %
+  Blunder 8.5.5      668 games, 0 forfeits, 0.00 %
+  Leorik 2.1         668 games, 0 forfeits, 0.00 %
+  Leorik 2.4         668 games, 0 forfeits, 0.00 %
+  Stash v21.0        668 games, 10 forfeits, 1.50 %  <-- OVER 1.0 %, run is void
+  Stash v30.0        668 games, 0 forfeits, 0.00 %
+  Weiss 1.1          668 games, 0 forfeits, 0.00 %
+  chesso-81db9a3    4676 games, 0 forfeits, 0.00 %
+
+  chesso-81db9a3 gained 10 point(s) from forfeits
+
+FORFEIT-RATE-EXCEEDED: Stash v21.0
+
+=== time forfeits per engine, the filtered PGN ===
+  Blunder 7.1.0      668 games, 0 forfeits, 0.00 %
+  Blunder 8.5.5      668 games, 0 forfeits, 0.00 %
+  Leorik 2.1         668 games, 0 forfeits, 0.00 %
+  Leorik 2.4         668 games, 0 forfeits, 0.00 %
+  Stash v30.0        668 games, 0 forfeits, 0.00 %
+  Weiss 1.1          668 games, 0 forfeits, 0.00 %
+  chesso-81db9a3    4008 games, 0 forfeits, 0.00 %
+
+=== anchors, read from the run's saved list page ===
+Blunder 7.1.0	2388	+17	−17	2026-12-01
+Leorik 2.1	2567	+18	−18	2026-12-01
+Blunder 8.5.5	2662	+11	−11	2026-12-01
+Stash 21.0	2713	+14	−14	2026-12-01
+Leorik 2.4	2829	+11	−11	2026-12-01
+Weiss 1.1	2987	+18	−18	2026-12-01
+Stash 30.0	3153	+16	−16	2026-12-01
+
+=== chesso's solved rating, once per anchor choice, Stash v21.0 left out ===
+anchored on Blunder 7.1.0 at 2388 (CCRL Blunder 7.1.0):     2 chesso-81db9a3    :  3062.5   71.4  3007.0    4008    75
+anchored on Leorik 2.1 at 2567 (CCRL Leorik 2.1):     2 chesso-81db9a3    :  3016.1   38.2  3007.0    4008    75
+anchored on Blunder 8.5.5 at 2662 (CCRL Blunder 8.5.5):     2 chesso-81db9a3    :  3051.6   35.3  3007.0    4008    75
+anchored on Leorik 2.4 at 2829 (CCRL Leorik 2.4):     2 chesso-81db9a3    :  3071.0   27.8  3007.0    4008    75
+anchored on Weiss 1.1 at 2987 (CCRL Weiss 1.1):     2 chesso-81db9a3    :  3057.4   22.7  3007.0    4008    75
+anchored on Stash v30.0 at 3153 (CCRL Stash 30.0):     2 chesso-81db9a3    :  2999.9   24.1  3007.0    4008    75
+
+ordo intervals are trinomial. The SPRT verdicts in this repository run
+model=normalized and report nElo. The two are never quoted against each
+other.
+SIDE READING, CONTAMINATED, NOT R: the run's UNFILTERED PGN, all 4676 games, its
+time-forfeited games included, solved on the left-out anchor as rating.sh's sweep would
+have solved it. No reading takes it; it shows what was left out.
+  side, unfiltered, on Stash v21.0 at 2713 (CCRL Stash 21.0):     2 chesso-81db9a3    :  3057.1   31.4  3592.5    4676    77
+S267-SOLVE-DONE /home/max/ws/chesso/.tuning/coord/S267/record/solve_six
+
+=== the reading, S267_gauntlet_reading.py ===
+S267 gauntlet reading
+report        /home/max/ws/chesso/.tuning/coord/S267/record/solve_six/report.txt
+list fetched  2026-12-01
+list computed November 28, 2026
+candidate     chesso-81db9a3
+census        unexpected terminations 0, broken-instrument log lines 0
+checks        ordo tables agree, PGN agrees
+
+=== as solved, with the ratings the run read ===
+anchor         list name        list   +/-  games    score  solve   ordo95    off R
+Blunder 7.1.0  Blunder 7.1.0    2388    17    668    97.9% 3062.5     71.4    +19.4
+Leorik 2.1     Leorik 2.1       2567    18    668    92.8% 3016.1     38.2    -27.0
+Blunder 8.5.5  Blunder 8.5.5    2662    11    668    90.2% 3051.6     35.3     +8.5
+Leorik 2.4     Leorik 2.4       2829    11    668    79.9% 3071.0     27.8    +27.9
+Weiss 1.1      Weiss 1.1        2987    18    668    59.9% 3057.4     22.7    +14.3
+Stash v30.0    Stash 30.0       3153    16    668    29.5% 2999.9     24.1    -43.2
+
+anchor mean R           3043.08 over 6 anchors
+spread (max - min)      71.1
+sd of the solves        28.38
+h_t                     29.78   t(0.975, 5) = 2.5706 x sd / sqrt(6)   h, DEC-369 (1)
+h_stat                  17.57   sqrt(sum ordo95^2 + sum list^2) / 6   beside, decides nothing
+specs.md floor          60   beside, decides nothing
+outcome with h = h_t     (a) R >= 3000   [band 2970.2 to 3000]
+outcome with h = h_stat  (a) R >= 3000   [band 2982.4 to 3000]
+outcome with h = 60      (a) R >= 3000   [band 2940.0 to 3000]
+fitted line             solve = 3145.35 + -0.0370 x list   (OLS, unweighted)
+fitted value at 3000    3034.4 +/- 45.4 (95 %, t at 4)
+1 - slope               1.037   (DEC-077 compression, slope form)
+residual sd about line  29.52
+within 200 of 3000      3042.77 over Leorik 2.4, Weiss 1.1, Stash 30.0
+THESE QUALIFY THE READING AND DO NOT MOVE DEC-258 (1)'S BAR: R AGAINST 3000.
+
+=== the same games, ratings from S267_anchor_ratings_2026-10-12.tsv ===
+anchor         list name        list   +/-  games    score  solve   ordo95    off R
+Blunder 7.1.0  Blunder 7.1.0    2389    18    668    97.9% 3063.5     71.4    +19.8
+Leorik 2.1     Leorik 2.1       2568    18    668    92.8% 3017.1     38.2    -26.7
+Blunder 8.5.5  Blunder 8.5.5    2663    11    668    90.2% 3052.6     35.3     +8.8
+Leorik 2.4     Leorik 2.4       2830    11    668    79.9% 3072.0     27.8    +28.2
+Weiss 1.1      Weiss 1.1        2987    18    668    59.9% 3057.4     22.7    +13.7
+Stash v30.0    Stash 30.0       3153    17    668    29.5% 2999.9     24.1    -43.8
+
+anchor mean R           3043.75 over 6 anchors
+spread (max - min)      72.1
+sd of the solves        28.59
+h_t                     30.00   t(0.975, 5) = 2.5706 x sd / sqrt(6)   h, DEC-369 (1)
+h_stat                  17.62   sqrt(sum ordo95^2 + sum list^2) / 6   beside, decides nothing
+specs.md floor          60   beside, decides nothing
+outcome with h = h_t     (a) R >= 3000   [band 2970.0 to 3000]
+outcome with h = h_stat  (a) R >= 3000   [band 2982.4 to 3000]
+outcome with h = 60      (a) R >= 3000   [band 2940.0 to 3000]
+fitted line             solve = 3150.43 + -0.0386 x list   (OLS, unweighted)
+fitted value at 3000    3034.7 +/- 45.5 (95 %, t at 4)
+1 - slope               1.039   (DEC-077 compression, slope form)
+residual sd about line  29.57
+within 200 of 3000      3043.10 over Leorik 2.4, Weiss 1.1, Stash 30.0
+THESE QUALIFY THE READING AND DO NOT MOVE DEC-258 (1)'S BAR: R AGAINST 3000.
+R moves by +0.67

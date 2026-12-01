@@ -5,7 +5,58 @@ state. The filesystem beats this file: on disagreement, `plan_current/` wins.
 Nothing generates it since moltke v1 (DEC-109), so a stale line here is a
 missed edit and not a tool's opinion.
 
-Updated: 2026-11-12, by hand.
+Updated: 2026-12-01, by hand.
+
+## 2026-12-01 14:30: S267 is read and closed; S126's refit is next; three questions wait on the owner
+
+**The reading (S267, in `plan_done`; `adocs/data/S267_*`):**
+- **The gate passed.** Drift point, HEAD `81db9a3` against `1680439`, 8+0.08, Hash 16, 2000 games: Elo +334.88
+  +/- 18.89 where 232 is needed. 0 forfeits, DEC-363's bins STANDS.
+- **R = 3043.08, h 29.78, over six anchors, spread 71.1**, at 10+0.2, Hash 128: DEC-366 (3)'s outcome (a). **A
+  reading and not the claim, which stays S152's.** The gauntlet was played twice and `rating.sh` voided both on
+  Stash v21.0's time forfeits (9, then 10 of 668; every other engine 0). The first is read nowhere. The second is
+  read over the six other anchors by DEC-370, written before its first game and blind to any R. No seven-anchor
+  mean exists. Beside R, moving nothing: the fitted line 3034.4 +/- 45.4 at 3000, the near-mark mean 3042.77.
+- **32+0.32 on the drift's pair**, Hash 64, 2000 games: Elo +342.04 +/- 18.69, nElo 498.45 +/- 15.23, 1.055 +/-
+  0.047 of the 8+0.08 nElo; an estimate, it enters no outcome. 0 forfeits, bins STANDS.
+- Runs archived: `chesso_S267_reading_2026-12-01.tar.xz` (sha256 `1a09a4a0...`), the void run inside and marked.
+  The run directories are still under `.tuning/`; nothing was deleted.
+
+**Decided on the owner's delegation of 2026-12-01, shown to the owner, each reversible by the owner:**
+- **DEC-370**: the six-anchor fallback above.
+- **DEC-371**: S126's design. 1141 shipped columns freed and 73 frozen, S122's corpus guarded by 12000 fresh games
+  of HEAD, K fitted once and held, the mobility levels held by projection (`--hold-levels`), one `{0, 5}` SPRT at
+  8+0.08, no bisection, the 32+0.32 estimate on H0.
+- **DEC-372**: outcome (a) applied. Order on the machine: S126, then S152's claim on the refit engine, then S127
+  while the network is parked, behind the first shipped net once it is opened (earlier when the machine would
+  idle). S102's screen, S266 and S133 are reserve, S102's and S266's files back in `plan_todo/`. New fillers
+  S357 and S358.
+
+**The owner's, asked on 2026-12-01 and not yet ruled; nothing is done on them and S126 does not wait:**
+1. Does the network's agent lane start now, beside S126 (the coordinator's recommendation), or wait for S152's
+   claim, or does phase two open? Until ruled S029 stays parked (DEC-179) and phase one continues (DEC-014).
+2. The trainer: an own Python trainer on PyTorch and CUDA (recommended; a dependency, DEPS), an own C++ trainer
+   on the CPU, or another. `adocs/past_the_mark_proposal.md` section 7 prices each once S343 lands.
+3. Stash v21.0 as an anchor: drop it and add a replacement near 2700 when the set is next extended
+   (recommended), keep it under DEC-370's rule, or raise its limit. Until ruled DEC-370 stands for any gauntlet.
+4. Machine time: the workstation left on overnight (recommended; S347 prices the idle hours), or as it is.
+
+**In hand, not yet committed (each a diff against `81db9a3`, applied next in this order):**
+- S343's proposal and S347's capacity pricing, documents; S126's research section.
+- S352, written and being built in `../chesso-s352`: `datagen` reads mate before the fifty-move clock. Its accept
+  (3) can only be an upper bound, since the corpora keep no final positions; a decision records that at landing.
+- S126's phase 1 in `../chesso-s126`, written and unbuilt: the level hold in `tools/tuner_groups.hpp`, the flag,
+  `feature_audit`'s free-set rank line (expected: rank 1094, nullity 47 = 32 dead + 7 gauges + 8 levels).
+- **Then the machine:** the 12000-game guard datagen at HEAD (about 1 h 40 m), the fit, the goldens, and the one
+  SPRT overnight. S346 is unpaused and rewrites `plan.md`'s standing and cost sections from this reading.
+
+**Worktrees to remove at their steps' close, blobs verified:** `../chesso-s267` and `../chesso-s267r` (S267 is
+closed with this commit), `../chesso-s343`, `../chesso-s347`, `../chesso-s352`, `../chesso-s126`; and
+`../chesso-s102p1`, `../chesso-s102p1b`, now that S102's record is settled as reserve.
+
+**Machine notes:** disk at 98 %, 11 GB free (S358). The tune build's three `test_tuner_gradient_plants_*` tests
+time out at 60 s when another process holds the cores (seen twice today, 7 to 20 s alone): the suite is run with
+nothing else on the machine. Do not pipe a closed stdin into Blunder's binary; it spins.
 
 ## 2026-12-01 02:30: S349 and S102's phase 1 are in; S267's prep lands next, then the gauntlet
 

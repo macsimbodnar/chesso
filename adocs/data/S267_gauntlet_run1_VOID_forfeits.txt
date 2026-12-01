@@ -1,0 +1,22 @@
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 2831ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 58ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 963ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 1479ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 811ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 10ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 106ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 3008ms
+  forfeit: Stash v21.0 lost to chesso-81db9a3, overrun 713ms
+
+  Blunder 7.1.0      668 games, 0 forfeits, 0.00 %
+  Blunder 8.5.5      668 games, 0 forfeits, 0.00 %
+  Leorik 2.1         668 games, 0 forfeits, 0.00 %
+  Leorik 2.4         668 games, 0 forfeits, 0.00 %
+  Stash v21.0        668 games, 9 forfeits, 1.35 %  <-- OVER 1.0 %, run is void
+  Stash v30.0        668 games, 0 forfeits, 0.00 %
+  Weiss 1.1          668 games, 0 forfeits, 0.00 %
+  chesso-81db9a3    4676 games, 0 forfeits, 0.00 %
+
+  chesso-81db9a3 gained 9 point(s) from forfeits
+
+FORFEIT-RATE-EXCEEDED: Stash v21.0

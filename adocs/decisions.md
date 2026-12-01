@@ -17836,3 +17836,253 @@ Rejected:     h as the statistical half-width alone (it leaves out how much the 
 Consequences: With seven anchors and S240's spread h would be near 35. The fitted line and the near-mark mean
               qualify the reading and move nothing (DEC-258 (1)). `tools/ccrl_rating.py`'s own request names the
               project in its client string; S355 changes it, and the script's fetch stands in until then.
+
+## DEC-370  2026-12-01  S267's gauntlet, voided twice on Stash v21.0's forfeit rate, is read over the six other anchors by a rule fixed before the second run's first game
+Tags:         rating, measurement, gauntlet, forfeit, abort-rule, pre-registration, s267, s152, s088, s240, dec-366, dec-369, dec-075, dec-076, dec-063
+Context:      S267's first gauntlet (`81db9a3`, 2026-12-01 02:52 to 06:04) ended `RATING-RUN-INVALID`: Stash v21.0
+              lost 9 of its 668 games on time, 1.35 % against DEC-075's 1.0 %; every other engine 0. The abort rule
+              (2) voids it and nothing of it is read, under this rule or any later one: no solve of it exists,
+              because `rating.sh` exits before its sweep on INVALID. Its forfeits are DEC-076's kind: Stash's own last
+              comment 0.00 at depth 79 to 255, the late move 0.37 to 5.93 s, overruns 10 to 3008 ms
+              (`adocs/data/S267_gauntlet_forfeit_signatures.txt`). Before the second run's first game, at 06:09, the
+              coordinator wrote the rule below into `.tuning/coord/S267/gauntlet_rerun_prereg.md` (sha256
+              `96ef3e59...`, committed byte for byte as `adocs/data/S267_gauntlet_rerun_prereg.md`) and showed it to
+              the owner at about 06:15. The second run (07:00:37 to 10:12, same stage, pins, anchors and limit) ended
+              `RATING-RUN-INVALID` again: Stash v21.0 10 of 668, 1.50 %; every other anchor 0 of 668, chesso 0 of
+              4676; no termination outside normal, adjudication and time forfeit; no log line for a crash,
+              disconnect, stall or illegal move. Nine of its ten forfeits carry Stash's last comment 0.00 at depth 77
+              to 255, one -3.49 at depth 44; overruns 20 to 10322 ms. Stash v21.0 at 10+0.2 and concurrency 12, the
+              same binary, five runs: 3 (S088), 5 and 3 (S240's two), 9 and 10 (S267's two) of 668, 30 of 3340
+              pooled, 0.90 %.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, fixed before the second run's first game
+              and blind to any R (no solve of either run existed then), shown to the owner; the owner may reverse it.
+              (1) Stash v21.0 within 1.0 % and no other breach: the reading is the pre-registered one, seven anchors,
+              R and h as DEC-369 has them.
+              (2) `rating.sh` voids on the forfeit rate, Stash v21.0 is the only engine over 1.0 %, and no other
+              clause of the abort rule fires (crash, disconnect, stall, illegal move, banner mismatch, other load,
+              stop): the reading is taken over the six other anchors. Stash v21.0's 668 games are removed from the
+              PGN, the sweep `rating.sh` would have issued is issued by hand over the rest in `S088_solve.sh`'s form
+              (DEC-076 (4)'s precedent; `adocs/data/S267_gauntlet_solve.sh`), R is the mean of the six solves and
+              h = t(0.975, 5) s / sqrt(6). The record says six anchors wherever R appears, lists every forfeit with
+              Stash's last reported score, depth and move time, and states that R over six is not the seven-anchor
+              quantity (one anchor's solve is absent; h is about 13 % wider at equal s).
+              (3) Any other breach: void, restart from zero, as pre-registered.
+              (4) DEC-366 (3)'s outcomes are read from R and h as (1) or (2) gives them.
+              The second run fell under (2). Its reading: `adocs/data/S267_gauntlet_reading.txt`.
+Why:          A higher forfeit limit would let the hang's free points into R; leaving the anchor out lets none in,
+              and the seven-anchor reading is kept whenever the run allows it.
+Rejected:     Rerunning unchanged with no fallback (a second void means a third run; at the pooled rate a rerun
+              voided with probability 24 %, at the first run's 79 %). Reading the first run under (2) as well (it
+              would break that run's pre-registration). Raising the limit (above). Dropping Stash v21.0 from the set
+              before the run (the seven-anchor reading is kept whenever it is valid; DEC-075 refused dropping Stash
+              when load was thought the cause, and DEC-076 then found the cause in the anchor's own hang at any
+              concurrency).
+Consequences: R for S267 is a six-anchor mean. The first run is archived with the record and read nowhere.
+              Whether Stash v21.0 stays in the anchor set for S152 and later gauntlets is left open for the owner:
+              its rate across the five runs above is 0.45, 0.75, 0.45, 1.35 and 1.50 %, two of five over the limit.
+
+## DEC-371  2026-12-01  S126's refit: every shipped constant, 1141 columns, on S122's law-correct corpus guarded by HEAD's own games, K held, the levels held, one {0, 5} SPRT and no bisection
+Tags:         evaluation, tuning, refit, corpus, k, regularisation, sprt, goldens, s126, s122, s124, s102, s083, s127,
+              s352, s267, s331, dec-367, dec-349, dec-259, dec-258, dec-364, dec-365, dec-361, dec-344, dec-345,
+              dec-324, dec-305, dec-334, dec-299, dec-313, dec-307, dec-294, dec-304, dec-170, dec-352, dec-368,
+              dec-366, dec-369, dec-143, dec-063, dec-084, dec-105, dec-142, 2026-12-01_plan_adversarial-F04,
+              2026-12-01_plan_adversarial-F05, 2026-12-01_plan_adversarial-F10, 2026-12-01_adversarial-F06,
+              2026-09-10_adversarial-F24
+Context:      S126's research pass (the step file's 2026-12-01 section, read at `81db9a3`, bench 4707943, under
+              NO_COMPILE: no build, no fit, no corpus row read; one `awk` over `.tuning/s122/corpus/games.tsv`), and
+              phase 1's writing pass of the same day.
+              **Precedents.** Four full refits: S028 +188.74 (438 games), S065 +21.10 (3396), S076 +26.68 (1044), S083
+              +116.07 (568). Each moved the anchors and fired a guard, each answered by a ruling. S083's fit took 54
+              min; its paste then hid a mate the parent finds, because the search's centipawn margins were set in the
+              old scale (pawn 94 -> 84), and three guard verdicts (S289 H0 4 h 3 m, S292 11 h 7 m, S293 5 h 7 m: 20 h
+              17 m, F10) and five owner's rulings (DEC-313) came before its H1. K was fitted per corpus at the shipped
+              constants and held every time; the tuner already selects and stops on held-out loss.
+              **The corpus.** Law-correct corpora are S331's `datagen`'s (DEC-349 (5)): S122's regenerated corpus,
+              150000 games by `7fe9f89` (bench 5482277) at seed 2026500349, 19 h 57 m, 7516 games an hour;
+              `corpus.tsv` 6307294 rows from 137991 games at 46 qs rows a game (sha256 `04c596de...`); the fixed set's
+              qs view 1384182 rows of 12000 games (`faef5cd4...`); every qs row of the training games 15857005; S122's
+              side sample, 12000 games (seed 2026700349); K 1.2302 at `7fe9f89`'s constants and 1.2171 at HEAD's
+              evaluation (`adocs/data/S122_kcheck.txt`), against S083's 0.7237 on the old labels. Draws 33.34 %
+              (counted). `7fe9f89` is HEAD less one play change, S122's landing; DEC-294 and DEC-304 (9) want the
+              corpus played by the engine that ships. 397 games (0.26 %) ended at `datagen`'s 400-ply cap scored 0.5;
+              games adjudicated at 2000 cp are uncounted. F06's mate on the hundredth halfmove is S352's to count. 13
+              GB free; a regeneration needs about 12.5 GB, and `.tuning/s082/` holds 9.2 GB of the retired pool.
+              **The columns.** 1214 in 34 groups. 71 do not ship (`adocs/specs.md`, "1214 fitted and 1143 shipped"):
+              S135's bad bishop 4, tempo 2, S125's dropped 20, S122's defenders 2, S124's cells 13 at 128 and mop-up's
+              6 at 0, S102's 24 at 0; the curve's defender input, 2 more, ships at 0 and unread. The tuner refuses a
+              free set that frees a mobility row and its table half together (`tools/tuner_groups.hpp`
+              `mobility_levels_held`), naming the hold as S126's to build. On this corpus the design's nullity is the
+              32 dead pawn columns, 7 gauges `hold_gauges` holds, S121's 8 levels and the mop-up corner pair
+              (`adocs/data/S124_phase2_preconditions.txt`). No tuner column reaches the ordering bands
+              (`piece_values_abs` from the fixed `MVV_*`); `CorrHistMax`'s range follows `PAWN`. S124's family fitted
+              on this corpus read -13.23 +/- 8.24, F1 alone -2.69 +/- 4.48, F2 unplayed, F3 refused by the tablebase
+              guard; its scaled scores delayed its own losing resignations 13.6 plies against 2.4.
+              **F24** (`2026-09-10_adversarial-F24`) is met in the tree: S262 differentiates the clamp exactly,
+              `test_tuner_gradient`'s clamp case holds bound rows at `CLAMP_PUSH` +50, and the share at the current
+              weights is 0.153 % at 275.
+              `.tuning/verify_fit.py` holds `TOTAL = 1190` with no outpost or space rows while `PARAM_COUNT` is 1214
+              since `c41996f`.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner; the owner may reverse
+              any item. The research pass's draft (`.tuning/coord/S126/decision_draft.md`), items (1) to (11) as
+              drafted, and (12) to (15) from phase 1's writing.
+              (1) **The corpus is S122's regenerated corpus, guarded.** `corpus.tsv` trains; early stopping and the
+              held-out figure read its fixed set's qs view. Before the fit, 12000 games of HEAD's `datagen` at the
+              corpus's settings, `--leaf qs`, fresh worker seeds checked against every recorded range (S122's `seeds`
+              form), about 1 h 40 m. The refit's held-out gain over HEAD on those games, at their own K, jackknifed by
+              game (DEC-345 (5)'s side reading), must be positive past 1.645 errors and agree with the fixed set's
+              gain within 2.58 errors of the difference; otherwise the fit stops for the coordinator, and regeneration
+              by HEAD (S122's recipe, fresh seeds, the disk freed first) is the recommended answer, the sample then
+              its side sample. S122's own side sample (12000 games of `7fe9f89`) is read beside it as the untouched
+              held-out figure. The density reading, every qs row of the same training games, is read beside the
+              candidate and decides nothing unless it beats 46 a game by more than S083's m, 0.000082, a finding for
+              the coordinator.
+              (2) **Freed: the 1141 shipped columns** -- material, psqt, mobility, king_safety, passed_pawns,
+              pawn_structure, piece_placement but `.bad_bishop`, passed_advance, passed_kings, candidate_passers,
+              isolated_backward, isolated_files, phalanx, supported, weak_unopposed, the seven threat groups,
+              ks_checks, ks_weak, ks_storm, `ks_curve.core`, `.checks`, `.weak`. **Frozen at their shipped values: the
+              73** -- `--freeze
+              mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders`.
+              S124's thirteen cells stay at F = 128 and are not freed; this departs from DEC-364's body ("the thirteen
+              cells stay free parameters for S126") and keeps its title ("the cells stay at F for the refit"). Mop-up
+              stays at 0 (DEC-365). S102's 24 stay at 0 and its screen follows S126 and S127 against the refit's
+              constants (DEC-366, DEC-367).
+              (3) **The mobility levels are held by projection** before any fit: after every step the step's component
+              along each of S121's eight level directions is removed, so each row's cells less its table half's
+              squares stay at the shipped sum. Phase 1 builds it with `feature_audit` counting a projected level as
+              held, a test that a fit freeing both sides keeps the eight sums within 1e-9 of the start, red on a plant
+              without the call, and `tools/tuner.cpp`'s refusal kept for any free set without the hold.
+              `.tuning/verify_fit.py` goes to 1214 in the same phase.
+              (4) **K is fitted once at HEAD's constants on the training rows and held** (`--k 0`); no K rounds
+              (DEC-352's form is not used). K is re-read at the candidate (`kcheck` form) as the scale reading, beside
+              the five piece values, deciding nothing.
+              (5) **The fit**: full-batch Adam at lr 1, `--lambda 0`, `--epochs 20000 --report 100 --patience 20`,
+              `--threads 12`, margin 275, `--holdout` the fixed set. Converged means stopped by patience before the
+              cap; a stop on the cap is run again at 80000 from the same start and read there; a stop on the cap at
+              80000 stops for the coordinator. No regularisation (DEC-170): a dependency or collinearity beyond the
+              listed ones in `feature_audit` over the free set, read before the fit under a rule written first (rank
+              1094 of 1141, nullity 47: 32 dead, 7 gauges, 8 levels, each dead or held), or a near-collinear pair
+              moved apart at flat gain, stops for the coordinator.
+              (6) **The margin**: DEC-344 (4)'s fixed point from 275 upward, at most three rounds, then the
+              coordinator; DEC-333 (6)'s 1.0 % stop at the candidate's margin; the refit never lowers it.
+              (7) **Reported, before and after**: K and its ratio; held-out loss on the fixed set at the start, the
+              float best and the rounded vector (the engine's exact score, `kcheck`'s census); the gain on both side
+              samples by game; per group the L2 and largest move and the columns moved by 1 or more; the piece values;
+              the margin and its bound share; the truncation bound (3.875 while the curve is live and tempo 0) and
+              `truncation_scan`'s worst; `feature_audit` at the candidate. **A group whose every column rounds to 0 at
+              the candidate while one did not at HEAD stops for the coordinator** as a corpus finding: ship the zero,
+              stated, or freeze the group at HEAD and refit.
+              (8) **F06 and the ply cap**: if S352 counts games mated on the hundredth halfmove, their rows are
+              relabelled to the mate's result in the preparation (the game ended on that position under both orders,
+              so its result under the laws exists), and the 397 games at the 400-ply cap leave the corpus in the same
+              preparation change, counts and digests recorded; if S352 counts none, the corpus stays as it is and the
+              cap's games are recorded. Games adjudicated at 2000 cp stay, recorded as unmeasured.
+              (9) **Guards**: every golden by its script (DEC-142; the step file's section 5 table); DEC-344 (9)'s
+              owner's stops carried -- `EXACT_FLOOR` under 157, `MATE_IN_THREE_FLOOR` under 11, a mate-carry ceiling
+              up by more than 2, a recurrence on `test_tuner_gradient`'s 1e-6 under DEC-361 -- each in DEC-334's form,
+              the SPRT playing the staged tree and the owner ruling only on H1; inside DEC-299's guard the ceilings
+              and budgets the script answers are applied. A mate-safety property red that is not a golden takes
+              DEC-305's form: no SPRT before the node and rule are found by tool. `POSITIONAL_ROOM` is answered by
+              DEC-059's re-anchor; `CorrHistMax`'s range moves with `PAWN` (DEC-307 (2)); the two stand-pat cases
+              plant their bounds at offsets from `QUIET_ROOK_EVAL` (+15, -85), written in phase 1 before any paste
+              (S124's option (a)). `tools/gate_extra.sh` and the Debug self-play are taken on the staged tree before
+              the run.
+              (10) **The measurement**: one `{0, 5}` nElo SPRT of the staged refit against HEAD at 8+0.08, Hash 16,
+              `noob_3moves.epd`, concurrency 12, in `S122_sprt.sh`'s working-tree form; 41861 games at the midpoint
+              (19.84 h), 25591 on a bound (12.13 h), cap 20950 rounds, 41900 games, 19.86 h, ceiling 40 h; S101's
+              abort rule with DEC-363's bins and DEC-362's resume; an A/A first if the harness moved since 2026-11-12.
+              H1 lands the paste byte for byte, the goldens, the rulings and the documents, then S127. H0 or no
+              verdict: nothing lands, the refit is recorded as zero at this control with its diff kept, **no
+              bisection**, and the fixed 1000-pair estimate at 32+0.32, Hash 64 (about 3 h 45 m) is taken before the
+              step closes, an interval clear of zero on the positive side opening an SPRT there in S283's form.
+              Adjudication is unchanged and read, deciding nothing: `adocs/data/S124_adjudication.py` on the run's PGN
+              against part A's baseline; on H1, S083's Stockfish check of every adjudicated decisive game.
+              (11) **F24 closes with S126** on (6) and the tree's clamp derivative, clamp case and share.
+              (12) **The hold is a flag.** S126's phase 1 switches the projection on with `--hold-levels`, and the fit
+              command of (5) carries it; without it the tuner still refuses a free set that frees a mobility row with
+              its table half. An endgame level is null only while every `endgame_scale` factor sits at F, which (2)
+              keeps; the hold refuses otherwise. The weights are projected back onto the level sums measured from the
+              start vector, jointly with the four piece gauges; Adam's moments are left alone.
+              (13) **Ties.** The refit inherits S121's shipped tie list (queen 26 and 27 to 25) and adds a tie only
+              where the rule S121 used to pick its ties, applied by script to this corpus before the fit, names one;
+              the list is recorded before the fit.
+              (14) **The linear king-safety five against the curve.** `feature_audit` does not read that near-ridge;
+              the research draft assumed it did. Phase 2 adds the reading before the fit, under a rule written first:
+              the R-squared of each of the five on the curve's inputs over the training rows, reported, and 0.99 or
+              more stops for the coordinator, as (5)'s rule has it for every other free column.
+              (15) **DEC-364's wording.** Its title says the cells stay at F for the refit and its body says they stay
+              free parameters for S126. (2) is the ruling: frozen at F = 128.
+Why:          The refit repairs the label bias under six fits (F04) at the plan's cheapest large price, so its one
+              verdict should measure the shipped evaluation refitted and nothing else: freeing the terms that do not
+              ship would put a 13-Elo-losing family (the cells), an unscreened family (S102) and dropped terms inside
+              it, and make an H0 unreadable. Holding K keeps the scale the search's margins and the harness's
+              thresholds were set in, which is what cost S083 20 h. The corpus's one-family lag is measured in under
+              two hours rather than argued or paid for with a day of generation.
+Rejected:     **Regenerating the corpus now** (about 21 h and 9.2 GB moved first; the precedent of DEC-294 and DEC-304
+              (9) kept) -- it buys what the guard measures at a twelfth of the price, and remains the guard's
+              fallback. **The corpus unguarded** -- the precedent left with nothing measured. **The cells freed**
+              (DEC-364's body) -- a family that lost on these labels rides in the verdict, `test_audit_design` and
+              `feature_audit` need S124's open finding (b) first, the en passant precondition and the adjudication
+              interaction return. **S102's columns freed** -- no screen (DEC-259 (a)), +6.74 % instructions inside a
+              constants verdict, no attribution. **The dropped columns and tempo freed** -- each a term back without
+              its screen. **K rounds** -- the scale walks on the signals that break the ridge. **A gauge-style hold of
+              the levels** -- it moves the clamped rows. **One cell pinned a row** -- exact but an arbitrary choice;
+              kept as the fallback. **Regularisation** -- DEC-170; reopens only on (5)'s reading. **A bisection by
+              group on H0** -- a group refit with the rest frozen is another fit, and S124's bisection spent 17 h 8 m
+              on zeros (DEC-364). **No 32+0.32 reading on H0** -- one control would close the plan's largest number
+              with nothing attributing it. **A change to the harness's adjudication for this verdict** -- a harness
+              change owing an A/A.
+Consequences: S344 amends S126's accepts to (1) to (11) (the step file's draft). `touches:` gains
+              `tools/tuner_groups.hpp`, `tools/feature_audit.cpp`, `tests/test_tuner_groups.cpp` or a new test for the
+              hold, `.tuning/verify_fit.py`, `adocs/data/`, `tests/` (the goldens and the stand-pat offsets),
+              `src/search_params.hpp` (the margin if it moves, the pawn sentences), `DEV_MANUAL.md`, `MANUAL.md`.
+              Phase 1 is written now in a worktree and lands after S267's last run (DEC-369 (7)); S352 lands before
+              the fit. The price on S083's record: the corpus kept, 7.4 / 21 / 89 machine hours (best, middle, worst),
+              2.5 / 7 / 30 days at the observed 3 verdict-hours a day and 0.4 / 1.2 / 4.9 at 18; regenerated, 28 / 42
+              / 110 h. Left unmeasured: the cells' worth in a joint fit; the dropped columns' worth against the refit;
+              datagen's share adjudicated at 2000 cp. If a tail family lands after S126, a second, smaller refit
+              follows (DEC-367).
+
+## DEC-372  2026-12-01  After the reading: outcome (a) is applied, the proposal's choices that change nothing are taken, and three stay the owner's
+Tags:         plan, phase, network, rating, s267, s126, s127, s152, s102, s266, s133, s029, s343, s347, dec-366,
+              dec-367, dec-370, dec-371, dec-179, dec-014, dec-175, dec-071, dec-002, dec-015, dec-041, dec-235,
+              dec-265, 2026-12-01_plan_adversarial-F01, 2026-12-01_plan_adversarial-F03
+Context:      S267 read G = +334.88 +/- 18.89 against the gate of 232 and R = 3043.08 with h = 29.78 over six
+              anchors (DEC-370): DEC-366 (3)'s outcome (a), R >= 3000, a reading at the standing control and not
+              the claim, which stays S152's. Outcome (a) says the coordinator puts the phase question to the owner
+              with S343's costed proposal, S102's screen, S266 and S133 move to the reserve, and S126 runs
+              meanwhile. The proposal (`adocs/past_the_mark_proposal.md`, section 7) names nine choices, C1 to C9.
+              The owner was shown the reading and asked on 2026-12-01 at about 10:40; no ruling yet.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **Outcome (a) is applied.** S126 is next. S102's screen, S266 and S133 leave the open order for
+              the reserve; each returns only by a decision. S102's and S266's files go back to `plan_todo/`,
+              where a reserve file lives; S102's phase 1 stays landed and its file says so.
+              (2) **Three choices are the owner's and nothing is done on them until ruled:** C1, the phase
+              transition (DEC-014); C2, when S029 un-parks (DEC-179); C4, the trainer and its dependency (DEPS).
+              S029 stays parked and no network step starts. The coordinator's recommendations, as asked: C1 (a),
+              phase one continues and includes the network; C2 (a), the agent lane only, beside S126; C4, T2, an
+              own Python trainer on PyTorch and CUDA.
+              (3) **The machine's order (C3 (a)):** S126, then S152's claim on the refit engine at both controls,
+              then the network if (2) has opened it. S127's lane is behind S152 while the network is parked;
+              once (2) has opened the network it follows the first shipped net instead, since a net changes
+              what the lane tunes against; either way it runs earlier whenever the machine would otherwise
+              idle (PLAN's rule, S347's finding).
+              (4) **Storage (C5 (b) and (c)):** finished runs under `.tuning/` are archived to the owner's folder
+              under DEC-235 by a step, and corpora stay small until a first net's verdict; a second disk is asked
+              of the owner at that verdict, not before.
+              (5) **Unchanged, stated so the record does not drift:** self-play data only (C6 (a), DEC-002); the
+              owner runs the network trainings (C7, DEC-015 as amended by DEC-041); the hand-crafted evaluation
+              stays compiled when a net ships (C8 (a)); parallel search stays where DEC-175 put it (C9 (a)).
+              (6) **Stash v21.0** forfeited 3, 5, 3, 9 and 10 of 668 across five runs. Whether it stays an anchor
+              is asked of the owner (drop it and add a replacement near 2700 when the set is next extended, the
+              coordinator's recommendation; keep it under DEC-370's rule; raise its limit). Until ruled, DEC-370's
+              rule stands for any gauntlet.
+Why:          The reading opens the question and does not answer it: a phase, the network's start and a
+              dependency are the owner's by DEC-014, DEC-179 and DEPS, and the choices that keep things as they are
+              need no ruling to proceed.
+Rejected:     Starting the network's agent lane on the coordinator's delegation (DEC-179 keeps the un-parking the
+              owner's in so many words). Holding S126 until the owner rules (outcome (a) says it runs meanwhile,
+              and every answer keeps it next).
+Consequences: `plan.md`'s Open list: S126 first; S102, S266 and S133 to the reserve; S152 behind S126; S127
+              behind S152 while the network is parked, as (3) says. New steps: S357, the `--max-plies` stop in `datagen` that never reads its last
+              position (found by S352), and S358, the archiving of finished runs under `.tuning/` (C5 (b)).
+              S346 is unpaused by S267's close.
