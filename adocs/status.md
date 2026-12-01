@@ -7,34 +7,38 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-11-12, by hand.
 
-## 2026-12-01 04:00: S349 and S102's phase 1 are in; S267's prep lands next, then the gauntlet
+## 2026-12-01 02:30: S349 and S102's phase 1 are in; S267's prep lands next, then the gauntlet
 
 **Committed since the section below, none pushed:** `5a3bfe4` S349 (`rating.sh` identifies its candidate; fast check
-one medium and three lows, fixed first; ledger 67 runs) and S102's phase 1 with DEC-361's per-column step (47 files,
+one medium and three lows, fixed first; ledger 67 runs) and `c41996f`, S102's phase 1 with DEC-361's per-column step (47 files,
 `No functional change`, bench 4707943; fast check nothing blocking). S102 stays in `plan_current`: its screen waits
 on DEC-366's outcome and on S126. Its fast check's lows, recorded and not acted on: `ADAGRAD_HOLD_STEP` 3 -> 2 and
 `CLAMP_PUSH` +40 -> +50 are rule-picked by their scripts with thin margins (the hold case's smallest plain walk
 0.1133, 11 times its floor; the clamp case 1.72e-7 against 2e-7); the factor case reads 8.31e-7, 1.20 under its
 bound; `tests/test_tuner_box.sh` hard-codes `tail -n 37` for the appended blocks.
-- **`gate_extra` on the tree that landed** (S102's worktree, `src/`, `tests/` and `tools/` byte-equal to HEAD's):
-  prose, citations, debug, sanitize ok; clang `GATE-EXTRA-DONE` on its second run, the first timed out one test at
-  60.07 s under another agent's load (25 s alone). The perft stage is still owed for a full weekly reading.
+- **The weekly `gate_extra`, read by stages on 2026-12-01:** on S102's worktree (`src/`, `tests/` and `tools/`
+  byte-equal to HEAD's) prose, citations, debug, sanitize ok and clang `GATE-EXTRA-DONE` on its second run, the
+  first having timed out one test at 60.07 s under another agent's load (25 s alone); on HEAD `c41996f` the perft
+  stage `GATE-EXTRA-DONE` (`.tuning/coord/gate_extra_perft_2026-12-01.log`). No single run held all six.
 - **Worktrees removed at their steps' close, blobs verified:** S124's two (the screen's fits and logs, part B's
   frozen build and P1's run directory copied to `.tuning/coord/S124/keep/` first), S341's (evidence to
   `.tuning/coord/S341/`), S349's. Left: `../chesso-s102p1b` and the superseded `../chesso-s102p1` until S102's
   record is settled, `../chesso-s267` until its prep lands.
-- **DEC-369 (uncommitted until the prep's commit, set aside under `.tuning/coord/S267/aside/` with S355 and S356)**
-  makes the reading exact: h is the t half-width of the seven-anchor mean; the day's list; the gate first; the
+- **DEC-369, committed with the prep,** makes the reading exact: h is the t half-width of the seven-anchor mean; the day's list; the gate first; the
   32+0.32 pair is HEAD against `1680439`; a stopped gauntlet or drift point restarts from zero, the 32+0.32 run
   resumes under DEC-362; R enters `specs.md` as a dated reading that is not the claim; no commit from the gauntlet's
   launch to the last run's end.
-- **S267's prep is being adapted** in `../chesso-s267`: the pins (`head`, `cand_sha256`, `bench`) move to the
-  untracked `.tuning/coord/S267/pins.env`, because a tracked edit would trip S349's `-dirty` test, and the reader
-  follows the candidate's new name `chesso-<sha>`. Then: apply the prep diff with DEC-369, S355 and S356, gate,
-  commit; `cmake --build build -j12` at that HEAD; write `pins.env`; `adocs/data/S267_reading.sh check gauntlet`;
-  create `.tuning/coord/NO_COMPILE`; launch the gauntlet, then the drift point, then the 32+0.32 run.
+- **S267's prep is committed and S267 is in `plan_current`.** The pins (`head`, `bench`, `cand_sha256`) live in the
+  untracked `.tuning/coord/S267/pins.env`, because a tracked edit would trip S349's `-dirty` test; the reader
+  follows the candidate's name `chesso-<sha>`. **The launch sequence is in S267's step file, section "2026-12-01":**
+  no tracked change; `cmake --build build -j12`; the binary answers HEAD's sha and benches 4707943; write
+  `pins.env`; `adocs/data/S267_reading.sh check gauntlet` ends `S267-CHECK-OK`; create `.tuning/coord/NO_COMPILE`;
+  launch the gauntlet detached, read its banner with the script's `banner` stage, arm the watcher (ceiling 28800 s,
+  markers `RATING-RUN-(DONE|FAILED)`); then the drift point, then the 32+0.32 run, each the same way. **No commit
+  on `achesso` until the last of the three ends** (DEC-369 (7)). A stopped gauntlet or drift point restarts from
+  zero; the 32+0.32 run resumes under DEC-362.
 
-## 2026-12-01 02:40: S124 is done; the audit bundle is committed; S349 and S267's prep land next, then the reading
+## 2026-12-01 02:00: S124 is done; the audit bundle is committed; S349 and S267's prep land next, then the reading
 
 **Committed, none pushed:** `3c91ba6` (the two reviews, DEC-364 to DEC-368, S343 to S354, the new order) and the
 record that moves S124 to `plan_done`: part B H0, Elo -2.69 +/- 4.48, LLR -2.98, 11358 games, 5 h 24 m over two
@@ -52,7 +56,7 @@ ran beside segment 2 and the cause is not established. The machine was also boot
   only they hold are copied to `.tuning/coord/S124/keep/` (the step file's close lists them).
 - The ledger's row for part B is regenerated with the next commit.
 
-## 2026-12-01 01:45 (superseded above where they differ): part B read H0 and S124 closes; the plan is reordered on two adversarial reviews
+## 2026-12-01 01:20 (superseded above where they differ): part B read H0 and S124 closes; the plan is reordered on two adversarial reviews
 
 **Nothing plays. Four agents work in the compile window; the next thing on the machine is S267's reading.**
 

@@ -17802,3 +17802,37 @@ Why:          The claim is read at a longer control than the harness, and the re
 Rejected:     Moving every verdict to a longer control (four times the machine). Re-reading the six search H0s already
               closed (a re-plan may pick one up; none is scheduled).
 Consequences: Evaluation families keep DEC-259's form; their block is read at 32+0.32 once, in S267 (DEC-366 (1)).
+
+## DEC-369  2026-12-01  S267's reading, made exact before a game: h is the t half-width of the anchor mean, the day's list rates the anchors, the gate comes first, and what may enter specs
+Tags:         rating, measurement, gate, pre-registration, s267, s152, s264, s349, dec-366, dec-362, dec-258, dec-108, dec-202, 2026-12-01_plan_adversarial-F02, 2026-12-01_plan_adversarial-F08
+Context:      S267's pre-registration (`adocs/data/S267_reading.sh`) found six places where DEC-366 left the reading
+              open. `rating.sh` prints one ordo solve per anchor and no anchor mean or interval; S240's 2765.7 was the
+              five solves averaged by hand, and the "+/-60" in `specs.md` is a floor an audit stated, never computed.
+              DEC-366 (3) does not say what its outcomes do when the drift gate fails. The 32+0.32 reading's pair is
+              unstated. DEC-362 is written for SPRTs. S267's accepts (6) keeps every figure out of `specs.md`. The
+              anchors' list ratings move: 2026-10-12 against 2026-11-28 differ by 1 on five anchors.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner, before a game.
+              (1) R is the plain mean of the seven solves. h = t(0.975, n-1) s / sqrt(n), s the standard deviation of
+              the solves: the 95 % half-width of that mean, which is what DEC-366 wrote. The reader prints the
+              statistical half-width and the floor of 60 beside it; neither decides.
+              (2) The anchors are solved against the list as computed on the day, fetched before the first game by
+              the script's own plain request, its "Computed on" date recorded; R under the 2026-10-12 ratings is
+              printed beside it. If the site does not answer the run does not start.
+              (3) The gate comes first: G < 232 stops the order whatever R reads, and R goes to the owner with the
+              shortfall. DEC-366 (3)'s (a) to (c) apply when G >= 232.
+              (4) The 32+0.32 reading is the drift point's pair, HEAD against `1680439`, 2000 games, an estimate.
+              (5) A stop on the owner's command: the gauntlet and the drift point restart from zero (fastchess drops
+              a gauntlet's saved statistics); the 32+0.32 run is resumed under DEC-362's rule, extended to this
+              fixed-games run.
+              (6) R, with h, the spread and the per-anchor line, enters `specs.md`'s measured strength as a dated
+              reading at 10+0.2 that is expressly not the claim. G, the 32+0.32 figure, the fitted line's value, the
+              near-mark mean and any self-play-to-list conversion do not enter it. Accepts (6) is amended to that.
+              (7) No commit lands on `achesso` from the gauntlet's launch until the last of the three runs ends: each
+              stage refuses a HEAD that is not the pinned one.
+Why:          A threshold whose half-width is chosen after the games is the argument DEC-366 was written to prevent.
+Rejected:     h as the statistical half-width alone (it leaves out how much the anchors disagree, and by the review's
+              arithmetic an engine truly at the mark would then read short). Freezing the 2026-10-12 ratings (a
+              stale list for no gain; the difference is under one Elo). Reading (a) to (c) under a failed gate.
+Consequences: With seven anchors and S240's spread h would be near 35. The fitted line and the near-mark mean
+              qualify the reading and move nothing (DEC-258 (1)). `tools/ccrl_rating.py`'s own request names the
+              project in its client string; S355 changes it, and the script's fetch stands in until then.

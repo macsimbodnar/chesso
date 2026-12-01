@@ -1,0 +1,14 @@
+# S264's seven anchors as the CCRL Blitz list read them on 2026-10-12 (list computed
+# 2026-10-10), copied from adocs/data/S264_anchors.md: its incumbents line and its
+# "The two chosen" table. The error is the list's +/- as printed there. Read by
+# adocs/data/S267_gauntlet_reading.py --ratings, which re-reads a run's solves with these
+# ratings beside the ones the run fetched. Not the ratings the run solves with: S267's
+# pre-registration says which, and why.
+ccrl_name	rating	error
+Blunder 7.1.0	2389	18
+Leorik 2.1	2568	18
+Blunder 8.5.5	2663	11
+Stash 21.0	2714	14
+Leorik 2.4	2830	11
+Weiss 1.1	2987	18
+Stash 30.0	3153	17

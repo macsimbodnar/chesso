@@ -705,6 +705,19 @@ add_test(NAME test_s105_pairs
          COMMAND python3 ${CMAKE_SOURCE_DIR}/adocs/data/S105_pairs.py --self-test)
 set_tests_properties(test_s105_pairs PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S267, DEC-366 (2): adocs/data/S267_gauntlet_reading.py, the reader the
+# seven-anchor gauntlet's R, h, fitted line and near-mark mean come from.
+# Registered for the reason the two cases above are: the reading lands hours
+# after the run, and a parser that has drifted from rating.sh's report would be
+# found then. S240's committed report re-derives its record's mean and spread,
+# the per-anchor solves and this tool's own figures over them; a fabricated run
+# directory checks the ordo tables, the PGN and the list date against each
+# other, four refusals, and S349's candidate names. 33 cases, ~0.1 s, stdlib only,
+# nothing built.
+add_test(NAME test_s267_gauntlet_reading
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S267_gauntlet_reading.py --self-test)
+set_tests_properties(test_s267_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one
 # engine, recorded, and two games sent a position at every ply are replayed
