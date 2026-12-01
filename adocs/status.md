@@ -24,6 +24,10 @@ corpus: free set 1141 columns, rank 1094, nullity 47, all dead or held, K 1.2171
   fixed before landing, with its options completed to DEC-265's form and C6 split: C6 is the data policy alone
   (unchanged), **C6n is the generation's node budget, open, and asked of the owner only when S029 un-parks**.
   DEC-372's Context counts "nine choices"; with C6n they are ten, and its rulings stand as written.
+- **S347 is in**: the hours the machine ran, and capacity priced in four options for the owner, none taken. Its
+  fast check corrected the recommendation's price: renting through phase two is $66 to $86 a `{0, 2}` verdict on
+  demand, not $2 to $6, so only a qualifying test of a few dollars is recommended before phase two, and queued
+  nights stay the first recommendation. `plan.md`'s cost paragraph now states days at the record's rate.
 - Worktrees removed at their steps' close, blobs verified: `../chesso-s267`, `../chesso-s267r`, `../chesso-s352`.
 
 ## 2026-12-01 15:25: S352 is in; S126 opens next with its research pass, then the guard games

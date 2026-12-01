@@ -1,0 +1,349 @@
+# S347: the workstation's machine-hours as used, by day, 2026-10-08 to S267's gauntlet.
+# written by `nice -n 19 python3 -I adocs/data/S347_machine_hours.py`, 2026-12-01, at `81db9a3`
+# window 2026-10-08 00:00 to 2026-12-01 02:52, local time; the script's header says how each column is read
+# .tuning/ trees read: the main tree's, wt:chesso-s102p1, wt:chesso-s102p1b, wt:chesso-s126, wt:chesso-s267, wt:chesso-s267r, wt:chesso-s343, wt:chesso-s347, wt:chesso-s352
+
+== runs: class, start, end, hours, what, how read ('~' estimated) ==
+tooling  2026-10-08 21:35  21:50    0.26    coord/S268/second_tier  [pid]
+tooling  2026-10-08 23:29  23:44    0.25    coord/S269/second_tier  [pid]
+timing   2026-10-09 00:09  00:25    0.27    coord/S270_files/run_lto  [pid]
+timing   2026-10-10 19:50  20:16    0.43    coord/S270_files/run_both  [pid]
+timing   2026-10-10 20:17  20:21    0.07    coord/S270_files/run_jcc  [pid]
+tooling  2026-10-10 20:22  20:26    0.07    coord/S270_files/gate  [pid]
+aa       2026-10-11 02:20  02:47    0.45    S272: A/A after the bare-FEN relay  [stamp s272_aa_20261011_022022]
+verdict  2026-10-11 02:47  03:05    0.30    S272, a bare-FEN client gains from S271's table  [stamp sprt_s272_20261011_024745 + Wall 0 h 18 m]
+timing   2026-10-11 03:29  04:42    1.22    coord/S273_files/run_s273  [pid]
+timing   2026-10-11 11:56  12:05    0.15    coord/S273_files/run_pgo  [pid]
+timing   2026-10-12 19:10  19:28    0.31    coord/S263_files/run_s263  [pid]
+verdict  2026-10-12 23:13  06:56    7.72    S119, the cluster table gains at the harness setting  [stamp sprt_s119_20261012_231314 + Wall 7 h 43 m]
+rating   2026-10-13 08:53  09:21    0.46 ~  S264: smoke gauntlet of the two new anchors (worktree removed)  [step: adocs/plan_done/S264_rating_anchors_above_3000.md deviation 11: 1663 s; placed to end at the step's hand-over files]
+lane     2026-10-13 12:39  21:33    8.90    S261: the search block's SPSA lane  [stamp spsa_s261_20261013_123913]
+tooling  2026-10-14 01:10  01:26    0.28    coord/S279_land/gx  [pid]
+verdict  2026-10-14 03:48  04:16    0.47    S261, the search block's fitted vector ships  [stamp sprt_s261_20261014_034859 + Wall 0 h 28 m]
+void     2026-10-14 04:28  04:28    0.01    S261: drift point launched from a dirty tree, aborted  [stamp s261_drift_20261014_042832.aborted_dirty]
+reading  2026-10-14 04:29  05:25    0.93    S261: drift point after the lane  [stamp s261_drift_20261014_042905]
+reading  2026-10-14 05:29  09:11    3.71    S261: 32+0.32 reading after the lane  [stamp s261_ltc_20261014_052930]
+tooling  2026-10-14 09:42  09:44    0.03    coord/S099/p2/build  [pid]
+tooling  2026-10-14 09:44  09:48    0.07    coord/S099/p2/gate1  [pid]
+tooling  2026-10-14 09:48  09:49    0.00    coord/S099/p2/inv6  [pid]
+tooling  2026-10-14 09:49  09:49    0.00    coord/S099/p2/census  [pid]
+tooling  2026-10-14 09:49  09:50    0.01    coord/S099/p2/census2  [pid]
+tooling  2026-10-14 09:50  09:56    0.09    coord/S099/p2/gate2  [pid]
+tooling  2026-10-14 10:11  10:15    0.06    coord/S099/p2/gate3  [pid]
+tooling  2026-10-14 10:20  10:24    0.06    coord/S099/p2/gate4  [pid]
+tooling  2026-10-14 10:24  11:06    0.69    coord/S099/p2/mutants  [pid]
+tooling  2026-10-14 11:07  11:23    0.26    coord/S099/p2/gate_extra  [pid]
+tooling  2026-10-14 11:23  11:27    0.06    coord/S099/p2/gate5  [pid]
+tooling  2026-10-14 11:40  11:45    0.07    coord/S099/p2/gate6  [pid]
+tooling  2026-10-14 11:45  11:46    0.01    coord/S099/p2/census3  [pid]
+timing   2026-10-14 11:46  11:46    0.00    coord/S099/p2/bench  [pid]
+tooling  2026-10-14 11:46  11:51    0.08    coord/S099/p2/sweep  [pid]
+timing   2026-10-14 11:54  11:56    0.04    coord/S099/p2/floors  [pid]
+timing   2026-10-14 11:56  11:58    0.03    coord/S099/p2/floors2  [pid]
+tooling  2026-10-14 12:00  12:04    0.08    coord/S099/p2/gate7  [pid]
+tooling  2026-10-14 12:05  12:36    0.53    coord/S099/p2/mutants_ch  [pid]
+tooling  2026-10-14 12:37  12:37    0.01    coord/S099/p2/selfplay  [pid]
+tooling  2026-10-14 12:38  12:55    0.28    coord/S099/p2/gate_extra2  [pid]
+tooling  2026-10-14 12:55  12:59    0.07    coord/S099/p2/gate8  [pid]
+verdict  2026-10-14 13:10  17:46    4.60    S099, the pawn key and the correction are reverted  [stamp sprt_s099_20261014_131040 + Wall 4 h 36 m]
+reading  2026-10-14 17:58  21:41    3.71    S099: 32+0.32 estimate before S283  [stamp s099_ltc_20261014_175838]
+tooling  2026-10-14 21:51  21:54    0.06    coord/S023/p2/gate1  [pid]
+verdict  2026-10-15 01:10  05:31    4.35    S023 v1, capture history in the margins reverts  [stamp sprt_s023_20261015_011035 + Wall 4 h 21 m]
+verdict  2026-10-15 10:18  19:06    8.80    S283, S099's pair gains at 32+0.32, S099 relands  [stamp sprt_s283_20261015_101857 + Wall 8 h 48 m]
+verdict  2026-10-15 19:11  21:34    2.38    S039, the lazy shortcut and the clamp are kept  [stamp sprt_s039_20261015_191155 + Wall 2 h 23 m]
+datagen  2026-10-16 01:36  12:58   11.38    S082: pool part 1, cut by the power loss  [started s082/part1/generate.log, end newest of s082/part1/pool.tsv.root, s082/part1/pool.tsv.qs, s082/part1/pool.tsv.pv]
+datagen  2026-10-20 20:49  23:09    2.34    s082/topup/topup  [pid]
+datagen  2026-10-21 10:57  10:59    0.04    s082/merge  [pid]
+datagen  2026-10-21 11:00  11:33    0.56    s082/compare  [pid]
+tooling  2026-10-21 13:00  15:01    2.02    coord/S110/p2/chain  [pid]
+verdict  2026-10-21 15:13  21:57    6.73    S110, the non-pawn correction tables are reverted  [stamp sprt_s110_20261021_151335 + Wall 6 h 44 m]
+tooling  2026-10-21 22:33  22:44    0.18    coord/S111/p2/red_first  [pid]
+tooling  2026-10-21 22:51  22:58    0.11    coord/S111/p2/run_a  [pid]
+tooling  2026-10-21 23:10  23:28    0.30    coord/S111/p2/chain_b  [pid]
+void     2026-10-21 23:34  23:34    0.00    S111: first launch, no game  [stamp sprt_s111_20261021_233404]
+verdict  2026-10-22 00:11  10:22   10.18    S111, the continuation correction tables  [stamp sprt_s111_20261022_001112 + Wall 10 h 11 m]
+tooling  2026-10-22 10:52  10:55    0.05    s083/smoke  [pid]
+screen   2026-10-22 10:55  11:49    0.90    s083/curve0  [pid]
+tooling  2026-10-22 12:02  12:09    0.12    coord/S083/land/chain_a  [pid]
+screen   2026-10-22 15:17  15:22    0.09    coord/S083/reland/apply  [pid]
+tooling  2026-10-22 15:22  15:29    0.11    coord/S083/reland/chain_a  [pid]
+tooling  2026-10-22 15:34  15:34    0.01    coord/S083/reland/remine  [pid]
+tooling  2026-10-22 15:35  15:37    0.03    coord/S083/reland/gate1  [pid]
+tooling  2026-10-22 15:39  15:40    0.02    coord/S083/reland/gate2  [pid]
+tooling  2026-10-22 15:42  15:43    0.02    coord/S083/reland/gate3  [pid]
+tooling  2026-10-22 15:48  15:49    0.02    coord/S083/reland/gate4  [pid]
+verdict  2026-10-22 15:50  19:53    4.05    S289, the null-move table guard  [stamp sprt_s289_20261022_155029 + Wall 4 h 3 m]
+verdict  2026-10-22 23:27  10:34   11.12    S292, the narrowed null-move guard  [stamp sprt_s292_20261022_232728 + Wall 11 h 7 m]
+verdict  2026-10-23 15:22  20:29    5.12    S293, reverse futility's whole-search mated guard  [stamp sprt_s293_20261023_152229 + Wall 5 h 7 m]
+tooling  2026-10-23 20:50  20:52    0.03    coord/S083/reland2/build  [pid]
+tooling  2026-10-23 20:52  20:53    0.02    coord/S083/reland2/gate0  [pid]
+tooling  2026-10-23 20:53  21:01    0.12    coord/S083/reland2/chain  [pid]
+tooling  2026-10-23 21:08  21:10    0.03    coord/S083/reland2/gate1  [pid]
+tooling  2026-10-23 21:12  21:14    0.02    coord/S083/reland2/gate2  [pid]
+tooling  2026-10-23 21:27  21:29    0.03    coord/S083/reland2/gate3  [pid]
+verdict  2026-10-23 21:31  21:47    0.27    S083, the evaluation refit at 46 rows a game  [stamp sprt_s083_20261023_213108 + Wall 0 h 16 m]
+tooling  2026-10-25 10:40  10:41    0.03    coord/S083/rulings/floor158  [pid]
+tooling  2026-10-25 10:42  10:46    0.07    coord/S083/rulings/g1  [pid]
+tooling  2026-10-25 10:48  18:38    7.83    coord/S083/rulings/mutation  [pid]
+tooling  2026-10-25 18:39  18:44    0.08    coord/S083/rulings/mutparent  [pid]
+tooling  2026-10-25 18:45  18:49    0.06    coord/S083/rulings/g2  [pid]
+timing   2026-10-25 20:21  21:16    0.92    s135_cost  [pid]
+screen   2026-10-25 21:18  22:27    1.15    s135_screen  [pid]
+screen   2026-10-25 22:29  22:38    0.16    s135_candidate  [pid]
+timing   2026-10-25 22:39  23:34    0.92    s135_cost2  [pid]
+tooling  2026-10-25 23:57  00:05    0.12    s135e/chain  [pid]
+verdict  2026-10-26 00:52  07:09    6.28    S135, the piece placement family's joint fit  [stamp sprt_s135_20261026_005214 + Wall 6 h 17 m]
+tooling  2026-10-26 09:58  10:06    0.12    s295/run_sweeps  [pid]
+tooling  2026-10-26 10:09  10:12    0.04    s295/options  [pid]
+tooling  2026-10-26 10:17  10:25    0.13    s295/mutation  [pid]
+tooling  2026-10-26 10:26  10:43    0.28    s295/gate_extra  [pid]
+tooling  2026-10-26 10:57  11:03    0.09    s295/run_moves  [pid]
+tooling  2026-10-26 11:04  11:14    0.16    s295/mutation2  [pid]
+tooling  2026-10-26 11:19  11:34    0.24    s295/gate_extra2  [pid]
+tooling  2026-10-26 12:09  12:44    0.58    s295/run_final  [pid]
+verdict  2026-10-27 00:04  08:42    8.63    S296, the mated fail-low after skipped moves  [stamp sprt_s296_20261027_000443 + Wall 8 h 38 m]
+screen   2026-10-27 11:18  11:34    0.28    S136: screen  [file s136/corpus.txt -> s136_screen.console]
+screen   2026-10-27 11:34  11:44    0.16 ~  S136: apply (start at the screen's end, estimated)  [file s136_screen.console -> s136_apply.console]
+void     2026-10-27 13:15  16:17    3.04    S136: SPRT voided (DEC-323), 3 h 02 m of games  [stamp sprt_s136_20261027_131508]
+verdict  2026-10-28 00:35  10:21    9.77    S136, tempo fitted alone at 10 / 1  [stamp sprt_s136_20261028_003559 + Wall 9 h 46 m]
+screen   2026-10-29 02:32  04:05    1.54    S121: screen  [file s121/corpus.txt -> s121_screen_all.console]
+timing   2026-10-29 04:06  05:23    1.29    S121: cost  [started s121_cost.console]
+verdict  2026-10-29 07:29  08:59    1.50    S121, the mobility table and fold its parts  [stamp sprt_s121_20261029_072938 + Wall 1 h 30 m]
+timing   2026-10-29 23:06  23:28    0.38    S121: cost, fifth mask  [started s121_cost5.console]
+screen   2026-10-30 02:32  03:19    0.79    S123: screen  [file s123/corpus.txt -> s123_screen_all.console]
+timing   2026-10-30 03:20  03:21    0.02    S123: cost, voided after a minute  [started s123_cost_void1.console]
+timing   2026-10-30 03:29  04:37    1.12    S123: cost  [started s123_cost.console]
+verdict  2026-10-30 06:20  06:53    0.55    S123, the passed pawn family  [stamp sprt_s123_20261030_062021 + Wall 0 h 33 m]
+screen   2026-10-31 00:35  03:43    3.14    S125: screen  [file s125/corpus.txt -> s125_screen_all.console]
+timing   2026-10-31 03:44  05:43    1.97    S125: cost  [started s125_cost.console]
+timing   2026-10-31 07:21  07:45    0.40    S125: cost of the candidate  [started s125_cost_cand.console]
+verdict  2026-10-31 07:52  09:04    1.20    S125, the pawn structure family  [stamp sprt_s125_20261031_075221 + Wall 1 h 12 m]
+reading  2026-11-01 00:24  01:19    0.91    drift point at S118's landing, against 1680439  [stamp s118_drift_20261101_002437]
+screen   2026-11-01 04:28  06:11    1.72    S101: screen  [file s101_screen.pid -> s101_screen_all.console]
+timing   2026-11-01 06:12  08:09    1.95    s101_cost  [pid]
+screen   2026-11-01 08:09  08:15    0.10    s101_apply  [pid]
+tooling  2026-11-01 09:03  09:26    0.39    s101_gate_extra  [pid]
+verdict  2026-11-01 18:52  19:37    0.75    S101, the threat family  [stamp sprt_s101_20261101_185221 + Wall 0 h 45 m]
+tooling  2026-11-01 20:10  20:35    0.42    coord/S101/close/gate_extra  [pid]
+tooling  2026-11-01 20:37  20:42    0.08    coord/S101/close/gate_message  [pid]
+tooling  2026-11-02 03:50  03:54    0.07    coord/S310/gate  [pid]
+screen   2026-11-02 05:29  06:54    1.41    S122: the margin, spread and census runs before the screen  [span s122]
+screen   2026-11-02 07:45  08:17    0.53    S122: the margin, spread and census runs before the screen  [span s122]
+screen   2026-11-02 12:45  12:47    0.03    s122/phase1/screen_smoke2  [pid]
+screen   2026-11-02 12:49  12:50    0.01    s122/phase1/side_smoke4  [pid]
+datagen  2026-11-02 13:00  13:01    0.01    s122/phase1/sample_smoke/run  [pid]
+screen   2026-11-02 13:30  13:30    0.00    s122/phase1/apply_m250  [pid]
+screen   2026-11-02 13:30  13:31    0.01    s122/phase1/apply_m184  [pid]
+tooling  2026-11-03 04:44  04:47    0.05    coord/S323/gate  [pid]
+tooling  2026-11-03 04:48  04:54    0.10    coord/S323/gate2  [pid]
+screen   2026-11-03 07:11  10:48    3.62    S122: screen voided by DEC-349 (two-fold labels)  [span s122/screen_void_twofold]
+screen   2026-11-03 18:50  18:51    0.00    S122: screen voided by DEC-349 (two-fold labels)  [span s122/screen_void_twofold]
+screen   2026-11-03 19:36  21:14    1.63    S122: screen voided by DEC-349 (two-fold labels)  [span s122/screen_void_twofold]
+screen   2026-11-03 22:00  22:34    0.57    S122: screen voided by DEC-349 (two-fold labels)  [span s122/screen_void_twofold]
+datagen  2026-11-03 22:14  22:33    0.33    s331_measure  [pid]
+tooling  2026-11-03 22:46  22:52    0.09    coord/S324/gate  [pid]
+tooling  2026-11-03 22:53  22:58    0.09    coord/S325/gate  [pid]
+tooling  2026-11-03 22:59  23:04    0.09    coord/S328/gate  [pid]
+tooling  2026-11-03 23:06  23:11    0.09    coord/S326/gate  [pid]
+tooling  2026-11-03 23:12  23:17    0.09    coord/S327/gate  [pid]
+tooling  2026-11-03 23:18  23:24    0.09    coord/S329/gate  [pid]
+tooling  2026-11-03 23:24  23:30    0.09    coord/S330/gate  [pid]
+tooling  2026-11-03 23:31  23:37    0.09    coord/S124/gate  [pid]
+tooling  2026-11-03 23:39  23:45    0.09    coord/S331/gate  [pid]
+tooling  2026-11-04 00:26  00:31    0.09    coord/S122/gate_regen  [pid]
+datagen  2026-11-04 00:32  20:30   19.96    s122_generate  [pid]
+tooling  2026-11-04 00:34  00:40    0.09    coord/S124/gate_ruling  [pid]
+datagen  2026-11-04 20:32  20:36    0.07    S122: corpus checks  [file s122_corpus_all.pid -> s122_corpus.console]
+tooling  2026-11-04 20:37  20:42    0.10    coord/status/gate_2040  [pid]
+datagen  2026-11-04 20:43  22:17    1.57    s122_sample  [pid]
+screen   2026-11-04 22:18  04:51    6.55    s122_screen_all  [pid]
+screen   2026-11-05 04:54  05:06    0.20    s122_side  [pid]
+tooling  2026-11-05 05:08  05:13    0.09    coord/split/gate_s102  [pid]
+tooling  2026-11-05 05:14  05:19    0.09    coord/split/gate_s266  [pid]
+tooling  2026-11-05 05:20  05:26    0.09    coord/S122/gate_dec353  [pid]
+tooling  2026-11-05 05:27  05:32    0.09    coord/split/gate_fillers  [pid]
+tooling  2026-11-05 05:43  05:51    0.12    s122p2/p1/green  [pid]
+tooling  2026-11-05 05:59  06:05    0.10    s122p2/p1/green2  [pid]
+tooling  2026-11-05 06:18  06:24    0.10    s122p2/p1/green3  [pid]
+tooling  2026-11-05 06:26  06:31    0.09    coord/S122/gate_apply_ruled  [pid]
+screen   2026-11-05 06:32  06:40    0.13    s122_apply  [pid]
+tooling  2026-11-05 07:05  07:06    0.02    s122p2/p2/capmates/drive  [pid]
+tooling  2026-11-05 07:20  07:23    0.04    s122p2/p2/s294/run  [pid]
+tooling  2026-11-05 07:24  07:33    0.15    s122p2/p2/chain/chain  [pid]
+tooling  2026-11-05 07:25  07:26    0.02    s122p2/p2/probcut/run  [pid]
+tooling  2026-11-05 07:32  07:39    0.11    s122p2/p2/gate  [pid]
+timing   2026-11-05 08:32  10:18    1.75    S122: cost  [started s122_cost.console]
+timing   2026-11-05 10:18  10:45    0.44    S122: cost of the candidate  [started s122_cost_cand.console]
+verdict  2026-11-05 11:50  13:12    1.37    S122, the king safety family  [stamp sprt_s122_20261105_115036 + Wall 1 h 22 m]
+screen   2026-11-06 14:43  18:05    3.36    S124: screen, kept from `../chesso-s124p2`  [span coord/S124/keep/s124p2/screen]
+tooling  2026-11-06 17:42  17:54    0.20    S102: phase 1's cost and plants, `../chesso-s102p1`  [span wt:chesso-s102p1/s102]
+screen   2026-11-11 18:43  20:46    2.05    S124: screen, kept from `../chesso-s124p2`  [span coord/S124/keep/s124p2/screen]
+tooling  2026-11-11 18:46  19:18    0.53    S102: phase 1's coverage, clamp and build runs  [span s102]
+tooling  2026-11-11 19:07  19:43    0.61    S102: phase 1's cost and plants, `../chesso-s102p1`  [span wt:chesso-s102p1/s102]
+tooling  2026-11-11 20:14  21:10    0.93    S102: phase 1's coverage, clamp and build runs  [span s102]
+lane     2026-11-11 20:47  22:40    1.88 ~  S124: P1's instrument, `../chesso-s124spsa` (worktree removed)  [step: adocs/plan_done/S124_endgame_scaling_factors.md, '2026-11-11: P1's reading': 20:47 to 22:40]
+aa       2026-11-12 02:40  03:09    0.48    S124: A/A before the family's SPRT  [total aa_s124_20261112.console]
+verdict  2026-11-12 03:10  04:45    1.58    S124, the endgame family  [stamp sprt_s124_20261112_031052 + Wall 1 h 35 m]
+verdict  2026-11-12 06:05  11:58    5.88    S124, mop-up alone  [segment 1 of 2, stopped at shutdown (DEC-362), adocs/data/S124_partA_segments.txt]
+verdict  2026-11-13 00:03  05:53    5.84    S124, mop-up alone  [segment 2 of 2, adocs/data/S124_partA_segments.txt]
+verdict  2026-11-13 07:20  12:08    4.79    S124, F1's three cells alone  [segment 1 of 2, stopped at shutdown (DEC-362), adocs/data/S124_partB_segments.txt]
+verdict  2026-12-01 00:29  01:06    0.61    S124, F1's three cells alone  [segment 2 of 2, adocs/data/S124_partB_segments.txt]
+runs crossing a reboot ('!'): 0
+
+== by class over the window: runs, hours (union), of them estimated ==
+verdict   26 runs  114 h 50 m  
+lane       2 runs  10 h 46 m  ~1 h 53 m
+datagen    9 runs  36 h 14 m  
+screen    26 runs  30 h 08 m  ~0 h 09 m
+timing    20 runs  13 h 40 m  
+reading    4 runs  9 h 15 m  
+aa         2 runs  0 h 56 m  
+void       3 runs  3 h 02 m  
+rating     1 runs  0 h 27 m  ~0 h 27 m
+tooling   91 runs  21 h 52 m  
+busy     184 runs  238 h 45 m  (the union of every class; tooling included)
+play               219 h 03 m  (the union without tooling)
+
+== by day, hours: Linux up, then each class, then busy (union) and busy without tooling ==
+day             up verdict    lane datagen  screen  timing reading      aa    void  rating tooling    busy    play
+2026-10-08    4.32       .       .       .       .       .       .       .       .       .    0.51    0.51       .
+2026-10-09    0.57       .       .       .       .    0.27       .       .       .       .       .    0.27    0.27
+2026-10-10    4.24       .       .       .       .    0.50       .       .       .       .    0.07    0.57    0.50
+2026-10-11   14.60    0.30       .       .       .    1.37       .    0.45       .       .       .    2.12    2.12
+2026-10-12   10.76    0.78       .       .       .    0.31       .       .       .       .       .    1.09    1.09
+2026-10-13   24.00    6.94    8.90       .       .       .       .       .       .    0.46       .   16.30   16.30
+2026-10-14   24.00    5.07       .       .       .    0.07    8.35       .    0.01       .    2.81   16.30   13.49
+2026-10-15   24.00   15.53       .       .       .       .       .       .       .       .       .   15.53   15.53
+2026-10-16   12.44       .       .   11.38       .       .       .       .       .       .       .   11.38   11.38
+2026-10-17    0.01       .       .       .       .       .       .       .       .       .       .       .       .
+2026-10-18       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-10-19       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-10-20    3.56       .       .    2.34       .       .       .       .       .       .       .    2.34    2.34
+2026-10-21   22.22    6.73       .    0.59       .       .       .       .    0.00       .    2.62    9.95    7.33
+2026-10-22   23.86   14.78       .       .    0.99       .       .       .       .       .    0.39   16.15   15.76
+2026-10-23   24.00   15.96       .       .       .       .       .       .       .       .    0.25   16.21   15.96
+2026-10-24   24.00       .       .       .       .       .       .       .       .       .       .       .       .
+2026-10-25   25.00       .       .       .    1.31    1.84       .       .       .       .    8.11   11.26    3.15
+2026-10-26   17.34    6.28       .       .       .       .       .       .       .       .    1.73    8.02    6.28
+2026-10-27   16.41    8.63       .       .    0.44       .       .       .    3.04       .       .   12.11   12.11
+2026-10-28   10.10    9.77       .       .       .       .       .       .       .       .       .    9.77    9.77
+2026-10-29   12.09    1.50       .       .    1.54    1.66       .       .       .       .       .    4.71    4.71
+2026-10-30   13.19    0.55       .       .    0.79    1.14       .       .       .       .       .    2.48    2.48
+2026-10-31   18.45    1.20       .       .    3.14    2.37       .       .       .       .       .    6.71    6.71
+2026-11-01   14.46    0.75       .       .    1.82    1.95    0.91       .       .       .    0.89    6.32    5.43
+2026-11-02   17.90       .       .    0.01    2.00       .       .       .       .       .    0.07    2.08    2.01
+2026-11-03   16.11       .       .    0.33    5.82       .       .       .       .       .    0.96    6.78    5.82
+2026-11-04   24.00       .       .   21.61    1.70       .       .       .       .       .    0.28   23.49   23.30
+2026-11-05   16.83    1.37       .       .    5.19    2.20       .       .       .       .    1.09    9.84    8.75
+2026-11-06    9.66       .       .       .    3.36       .       .       .       .       .    0.20    3.36    3.36
+2026-11-07       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-08       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-09       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-10       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-11    5.41       .    1.88       .    2.05       .       .       .       .       .    1.88    3.94    3.94
+2026-11-12   12.23    7.46       .       .       .       .       .    0.48       .       .       .    7.95    7.95
+2026-11-13   12.46   10.63       .       .       .       .       .       .       .       .       .   10.63   10.63
+2026-11-14       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-15       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-16       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-17       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-18       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-19       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-20       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-21       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-22       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-23       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-24       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-25    0.63       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-26       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-27       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-28       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-29       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-11-30       .       .       .       .       .       .       .       .       .       .       .       .       .
+2026-12-01    2.49    0.61       .       .       .       .       .       .       .       .       .    0.61    0.61
+
+== windows: calendar days, hours, hours a calendar day ==
+2026-10-08 to 2026-11-13, 37 days, the 37 days from the rewrite to the last game before the dark:
+  verdict 114.2 h (3.09 a day); busy 238.1 h (6.44 a day); without tooling 218.4 h (5.90 a day);
+  Linux up 458.2 h (12.39 a day) on 31 of the 37 days; a run on 28 of them; busy over Linux up 52 %
+2026-11-14 to 2026-11-30, 17 days, the dark days:
+  verdict 0.0 h (0.00 a day); busy 0.0 h (0.00 a day); without tooling 0.0 h (0.00 a day);
+  Linux up 0.6 h (0.04 a day) on 1 of the 17 days; a run on 0 of them; busy over Linux up 0 %
+2026-10-08 to 2026-11-30, 54 days, both, every whole day of the window:
+  verdict 114.2 h (2.12 a day); busy 238.1 h (4.41 a day); without tooling 218.4 h (4.05 a day);
+  Linux up 458.9 h (8.50 a day) on 32 of the 54 days; a run on 28 of them; busy over Linux up 52 %
+
+== nights, 20:00 to 08:00, and days, 08:00 to 20:00, from the rewrite to 2026-11-13 ==
+evening of half      up   busy   play verdicts ended
+2026-10-08 night   4.57   0.78   0.27 0
+2026-10-09 night   0.00   0.00   0.00 0
+2026-10-10 night  12.00   2.39   2.32 1
+2026-10-11 night   0.00   0.00   0.00 0
+2026-10-12 night   8.95   7.72   7.72 1
+2026-10-13 night  12.00   5.74   5.47 1
+2026-10-14 night  12.00   6.10   6.04 1
+2026-10-15 night  12.00   7.98   7.98 1
+2026-10-16 night   0.00   0.00   0.00 0
+2026-10-17 night   0.00   0.00   0.00 0
+2026-10-18 night   0.00   0.00   0.00 0
+2026-10-19 night   0.00   0.00   0.00 0
+2026-10-20 night  11.56   2.34   2.34 0
+2026-10-21 night  11.47  10.37   9.77 1
+2026-10-22 night  12.00   8.54   8.54 0
+2026-10-23 night  12.00   1.01   0.76 2
+2026-10-24 night  13.00   0.00   0.00 0
+2026-10-25 night  12.00   9.56   9.43 1
+2026-10-26 night   7.95   7.92   7.92 0
+2026-10-27 night   7.47   7.40   7.40 0
+2026-10-28 night   7.95   3.34   3.34 0
+2026-10-29 night   8.93   2.85   2.85 1
+2026-10-30 night   7.50   5.64   5.64 0
+2026-10-31 night  11.93   4.42   4.42 0
+2026-11-01 night   9.79   2.23   1.65 0
+2026-11-02 night   7.63   0.96   0.82 0
+2026-11-03 night  12.00  10.17   9.27 0
+2026-11-04 night  12.00  10.23   9.04 0
+2026-11-05 night   0.00   0.00   0.00 0
+2026-11-06 night   0.64   0.00   0.00 0
+2026-11-07 night   0.00   0.00   0.00 0
+2026-11-08 night   0.00   0.00   0.00 0
+2026-11-09 night   0.00   0.00   0.00 0
+2026-11-10 night   0.00   0.00   0.00 0
+2026-11-11 night  12.00   6.64   6.63 1
+2026-11-12 night   8.11   6.49   6.49 1
+2026-11-13 night   0.00   0.00   0.00 0
+day   halves 37: up 210.8 h, busy 107.3 h, play 92.3 h, verdicts ended 11 (segment stops at shutdown 2, not counted); up the whole 12 h on 8, and on those busy 7.85 h a half on average, play 6.49 h, 5 verdicts ended
+night halves 37: up 247.5 h, busy 130.8 h, play 126.1 h, verdicts ended 12 (segment stops at shutdown 0, not counted); up the whole 12 h on 13, and on those busy 5.78 h a half on average, play 5.56 h, 8 verdicts ended
+
+== Linux boots in the window (journal; end = last entry, a floor where a boot did not shut down) ==
+2026-10-08 19:40 to 2026-10-09 00:34    4.89 h  (clock read 2.0 h ahead at boot)
+2026-10-10 19:45 to 2026-10-11 14:36   18.84 h  (clock read 2.0 h ahead at boot)
+2026-10-12 09:47 to 2026-10-12 19:36    9.82 h  (clock read 2.0 h ahead at boot)
+2026-10-12 23:03 to 2026-10-16 12:26   85.38 h
+2026-10-17 16:48 to 2026-10-17 16:48    0.01 h  (clock read 2.0 h ahead at boot)
+2026-10-20 20:26 to 2026-10-21 09:12   12.76 h
+2026-10-21 10:35 to 2026-10-21 23:36   13.02 h  (82 min at the boot prompt before the root mounted, not counted)
+2026-10-22 00:08 to 2026-10-26 17:20  114.20 h
+2026-10-27 00:03 to 2026-10-27 16:27   16.41 h
+2026-10-28 00:31 to 2026-10-28 10:37   10.10 h
+2026-10-29 00:02 to 2026-10-29 11:12   11.17 h
+2026-10-29 23:04 to 2026-10-30 13:11   14.12 h
+2026-10-31 00:29 to 2026-10-31 15:01   14.53 h
+2026-10-31 20:04 to 2026-11-01 10:11   14.12 h
+2026-11-01 18:34 to 2026-11-01 22:51    4.27 h
+2026-11-02 01:03 to 2026-11-02 18:58   17.90 h
+2026-11-03 00:21 to 2026-11-03 11:18   10.94 h
+2026-11-03 18:49 to 2026-11-05 16:49   46.00 h
+2026-11-06 10:58 to 2026-11-06 20:38    9.66 h
+2026-11-11 18:35 to 2026-11-12 12:07   17.53 h
+2026-11-12 23:53 to 2026-11-13 12:27   12.58 h
+2026-11-25 11:19 to 2026-11-25 11:57    0.63 h
+2026-12-01 00:23 to 2026-12-01 02:52    2.49 h
+
+== not counted ==
+gate runs whose log carries its end marker and no pid file: 195; at the pid-indexed gate runs' median of 0 h 05 m (40 runs) about 16 h 15 m, kept out of every total above
+gate_extra runs whose log carries its end marker and no pid file: 26; at the pid-indexed gate_extra runs' median of 0 h 16 m (7 runs) about 7 h 18 m, kept out of every total above
+pid files with no end file (start only, not counted): 1
+  2026-11-06 12:33  s333/real.pid
+pid files of test fixtures under a smoke/ directory, no end file, not runs: 81
+not recoverable from what survives, so not here at all: runs written in a worktree since removed whose console was not kept (S118's timing, DEC-332's verdict; S119's tier timings; S124's cost runs; S259, S277 and S285's re-mining; S268 to S274's timings beyond the pid-indexed ones); mutation runs and Tier-2 Debug self-plays with no pid file (coord/S118's, coord/S124's); builds outside a gate; and anything run by hand in a terminal

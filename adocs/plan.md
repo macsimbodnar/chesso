@@ -231,15 +231,24 @@ On the workstation, at the 2110 games an hour DEC-190 measured on
 | A, search | S119, S261's verification, S099, S023: 4; conditional S110, S111, two correction consumers, S025, S265: up to 6 | S261's lane, about 9 h; two boundary readings, about 4 h 40 m each |
 | B, foundations | S039, S083: 2 | S082's and S083's generation, two to three nights; S264's smoke matches |
 | C, evaluation | eleven families; S118 0, its timing the verdict (DEC-332); bisections on H0 | |
-| gate | none | a drift point, about 1 h, and a 32+0.32 reading, about 3 h 40 m |
-| D, close | S126, S127's verification: 2; S129 0 to 1 | S127's lane, about 9 h; S032 and S030 timings; S152's two gauntlets with the larger manifest |
+| gate | none | a drift point, about 1 h, and a 32+0.32 reading, about 3 h 40 m; S267 ran them in 52 m and 3 h 29 m with two 10+0.2 gauntlets of 3 h 12 m, one void: 10 h 45 m of runs, 2026-12-01 02:52 to 13:44 (S347's section (4)) |
+| D, close | S126, S127's verification: 2; S129 0 to 1 | S127's lane, about 9 h; S032 and S030 timings; S152's two gauntlets with the larger manifest, 3.2 h at 10+0.2 as S267 measured it and 6.9 to 28.4 h at the second control (S152's estimate) |
 
 **19 verdicts on the main path, up to 27 with the conditional ones**, before
 bisections. At the ledger's slow-class mean -- where single-digit effects run
 -- that is 168 to 239 hours; the flat mean gives 120 to 171 as the floor. With
 about 80 hours of lanes, datagen, readings and gauntlets: **roughly 250 to 320
-machine-hours, 14 to 18 days at 18 hours a day.** An estimate from the ledger,
-re-derived as verdicts land, never a schedule.
+machine-hours.** An estimate from the ledger,
+re-derived as verdicts land, never a schedule. Until 2026-12-01 this paragraph read "14 to 18 days at 18
+hours a day"; the record does not show that rate. The same hours are 42 to 54 calendar days at the 5.90
+hours of runs a day the workstation gave from 2026-10-08 to 11-13, and 62 to 79 at the 4.05 it gave from
+2026-10-08 to 11-30 with the dark stretch (`adocs/data/S347_machine_hours.txt`, its windows section; S347).
+
+**The machine order after S267 (DEC-372 (3)) -- S126, S152, S127 -- is 30.6 / 61.8 / 94.9 machine-hours
+(low, middle, high; S347's section (4)): 5.2 / 10.5 / 16.1 calendar days at the record's 5.90 hours a day,
+7.6 / 15.3 / 23.4 at 4.05, and 1.7 / 3.4 / 5.3 at 18.** S126's own price, 7.4 / 21 / 89 h (DEC-371), puts the
+high end at 148 h, 25 days at 5.90. The rate is the owner's to change (S347's section (3)); until it changes,
+these are the days. S346 re-derives the rest of this section.
 
 ### What the formula says before a run, DEC-143
 
@@ -390,11 +399,11 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 ## Done recently
 
+- S347  **machine hours as used, and measurement capacity priced for the owner** -- from 2026-10-08 the workstation gave 5.90 hours of runs a calendar day while active and 4.05 with the dark stretch, 52 % of its up hours busy (`adocs/data/S347_machine_hours.py` and `.txt`); a `Run |` line proposed for non-verdict runs; four options in DEC-265's form, none taken: nights queued, rented cores (a phase-two `{0, 2}` verdict is $66 to $86 on demand at list prices read 2026-12-01), a second machine, as it is; the order after S267 priced at 30.6 / 61.8 / 94.9 h; fast check one medium and three lows, fixed first (`2026-12-01_plan_adversarial-F09`)
 - S343  **a costed proposal for what follows the mark, put to the owner** -- `adocs/past_the_mark_proposal.md`: the network, parallel search and phase two priced on this machine's own measurements, ten choices in DEC-265's form (C1 to C9 and the node budget C6n); every network training, Net 0's included, is the owner's; un-parks nothing; DEC-372 records which choices change nothing and which three are the owner's; fast check: one high (an agent would have trained Net 0), two mediums and four lows, fixed before landing; documents only (`2026-12-01_plan_adversarial-F03`)
 - S352  **`datagen` reads mate before the fifty-move clock** -- `terminal_result()` asks for a legal move, then material, the clock, the repetition, so a mate whose move takes the clock to 100 is the mating side's, as the search plays it; the audit's test registered, a case a terminal kind, one red on the old order and six mutants killed; on one seed 6 of 12000 games change label and nothing else; the recorded corpora can only be bounded: at most 9 of S122's 150000 games, 414 of 6307294 prepared rows, and S126 drops them with the ply cap's 397 (DEC-373); no `src/` change (`2026-12-01_adversarial-F06`)
 - S267  **the reading: the gate passed and the anchor mean read 3043.1 over six anchors, a reading and not the claim** -- the drift point against `1680439` +334.88 +/- 18.89 where the gate needs 232; the 32+0.32 run on the same pair +342.04 +/- 18.69, nElo 498.45 +/- 15.23, 1.055 +/- 0.047 of the 8+0.08 nElo, an estimate; the gauntlet voided twice by `rating.sh` on Stash v21.0's forfeits (9, then 10 of 668), the first read nowhere, the second read over the six other anchors by DEC-370, fixed before its first game: R 3043.08, h 29.78, spread 71.1; DEC-366 (3)'s outcome (a), applied by DEC-372; no `src/` change, no SPRT
 - S349  **`rating.sh` refuses to rate a binary that is not the commit it reports** -- its snapshot is asked for `id name` before any game; a wrong sha, a short or missing stamp, the tune build in a rated run and a `-dirty` that disagrees with the stamp's own test are refused; the played diff is saved when a dirty build plays; the fastchess command line moves in the candidate's name alone (`2026-12-01_adversarial-F02`)
-- S124  **the endgame half scaled toward a draw, and mop-up, closed at its identity on three H0 verdicts (DEC-364)** -- family H0 -13.23 (`7f3acee`), mop-up alone H0 -0.27 (`390a043`), F1's three cells alone H0 -2.69 over two segments under DEC-362; part C (F2 alone) not played, recorded as not measured; the code, the tuner's 19 columns, P1's instrument and the screen's tools stay; mop-up at zero (DEC-365); cells and mop-up free for S126; no `src/` change
 
 ## Open
 
@@ -403,26 +412,25 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 1. S126  **next on the machine (DEC-367, DEC-371)** -- every shipped constant in the evaluation is refitted, 1141 columns, on S122's law-correct corpus guarded by HEAD's own games, K held, the mobility levels held by projection; one `{0, 5}` SPRT, no bisection, the 32+0.32 estimate on H0; the research pass and phase 1 are written
 2. S152  **behind S126 (DEC-372 (3))** -- the rating and the claim, once, on the refit engine: both controls, the anchors as DEC-370 leaves them until the owner rules on Stash v21.0, the claim read as the point estimate at 10+0.2 (DEC-258)
 3. S127  **behind S152 while the network is parked, behind the first shipped net once it is opened, earlier when the machine would idle (DEC-372 (3))** -- the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)
-4. S347  filler, documents -- machine hours as used, and measurement capacity priced for the owner (`2026-12-01_plan_adversarial-F09`)
-5. S344  filler (DEC-171), documents -- every open step file says what the decisions since made of it (`2026-12-01_plan_adversarial-F11`)
-6. S346  **unpaused by S267's close** -- the cost section and "Where chesso stands" re-derived at the reading (`2026-12-01_plan_adversarial-F10`)
-7. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
-8. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
-9. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
-10. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
-11. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
-12. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
-13. S355  filler (DEC-171) -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
-14. S356  filler (DEC-171) -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
-15. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap (found by S352)
-16. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4))
-17. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback; competes with S345's findings
-18. S030  move_t drops the moving piece and becomes 16 bits; competes with S345's findings
-19. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists; kept or retired on S345's answer
-20. S102  **reserve, DEC-372 (1); phase 1 landed 2026-12-01** -- outpost and space terms in the evaluation, one family: the terms are in the tree at zero weight, 24 tuner columns, frozen in S126's fit (DEC-371); the screen and its SPRT return only by a decision; no screen script exists yet
-21. S266  **reserve, DEC-372 (1)** -- a complexity term moves the endgame score toward or away from zero, never past it, by how likely the stronger side is to convert, never flipping its sign
-22. S133  **reserve, DEC-372 (1)** -- the piece-square tables become king-relative
-23. S029  **parked, DEC-054 and DEC-179** — a perspective network evaluation trained on chesso's own self-play
-24. S311  **parked, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`, which reports what breaks it and proves a comment edit left the code identical
-25. S312  **parked, DEC-342** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
-26. S313  **parked, DEC-342** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included
+4. S344  filler (DEC-171), documents -- every open step file says what the decisions since made of it (`2026-12-01_plan_adversarial-F11`)
+5. S346  **unpaused by S267's close** -- the cost section and "Where chesso stands" re-derived at the reading (`2026-12-01_plan_adversarial-F10`)
+6. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
+7. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
+8. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
+9. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
+10. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
+11. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
+12. S355  filler (DEC-171) -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
+13. S356  filler (DEC-171) -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
+14. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap (found by S352)
+15. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4))
+16. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback; competes with S345's findings
+17. S030  move_t drops the moving piece and becomes 16 bits; competes with S345's findings
+18. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists; kept or retired on S345's answer
+19. S102  **reserve, DEC-372 (1); phase 1 landed 2026-12-01** -- outpost and space terms in the evaluation, one family: the terms are in the tree at zero weight, 24 tuner columns, frozen in S126's fit (DEC-371); the screen and its SPRT return only by a decision; no screen script exists yet
+20. S266  **reserve, DEC-372 (1)** -- a complexity term moves the endgame score toward or away from zero, never past it, by how likely the stronger side is to convert, never flipping its sign
+21. S133  **reserve, DEC-372 (1)** -- the piece-square tables become king-relative
+22. S029  **parked, DEC-054 and DEC-179** — a perspective network evaluation trained on chesso's own self-play
+23. S311  **parked, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`, which reports what breaks it and proves a comment edit left the code identical
+24. S312  **parked, DEC-342** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
+25. S313  **parked, DEC-342** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included

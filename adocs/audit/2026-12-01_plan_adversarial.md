@@ -452,7 +452,7 @@ the owner's; pin the manifest by decision before the first reading that counts.
 
 ### 2026-12-01_plan_adversarial-F09 — medium — The cost section assumes 18 machine-hours a day; the ledger shows 3, then 18 dark days; no step owns measurement capacity
 
-Status: planned -- S347
+Status: closed -- S347, 2026-12-01; no audit has re-run it since. Previously: planned -- S347
 
 **Evidence.**
 
