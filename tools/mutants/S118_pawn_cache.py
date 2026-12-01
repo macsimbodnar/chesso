@@ -104,9 +104,11 @@ m("PT03_verifier_is_the_key", E, "eval/pawn table",
   "the entry verified by a stored piece of the key, which is not exact: two "
   "structures under one key share an entry",
   (VERIFIER,
-   "  if (entry->spare != static_cast<uint16_t>(board->pawn_hash >> 48))\n"),
+   "  if (entry->white_space_less != static_cast<int8_t>(board->pawn_hash >> 56) || "
+   "entry->black_space_less != static_cast<int8_t>(board->pawn_hash >> 48))\n"),
   (FILL,
-   FILL + "    entry->spare = static_cast<uint16_t>(board->pawn_hash >> 48);\n"),
+   FILL + "    entry->white_space_less = static_cast<int8_t>(board->pawn_hash >> 56);\n"
+   "    entry->black_space_less = static_cast<int8_t>(board->pawn_hash >> 48);\n"),
   origin="S118")
 
 m("PT04_no_verifier", E, "eval/pawn table",
@@ -139,14 +141,16 @@ m("PT08_outside_terms_stored", E, "eval/pawn table",
   "so a hit reads the pieces of whoever filled it",
   (FILL,
    FILL + "    {\n      score_t stored = entry->score;\n"
-   "      outside_pawn_terms<false>(board, entry, &stored, nullptr, nullptr);\n"
+   "      outside_pawn_terms<false>(board, entry, &stored, nullptr, nullptr,"
+   " nullptr);\n"
    "      entry->score = stored;\n    }\n"),
   ("static inline int cheap_score(const board_t* board, const pawn_entry_t* entry)\n",
    "static inline int cheap_score(const board_t* board, const pawn_entry_t* entry,"
    " bool stored = false)\n"),
-  ("  outside_pawn_terms<false>(board, entry, &pawns, nullptr, nullptr);\n",
+  ("  outside_pawn_terms<false>(board, entry, &pawns, nullptr, nullptr, nullptr);\n",
    "  if (!stored) {\n"
-   "    outside_pawn_terms<false>(board, entry, &pawns, nullptr, nullptr);\n"
+   "    outside_pawn_terms<false>(board, entry, &pawns, nullptr, nullptr,"
+   " nullptr);\n"
    "  }\n"),
   ("    const int cheap = cheap_score(board, pawn_entry_of(board, table));\n\n"
    "    return cheap + expensive_score(board, pawn_shelter_of(board, table));\n",

@@ -37,6 +37,16 @@
 //          S262's pick; changed before the paste's constants were read.
 //          The case's comment then quotes the chosen push's row count and
 //          the two distances.
+//          OPTION B1, 2026-11-11 (S102's phase 1, landed with it by
+//          DEC-361; the S102 step file): the case's finite difference takes
+//          each column at h / s_p, s_p the largest |d score / d p| over the
+//          fixture's rows at the case's parameters, floored at 1, the rule
+//          adocs/data/S102_clamp_options.cpp wrote before it ran. This copy
+//          follows the case, so clause (3) reads the scaled step; h 0.005, the
+//          metric, 2e-7 and every other clause are unchanged. Before it, at
+//          S102's identity on its 132 rows, the rule answered no push: S102's
+//          products put an O(h^2) term of their coefficients' size into the
+//          plain step.
 //
 //   walk   "the fit holds every gauge still and no score sees the hold": the
 //          plain update's walk along the seven gauges, per optimiser, 300
@@ -207,6 +217,28 @@ struct difference_check_t
   size_t checked = 0;
 };
 
+// The case file's step_scale(), option B1 (the header, 2026-11-11): the
+// largest |d score / d p| over the rows at the parameters, each the central
+// difference of the row's score at 2^-10, floored at 1.
+double step_scale(const dataset_t& data, std::vector<double>* params, size_t p)
+{
+  constexpr double slope_step = 1.0 / 1024.0;
+  const tuner_trace::model_t& model = tuner_trace::engine_model();
+  const double saved = (*params)[p];
+  double largest = 0.0;
+
+  for (size_t row = 0; row < data.size(); ++row) {
+    (*params)[p] = saved + slope_step;
+    const double up = tuner_trace::score(model, data, row, params->data());
+    (*params)[p] = saved - slope_step;
+    const double down = tuner_trace::score(model, data, row, params->data());
+    largest = std::max(largest, std::fabs(up - down) / (2.0 * slope_step));
+  }
+
+  (*params)[p] = saved;
+  return std::max(1.0, largest);
+}
+
 difference_check_t check_differences(const dataset_t& data,
                                      std::vector<double> params,
                                      double k,
@@ -219,16 +251,17 @@ difference_check_t check_differences(const dataset_t& data,
   difference_check_t out;
 
   for (size_t p = 0; p < model.param_count; ++p) {
+    const double step = h / step_scale(data, &params, p);
     const double saved = params[p];
-    params[p] = saved + h;
+    params[p] = saved + step;
     const double up = tuner_trace::error_range(
         model, data, params.data(), k, index, 0, index.size(), 1, target);
-    params[p] = saved - h;
+    params[p] = saved - step;
     const double down = tuner_trace::error_range(
         model, data, params.data(), k, index, 0, index.size(), 1, target);
     params[p] = saved;
 
-    const double numeric = (up - down) / (2.0 * h);
+    const double numeric = (up - down) / (2.0 * step);
     const double scale = std::max(std::fabs(numeric), std::fabs(analytic[p]));
     const double error = (scale > 1e-12)
                              ? std::fabs(numeric - analytic[p]) / scale

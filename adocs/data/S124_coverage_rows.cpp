@@ -89,6 +89,18 @@
 //
 // It prints the open needs, each pick with the needs it closes, the checks,
 // and the picks as C++ lines for tests/test_eval_positions.hpp.
+//
+// SCOPED TO ITS OWN BLOCK, 2026-11-11 (S102's phase 1), as S101 scoped
+// adocs/data/S125_coverage_rows.cpp. S102 appended its outposts and space
+// after this family's parameters and terms, and its own block of rows after
+// this one's, picked by adocs/data/S102_coverage_rows.cpp. This program's
+// landed block ran to the list's end and its two checks to PARAM_COUNT and
+// TERM_COUNT, so it read S102's rows as its own and S102's parameters and
+// terms, which S124's rows do not reach, as flat. So the landed block ends at
+// S102's block marker when the header has one, and the checks end at S124's
+// last parameter, ENDGAME_SCALE_END, and its last term, TERM_MOPUP. Its rule,
+// its picks and its block are unchanged, and it reproduces its own block.
+// S102's program checks S102's parameters, terms and block.
 #ifndef CHESSO_SOURCE_DIR
 #error "build with -DCHESSO_SOURCE_DIR=\"<repository root>\", as the header says"
 #endif
@@ -126,6 +138,8 @@ const char* const BLOCK_MARKER = "S124's endgame family, added at S124's";
 // Where this block ends: a later block's marker, adocs/data/S124_gradient_rows.cpp's
 // pair's if it lands (it did not at phase 1), or the list's end.
 const char* const NEXT_MARKER = "DEC-316's pair at S124's landing";
+// Since S102: S102's block, the next one appended.
+const char* const LATER_MARKER = "S102's outposts and space, added at S102's";
 
 game_t game;
 
@@ -461,7 +475,8 @@ TEST_CASE("S124: the fixture rows that move every endgame family parameter")
         marker = true;
         before_marker = fens;
       }
-      if (line.find(NEXT_MARKER) != std::string::npos) {
+      if (line.find(NEXT_MARKER) != std::string::npos ||
+          line.find(LATER_MARKER) != std::string::npos) {
         REQUIRE_MESSAGE(block_end == 0, "the next rows' marker twice");
         block_end = fens;
       }
@@ -647,7 +662,7 @@ TEST_CASE("S124: the fixture rows that move every endgame family parameter")
   }
 
   // Check one: the gradient case's non-vacuity over the extended list, its
-  // span, MOB_MG_BASE to PARAM_COUNT.
+  // span, MOB_MG_BASE to S124's last parameter (to PARAM_COUNT until S102).
   const std::string path =
       (std::filesystem::temp_directory_path() / "chesso_S124_coverage.tsv")
           .string();
@@ -672,7 +687,7 @@ TEST_CASE("S124: the fixture rows that move every endgame family parameter")
   size_t flat = 0;
   double smallest = INFINITY;
   double smallest_family = INFINITY;
-  for (size_t p = MOB_MG_BASE; p < PARAM_COUNT; ++p) {
+  for (size_t p = MOB_MG_BASE; p < tuner_layout::ENDGAME_SCALE_END; ++p) {
     // S122's curve's constant: exactly zero at its seed by construction
     // (tests/test_tuner_gradient.cpp says why), asserted there apart.
     if (p == tuner_layout::KSC_MG_BASE + KSC_CONSTANT ||
@@ -715,9 +730,9 @@ TEST_CASE("S124: the fixture rows that move every endgame family parameter")
       if (e.coef < 0) { negative[e.feature]++; }
     }
   }
-  // Every term but the tables.
+  // Every term but the tables, to S124's last (to TERM_COUNT until S102).
   size_t one_way = 0;
-  for (int t = 0; t < eval_trace::TERM_COUNT; ++t) {
+  for (int t = 0; t <= eval_trace::TERM_MOPUP; ++t) {
     if (t == eval_trace::TERM_PSQT) { continue; }
     for (uint32_t f = table.base[t]; f < table.base[t + 1]; ++f) {
       if (positive[f] == 0 || negative[f] == 0) {

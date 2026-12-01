@@ -95,8 +95,9 @@ using tuner_target::sigmoid;
 //   MATERIAL    board->material, added untapered in evaluate_cheap()
 //   POSITIONAL  board->psqt plus the pawn terms (S123's and S125's families
 //               among them), one taper
-//               and S124's mop-up, and S124's factor scales E1 -- the
-//               material and this site's endgame sum -- inside that taper
+//               and S124's mop-up and S102's outposts and space, and S124's
+//               factor scales E1 -- the material and this site's endgame
+//               sum -- inside that taper
 //   TEMPO       its own taper, added after the side-to-move sign
 //   MOBILITY    its own taper, in evaluate_expensive(); S101's threat family
 //               is summed into its pair, so it shares that one taper
@@ -213,6 +214,13 @@ inline term_layout_t term_layout(term_t term)
     // S124's mop-up, summed into stage one's pair, so the positional taper.
     case eval_trace::TERM_MOPUP:
       return {MOPUP_COUNT, MOP_MG_BASE, MOP_EG_BASE, SITE_POSITIONAL};
+    // S102's outposts and space, summed into the same pair (space's count and
+    // open-files product through the pawn entry's score), so the same taper,
+    // inside E1.
+    case eval_trace::TERM_OUTPOST:
+      return {OUTPOST_COUNT, OUT_MG_BASE, OUT_EG_BASE, SITE_POSITIONAL};
+    case eval_trace::TERM_SPACE:
+      return {SPACE_COUNT, SPC_MG_BASE, SPC_EG_BASE, SITE_POSITIONAL};
     case eval_trace::TERM_COUNT:
       break;
   }

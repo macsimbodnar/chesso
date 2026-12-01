@@ -1,0 +1,515 @@
+# S102 phase 1, 2026-11-11: the readings S102's coverage rows and its new cases move, on the landing (worktree
+# ../chesso-s102p1 on 42f2aa7, the phase 1 diff staged), under S124's screen's load, every run at nice 15.
+
+== adocs/data/S102_coverage_rows.cpp, S102_COVERAGE_DATA = S083's corpus (sha256 2e0e3de9...), the landed block re-checked
+tests/test_eval_positions.hpp: 132 rows, 124 before S102's block (marker found), the block ends at row 132
+landed block: 4 pairs, 0 not eligible
+the list, 124 rows: 10 of 24 needs open
+  open outpost_mg[0]
+  open outpost_mg[2]
+  open outpost_mg[3]
+  open outpost_mg[4]
+  open outpost_mg[6]
+  open outpost_eg[0]
+  open outpost_eg[2]
+  open outpost_eg[3]
+  open outpost_eg[4]
+  open outpost_eg[6]
+all_test_fens(): 28 eligible candidates close an open need
+pick, phase 3, closes 4: outpost_mg[3] outpost_eg[3] outpost_mg[4] outpost_eg[4]
+  3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1
+.tuning/s083/curve/s0/cand_6226944_s1.tsv: 6740 read, 192 candidates kept
+pick, phase 14, closes 2: outpost_mg[6] outpost_eg[6]
+  r6r/1b1kb1p1/p2p1n1p/2p1p3/N3Pp2/1P1P1N2/1BP2PPP/R4RK1 b - - 1 19
+pick, phase 20, closes 2: outpost_mg[0] outpost_eg[0]
+  r2r2k1/1p4pp/4p3/1qbnPp2/p4P2/P4N1P/1PQB2PK/R6R w - - 0 26
+pick, phase 17, closes 2: outpost_mg[2] outpost_eg[2]
+  2q1r1k1/1b4pp/p7/3p1p2/2pQpP2/P2n3P/1P2NPP1/1R3RK1 b - - 4 29
+check gradient: 132 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 2.928e-08, over S102's family 1.789e-07
+check both ways: 2960 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (8 picked rows, 8 landed)
+
+8 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S102 coverage, closes outpost_mg[3] outpost_eg[3] outpost_mg[4] outpost_eg[4]
+    "3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1",
+    "8/8/8/8/2K5/8/2pp4/3kn2R w - - 0 1",
+    // S102 coverage, closes outpost_mg[6] outpost_eg[6]
+    "r6r/1b1kb1p1/p2p1n1p/2p1p3/N3Pp2/1P1P1N2/1BP2PPP/R4RK1 b - - 1 19",
+    "r4rk1/1bp2ppp/1p1p1n2/n3pP2/2P1P3/P2P1N1P/1B1KB1P1/R6R w - - 1 19",
+    // S102 coverage, closes outpost_mg[0] outpost_eg[0]
+    "r2r2k1/1p4pp/4p3/1qbnPp2/p4P2/P4N1P/1PQB2PK/R6R w - - 0 26",
+    "r6r/1pqb2pk/p4n1p/P4p2/1QBNpP2/4P3/1P4PP/R2R2K1 b - - 0 26",
+    // S102 coverage, closes outpost_mg[2] outpost_eg[2]
+    "2q1r1k1/1b4pp/p7/3p1p2/2pQpP2/P2n3P/1P2NPP1/1R3RK1 b - - 4 29",
+    "1r3rk1/1p2npp1/p2N3p/2PqPp2/3P1P2/P7/1B4PP/2Q1R1K1 w - - 4 29",
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 0 skipped
+[doctest] assertions: 6140 | 6140 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+== the earlier blocks' programs on this tree, each from its header, S083's corpus named; S124's scoped to its own block
+-- S121_coverage_rows
+tests/test_eval_positions.hpp: 132 rows, 42 before S121's block (marker found), the block ends at row 80
+landed block: 19 pairs, 0 not eligible
+check gradient: 80 rows, 0 parameters at or under 1e-12, the smallest |gradient| over the mobility span 6.063e-08
+check both ways: 2856 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (38 picked rows, 38 landed)
+[doctest] Status: SUCCESS!
+-- S123_coverage_rows
+tests/test_eval_positions.hpp: 132 rows, 80 before S123's block (marker found), the block ends at row 88
+landed block: 4 pairs, 0 not eligible
+check gradient: 88 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 5.512e-08, over S123's family 1.261e-07
+check both ways: 2872 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (8 picked rows, 8 landed)
+[doctest] Status: SUCCESS!
+-- S125_coverage_rows
+tests/test_eval_positions.hpp: 132 rows, 88 before S125's block (marker found), the block ends at row 92
+landed block: 2 pairs, 0 not eligible
+check gradient: 92 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 5.272e-08, over S125's family 8.158e-08
+check both ways: 2880 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (4 picked rows, 4 landed)
+[doctest] Status: SUCCESS!
+-- S101_coverage_rows
+tests/test_eval_positions.hpp: 132 rows, 92 before S101's block (marker found), the block ends at row 104
+landed block: 6 pairs, 0 not eligible
+check gradient: 104 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 4.664e-08, over S101's family 1.098e-07
+check both ways: 2904 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (12 picked rows, 12 landed)
+[doctest] Status: SUCCESS!
+-- S124_coverage_rows (scoped 2026-11-11)
+tests/test_eval_positions.hpp: 132 rows, 106 before S124's block (marker found), the block ends at row 124
+landed block: 9 pairs, 0 not eligible
+check gradient: 124 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 3.117e-08, over S124's family 1.020e-06
+check both ways: 2944 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (18 picked rows, 18 landed)
+[doctest] Status: SUCCESS!
+-- S101_gradient_rows (DEC-316's pair)
+  with the pair: 8.60564e-07, analytic +9.488194e-05, numeric +9.488202e-05, difference 8.165e-11
+reproduces the landed pair: yes
+[doctest] Status: SUCCESS!
+
+== adocs/data/S102_gradient_reading.cpp -tc='S102*': the gradient case and the factor case over S102's block,
+== the clamp case parameter by parameter (central and Richardson's), and the clamp case under Richardson's by push
+gradient case, 132 rows: parameters 1190 to 1213, 24 checked; worst relative error 3.83531e-07 at 1211 (bound 1e-6); smallest |gradient| 1.78897e-07 at 1193 (floor 1e-12)
+factor case, 5717 rows: parameter 1190 |gradient| 0
+factor case, 5717 rows: parameter 1199 |gradient| 0
+factor case over the block: 2 of 24 at or under 1e-12; worst relative error 7.23043e-07 at 1202
++10: 141 1.72e-07 (|g| 2.07e-08) 998 1.13e-07 (|g| 2.27e-06) 1213 1.12e-07 (|g| 0.000272) 984 1.05e-07 (|g| 9.43e-05) 1163 9.78e-08 (|g| 3.46e-08)
++20: 1025 2.78e-07 (|g| 3.46e-08) 1213 2.51e-07 (|g| 0.000296) 141 1.72e-07 (|g| 2.07e-08) 1210 8.05e-08 (|g| 0.00182) 642 7.51e-08 (|g| 1.05e-07)
++30: 1213 3.91e-07 (|g| 0.000316) 988 1.58e-07 (|g| 9.11e-07) 141 9.61e-08 (|g| 2.07e-08) 828 8.89e-08 (|g| 8.64e-08) 292 8.89e-08 (|g| 8.64e-08)
++40: 1211 1.29e-06 (|g| 7.57e-07) 1213 5.27e-07 (|g| 0.000336) 1212 1.18e-07 (|g| 0.000852) 141 9.61e-08 (|g| 2.07e-08) 1150 9.42e-08 (|g| 5.88e-08)
+  +40 parameter 1211: analytic 7.569347253e-07, central h 0.005 7.56935703e-07 (1.29e-06), h 0.0025 7.569349592e-07 (3.09e-07), Richardson 7.569347112e-07 (1.86e-08)
+  +40 parameter 1213: analytic 0.0003356605668, central h 0.005 0.0003356607438 (5.27e-07), h 0.0025 0.0003356606111 (1.32e-07), Richardson 0.0003356605668 (1.32e-10)
+  +40 parameter 1212: analytic -0.0008518891805, central h 0.005 -0.0008518890797 (1.18e-07), h 0.0025 -0.0008518891553 (2.96e-08), Richardson -0.0008518891805 (3.12e-11)
++50: 1211 7.05e-07 (|g| 1.61e-06) 1213 6.91e-07 (|g| 0.000338) 141 1.72e-07 (|g| 2.07e-08) 1212 1.62e-07 (|g| 0.000896) 641 1.15e-07 (|g| 9.33e-09)
+  +50 parameter 1211: analytic 1.606487005e-06, central h 0.005 1.606488137e-06 (7.05e-07), h 0.0025 1.606487299e-06 (1.83e-07), Richardson 1.606487019e-06 (9.18e-09)
+  +50 parameter 1213: analytic 0.000337729531, central h 0.005 0.0003377297644 (6.91e-07), h 0.0025 0.0003377295894 (1.73e-07), Richardson 0.000337729531 (9.58e-11)
+  +50 parameter 141: analytic 2.067663462e-08, central h 0.005 2.067663818e-08 (1.72e-07), h 0.0025 2.067664928e-08 (7.09e-07), Richardson 2.067665298e-08 (8.88e-07)
++60: 1213 9.33e-07 (|g| 0.000313) 1211 3.18e-07 (|g| 4.11e-06) 59 2.58e-07 (|g| 2.73e-08) 1212 2.04e-07 (|g| 0.000921) 141 9.61e-08 (|g| 2.07e-08)
++70: 1213 1.23e-06 (|g| 0.000283) 1212 2.28e-07 (|g| 0.00092) 1015 1.69e-07 (|g| 2.39e-08) 1211 1.44e-07 (|g| 9.39e-06) 1002 1.05e-07 (|g| 0.000659)
++80: 1213 1.61e-06 (|g| 0.00025) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 1212 2.39e-07 (|g| 0.000914)
++90: 1213 2.07e-06 (|g| 0.000217) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 1212 2.5e-07 (|g| 0.000909)
++100: 1213 2.43e-06 (|g| 0.000199) 413 4.42e-07 (|g| 1.69e-08) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09)
++110: 1213 2.63e-06 (|g| 0.000192) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 1212 2.77e-07 (|g| 0.000898)
++120: 1213 2.59e-06 (|g| 0.000196) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 434 3.03e-07 (|g| 1.48e-08)
++130: 886 2.69e-06 (|g| 8.54e-10) 1213 2.38e-06 (|g| 0.000208) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09)
++140: 1213 2.01e-06 (|g| 0.00023) 1154 1.83e-06 (|g| 3.15e-09) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09)
++150: 1213 1.55e-06 (|g| 0.000265) 1155 3.05e-07 (|g| 2.37e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09)
++160: 1213 1.1e-06 (|g| 0.00031) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 1212 2.61e-07 (|g| 0.000973)
++170: 1055 1.15e-06 (|g| 2.42e-08) 1213 7.11e-07 (|g| 0.000368) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09)
++180: 1213 6.19e-07 (|g| 0.000378) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 1212 2.57e-07 (|g| 0.000991)
++190: 1213 6.43e-07 (|g| 0.000365) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 1212 2.55e-07 (|g| 0.001)
++200: 917 8.64e-07 (|g| 6.37e-09) 1213 6.69e-07 (|g| 0.000351) 413 3.23e-07 (|g| 1.65e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09)
+Richardson +10: worst 7.42e-07 at 1025
+Richardson +20: worst 4.26e-07 at 642
+Richardson +30: worst 7.78e-07 at 1159
+Richardson +40: worst 4.54e-07 at 141
+Richardson +50: worst 8.88e-07 at 141
+Richardson +60: worst 8.26e-07 at 59
+Richardson +70: worst 1.07e-06 at 1015
+Richardson +80: worst 5.92e-07 at 546
+Richardson +90: worst 1.16e-06 at 546
+Richardson +100: worst 1.38e-06 at 546
+Richardson +110: worst 8.88e-07 at 141
+Richardson +120: worst 4.82e-07 at 1058
+Richardson +130: worst 5.98e-06 at 886
+Richardson +140: worst 5.21e-07 at 1154
+Richardson +150: worst 8.88e-07 at 141
+Richardson +160: worst 1.16e-06 at 546
+Richardson +170: worst 1.16e-06 at 546
+Richardson +180: worst 6.07e-07 at 1155
+Richardson +190: worst 8.88e-07 at 141
+Richardson +200: worst 1.55e-06 at 1155
+[doctest] test cases:     3 |     3 passed | 0 failed | 21 skipped
+[doctest] assertions: 11850 | 11850 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+== adocs/data/S083_tuner_preconditions.cpp clamp, on the 132 rows (CLAMP_PUSH +40 carried)
+clamp: 132 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0)
+ push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+  +10      0        0.0      144.4      130.59   1.72e-07         -1         -1  binds on none or all; 
+  +20      0        0.0      141.8      133.25   2.78e-07         -1         -1  binds on none or all; fd past 2e-7; 
+  +30      0        0.0      207.2       67.82   3.91e-07         -1         -1  binds on none or all; fd past 2e-7; 
+  +40      4      280.4      253.3        2.18   1.29e-06          0    0.00835  fd past 2e-7; 
+  +50      6      360.4      225.4       38.29   7.05e-07          0    0.00686  fd past 2e-7; 
+  +60      8      440.4      256.8        0.36   9.33e-07          0    0.00515  a row within 1 cp of the kink; fd past 2e-7; 
+  +70     12      520.4      258.2       13.98   1.23e-06          0     0.0052  fd past 2e-7; 
+  +80     16      600.4      268.1        6.79   1.61e-06          0    0.00392  fd past 2e-7; 
+  +90     24      680.4      269.0        0.79   2.07e-06          0     0.0031  a row within 1 cp of the kink; fd past 2e-7; 
+ +100     26      760.4      263.2       11.76   2.43e-06          0    0.00406  fd past 2e-7; 
+ +110     34      840.4      274.4        0.59   2.63e-06          0    0.00233  a row within 1 cp of the kink; fd past 2e-7; 
+ +120     41      920.4      267.7        7.28   2.59e-06          0    0.00266  fd past 2e-7; 
+ +130     42     1000.4      257.4       12.72   2.69e-06          0    0.00261  fd past 2e-7; 
+ +140     44     1080.4      263.7        2.42   2.01e-06          0    0.00273  fd past 2e-7; 
+ +150     49     1160.4      262.3        0.59   1.55e-06          0    0.00263  a row within 1 cp of the kink; fd past 2e-7; 
+ +160     50     1240.4      264.5        7.27    1.1e-06          0    0.00258  fd past 2e-7; 
+ +170     53     1320.4      268.7        6.33   1.15e-06          0    0.00243  fd past 2e-7; 
+ +180     56     1400.4      269.5        4.18   6.19e-07          0     0.0023  fd past 2e-7; 
+ +190     58     1480.4      274.0        0.95   6.43e-07          0    0.00222  a row within 1 cp of the kink; fd past 2e-7; 
+ +200     64     1560.4      264.8        4.32   8.64e-07          0    0.00201  fd past 2e-7; 
+clamp: no push from +10 to +200 satisfies the rule
+
+== the same program on the 124 rows before S102's block (42f2aa7's tests/test_eval_positions.hpp), S102's parameters in
+clamp: 124 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0)
+ push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+  +10      0        0.0      144.4      130.59   3.08e-07         -1         -1  binds on none or all; fd past 2e-7; 
+  +20      0        0.0      137.2      137.82    6.9e-07         -1         -1  binds on none or all; fd past 2e-7; 
+  +30      0        0.0      207.2       67.82   1.42e-06         -1         -1  binds on none or all; fd past 2e-7; 
+  +40      4      280.4      253.3        2.18    2.8e-06          0    0.00835  fd past 2e-7; 
+  +50      6      360.4      225.4       38.29   4.17e-06          0    0.00686  fd past 2e-7; 
+  +60      8      440.4      256.8        0.36   3.89e-06          0    0.00515  a row within 1 cp of the kink; fd past 2e-7; 
+  +70     12      520.4      258.2       13.98   3.55e-06          0     0.0052  fd past 2e-7; 
+  +80     16      600.4      268.1        6.79   3.23e-06          0    0.00392  fd past 2e-7; 
+  +90     22      680.4      269.0        0.79   2.99e-06          0    0.00331  a row within 1 cp of the kink; fd past 2e-7; 
+ +100     24      760.4      263.2       11.76   3.01e-06          0    0.00438  fd past 2e-7; 
+ +110     32      840.4      274.4        0.59   3.17e-06          0    0.00246  a row within 1 cp of the kink; fd past 2e-7; 
+ +120     39      920.4      267.7        7.28   3.47e-06          0    0.00294  fd past 2e-7; 
+ +130     40     1000.4      257.4       12.72   6.43e-06          0     0.0029  fd past 2e-7; 
+ +140     42     1080.4      263.7        2.42   4.82e-06          0    0.00282  fd past 2e-7; 
+ +150     47     1160.4      262.3        0.59   7.83e-06          0    0.00295  a row within 1 cp of the kink; fd past 2e-7; 
+ +160     48     1240.4      264.5        7.27   0.000191          0    0.00289  fd past 2e-7; 
+ +170     51     1320.4      268.7        6.33   3.84e-06          0    0.00272  fd past 2e-7; 
+ +180     54     1400.4      269.5        4.18   2.69e-06          0    0.00257  fd past 2e-7; 
+ +190     56     1480.4      274.0        0.95   2.89e-06          0    0.00248  a row within 1 cp of the kink; fd past 2e-7; 
+ +200     62     1560.4      264.8        4.32   3.12e-06          0    0.00224  fd past 2e-7; 
+clamp: no push from +10 to +200 satisfies the rule
+
+== adocs/data/S310_adagrad_step.cpp, first run (the case carrying 3), its conclusion
+onset 5; half 2.5; the rule picks 2, the case carries 3
+at 2 on the case's fixture: apart 9.09e-13 at epoch 300, worst 1.48e-12 through 1200; every read of the family at most 1.09e-11, 5.0 decades under the bound; smallest plain walk 0.1133, 11 times its floor; travelled 1370.9; holds at most 6.22e-15
+S310-EXIT 2
+
+== the same, re-run with the case carrying 2, in full
+S310: the case's fixture 136 rows, less DEC-316's pair 134; 1214 parameters; bound 1e-06, QUIET 1e-09
+
+== the shipped constants, the case's fixture, 136 rows: apart by epoch
+  step      25      50     100     150     200     250     300     400     500     600     700     800     900    1000    1100    1200
+     1   3e-12   7e-13   7e-13   6e-13   9e-13   8e-13   1e-12   1e-12   9e-13   9e-13   1e-12   6e-13   1e-12   6e-13   7e-13   5e-13
+     2   5e-13   1e-12   8e-13   1e-12   6e-13   5e-13   9e-13   8e-13   7e-13   7e-13   8e-13   7e-13   9e-13   1e-12   1e-12   9e-13
+     3   2e-12   1e-12   7e-13   1e-12   4e-13   4e-13   4e-13   1e-12   1e-12   2e-12   2e-12   1e-12   2e-12   2e-12   2e-12   2e-12
+     4   4e-12   1e-12   1e-12   9e-13   8e-13   2e-12   6e-13   7e-13   9e-13   1e-12   2e-12   2e-12   2e-12   3e-12   3e-12   3e-12
+     5   2e-12   1e-12   2e-12   1e-12   7e-13   2e-12   2e-12   1e-12   1e-12   1e-12   2e-12   1e-12   9e-13   1e-12   1e-12   1e-12
+     6   2e-07   2e-08   9e-09   5e-09   3e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09
+     7   9e-11   1e-10   5e-11   3e-11   2e-11   1e-11   1e-11   4e-12   4e-12   4e-12   5e-12   4e-12   5e-12   4e-12   5e-12   5e-12
+     8   1e-08   6e-05   9e-04   2e-04   2e-04   2e-04   1e-04   4e-05   3e-05   3e-05   3e-05   3e-05   3e-05   3e-05   3e-05   3e-05
+     9   6e-12   4e-08   2e-03   2e-05   2e-05   8e-06   6e-06   2e-05   1e-05   6e-06   1e-05   1e-05   1e-05   1e-05   1e-05   7e-06
+    10   9e-12   3e-10   1e-01   2e-02   1e+00   1e-01   2e-01   2e-01   6e-02   3e-02   2e-02   7e-02   6e-02   3e-02   5e-02   6e-02
+    12   2e-10   2e-08   4e-01   2e+01   8e+00   5e+00   1e+00   1e+00   9e-01   8e-01   8e-01   8e-01   9e-01   9e-01   9e-01   9e-01
+    15   3e-08   2e-02   2e+02   7e+01   6e+00   5e+00   5e+00   6e+00   2e+02   2e+00   2e+00   2e+00   2e+00   2e+00   2e+00   2e+00
+    20   2e-11   3e-11   7e-11   1e-08   3e+02   4e+01   3e+02   3e+02   2e+02   2e+02   1e+02   3e+02   1e+02   1e+02   7e+01   5e+01
+    30   2e-10   3e-07   9e-08   2e-07   6e-08   5e-08   3e-08   3e-08   4e-08   4e-08   5e-08   6e-08   1e-07   4e-07   2e-02   3e-02
+adam 1   1e-12   8e-13   7e-13   1e-12   9e-13   9e-13   5e-13   1e-12   1e-12   9e-13   1e-12   7e-13   7e-13   2e-12   2e-12   2e-12
+
+== the shipped constants, the fixture less DEC-316's pair, 134 rows: apart by epoch
+  step      25      50     100     150     200     250     300     400     500     600     700     800     900    1000    1100    1200
+     1   6e-13   1e-12   9e-13   1e-12   9e-13   1e-12   2e-12   1e-12   7e-13   7e-13   8e-13   1e-12   1e-12   1e-12   9e-13   1e-12
+     2   1e-12   1e-12   2e-12   1e-12   1e-12   1e-12   5e-13   9e-13   1e-12   9e-13   9e-13   8e-13   1e-12   1e-12   7e-13   7e-13
+     3   6e-13   9e-13   7e-13   7e-13   9e-13   1e-12   1e-12   7e-13   6e-13   6e-13   8e-13   1e-12   2e-12   2e-12   2e-12   2e-12
+     4   2e-12   1e-12   1e-12   8e-13   1e-12   6e-13   9e-13   1e-12   9e-13   1e-12   1e-12   1e-12   8e-13   1e-12   1e-12   9e-13
+     5   5e-12   2e-12   3e-12   8e-13   1e-12   2e-12   2e-12   2e-12   8e-13   2e-12   1e-12   2e-12   3e-12   2e-12   2e-12   2e-12
+     6   4e-10   8e-11   4e-11   2e-11   1e-11   7e-12   3e-12   2e-12   1e-11   5e-12   5e-12   3e-12   2e-12   2e-12   2e-12   2e-12
+     7   2e-12   2e-11   6e-12   2e-12   8e-13   5e-12   9e-13   3e-12   4e-12   3e-12   1e-11   4e-12   3e-12   1e-11   6e-12   3e-12
+     8   1e-06   2e-03   3e-01   3e-01   2e-01   7e-01   1e-01   2e-01   3e-01   4e-01   3e-01   6e-02   1e-01   4e-01   3e-01   2e-01
+     9   4e-10   4e-05   5e+01   8e-01   4e-01   6e-01   3e-01   7e-02   9e-02   2e-01   3e-01   2e-01   4e-01   6e-01   2e-01   2e-01
+    10   6e-09   2e-02   4e+00   1e+00   2e+00   9e-01   4e-01   3e-01   6e-01   3e-01   3e-01   2e-01   5e-01   2e-01   3e-01   4e-01
+    12   5e-08   4e-05   5e+02   1e+02   4e+01   7e+00   2e+00   2e+00   9e-01   6e-01   4e-01   3e-01   2e-01   2e-01   2e-01   2e-01
+    15   4e-10   2e-06   4e-02   3e+00   3e+02   1e+02   2e+02   1e+02   8e+01   6e+01   4e+01   3e+01   3e+01   3e+01   2e+01   2e+01
+    20   2e-11   3e-10   3e+01   4e+02   1e+02   7e+01   3e+02   2e+02   2e+02   1e+02   1e+02   1e+02   9e+01   8e+01   6e+01   6e+01
+    30   5e-08   2e-06   1e-05   2e-05   3e-04   5e-04   9e-01   8e+01   5e+02   1e+02   3e+02   2e+02   8e+01   8e+01   3e+00   1e+00
+adam 1   1e-12   8e-13   9e-13   6e-13   7e-13   9e-13   9e-13   8e-13   1e-12   1e-12   1e-12   1e-12   2e-12   4e-12   1e-12   2e-12
+
+== the family, worst apart at any read through epoch 1200; a, the case's fixture; b, less DEC-316's pair
+  step   a ship    a +-1    a +-3   a +-10   b ship    b +-1    b +-3   b +-10     worst    >Q |   at 300     walk   travel      hold  min walk
+     1  2.7e-12  7.8e-12  7.0e-12  1.6e-11  3.7e-12  7.5e-12  6.2e-12  4.7e-11  4.66e-11     0 | 1.31e-12   0.8049   1314.7  8.88e-15    0.0723
+     2  1.5e-12  4.0e-12  3.3e-12  9.3e-12  1.8e-12  5.1e-12  5.6e-12  1.1e-11  1.09e-11     0 | 9.09e-13   0.1133   1370.9  6.22e-15    0.0074
+     3  2.2e-12  3.3e-12  3.1e-12  2.8e-12  2.0e-12  2.6e-12  2.5e-12  3.1e-12  3.30e-12     0 | 3.69e-13   0.2303   1470.2  4.88e-15    0.0116
+     4  4.1e-12  1.2e-10  1.7e-11  8.4e-11  1.8e-12  4.6e-11  1.3e-11  3.7e-12  1.18e-10     0 | 5.97e-13   0.4988   1535.4  6.00e-15    0.0189
+     5  2.6e-12  2.7e-08  3.8e-10  2.0e-08  5.1e-12  7.1e-08  5.0e-09  7.2e-10  7.11e-08     9 | 1.96e-12   0.5662   1581.1  5.55e-15    0.0083
+     6  2.2e-07  7.2e-08  1.4e-08  2.0e-08  4.5e-10  2.6e-08  3.5e-08  2.9e-08  2.17e-07    31 | 1.09e-09   0.4603   1617.8  8.88e-15    0.0368
+     7  1.2e-10  5.8e-06  1.4e-02  3.4e-04  2.3e-11  1.4e-07  4.2e-06  1.3e-02  1.37e-02    60 | 1.01e-11   0.3942   1646.9  1.24e-14    0.0011
+     8  7.2e-02  3.7e+00  3.8e+01  9.6e-03  6.6e-01  1.7e-01  1.6e+01  4.6e-01  3.80e+01    89 | 1.32e-04   0.3711   1666.7  3.11e-15    0.0048
+     9  2.1e-03  2.6e+02  2.0e+02  1.2e+02  5.2e+01  1.4e+02  1.7e+02  2.6e+02  2.64e+02    95 | 6.08e-06   0.2100   1679.7  4.44e-15    0.0089
+    10  9.9e+00  2.9e+02  1.7e+02  2.0e+02  8.2e+01  2.6e+02  2.6e+02  2.4e+02  2.92e+02    97 | 1.92e-01   0.1050   1699.8  1.18e-14    0.0000
+    12  8.6e+01  5.3e+02  5.9e+02  3.2e+02  5.4e+02  4.9e+02  4.0e+02  3.0e+02  5.94e+02    98 | 1.01e+00   0.1706   1726.8  8.66e-15    0.0007
+    15  3.0e+02  5.5e+02  1.5e+03  7.2e+02  2.6e+02  1.0e+03  1.1e+03  1.2e+03  1.47e+03    98 | 4.73e+00   0.1148   1737.9  7.77e-15    0.0022
+    20  4.5e+02  1.3e+03  8.3e+02  1.5e+03  4.5e+02  2.4e+03  1.1e+03  1.0e+03  2.41e+03    98 | 3.48e+02   0.7539   2037.5  5.11e-15    0.0021
+    30  3.3e-02  8.5e+02  1.3e+03  1.8e+03  5.1e+02  8.8e+02  2.9e+03  1.6e+03  2.94e+03    94 | 3.40e-08   1.0457   3737.1  8.22e-15    0.0152
+first step past QUIET, by member:        6 5 6 5 8 5 5 6
+
+onset 5; half 2.5; the rule picks 2, the case carries 2
+at 2 on the case's fixture: apart 9.09e-13 at epoch 300, worst 1.48e-12 through 1200; every read of the family at most 1.09e-11, 5.0 decades under the bound; smallest plain walk 0.1133, 11 times its floor; travelled 1370.9; holds at most 6.22e-15
+S310-EXIT 0
+
+== adocs/data/S083_tuner_preconditions.cpp walk, at ADAGRAD_HOLD_STEP 2
+walk: 136 gauge-fixture rows, 300 epochs, K 1.0
+  adam at lr 1
+    material/table pawn    plain   -3.5900  held  +2.96e-16  
+    material/table knight  plain   +1.4435  held  +1.64e-15  
+    material/table bishop  plain   -1.0713  held  +2.16e-15  
+    material/table rook    plain   +0.7778  held  +1.13e-14  
+    material/table queen   plain   -1.6349  held  -1.78e-15  
+    psqt_mg[king]          plain   +1.2150  held  +1.11e-15  
+    psqt_eg[king]          plain   +3.0580  held  +9.99e-16  
+    smallest plain walk 0.7778 (material/table rook); runs apart 5.12e-13; plain travelled 1642.0
+  adagrad at lr 2
+    material/table pawn    plain   -4.0730  held  -1.55e-15  
+    material/table knight  plain   +2.4677  held  -4.72e-16  
+    material/table bishop  plain   -1.5775  held  +8.88e-16  
+    material/table rook    plain   -0.1133  held  -7.77e-16  
+    material/table queen   plain   -1.6247  held  -6.22e-15  
+    psqt_mg[king]          plain   +1.1855  held  +1.33e-15  
+    psqt_eg[king]          plain   +2.2396  held  +2.78e-16  
+    smallest plain walk 0.1133 (material/table rook); runs apart 9.09e-13; plain travelled 1370.9
+walk: every plain shift clears the case's floor 0.01
+
+== tools/feature_audit --data S083's corpus --free outposts,space --no-columns, read in place: the identity, support and S102's collinearity lines
+identities: S124's factor columns at F: each cell's the integer E1 (24 - phase) on the rows whose E1 picks it, the 1/F a common factor
+identities: the curve's columns linearised at the weights read, each side at its own x: sign (max(x_W, 0) n_W - max(x_B, 0) n_B) a half times the half's taper weight, integers, the divisor / 2 a common factor; the design's local rank at these weights
+identities: the design the tuner descends, 1214 parameters over 6226944 rows
+identities: method: each row is evaluate()'s trace, each coefficient times its taper weight times 24 (24 for a piece value, the phase and 24 minus it for a tapered pair's halves), which is 24 x d(score)/d(param) with the stage-two clamp left out; X'X summed exactly over every row, modulo 2^64 with every diagonal held under 2^63 in 128 bits; rank by Gauss-Jordan modulo 2^61-1, which cannot exceed the rank over the rationals; each dependency checked exactly as v'X'Xv == 0, the sum over every row of (x.v)^2
+identities: design check: x.params/24 against the trace's smooth score on 200551 rows where the clamp does not bind, worst |difference| 1.59e-12; the curve's columns in it at 1/divisor, its degree 2
+identities: X'X's largest diagonal 2.492e+14, under 2^63 - 1 = 9.223e+18, at ks_curve_mg[5]
+identities: linearisation check: 200543 rows (every 31th; 327 skipped within a centipawn of the clamp or with a side's x at 0), 18592835 columns, each over its scale against the smooth score's central difference at h 0.001: worst |difference| 1.66e-10 in d(score)/d(param), at space_mg[2]
+identities: 32 columns zero on every row: psqt_mg[pawn][a8] psqt_mg[pawn][b8] psqt_mg[pawn][c8] psqt_mg[pawn][d8] psqt_mg[pawn][e8] psqt_mg[pawn][f8] psqt_mg[pawn][g8] psqt_mg[pawn][h8] psqt_mg[pawn][a1] psqt_mg[pawn][b1] psqt_mg[pawn][c1] psqt_mg[pawn][d1] psqt_mg[pawn][e1] psqt_mg[pawn][f1] psqt_mg[pawn][g1] psqt_mg[pawn][h1] psqt_eg[pawn][a8] psqt_eg[pawn][b8] psqt_eg[pawn][c8] psqt_eg[pawn][d8] psqt_eg[pawn][e8] psqt_eg[pawn][f8] psqt_eg[pawn][g8] psqt_eg[pawn][h8] psqt_eg[pawn][a1] psqt_eg[pawn][b1] psqt_eg[pawn][c1] psqt_eg[pawn][d1] psqt_eg[pawn][e1] psqt_eg[pawn][f1] psqt_eg[pawn][g1] psqt_eg[pawn][h1]
+identities: by construction, material[pawn] = the sum of every psqt_mg[pawn] and psqt_eg[pawn] column: holds on every row
+identities: by construction, material[knight] = the sum of every psqt_mg[knight] and psqt_eg[knight] column: holds on every row
+identities: by construction, material[bishop] = the sum of every psqt_mg[bishop] and psqt_eg[bishop] column: holds on every row
+identities: by construction, material[rook] = the sum of every psqt_mg[rook] and psqt_eg[rook] column: holds on every row
+identities: by construction, material[queen] = the sum of every psqt_mg[queen] and psqt_eg[queen] column: holds on every row
+identities: by construction, sum of psqt_mg[king] = 0: holds on every row
+identities: by construction, sum of psqt_eg[king] = 0: holds on every row
+identities: by construction, the sum of every mobility_mg[knight] cell = the sum of every psqt_mg[knight] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[knight] cell = the sum of every psqt_eg[knight] column (S121): holds on every row
+identities: by construction, the sum of every mobility_mg[bishop] cell = the sum of every psqt_mg[bishop] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[bishop] cell = the sum of every psqt_eg[bishop] column (S121): holds on every row
+identities: by construction, the sum of every mobility_mg[rook] cell = the sum of every psqt_mg[rook] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[rook] cell = the sum of every psqt_eg[rook] column (S121): holds on every row
+identities: by construction, the sum of every mobility_mg[queen] cell = the sum of every psqt_mg[queen] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[queen] cell = the sum of every psqt_eg[queen] column (S121): holds on every row
+identities: by construction, 11 mopup_mg[2] - mopup_eg[2] = 0, king, bishop and knight alone always at phase 2 (S124): holds on every row
+identities: rank modulo 2^61-1: 1166 of 1214, nullity 48; 32 zero columns and 16 dependencies by construction account for 48 of it
+identities: the 1166 columns left once each of those drops one: rank 1166, 0 further exact dependencies
+identities: no exact dependency beyond the ones listed above
+identities: upper bound: 48 null vectors hold exactly on every row (32 zero columns, 16 by construction, 0 found); their supports are not disjoint and 48 of them are linearly independent, so the rank over the rationals is at most 1214 - 48 = 1166
+identities: lower bound: the rank modulo 2^61-1 is 1166, and reducing an integer matrix modulo a prime cannot raise its rank, so the rank over the rationals is at least 1166
+identities: rank over the rationals exactly 1166 of 1214, nullity 48, every null direction listed above
+identities: the tuner holds material/table pawn: null on every row
+identities: the tuner holds material/table knight: null on every row
+identities: the tuner holds material/table bishop: null on every row
+identities: the tuner holds material/table rook: null on every row
+identities: the tuner holds material/table queen: null on every row
+identities: the tuner holds psqt_mg[king] sum: null on every row
+identities: the tuner holds psqt_eg[king] sum: null on every row
+identities: mobility level, the sum of every mobility_mg[knight] cell = the sum of every psqt_mg[knight] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mobility level, the sum of every mobility_eg[knight] cell = the sum of every psqt_eg[knight] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mobility level, the sum of every mobility_mg[bishop] cell = the sum of every psqt_mg[bishop] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mobility level, the sum of every mobility_eg[bishop] cell = the sum of every psqt_eg[bishop] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mobility level, the sum of every mobility_mg[rook] cell = the sum of every psqt_mg[rook] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mobility level, the sum of every mobility_eg[rook] cell = the sum of every psqt_eg[rook] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mobility level, the sum of every mobility_mg[queen] cell = the sum of every psqt_mg[queen] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mobility level, the sum of every mobility_eg[queen] cell = the sum of every psqt_eg[queen] column (S121): held by the freeze under --free outposts,space (its table squares are frozen); a fit freeing both must hold or freeze it
+identities: mop-up corner, 11 mopup_mg[2] - mopup_eg[2] = 0, king, bishop and knight alone always at phase 2 (S124): held by the freeze under --free outposts,space
+identities: 32 zero columns, 7 held gauges, 8 frozen mobility levels, 0 curve duplicates (0 held by the freeze, 0 null at the seed only) and 1 frozen mop-up corner pair span 48 of at most 48 null dimensions: every null direction is one Adam never moves, one the tuner holds, a mobility level the run's frozen columns hold, a curve duplicate the freeze or the curve's curvature holds, or the mop-up corner pair the freeze holds
+supported[0]              55.15    26.54    27.14    39.91    54.85    58.91    62.42    66.28
+supported[1]              41.61    25.67    24.76    32.29    40.96    42.68    47.90    48.04
+supported[2]              18.57    16.81    15.95    16.41    19.33    19.32    23.70    17.60
+supported[3]               1.61     2.80     3.78     2.59     2.14     1.57     1.50     0.39
+supported[4]               0.15     0.24     0.57     0.35     0.16     0.08     0.05     0.00
+mobility support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+support mobility_mg[knight][0] rows 336826 games 68171
+support mobility_mg[knight][1] rows 790040 games 114749
+support mobility_mg[knight][2] rows 1421802 games 136439
+support mobility_mg[knight][3] rows 1678918 games 137015
+support mobility_mg[knight][4] rows 1622359 games 136619
+support mobility_mg[knight][5] rows 1542490 games 135890
+support mobility_mg[knight][6] rows 1100367 games 126431
+support mobility_mg[knight][7] rows 493751 games 90106
+support mobility_mg[knight][8] rows 167214 games 42427
+support mobility_mg[bishop][0] rows 942691 games 128857
+support mobility_mg[bishop][1] rows 1020334 games 121671
+support mobility_mg[bishop][2] rows 1565170 games 135100
+support mobility_mg[bishop][3] rows 1535198 games 135617
+support mobility_mg[bishop][4] rows 1554338 games 136311
+support mobility_mg[bishop][5] rows 1300988 games 134055
+support mobility_mg[bishop][6] rows 1031920 games 128613
+support mobility_mg[bishop][7] rows 828405 games 118223
+support mobility_mg[bishop][8] rows 492509 games 95510
+support mobility_mg[bishop][9] rows 373218 games 76583
+support mobility_mg[bishop][10] rows 145040 games 43522
+support mobility_mg[bishop][11] rows 105103 games 31494
+support mobility_mg[bishop][12] rows 15738 games 7049
+support mobility_mg[bishop][13] rows 21084 games 8353
+support mobility_mg[rook][0] rows 865381 games 123591
+support mobility_mg[rook][1] rows 1492666 games 136530
+support mobility_mg[rook][2] rows 1553588 games 136865
+support mobility_mg[rook][3] rows 1361547 games 134250
+support mobility_mg[rook][4] rows 1308631 games 133577
+support mobility_mg[rook][5] rows 1236557 games 133064
+support mobility_mg[rook][6] rows 1158407 games 132128
+support mobility_mg[rook][7] rows 1089562 games 130937
+support mobility_mg[rook][8] rows 934094 games 127316
+support mobility_mg[rook][9] rows 803858 games 121953
+support mobility_mg[rook][10] rows 651043 games 113852
+support mobility_mg[rook][11] rows 510272 games 102388
+support mobility_mg[rook][12] rows 370084 games 86189
+support mobility_mg[rook][13] rows 263787 games 70536
+support mobility_mg[rook][14] rows 232881 games 55301
+support mobility_mg[queen][0] rows 157105 games 59062
+support mobility_mg[queen][1] rows 202802 games 69252
+support mobility_mg[queen][2] rows 311647 games 93301
+support mobility_mg[queen][3] rows 427751 games 108077
+support mobility_mg[queen][4] rows 510406 games 114226
+support mobility_mg[queen][5] rows 583256 games 117521
+support mobility_mg[queen][6] rows 624394 games 118924
+support mobility_mg[queen][7] rows 611020 games 117587
+support mobility_mg[queen][8] rows 571939 games 115232
+support mobility_mg[queen][9] rows 513795 games 111017
+support mobility_mg[queen][10] rows 440018 games 104208
+support mobility_mg[queen][11] rows 367294 games 95891
+support mobility_mg[queen][12] rows 302759 games 86131
+support mobility_mg[queen][13] rows 244364 games 75518
+support mobility_mg[queen][14] rows 195188 games 64692
+support mobility_mg[queen][15] rows 151113 games 53628
+support mobility_mg[queen][16] rows 116415 games 43665
+support mobility_mg[queen][17] rows 86119 games 34148
+support mobility_mg[queen][18] rows 62619 games 26117
+support mobility_mg[queen][19] rows 43586 games 19068
+support mobility_mg[queen][20] rows 29793 games 13803
+support mobility_mg[queen][21] rows 20831 games 9978
+support mobility_mg[queen][22] rows 10412 games 5535
+support mobility_mg[queen][23] rows 6599 games 3714
+support mobility_mg[queen][24] rows 2814 games 1768
+support mobility_mg[queen][25] rows 1813 games 1139
+support mobility_mg[queen][26] rows 359 games 256
+support mobility_mg[queen][27] rows 305 games 220
+support mobility_eg[knight][0] rows 209755 games 48494
+support mobility_eg[knight][1] rows 406937 games 75004
+support mobility_eg[knight][2] rows 836338 games 115230
+support mobility_eg[knight][3] rows 1100937 games 126846
+support mobility_eg[knight][4] rows 1177221 games 130018
+support mobility_eg[knight][5] rows 1160415 games 129235
+support mobility_eg[knight][6] rows 903082 games 117650
+support mobility_eg[knight][7] rows 453819 games 85085
+support mobility_eg[knight][8] rows 163697 games 41521
+support mobility_eg[bishop][0] rows 481735 games 84611
+support mobility_eg[bishop][1] rows 595186 games 95477
+support mobility_eg[bishop][2] rows 1001851 games 123417
+support mobility_eg[bishop][3] rows 1101510 games 128510
+support mobility_eg[bishop][4] rows 1134510 games 130189
+support mobility_eg[bishop][5] rows 1009457 games 127281
+support mobility_eg[bishop][6] rows 850906 games 120832
+support mobility_eg[bishop][7] rows 725784 games 110692
+support mobility_eg[bishop][8] rows 454673 games 90162
+support mobility_eg[bishop][9] rows 357511 games 73662
+support mobility_eg[bishop][10] rows 140310 games 42218
+support mobility_eg[bishop][11] rows 104193 games 31217
+support mobility_eg[bishop][12] rows 15706 games 7035
+support mobility_eg[bishop][13] rows 21083 games 8352
+support mobility_eg[rook][0] rows 417541 games 70733
+support mobility_eg[rook][1] rows 878576 games 114661
+support mobility_eg[rook][2] rows 1002045 games 124320
+support mobility_eg[rook][3] rows 1012085 games 126551
+support mobility_eg[rook][4] rows 1104931 games 129771
+support mobility_eg[rook][5] rows 1109534 games 130622
+support mobility_eg[rook][6] rows 1053574 games 129802
+support mobility_eg[rook][7] rows 1033677 games 129634
+support mobility_eg[rook][8] rows 906113 games 126320
+support mobility_eg[rook][9] rows 789965 games 121179
+support mobility_eg[rook][10] rows 645162 games 113336
+support mobility_eg[rook][11] rows 508210 games 102110
+support mobility_eg[rook][12] rows 369213 games 86029
+support mobility_eg[rook][13] rows 263323 games 70423
+support mobility_eg[rook][14] rows 232871 games 55297
+support mobility_eg[queen][0] rows 36330 games 13774
+support mobility_eg[queen][1] rows 56961 games 22463
+support mobility_eg[queen][2] rows 106517 games 38196
+support mobility_eg[queen][3] rows 175174 games 55495
+support mobility_eg[queen][4] rows 255831 games 72128
+support mobility_eg[queen][5] rows 339032 games 85716
+support mobility_eg[queen][6] rows 411232 games 95199
+support mobility_eg[queen][7] rows 449367 games 99833
+support mobility_eg[queen][8] rows 453191 games 101316
+support mobility_eg[queen][9] rows 430069 games 99910
+support mobility_eg[queen][10] rows 386196 games 95487
+support mobility_eg[queen][11] rows 331270 games 88853
+support mobility_eg[queen][12] rows 278482 games 80473
+support mobility_eg[queen][13] rows 228449 games 71018
+support mobility_eg[queen][14] rows 185378 games 61440
+support mobility_eg[queen][15] rows 145234 games 51341
+support mobility_eg[queen][16] rows 112906 games 42091
+support mobility_eg[queen][17] rows 84241 games 33256
+support mobility_eg[queen][18] rows 61784 games 25658
+support mobility_eg[queen][19] rows 43259 games 18899
+support mobility_eg[queen][20] rows 29686 games 13731
+support mobility_eg[queen][21] rows 20783 games 9950
+support mobility_eg[queen][22] rows 10402 games 5527
+support mobility_eg[queen][23] rows 6597 games 3712
+support mobility_eg[queen][24] rows 2814 games 1768
+support mobility_eg[queen][25] rows 1813 games 1139
+support mobility_eg[queen][26] rows 359 games 256
+support mobility_eg[queen][27] rows 305 games 220
+passer family (S123) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+structure family (S125) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+threat family (S101) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+king safety family (S122) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+mop-up (S124) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+outposts (S102) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+space (S102) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+endgame scale (S124) support: rows whose E1 at the shipped weights picks the cell at a phase below 24, the games they come from, 137978 games in all, and the rows where either candidate is the cell
+king safety curve (S122) support: rows with a non-zero input on either side and a non-zero taper weight for the half, and the games they come from, 137978 games in all
+outpost knight 4   R^2 0.175568  on knight+pawn psqt, 128 columns
+outpost knight 5   R^2 0.229208  on knight+pawn psqt, 128 columns
+outpost knight 6   R^2 0.252393  on knight+pawn psqt, 128 columns
+outpost knight 78  R^2 0.065387  on knight+pawn psqt, 128 columns
+outpost exchange   R^2 0.066648  on knight+pawn psqt, 128 columns
+outpost hole       R^2 0.536839  on knight+pawn psqt, 128 columns
+outpost flank      R^2 0.145872  on knight+pawn psqt, 128 columns
+outpost bishop     R^2 0.167835  on bishop+pawn psqt, 128 columns
+outpost reach      R^2 0.116006  on knight+pawn psqt, 128 columns
+space count        R^2 0.957859  on pawn psqt, 64 columns
+space open         R^2 0.500972  on pawn psqt, 64 columns
+space pieces       R^2 0.763145  on pawn psqt, 64 columns
+support outpost_mg[0] rows 88456 games 15867
+support outpost_mg[1] rows 277487 games 44918
+support outpost_mg[2] rows 75785 games 15636
+support outpost_mg[3] rows 9254 games 2816
+support outpost_mg[4] rows 79712 games 15740
+support outpost_mg[5] rows 849640 games 97424
+support outpost_mg[6] rows 111096 games 18010
+support outpost_mg[7] rows 256343 games 40654
+support outpost_mg[8] rows 847512 games 103878
+support outpost_eg[0] rows 82066 games 14845
+support outpost_eg[1] rows 245284 games 40968
+support outpost_eg[2] rows 72761 games 15058
+support outpost_eg[3] rows 9038 games 2767
+support outpost_eg[4] rows 79712 games 15740
+support outpost_eg[5] rows 799828 games 93768
+support outpost_eg[6] rows 99416 games 16877
+support outpost_eg[7] rows 247509 games 39614
+support outpost_eg[8] rows 709639 games 97009
+support space_mg[0] rows 5378285 games 137971
+support space_mg[1] rows 3569924 games 134102
+support space_mg[2] rows 5596934 games 137971
+support space_eg[0] rows 4416329 games 137130
+support space_eg[1] rows 3400823 games 133496
+support space_eg[2] rows 4621827 games 137163

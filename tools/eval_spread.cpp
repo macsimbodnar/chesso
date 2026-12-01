@@ -32,6 +32,10 @@
 // so evaluate() less evaluate_cheap() is stage two as before and this stays
 // green, and blind to both, whatever their weights. tools/truncation_scan is
 // the factor's identity check.
+//
+// **Nor S102's outposts and space** (DEC-351 (1)): both sit in stage one's
+// positional pair, before its one taper, so this stays green and blind to
+// them whatever their weights. tools/truncation_scan is their identity check.
 #include <algorithm>
 #include <cmath>
 #include <cstdio>

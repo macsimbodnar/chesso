@@ -969,6 +969,14 @@ TEST_CASE_FIXTURE(trace_fixture_t,
             expected);
     }
 
+    // S102's outposts and space the same way, against the engine's per-side
+    // counts, which tests/test_eval_model.cpp holds to the walk: space's
+    // count and its two products each White's less Black's.
+    outpost_space_t outposts;
+    outpost_space_counts(&board, &outposts);
+    cells(eval_trace::TERM_OUTPOST, outposts.outpost, OUTPOST_FEATURE_COUNT);
+    cells(eval_trace::TERM_SPACE, outposts.space, SPACE_FEATURE_COUNT);
+
     CHECK(trace.phase == game_phase(&board));
   }
 }

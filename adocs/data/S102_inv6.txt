@@ -1,0 +1,56 @@
+# S102 phase 1, 2026-11-11: INV-6 on the landing, against 42f2aa7 (the parent, a git-archive Release build in
+# .tuning/s102/ref, g++ 13.3). Node counts and best moves only; tools/search_bench.py prints times beside them and
+# they are not recorded here (none taken under the load, none read).
+
+== chesso bench
+build/       4707943 nodes
+build-tune/  4707943 nodes
+42f2aa7      4707943 nodes
+
+== tools/search_bench.py at depths 9 and 12, the parent's binary then the landing's
+== .tuning/s102/ref/build/src/chesso depth 9
+  midgame              25473 nodes        best c3d5
+  kiwipete            127664 nodes        best e2a6
+  tactical             34197 nodes        best d7c8q
+== build/src/chesso depth 9
+  midgame              25473 nodes        best c3d5
+  kiwipete            127664 nodes        best e2a6
+  tactical             34197 nodes        best d7c8q
+== .tuning/s102/ref/build/src/chesso depth 12
+  midgame              94541 nodes        best c3d5
+  kiwipete            353715 nodes        best e2a6
+  tactical            409231 nodes        best d7c8r
+== build/src/chesso depth 12
+  midgame              94541 nodes        best c3d5
+  kiwipete            353715 nodes        best e2a6
+  tactical            409231 nodes        best d7c8r
+
+== adocs/data/S102_objdiff.py .tuning/s102/ref/build/src/CMakeFiles/chesso_engine.dir/evaluation.cpp.o build/src/CMakeFiles/chesso_engine.dir/evaluation.cpp.o
+  identical     14    14  capture_score(board_t const*, unsigned int)
+  identical    435   435  endgame_family_counts(board_t const*, endgame_family_t*)
+  identical    470   470  evaluate(board_t const*)
+  identical    488   488  evaluate(board_t const*, pawn_table_t*)
+  identical    456   456  evaluate_cheap(board_t const*)
+  identical     50    50  evaluate_expensive_terms(board_t const*, int*, int*, int*)
+  identical    494   494  evaluate_lazy(board_t const*, int, int, bool*)
+  identical    520   520  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*)
+  gone        1126     -  evaluate_pawns(board_t const*, int*, int (*) [5], int (*) [3], int (*) [7], unsigned long*, passer_family_t*, structure_family_t*)
+  identical      6     6  game_phase(board_t const*)
+  identical   1457  1457  int evaluate_mobility_and_king_safety<false>(board_t const*, pawn_shelter_t*, int (*) [9], int*, int*, int*, threat_family_t*, king_danger_t*) [clone .constprop.0]
+  identical   1843  1843  int evaluate_mobility_and_king_safety<true>(board_t const*, pawn_shelter_t*, int (*) [9], int*, int*, int*, threat_family_t*, king_danger_t*) [clone .isra.0]
+  identical     24    24  king_danger_counts(board_t const*, king_danger_t*)
+  identical     23    23  king_safety_features(board_t const*, int (*) [9])
+  new            -    44  outpost_space_counts(board_t const*, outpost_space_t*)
+  differs       23    41  passed_pawn_counts(board_t const*, int (*) [5])
+  differs       23    41  passed_pawn_sets(board_t const*, unsigned long*)
+  differs       23    41  passer_family_counts(board_t const*, passer_family_t*)
+  new            -    21  pawn_entry_collected(unsigned long, unsigned long, pawn_entry_t*)
+  differs       23    41  pawn_structure_counts(board_t const*, int (*) [3])
+  differs       23    44  piece_placement_counts(board_t const*, int (*) [7])
+  identical    102   102  score_move(game_t const*, search_state_t const*, unsigned int, unsigned int, unsigned long, unsigned int)
+  differs       23    40  structure_family_counts(board_t const*, structure_family_t*)
+  identical     24    24  threat_family_counts(board_t const*, threat_family_t*)
+  new            -   896  void outside_pawn_terms<true>(board_t const*, pawn_entry_t const*, int*, int (*) [7], passer_family_t*, outpost_space_t*)
+  identical    403   403  void pawn_pass<false>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*) [clone .constprop.0]
+  new            -   626  void pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)
+every function the search reaches is identical modulo padding

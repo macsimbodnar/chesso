@@ -1939,6 +1939,134 @@ TEST_SUITE("evaluation: king safety family symmetry")
   }
 }
 
+// S102's outposts and space under the same mirror (DEC-351 (8)): each side's
+// holes and outposts, then every count, White's in the original being
+// Black's in the mirror with the ranks mirrored. A count wrong for one colour
+// only -- Black's span or rear fill shifted the wrong way, one side's region
+// mask or area another's -- moves no score at the landing's zeros, and one
+// fitted only on a position that reaches the cell. Each observed red on a
+// planted one-colour defect before it was trusted (the S102 step file,
+// phase 1).
+TEST_SUITE("evaluation: outpost and space symmetry")
+{
+  TEST_CASE_FIXTURE(eval_fixture_t,
+                    "the outpost family's counts mirror exactly")
+  {
+    // Positions whose sets hold a square on each edge file, per set and
+    // colour, and how often each cell is non-zero per colour: the
+    // preconditions that the mirror compares something everywhere.
+    size_t edge[2][2][2] = {};
+    int seen[2][OUTPOST_FEATURE_COUNT] = {};
+    size_t checked = 0;
+
+    for (const std::string& fen : threat_mirror_population()) {
+      const std::string flipped = mirror_fen(fen);
+
+      if (!load_FEN(fen, &game) || !load_FEN(flipped, &mirrored)) { continue; }
+
+      outpost_space_t family;
+      outpost_space_t mirror;
+      outpost_space_counts(&game.board, &family);
+      outpost_space_counts(&mirrored.board, &mirror);
+
+      CAPTURE(fen);
+      REQUIRE(mirror.holes[BLACK] == mirror_ranks(family.holes[WHITE]));
+      REQUIRE(mirror.holes[WHITE] == mirror_ranks(family.holes[BLACK]));
+      REQUIRE(mirror.outposts[BLACK] == mirror_ranks(family.outposts[WHITE]));
+      REQUIRE(mirror.outposts[WHITE] == mirror_ranks(family.outposts[BLACK]));
+
+      for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+        CAPTURE(f);
+        REQUIRE(mirror.outpost[BLACK][f] == family.outpost[WHITE][f]);
+        REQUIRE(mirror.outpost[WHITE][f] == family.outpost[BLACK][f]);
+      }
+
+      for (int colour = 0; colour < 2; ++colour) {
+        const bb_t sets[2] = {family.holes[colour], family.outposts[colour]};
+        for (int s = 0; s < 2; ++s) {
+          if ((sets[s] & file_masks[0]) != 0) { edge[s][colour][0]++; }
+          if ((sets[s] & file_masks[7]) != 0) { edge[s][colour][1]++; }
+        }
+        for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+          seen[colour][f] += (family.outpost[colour][f] != 0);
+        }
+      }
+
+      checked++;
+    }
+
+    REQUIRE(checked > 20000);
+
+    size_t fewest_edge = SIZE_MAX;
+    int fewest = INT32_MAX;
+    for (int colour = 0; colour < 2; ++colour) {
+      CAPTURE(colour);
+      for (int s = 0; s < 2; ++s) {
+        CAPTURE(s);
+        REQUIRE(edge[s][colour][0] > 100);
+        REQUIRE(edge[s][colour][1] > 100);
+        fewest_edge =
+            std::min({fewest_edge, edge[s][colour][0], edge[s][colour][1]});
+      }
+      for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+        CAPTURE(f);
+        REQUIRE(seen[colour][f] > 50);
+        fewest = std::min(fewest, seen[colour][f]);
+      }
+    }
+
+    MESSAGE("outpost family: " << checked
+                               << " positions; the rarest set and edge file "
+                                  "is held on "
+                               << fewest_edge
+                               << ", the rarest cell non-zero on " << fewest);
+  }
+
+  TEST_CASE_FIXTURE(eval_fixture_t, "the space family's counts mirror exactly")
+  {
+    // Each side's count and its two products, and how often each differs
+    // between the two sides: a count that mirrors only because both sides
+    // read the same number compares nothing.
+    int apart[SPACE_FEATURE_COUNT] = {};
+    size_t checked = 0;
+
+    for (const std::string& fen : threat_mirror_population()) {
+      const std::string flipped = mirror_fen(fen);
+
+      if (!load_FEN(fen, &game) || !load_FEN(flipped, &mirrored)) { continue; }
+
+      outpost_space_t family;
+      outpost_space_t mirror;
+      outpost_space_counts(&game.board, &family);
+      outpost_space_counts(&mirrored.board, &mirror);
+
+      CAPTURE(fen);
+      for (int f = 0; f < SPACE_FEATURE_COUNT; ++f) {
+        CAPTURE(f);
+        REQUIRE(mirror.space[BLACK][f] == family.space[WHITE][f]);
+        REQUIRE(mirror.space[WHITE][f] == family.space[BLACK][f]);
+        apart[f] += (family.space[WHITE][f] != family.space[BLACK][f]);
+      }
+
+      checked++;
+    }
+
+    REQUIRE(checked > 20000);
+
+    int fewest = INT32_MAX;
+    for (int f = 0; f < SPACE_FEATURE_COUNT; ++f) {
+      CAPTURE(f);
+      REQUIRE(apart[f] > 50);
+      fewest = std::min(fewest, apart[f]);
+    }
+
+    MESSAGE("space family: " << checked
+                             << " positions; the two sides differ on at "
+                                "least "
+                             << fewest);
+  }
+}
+
 TEST_SUITE("evaluation: packed score")
 {
   TEST_CASE("each half reads back in all four sign quadrants")
@@ -2114,6 +2242,11 @@ TEST_SUITE("evaluation: packed score")
     // packed the wrong way round.
     halves_match("mopup", mopup_score.data(), mopup_mg, mopup_eg,
                  static_cast<int>(mopup_score.size()));
+    // S102's outposts and space, the same at their landing's zeros.
+    halves_match("outpost", outpost_score.data(), outpost_mg, outpost_eg,
+                 static_cast<int>(outpost_score.size()));
+    halves_match("space", space_score.data(), space_mg, space_eg,
+                 static_cast<int>(space_score.size()));
   }
 
   TEST_CASE("taper truncates exactly as the unpacked formula does")
@@ -2736,6 +2869,12 @@ constexpr same_pawns_t same_pawns[] = {
      "k6N/5p2/8/8/8/P7/8/4K3 w - - 0 1"},
     {"a rook hemmed in by its own king", "4k3/8/8/8/8/P7/8/4K2R w - - 0 1",
      "4k3/8/8/8/8/P7/8/5K1R w - - 0 1"},
+    // S102's: an outpost cell and the pieces product read pieces, so they
+    // sit outside the entry; the product's count is the entry's byte.
+    {"a knight on an outpost", "4k3/8/8/8/3P4/8/8/4K1N1 w - - 0 1",
+     "4k3/8/8/4N3/3P4/8/8/4K3 w - - 0 1"},
+    {"one piece more over the same space count",
+     "4k3/8/8/8/3P4/8/8/4K3 w - - 0 1", "4k3/8/8/8/3P4/8/8/N3K3 w - - 0 1"},
 };
 
 bool outside_counts_differ(const board_t* a, const board_t* b)
@@ -2749,13 +2888,22 @@ bool outside_counts_differ(const board_t* a, const board_t* b)
   piece_placement_counts(a, placement_a);
   piece_placement_counts(b, placement_b);
 
+  outpost_space_t outposts_a;
+  outpost_space_t outposts_b;
+  outpost_space_counts(a, &outposts_a);
+  outpost_space_counts(b, &outposts_b);
+
   return std::memcmp(&family_a.free, &family_b.free, sizeof(family_a.free)) ||
          std::memcmp(&family_a.safe, &family_b.safe, sizeof(family_a.safe)) ||
          std::memcmp(&family_a.king_own, &family_b.king_own,
                      sizeof(family_a.king_own)) ||
          std::memcmp(&family_a.king_enemy, &family_b.king_enemy,
                      sizeof(family_a.king_enemy)) ||
-         std::memcmp(placement_a, placement_b, sizeof(placement_a));
+         std::memcmp(placement_a, placement_b, sizeof(placement_a)) ||
+         std::memcmp(outposts_a.outpost, outposts_b.outpost,
+                     sizeof(outposts_a.outpost)) ||
+         std::memcmp(outposts_a.space, outposts_b.space,
+                     sizeof(outposts_a.space));
 }
 
 }  // namespace
@@ -2869,6 +3017,35 @@ TEST_SUITE("evaluation: pawn table")
         make_score(48, 48);
 
     CHECK_NE(evaluate(&game.board, table.get()), pure);
+  }
+
+  // The same for S102's byte, the space count the pieces product decodes
+  // (src/data_structures.hpp): a planted count must move the score wherever
+  // the product weighs, and nothing reads the byte where it does not -- at
+  // the family's identity the product is compiled out (DEC-351 (6)).
+  TEST_CASE_FIXTURE(pawn_table_fixture_t,
+                    "a hit answers the space count from the entry's byte")
+  {
+    REQUIRE(load_FEN("4k3/pppp4/8/8/8/8/4PPPP/R3K3 w - - 0 1", &game));
+
+    outpost_space_t counts;
+    outpost_space_counts(&game.board, &counts);
+    REQUIRE(counts.space[WHITE][SPACE_PIECES] != 0);
+
+    auto table = fresh_pawn_table();
+    const int pure = evaluate(&game.board, table.get());
+
+    REQUIRE(pawn_slot_holds(*table, game));
+
+    pawn_entry_t& entry =
+        table->entries[game.board.pawn_hash & (PAWN_TABLE_ENTRIES - 1)];
+    entry.white_space_less = static_cast<int8_t>(entry.white_space_less - 3);
+
+    if (space_score[SPACE_PIECES] != 0) {
+      CHECK_NE(evaluate(&game.board, table.get()), pure);
+    } else {
+      CHECK_EQ(evaluate(&game.board, table.get()), pure);
+    }
   }
 #endif
 
@@ -2991,6 +3168,80 @@ TEST_SUITE("evaluation: pawn table")
     CHECK_EQ(entry.passers, bb_t{0});
     CHECK_EQ(entry.white_files, 0);
     CHECK_EQ(entry.black_files, 0);
+  }
+
+  // The zero-slot rule (src/data_structures.hpp, DEC-351 (5)) field by field
+  // and byte for byte: the pass's entry for no pawns is all zeros. The entry
+  // is filled with another pattern first, so a field the pass leaves
+  // unwritten shows as that pattern, and every field the entry gains is held
+  // here with no edit.
+  TEST_CASE("a pawnless structure's entry is the zero slot")
+  {
+    pawn_entry_t entry;
+    std::memset(&entry, 0xA5, sizeof(entry));
+    pawn_entry_collected(bb_t{0}, bb_t{0}, &entry);
+
+    CHECK_EQ(entry.white_pawns, bb_t{0});
+    CHECK_EQ(entry.black_pawns, bb_t{0});
+    CHECK_EQ(entry.passers, bb_t{0});
+    CHECK_EQ(entry.score, 0);
+    CHECK_EQ(entry.white_files, 0);
+    CHECK_EQ(entry.black_files, 0);
+    CHECK_EQ(entry.white_space_less, 0);
+    CHECK_EQ(entry.black_space_less, 0);
+
+    const pawn_entry_t zero{};
+    CHECK(std::memcmp(&entry, &zero, sizeof(entry)) == 0);
+  }
+
+  // The rule's reason (DEC-351): every pawnless board reads the zero slot
+  // as a hit, and the pieces product reads its space count from it. Where
+  // the two sides' knights to queens differ in number their products differ,
+  // so a count the slot reads wrongly scores the board wrongly. KRvK, KQvKR
+  // and KQRvKR, each as written and mirrored, through a fresh table: the slot
+  // is read and never filled, and its count is the one the collecting pass
+  // decodes from the entry it writes, which tests/test_eval_model.cpp holds
+  // to the walk. KQvKR has one piece a side, so it holds the count and not
+  // the product.
+  TEST_CASE_FIXTURE(pawn_table_fixture_t,
+                    "a pawnless board with unequal pieces reads its space "
+                    "from the zero slot")
+  {
+    const std::string fens[] = {"4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+                                "4k2r/8/8/8/8/8/8/Q3K3 w - - 0 1",
+                                "4k2r/8/8/8/8/8/8/Q3K2R w - - 0 1"};
+    const pawn_entry_t zero{};
+    int products_differ = 0;
+
+    for (const std::string& written : fens) {
+      for (const std::string& fen : {written, mirror_fen(written)}) {
+        CAPTURE(fen);
+        REQUIRE(load_FEN(fen, &game));
+        REQUIRE_EQ(game.board.pawn_hash, hash_t{0});
+
+        outpost_space_t counts;
+        outpost_space_counts(&game.board, &counts);
+        products_differ += (counts.space[WHITE][SPACE_PIECES] !=
+                            counts.space[BLACK][SPACE_PIECES]);
+
+        auto table = fresh_pawn_table();
+
+        CHECK_EQ(evaluate(&game.board, table.get()), evaluate(&game.board));
+
+        // Read as a hit and left as it was: the zero slot answered.
+        const pawn_entry_t& slot = pawn_slot(*table, game);
+        REQUIRE(std::memcmp(&slot, &zero, sizeof(slot)) == 0);
+
+        for (int colour = 0; colour < 2; ++colour) {
+          CAPTURE(colour);
+          CHECK_EQ(pawn_entry_space(&slot, colour),
+                   counts.space[colour][SPACE_AREA]);
+        }
+      }
+    }
+
+    // The precondition: KRvK and KQRvKR, both ways round.
+    CHECK_EQ(products_differ, 4);
   }
 
   // The shelter slot, DEC-332 (5). Filled by stage two and by nothing else: a

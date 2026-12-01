@@ -761,6 +761,24 @@ using pawn_correction_t = correction_table_t<CORRHIST_PAWN_ENTRIES>;
 // 32 bytes, two to a cache line and none straddling one, which is what
 // the alignment on the table is for.
 //
+// **Every field must read correctly from a zero slot under a pawnless key**
+// (DEC-351 (5)), the rule for this and every later field. The table is zeroed
+// every `go` and verified by the two pawn bitboards alone, so an untouched
+// slot is a hit for every pawnless board, and S118's "a hit is exact" holds
+// only if zeros are the pawnless board's true entry. `white_space_less` and
+// `black_space_less` are S102's space count a side (src/evaluation.hpp, two
+// bytes where `spare` was), stored as SPACE_PAWNLESS less it:
+// with no pawns the count is the area's twelve squares, none on a rear span,
+// so the zero byte reads 12. A plain count would read 0 there, and its
+// product with the pieces would score every pawnless board with unequal
+// pieces wrongly in Release, seen by no trace (DEC-351). Written by the pass
+// wherever its reader is compiled in; at the family's identity nothing reads
+// it and the pass leaves it at the table's zero. Two fields and not an
+// array of two: with the array g++ 13.3 laid evaluate()'s frame out
+// differently at the identity, which INV-6's object-code half refuses.
+// tests/test_evaluation.cpp "a pawnless structure's entry is the zero slot"
+// holds the rule field by field.
+//
 // PAWN_TABLE_BITS: the size in entries is DEC-105 form (a), CPW *Pawn Hash
 // Table*'s "a few K" (https://www.chessprogramming.org/Pawn_Hash_Table), swept
 // by adocs/data/S118_cost.sh. A power of two because the slot is the key's low
@@ -776,10 +794,22 @@ struct pawn_entry_t
   score_t score;
   uint8_t white_files;
   uint8_t black_files;
-  uint16_t spare;
+  int8_t white_space_less;
+  int8_t black_space_less;
 };
 
 static_assert(sizeof(pawn_entry_t) == 32, "two entries to a cache line");
+
+// S102's space count on a board without pawns, a side: the area's twelve
+// squares, every one safe and none on a rear span. The entry stores the count
+// as this less it, so that the zero slot reads it.
+inline constexpr int SPACE_PAWNLESS = 12;
+
+inline int pawn_entry_space(const pawn_entry_t* entry, int colour)
+{
+  return SPACE_PAWNLESS - ((colour == WHITE) ? entry->white_space_less
+                                             : entry->black_space_less);
+}
 
 // Each king's shelter on the structure the same index's entry holds, DEC-332
 // (5): the four features of src/evaluation.cpp `king_shelter_features` read the

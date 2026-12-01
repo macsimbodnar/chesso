@@ -1,0 +1,174 @@
+# S102's phase 1, 2026-11-11: the cost sink adocs/data/S102_phase1_cost.sh applies to a scratch copy of the tree
+# under -DS102_SINK=<mask>, 1 the outposts with reach set-wise, 2 the outposts with reach as a loop over the knights,
+# 4 space; the forced weights are arbitrary non-zero values, not seeds; never committed to src/.
+--- a/src/evaluation.cpp
++++ b/src/evaluation.cpp
+@@ -579,6 +579,31 @@
+ static constexpr bool space_area_live = space_score[SPACE_AREA] != 0;
+ static constexpr bool space_open_live = space_score[SPACE_OPEN] != 0;
+ static constexpr bool space_pieces_live = space_score[SPACE_PIECES] != 0;
++
++// S102 phase 1's cost sink (adocs/data/S102_phase1_cost.sh), never a
++// candidate: S102_SINK is a mask, 1 the outposts with reach set-wise (the
++// landed form), 2 the outposts with reach as a loop over the knights, 4
++// space. The landed functions run with every part on and forced weights --
++// arbitrary non-zero values, not seeds -- and their sums go into an asm
++// barrier while the score stays the landing's, so the search is node for
++// node the shipping one's (DEC-047's form).
++#ifdef S102_SINK
++static constexpr bool sink_outposts = (S102_SINK & 3) != 0;
++static constexpr bool sink_loop = (S102_SINK & 2) != 0;
++static constexpr bool sink_space = (S102_SINK & 4) != 0;
++#else
++static constexpr bool sink_outposts = false;
++static constexpr bool sink_loop = false;
++static constexpr bool sink_space = false;
++#endif
++constexpr int sink_outpost_mg[OUTPOST_FEATURE_COUNT] = {9, 12, 7, 4, 3, 5, 6, 8, 5};
++constexpr int sink_outpost_eg[OUTPOST_FEATURE_COUNT] = {5, 8, 11, 3, 2, 4, 3, 6, 4};
++constexpr int sink_space_mg[SPACE_FEATURE_COUNT] = {2, 1, 1};
++constexpr int sink_space_eg[SPACE_FEATURE_COUNT] = {1, 2, 1};
++constexpr std::array<score_t, OUTPOST_FEATURE_COUNT> sink_outpost_score =
++    pack_scores(sink_outpost_mg, sink_outpost_eg);
++constexpr std::array<score_t, SPACE_FEATURE_COUNT> sink_space_score =
++    pack_scores(sink_space_mg, sink_space_eg);
+ 
+ 
+ // The largest magnitude in one weight array, one half.
+@@ -1740,8 +1765,9 @@
+   // build and when collecting, and stored where its reader is; at the
+   // identity none is, and the field keeps the table's zero.
+   constexpr bool space_on = collect || trace_build || space_area_live ||
+-                            space_open_live || space_pieces_live;
+-  constexpr bool space_stored = collect || trace_build || space_pieces_live;
++                            space_open_live || space_pieces_live || sink_space;
++  constexpr bool space_stored =
++      collect || trace_build || space_pieces_live || sink_space;
+ 
+   if constexpr (space_on) {
+     // Strictly behind an own pawn: the backward fill, one rank further back.
+@@ -1767,6 +1793,12 @@
+     }
+     EVAL_TRACE(TERM_SPACE, SPACE_OPEN, open_product);
+ 
++    if constexpr (sink_space && !collect) {
++      const score_t sink = area * sink_space_score[SPACE_AREA] +
++                           open_product * sink_space_score[SPACE_OPEN];
++      asm volatile("" : : "r"(sink));
++    }
++
+     if constexpr (space_stored) {
+       entry->white_space_less =
+           static_cast<int8_t>(SPACE_PAWNLESS - white_space);
+@@ -1835,17 +1867,20 @@
+ // knight -- in the region for P1 to P3, on the flank for P4, anywhere for P6 --
+ // and P5 an own bishop in the region. With none of what the live parts need on
+ // the board every count is zero and no pawn set is built.
+-template <bool collect>
++template <bool collect, bool sink = false, bool loop = false>
+ static inline void outpost_terms(const board_t* board,
+                                  score_t* sum,
+                                  outpost_space_t* out)
+ {
+-  constexpr bool knight_on = collect || trace_build || outpost_knight_live;
+-  constexpr bool exchange_on = collect || trace_build || outpost_exchange_live;
+-  constexpr bool hole_on = collect || trace_build || outpost_hole_live;
+-  constexpr bool flank_on = collect || trace_build || outpost_flank_live;
+-  constexpr bool bishop_on = collect || trace_build || outpost_bishop_live;
+-  constexpr bool reach_on = collect || trace_build || outpost_reach_live;
++  constexpr bool knight_on =
++      collect || trace_build || outpost_knight_live || sink;
++  constexpr bool exchange_on =
++      collect || trace_build || outpost_exchange_live || sink;
++  constexpr bool hole_on = collect || trace_build || outpost_hole_live || sink;
++  constexpr bool flank_on = collect || trace_build || outpost_flank_live || sink;
++  constexpr bool bishop_on =
++      collect || trace_build || outpost_bishop_live || sink;
++  constexpr bool reach_on = collect || trace_build || outpost_reach_live || sink;
+   constexpr bool region_knights = knight_on || exchange_on || hole_on;
+ 
+   if constexpr (region_knights || flank_on || bishop_on || reach_on) {
+@@ -1915,7 +1950,19 @@
+         count[OUTPOST_BISHOP] = count_bits(bishops[colour] & posts);
+       }
+ 
+-      if constexpr (reach_on) {
++      if constexpr (reach_on && loop) {
++        // The per-knight form: a knight counts when one of its jumps lands
++        // on a target, the same number (src/evaluation.hpp).
++        const bb_t targets = posts & ~board->occupancies[colour];
++        int reach = 0;
++        if (knights[colour] != 0) {
++          const bb_tables_t* tables = game_tables();
++          for (bb_t k = knights[colour]; k != 0; k &= k - 1) {
++            reach += (tables->knight_attacks[get_lsb_index(k)] & targets) != 0;
++          }
++        }
++        count[OUTPOST_REACH] = reach;
++      } else if constexpr (reach_on) {
+         count[OUTPOST_REACH] =
+             count_bits(knights[colour] &
+                        knight_moves(posts & ~board->occupancies[colour]));
+@@ -1927,8 +1974,17 @@
+       }
+     }
+ 
+-    add_outpost_columns(
+-        counts, sum, std::make_integer_sequence<int, OUTPOST_FEATURE_COUNT>{});
++    if constexpr (sink) {
++      score_t sink_sum = 0;
++      for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
++        sink_sum += (counts[WHITE][f] - counts[BLACK][f]) *
++                    sink_outpost_score[static_cast<size_t>(f)];
++      }
++      asm volatile("" : : "r"(sink_sum));
++    } else {
++      add_outpost_columns(
++          counts, sum, std::make_integer_sequence<int, OUTPOST_FEATURE_COUNT>{});
++    }
+ 
+     if constexpr (collect) {
+       for (size_t colour = 0; colour < 2; ++colour) {
+@@ -1947,13 +2003,14 @@
+ // entry. When collecting, every part's per-side value from the same decoded
+ // count, so that the accessor reads the count through the field the search
+ // reads.
+-template <bool collect>
++template <bool collect, bool sink = false>
+ static inline void space_pieces_term(const board_t* board,
+                                      const pawn_entry_t* entry,
+                                      score_t* sum,
+                                      outpost_space_t* out)
+ {
+-  constexpr bool pieces_on = collect || trace_build || space_pieces_live;
++  constexpr bool pieces_on =
++      collect || trace_build || space_pieces_live || sink;
+ 
+   if constexpr (pieces_on) {
+     const bb_t* bitboards = board->bitboards;
+@@ -1972,6 +2029,11 @@
+     }
+     EVAL_TRACE(TERM_SPACE, SPACE_PIECES, difference);
+ 
++    if constexpr (sink) {
++      const score_t sink_product = difference * sink_space_score[SPACE_PIECES];
++      asm volatile("" : : "r"(sink_product));
++    }
++
+     if constexpr (collect) {
+       const int open = 8 - count_bits(static_cast<bb_t>(entry->white_files |
+                                                         entry->black_files));
+@@ -2038,6 +2100,13 @@
+ 
+   outpost_terms<collect>(board, sum, outpost_out);
+   space_pieces_term<collect>(board, entry, sum, outpost_out);
++
++  if constexpr (!collect && sink_outposts) {
++    outpost_terms<false, true, sink_loop>(board, sum, nullptr);
++  }
++  if constexpr (!collect && sink_space) {
++    space_pieces_term<false, true>(board, entry, sum, nullptr);
++  }
+ }
+ 
+ 

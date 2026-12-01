@@ -1,0 +1,532 @@
+# S102 phase 1, 2026-11-11: the readings for the owner's ruling on the red clamp case, tests/test_tuner_gradient.cpp
+# "the clamp's derivative is exact where it binds" -- 1.29173e-6 at 1211, space_eg[0], against its 1e-6 at CLAMP_PUSH +40,
+# and adocs/data/S083_tuner_preconditions.cpp `clamp` answering no push (adocs/data/S102_preconditions.txt). Read on the
+# staged tree in ../chesso-s102p1 (branch s102p1 at 42f2aa7, staged, uncommitted), against its build/'s
+# libchesso_engine_trace.a. Nothing is applied: no test, source or golden moves. The program is
+# adocs/data/S102_clamp_options.cpp (its header has the build line); it includes the test file, so the fixture, labels,
+# K, helpers and check_differences() are the cases' own.
+
+== THE RULES, written 2026-11-11 before the program first ran (the same text heads the program)
+
+COMMON. The clamp case's setting: tests/test_eval_positions.hpp's rows as write_fixture() writes them (labels 1, 0.5, 0
+cycling by row), K 1, the shipped constants with PUSH added to each of the eighteen king safety weights in both halves,
+gradient() and error_range() on one thread. THE SCRIPT'S RULE is S083_tuner_preconditions.cpp `clamp`'s, unchanged but
+for the clause an option names: among the pushes +10 to +200 by 10 at which (1) the clamp binds on some rows and not
+all, (2) every row is more than a centipawn from the kink, (3) the finite-difference worst relative error over all 1214
+parameters is at most 2e-7, and (4) on the bound rows the clamped block's gradient is exactly 0 and the rest's above
+1e-9, the push whose nearest row to the kink is farthest from it, ties to the smaller push. The metric is
+check_differences()'s everywhere: |num - ana| / max(|num|, |ana|), the absolute difference when both are under 1e-12.
+
+TODAY. The central difference at h 0.005 (the clamp case) and 0.01 (the gradient, factor and group cases). Read first,
+as the check that this program reproduces the case: +40 must read 1.29173e-6 at 1211, and the sweep the table in
+adocs/data/S102_preconditions.txt.
+
+OPTION B, the step scaled per column: parameter p's central difference at h_p = h / s_p, h the case's own step, all else
+the case's. D_rp is the derivative of row r's model score (tuner_trace::score(), centipawns, White relative, the case's
+own model) with respect to p at the case's parameters -- for the clamp case at each push, the pushed ones -- taken as the
+central difference of that score at 2^-10. Every term of the model is linear, bilinear (the factor) or quadratic (the
+curve) in one parameter between kinks, so that difference is the derivative. For a linear weight outside the clamp and
+the factor D_rp is its trace coefficient times its taper weight, the coefficient the parameter takes in the row's
+score; on a row the clamp binds the clamped block's D_rp is 0, as the score's is.
+  B1  s_p = max(1, the largest |D_rp| over the rows)
+  B2  s_p = max(1, the root mean square of D_rp over the rows where it is not 0); 1 for a column no row moves.
+Read under each: (a) the clamp sweep with the script's rule, clause (3) under the scaled step at 2e-7: the pick, the
+worst and its parameter at every push, the top five at the pick, and the case at the pick against 1e-6. (b) The file's
+three other finite-difference cases, today and scaled: "gradient() is the derivative of the error it descends" (all
+1214), "the endgame factor's gradient is the derivative, chain rule in" (its reached set over endgame_rows(true)) and "a
+nonlinear group's gradient is the derivative of the error" (its ten, the danger model). With the pairs out, each fixture
+written over the shorter list as write_fixture() would, labels cycling on: the gradient case and the clamp sweep without
+DEC-316's pair at S101's candidate as DEC-354 re-picked it (`1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2` and its mirror; 130
+rows), and without that pair and S135's (rows 41 and 42, a coverage row since DEC-347; 128 rows); the factor case
+without DEC-356's pair (placements() alone, the same drop of the rows whose E1 is zero). The gradient case's
+non-vacuity count (parameters from MOB_MG_BASE at or under 1e-12) is printed beside each, since S135's pair is coverage.
+(c) Plants: the analytic gradient times (1 + e), e 1e-5 then 1e-4, at one parameter at a time -- (i) the smallest
+|analytic| above 1e-12 at that push, (ii) 1213, (iii) the median |analytic| among those above 1e-12 (the lower middle
+one, ties to the smaller index) -- under today's step and each scaled one, at +40 and at each B pick: the planted
+parameter's error and the case's worst with it, red or not at 1e-6 and at 2e-7. (d) The cancellation floor: at each B's
+pick (+40 if it picks none), the ten parameters with the smallest h_p (ties to the smaller index), the relative error at
+h_p, h_p / 2 and h_p / 4.
+
+OPTION C, Richardson's difference, (4 D(h / 2) - D(h)) / 3 at h 0.005, the metric unchanged: the sweep's worst and
+parameter at each push, and the rule with clause (3) under it at 2e-7 and again at 1e-6, each pick.
+
+OPTION E, the rule's limit: today's sweep (central, h 0.005) with clause (3) at 4e-7 and at 1e-6 in place of 2e-7, each
+pick and its kink clearance.
+
+OPTION A, DEC-316's rows for 1211, in adocs/data/S124_gradient_rows.cpp's mode (DEC-316's rule at the clamp case's
+setting; DEC-343, DEC-354 and DEC-356 applied the same rule in their cases): TARGET 1211 (space_eg[0]), PUSH +40 (the
+carried CLAMP_PUSH), MULTIPLE 3. The base is the whole fixture, 132 rows. Candidates: all_test_fens() in its order --
+the fixture's own source, the order S101_gradient_rows.cpp and DEC-354's re-pick used; DEC-356's rule took its own
+case's source, placements(80), in order -- a position the base holds either way round skipped, and one already tried.
+Eligible as S124_gradient_rows.cpp has it: the position and its mirror (canonical_castling(mirror_fen())) each load and
+trace, phase 1 to 23, each more than a centipawn from the kink at the push, each more than a centipawn inside the clamp
+at the shipped constants, each within 800 cp of level there (evaluate(), White relative), each loading with either side
+to move. The pick: the first eligible pair, appended after the base with the labels continuing, whose |dE/d TARGET| at
+the push is at least MULTIPLE times the base's. None in all_test_fens(): said so, and then -- not a precedent rule, read
+only then -- S083's corpus (S102_CLAMP_OPTIONS_CORPUS, sha256 2e0e3de9..., the second source of S121's coverage rule) in
+file order, its first 1000000 rows at most, the same test. Then read: the clamp case at +40 with the pair, the script's
+sweep with the pair under today's step and its pick, 1211's and 1213's relative errors at each push, and the gradient
+case's worst with the pair. Each picked position is checked VALID by python-chess outside this program.
+
+OPTION A2, rows for 1213 as well: after A's pair, the same rule with TARGET 1213 (space_eg[2]) and MULTIPLE 3, A's pair
+in the base, the candidates continuing in order after A's pick; then the same readings with both pairs. Read only if A
+found a pair.
+
+== THE RUN, 2026-11-11
+Built by hand (the header's line, the test target's flags: -O3 -DNDEBUG -march=native) against build/src/libchesso_engine_trace.a
+(built 19:26:34, after the last source change at 19:26:00), at nice 15, the corpus read in place. The first run had no
+name legend under the sweep tables; the legend (print only, marked in the source) was added after it and the program
+clang-formatted, then run again: every line but the legend equals the first run's (diff). That second run, verbatim:
+
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+== 1. the clamp case's sweep on the 132 rows, +10 to +200 by 10
+reproduction: check_differences() at +40, h 0.005: 1.29173e-06 at 1211 (the case's MESSAGE read 1.29173e-06 at 1211)
+columns: worst relative error and its parameter; 1211 and 1213 each method's own error
+ push bound bound at   next    kink  today h.005           B1                    B2                    Richardson            1211 today/B1/B2            1213 today/B1/B2            clauses 1,2,4
+  +10     0      0.0  144.4  130.59   1.72e-07 at 141       9.08e-07 at 1025      1.72e-07 at 141       7.42e-07 at 1025     4.71e-08 2.23e-09 1.96e-09  1.12e-07 5.59e-09 2.28e-10  none/all
+  +20     0      0.0  141.8  133.25   2.78e-07 at 1025      1.72e-07 at 141       2.78e-07 at 1025      4.26e-07 at 642      4.84e-08 3.47e-09 8.53e-10  2.51e-07 6.89e-10 2.24e-09  none/all
+  +30     0      0.0  207.2   67.82   3.91e-07 at 1213      9.61e-08 at 141       9.61e-08 at 141       7.78e-07 at 1159      8.4e-08 9.22e-09 1.97e-09  3.91e-07 2.48e-09 2.97e-09  none/all
+  +40     4    280.4  253.3    2.18   1.29e-06 at 1211      1.24e-07 at 1211      9.61e-08 at 141       4.54e-07 at 141      1.29e-06 1.24e-07 7.29e-08  5.27e-07 1.44e-09 2.73e-09 
+  +50     6    360.4  225.4   38.29   7.05e-07 at 1211      1.72e-07 at 141       1.72e-07 at 141       8.88e-07 at 141      7.05e-07 3.11e-08 3.82e-08  6.91e-07  2.4e-09 3.98e-09 
+  +60     8    440.4  256.8    0.36   9.33e-07 at 1213      2.58e-07 at 59        2.58e-07 at 59        8.26e-07 at 59       3.18e-07 3.48e-08 2.24e-08  9.33e-07 1.44e-09 5.15e-09  kink<=1
+  +70    12    520.4  258.2   13.98   1.23e-06 at 1213      1.69e-07 at 1015      1.69e-07 at 1015      1.07e-06 at 1015     1.44e-07 1.19e-08 1.12e-08  1.23e-06 1.24e-09 8.05e-09 
+  +80    16    600.4  268.1    6.79   1.61e-06 at 1213      2.84e-07 at 546       2.84e-07 at 546       5.92e-07 at 546      9.91e-08 6.76e-09 5.75e-09  1.61e-06 1.34e-09 9.39e-09 
+  +90    24    680.4  269.0    0.79   2.07e-06 at 1213      2.84e-07 at 546       2.84e-07 at 546       1.16e-06 at 546      8.57e-08 5.26e-09  6.8e-09  2.07e-06 4.63e-09 1.24e-08  kink<=1
+ +100    26    760.4  263.2   11.76   2.43e-06 at 1213      4.42e-07 at 413       4.42e-07 at 413       1.38e-06 at 546       6.8e-08 1.65e-08 2.66e-09  2.43e-06 1.71e-09 1.54e-08 
+ +110    34    840.4  274.4    0.59   2.63e-06 at 1213      2.84e-07 at 546       2.84e-07 at 546       8.88e-07 at 141      7.49e-08 2.35e-09 7.32e-09  2.63e-06 3.93e-09 1.61e-08  kink<=1
+ +120    41    920.4  267.7    7.28   2.59e-06 at 1213      3.73e-07 at 546       3.73e-07 at 546       4.82e-07 at 1058     2.13e-07 3.58e-08 1.26e-08  2.59e-06 1.04e-08 1.69e-08 
+ +130    42   1000.4  257.4   12.72   2.69e-06 at 886       2.69e-06 at 886       2.69e-06 at 886       5.98e-06 at 886      2.74e-07 3.28e-09 1.35e-08  2.38e-06 4.41e-09 1.56e-08 
+ +140    44   1080.4  263.7    2.42   2.01e-06 at 1213      1.83e-06 at 1154      1.83e-06 at 1154      5.21e-07 at 1154     8.36e-08 2.33e-09 4.56e-09  2.01e-06 9.61e-09  1.3e-08 
+ +150    49   1160.4  262.3    0.59   1.55e-06 at 1213      3.05e-07 at 1155      3.05e-07 at 1155      8.88e-07 at 141      5.34e-08 2.35e-09  3.4e-09  1.55e-06 5.46e-09 9.94e-09  kink<=1
+ +160    50   1240.4  264.5    7.27    1.1e-06 at 1213      2.84e-07 at 546       2.84e-07 at 546       1.16e-06 at 546      4.08e-08 6.79e-12 3.34e-09   1.1e-06 3.32e-09 7.32e-09 
+ +170    53   1320.4  268.7    6.33   1.15e-06 at 1055      9.18e-07 at 1055      4.91e-07 at 1055      1.16e-06 at 546      3.39e-08 5.52e-10 2.61e-09  7.11e-07 1.24e-09 4.38e-09 
+ +180    56   1400.4  269.5    4.18   6.19e-07 at 1213      3.73e-07 at 546       3.73e-07 at 546       6.07e-07 at 1155      3.1e-08 1.19e-09 2.31e-09  6.19e-07 1.88e-09 3.32e-09 
+ +190    58   1480.4  274.0    0.95   6.43e-07 at 1213      2.84e-07 at 546       2.84e-07 at 546       8.88e-07 at 141      2.93e-08 4.31e-10 1.99e-09  6.43e-07 3.04e-09 3.85e-09  kink<=1
+ +200    64   1560.4  264.8    4.32   8.64e-07 at 917       8.64e-07 at 917       8.64e-07 at 917       1.55e-06 at 1155     2.79e-08 9.52e-10 1.77e-09  6.69e-07 3.32e-09 3.46e-09 
+  the worsts named, at the push each method read it worst:
+     +10 today/B2                   141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  1.72e-07 B1  1.72e-07 B2  1.72e-07
+     +10 B1/Richardson             1025 isolated_file_eg[3]      |g| 2.131e-08  s1   1.667 s2   1.000; rel today  4.73e-08 B1  9.08e-07 B2  4.73e-08
+     +20 today/B2                  1025 isolated_file_eg[3]      |g| 3.460e-08  s1   1.667 s2   1.000; rel today  2.78e-07 B1   1.5e-07 B2  2.78e-07
+     +20 B1                         141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  1.72e-07 B1  1.72e-07 B2  1.72e-07
+     +20 Richardson                 642 psqt_eg[253]             |g| 1.053e-07  s1   1.000 s2   1.000; rel today  7.51e-08 B1  7.51e-08 B2  7.51e-08
+     +30 today                     1213 space_eg[2]              |g| 3.158e-04  s1  64.000 s2  12.465; rel today  3.91e-07 B1  2.48e-09 B2  2.97e-09
+     +30 B1/B2                      141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  9.61e-08 B1  9.61e-08 B2  9.61e-08
+     +30 Richardson                1159 ks_curve_eg[0]           |g| 1.199e-07  s1   1.000 s2   1.000; rel today  2.46e-08 B1  2.46e-08 B2  2.46e-08
+     +40 today/B1                  1211 space_eg[0]              |g| 7.569e-07  s1  13.000 s2   3.591; rel today  1.29e-06 B1  1.24e-07 B2  7.29e-08
+     +40 B2/Richardson              141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  9.61e-08 B1  9.61e-08 B2  9.61e-08
+     +50 today                     1211 space_eg[0]              |g| 1.606e-06  s1  13.000 s2   3.591; rel today  7.05e-07 B1  3.11e-08 B2  3.82e-08
+     +50 B1/B2/Richardson           141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  1.72e-07 B1  1.72e-07 B2  1.72e-07
+     +60 today                     1213 space_eg[2]              |g| 3.125e-04  s1  64.000 s2  12.465; rel today  9.33e-07 B1  1.44e-09 B2  5.15e-09
+     +60 B1/B2/Richardson            59 psqt_mg[54]              |g| 2.730e-08  s1   1.000 s2   1.000; rel today  2.58e-07 B1  2.58e-07 B2  2.58e-07
+     +70 today                     1213 space_eg[2]              |g| 2.829e-04  s1  64.000 s2  12.465; rel today  1.23e-06 B1  1.24e-09 B2  8.05e-09
+     +70 B1/B2/Richardson          1015 isolated_file_mg[0]      |g| 2.393e-08  s1   1.000 s2   1.000; rel today  1.69e-07 B1  1.69e-07 B2  1.69e-07
+     +80 today                     1213 space_eg[2]              |g| 2.496e-04  s1  64.000 s2  12.465; rel today  1.61e-06 B1  1.34e-09 B2  9.39e-09
+     +80 B1/B2/Richardson           546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  2.84e-07 B1  2.84e-07 B2  2.84e-07
+     +90 today                     1213 space_eg[2]              |g| 2.165e-04  s1  64.000 s2  12.465; rel today  2.07e-06 B1  4.63e-09 B2  1.24e-08
+     +90 B1/B2/Richardson           546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  2.84e-07 B1  2.84e-07 B2  2.84e-07
+    +100 today                     1213 space_eg[2]              |g| 1.985e-04  s1  64.000 s2  12.465; rel today  2.43e-06 B1  1.71e-09 B2  1.54e-08
+    +100 B1/B2                      413 psqt_eg[24]              |g| 1.694e-08  s1   1.000 s2   1.000; rel today  4.42e-07 B1  4.42e-07 B2  4.42e-07
+    +100 Richardson                 546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  3.73e-07 B1  3.73e-07 B2  3.73e-07
+    +110 today                     1213 space_eg[2]              |g| 1.916e-04  s1  64.000 s2  12.465; rel today  2.63e-06 B1  3.93e-09 B2  1.61e-08
+    +110 B1/B2                      546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  2.84e-07 B1  2.84e-07 B2  2.84e-07
+    +110 Richardson                 141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  1.72e-07 B1  1.72e-07 B2  1.72e-07
+    +120 today                     1213 space_eg[2]              |g| 1.960e-04  s1  64.000 s2  12.465; rel today  2.59e-06 B1  1.04e-08 B2  1.69e-08
+    +120 B1/B2                      546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  3.73e-07 B1  3.73e-07 B2  3.73e-07
+    +120 Richardson                1058 phalanx_eg[3]            |g| 1.689e-08  s1   1.000 s2   1.000; rel today  4.42e-08 B1  4.42e-08 B2  4.42e-08
+    +130 today/B1/B2/Richardson     886 mobility_eg[47]          |g| 8.537e-10  s1   1.000 s2   1.000; rel today  2.69e-06 B1  2.69e-06 B2  2.69e-06
+    +140 today                     1213 space_eg[2]              |g| 2.299e-04  s1  64.000 s2  12.465; rel today  2.01e-06 B1  9.61e-09 B2   1.3e-08
+    +140 B1/B2/Richardson          1154 ks_curve_mg[7]           |g| 3.149e-09  s1   1.000 s2   1.000; rel today  1.83e-06 B1  1.83e-06 B2  1.83e-06
+    +150 today                     1213 space_eg[2]              |g| 2.648e-04  s1  64.000 s2  12.465; rel today  1.55e-06 B1  5.46e-09 B2  9.94e-09
+    +150 B1/B2                     1155 ks_curve_mg[8]           |g| 2.371e-08  s1   1.000 s2   1.000; rel today  3.05e-07 B1  3.05e-07 B2  3.05e-07
+    +150 Richardson                 141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  1.72e-07 B1  1.72e-07 B2  1.72e-07
+    +160 today                     1213 space_eg[2]              |g| 3.104e-04  s1  64.000 s2  12.465; rel today   1.1e-06 B1  3.32e-09 B2  7.32e-09
+    +160 B1/B2/Richardson           546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  2.84e-07 B1  2.84e-07 B2  2.84e-07
+    +170 today/B1/B2               1055 phalanx_eg[0]            |g| 2.420e-08  s1   4.000 s2   1.190; rel today  1.15e-06 B1  9.18e-07 B2  4.91e-07
+    +170 Richardson                 546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  2.84e-07 B1  2.84e-07 B2  2.84e-07
+    +180 today                     1213 space_eg[2]              |g| 3.785e-04  s1  64.000 s2  12.465; rel today  6.19e-07 B1  1.88e-09 B2  3.32e-09
+    +180 B1/B2                      546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  3.73e-07 B1  3.73e-07 B2  3.73e-07
+    +180 Richardson                1155 ks_curve_mg[8]           |g| 1.393e-08  s1   1.000 s2   1.000; rel today   7.5e-08 B1   7.5e-08 B2   7.5e-08
+    +190 today                     1213 space_eg[2]              |g| 3.645e-04  s1  64.000 s2  12.465; rel today  6.43e-07 B1  3.04e-09 B2  3.85e-09
+    +190 B1/B2                      546 psqt_eg[157]             |g| 8.444e-09  s1   1.000 s2   1.000; rel today  2.84e-07 B1  2.84e-07 B2  2.84e-07
+    +190 Richardson                 141 psqt_mg[136]             |g| 2.068e-08  s1   1.000 s2   1.000; rel today  1.72e-07 B1  1.72e-07 B2  1.72e-07
+    +200 today/B1/B2                917 king_safety_eg[3]        |g| 6.369e-09  s1   1.000 s2   1.000; rel today  8.64e-07 B1  8.64e-07 B2  8.64e-07
+    +200 Richardson                1155 ks_curve_mg[8]           |g| 5.859e-09  s1   1.000 s2   1.000; rel today  2.83e-07 B1  2.83e-07 B2  2.83e-07
+this program's today at +40: 1.29173e-06 at 1211
+
+== picks: the script's rule, its clause (3) as each option reads it
+  today (central h 0.005)                      limit 2e-07: no push from +10 to +200 meets the rule
+  E: today's step, the limit raised            limit 4e-07: no push from +10 to +200 meets the rule
+  E: today's step, the limit raised            limit 1e-06: picks +50, every row 38.29 from the kink; the case there 7.04871e-07 at 1211 space_eg[0], x1.42 under 1e-6
+  C: Richardson at h 0.005                     limit 2e-07: no push from +10 to +200 meets the rule
+  C: Richardson at h 0.005                     limit 1e-06: picks +50, every row 38.29 from the kink; the case there 8.8828e-07 at 141 psqt_mg[136], x1.13 under 1e-6
+  B1: h / max |D|                              limit 2e-07: picks +50, every row 38.29 from the kink; the case there 1.72353e-07 at 141 psqt_mg[136], x5.80 under 1e-6
+  B2: h / rms D                                limit 2e-07: picks +50, every row 38.29 from the kink; the case there 1.72353e-07 at 141 psqt_mg[136], x5.80 under 1e-6
+
+== B: the five worst at each B's pick (+40 where it picks none)
+  B1   +50 top 1:   141 psqt_mg[136]           rel  1.72e-07  |g| 2.068e-08  s    1.000  h_p 5.000e-03
+  B1   +50 top 2:   641 psqt_eg[252]           rel  1.15e-07  |g| 9.328e-09  s    1.000  h_p 5.000e-03
+  B1   +50 top 3:   525 psqt_eg[136]           rel   8.2e-08  |g| 7.857e-08  s    1.000  h_p 5.000e-03
+  B1   +50 top 4:   913 king_safety_mg[8]      rel  7.81e-08  |g| 1.889e-07  s    1.500  h_p 3.333e-03
+  B1   +50 top 5:  1156 ks_curve_mg[9]         rel  5.05e-08  |g| 2.043e-07  s    1.046  h_p 4.781e-03
+  B2   +50 top 1:   141 psqt_mg[136]           rel  1.72e-07  |g| 2.068e-08  s    1.000  h_p 5.000e-03
+  B2   +50 top 2:   641 psqt_eg[252]           rel  1.15e-07  |g| 9.328e-09  s    1.000  h_p 5.000e-03
+  B2   +50 top 3:   525 psqt_eg[136]           rel   8.2e-08  |g| 7.857e-08  s    1.000  h_p 5.000e-03
+  B2   +50 top 4:   878 mobility_eg[39]        rel  4.51e-08  |g| 1.570e-07  s    1.000  h_p 5.000e-03
+  B2   +50 top 5:  1211 space_eg[0]            rel  3.82e-08  |g| 1.606e-06  s    3.591  h_p 1.393e-03
+  and at +40:
+  B1   +40 top 1:  1211 space_eg[0]            rel  1.24e-07  |g| 7.569e-07  s   13.000  h_p 3.846e-04
+  B1   +40 top 2:   141 psqt_mg[136]           rel  9.61e-08  |g| 2.068e-08  s    1.000  h_p 5.000e-03
+  B1   +40 top 3:  1150 ks_curve_mg[3]         rel  9.42e-08  |g| 5.880e-08  s    1.000  h_p 5.000e-03
+  B1   +40 top 4:   828 mobility_mg[55]        rel   5.6e-08  |g| 1.147e-07  s    1.000  h_p 5.000e-03
+  B1   +40 top 5:   292 psqt_mg[287]           rel   5.6e-08  |g| 1.147e-07  s    1.000  h_p 5.000e-03
+  B2   +40 top 1:   141 psqt_mg[136]           rel  9.61e-08  |g| 2.068e-08  s    1.000  h_p 5.000e-03
+  B2   +40 top 2:  1150 ks_curve_mg[3]         rel  9.42e-08  |g| 5.880e-08  s    1.000  h_p 5.000e-03
+  B2   +40 top 3:  1211 space_eg[0]            rel  7.29e-08  |g| 7.569e-07  s    3.591  h_p 1.393e-03
+  B2   +40 top 4:   828 mobility_mg[55]        rel   5.6e-08  |g| 1.147e-07  s    1.000  h_p 5.000e-03
+  B2   +40 top 5:   292 psqt_mg[287]           rel   5.6e-08  |g| 1.147e-07  s    1.000  h_p 5.000e-03
+
+== B (c): plants, the analytic gradient times (1 + e) at one parameter
+  today   +40  (i) smallest |g|    141 psqt_mg[136]           |g| 2.068e-08  e 1e-05: unplanted  9.61e-08, planted  1.01e-05; case worst  1.01e-05 -> RED   at 1e-6, RED   at 2e-7
+  today   +40  (i) smallest |g|    141 psqt_mg[136]           |g| 2.068e-08  e 1e-04: unplanted  9.61e-08, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  today   +40  (ii) 1213          1213 space_eg[2]            |g| 3.357e-04  e 1e-05: unplanted  5.27e-07, planted  9.47e-06; case worst  9.47e-06 -> RED   at 1e-6, RED   at 2e-7
+  today   +40  (ii) 1213          1213 space_eg[2]            |g| 3.357e-04  e 1e-04: unplanted  5.27e-07, planted  9.95e-05; case worst  9.95e-05 -> RED   at 1e-6, RED   at 2e-7
+  today   +40  (iii) median |g|   1069 supported_eg[3]        |g| 7.321e-06  e 1e-05: unplanted   8.9e-10, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  today   +40  (iii) median |g|   1069 supported_eg[3]        |g| 7.321e-06  e 1e-04: unplanted   8.9e-10, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B1      +40  (i) smallest |g|    141 psqt_mg[136]           |g| 2.068e-08  e 1e-05: unplanted  9.61e-08, planted  1.01e-05; case worst  1.01e-05 -> RED   at 1e-6, RED   at 2e-7
+  B1      +40  (i) smallest |g|    141 psqt_mg[136]           |g| 2.068e-08  e 1e-04: unplanted  9.61e-08, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B1      +40  (ii) 1213          1213 space_eg[2]            |g| 3.357e-04  e 1e-05: unplanted  1.44e-09, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B1      +40  (ii) 1213          1213 space_eg[2]            |g| 3.357e-04  e 1e-04: unplanted  1.44e-09, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B1      +40  (iii) median |g|   1069 supported_eg[3]        |g| 7.321e-06  e 1e-05: unplanted   8.9e-10, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B1      +40  (iii) median |g|   1069 supported_eg[3]        |g| 7.321e-06  e 1e-04: unplanted   8.9e-10, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B2      +40  (i) smallest |g|    141 psqt_mg[136]           |g| 2.068e-08  e 1e-05: unplanted  9.61e-08, planted  1.01e-05; case worst  1.01e-05 -> RED   at 1e-6, RED   at 2e-7
+  B2      +40  (i) smallest |g|    141 psqt_mg[136]           |g| 2.068e-08  e 1e-04: unplanted  9.61e-08, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B2      +40  (ii) 1213          1213 space_eg[2]            |g| 3.357e-04  e 1e-05: unplanted  2.73e-09, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B2      +40  (ii) 1213          1213 space_eg[2]            |g| 3.357e-04  e 1e-04: unplanted  2.73e-09, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B2      +40  (iii) median |g|   1069 supported_eg[3]        |g| 7.321e-06  e 1e-05: unplanted   8.9e-10, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B2      +40  (iii) median |g|   1069 supported_eg[3]        |g| 7.321e-06  e 1e-04: unplanted   8.9e-10, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  today   +50  (i) smallest |g|    641 psqt_eg[252]           |g| 9.328e-09  e 1e-05: unplanted  1.15e-07, planted  1.01e-05; case worst  1.01e-05 -> RED   at 1e-6, RED   at 2e-7
+  today   +50  (i) smallest |g|    641 psqt_eg[252]           |g| 9.328e-09  e 1e-04: unplanted  1.15e-07, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  today   +50  (ii) 1213          1213 space_eg[2]            |g| 3.377e-04  e 1e-05: unplanted  6.91e-07, planted  9.31e-06; case worst  9.31e-06 -> RED   at 1e-6, RED   at 2e-7
+  today   +50  (ii) 1213          1213 space_eg[2]            |g| 3.377e-04  e 1e-04: unplanted  6.91e-07, planted  9.93e-05; case worst  9.93e-05 -> RED   at 1e-6, RED   at 2e-7
+  today   +50  (iii) median |g|    634 psqt_eg[245]           |g| 7.494e-06  e 1e-05: unplanted  3.87e-11, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  today   +50  (iii) median |g|    634 psqt_eg[245]           |g| 7.494e-06  e 1e-04: unplanted  3.87e-11, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B1      +50  (i) smallest |g|    641 psqt_eg[252]           |g| 9.328e-09  e 1e-05: unplanted  1.15e-07, planted  1.01e-05; case worst  1.01e-05 -> RED   at 1e-6, RED   at 2e-7
+  B1      +50  (i) smallest |g|    641 psqt_eg[252]           |g| 9.328e-09  e 1e-04: unplanted  1.15e-07, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B1      +50  (ii) 1213          1213 space_eg[2]            |g| 3.377e-04  e 1e-05: unplanted   2.4e-09, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B1      +50  (ii) 1213          1213 space_eg[2]            |g| 3.377e-04  e 1e-04: unplanted   2.4e-09, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B1      +50  (iii) median |g|    634 psqt_eg[245]           |g| 7.494e-06  e 1e-05: unplanted  3.87e-11, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B1      +50  (iii) median |g|    634 psqt_eg[245]           |g| 7.494e-06  e 1e-04: unplanted  3.87e-11, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B2      +50  (i) smallest |g|    641 psqt_eg[252]           |g| 9.328e-09  e 1e-05: unplanted  1.15e-07, planted  1.01e-05; case worst  1.01e-05 -> RED   at 1e-6, RED   at 2e-7
+  B2      +50  (i) smallest |g|    641 psqt_eg[252]           |g| 9.328e-09  e 1e-04: unplanted  1.15e-07, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B2      +50  (ii) 1213          1213 space_eg[2]            |g| 3.377e-04  e 1e-05: unplanted  3.98e-09, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B2      +50  (ii) 1213          1213 space_eg[2]            |g| 3.377e-04  e 1e-04: unplanted  3.98e-09, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+  B2      +50  (iii) median |g|    634 psqt_eg[245]           |g| 7.494e-06  e 1e-05: unplanted  3.87e-11, planted     1e-05; case worst     1e-05 -> RED   at 1e-6, RED   at 2e-7
+  B2      +50  (iii) median |g|    634 psqt_eg[245]           |g| 7.494e-06  e 1e-04: unplanted  3.87e-11, planted    0.0001; case worst    0.0001 -> RED   at 1e-6, RED   at 2e-7
+
+== B (d): the cancellation floor, the ten smallest h_p at each B's pick
+  B1   +50  1213 space_eg[2]            s   64.000 h_p 7.813e-05 |g| 3.377e-04: rel at h_p   2.4e-09, h_p/2  5.56e-09, h_p/4  9.77e-09
+  B1   +50  1210 space_mg[2]            s   45.000 h_p 1.111e-04 |g| 1.591e-03: rel at h_p  4.14e-10, h_p/2  5.72e-11, h_p/4  6.85e-10
+  B1   +50  1212 space_eg[1]            s   44.000 h_p 1.136e-04 |g| 8.957e-04: rel at h_p  5.28e-10, h_p/2  8.36e-10, h_p/4  3.53e-09
+  B1   +50   990 passed_king_own_eg[5]  s   37.333 h_p 1.339e-04 |g| 7.138e-04: rel at h_p  2.59e-10, h_p/2  2.59e-10, h_p/4  1.42e-09
+  B1   +50  1002 passed_king_enemy_eg[5] s   37.333 h_p 1.339e-04 |g| 6.186e-04: rel at h_p  6.56e-10, h_p/2  3.49e-10, h_p/4  1.02e-09
+  B1   +50   984 passed_king_own_mg[5]  s   36.750 h_p 1.361e-04 |g| 1.456e-04: rel at h_p  2.41e-09, h_p/2   3.2e-09, h_p/4  3.93e-10
+  B1   +50   996 passed_king_enemy_mg[5] s   27.000 h_p 1.852e-04 |g| 2.206e-04: rel at h_p  8.14e-10, h_p/2  5.45e-10, h_p/4  2.17e-09
+  B1   +50   985 passed_king_own_eg[0]  s   15.000 h_p 3.333e-04 |g| 1.597e-05: rel at h_p   1.3e-09, h_p/2   1.3e-09, h_p/4     3e-08
+  B1   +50   997 passed_king_enemy_eg[0] s   15.000 h_p 3.333e-04 |g| 6.183e-05: rel at h_p  2.93e-11, h_p/2  1.38e-09, h_p/4  1.32e-09
+  B1   +50  1211 space_eg[0]            s   13.000 h_p 3.846e-04 |g| 1.606e-06: rel at h_p  3.11e-08, h_p/2  1.49e-07, h_p/4  3.11e-08
+  B2   +50  1212 space_eg[1]            s   15.298 h_p 3.268e-04 |g| 8.957e-04: rel at h_p  5.87e-10, h_p/2  3.03e-10, h_p/4  7.66e-11
+  B2   +50  1210 space_mg[2]            s   13.868 h_p 3.606e-04 |g| 1.591e-03: rel at h_p  2.93e-10, h_p/2  5.09e-11, h_p/4  1.43e-10
+  B2   +50  1213 space_eg[2]            s   12.465 h_p 4.011e-04 |g| 3.377e-04: rel at h_p  3.98e-09, h_p/2  1.32e-09, h_p/4  3.22e-10
+  B2   +50   984 passed_king_own_mg[5]  s   11.726 h_p 4.264e-04 |g| 1.456e-04: rel at h_p  2.65e-11, h_p/2  2.65e-11, h_p/4  1.76e-09
+  B2   +50  1002 passed_king_enemy_eg[5] s   11.080 h_p 4.513e-04 |g| 6.186e-04: rel at h_p  6.84e-10, h_p/2  1.24e-11, h_p/4  1.24e-11
+  B2   +50   990 passed_king_own_eg[5]  s   11.052 h_p 4.524e-04 |g| 7.138e-04: rel at h_p  4.67e-10, h_p/2  4.82e-11, h_p/4  3.92e-10
+  B2   +50  1175 mopup_eg[1]            s    9.348 h_p 5.349e-04 |g| 1.584e-04: rel at h_p  2.53e-10, h_p/2  7.46e-11, h_p/4  5.81e-10
+  B2   +50   996 passed_king_enemy_mg[5] s    9.199 h_p 5.436e-04 |g| 2.206e-04: rel at h_p  4.88e-10, h_p/2   2.5e-11, h_p/4  1.41e-09
+  B2   +50   997 passed_king_enemy_eg[0] s    6.673 h_p 7.493e-04 |g| 6.183e-05: rel at h_p  1.86e-10, h_p/2  1.01e-09, h_p/4  4.61e-09
+  B2   +50  1077 threat_pawn_eg[0]      s    5.333 h_p 9.375e-04 |g| 7.990e-05: rel at h_p  6.54e-10, h_p/2  8.67e-11, h_p/4  8.67e-11
+
+== 2. the file's other finite-difference cases, today and under B, with and without the pairs
+  gradient case, the landed fixture                      132 rows 1214 params: today 8.585e-07 at  984 passed_king_own_mg[5]  | B1 1.441e-07 at  992 passed_king_enemy_mg[1] | B2 2.683e-07 at  992 passed_king_enemy_mg[1]
+    non-vacuity: 0 parameters from MOB_MG_BASE at or under 1e-12
+  gradient case, without DEC-316's S101/S122 pair        130 rows 1214 params: today 1.523e-05 at 1210 space_mg[2]            | B1 2.106e-06 at 1171 mopup_mg[0]            | B2 2.106e-06 at 1171 mopup_mg[0]           
+    non-vacuity: 0 parameters from MOB_MG_BASE at or under 1e-12
+  gradient case, without that pair and S135's            128 rows 1214 params: today 6.386e-06 at  997 passed_king_enemy_eg[0] | B1 5.469e-07 at  918 king_safety_eg[4]      | B2 2.382e-06 at  918 king_safety_eg[4]     
+    non-vacuity: 0 parameters from MOB_MG_BASE at or under 1e-12
+  factor case, population() (DEC-356's pair in)         5717 rows  494 params: today  7.23e-07 at 1202 outpost_eg[3]          | B1  7.23e-07 at 1202 outpost_eg[3]          | B2  7.23e-07 at 1202 outpost_eg[3]         
+  factor case, placements() (DEC-356's pair out)        5715 rows  494 params: today 3.476e-06 at  726 psqt_eg[337]           | B1 3.476e-06 at  726 psqt_eg[337]           | B2 3.476e-06 at  726 psqt_eg[337]          
+  nonlinear group case, the danger model                2960 rows   10 params: today 2.917e-08 at 1222 danger_eg[3]           | B1 9.978e-08 at 1217 danger_mg[3]           | B2 2.744e-07 at 1217 danger_mg[3]          
+
+== 3. the clamp sweep with the pairs out, today and under B
+130 rows (S101/S122's pair out)
+ push bound bound at   next    kink  today h.005           B1                    B2                    1211 today/B1/B2            1213 today/B1/B2            clauses 1,2,4
+  +10     0      0.0  144.4  130.59   6.47e-06 at 1210      6.22e-06 at 415       6.22e-06 at 415      1.21e-08 1.99e-10 1.06e-09  5.19e-08 9.13e-10  5.9e-10  none/all
+  +20     0      0.0  141.8  133.25   1.37e-06 at 1210      1.24e-07 at 141       1.24e-07 at 141      1.02e-08 5.87e-10 1.03e-09  1.17e-07 1.72e-09 6.45e-10  none/all
+  +30     0      0.0  200.4   74.64   2.39e-07 at 1210      1.41e-07 at 141       1.41e-07 at 141      8.92e-09 1.01e-09 7.29e-10  1.83e-07 1.72e-09  1.4e-09  none/all
+  +40     2    280.4  253.3    5.36   6.68e-07 at 859       6.68e-07 at 859       6.68e-07 at 859      7.79e-09 1.14e-09 7.94e-10  2.47e-07 3.12e-09 1.69e-09 
+  +50     4    360.4  225.4   38.29    3.3e-07 at 790        3.3e-07 at 790        3.3e-07 at 790      6.73e-09 2.11e-10 6.36e-10  3.06e-07 1.46e-10 1.91e-09 
+  +60     6    440.4  256.8    0.36   4.87e-07 at 59        4.87e-07 at 59        4.87e-07 at 59       5.68e-09 7.71e-10 3.98e-10  3.57e-07  5.3e-10 2.15e-09  kink<=1
+  +70    10    520.4  258.2   13.98   4.05e-07 at 1213      1.24e-07 at 141       1.24e-07 at 141      4.97e-09  7.5e-10 4.63e-10  4.05e-07 2.21e-10 2.71e-09 
+  +80    14    600.4  268.1    6.79   4.46e-07 at 1213      3.54e-07 at 546       3.54e-07 at 546      4.64e-09 5.65e-10 3.03e-10  4.46e-07 2.25e-11 2.91e-09 
+  +90    22    680.4  269.0    0.79   4.76e-07 at 1213      4.53e-07 at 1206      4.53e-07 at 1206     4.28e-09 4.02e-10 4.37e-10  4.76e-07 1.17e-09 2.84e-09  kink<=1
+ +100    24    760.4  263.2   11.76      5e-07 at 1213      2.93e-07 at 546       2.93e-07 at 546      4.04e-09 2.34e-10 2.74e-10     5e-07 6.92e-11 3.13e-09 
+ +110    32    840.4  274.4    0.59   5.14e-07 at 1213      3.54e-07 at 546       3.54e-07 at 546      3.93e-09 1.31e-10 2.76e-10  5.14e-07 2.55e-10 3.16e-09  kink<=1
+ +120    39    920.4  267.7    7.28   8.11e-07 at 629       8.11e-07 at 629       8.11e-07 at 629      4.07e-09 2.28e-10 3.01e-10  5.21e-07 7.67e-10 3.32e-09 
+ +130    40   1000.4  257.4   12.72      2e-06 at 886          2e-06 at 886          2e-06 at 886      4.35e-09 1.81e-10  4.2e-10  5.17e-07 4.26e-10 3.08e-09 
+ +140    42   1080.4  263.7    2.42   1.54e-06 at 1154      1.54e-06 at 1154      1.54e-06 at 1154     4.72e-09 1.44e-10 3.79e-10  4.98e-07  7.5e-10 3.03e-09 
+ +150    47   1160.4  262.3    0.59   4.64e-07 at 1213      2.93e-07 at 546       2.93e-07 at 546      5.28e-09 3.12e-10 4.21e-10  4.64e-07 3.16e-10 3.06e-09  kink<=1
+ +160    48   1240.4  264.5    7.27   4.13e-07 at 1213      2.93e-07 at 546       2.93e-07 at 546         6e-09 3.45e-10  5.3e-10  4.13e-07 8.59e-11 2.55e-09 
+ +170    51   1320.4  268.7    6.33   3.42e-07 at 1213      2.93e-07 at 546       2.93e-07 at 546      6.91e-09 3.08e-10  4.7e-10  3.42e-07 1.07e-10 2.03e-09 
+ +180    54   1400.4  269.5    4.18   9.76e-07 at 936       1.31e-06 at 936       9.76e-07 at 936      7.27e-09 1.08e-09 6.63e-10  3.14e-07 1.05e-09 1.98e-09 
+ +190    56   1480.4  274.0    0.95   3.35e-07 at 1155      3.35e-07 at 1155      3.35e-07 at 1155     7.31e-09 1.09e-10 5.28e-10  3.12e-07 7.72e-10 1.99e-09  kink<=1
+ +200    62   1560.4  264.8    4.32   9.15e-07 at 1155      9.15e-07 at 1155      9.15e-07 at 1155     7.38e-09 3.07e-10 5.85e-10  3.11e-07 1.08e-09 1.92e-09 
+  the worsts named, at the push each method read it worst:
+     +10 today                     1210 space_mg[2]              |g| 7.873e-06  s1  45.000 s2  14.026; rel today  6.47e-06 B1  3.46e-08 B2  2.72e-08
+     +10 B1/B2                      415 psqt_eg[26]              |g| 1.761e-09  s1   1.000 s2   1.000; rel today  6.22e-06 B1  6.22e-06 B2  6.22e-06
+     +20 today                     1210 space_mg[2]              |g| 2.946e-05  s1  45.000 s2  14.026; rel today  1.37e-06 B1  1.46e-09 B2  1.44e-08
+     +20 B1/B2                      141 psqt_mg[136]             |g| 2.099e-08  s1   1.000 s2   1.000; rel today  1.24e-07 B1  1.24e-07 B2  1.24e-07
+     +30 today                     1210 space_mg[2]              |g| 8.110e-05  s1  45.000 s2  14.026; rel today  2.39e-07 B1  3.35e-09 B2  3.95e-09
+     +30 B1/B2                      141 psqt_mg[136]             |g| 2.099e-08  s1   1.000 s2   1.000; rel today  1.41e-07 B1  1.41e-07 B2  1.41e-07
+     +40 today/B1/B2                859 mobility_eg[20]          |g| 5.113e-09  s1   1.000 s2   1.000; rel today  6.68e-07 B1  6.68e-07 B2  6.68e-07
+     +50 today/B1/B2                790 mobility_mg[17]          |g| 2.916e-08  s1   1.000 s2   1.000; rel today   3.3e-07 B1   3.3e-07 B2   3.3e-07
+     +60 today/B1/B2                 59 psqt_mg[54]              |g| 2.772e-08  s1   1.000 s2   1.000; rel today  4.87e-07 B1  4.87e-07 B2  4.87e-07
+     +70 today                     1213 space_eg[2]              |g| 8.696e-04  s1  64.000 s2  12.598; rel today  4.05e-07 B1  2.21e-10 B2  2.71e-09
+     +70 B1/B2                      141 psqt_mg[136]             |g| 2.099e-08  s1   1.000 s2   1.000; rel today  1.24e-07 B1  1.24e-07 B2  1.24e-07
+     +80 today                     1213 space_eg[2]              |g| 9.099e-04  s1  64.000 s2  12.598; rel today  4.46e-07 B1  2.25e-11 B2  2.91e-09
+     +80 B1/B2                      546 psqt_eg[157]             |g| 8.574e-09  s1   1.000 s2   1.000; rel today  3.54e-07 B1  3.54e-07 B2  3.54e-07
+     +90 today                     1213 space_eg[2]              |g| 9.505e-04  s1  64.000 s2  12.598; rel today  4.76e-07 B1  1.17e-09 B2  2.84e-09
+     +90 B1/B2                     1206 outpost_eg[7]            |g| 1.303e-08  s1   1.000 s2   1.000; rel today  4.53e-07 B1  4.53e-07 B2  4.53e-07
+    +100 today                     1213 space_eg[2]              |g| 9.770e-04  s1  64.000 s2  12.598; rel today     5e-07 B1  6.92e-11 B2  3.13e-09
+    +100 B1/B2                      546 psqt_eg[157]             |g| 8.574e-09  s1   1.000 s2   1.000; rel today  2.93e-07 B1  2.93e-07 B2  2.93e-07
+    +110 today                     1213 space_eg[2]              |g| 9.911e-04  s1  64.000 s2  12.598; rel today  5.14e-07 B1  2.55e-10 B2  3.16e-09
+    +110 B1/B2                      546 psqt_eg[157]             |g| 8.574e-09  s1   1.000 s2   1.000; rel today  3.54e-07 B1  3.54e-07 B2  3.54e-07
+    +120 today/B1/B2                629 psqt_eg[240]             |g| 4.550e-09  s1   1.000 s2   1.000; rel today  8.11e-07 B1  8.11e-07 B2  8.11e-07
+    +130 today/B1/B2                886 mobility_eg[47]          |g| 8.669e-10  s1   1.000 s2   1.000; rel today     2e-06 B1     2e-06 B2     2e-06
+    +140 today/B1/B2               1154 ks_curve_mg[7]           |g| 3.198e-09  s1   1.000 s2   1.000; rel today  1.54e-06 B1  1.54e-06 B2  1.54e-06
+    +150 today                     1213 space_eg[2]              |g| 8.897e-04  s1  64.000 s2  12.598; rel today  4.64e-07 B1  3.16e-10 B2  3.06e-09
+    +150 B1/B2                      546 psqt_eg[157]             |g| 8.574e-09  s1   1.000 s2   1.000; rel today  2.93e-07 B1  2.93e-07 B2  2.93e-07
+    +160 today                     1213 space_eg[2]              |g| 8.337e-04  s1  64.000 s2  12.598; rel today  4.13e-07 B1  8.59e-11 B2  2.55e-09
+    +160 B1/B2                      546 psqt_eg[157]             |g| 8.574e-09  s1   1.000 s2   1.000; rel today  2.93e-07 B1  2.93e-07 B2  2.93e-07
+    +170 today                     1213 space_eg[2]              |g| 7.649e-04  s1  64.000 s2  12.598; rel today  3.42e-07 B1  1.07e-10 B2  2.03e-09
+    +170 B1/B2                      546 psqt_eg[157]             |g| 8.574e-09  s1   1.000 s2   1.000; rel today  2.93e-07 B1  2.93e-07 B2  2.93e-07
+    +180 today/B1/B2                936 pawn_structure_eg[0]     |g| 2.552e-08  s1   1.833 s2   1.000; rel today  9.76e-07 B1  1.31e-06 B2  9.76e-07
+    +190 today/B1/B2               1155 ks_curve_mg[8]           |g| 1.020e-08  s1   1.000 s2   1.000; rel today  3.35e-07 B1  3.35e-07 B2  3.35e-07
+    +200 today/B1/B2               1155 ks_curve_mg[8]           |g| 5.949e-09  s1   1.000 s2   1.000; rel today  9.15e-07 B1  9.15e-07 B2  9.15e-07
+  today                                        limit 2e-07: no push from +10 to +200 meets the rule
+  B1                                           limit 2e-07: picks +70, every row 13.98 from the kink; the case there 1.2354e-07 at 141 psqt_mg[136], x8.09 under 1e-6
+  B2                                           limit 2e-07: picks +70, every row 13.98 from the kink; the case there 1.2354e-07 at 141 psqt_mg[136], x8.09 under 1e-6
+128 rows (both DEC-316 pairs out)
+ push bound bound at   next    kink  today h.005           B1                    B2                    1211 today/B1/B2            1213 today/B1/B2            clauses 1,2,4
+  +10     0      0.0  144.4  130.59   2.26e-07 at 985       1.61e-07 at 933       4.38e-08 at 181      7.94e-10 8.75e-10 1.41e-11  2.24e-07 5.66e-10 1.39e-09  none/all
+  +20     0      0.0  141.8  133.25   2.33e-07 at 1213      5.57e-08 at 429       5.57e-08 at 429      1.13e-09 1.06e-09  8.4e-11  2.33e-07 6.21e-10 1.47e-09  none/all
+  +30     0      0.0  200.4   74.64   3.78e-07 at 1212      8.84e-08 at 848       8.84e-08 at 848       2.1e-09 2.35e-09 8.11e-10   2.4e-07  5.4e-10 1.52e-09  none/all
+  +40     2    280.4  253.3    5.36   5.78e-07 at 1212       1.4e-07 at 848        1.4e-07 at 848      3.76e-09 2.29e-10 6.34e-10  2.43e-07 5.21e-10 1.45e-09 
+  +50     4    360.4  225.4   38.29   7.72e-07 at 1212      5.89e-08 at 855       5.89e-08 at 855      5.78e-09 1.32e-09  5.4e-10  2.45e-07 1.26e-12 1.54e-09 
+  +60     6    440.4  256.8    0.36   8.86e-07 at 1212      6.64e-08 at 1067       4.3e-08 at 1163     7.98e-09 1.85e-09 5.62e-10  2.44e-07 2.05e-10 1.57e-09  kink<=1
+  +70    10    520.4  258.2   13.98   8.15e-07 at 1212      6.18e-08 at 1062      6.18e-08 at 1062     9.31e-09 9.05e-10 1.18e-09  2.38e-07 8.05e-10 1.48e-09 
+  +80    14    600.4  268.1    6.79    7.2e-07 at 1212      9.45e-08 at 1163      9.45e-08 at 1163     1.07e-08 5.52e-10 3.96e-10  2.25e-07  1.7e-10 1.53e-09 
+  +90    22    680.4  269.0    0.79   6.64e-07 at 1212      1.55e-07 at 414       1.55e-07 at 414      1.28e-08 1.03e-09 9.35e-10  2.04e-07 7.22e-10 1.21e-09  kink<=1
+ +100    24    760.4  263.2   11.76   6.17e-07 at 1212      1.03e-07 at 1036      1.03e-07 at 1036     1.57e-08 1.34e-09 1.21e-09  1.74e-07 4.67e-10 1.07e-09 
+ +110    32    840.4  274.4    0.59      1e-06 at 985       1.25e-07 at 97        1.25e-07 at 97       2.15e-08  7.5e-10 1.58e-09  1.36e-07 2.61e-10 8.28e-10  kink<=1
+ +120    39    920.4  267.7    7.28   6.22e-07 at 1212      1.08e-07 at 1155      1.08e-07 at 1155     3.56e-08 4.45e-09 1.78e-09  8.98e-08 4.73e-10 4.72e-10 
+ +130    40   1000.4  257.4   12.72   6.72e-07 at 1212      1.23e-07 at 1155      1.23e-07 at 1155     8.51e-08 5.71e-09 8.63e-09   3.8e-08 7.73e-10 1.52e-10 
+ +140    42   1080.4  263.7    2.42    7.3e-07 at 1212      2.15e-07 at 406       2.15e-07 at 406      6.29e-07 4.87e-08 4.61e-08  1.69e-08  3.1e-10  1.6e-10 
+ +150    47   1160.4  262.3    0.59   7.76e-07 at 1212      1.32e-07 at 1166      2.27e-07 at 1126     9.46e-08 5.14e-09 8.39e-09  7.23e-08 8.28e-11 5.24e-10  kink<=1
+ +160    48   1240.4  264.5    7.27   8.01e-07 at 1212      2.05e-07 at 406       2.05e-07 at 406      6.13e-08 2.67e-11 4.97e-09  1.25e-07 1.93e-10  8.2e-10 
+ +170    51   1320.4  268.7    6.33   8.27e-07 at 1212      5.42e-07 at 406       5.42e-07 at 406      4.77e-08  2.6e-10 3.37e-09  1.73e-07 4.49e-10 1.21e-09 
+ +180    54   1400.4  269.5    4.18   8.55e-07 at 1212      5.16e-07 at 406       5.16e-07 at 406      4.28e-08 1.39e-09 3.44e-09  1.88e-07 1.91e-10 1.27e-09 
+ +190    56   1480.4  274.0    0.95   8.86e-07 at 1212      2.55e-07 at 32        2.55e-07 at 32          4e-08 1.15e-09 2.88e-09   1.9e-07 3.32e-10 1.27e-09  kink<=1
+ +200    62   1560.4  264.8    4.32   9.19e-07 at 1212      5.43e-07 at 406       5.43e-07 at 406      3.78e-08 9.82e-10 3.01e-09  1.92e-07  1.5e-10 1.27e-09 
+  the worsts named, at the push each method read it worst:
+     +10 today                      985 passed_king_own_eg[0]    |g| 3.553e-06  s1  15.000 s2   5.193; rel today  2.26e-07 B1  1.14e-08 B2  1.14e-08
+     +10 B1                         933 pawn_structure_mg[0]     |g| 2.411e-07  s1   2.500 s2   1.000; rel today  5.24e-09 B1  1.61e-07 B2  5.24e-09
+     +10 B2                         181 psqt_mg[176]             |g| 5.043e-08  s1   1.000 s2   1.000; rel today  4.38e-08 B1  4.38e-08 B2  4.38e-08
+     +20 today                     1213 space_eg[2]              |g| 1.039e-03  s1  64.000 s2  12.598; rel today  2.33e-07 B1  6.21e-10 B2  1.47e-09
+     +20 B1/B2                      429 psqt_eg[40]              |g| 5.277e-08  s1   1.000 s2   1.000; rel today  5.57e-08 B1  5.57e-08 B2  5.57e-08
+     +30 today                     1212 space_eg[1]              |g| 1.753e-04  s1  44.000 s2  15.332; rel today  3.78e-07 B1  3.67e-09 B2  2.55e-09
+     +30 B1/B2                      848 mobility_eg[9]           |g| 1.971e-08  s1   1.000 s2   1.000; rel today  8.84e-08 B1  8.84e-08 B2  8.84e-08
+     +40 today                     1212 space_eg[1]              |g| 1.805e-04  s1  44.000 s2  15.332; rel today  5.78e-07 B1  1.04e-09 B2  1.49e-09
+     +40 B1/B2                      848 mobility_eg[9]           |g| 2.449e-08  s1   1.000 s2   1.000; rel today   1.4e-07 B1   1.4e-07 B2   1.4e-07
+     +50 today                     1212 space_eg[1]              |g| 1.904e-04  s1  44.000 s2  15.332; rel today  7.72e-07 B1  1.55e-09 B2  2.78e-09
+     +50 B1/B2                      855 mobility_eg[16]          |g| 2.277e-07  s1   1.000 s2   1.000; rel today  5.89e-08 B1  5.89e-08 B2  5.89e-08
+     +60 today                     1212 space_eg[1]              |g| 2.118e-04  s1  44.000 s2  15.332; rel today  8.86e-07 B1  1.48e-09 B2  4.24e-09
+     +60 B1                        1067 supported_eg[1]          |g| 1.897e-07  s1   1.250 s2   1.000; rel today  4.24e-09 B1  6.64e-08 B2  4.24e-09
+     +60 B2                        1163 ks_curve_eg[4]           |g| 5.325e-08  s1   1.000 s2   1.000; rel today   4.3e-08 B1   4.3e-08 B2   4.3e-08
+     +70 today                     1212 space_eg[1]              |g| 2.523e-04  s1  44.000 s2  15.332; rel today  8.15e-07 B1   2.2e-09 B2  3.45e-09
+     +70 B1/B2                     1062 supported_mg[1]          |g| 1.665e-07  s1   1.000 s2   1.000; rel today  6.18e-08 B1  6.18e-08 B2  6.18e-08
+     +80 today                     1212 space_eg[1]              |g| 2.905e-04  s1  44.000 s2  15.332; rel today   7.2e-07 B1  9.86e-10 B2  3.98e-09
+     +80 B1/B2                     1163 ks_curve_eg[4]           |g| 3.340e-08  s1   1.000 s2   1.000; rel today  9.45e-08 B1  9.45e-08 B2  9.45e-08
+     +90 today                     1212 space_eg[1]              |g| 3.206e-04  s1  44.000 s2  15.332; rel today  6.64e-07 B1   1.5e-09 B2  2.53e-09
+     +90 B1/B2                      414 psqt_eg[25]              |g| 2.355e-08  s1   1.000 s2   1.000; rel today  1.55e-07 B1  1.55e-07 B2  1.55e-07
+    +100 today                     1212 space_eg[1]              |g| 3.508e-04  s1  44.000 s2  15.332; rel today  6.17e-07 B1  6.62e-10 B2  2.69e-09
+    +100 B1/B2                     1036 doubled_file_eg[0]       |g| 6.676e-09  s1   1.000 s2   1.000; rel today  1.03e-07 B1  1.03e-07 B2  1.03e-07
+    +110 today                      985 passed_king_own_eg[0]    |g| 8.363e-07  s1  15.000 s2   5.193; rel today     1e-06 B1  1.04e-08 B2  6.66e-08
+    +110 B1/B2                       97 psqt_mg[92]              |g| 1.232e-08  s1   1.000 s2   1.000; rel today  1.25e-07 B1  1.25e-07 B2  1.25e-07
+    +120 today                     1212 space_eg[1]              |g| 3.529e-04  s1  44.000 s2  15.332; rel today  6.22e-07 B1  1.44e-09 B2  2.61e-09
+    +120 B1/B2                     1155 ks_curve_mg[8]           |g| 3.168e-08  s1   1.000 s2   1.000; rel today  1.08e-07 B1  1.08e-07 B2  1.08e-07
+    +130 today                     1212 space_eg[1]              |g| 3.275e-04  s1  44.000 s2  15.332; rel today  6.72e-07 B1  8.71e-10 B2  2.89e-09
+    +130 B1/B2                     1155 ks_curve_mg[8]           |g| 2.958e-08  s1   1.000 s2   1.000; rel today  1.23e-07 B1  1.23e-07 B2  1.23e-07
+    +140 today                     1212 space_eg[1]              |g| 3.020e-04  s1  44.000 s2  15.332; rel today   7.3e-07 B1  3.07e-10 B2  3.31e-09
+    +140 B1/B2                      406 psqt_eg[17]              |g| 1.682e-08  s1   1.000 s2   1.000; rel today  2.15e-07 B1  2.15e-07 B2  2.15e-07
+    +150 today                     1212 space_eg[1]              |g| 2.847e-04  s1  44.000 s2  15.332; rel today  7.76e-07 B1  6.59e-10 B2   3.2e-09
+    +150 B1                        1166 ks_curve_eg[7]           |g| 4.868e-08  s1   1.000 s2   1.000; rel today  1.32e-07 B1  1.32e-07 B2  1.32e-07
+    +150 B2                        1126 ks_checks_eg[1]          |g| 3.657e-08  s1   1.500 s2   1.000; rel today  2.27e-07 B1  5.15e-10 B2  2.27e-07
+    +160 today                     1212 space_eg[1]              |g| 2.762e-04  s1  44.000 s2  15.332; rel today  8.01e-07 B1  1.47e-09 B2  3.46e-09
+    +160 B1/B2                      406 psqt_eg[17]              |g| 1.192e-08  s1   1.000 s2   1.000; rel today  2.05e-07 B1  2.05e-07 B2  2.05e-07
+    +170 today                     1212 space_eg[1]              |g| 2.676e-04  s1  44.000 s2  15.332; rel today  8.27e-07 B1  1.63e-09 B2  3.36e-09
+    +170 B1/B2                      406 psqt_eg[17]              |g| 1.000e-08  s1   1.000 s2   1.000; rel today  5.42e-07 B1  5.42e-07 B2  5.42e-07
+    +180 today                     1212 space_eg[1]              |g| 2.590e-04  s1  44.000 s2  15.332; rel today  8.55e-07 B1  2.39e-09 B2  3.63e-09
+    +180 B1/B2                      406 psqt_eg[17]              |g| 8.376e-09  s1   1.000 s2   1.000; rel today  5.16e-07 B1  5.16e-07 B2  5.16e-07
+    +190 today                     1212 space_eg[1]              |g| 2.504e-04  s1  44.000 s2  15.332; rel today  8.86e-07 B1  2.66e-09 B2  3.06e-09
+    +190 B1/B2                       32 psqt_mg[27]              |g| 2.838e-08  s1   1.000 s2   1.000; rel today  2.55e-07 B1  2.55e-07 B2  2.55e-07
+    +200 today                     1212 space_eg[1]              |g| 2.417e-04  s1  44.000 s2  15.332; rel today  9.19e-07 B1  3.62e-10 B2  4.22e-09
+    +200 B1/B2                      406 psqt_eg[17]              |g| 5.832e-09  s1   1.000 s2   1.000; rel today  5.43e-07 B1  5.43e-07 B2  5.43e-07
+  today                                        limit 2e-07: no push from +10 to +200 meets the rule
+  B1                                           limit 2e-07: picks +50, every row 38.29 from the kink; the case there 5.89347e-08 at 855 mobility_eg[16], x16.97 under 1e-6
+  B2                                           limit 2e-07: picks +50, every row 38.29 from the kink; the case there 5.89347e-08 at 855 mobility_eg[16], x16.97 under 1e-6
+
+== 4. option A: DEC-316's pair for 1211 at +40
+  TARGET 1211 space_eg[0] at +40 over 132 rows: |g| 7.569347e-07, the rule wants 2.270804e-06
+  PICK after 3 eligible pairs (all_test_fens(), candidate 58): |g| 1.105185e-05, x14.60
+    1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+    8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 2
+    written and loaded as the case does: |g| 1.105185e-05 (identical)
+PICK A 1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+PICK A 8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 2
+the sweep with A's pair, today's step
+ push bound bound at   next    kink  today h.005           1211 today/B1/B2            1213 today/B1/B2            clauses 1,2,4
+  +10     0      0.0  144.4  130.59   3.84e-07 at 1211     3.84e-07                    9.16e-08                    none/all
+  +20     0      0.0  141.8  133.25   2.66e-07 at 1025     2.54e-07                    1.98e-07                    none/all
+  +30     0      0.0  207.2   67.82    3.6e-07 at 1211      3.6e-07                    3.08e-07                    none/all
+  +40     4    280.4  253.3    2.18   4.18e-07 at 1213     8.63e-08                    4.18e-07                   
+  +50     6    360.4  225.4   38.29   5.46e-07 at 1213     1.09e-07                    5.46e-07                   
+  +60     8    440.4  256.8    0.36   7.22e-07 at 1213     1.65e-07                    7.22e-07                    kink<=1
+  +70    12    520.4  258.2   13.98    9.3e-07 at 1213     5.21e-07                     9.3e-07                   
+  +80    16    600.4  268.1    6.79   1.17e-06 at 1213      7.5e-07                    1.17e-06                   
+  +90    24    680.4  269.0    0.79   1.44e-06 at 1213     3.43e-07                    1.44e-06                    kink<=1
+ +100    26    760.4  263.2   11.76   1.65e-06 at 1213     1.71e-07                    1.65e-06                   
+ +110    34    840.4  274.4    0.59   1.76e-06 at 1213     2.16e-07                    1.76e-06                    kink<=1
+ +120    41    920.4  267.7    7.28   1.75e-06 at 1213     2.72e-07                    1.75e-06                   
+ +130    42   1000.4  257.4   12.72   1.64e-06 at 1213     8.46e-08                    1.64e-06                   
+ +140    44   1080.4  263.7    2.42   1.43e-06 at 1213     5.03e-08                    1.43e-06                   
+ +150    49   1160.4  262.3    0.59   1.15e-06 at 1213     3.85e-08                    1.15e-06                    kink<=1
+ +160    50   1240.4  264.5    7.27   8.51e-07 at 1213      3.2e-08                    8.51e-07                   
+ +170    53   1320.4  268.7    6.33   1.11e-06 at 1055      2.8e-08                    5.71e-07                   
+ +180    56   1400.4  269.5    4.18   5.01e-07 at 1213     2.61e-08                    5.01e-07                   
+ +190    58   1480.4  274.0    0.95   5.16e-07 at 1213     2.48e-08                    5.16e-07                    kink<=1
+ +200    64   1560.4  264.8    4.32   1.55e-06 at 917      2.39e-08                    5.33e-07                   
+  the worsts named, at the push each method read it worst:
+     +10 today                     1211 space_eg[0]              |g| 1.626e-06
+     +20 today                     1025 isolated_file_eg[3]      |g| 3.409e-08
+     +30 today                     1211 space_eg[0]              |g| 2.231e-06
+     +40 today                     1213 space_eg[2]              |g| 4.250e-04
+     +50 today                     1213 space_eg[2]              |g| 4.271e-04
+     +60 today                     1213 space_eg[2]              |g| 4.022e-04
+     +70 today                     1213 space_eg[2]              |g| 3.730e-04
+     +80 today                     1213 space_eg[2]              |g| 3.403e-04
+     +90 today                     1213 space_eg[2]              |g| 3.077e-04
+    +100 today                     1213 space_eg[2]              |g| 2.900e-04
+    +110 today                     1213 space_eg[2]              |g| 2.831e-04
+    +120 today                     1213 space_eg[2]              |g| 2.875e-04
+    +130 today                     1213 space_eg[2]              |g| 2.991e-04
+    +140 today                     1213 space_eg[2]              |g| 3.208e-04
+    +150 today                     1213 space_eg[2]              |g| 3.552e-04
+    +160 today                     1213 space_eg[2]              |g| 4.002e-04
+    +170 today                     1055 phalanx_eg[0]            |g| 2.384e-08
+    +180 today                     1213 space_eg[2]              |g| 4.672e-04
+    +190 today                     1213 space_eg[2]              |g| 4.535e-04
+    +200 today                      917 king_safety_eg[3]        |g| 6.274e-09
+  the clamp case at +40 (the carried CLAMP_PUSH): 4.17788e-07 at 1213 space_eg[2], green
+  the script's rule, today's step              limit 2e-07: no push from +10 to +200 meets the rule
+  the gradient case with these rows: 9.58642e-07 at 984 passed_king_own_mg[5]
+
+== option A2: a further pair for 1213 at +40
+  TARGET 1213 space_eg[2] at +40 over 134 rows: |g| 4.250306e-04, the rule wants 1.275092e-03
+  all_test_fens(): no eligible pair qualifies (757 eligible, the largest |g| 8.565974e-04, nnnnnnnn/PPPPPPPP/8/8/8/8/8/1K5k b - - 1 1)
+  S083's corpus, 1000000 rows: no eligible pair qualifies (722072 eligible in all, the largest |g| 1.261979e-03, r3r1k1/2p2pp1/ppP1p2p/4P3/1Pb2P2/4BB2/1P2NKPP/3R4 b - - 6 28)
+option A2: no pair
+===============================================================================
+[doctest] test cases:       4 |       4 passed | 0 failed | 21 skipped
+[doctest] assertions: 1044451 | 1044451 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== option A's pair checked by python-chess (~/.venv/chess/bin/python, chess.Board(fen).status())
+python-chess 1.11.2: A VALID  1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+python-chess 1.11.2: A VALID  8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 2
+
+== WHAT IT READS (margins are the bound over the worst)
+
+Reproduction. check_differences() at +40 reads 1.29173e-06 at 1211, the case's own MESSAGE; today's sweep column and the
+Richardson column equal adocs/data/S102_preconditions.txt's tables push for push; the gradient case 8.585e-07 at 984
+(8.58509e-07 in the step file), the factor case 7.23e-07 at 1202 over 494 (7.23043e-07).
+
+TODAY. Red: 1.29173e-06 at 1211 at +40 (x0.77). The script's rule: no push. At every binding push the central
+difference fails 2e-7 on 1211 (+40, +50) or 1213 (+60 to +190, 9.33e-07 to 2.63e-06), or on a near-stationary column
+(886 at +130, 1055 at +170, 917 at +200).
+
+E, the limit. 4e-7: no push (no binding push reads under 4e-7). 1e-6: +50, every row 38.29 from the kink, the case
+there 7.04871e-07 at 1211, x1.42. The method, metric, h and fixture unchanged; DEC-354 rejected both limits while the
+rules answered (here they do not).
+
+C, Richardson at h 0.005. 2e-7: no push (the worst at every push 4.26e-07 to 5.98e-06). 1e-6: +50 (38.29), the case
+under Richardson 8.8828e-07 at 141 psqt_mg[136], x1.13. It removes 1211's and 1213's truncation (1.86e-08 and 1.32e-10 at
++40 in the earlier reading) and raises the rounding floor of the near-stationary columns (141, 546, 886, 1154, 1155).
+
+B1 and B2, the step scaled per column. Both pick +50 (38.29 from the kink, six rows bound), the case there 1.72353e-07
+at 141 psqt_mg[136] (s 1, its step unchanged), x5.80 under 1e-6 and x1.16 under the rule's 2e-7. At the carried +40 B1
+reads 1.24e-07 at 1211 and B2 9.61e-08 at 141; +40 meets the rule under both, but +50 is farther from the kink. 1213's
+s on the fixture is 64 (B1) and 12.47 (B2), 1211's 13 and 3.59; under either, 1213 reads 2.3e-10 to 1.7e-08 at every
+push and 1211 at most 1.24e-07. Of the binding pushes, +40, +50 and +70 meet clause (3) under B; +60 and +80 to +200 fail
+it on near-stationary columns at s 1 (59, 546, 413, 886, 1154, 1155, 917; |g| 8.5e-10 to 2.7e-08), at today's values
+there, and at +170 on 1055 phalanx_eg[0] (s1 4.0: B1 9.18e-07, B2 4.91e-07, today 1.15e-06): the rounding floor every
+option shares. Where s is a little over 1 the smaller step can read that floor worse: +10 B1
+9.08e-07 at 1025 isolated_file_eg[3] (s1 1.667, today 4.73e-08 there); on the 130 rows +180 B1 1.31e-06 at 936
+pawn_structure_eg[0] (s1 1.833, today 9.76e-07).
+  The other cases. Gradient case: today 8.585e-07 at 984 (x1.16), B1 1.441e-07 at 992 (x6.94), B2 2.683e-07 at 992
+  (x3.73). Factor case: 7.23e-07 at 1202 outpost_eg[3] under all three (x1.38): its worst is a near-stationary column at
+  s 1. Group case: today 2.917e-08 at 1222 (x34), B1 9.978e-08 at 1217 (x10.0), B2 2.744e-07 at 1217 (x3.64): the danger
+  inputs' large s puts their steps nearer the cancellation floor.
+  The pairs. The gradient case without DEC-316's S101/S122 pair (130 rows) reads 1.523e-05 at 1210 space_mg[2] today and
+  2.106e-06 at 1171 mopup_mg[0] under B1 and B2: red, the pair still needed. Without that pair and S135's (128 rows):
+  today 6.386e-06 at 997, B1 5.469e-07 at 918 (green, x1.83), B2 2.382e-06 at 918 (red). Non-vacuity holds on all three
+  fixtures (0 parameters at or under 1e-12). The factor case without DEC-356's pair reads 3.476e-06 at 726 under all
+  three: B does not replace it. The clamp case does not need the pairs under B: the rule picks +70 on the 130 rows (case
+  1.2354e-07 at 141) and +50 on the 128 (5.89347e-08 at 855); today it picks nothing on either.
+  The plants. All 36 read red at 1e-6 and at 2e-7: (i) the smallest |g| (141 at +40, |g| 2.07e-08; 641 at +50, 9.33e-09),
+  (ii) 1213, (iii) the median (1069 supported_eg[3] at +40, 634 psqt_eg[245] at +50), e 1e-5 and 1e-4, under today, B1
+  and B2. The planted parameter's error is e to within its unplanted error (today's 1213 at +40 reads 9.47e-06 for e
+  1e-5, its 5.27e-07 truncation of the opposite sign); the scaled step leaves the relative check's power where it was.
+  The floor. At +50 the ten smallest h_p (B1 7.8e-05 to 3.8e-04, B2 3.3e-04 to 9.4e-04, the products and the passed-king
+  distances) read 1.2e-11 to 3.1e-08 at h_p, h_p/2 and h_p/4, but 1211 under B1 at h_p/2, 1.49e-07 (|g| 1.6e-06).
+
+A, DEC-316's pair for 1211. The rule's first eligible pair is all_test_fens() candidate 58, the third eligible:
+`1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2` and `8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 2`, both VALID by python-chess; 1211's |g|
+at +40 x14.60 (7.569e-07 to 1.105e-05), the same written and loaded as the case does. With it the clamp case at +40 reads
+4.17788e-07 at 1213, green, x2.39. The script still answers no push: 1213 reads 4.18e-07 at +40 rising to 1.76e-06 at
++110, past 2e-7 at every binding push (confirmed); 1211 at 2.4e-08 to 7.5e-07 there. The gradient case with the pair reads
+9.58642e-07 at 984, x1.04, down from x1.16. Not read with the pair: the group case (its rows include the fixture's),
+test_eval_trace, the coverage programs, ADAGRAD_HOLD_STEP and the gauge walk.
+
+A2, a further pair for 1213. The rule (x3, to 1.275e-03 from 4.250e-04 with A's pair in) finds none: all_test_fens(), 757
+eligible, the largest 8.566e-04 (x2.02); S083's corpus, its first 1000000 rows, 722072 eligible in all, the largest
+1.262e-03 (x2.97). Stopped there, as the rule says; the near miss was not read. Inferred, not read: at a fixed third
+derivative x2.97 would put +40 near 1.4e-07, but a row large enough in 1213 to move its gradient that far also adds to
+its curvature term.
+
+== CLOSING TABLE (margins against the bound named; "inferred" where nothing was run for it)
+
+| option | clamp case green? worst, parameter, margin under 1e-6 | script reproduces? push | other cases' worst | what changes | plants seen | durability at the next family |
+|---|---|---|---|---|---|---|
+| today | no: 1.29173e-06 at 1211, x0.77 at +40 | no push | gradient 8.585e-07 at 984 (x1.16); factor 7.23e-07 at 1202 (x1.38); group 2.917e-08 at 1222 | nothing | 12 of 12 | red now |
+| E, limit 4e-7 | (as today at +40) | no push | as today | the rule's limit | as today | n/a |
+| E, limit 1e-6 | yes at +50: 7.04871e-07 at 1211, x1.42 | +50 (38.29 cp) | as today | the rule's limit; CLAMP_PUSH +40 -> +50 | as today (same method) | inferred low: x1.42, and 1213's term grows with the push and with any further product column |
+| C, 2e-7 | (no push) | no push | not read under C | method, both | not read | n/a |
+| C, 1e-6 | yes at +50 under Richardson: 8.8828e-07 at 141, x1.13 | +50 (38.29) | not read under C | method and the rule's limit; CLAMP_PUSH -> +50 | not read | inferred low: the floor of near-stationary columns already at 8.9e-07 |
+| A, a pair for 1211 | yes at +40: 4.17788e-07 at 1213, x2.39 | no push (1213 4.18e-07 to 1.76e-06) | gradient 9.58642e-07 at 984 (x1.04); factor, group: factor unchanged (other rows), group not read | fixture rows (134); CLAMP_PUSH +40 kept with no script answering (DEC-142 finding) | as today | inferred low: the gradient case moves to x1.04, the script stays unanswered |
+| A2, + a pair for 1213 | not available: no pair by the rule | - | - | - | - | - |
+| B1, h / max D | yes at +50: 1.72353e-07 at 141, x5.80 (x1.16 under 2e-7) | +50 (38.29) | gradient 1.441e-07 at 992 (x6.94); factor 7.23e-07 at 1202 (x1.38); group 9.978e-08 at 1217 (x10.0) | the finite-difference step in four cases and the script; CLAMP_PUSH +40 -> +50; no fixture row | 12 of 12, at +40 and +50 | inferred: the products' class gone at any coefficient size; the script's x1.16 is the s-1 rounding floor (141) every option shares; DEC-316's and DEC-356's pairs still needed |
+| B2, h / rms D | yes at +50: 1.72353e-07 at 141, x5.80 (x1.16) | +50 (38.29) | gradient 2.683e-07 at 992 (x3.73); factor 7.23e-07 (x1.38); group 2.744e-07 at 1217 (x3.64) | as B1 | 12 of 12 | as B1, the gradient and group cases with less margin; without both DEC-316 pairs the gradient case red (B1 green) |
+
+One line: B1 is the one option that turns the case green with margin and lets the script's rule, as written, answer
+without rows or a looser limit, keeping the relative check's power; the ruling is the owner's.

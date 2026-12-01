@@ -1,0 +1,58 @@
+# S102 phase 1, 2026-11-11: adocs/data/S102_phase1_plants.sh's tally on the landing (OUT .tuning/s102/plants), every run's
+# doctest line or comparison, red and green, nice 15 under S124's screen's load. CORPUS S083's (sha256 2e0e3de9...), read in
+# place. Plants by S102_PLANT, 0 none; 'plants' every weight zero, 'forced' -DS102_FORCED.
+
+plants test_eval_model plant 0 [the engine counts the outposts and space the walk counts,the walk and the engine count the outposts and space by hand]: exit 0, [doctest] test cases: 2 | 2 passed | 0 failed | 26 skipped [doctest] assertions: 316755 | 316755 passed | 0 failed |
+plants test_eval_model plant 1 [the engine counts the outposts and space the walk counts,the walk and the engine count the outposts and space by hand]: exit 1, [doctest] test cases: 2 | 0 passed | 2 failed | 26 skipped [doctest] assertions: 316755 | 314214 passed | 2541 failed |
+    first: tests/test_eval_model.cpp:2887: ERROR: CHECK( engine.outpost[side][f] == walk.outpost[side][f] ) is NOT correct!
+plants test_eval_model plant 2 [the engine counts the outposts and space the walk counts,the walk and the engine count the outposts and space by hand]: exit 1, [doctest] test cases: 2 | 0 passed | 2 failed | 26 skipped [doctest] assertions: 316755 | 305720 passed | 11035 failed |
+    first: tests/test_eval_model.cpp:2891: ERROR: CHECK( engine.space[side][f] == walk.space[side][f] ) is NOT correct!
+plants test_eval_model plant 3 [the engine counts the outposts and space the walk counts,the walk and the engine count the outposts and space by hand]: exit 1, [doctest] test cases: 2 | 1 passed | 1 failed | 26 skipped [doctest] assertions: 316755 | 316716 passed | 39 failed |
+    first: tests/test_eval_model.cpp:2887: ERROR: CHECK( engine.outpost[side][f] == walk.outpost[side][f] ) is NOT correct!
+plants test_eval_model plant 4 [the engine counts the outposts and space the walk counts,the walk and the engine count the outposts and space by hand]: exit 1, [doctest] test cases: 2 | 0 passed | 2 failed | 26 skipped [doctest] assertions: 316755 | 308394 passed | 8361 failed |
+    first: tests/test_eval_model.cpp:2887: ERROR: CHECK( engine.outpost[side][f] == walk.outpost[side][f] ) is NOT correct!
+plants test_evaluation plant 0 [the outpost family's counts mirror exactly,the space family's counts mirror exactly]: exit 0, [doctest] test cases: 2 | 2 passed | 0 failed | 58 skipped [doctest] assertions: 961119 | 961119 passed | 0 failed |
+plants test_evaluation plant 1 [the outpost family's counts mirror exactly,the space family's counts mirror exactly]: exit 0, [doctest] test cases: 2 | 2 passed | 0 failed | 58 skipped [doctest] assertions: 961119 | 961119 passed | 0 failed |
+plants test_evaluation plant 2 [the outpost family's counts mirror exactly,the space family's counts mirror exactly]: exit 1, [doctest] test cases: 2 | 1 passed | 1 failed | 58 skipped [doctest] assertions: 719689 | 719688 passed | 1 failed |
+    first: tests/test_evaluation.cpp:2047: FATAL ERROR: REQUIRE( mirror.space[WHITE][f] == family.space[BLACK][f] ) is NOT correct!
+plants test_evaluation plant 3 [the outpost family's counts mirror exactly,the space family's counts mirror exactly]: exit 1, [doctest] test cases: 2 | 1 passed | 1 failed | 58 skipped [doctest] assertions: 305218 | 305217 passed | 1 failed |
+    first: tests/test_evaluation.cpp:1980: FATAL ERROR: REQUIRE( mirror.outpost[BLACK][f] == family.outpost[WHITE][f] ) is NOT correct!
+plants test_evaluation plant 4 [the outpost family's counts mirror exactly,the space family's counts mirror exactly]: exit 1, [doctest] test cases: 2 | 1 passed | 1 failed | 58 skipped [doctest] assertions: 241786 | 241785 passed | 1 failed |
+    first: tests/test_evaluation.cpp:1973: FATAL ERROR: REQUIRE( mirror.holes[BLACK] == mirror_ranks(family.holes[WHITE]) ) is NOT correct!
+plants test_evaluation plant 0 [a pawnless structure's entry is the zero slot,a pawnless board with unequal pieces reads its space from the zero slot]: exit 0, [doctest] test cases: 2 | 2 passed | 0 failed | 58 skipped [doctest] assertions: 49 | 49 passed | 0 failed |
+plants test_evaluation plant 5 [a pawnless structure's entry is the zero slot,a pawnless board with unequal pieces reads its space from the zero slot]: exit 1, [doctest] test cases: 2 | 0 passed | 2 failed | 58 skipped [doctest] assertions: 49 | 34 passed | 15 failed |
+    first: tests/test_evaluation.cpp:3190: ERROR: CHECK_EQ( entry.white_space_less, 0 ) is NOT correct!
+plants test_eval_trace plant 0 [every coefficient is the count its index names]: exit 0, [doctest] test cases: 1 | 1 passed | 0 failed | 12 skipped [doctest] assertions: 1913409 | 1913409 passed | 0 failed |
+plants test_eval_trace plant 7 [every coefficient is the count its index names]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 12 skipped [doctest] assertions: 1913409 | 1910447 passed | 2962 failed |
+    first: tests/test_eval_trace.cpp:908: ERROR: CHECK( coefficient(data, term, cell) == counts[WHITE][cell] - counts[BLACK][cell] ) is NOT correct!
+plants test_eval_trace plant 9 [every coefficient is the count its index names]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 12 skipped [doctest] assertions: 1913409 | 1912784 passed | 625 failed |
+    first: tests/test_eval_trace.cpp:908: ERROR: CHECK( coefficient(data, term, cell) == counts[WHITE][cell] - counts[BLACK][cell] ) is NOT correct!
+plants test_tuner_groups plant 0 [the outpost and space parts partition their groups]: exit 0, [doctest] test cases: 1 | 1 passed | 0 failed | 20 skipped [doctest] assertions: 13406 | 13406 passed | 0 failed |
+plants test_tuner_groups plant 10 [the outpost and space parts partition their groups]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 20 skipped [doctest] assertions: 13406 | 13398 passed | 8 failed |
+    first: tests/test_tuner_groups.cpp:966: ERROR: CHECK( (mask[i] != 0) == expected ) is NOT correct!
+forced test_eval_trace plant 0 [the trace reconstructs evaluate() exactly*]: exit 0, [doctest] test cases: 1 | 1 passed | 0 failed | 12 skipped [doctest] assertions: 12019 | 12019 passed | 0 failed |
+forced test_eval_trace plant 7 [the trace reconstructs evaluate() exactly*]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 12 skipped [doctest] assertions: 12019 | 10615 passed | 1404 failed |
+    first: tests/test_eval_trace.cpp:413: ERROR: CHECK( tuner_trace::exact_score(data, 0, weights.data()) == stm * engine ) is NOT correct!
+forced test_eval_trace plant 8 [the trace reconstructs evaluate() exactly*]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 12 skipped [doctest] assertions: 12019 | 11554 passed | 465 failed |
+    first: tests/test_eval_trace.cpp:413: ERROR: CHECK( tuner_trace::exact_score(data, 0, weights.data()) == stm * engine ) is NOT correct!
+forced test_eval_trace plant 9 [the trace reconstructs evaluate() exactly*]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 12 skipped [doctest] assertions: 12019 | 11388 passed | 631 failed |
+    first: tests/test_eval_trace.cpp:413: ERROR: CHECK( tuner_trace::exact_score(data, 0, weights.data()) == stm * engine ) is NOT correct!
+forced test_evaluation plant 0 [a hit answers the space count from the entry's byte,a pawnless board with unequal pieces reads its space from the zero slot,the same pawns with other pieces read their own terms,a mirrored position reads the same through one table,every test position reads the same through the table]: exit 0, [doctest] test cases: 5 | 5 passed | 0 failed | 55 skipped [doctest] assertions: 59807 | 59807 passed | 0 failed |
+forced test_evaluation plant 5 [a hit answers the space count from the entry's byte,a pawnless board with unequal pieces reads its space from the zero slot,the same pawns with other pieces read their own terms,a mirrored position reads the same through one table,every test position reads the same through the table]: exit 1, [doctest] test cases: 5 | 2 passed | 3 failed | 55 skipped [doctest] assertions: 512 | 494 passed | 18 failed |
+    first: tests/test_evaluation.cpp:2990: FATAL ERROR: REQUIRE_EQ( evaluate(&game.board, table.get()), pure ) is NOT correct!
+forced test_evaluation plant 6 [a hit answers the space count from the entry's byte,a pawnless board with unequal pieces reads its space from the zero slot,the same pawns with other pieces read their own terms,a mirrored position reads the same through one table,every test position reads the same through the table]: exit 1, [doctest] test cases: 5 | 4 passed | 1 failed | 55 skipped [doctest] assertions: 59807 | 59806 passed | 1 failed |
+    first: tests/test_evaluation.cpp:3045: ERROR: CHECK_NE( evaluate(&game.board, table.get()), pure ) is NOT correct!
+forced test_evaluation plant 0 [colour symmetry over every test position]: exit 0, [doctest] test cases: 1 | 1 passed | 0 failed | 59 skipped [doctest] assertions: 10793 | 10793 passed | 0 failed |
+forced test_evaluation plant 2 [colour symmetry over every test position]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 59 skipped [doctest] assertions: 208 | 207 passed | 1 failed |
+    first: tests/test_evaluation.cpp:125: FATAL ERROR: REQUIRE( score == mirrored_score ) is NOT correct!
+forced test_evaluation plant 4 [colour symmetry over every test position]: exit 1, [doctest] test cases: 1 | 0 passed | 1 failed | 59 skipped [doctest] assertions: 12 | 11 passed | 1 failed |
+    first: tests/test_evaluation.cpp:125: FATAL ERROR: REQUIRE( score == mirrored_score ) is NOT correct!
+forced chesso_engine through the table (kept) against its pure form, plant 0: 0 rows of 6226944 differ
+forced chesso_engine through the table (fresh) against its pure form, plant 0: 0 rows of 6226944 differ
+forced chesso_engine through the table (kept) against its pure form, plant 5: 0 rows of 6226944 differ
+forced chesso_engine through the table (fresh) against its pure form, plant 5: 20092 rows of 6226944 differ
+forced chesso_engine against chesso_engine_trace, plant 0: 0 rows of 6226944 differ
+forced truncation_scan plant 0: exit 0, 6226944 rows scanned, 106295 past 2.0, 0 past 2.8750, worst 2.875000, each row's taperings' loss; the largest difference 3.695292, 0 past their own bound
+forced truncation_scan plant 7: exit 1, the trace disagrees with evaluate(): -77 against -74: r1bqkb1r/pp3ppp/1Pn5/2pp4/Q7/N4P1P/P2P1PP1/1RB1KB1R w Kkq - 0 12
+forced truncation_scan plant 8: exit 1, the trace disagrees with evaluate(): -187 against -188: r4rk1/Np1b1ppp/1q2p3/2p5/2B5/3Q1P1P/Pb1P1PP1/1R3RK1 b - - 0 20
+forced truncation_scan plant 9: exit 1, the trace disagrees with evaluate(): 45 against 41: r1bqkb1r/pppppppp/2n5/4n3/1PP5/N6P/P2PPPP1/1RBQKBNR b Kkq - 0 5

@@ -2855,3 +2855,239 @@ TEST_SUITE("eval counts: S124's endgame family")
     }
   }
 }
+
+
+// S102's outposts and space against the walk and by hand (DEC-351 (8)): the
+// trace reads the engine's own counts, so no identity scan can see one that is
+// wrong in the engine -- a span without its neighbour files, a rear span
+// shifted the wrong way, a knight jump that wraps a file -- and the walk is the
+// one implementation that shares no code with it: no fill, no shift, no mask,
+// and reach knight by knight where the engine's is set-wise. Every count per
+// side, over S101's population, whose seeded placements put knights, bishops
+// and pawns of both colours on every rank.
+namespace
+{
+
+void check_outpost_space(const std::string& fen, outpost_space_t* engine_out)
+{
+  CAPTURE(fen);
+  REQUIRE(load_FEN(fen, &game));
+
+  outpost_space_t engine;
+  outpost_space_counts(&game.board, &engine);
+
+  walked_counts::outpost_space_walk_t walk;
+  REQUIRE(walked_counts::outpost_space_features(fen.substr(0, fen.find(' ')),
+                                                &walk));
+
+  for (int side = 0; side < 2; ++side) {
+    CAPTURE(side);
+    for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+      CAPTURE(f);
+      CHECK(engine.outpost[side][f] == walk.outpost[side][f]);
+    }
+    for (int f = 0; f < SPACE_FEATURE_COUNT; ++f) {
+      CAPTURE(f);
+      CHECK(engine.space[side][f] == walk.space[side][f]);
+    }
+  }
+
+  *engine_out = engine;
+}
+
+
+// A hand case asserts every outpost cell for both sides, and space's three
+// only where `space_named` says so: the other placements' space counts are
+// the walk's to check.
+struct outpost_case_t
+{
+  const char* placement;
+  const char* what;
+  int outpost[2][OUTPOST_FEATURE_COUNT];
+  bool space_named;
+  int space[2][SPACE_FEATURE_COUNT];
+};
+
+// Each placement's counts written from src/evaluation.hpp's definitions,
+// White's own; the mirror run gives each to Black. Cells in
+// outpost_feature_t's order: knight rank 4, 5, 6, 7 and 8, exchange, hole,
+// flank, bishop, reach. A square's colour is its row plus file, odd or even,
+// rows from a8.
+const outpost_case_t outpost_cases[] = {
+    {"4k3/8/8/4N3/3P4/8/8/4K3",
+     "e5 defended by d4, no Black pawn: rank 5, and nothing to exchange; "
+     "space 11 safe and d2, d3 twice, Black's c5 and e5 attacked",
+     {{0, 1, 0, 0, 1, 0, 0, 0, 0}, {}},
+     true,
+     {{13, 13 * 7, 13}, {10, 10 * 7, 0}}},
+    {"4k3/5p2/8/4N3/3P4/8/8/4K3",
+     "f7 can still advance to attack e5: no outpost, no hole",
+     {{}, {}},
+     false,
+     {}},
+    {"4k3/8/8/4N3/8/8/8/4K3",
+     "e5 with no pawn defending it: a hole",
+     {{0, 0, 0, 0, 0, 1, 0, 0, 0}, {}},
+     false,
+     {}},
+    {"4k3/8/8/8/3N4/2P5/8/4K3",
+     "d4 defended by c3: own rank 4 on file d; the knight holds the one post",
+     {{1, 0, 0, 0, 1, 0, 0, 0, 0}, {}},
+     false,
+     {}},
+    {"4k3/8/2N5/1P6/8/8/8/4K3",
+     "c6 defended by b5: rank 6",
+     {{0, 0, 1, 0, 1, 0, 0, 0, 0}, {}},
+     false,
+     {}},
+    {"3N3k/2P5/8/8/8/8/8/4K3",
+     "d8 defended by c7: ranks 7 and 8",
+     {{0, 0, 0, 1, 1, 0, 0, 0, 0}, {}},
+     false,
+     {}},
+    {"2b1k3/8/8/4N3/3P4/8/8/4K3",
+     "e5, odd, against a bishop on c8, even: nothing to exchange",
+     {{0, 1, 0, 0, 1, 0, 0, 0, 0}, {}},
+     false,
+     {}},
+    {"4kb2/8/8/4N3/3P4/8/8/4K3",
+     "e5, odd, against a bishop on f8, odd: an exchange exists",
+     {{0, 1, 0, 0, 0, 0, 0, 0, 0}, {}},
+     false,
+     {}},
+    {"4k1n1/8/8/4N3/3P4/8/8/4K3",
+     "e5 against a knight: an exchange exists",
+     {{0, 1, 0, 0, 0, 0, 0, 0, 0}, {}},
+     false,
+     {}},
+    {"4k3/8/8/8/1N6/2P5/8/4K3",
+     "b4 defended by c3, off d and e on own rank 4: the flank",
+     {{0, 0, 0, 0, 0, 0, 1, 0, 0}, {}},
+     false,
+     {}},
+    {"4k3/8/8/4B3/3P4/8/8/4K3",
+     "a bishop on e5 defended by d4",
+     {{0, 0, 0, 0, 0, 0, 0, 1, 0}, {}},
+     false,
+     {}},
+    {"4k3/8/8/8/3P4/3N1N2/8/4K3",
+     "d3 jumps to c5 and e5, f3 to e5, both posts of d4 and empty: each "
+     "knight once",
+     {{0, 0, 0, 0, 0, 0, 0, 0, 2}, {}},
+     false,
+     {}},
+    {"4k3/8/8/4P3/3P4/3N1N2/8/4K3",
+     "e5 held by an own pawn: d3 reaches c5 still, f3 nothing",
+     {{0, 0, 0, 0, 0, 0, 0, 0, 1}, {}},
+     false,
+     {}},
+    {"4k3/8/8/8/2p5/8/3P4/4K3",
+     "space: d2 an own pawn and d3 attacked by c4, c4 itself safe for White; "
+     "for Black c5, c6, c7 behind c4, twice",
+     {{}, {}},
+     true,
+     {{10, 10 * 6, 0}, {15, 15 * 6, 0}}},
+};
+
+}  // namespace
+
+
+TEST_SUITE("eval counts: S102's outposts and space")
+{
+  TEST_CASE_FIXTURE(counts_fixture_t,
+                    "the engine counts the outposts and space the walk counts")
+  {
+    // Every count non-zero for each side somewhere, so the comparison is not
+    // vacuous.
+    int outposts[2][OUTPOST_FEATURE_COUNT] = {};
+    int space[2][SPACE_FEATURE_COUNT] = {};
+    size_t checked = 0;
+
+    for (const std::string& fen : threat_population()) {
+      outpost_space_t engine;
+      check_outpost_space(fen, &engine);
+
+      for (int side = 0; side < 2; ++side) {
+        for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+          outposts[side][f] += (engine.outpost[side][f] != 0);
+        }
+        for (int f = 0; f < SPACE_FEATURE_COUNT; ++f) {
+          space[side][f] += (engine.space[side][f] != 0);
+        }
+      }
+
+      checked++;
+    }
+
+    // Preconditions, not goldens: at the landing 12127 positions, the rarest
+    // count non-zero on 26.
+    CHECK(checked > 10000);
+
+    int fewest = INT32_MAX;
+    for (int side = 0; side < 2; ++side) {
+      for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+        CAPTURE(side);
+        CAPTURE(f);
+        CHECK(outposts[side][f] > 20);
+        fewest = std::min(fewest, outposts[side][f]);
+      }
+      for (int f = 0; f < SPACE_FEATURE_COUNT; ++f) {
+        CAPTURE(side);
+        CAPTURE(f);
+        CHECK(space[side][f] > 20);
+        fewest = std::min(fewest, space[side][f]);
+      }
+    }
+    MESSAGE("outposts and space walk: " << checked << " positions; the "
+                                        << "rarest count is non-zero on "
+                                        << fewest);
+  }
+
+  // Each hand case as written and as its colour mirror, where White's counts
+  // are Black's. Every outpost cell is reached by each side, which the loop
+  // at the end checks.
+  TEST_CASE_FIXTURE(counts_fixture_t,
+                    "the walk and the engine count the outposts and space by "
+                    "hand")
+  {
+    int reached[2][OUTPOST_FEATURE_COUNT] = {};
+
+    for (const outpost_case_t& item : outpost_cases) {
+      for (const bool mirror : {false, true}) {
+        const std::string placement = item.placement;
+        const std::string fen = mirror ? mirror_fen(placement + " w - - 0 1")
+                                       : placement + " w - - 0 1";
+        CAPTURE(item.what);
+        CAPTURE(mirror);
+
+        outpost_space_t engine;
+        check_outpost_space(fen, &engine);
+
+        for (int side = 0; side < 2; ++side) {
+          const int from = mirror ? 1 - side : side;
+          CAPTURE(side);
+
+          for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+            CAPTURE(f);
+            CHECK(engine.outpost[side][f] == item.outpost[from][f]);
+            reached[side][f] += (item.outpost[from][f] != 0);
+          }
+
+          if (!item.space_named) { continue; }
+          for (int f = 0; f < SPACE_FEATURE_COUNT; ++f) {
+            CAPTURE(f);
+            CHECK(engine.space[side][f] == item.space[from][f]);
+          }
+        }
+      }
+    }
+
+    for (int side = 0; side < 2; ++side) {
+      for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+        CAPTURE(side);
+        CAPTURE(f);
+        CHECK_MESSAGE(reached[side][f] > 0, "never reached by hand");
+      }
+    }
+  }
+}

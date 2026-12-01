@@ -13,7 +13,7 @@
 // appended its passed pawn family after tempo, 1013; S125 its pawn structure
 // family after S123's, 1073; S101 its threat family after S125's, 1121; S122
 // its king safety family after S101's, 1171; S124 its endgame family after
-// S122's, 1190.
+// S122's, 1190; S102 its outposts and space after S124's, 1214.
 #include <cstddef>
 #include <cstdint>
 #include "eval_tables.hpp"
@@ -240,6 +240,26 @@ static_assert(MOPUP_COUNT == static_cast<size_t>(MOPUP_FEATURE_COUNT) &&
                       static_cast<size_t>(ENDGAME_CELL_COUNT),
               "S124's arrays are the engine's counts and cells");
 
+// S102's outposts and space (DEC-351), appended after S124's for the same
+// reason (src/evaluation.hpp defines the counts), both linear terms of stage
+// one's positional pair, a middlegame and an endgame half each:
+//
+//   outpost  knights on an outpost by own rank 4 (d and e), 5, 6, 7 and 8;
+//            the no-exchange knights; knights on a hole; the flank's knights;
+//            bishops on an outpost; knights one move from an open outpost, 9
+//   space    the count, the count times open files, the count times own
+//            knights to queens, 3
+//
+// 24 parameters, each family a group of its own in tools/tuner_groups.hpp and
+// each of DEC-351's nine parts a term of its group. Widths from the engine's
+// own arrays, as above.
+constexpr size_t OUTPOST_COUNT = sizeof(outpost_mg) / sizeof(outpost_mg[0]);
+constexpr size_t SPACE_COUNT = sizeof(space_mg) / sizeof(space_mg[0]);
+
+static_assert(OUTPOST_COUNT == static_cast<size_t>(OUTPOST_FEATURE_COUNT) &&
+                  SPACE_COUNT == static_cast<size_t>(SPACE_FEATURE_COUNT),
+              "S102's arrays are the engine's counts");
+
 constexpr size_t MG_BASE = MATERIAL_COUNT;
 constexpr size_t EG_BASE = MATERIAL_COUNT + SQUARE_COUNT;
 constexpr size_t MOB_MG_BASE = EG_BASE + SQUARE_COUNT;
@@ -305,6 +325,10 @@ constexpr size_t KSC_EG_BASE = KSC_MG_BASE + KS_CURVE_COUNT;
 constexpr size_t MOP_MG_BASE = KSC_EG_BASE + KS_CURVE_COUNT;
 constexpr size_t MOP_EG_BASE = MOP_MG_BASE + MOPUP_COUNT;
 constexpr size_t EGS_BASE = MOP_EG_BASE + MOPUP_COUNT;
+constexpr size_t OUT_MG_BASE = EGS_BASE + ENDGAME_SCALE_COUNT;
+constexpr size_t OUT_EG_BASE = OUT_MG_BASE + OUTPOST_COUNT;
+constexpr size_t SPC_MG_BASE = OUT_EG_BASE + OUTPOST_COUNT;
+constexpr size_t SPC_EG_BASE = SPC_MG_BASE + SPACE_COUNT;
 
 // Where each block ends, so that no group has to run to PARAM_COUNT: every
 // `--only` group in tools/tuner_groups.hpp ends at its own block's end, and
@@ -334,6 +358,8 @@ constexpr size_t KS_STORM_END = KSS_EG_BASE + KS_STORM_COUNT;
 constexpr size_t KS_CURVE_END = KSC_EG_BASE + KS_CURVE_COUNT;
 constexpr size_t MOPUP_END = MOP_EG_BASE + MOPUP_COUNT;
 constexpr size_t ENDGAME_SCALE_END = EGS_BASE + ENDGAME_SCALE_COUNT;
+constexpr size_t OUTPOST_END = OUT_EG_BASE + OUTPOST_COUNT;
+constexpr size_t SPACE_END = SPC_EG_BASE + SPACE_COUNT;
 
 constexpr size_t PARAM_COUNT =
     MATERIAL_COUNT + 2 * SQUARE_COUNT + 2 * MOBILITY_COUNT +
@@ -347,11 +373,11 @@ constexpr size_t PARAM_COUNT =
     2 * HANGING_PAWN_COUNT + 2 * THREAT_KING_COUNT + 2 * THREAT_PUSH_COUNT +
     2 * KS_CHECKS_COUNT + 2 * KS_WEAK_COUNT + 2 * KS_DEFENDERS_COUNT +
     2 * KS_STORM_COUNT + 2 * KS_CURVE_COUNT + 2 * MOPUP_COUNT +
-    ENDGAME_SCALE_COUNT;
+    ENDGAME_SCALE_COUNT + 2 * OUTPOST_COUNT + 2 * SPACE_COUNT;
 
-static_assert(ENDGAME_SCALE_END == PARAM_COUNT,
-              "a block was appended after S124's scale factors: give it an "
-              "end constant and a group of its own");
+static_assert(SPACE_END == PARAM_COUNT,
+              "a block was appended after S102's space: give it an end "
+              "constant and a group of its own");
 
 
 // The constants the engine currently ships, as the parameter vector. This is
@@ -479,5 +505,9 @@ inline void starting_params(double* params)
   for (size_t c = 0; c < ENDGAME_SCALE_COUNT; ++c) {
     params[EGS_BASE + c] = endgame_scale[c];
   }
+
+  // S102's two families, the same way.
+  block(OUT_MG_BASE, OUT_EG_BASE, OUTPOST_COUNT, outpost_mg, outpost_eg);
+  block(SPC_MG_BASE, SPC_EG_BASE, SPACE_COUNT, space_mg, space_eg);
 }
 }  // namespace tuner_layout

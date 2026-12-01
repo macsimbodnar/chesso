@@ -42,6 +42,13 @@
 // about the finite difference enters the rule; the case's relative error at TARGET is
 // printed after the pick, a reading.
 //
+// OPTION B1, 2026-11-11 (S102's phase 1, landed with it by DEC-361; the S102 step
+// file). The clamp case takes each column's central difference at h / s_p, s_p the
+// largest |d score / d p| over the fixture's rows at its parameters, floored at 1, so
+// the reading after the pick takes TARGET's at H / s_TARGET over the rows it reads.
+// The rule reads the analytic gradient alone, so what it picks, or that it picks
+// nothing, does not move.
+//
 // IT RE-DERIVES ITS OWN PAIR (DEC-142). The base is the fixture's first BASE_ROWS = 124
 // rows, every row before the pair, asserted against the pair's marker comment in
 // tests/test_eval_positions.hpp when the marker is there, read from S124_POSITIONS_HPP
@@ -198,7 +205,20 @@ bool read_target(const std::vector<std::string>& fens,
                         &analytic);
 
   const tuner_trace::model_t& model = tuner_trace::engine_model();
-  const double h = H;
+  const double plain_h = H;
+  // Option B1 (the header): the step over TARGET's scale on these rows.
+  constexpr double slope_step = 1.0 / 1024.0;
+  const double kept = params[TARGET];
+  double largest = 0.0;
+  for (size_t row = 0; row < data.size(); ++row) {
+    params[TARGET] = kept + slope_step;
+    const double s_up = tuner_trace::score(model, data, row, params.data());
+    params[TARGET] = kept - slope_step;
+    const double s_down = tuner_trace::score(model, data, row, params.data());
+    largest = std::max(largest, std::fabs(s_up - s_down) / (2.0 * slope_step));
+  }
+  params[TARGET] = kept;
+  const double h = plain_h / std::max(1.0, largest);
   const double saved = params[TARGET];
   params[TARGET] = saved + h;
   const double up = tuner_trace::error_range(model, data, params.data(), 1.0, index, 0,

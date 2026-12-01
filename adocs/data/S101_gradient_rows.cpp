@@ -71,6 +71,12 @@
 //
 // Without the build line's CHESSO_SOURCE_DIR load_json reads the JSON suites
 // relative to the working directory, and since S324 the build makes no copy of them.
+//
+// OPTION B1, 2026-11-11 (S102's phase 1, landed with it by DEC-361; the S102 step
+// file). The case takes each column's central difference at h / s_p, s_p the largest
+// |d score / d p| over the fixture's rows at its parameters, floored at 1, so the
+// reading printed after the pick takes TARGET's at 0.01 / s_TARGET over the rows it
+// reads. The rule reads the analytic gradient alone, so its pick does not move.
 #ifndef CHESSO_SOURCE_DIR
 #error "build with -DCHESSO_SOURCE_DIR=\"<repository root>\", as the header says"
 #endif
@@ -197,7 +203,20 @@ bool read_target(const std::vector<std::string>& fens,
                         &analytic);
 
   const tuner_trace::model_t& model = tuner_trace::engine_model();
-  const double h = 0.01;
+  const double plain_h = 0.01;
+  // Option B1 (the header): the step over TARGET's scale on these rows.
+  constexpr double slope_step = 1.0 / 1024.0;
+  const double kept = params[TARGET];
+  double largest = 0.0;
+  for (size_t row = 0; row < data.size(); ++row) {
+    params[TARGET] = kept + slope_step;
+    const double s_up = tuner_trace::score(model, data, row, params.data());
+    params[TARGET] = kept - slope_step;
+    const double s_down = tuner_trace::score(model, data, row, params.data());
+    largest = std::max(largest, std::fabs(s_up - s_down) / (2.0 * slope_step));
+  }
+  params[TARGET] = kept;
+  const double h = plain_h / std::max(1.0, largest);
   const double saved = params[TARGET];
   params[TARGET] = saved + h;
   const double up = tuner_trace::error_range(model, data, params.data(), 1.0, index, 0,
@@ -384,7 +403,8 @@ TEST_CASE("S101: pick the fixture rows DEC-316 owes passed_king_own_mg[5]")
       target_reading_t after;
       REQUIRE(read_target(base, path, &before));
       REQUIRE(read_target(rows, path, &after));
-      printf("the case's relative error at parameter %zu, h 0.01, no part of the rule:\n",
+      printf("the case's relative error at parameter %zu, h 0.01 over its scale (B1), no "
+             "part of the rule:\n",
              TARGET);
       for (const target_reading_t* r : {&before, &after}) {
         printf("  %s: %.5e, analytic %+.6e, numeric %+.6e, difference %.3e\n",

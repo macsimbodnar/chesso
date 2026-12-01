@@ -51,7 +51,7 @@ inline constexpr const char* GROUP_LIST =
     "backward_ranks, phalanx, supported, weak_unopposed, threat_pawn, "
     "threat_piece, threat_minor, hanging_piece, hanging_pawn, threat_king, "
     "threat_push, ks_checks, ks_weak, ks_defenders, ks_storm, ks_curve, mopup, "
-    "endgame_scale";
+    "endgame_scale, outposts, space";
 
 
 // The piece placement group's terms, S135, each a name `--only` and `--freeze`
@@ -169,6 +169,46 @@ inline constexpr const char* SCALE_TERM_LIST =
     "endgame_scale.f1, endgame_scale.f2, endgame_scale.f3";
 
 
+// S102's parts (DEC-351 (2), (3) and (7)), the screen's nine in its order (Q4
+// (a)): the page's outpost and its factor, then the four departures, then
+// space's count and the weight's two factors. Columns of the outposts and
+// space groups, in outpost_feature_t's and space_feature_t's order. The names
+// are the ruling's own, `outpost.` before the outposts group's parts.
+inline constexpr placement_term_t OUTPOST_TERMS[] = {
+    {"outpost.knight", 0, 4}, {"outpost.exchange", 4, 1},
+    {"outpost.hole", 5, 1},   {"outpost.flank", 6, 1},
+    {"outpost.bishop", 7, 1}, {"outpost.reach", 8, 1},
+};
+
+inline constexpr size_t OUTPOST_TERM_COUNT =
+    sizeof(OUTPOST_TERMS) / sizeof(OUTPOST_TERMS[0]);
+
+static_assert(OUTPOST_TERMS[OUTPOST_TERM_COUNT - 1].first +
+                      OUTPOST_TERMS[OUTPOST_TERM_COUNT - 1].width ==
+                  tuner_layout::OUTPOST_COUNT,
+              "the engine's outpost arrays changed width: name the parts here "
+              "again");
+
+inline constexpr placement_term_t SPACE_TERMS[] = {
+    {"space.count", 0, 1},
+    {"space.open", 1, 1},
+    {"space.pieces", 2, 1},
+};
+
+inline constexpr size_t SPACE_TERM_COUNT =
+    sizeof(SPACE_TERMS) / sizeof(SPACE_TERMS[0]);
+
+static_assert(SPACE_TERMS[SPACE_TERM_COUNT - 1].first +
+                      SPACE_TERMS[SPACE_TERM_COUNT - 1].width ==
+                  tuner_layout::SPACE_COUNT,
+              "the engine's space arrays changed width: name the parts here "
+              "again");
+
+inline constexpr const char* OUTPOST_SPACE_TERM_LIST =
+    "outpost.knight, outpost.exchange, outpost.hole, outpost.flank, "
+    "outpost.bishop, outpost.reach, space.count, space.open, space.pieces";
+
+
 // Marks the parameters a --only group leaves free; the rest keep the value the
 // engine ships and come out of the run unchanged.
 //
@@ -209,6 +249,36 @@ inline bool free_mask(const std::string& group, std::vector<uint8_t>* mask)
     }
 
     return true;
+  }
+
+  // An outpost or a space part, S102, the same way over its group's halves.
+  const struct
+  {
+    const placement_term_t* terms;
+    size_t count;
+    size_t mg_base;
+    size_t eg_base;
+  } s102_groups[] = {
+      {OUTPOST_TERMS, OUTPOST_TERM_COUNT, tuner_layout::OUT_MG_BASE,
+       tuner_layout::OUT_EG_BASE},
+      {SPACE_TERMS, SPACE_TERM_COUNT, tuner_layout::SPC_MG_BASE,
+       tuner_layout::SPC_EG_BASE},
+  };
+
+  for (const auto& parts : s102_groups) {
+    for (size_t t = 0; t < parts.count; ++t) {
+      const placement_term_t& term = parts.terms[t];
+      if (group != term.name) { continue; }
+
+      mask->assign(PARAM_COUNT, 0);
+
+      for (size_t i = 0; i < term.width; ++i) {
+        (*mask)[parts.mg_base + term.first + i] = 1;
+        (*mask)[parts.eg_base + term.first + i] = 1;
+      }
+
+      return true;
+    }
   }
 
   // A scale factor part, S124, its cells of the one-half block.
@@ -373,6 +443,14 @@ inline bool free_mask(const std::string& group, std::vector<uint8_t>* mask)
     // S124's thirteen factors, one half each; the parts above split it.
     first = tuner_layout::EGS_BASE;
     last = tuner_layout::ENDGAME_SCALE_END;
+  } else if (group == "outposts") {
+    // S102's outposts, nine cells a half (DEC-351 (2)); its six parts above.
+    first = tuner_layout::OUT_MG_BASE;
+    last = tuner_layout::OUTPOST_END;
+  } else if (group == "space") {
+    // S102's space, three cells a half (DEC-351 (3)); its three parts above.
+    first = tuner_layout::SPC_MG_BASE;
+    last = tuner_layout::SPACE_END;
   } else {
     return false;
   }
@@ -662,8 +740,10 @@ inline void box_scales(double* params)
 // its weights' (src/evaluation.hpp; DEC-331 (6): the nearest supported cell of
 // the same array and half), or S101's seven arrays and S122's four linear
 // ones the same way, never the curve; half mg or eg; or since S124
-// endgame_scale, its thirteen factors, one half and so no suffix; scale 1
-// when absent. A cell is tied
+// endgame_scale, its thirteen factors, one half and so no suffix; or since
+// S102 outpost or space followed by _<half>, by their weights' cells
+// (DEC-326 (5): the 7-and-8 knight cell is one cell already); scale 1 when
+// absent. A cell is tied
 // once at most, never to itself, and an anchor is never tied, so no tie reads a
 // value another tie has yet to write.
 struct tie_t
@@ -749,6 +829,11 @@ inline bool tie_row(const std::string& name, size_t* base, size_t* width)
        tuner_layout::KS_DEFENDERS_COUNT},
       {"ks_storm", tuner_layout::KSS_MG_BASE, tuner_layout::KSS_EG_BASE,
        tuner_layout::KS_STORM_COUNT},
+      // S102's two, by outpost_feature_t's and space_feature_t's cells.
+      {"outpost", tuner_layout::OUT_MG_BASE, tuner_layout::OUT_EG_BASE,
+       tuner_layout::OUTPOST_COUNT},
+      {"space", tuner_layout::SPC_MG_BASE, tuner_layout::SPC_EG_BASE,
+       tuner_layout::SPACE_COUNT},
   };
 
   for (const family_row_t& row : rows) {

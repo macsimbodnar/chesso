@@ -734,6 +734,139 @@ struct endgame_family_t
 // Not on the hot path: the functions stage one calls, collected.
 void endgame_family_counts(const board_t* board, endgame_family_t* out);
 
+// S102's outposts and space (DEC-351): twelve linear cells in stage one's
+// positional pair, inside S124's E1, before its one taper -- no new division
+// and no clamp. Landed at its identity, every weight zero, `No functional
+// change`; the nine parts are screened offline and the family shares one SPRT
+// (DEC-259). From the descriptions of CPW *Outposts*, *Center* and *Space*
+// (read 2026-11-04, DEC-221); every definition below is chesso's own and is
+// stated exactly, because the walk in tests/test_walked_counts.hpp is written
+// from it. No page gives a number and no engine's mask or constant was read
+// (DEC-105, DEC-134). Nothing here reads who is winning: each count is men
+// and squares picked by pawn attacks, files and ranks.
+//
+// White's squares are given; Black's are their mirror, rank r to 9 - r, and
+// "own rank" is the side's own. A term is White's count less Black's.
+//
+//   span[c]     every square a pawn of c's can ever attack as it advances:
+//               the files beside c's front span, src/evaluation.cpp
+//               pawn_pass's attack span.
+//   attacks[c]  the squares c's pawns attack now.
+//   region[c]   the page's "in the center or on the opponent's half of the
+//               board": CPW *Center*'s four inner squares and own ranks 5 to
+//               8, so own rank 4 on files d and e and every square of own
+//               ranks 5 to 8.
+//   hole[c]     a square of region[c] outside span[enemy] (the page's "no
+//               longer attackable by opponent pawns").
+//   outpost[c]  a hole attacks[c] holds (the page's "defended by an own pawn").
+//
+// The outpost family, own men on those squares, each man counted once:
+//
+//   knight      knights on an outpost, four cells by the square's own rank:
+//               rank 4 (files d and e), rank 5, rank 6, ranks 7 and 8 together
+//               (P1, the page's form).
+//   exchange    knights on an outpost where the enemy has no knight and no
+//               bishop on the outpost square's colour (P2, the page's "no
+//               minors that he can exchange for an outpost piece").
+//   hole        knights on a hole attacks[c] does not hold (P3, a departure:
+//               the defended clause left out, beside P1 and not instead).
+//   flank       knights on own rank 4 off files d and e, outside span[enemy]
+//               and in attacks[c] (P4, a departure: the region widened by the
+//               rest of own rank 4).
+//   bishop      bishops on an outpost (P5, the page's "diagonal outpost",
+//               named and not defined: the page's clauses with a bishop).
+//   reach       own knights in the knight moves of the outpost squares no
+//               own man stands on, defined set-wise: a knight counts once
+//               however many of them it reaches (P6, the page's "about to be
+//               occupied by a knight"; the one-move rule is chesso's own).
+//               A knight is in the knight moves of a set exactly when one of
+//               its jumps lands in it, so the per-knight form is the same
+//               number (adocs/data/S102_census.txt, 0 of 12614588 side-counts
+//               apart).
+//
+// The space family, CPW *Space*'s area and its doubling:
+//
+//   area[c]     files c to f on own ranks 2 to 4, twelve squares.
+//   safe[c]     a square of area[c] no own pawn stands on and attacks[enemy]
+//               does not hold ("safe" is chesso's reading, pawns alone).
+//   rear[c]     the squares behind an own pawn on its file, strictly (the
+//               page's "rearspan").
+//   count       safe squares, those on rear[c] twice, 0 to 24 (P7, "counting
+//               twice if on a rearspan of an own pawn").
+//   open        count times the files with no pawn of either colour, 0 to 8
+//               (P8).
+//   pieces      count times the side's own knights, bishops, rooks and
+//               queens (P9).
+//
+// P8 and P9 are the page's "multiplied by a weight, determined by the number
+// of own pieces minus number of open files" with its two factors apart; the
+// page's own form is the tie w8 = -w9 (DEC-351, Q3 (c)).
+//
+// **Where each is computed, the accepts' clause.** The outposts read knights
+// and bishops, so they cannot sit in the pawn entry (DEC-332 (3)): stage one's
+// outside_pawn_terms() builds the span and the pawn attacks from the two pawn
+// bitboards at every evaluation, behind a gate -- no knight on the board and
+// no bishop in its side's region, and every outpost count is zero. Space reads
+// pawns alone but for P9's factor: pawn_pass() computes the count and P7 and
+// P8 on a table miss from fills it already makes, into the entry's score, and
+// stores the count in the entry as SPACE_PAWNLESS less it
+// (src/data_structures.hpp, pawn_entry_t); outside_pawn_terms() decodes it
+// for P9. No second pawn pass and no pass over the board: the knight moves of
+// a set are a fixed eight shifts and masks (DEC-351 (11)).
+enum outpost_feature_t
+{
+  OUTPOST_KNIGHT_RANK4,
+  OUTPOST_KNIGHT_RANK5,
+  OUTPOST_KNIGHT_RANK6,
+  OUTPOST_KNIGHT_RANK78,
+  OUTPOST_EXCHANGE,
+  OUTPOST_HOLE,
+  OUTPOST_FLANK,
+  OUTPOST_BISHOP,
+  OUTPOST_REACH,
+  OUTPOST_FEATURE_COUNT
+};
+
+enum space_feature_t
+{
+  SPACE_AREA,
+  SPACE_OPEN,
+  SPACE_PIECES,
+  SPACE_FEATURE_COUNT
+};
+
+extern const int outpost_mg[OUTPOST_FEATURE_COUNT];
+extern const int outpost_eg[OUTPOST_FEATURE_COUNT];
+extern const int space_mg[SPACE_FEATURE_COUNT];
+extern const int space_eg[SPACE_FEATURE_COUNT];
+
+// The family's counts per side, WHITE first, in the feature orders above:
+// `space` holds each side's own count and its two products, so a term's
+// coefficient is the White row less the Black one. The sets are the ones the
+// outpost counts read, for the mirror cases: `holes` and `outposts` in each
+// side's region, filled whatever the board's men. tests/test_eval_model holds
+// the counts to the walk.
+struct outpost_space_t
+{
+  int outpost[2][OUTPOST_FEATURE_COUNT];
+  int space[2][SPACE_FEATURE_COUNT];
+  bb_t holes[2];
+  bb_t outposts[2];
+};
+
+// Not on the hot path: the collecting instantiations of the two passes stage
+// one makes, every count computed whatever the weights.
+void outpost_space_counts(const board_t* board, outpost_space_t* out);
+
+// The pawn entry of two pawn sets as the collecting pass writes it, every
+// field the entry holds written whatever the weights, for the entry's
+// zero-slot rule (src/data_structures.hpp): tests/test_evaluation.cpp holds a
+// pawnless structure's entry to the zero slot byte for byte. Not on the hot
+// path.
+void pawn_entry_collected(bb_t white_pawns,
+                          bb_t black_pawns,
+                          pawn_entry_t* out);
+
 // The piece placement weights, indexed by feature: 0 bishop pair, 1 rook on an
 // open file, 2 rook on a half-open file, 3 bad bishop, 4 bad bishop rammed, 5
 // trapped minor, 6 trapped rook. Exposed for the same reason as the weights
@@ -1027,6 +1160,8 @@ extern const std::array<score_t, 6> phalanx_score;
 extern const std::array<score_t, 5> supported_score;
 extern const std::array<score_t, 1> weak_unopposed_score;
 extern const std::array<score_t, MOPUP_FEATURE_COUNT> mopup_score;
+extern const std::array<score_t, OUTPOST_FEATURE_COUNT> outpost_score;
+extern const std::array<score_t, SPACE_FEATURE_COUNT> space_score;
 int capture_score(const board_t* board, move_t move);
 
 // The raw signed history a quiet move carries -- the butterfly entry plus

@@ -396,7 +396,7 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 **Reordered 2026-12-01 on two adversarial reviews (`adocs/audit/2026-12-01_plan_adversarial.md`, `adocs/audit/2026-12-01_adversarial.md`), DEC-364 to DEC-368.** The machine: S267's reading, then S126, then S127. Beside it, needing no machine: S343, S344, S347, and the fillers in compile windows. S025 and S265 are reserve files and carry no Open entry until S344 rules on them.
 
-1. S102  **phase 1 landing only** -- outpost and space terms in the evaluation, one family: the terms at zero weight with DEC-361's per-column step, rebased in `../chesso-s102p1b`, `No functional change`; **its screen waits on DEC-366's outcome and on S126** (DEC-367)
+1. S102  **phase 1 landed 2026-12-01, its screen waits** -- outpost and space terms in the evaluation, one family: the terms are in the tree at zero weight, 24 tuner columns, with DEC-361's per-column step in `test_tuner_gradient`, `No functional change`; **phase 2, the screen and its SPRT, runs only as DEC-366's outcome says, after S126** (DEC-367); no screen script exists yet
 2. S267  **the reading, next on the machine (DEC-366)** -- the drift match against `1680439` read against 232, its 32+0.32 reading, and one seven-anchor gauntlet in S152's form at 10+0.2, on HEAD, about 8.5 h, the three outcomes written first
 3. S126  **moved up, DEC-367** -- every constant in the evaluation is refitted once the search that consumes them has stopped moving, on the law-correct corpus (DEC-349); opens with a research pass
 4. S127  the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)

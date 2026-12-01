@@ -205,12 +205,51 @@ std::vector<double> results_of(const dataset_t& data)
 // is exactly zero, tempo's is the whole corpus -- so the error is relative to
 // the larger of the pair, with an absolute floor for the ones that are
 // legitimately zero.
+//
+// Each column's step is h / step_scale() since option B1 (DEC-361, landed
+// with S102's phase 1; the S102 step file). A column whose coefficients run
+// to the hundreds -- S102's space products, 360 a side -- has a curvature
+// that many times a plain weight's, and at the plain step its O(h^2) term
+// took the clamp case past its bound with the derivative right (Richardson's
+// difference read 1.3e-10 there). Over its scale, each column's truncation
+// sits where a plain weight's does. h, the metric and every bound are
+// unchanged, and a planted error still reads red (the case after the gradient
+// case's).
 struct difference_check_t
 {
   double worst = 0.0;
   size_t worst_param = 0;
   size_t checked = 0;
 };
+
+
+// Option B1's scale, the rule adocs/data/S102_clamp_options.cpp wrote on
+// 2026-11-11 before it ran: the largest |d score / d p| over the fixture's
+// rows at the case's parameters, each the central difference of the row's
+// score at 2^-10, floored at 1 so that no step grows past h. Every term is
+// linear, bilinear (the factor) or quadratic (the curve) in one parameter
+// between kinks, so that difference is the derivative; for a plain linear
+// weight it is its coefficient times its taper weight.
+double step_scale(const tuner_trace::model_t& model,
+                  const dataset_t& data,
+                  std::vector<double>* params,
+                  size_t p)
+{
+  constexpr double slope_step = 1.0 / 1024.0;
+  const double saved = (*params)[p];
+  double largest = 0.0;
+
+  for (size_t row = 0; row < data.size(); ++row) {
+    (*params)[p] = saved + slope_step;
+    const double up = tuner_trace::score(model, data, row, params->data());
+    (*params)[p] = saved - slope_step;
+    const double down = tuner_trace::score(model, data, row, params->data());
+    largest = std::max(largest, std::fabs(up - down) / (2.0 * slope_step));
+  }
+
+  (*params)[p] = saved;
+  return std::max(1.0, largest);
+}
 
 difference_check_t check_differences(const tuner_trace::model_t& model,
                                      const dataset_t& data,
@@ -226,19 +265,20 @@ difference_check_t check_differences(const tuner_trace::model_t& model,
   difference_check_t out;
 
   for (size_t p = first; p < std::min(last, model.param_count); ++p) {
+    const double step = h / step_scale(model, data, &params, p);
     const double saved = params[p];
 
-    params[p] = saved + h;
+    params[p] = saved + step;
     const double up = tuner_trace::error_range(
         model, data, params.data(), k, index, 0, index.size(), 1, target);
 
-    params[p] = saved - h;
+    params[p] = saved - step;
     const double down = tuner_trace::error_range(
         model, data, params.data(), k, index, 0, index.size(), 1, target);
 
     params[p] = saved;
 
-    const double numeric = (up - down) / (2.0 * h);
+    const double numeric = (up - down) / (2.0 * step);
     const double scale = std::max(std::fabs(numeric), std::fabs(analytic[p]));
     const double error = (scale > 1e-12)
                              ? std::fabs(numeric - analytic[p]) / scale
@@ -669,6 +709,13 @@ TEST_CASE("the fixture sits clear of the clamp at the shipped constants")
 // alone; the same rule then re-picked the pair at that candidate (DEC-354),
 // and with it the case reads 8.61e-07 at 984, under the bound by 1.16
 // (adocs/data/S122_goldens.txt, adocs/data/S122_gradient_options.txt).
+// Under option B1 (DEC-361; the S102 step file), each column's step over
+// its scale (check_differences() says why), at S102's identity on its 132
+// rows the case reads 1.44054e-07 at 992, passed_king_enemy_mg[1], whose
+// scale is 1.75, a factor of 6.94, where the plain step read 8.58509e-07 at
+// 984 there (adocs/data/S102_b1_reading.txt). DEC-316's pairs stay: without
+// S101's, re-picked at S122, B1 reads 2.11e-06 at 1171, red
+// (adocs/data/S102_clamp_options.txt).
 TEST_CASE("gradient() is the derivative of the error it descends")
 {
   const std::string path = fixture_path();
@@ -759,6 +806,81 @@ TEST_CASE("gradient() is the derivative of the error it descends")
 }
 
 
+// Option B1's price, held: a smaller step must not blind the relative check.
+// Over the case above's fixture and setting, two columns' analytic gradients
+// are planted wrong by 1e-5 relative, ten times the bound, and each must read
+// red: the column of the largest scale, whose step B1 shrinks most and whose
+// difference sits nearest the cancellation floor, and the column of the
+// smallest gradient above 1e-12, where that floor is largest against the
+// gradient. The precondition first: unplanted, each reads green, and the
+// large column's scale is past 10, so the scaled step is the one under test.
+TEST_CASE("a planted error in the gradient reads red under the scaled step")
+{
+  const std::string path = fixture_path();
+  REQUIRE(write_fixture(path));
+
+  dataset_t data;
+  REQUIRE(load_fixture(path, &data));
+
+  std::vector<double> params(PARAM_COUNT, 0.0);
+  tuner_layout::starting_params(params.data());
+
+  const std::vector<uint32_t> index = every_row(data);
+  const std::vector<double> target = results_of(data);
+  const double k = 1.0;
+  const tuner_trace::model_t& model = tuner_trace::engine_model();
+
+  std::vector<double> analytic;
+  tuner_trace::gradient(data, params.data(), k, index, 0, data.size(), 1,
+                        target, &analytic);
+  REQUIRE(analytic.size() == PARAM_COUNT);
+
+  size_t large = 0;
+  double large_scale = 0.0;
+  size_t small = 0;
+  double small_gradient = INFINITY;
+  for (size_t p = 0; p < PARAM_COUNT; ++p) {
+    const double scale = step_scale(model, data, &params, p);
+    if (scale > large_scale) {
+      large_scale = scale;
+      large = p;
+    }
+    const double g = std::fabs(analytic[p]);
+    if (g > 1e-12 && g < small_gradient) {
+      small_gradient = g;
+      small = p;
+    }
+  }
+
+  CAPTURE(large);
+  CAPTURE(large_scale);
+  CAPTURE(small);
+  CAPTURE(small_gradient);
+  REQUIRE(large_scale > 10.0);
+
+  for (const size_t p : {large, small}) {
+    CAPTURE(p);
+    const difference_check_t clean = check_differences(
+        model, data, params, k, index, target, analytic, 0.01, p, p + 1);
+    CAPTURE(clean.worst);
+    REQUIRE(clean.worst < 1e-6);
+
+    std::vector<double> planted = analytic;
+    planted[p] *= 1.0 + 1e-5;
+    const difference_check_t red = check_differences(
+        model, data, params, k, index, target, planted, 0.01, p, p + 1);
+    CAPTURE(red.worst);
+    MESSAGE("planted at " << p << ", scale "
+                          << step_scale(model, data, &params, p) << ", |g| "
+                          << std::fabs(analytic[p]) << ": " << clean.worst
+                          << " clean, " << red.worst << " planted");
+    CHECK(red.worst >= 1e-6);
+  }
+
+  std::filesystem::remove(path);
+}
+
+
 // S124's product, DEC-350 (5): the factor f_c times E1, its derivative in the
 // cell and its chain rule into every piece value and every positional
 // endgame weight, checked against central differences at cells that move
@@ -791,6 +913,14 @@ TEST_CASE("gradient() is the derivative of the error it descends")
 // 8.99624e-6 at 646, psqt_eg[queen][b8], the same rule picks two pairs, and
 // the case reads 8.30801e-7 at 435, psqt_eg[pawn][g3], over 5721 rows, a
 // factor of 1.20, under GCC and clang alike.
+// S102 (2026-11-13), its outposts and space at their identity, its loops
+// ending at ENDGAME_SCALE_END and its step option B1's (DEC-361): on S341's
+// rows the case reads 8.30801e-7 at 435 over the same 5721 rows and 494
+// parameters, a factor of 1.20, 636 next at 3.76149e-7, and the script, its
+// reached set and its step the case's, picks S341's two pairs again
+// (adocs/data/S102_rebase_goldens.txt). On libstdc++'s draw with DEC-356's
+// pair the same S102 tree read 7.23043e-7 at 1202, outpost_eg[3], a factor of
+// 1.38, with B1 and without (the S102 step file).
 TEST_CASE("the endgame factor's gradient is the derivative, chain rule in")
 {
   const dataset_t data = endgame_rows(true);
@@ -835,7 +965,9 @@ TEST_CASE("the endgame factor's gradient is the derivative, chain rule in")
        tuner_trace::feature_table().features) {
     if (f.site == tuner_trace::SITE_POSITIONAL) { reached[f.eg] = 1; }
   }
-  for (size_t p = MOP_MG_BASE; p < PARAM_COUNT; ++p) {
+  // S124's block alone: later blocks follow it by order only, held above.
+  const size_t s124_end = tuner_layout::ENDGAME_SCALE_END;
+  for (size_t p = MOP_MG_BASE; p < s124_end; ++p) {
     reached[p] = 1;
   }
 
@@ -865,7 +997,7 @@ TEST_CASE("the endgame factor's gradient is the derivative, chain rule in")
     CAPTURE(p);
     CHECK(std::fabs(analytic[p]) > 1e-12);
   }
-  for (size_t p = MOP_MG_BASE; p < PARAM_COUNT; ++p) {
+  for (size_t p = MOP_MG_BASE; p < s124_end; ++p) {
     CAPTURE(p);
     CHECK(std::fabs(analytic[p]) > 1e-12);
   }
@@ -1068,11 +1200,19 @@ TEST_CASE("the clamp's derivative is exact where it binds")
   // row 2.18 from the kink, finite differences 1.12e-7; +50 there reads
   // 2.05e-7, past the rule's 2e-7 (adocs/data/S124_rebase_goldens.txt). On
   // d83d6c0, before S122 landed, the same rows had left no push meeting the
-  // rule (the S124 step file). Re-run it whenever the
+  // rule (the S124 step file). With S102's four coverage pairs (132) at its
+  // identity no push met the rule, S102's products putting an O(h^2) term of
+  // their coefficients' size into the plain step, and +40 read 1.29173e-6 at
+  // 1211, red (adocs/data/S102_clamp_options.txt). Under option B1, each
+  // column's step over its scale (check_differences() says why; DEC-361, the
+  // S102 step file), it answers +50: six rows bound, the farthest at 360.4,
+  // the nearest other at 225.4, every row 38.29 from the kink, finite
+  // differences 1.72e-7; +40 also meets the rule there, every row 2.18 from
+  // the kink. Re-run it whenever the
   // constants or the fixture move; the precondition below re-establishes the
   // binding either way. A much larger push saturates the sigmoid everywhere,
   // which makes the finite difference itself unreliable.
-  constexpr double CLAMP_PUSH = 40.0;
+  constexpr double CLAMP_PUSH = 50.0;
 
   for (size_t t = 0; t < KING_SAFETY_COUNT; ++t) {
     params[KS_MG_BASE + t] += CLAMP_PUSH;
@@ -1107,7 +1247,10 @@ TEST_CASE("the clamp's derivative is exact where it binds")
   // h = 0.005, half the case above's: the push makes some scores large, so
   // the sigmoid's curvature -- the O(h^2) term -- is larger here, and at 0.01
   // the worst read 6.8e-7, too near the tolerance to survive a refit. S100's
-  // sweep puts 0.005 still above the cancellation floor.
+  // sweep puts 0.005 still above the cancellation floor. Since option B1 it is
+  // the step of a column whose scale is 1 and a column of scale s takes 0.005 /
+  // s: the pieces product, 1213, s 64 on these rows, read 5.27e-7 at +40 at the
+  // plain step and 1.44e-9 over its scale (adocs/data/S102_clamp_options.txt).
   const difference_check_t check =
       check_differences(tuner_trace::engine_model(), data, params, k, index,
                         target, analytic, 0.005);
@@ -1596,7 +1739,12 @@ TEST_CASE("the fit holds every gauge still and no score sees the hold")
   // most 7.5e-12, the smallest plain walk 1.3259
   // (adocs/data/S124_rebase_goldens.txt). Built on d83d6c0, before S122
   // landed, the same rows had moved the onset to 6 and the rule to 3 as well.
-  constexpr double ADAGRAD_HOLD_STEP = 3.0;
+  // S102's four coverage pairs at its identity (132 rows, 136 with the gauge
+  // rows) move the onset 6 -> 5, the rule answers 2: `apart` reads 9.09e-13
+  // at epoch 300 and at most 1.48e-12 through 1200 on the case's fixture,
+  // every read of the 98 starts at most 1.09e-11, the smallest plain walk
+  // 0.1133, 11 times its floor (adocs/data/S102_preconditions.txt).
+  constexpr double ADAGRAD_HOLD_STEP = 2.0;
   const double k = 1.0;
   const int epochs = 300;
 
@@ -2330,7 +2478,11 @@ dataset_t danger_positions()
 // where every side the group reads sits on the transform's rising part. The
 // linear parameters' derivative is the case above's; over these positions some
 // table columns' gradients nearly cancel across rows, and a relative error
-// there measures the sigmoid's curvature, not the derivative.
+// there measures the sigmoid's curvature, not the derivative. Under option B1
+// the danger inputs' scales are large, so their steps sit nearer the
+// cancellation floor: the case reads 9.97809e-8 at 1217, danger_mg[3], scale
+// 37.7, a factor of 10.0, where the plain step read 2.9167e-8 at 1222, a
+// factor of 34 (adocs/data/S102_b1_reading.txt).
 TEST_CASE("a nonlinear group's gradient is the derivative of the error")
 {
   const tuner_trace::model_t model = danger_model();

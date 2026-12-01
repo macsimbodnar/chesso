@@ -1,0 +1,179 @@
+# S102's phase 1, 2026-11-11: the guards' plants and the forced build's weights, adocs/data/S102_phase1_plants.sh's;
+# applied to a scratch copy of the tree, never to a delivered one. S102_PLANT picks a plant at run time,
+# -DS102_FORCED gives every outpost and space weight a non-zero value written here and derived from nothing.
+--- a/src/data_structures.hpp
++++ b/src/data_structures.hpp
+@@ -2,6 +2,7 @@
+ #include <array>
+ #include <atomic>
+ #include <cstdint>
++#include <cstdlib>
+ #include <cstring>
+ #include <list>
+ #include <optional>
+@@ -805,8 +806,24 @@
+ // as this less it, so that the zero slot reads it.
+ inline constexpr int SPACE_PAWNLESS = 12;
+ 
++// S102 phase 1's plants (adocs/data/S102_phase1_plants.patch): S102_PLANT
++// picks one, 0 or unset for none. A scratch build's, never a candidate's.
++inline int s102_plant()
++{
++  static const int plant = [] {
++    const char* v = std::getenv("S102_PLANT");
++    return (v == nullptr) ? 0 : std::atoi(v);
++  }();
++  return plant;
++}
++
+ inline int pawn_entry_space(const pawn_entry_t* entry, int colour)
+ {
++  // Plant 5: the count stored plain, so the zero slot reads 0.
++  if (s102_plant() == 5) {
++    return (colour == WHITE) ? entry->white_space_less
++                             : entry->black_space_less;
++  }
+   return SPACE_PAWNLESS - ((colour == WHITE) ? entry->white_space_less
+                                              : entry->black_space_less);
+ }
+--- a/src/evaluation.cpp
++++ b/src/evaluation.cpp
+@@ -524,10 +524,19 @@
+ // evaluation until a fit gives it a weight: the liveness flags below, S101's
+ // form. With the old constants frozen each cell is linear, so the seed does not
+ // decide the optimum; the fit ships signed integers (DEC-084, DEC-351 Q6 (a)).
++#ifdef S102_FORCED
++// Every weight off zero, both signs, written here and derived from nothing: a
++// scratch build's, never a candidate's.
++constexpr int outpost_mg[OUTPOST_FEATURE_COUNT] = {9, 12, 7, 4, 3, -5, 6, 8, 5};
++constexpr int outpost_eg[OUTPOST_FEATURE_COUNT] = {5, 8, 11, -3, 2, -4, 3, 6, 4};
++constexpr int space_mg[SPACE_FEATURE_COUNT] = {2, 1, 1};
++constexpr int space_eg[SPACE_FEATURE_COUNT] = {-1, 2, -1};
++#else
+ constexpr int outpost_mg[OUTPOST_FEATURE_COUNT] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+ constexpr int outpost_eg[OUTPOST_FEATURE_COUNT] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+ constexpr int space_mg[SPACE_FEATURE_COUNT] = {0, 0, 0};
+ constexpr int space_eg[SPACE_FEATURE_COUNT] = {0, 0, 0};
++#endif
+ constexpr std::array<score_t, OUTPOST_FEATURE_COUNT> outpost_score =
+     pack_scores(outpost_mg, outpost_eg);
+ constexpr std::array<score_t, SPACE_FEATURE_COUNT> space_score =
+@@ -894,7 +903,8 @@
+   constexpr bb_t not_ab = ~(file_masks[0] | file_masks[1]);
+   constexpr bb_t not_gh = ~(file_masks[6] | file_masks[7]);
+ 
+-  return ((squares << 17) & not_a) | ((squares << 15) & not_h) |
++  return ((s102_plant() == 3) ? (squares << 17) : ((squares << 17) & not_a)) |
++         ((squares << 15) & not_h) |
+          ((squares << 10) & not_ab) | ((squares << 6) & not_gh) |
+          ((squares >> 17) & not_h) | ((squares >> 15) & not_a) |
+          ((squares >> 10) & not_gh) | ((squares >> 6) & not_ab);
+@@ -1748,7 +1758,9 @@
+     const bb_t white_safe = space_area[WHITE] & ~white_pawns & ~black_attacks;
+     const bb_t black_safe = space_area[BLACK] & ~black_pawns & ~white_attacks;
+     const int white_space =
+-        count_bits(white_safe) + count_bits(white_safe & (white_behind << 8));
++        count_bits(white_safe) +
++        count_bits(white_safe & ((s102_plant() == 2) ? (white_behind >> 8)
++                                                      : (white_behind << 8)));
+     const int black_space =
+         count_bits(black_safe) + count_bits(black_safe & (black_behind >> 8));
+ 
+@@ -1765,13 +1777,15 @@
+     if constexpr (space_open_live) {
+       sum += open_product * space_score[SPACE_OPEN];
+     }
+-    EVAL_TRACE(TERM_SPACE, SPACE_OPEN, open_product);
++    EVAL_TRACE(TERM_SPACE, SPACE_OPEN, (s102_plant() == 9) ? area : open_product);
+ 
+     if constexpr (space_stored) {
+       entry->white_space_less =
+-          static_cast<int8_t>(SPACE_PAWNLESS - white_space);
++          static_cast<int8_t>((s102_plant() == 5) ? white_space
++                                                  : SPACE_PAWNLESS - white_space);
+       entry->black_space_less =
+-          static_cast<int8_t>(SPACE_PAWNLESS - black_space);
++          static_cast<int8_t>((s102_plant() == 5) ? black_space
++                                                  : SPACE_PAWNLESS - black_space);
+     }
+   }
+ 
+@@ -1799,7 +1813,9 @@
+   if constexpr (outpost_score[f] != 0) {
+     *sum += difference * outpost_score[f];
+   }
+-  EVAL_TRACE(TERM_OUTPOST, f, difference);
++  EVAL_TRACE(TERM_OUTPOST,
++             (s102_plant() == 7) ? (f + 1) % OUTPOST_FEATURE_COUNT : f,
++             difference);
+ }
+ 
+ template <int... f>
+@@ -1874,8 +1890,13 @@
+ 
+     const bb_t white_pawns = bitboards[W_PAWN];
+     const bb_t black_pawns = bitboards[B_PAWN];
+-    const bb_t span[2] = {neighbour_files(fill_toward_rank8(white_pawns) >> 8),
+-                          neighbour_files(fill_toward_rank1(black_pawns) << 8)};
++    const bb_t span[2] = {
++        (s102_plant() == 1)
++            ? (fill_toward_rank8(white_pawns) >> 8)
++            : neighbour_files(fill_toward_rank8(white_pawns) >> 8),
++        (s102_plant() == 1)
++            ? (fill_toward_rank1(black_pawns) << 8)
++            : neighbour_files(fill_toward_rank1(black_pawns) << 8)};
+     const bb_t attacks[2] = {neighbour_files(white_pawns) >> 8,
+                              neighbour_files(black_pawns) << 8};
+ 
+@@ -1883,7 +1904,8 @@
+ 
+     for (size_t colour = 0; colour < 2; ++colour) {
+       const size_t enemy = 1 - colour;
+-      const bb_t holes = outpost_region[colour] & ~span[enemy];
++      const bb_t holes =
++          outpost_region[(s102_plant() == 4) ? size_t{WHITE} : colour] & ~span[enemy];
+       const bb_t posts = holes & attacks[colour];
+       int* count = counts[colour];
+ 
+@@ -1957,6 +1979,12 @@
+ 
+   if constexpr (pieces_on) {
+     const bb_t* bitboards = board->bitboards;
++    pawn_entry_t fresh{};
++    if (s102_plant() == 6) {
++      pawn_pass<false>(bitboards[W_PAWN], bitboards[B_PAWN], &fresh, nullptr,
++                       nullptr, nullptr, nullptr, nullptr);
++      entry = &fresh;
++    }
+     const int space[2] = {pawn_entry_space(entry, WHITE),
+                           pawn_entry_space(entry, BLACK)};
+     const int pieces[2] = {
+--- a/tools/tuner_groups.hpp
++++ b/tools/tuner_groups.hpp
+@@ -271,10 +271,12 @@
+       if (group != term.name) { continue; }
+ 
+       mask->assign(PARAM_COUNT, 0);
++      const size_t first =
++          (s102_plant() == 10 && group == "outpost.hole") ? 4 : term.first;
+ 
+       for (size_t i = 0; i < term.width; ++i) {
+-        (*mask)[parts.mg_base + term.first + i] = 1;
+-        (*mask)[parts.eg_base + term.first + i] = 1;
++        (*mask)[parts.mg_base + first + i] = 1;
++        (*mask)[parts.eg_base + first + i] = 1;
+       }
+ 
+       return true;
+--- a/tools/tuner_trace.hpp
++++ b/tools/tuner_trace.hpp
+@@ -218,7 +218,8 @@
+     // open-files product through the pawn entry's score), so the same taper,
+     // inside E1.
+     case eval_trace::TERM_OUTPOST:
+-      return {OUTPOST_COUNT, OUT_MG_BASE, OUT_EG_BASE, SITE_POSITIONAL};
++      return {OUTPOST_COUNT, OUT_MG_BASE, OUT_EG_BASE,
++              (s102_plant() == 8) ? SITE_MOBILITY : SITE_POSITIONAL};
+     case eval_trace::TERM_SPACE:
+       return {SPACE_COUNT, SPC_MG_BASE, SPC_EG_BASE, SITE_POSITIONAL};
+     case eval_trace::TERM_COUNT:

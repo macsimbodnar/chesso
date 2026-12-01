@@ -453,6 +453,38 @@ inline const std::vector<std::string> positions = {
     // S124 coverage, closes endgame_scale[10]
     "8/5pk1/B3p3/3pb1p1/1P6/6P1/5P2/6K1 w - - 0 50",
     "6k1/5p2/6p1/1p6/3PB1P1/b3P3/5PK1/8 b - - 0 50",
+    // S102's outposts and space, added at S102's phase 1: each position, then
+    // its colour-mirror, picked by adocs/data/S102_coverage_rows.cpp's rule
+    // and not by hand. The 124 rows above leave 10 of the family's 24
+    // parameters with no gradient -- the knight cells of own rank 4, own rank
+    // 6 and own ranks 7 and 8, the no-exchange knights and the flank, in
+    // either half -- and on them the gradient case's non-vacuity
+    // (test_tuner_gradient) reads red, and "the positions move every term
+    // both ways" (test_eval_trace) on the cells of own rank 4, own rank 6
+    // and the flank. The rule is S121's, as the blocks above have it: greedy
+    // over all_test_fens(), which closes four, then S083's corpus, which
+    // closes the rest after 6740 rows, so the constructive fallback is not
+    // read; each pick and its mirror at a phase from 1 to 23, a centipawn
+    // clear of the lazy clamp, within 800 cp of level and loadable with
+    // either side to move. Each comment names the parameters its pair
+    // closes. Every position is VALID by python-chess. The program starts
+    // from the 124 rows above this comment (its BASE_ROWS, asserted against
+    // this comment's first line), re-checks every row below, and must pick
+    // exactly these pairs in this order. Re-derive by its header whenever
+    // the counts or the shipped constants move what it reads (DEC-142).
+    // S102 coverage, closes outpost_mg[3] outpost_eg[3] outpost_mg[4]
+    // outpost_eg[4]
+    "3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1",
+    "8/8/8/8/2K5/8/2pp4/3kn2R w - - 0 1",
+    // S102 coverage, closes outpost_mg[6] outpost_eg[6]
+    "r6r/1b1kb1p1/p2p1n1p/2p1p3/N3Pp2/1P1P1N2/1BP2PPP/R4RK1 b - - 1 19",
+    "r4rk1/1bp2ppp/1p1p1n2/n3pP2/2P1P3/P2P1N1P/1B1KB1P1/R6R w - - 1 19",
+    // S102 coverage, closes outpost_mg[0] outpost_eg[0]
+    "r2r2k1/1p4pp/4p3/1qbnPp2/p4P2/P4N1P/1PQB2PK/R6R w - - 0 26",
+    "r6r/1pqb2pk/p4n1p/P4p2/1QBNpP2/4P3/1P4PP/R2R2K1 b - - 0 26",
+    // S102 coverage, closes outpost_mg[2] outpost_eg[2]
+    "2q1r1k1/1b4pp/p7/3p1p2/2pQpP2/P2n3P/1P2NPP1/1R3RK1 b - - 4 29",
+    "1r3rk1/1p2npp1/p2N3p/2PqPp2/3P1P2/P7/1B4PP/2Q1R1K1 w - - 4 29",
 };
 
 }  // namespace test_eval_positions

@@ -105,8 +105,10 @@ header="$(grep -o 'constexpr int endgame_scale\[ENDGAME_CELL_COUNT\] = {[^}]*}' 
 read -r -a cells <<< "$header"
 [[ ${#cells[@]} -eq 13 ]] || fail "the header holds ${#cells[@]} factors, not 13: '$header'"
 
-# The vector: `#` lines, then one integer a parameter; the factors are the last 13.
-mapfile -t vec < <(grep -v '^#' "$work/fit.vec" | tail -n 13)
+# The vector: `#` lines, then one integer a parameter; the factors are the 13
+# before S102's 24, the vector's last block since S102 (tools/tuner_layout.hpp,
+# EGS_BASE to ENDGAME_SCALE_END, then OUT_MG_BASE to SPACE_END).
+mapfile -t vec < <(grep -v '^#' "$work/fit.vec" | tail -n 37 | head -n 13)
 [[ ${#vec[@]} -eq 13 ]] || fail "the vector holds ${#vec[@]} trailing factors"
 
 for c in "${!cells[@]}"; do

@@ -55,7 +55,8 @@ namespace eval_trace
 // curve's index is its input, ks_curve_input_t, and it is the one term
 // recorded per side (EVAL_TRACE_SIDE), its group declared in
 // tools/tuner_trace.hpp. S124's mop-up comes after S122's, indexed by
-// mopup_feature_t.
+// mopup_feature_t, and S102's outposts and space after mop-up, indexed by
+// outpost_feature_t and space_feature_t.
 enum term_t : uint8_t
 {
   TERM_MATERIAL,
@@ -91,6 +92,8 @@ enum term_t : uint8_t
   TERM_KS_STORM,
   TERM_KS_CURVE,
   TERM_MOPUP,
+  TERM_OUTPOST,
+  TERM_SPACE,
   TERM_COUNT
 };
 

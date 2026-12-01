@@ -109,20 +109,21 @@ TEST_CASE("the group list and the parameter vector are what the code says")
   // its last block, weak unopposed pawns, here; S101 its family after S125's
   // and named its last block, push threats, here; S122 its family after
   // S101's and named its last block, the curve's inputs, here; S124 its
-  // family after S122's and named its last block, the scale factors, here.
+  // family after S122's and named its last block, the scale factors, here;
+  // S102 its two after S124's and named its last block, space's, here.
   //
   // The message is the whole value of this assertion (DEC-184 item 4): without
   // it a failure reads as two constants disagreeing, which is the symptom and
   // not the event, and the reader has to re-derive the event from the comment
   // above.
   REQUIRE_MESSAGE(
-      tuner_layout::EGS_BASE + tuner_layout::ENDGAME_SCALE_COUNT ==
+      tuner_layout::SPC_EG_BASE + tuner_layout::SPACE_COUNT ==
           tuner_layout::PARAM_COUNT,
-      "a parameter block was appended after S124's scale factors, the last "
-      "block, and given no group of its own: EGS_BASE "
-          << tuner_layout::EGS_BASE << " + ENDGAME_SCALE_COUNT "
-          << tuner_layout::ENDGAME_SCALE_COUNT << " = "
-          << (tuner_layout::EGS_BASE + tuner_layout::ENDGAME_SCALE_COUNT)
+      "a parameter block was appended after S102's space, the last "
+      "block, and given no group of its own: SPC_EG_BASE "
+          << tuner_layout::SPC_EG_BASE << " + SPACE_COUNT "
+          << tuner_layout::SPACE_COUNT << " = "
+          << (tuner_layout::SPC_EG_BASE + tuner_layout::SPACE_COUNT)
           << " against PARAM_COUNT " << tuner_layout::PARAM_COUNT
           << ". Give it an end constant and a group, and name it here and in "
              "\"every group frees exactly its own block\".");
@@ -287,6 +288,8 @@ TEST_CASE("every group frees exactly its own block")
       {"ks_curve", KSC_MG_BASE, KSC_EG_BASE + KS_CURVE_COUNT},
       {"mopup", MOP_MG_BASE, MOP_EG_BASE + MOPUP_COUNT},
       {"endgame_scale", EGS_BASE, EGS_BASE + ENDGAME_SCALE_COUNT},
+      {"outposts", OUT_MG_BASE, OUT_EG_BASE + OUTPOST_COUNT},
+      {"space", SPC_MG_BASE, SPC_EG_BASE + SPACE_COUNT},
   };
 
   size_t next = 0;
@@ -877,6 +880,102 @@ TEST_CASE("the scale factor's parts partition its group")
 }
 
 
+// S102. DEC-351's nine parts, the same three properties over each of its two
+// groups: the outposts' six -- the four knight cells, then the exchange, the
+// hole, the flank, the bishop and reach, one cell each -- and space's three,
+// a cell each, in outpost_feature_t's and space_feature_t's order; and the
+// list --help prints names them all, in the screen's order.
+TEST_CASE("the outpost and space parts partition their groups")
+{
+  const std::vector<std::string> listed =
+      parse_group_list(tuner_groups::OUTPOST_SPACE_TERM_LIST);
+  REQUIRE(listed.size() ==
+          tuner_groups::OUTPOST_TERM_COUNT + tuner_groups::SPACE_TERM_COUNT);
+  for (size_t t = 0; t < tuner_groups::OUTPOST_TERM_COUNT; ++t) {
+    CHECK(listed[t] == tuner_groups::OUTPOST_TERMS[t].name);
+  }
+  for (size_t t = 0; t < tuner_groups::SPACE_TERM_COUNT; ++t) {
+    CHECK(listed[tuner_groups::OUTPOST_TERM_COUNT + t] ==
+          tuner_groups::SPACE_TERMS[t].name);
+  }
+
+  struct family_t
+  {
+    const char* group;
+    const tuner_groups::placement_term_t* terms;
+    size_t count;
+    size_t mg_base;
+    size_t eg_base;
+    size_t width;
+    std::vector<std::pair<size_t, size_t>> cells;  // each part's first, width
+  };
+
+  const family_t families[] = {
+      {"outposts",
+       tuner_groups::OUTPOST_TERMS,
+       tuner_groups::OUTPOST_TERM_COUNT,
+       tuner_layout::OUT_MG_BASE,
+       tuner_layout::OUT_EG_BASE,
+       tuner_layout::OUTPOST_COUNT,
+       {{OUTPOST_KNIGHT_RANK4, 4},
+        {OUTPOST_EXCHANGE, 1},
+        {OUTPOST_HOLE, 1},
+        {OUTPOST_FLANK, 1},
+        {OUTPOST_BISHOP, 1},
+        {OUTPOST_REACH, 1}}},
+      {"space",
+       tuner_groups::SPACE_TERMS,
+       tuner_groups::SPACE_TERM_COUNT,
+       tuner_layout::SPC_MG_BASE,
+       tuner_layout::SPC_EG_BASE,
+       tuner_layout::SPACE_COUNT,
+       {{SPACE_AREA, 1}, {SPACE_OPEN, 1}, {SPACE_PIECES, 1}}},
+  };
+
+  for (const family_t& family : families) {
+    CAPTURE(family.group);
+    REQUIRE(family.cells.size() == family.count);
+
+    std::vector<uint8_t> group;
+    REQUIRE(tuner_groups::free_mask(family.group, &group));
+    REQUIRE(static_cast<size_t>(std::count(group.begin(), group.end(),
+                                           uint8_t{1})) == 2 * family.width);
+
+    std::vector<size_t> claims(tuner_layout::PARAM_COUNT, 0);
+
+    for (size_t t = 0; t < family.count; ++t) {
+      const tuner_groups::placement_term_t& term = family.terms[t];
+      CAPTURE(term.name);
+      CHECK(term.first == family.cells[t].first);
+      CHECK(term.width == family.cells[t].second);
+
+      std::vector<uint8_t> mask;
+      REQUIRE(tuner_groups::free_mask(term.name, &mask));
+      REQUIRE(mask.size() == tuner_layout::PARAM_COUNT);
+
+      for (size_t i = 0; i < tuner_layout::PARAM_COUNT; ++i) {
+        CAPTURE(i);
+
+        bool expected = false;
+        for (size_t c = family.cells[t].first;
+             c < family.cells[t].first + family.cells[t].second; ++c) {
+          expected =
+              expected || i == family.mg_base + c || i == family.eg_base + c;
+        }
+
+        CHECK((mask[i] != 0) == expected);
+        if (mask[i] != 0) { claims[i]++; }
+      }
+    }
+
+    for (size_t i = 0; i < tuner_layout::PARAM_COUNT; ++i) {
+      CAPTURE(i);
+      CHECK(claims[i] == (group[i] != 0 ? 1u : 0u));
+    }
+  }
+}
+
+
 // The candidate fit's shape: the group free but for the terms that failed the
 // screen. `--freeze` with a term inside `--only piece_placement` has to clear
 // exactly that term's columns, and a list of terms all of theirs; a term
@@ -1222,6 +1321,41 @@ TEST_CASE("a tie names S124's factors by cell, one half and no suffix")
            "endgame_scale 11 10 0.5\n",  // a boxed row takes scale 1 alone
            "endgame_scale 11 10 2\n",
            "endgame_scale 11 10 -1\n",
+       }) {
+    CAPTURE(bad);
+    std::vector<tuner_groups::tie_t> refused;
+    std::string why;
+    CHECK_FALSE(tuner_groups::parse_ties(bad, &refused, &why));
+    CHECK(!why.empty());
+  }
+}
+
+
+// S102's two rows, by array and half as the linear families' are: an outpost
+// cell to its neighbour, a space cell to another, and a cell past either row
+// refused.
+TEST_CASE("a tie names S102's cells by array and half")
+{
+  std::vector<tuner_groups::tie_t> ties;
+  std::string error;
+
+  REQUIRE(tuner_groups::parse_ties(
+      "outpost_eg 3 2\noutpost_mg 8 7 0.5\nspace_mg 2 1 -1\n", &ties, &error));
+  REQUIRE(ties.size() == 3);
+  CHECK(ties[0].tied == tuner_layout::OUT_EG_BASE + OUTPOST_KNIGHT_RANK78);
+  CHECK(ties[0].anchor == tuner_layout::OUT_EG_BASE + OUTPOST_KNIGHT_RANK6);
+  CHECK(ties[1].tied == tuner_layout::OUT_MG_BASE + OUTPOST_REACH);
+  CHECK(ties[1].anchor == tuner_layout::OUT_MG_BASE + OUTPOST_BISHOP);
+  CHECK(ties[1].scale == 0.5);
+  CHECK(ties[2].tied == tuner_layout::SPC_MG_BASE + SPACE_PIECES);
+  CHECK(ties[2].anchor == tuner_layout::SPC_MG_BASE + SPACE_OPEN);
+  CHECK(ties[2].scale == -1.0);
+
+  for (const char* bad : {
+           "outpost_mg 9 8\n",   // past reach
+           "space_eg 3 2\n",     // past pieces
+           "outpost 1 0\n",      // two halves, a suffix needed
+           "outposts_mg 1 0\n",  // the group's name, not the row's
        }) {
     CAPTURE(bad);
     std::vector<tuner_groups::tie_t> refused;

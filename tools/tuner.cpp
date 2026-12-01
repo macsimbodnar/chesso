@@ -664,6 +664,42 @@ void write_tables(const std::string& path,
           "};  // P0 d<=0 d1 d>=2, P1 .., P2 .., OCB pure P<=2 3-4 >=5, OCB "
           "rook\n");
 
+  // S102's two families, a middlegame and an endgame half each, in the
+  // engine's own form.
+  const family_array_t outpost_space[] = {
+      {"outpost", tuner_layout::OUT_MG_BASE, tuner_layout::OUT_EG_BASE,
+       tuner_layout::OUTPOST_COUNT},
+      {"space", tuner_layout::SPC_MG_BASE, tuner_layout::SPC_EG_BASE,
+       tuner_layout::SPACE_COUNT},
+  };
+  const char* const outpost_space_sizes[] = {"OUTPOST_FEATURE_COUNT",
+                                             "SPACE_FEATURE_COUNT"};
+  const char* const outpost_space_cells[] = {
+      "knight rank 4, 5, 6, 7-8, exchange, hole, flank, bishop, reach",
+      "count, open files, pieces"};
+
+  fprintf(out,
+          "\n// S102's outposts and space, by the cells src/evaluation.hpp "
+          "names.\n");
+
+  for (size_t a = 0; a < 2; ++a) {
+    const family_array_t& array = outpost_space[a];
+
+    for (int table = 0; table < 2; ++table) {
+      const size_t base = (table == 0) ? array.mg_base : array.eg_base;
+
+      fprintf(out, "constexpr int %s_%s[%s] = {", array.name,
+              (table == 0) ? "mg" : "eg", outpost_space_sizes[a]);
+
+      for (size_t i = 0; i < array.width; ++i) {
+        fprintf(out, "%s%d", (i == 0) ? "" : ", ",
+                static_cast<int>(std::lround(params[base + i])));
+      }
+
+      fprintf(out, "};  // %s\n", outpost_space_cells[a]);
+    }
+  }
+
   fclose(out);
   fprintf(stderr, "constants written to %s\n", path.c_str());
 }
@@ -714,6 +750,7 @@ void usage()
       "                   or one piece placement term (S135): %s\n"
       "                   or one king safety curve term (S122): %s\n"
       "                   or one endgame scale part (S124): %s\n"
+      "                   or one outpost or space part (S102): %s\n"
       "                   or a comma-separated list of them, their union\n"
       "                   (S123)\n"
       "  --freeze LIST    hold these groups or terms instead, comma\n"
@@ -733,7 +770,9 @@ void usage()
       "                   _<half> ...` (S101), or since S122 a linear king\n"
       "                   safety cell, `<ks_checks|ks_weak|ks_defenders|\n"
       "                   ks_storm>_<half> ...`, or since S124 a scale\n"
-      "                   factor, `endgame_scale <cell> <anchor> [scale]`;\n"
+      "                   factor, `endgame_scale <cell> <anchor> [scale]`,\n"
+      "                   or since S102 an outpost or space cell,\n"
+      "                   `<outpost|space>_<half> ...`;\n"
       "                   both ends must be free\n"
       "  --k VALUE        sigmoid scale; 0 fits it from the data, against\n"
       "                   the game result whatever --lambda says\n"
@@ -763,6 +802,7 @@ void usage()
       "                   it\n",
       GROUP_LIST, tuner_groups::PLACEMENT_TERM_LIST,
       tuner_groups::CURVE_TERM_LIST, tuner_groups::SCALE_TERM_LIST,
+      tuner_groups::OUTPOST_SPACE_TERM_LIST,
       tuner_optimiser::ADAGRAD_DEFAULT_LR);
 }
 

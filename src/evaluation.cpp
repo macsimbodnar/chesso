@@ -516,6 +516,71 @@ static constexpr int piece_placement_reach[PL_FEATURE_COUNT] = {1,  15, 15, 56,
                                                                 56, 6,  4};
 
 
+// S102's outposts and space (DEC-351; src/evaluation.hpp defines every count),
+// landed at their identity so that DEC-259's screen reads each part from the
+// shipped engine and the landing scores every position as its parent did
+// (INV-6): every weight zero, DEC-134 form (b), and no number taken from any
+// page or engine (DEC-105). Each part is in no expression of the search's
+// evaluation until a fit gives it a weight: the liveness flags below, S101's
+// form. With the old constants frozen each cell is linear, so the seed does not
+// decide the optimum; the fit ships signed integers (DEC-084, DEC-351 Q6 (a)).
+constexpr int outpost_mg[OUTPOST_FEATURE_COUNT] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+constexpr int outpost_eg[OUTPOST_FEATURE_COUNT] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+constexpr int space_mg[SPACE_FEATURE_COUNT] = {0, 0, 0};
+constexpr int space_eg[SPACE_FEATURE_COUNT] = {0, 0, 0};
+constexpr std::array<score_t, OUTPOST_FEATURE_COUNT> outpost_score =
+    pack_scores(outpost_mg, outpost_eg);
+constexpr std::array<score_t, SPACE_FEATURE_COUNT> space_score =
+    pack_scores(space_mg, space_eg);
+
+// How far one side's count of each reaches on a board load_FEN accepts, for
+// the bound below: a cell's squares or a side's fifteen men, whichever is
+// fewer -- two squares for rank 4's cell, eight for each of ranks 5 and 6, six
+// for the flank -- and for space the count's 24, times the 8 open files or the
+// 15 men a side has beside its king. Each enters as White's count less
+// Black's, two counts from 0 to the reach.
+static constexpr int outpost_reach[OUTPOST_FEATURE_COUNT] = {2,  8, 8,  15, 15,
+                                                             15, 6, 15, 15};
+static constexpr int space_reach[SPACE_FEATURE_COUNT] = {24, 24 * 8, 24 * 15};
+
+static constexpr int outpost_space_half(
+    const int (&outpost)[OUTPOST_FEATURE_COUNT],
+    const int (&space)[SPACE_FEATURE_COUNT])
+{
+  int bound = 0;
+  for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+    bound += outpost_reach[f] * ((outpost[f] < 0) ? -outpost[f] : outpost[f]);
+  }
+  for (int f = 0; f < SPACE_FEATURE_COUNT; ++f) {
+    bound += space_reach[f] * ((space[f] < 0) ? -space[f] : space[f]);
+  }
+  return bound;
+}
+
+// A part is live once any of its cells weighs, in either half: P1 is the four
+// knight cells, every other part one cell.
+static constexpr bool outpost_part_live(int first, int width)
+{
+  for (int f = first; f < first + width; ++f) {
+    if (outpost_score[static_cast<size_t>(f)] != 0) { return true; }
+  }
+  return false;
+}
+
+static constexpr bool outpost_knight_live =
+    outpost_part_live(OUTPOST_KNIGHT_RANK4, 4);
+static constexpr bool outpost_exchange_live =
+    outpost_part_live(OUTPOST_EXCHANGE, 1);
+static constexpr bool outpost_hole_live = outpost_part_live(OUTPOST_HOLE, 1);
+static constexpr bool outpost_flank_live = outpost_part_live(OUTPOST_FLANK, 1);
+static constexpr bool outpost_bishop_live =
+    outpost_part_live(OUTPOST_BISHOP, 1);
+static constexpr bool outpost_reach_live = outpost_part_live(OUTPOST_REACH, 1);
+static constexpr bool space_area_live = space_score[SPACE_AREA] != 0;
+static constexpr bool space_open_live = space_score[SPACE_OPEN] != 0;
+static constexpr bool space_pieces_live = space_score[SPACE_PIECES] != 0;
+
+
 // The largest magnitude in one weight array, one half.
 template <size_t N>
 static constexpr int largest_entry(const int (&weights)[N])
@@ -612,17 +677,19 @@ static constexpr int structure_family_half(const int (&isolated_backward)[1],
 // way. Structure and placement enter as White's count minus Black's: two
 // counts of 0 to 15 for each structure feature, and each placement feature's
 // reach above. S123's family is `family`, passer_family_half() above, and
-// S125's `structure_family`, structure_family_half().
+// S125's `structure_family`, structure_family_half(); S102's outposts and
+// space are `outpost_space`, outpost_space_half() above.
 static constexpr int stage_one_half(const int (&table)[6][64],
                                     const int (&passed)[5],
                                     const int (&structure)[PS_FEATURE_COUNT],
                                     const int (&placement)[PL_FEATURE_COUNT],
                                     int family,
-                                    int structure_family)
+                                    int structure_family,
+                                    int outpost_space)
 {
   int bound = table_reach(table) + 2 * 15 * largest_entry(passed) +
               PS_FEATURE_COUNT * 15 * largest_entry(structure) + family +
-              structure_family;
+              structure_family + outpost_space;
 
   for (int f = 0; f < PL_FEATURE_COUNT; ++f) {
     const int weight = (placement[f] < 0) ? -placement[f] : placement[f];
@@ -658,7 +725,9 @@ static constexpr int stage_one_half(const int (&table)[6][64],
 // S123's arithmetic for every fit before a paste: with the family shipping
 // fitted, and isolated_backward's weight from S125's close, the whole bound
 // reads 24317 and 27929, 8450 and 4838 of room
-// (adocs/data/S125_close_inv6.txt).
+// (adocs/data/S125_close_inv6.txt). S102's outposts and space add
+// outpost_space_half(), zero at their identity, so the bound reads as before
+// until a fit gives them weights.
 static constexpr int stage_one_bound =
     std::max(stage_one_half(psqt_mg,
                             passed_pawn_mg,
@@ -675,7 +744,8 @@ static constexpr int stage_one_bound =
                                                   backward_rank_mg,
                                                   phalanx_mg,
                                                   supported_mg,
-                                                  weak_unopposed_mg)),
+                                                  weak_unopposed_mg),
+                            outpost_space_half(outpost_mg, space_mg)),
              stage_one_half(psqt_eg,
                             passed_pawn_eg,
                             pawn_structure_eg,
@@ -691,7 +761,8 @@ static constexpr int stage_one_bound =
                                                   backward_rank_eg,
                                                   phalanx_eg,
                                                   supported_eg,
-                                                  weak_unopposed_eg)));
+                                                  weak_unopposed_eg),
+                            outpost_space_half(outpost_eg, space_eg)));
 static_assert(stage_one_bound <= 32767,
               "stage one's packed sum can overflow a 16-bit half");
 
@@ -757,6 +828,76 @@ static inline int pawns_on_bishop_colour(bb_t bishops, bb_t pawns)
 {
   return count_bits(bishops & one_colour) * count_bits(pawns & one_colour) +
          count_bits(bishops & ~one_colour) * count_bits(pawns & ~one_colour);
+}
+
+
+// S102's squares (src/evaluation.hpp), built from the definitions at compile
+// time rather than written as constants, per colour, WHITE first: a square's
+// own rank is 8 less its row for White and its row plus one for Black, index 0
+// being a8, and its file the index's low three bits.
+template <typename Test>
+static constexpr std::array<bb_t, 2> squares_where(Test test)
+{
+  std::array<bb_t, 2> out{};
+  for (size_t colour = 0; colour < 2; ++colour) {
+    for (int square = 0; square < 64; ++square) {
+      const int rank =
+          (colour == WHITE) ? 8 - (square >> 3) : (square >> 3) + 1;
+      if (test(rank, square & 7)) { out[colour] |= BB_1 << square; }
+    }
+  }
+  return out;
+}
+
+// The page's region: own rank 4 on files d and e, own ranks 5 to 8.
+static constexpr std::array<bb_t, 2> outpost_region =
+    squares_where([](int rank, int file) {
+      return (rank == 4 && (file == 3 || file == 4)) || rank >= 5;
+    });
+
+// The four knight cells, by own rank: 4 (within the region, so d and e), 5,
+// 6, and 7 and 8 together, in outpost_feature_t's order.
+static constexpr std::array<bb_t, 2> outpost_cells[4] = {
+    squares_where([](int rank, int file) {
+      return rank == 4 && (file == 3 || file == 4);
+    }),
+    squares_where([](int rank, int) { return rank == 5; }),
+    squares_where([](int rank, int) { return rank == 6; }),
+    squares_where([](int rank, int) { return rank >= 7; }),
+};
+
+// P4's flank: own rank 4 off files d and e.
+static constexpr std::array<bb_t, 2> outpost_flank = squares_where(
+    [](int rank, int file) { return rank == 4 && file != 3 && file != 4; });
+
+// Space's area: files c to f on own ranks 2 to 4.
+static constexpr std::array<bb_t, 2> space_area =
+    squares_where([](int rank, int file) {
+      return rank >= 2 && rank <= 4 && file >= 2 && file <= 5;
+    });
+
+static_assert(std::popcount(space_area[WHITE]) == SPACE_PAWNLESS &&
+                  std::popcount(space_area[BLACK]) == SPACE_PAWNLESS,
+              "the zero slot reads SPACE_PAWNLESS, the area's squares a side");
+
+
+// Every square a knight on a square of `squares` jumps to. Knight moves are
+// symmetric, so it is also every square from which a knight jumps onto one of
+// them: P6's reach is own knights in this set. Index 0 is a8 and a file is
+// the index's low three bits, so a shift by 17 is two rows down and one file
+// right, and each mask refuses the files a jump of that shape would wrap onto.
+// Eight shifts and eight masks, no loop (DEC-351 (11)).
+static inline bb_t knight_moves(bb_t squares)
+{
+  constexpr bb_t not_a = ~file_masks[0];
+  constexpr bb_t not_h = ~file_masks[7];
+  constexpr bb_t not_ab = ~(file_masks[0] | file_masks[1]);
+  constexpr bb_t not_gh = ~(file_masks[6] | file_masks[7]);
+
+  return ((squares << 17) & not_a) | ((squares << 15) & not_h) |
+         ((squares << 10) & not_ab) | ((squares << 6) & not_gh) |
+         ((squares >> 17) & not_h) | ((squares >> 15) & not_a) |
+         ((squares >> 10) & not_gh) | ((squares >> 6) & not_ab);
 }
 
 
@@ -1590,6 +1731,50 @@ static inline void pawn_pass(bb_t white_pawns,
     }
   }
 
+  // S102's space (DEC-351, src/evaluation.hpp): each side's count, from the
+  // pawns, the other side's pawn attacks and the backward fill, and its two
+  // pawn-only parts into the entry's score. The count is also stored for the
+  // third part, which reads pieces, as SPACE_PAWNLESS less it, so that the
+  // zero slot every pawnless board reads holds that board's own count
+  // (src/data_structures.hpp). Computed where a part is live, in the trace
+  // build and when collecting, and stored where its reader is; at the
+  // identity none is, and the field keeps the table's zero.
+  constexpr bool space_on = collect || trace_build || space_area_live ||
+                            space_open_live || space_pieces_live;
+  constexpr bool space_stored = collect || trace_build || space_pieces_live;
+
+  if constexpr (space_on) {
+    // Strictly behind an own pawn: the backward fill, one rank further back.
+    const bb_t white_safe = space_area[WHITE] & ~white_pawns & ~black_attacks;
+    const bb_t black_safe = space_area[BLACK] & ~black_pawns & ~white_attacks;
+    const int white_space =
+        count_bits(white_safe) + count_bits(white_safe & (white_behind << 8));
+    const int black_space =
+        count_bits(black_safe) + count_bits(black_safe & (black_behind >> 8));
+
+    // Files with no pawn of either colour, from one rank of the file sets.
+    const int open =
+        8 - count_bits((white_pawn_files | black_pawn_files) & 0xFFULL);
+
+    [[maybe_unused]] const int area = white_space - black_space;
+    [[maybe_unused]] const int open_product = area * open;
+
+    if constexpr (space_area_live) { sum += area * space_score[SPACE_AREA]; }
+    EVAL_TRACE(TERM_SPACE, SPACE_AREA, area);
+
+    if constexpr (space_open_live) {
+      sum += open_product * space_score[SPACE_OPEN];
+    }
+    EVAL_TRACE(TERM_SPACE, SPACE_OPEN, open_product);
+
+    if constexpr (space_stored) {
+      entry->white_space_less =
+          static_cast<int8_t>(SPACE_PAWNLESS - white_space);
+      entry->black_space_less =
+          static_cast<int8_t>(SPACE_PAWNLESS - black_space);
+    }
+  }
+
   entry->white_pawns = white_pawns;
   entry->black_pawns = black_pawns;
   entry->passers = white_passers | black_passers;
@@ -1601,21 +1786,224 @@ static inline void pawn_pass(bb_t white_pawns,
 }
 
 
+// One outpost column's share of the sum, and its trace entry: White's count
+// less Black's, in no expression while its weight is zero (S135's form, which
+// add_placement_column() above says why).
+template <int f>
+static inline void add_outpost_column(
+    const int counts[2][OUTPOST_FEATURE_COUNT],
+    score_t* sum)
+{
+  [[maybe_unused]] const int difference = counts[WHITE][f] - counts[BLACK][f];
+
+  if constexpr (outpost_score[f] != 0) {
+    *sum += difference * outpost_score[f];
+  }
+  EVAL_TRACE(TERM_OUTPOST, f, difference);
+}
+
+template <int... f>
+static inline void add_outpost_columns(
+    const int counts[2][OUTPOST_FEATURE_COUNT],
+    score_t* sum,
+    std::integer_sequence<int, f...>)
+{ (add_outpost_column<f>(counts, sum), ...); }
+
+
+// The squares a side's knights stand on where the enemy has no minor to
+// exchange for them: none if the enemy has a knight, otherwise each square
+// colour the enemy has no bishop on.
+static inline bb_t unexchangeable(bb_t enemy_knights, bb_t enemy_bishops)
+{
+  if (enemy_knights != 0) { return 0; }
+
+  return (((enemy_bishops & one_colour) == 0) ? one_colour : 0) |
+         (((enemy_bishops & ~one_colour) == 0) ? ~one_colour : 0);
+}
+
+
+// S102's outposts (DEC-351; src/evaluation.hpp defines every count) into
+// stage one's sum and the trace, and into `out` when collecting. They read
+// knights and bishops, so they are here and not in the pawn entry, and build
+// the enemy's span and the own pawn attacks from the two pawn bitboards at
+// every evaluation (the accepts' "builds it itself"): four fills and shifts,
+// the ones pawn_pass() makes, behind a gate. A part is computed where its
+// weights are live, in the trace build, and when collecting, and nowhere
+// else; at the identity none is, and this is in no expression.
+//
+// The gate is the definitions read backwards: every knight part needs an own
+// knight -- in the region for P1 to P3, on the flank for P4, anywhere for P6 --
+// and P5 an own bishop in the region. With none of what the live parts need on
+// the board every count is zero and no pawn set is built.
+template <bool collect>
+static inline void outpost_terms(const board_t* board,
+                                 score_t* sum,
+                                 outpost_space_t* out)
+{
+  constexpr bool knight_on = collect || trace_build || outpost_knight_live;
+  constexpr bool exchange_on = collect || trace_build || outpost_exchange_live;
+  constexpr bool hole_on = collect || trace_build || outpost_hole_live;
+  constexpr bool flank_on = collect || trace_build || outpost_flank_live;
+  constexpr bool bishop_on = collect || trace_build || outpost_bishop_live;
+  constexpr bool reach_on = collect || trace_build || outpost_reach_live;
+  constexpr bool region_knights = knight_on || exchange_on || hole_on;
+
+  if constexpr (region_knights || flank_on || bishop_on || reach_on) {
+    const bb_t* bitboards = board->bitboards;
+    const bb_t knights[2] = {bitboards[W_KNIGHT], bitboards[B_KNIGHT]};
+    const bb_t bishops[2] = {bitboards[W_BISHOP], bitboards[B_BISHOP]};
+
+    // Where a knight has to stand for a live part to read it, a side.
+    constexpr auto knight_gate = [](size_t colour) {
+      if constexpr (reach_on) { return ~bb_t{0}; }
+      return (region_knights ? outpost_region[colour] : bb_t{0}) |
+             (flank_on ? outpost_flank[colour] : bb_t{0});
+    };
+
+    bb_t gate = (knights[WHITE] & knight_gate(WHITE)) |
+                (knights[BLACK] & knight_gate(BLACK));
+    if constexpr (bishop_on) {
+      gate |= (bishops[WHITE] & outpost_region[WHITE]) |
+              (bishops[BLACK] & outpost_region[BLACK]);
+    }
+
+    // Collecting reads the sets for the mirror cases whatever the men.
+    if constexpr (!collect) {
+      if (gate == 0) { return; }
+    }
+
+    const bb_t white_pawns = bitboards[W_PAWN];
+    const bb_t black_pawns = bitboards[B_PAWN];
+    const bb_t span[2] = {neighbour_files(fill_toward_rank8(white_pawns) >> 8),
+                          neighbour_files(fill_toward_rank1(black_pawns) << 8)};
+    const bb_t attacks[2] = {neighbour_files(white_pawns) >> 8,
+                             neighbour_files(black_pawns) << 8};
+
+    int counts[2][OUTPOST_FEATURE_COUNT] = {};
+
+    for (size_t colour = 0; colour < 2; ++colour) {
+      const size_t enemy = 1 - colour;
+      const bb_t holes = outpost_region[colour] & ~span[enemy];
+      const bb_t posts = holes & attacks[colour];
+      int* count = counts[colour];
+
+      if constexpr (knight_on) {
+        for (int cell = 0; cell < 4; ++cell) {
+          count[OUTPOST_KNIGHT_RANK4 + cell] =
+              count_bits(knights[colour] & posts & outpost_cells[cell][colour]);
+        }
+      }
+
+      if constexpr (exchange_on) {
+        count[OUTPOST_EXCHANGE] =
+            count_bits(knights[colour] & posts &
+                       unexchangeable(knights[enemy], bishops[enemy]));
+      }
+
+      if constexpr (hole_on) {
+        count[OUTPOST_HOLE] =
+            count_bits(knights[colour] & holes & ~attacks[colour]);
+      }
+
+      if constexpr (flank_on) {
+        count[OUTPOST_FLANK] =
+            count_bits(knights[colour] & outpost_flank[colour] & ~span[enemy] &
+                       attacks[colour]);
+      }
+
+      if constexpr (bishop_on) {
+        count[OUTPOST_BISHOP] = count_bits(bishops[colour] & posts);
+      }
+
+      if constexpr (reach_on) {
+        count[OUTPOST_REACH] =
+            count_bits(knights[colour] &
+                       knight_moves(posts & ~board->occupancies[colour]));
+      }
+
+      if constexpr (collect) {
+        out->holes[colour] = holes;
+        out->outposts[colour] = posts;
+      }
+    }
+
+    add_outpost_columns(
+        counts, sum, std::make_integer_sequence<int, OUTPOST_FEATURE_COUNT>{});
+
+    if constexpr (collect) {
+      for (size_t colour = 0; colour < 2; ++colour) {
+        for (int f = 0; f < OUTPOST_FEATURE_COUNT; ++f) {
+          out->outpost[colour][f] = counts[colour][f];
+        }
+      }
+    }
+  }
+}
+
+
+// S102's space, its third part: each side's count, decoded from the entry the
+// pass filled (src/data_structures.hpp), times its own knights, bishops, rooks
+// and queens. The one part of space that reads pieces, so the one outside the
+// entry. When collecting, every part's per-side value from the same decoded
+// count, so that the accessor reads the count through the field the search
+// reads.
+template <bool collect>
+static inline void space_pieces_term(const board_t* board,
+                                     const pawn_entry_t* entry,
+                                     score_t* sum,
+                                     outpost_space_t* out)
+{
+  constexpr bool pieces_on = collect || trace_build || space_pieces_live;
+
+  if constexpr (pieces_on) {
+    const bb_t* bitboards = board->bitboards;
+    const int space[2] = {pawn_entry_space(entry, WHITE),
+                          pawn_entry_space(entry, BLACK)};
+    const int pieces[2] = {
+        count_bits(bitboards[W_KNIGHT] | bitboards[W_BISHOP] |
+                   bitboards[W_ROOK] | bitboards[W_QUEEN]),
+        count_bits(bitboards[B_KNIGHT] | bitboards[B_BISHOP] |
+                   bitboards[B_ROOK] | bitboards[B_QUEEN])};
+    [[maybe_unused]] const int difference =
+        space[WHITE] * pieces[WHITE] - space[BLACK] * pieces[BLACK];
+
+    if constexpr (space_pieces_live) {
+      *sum += difference * space_score[SPACE_PIECES];
+    }
+    EVAL_TRACE(TERM_SPACE, SPACE_PIECES, difference);
+
+    if constexpr (collect) {
+      const int open = 8 - count_bits(static_cast<bb_t>(entry->white_files |
+                                                        entry->black_files));
+
+      for (size_t colour = 0; colour < 2; ++colour) {
+        out->space[colour][SPACE_AREA] = space[colour];
+        out->space[colour][SPACE_OPEN] = space[colour] * open;
+        out->space[colour][SPACE_PIECES] = space[colour] * pieces[colour];
+      }
+    }
+  }
+}
+
+
 // What reads the pawn pass and something else, so one pawn structure has many
 // values of it and it cannot sit in the entry the pass fills (DEC-332 (3)):
-// piece placement, which reads pieces and a king against the pawns, and S123's
-// A and B, which read the occupancy, the attacks on a push square and the two
-// kings. Paid at every evaluation, hit or miss, added to `sum`.
+// piece placement, which reads pieces and a king against the pawns, S123's A
+// and B, which read the occupancy, the attacks on a push square and the two
+// kings, and S102's outposts and space's pieces part. Paid at every
+// evaluation, hit or miss, added to `sum`.
 //
 // A group is computed where its weights are live, in the trace build, and when
 // collecting, and nowhere else (passer_family_side() says why that matters for
-// A). The family's counts are added to what pawn_pass() left in `family_out`.
+// A). The family's counts are added to what pawn_pass() left in `family_out`;
+// S102's go to `outpost_out`, which `collect` alone reads.
 template <bool collect>
 static inline void outside_pawn_terms(const board_t* board,
                                       const pawn_entry_t* entry,
                                       score_t* sum,
                                       int placement_out[2][PL_FEATURE_COUNT],
-                                      passer_family_t* family_out)
+                                      passer_family_t* family_out,
+                                      outpost_space_t* outpost_out)
 {
   // One rank to the whole file set: a byte times 0x01 on every rank cannot
   // carry.
@@ -1645,11 +2033,18 @@ static inline void outside_pawn_terms(const board_t* board,
     passer_family_side<BLACK, advance, kings, collect>(
         board, entry->passers & board->bitboards[B_PAWN], sum, family_out);
   }
+
+  if constexpr (collect) { *outpost_out = outpost_space_t{}; }
+
+  outpost_terms<collect>(board, sum, outpost_out);
+  space_pieces_term<collect>(board, entry, sum, outpost_out);
 }
 
 
 // The two passes with every count kept, for the accessors below. Never the
-// search's: this is the collecting instantiation, and it sees no table.
+// search's: this is the collecting instantiation, and it sees no table. S102's
+// counts have their own accessor below, outpost_space_counts(), so these keep
+// the signature they had and read S102's into a local.
 static void evaluate_pawns(const board_t* board,
                            score_t* score,
                            int passed_out[2][5],
@@ -1659,14 +2054,52 @@ static void evaluate_pawns(const board_t* board,
                            passer_family_t* family_out,
                            structure_family_t* structure_family_out)
 {
-  pawn_entry_t entry;
+  pawn_entry_t entry{};
   pawn_pass<true>(board->bitboards[W_PAWN], board->bitboards[B_PAWN], &entry,
                   passed_out, structure_out, passer_set_out, family_out,
                   structure_family_out);
 
+  outpost_space_t outposts;
   score_t sum = entry.score;
-  outside_pawn_terms<true>(board, &entry, &sum, placement_out, family_out);
+  outside_pawn_terms<true>(board, &entry, &sum, placement_out, family_out,
+                           &outposts);
   *score = sum;
+}
+
+
+// S102's family, through the same two collecting passes, the space count
+// decoded from the entry the pass wrote, as the search reads it.
+void outpost_space_counts(const board_t* board, outpost_space_t* out)
+{
+  pawn_entry_t entry{};
+  int passed[2][5];
+  int structure[2][PS_FEATURE_COUNT];
+  int placement[2][PL_FEATURE_COUNT];
+  bb_t sets[2];
+  passer_family_t family;
+  structure_family_t structure_family;
+
+  pawn_pass<true>(board->bitboards[W_PAWN], board->bitboards[B_PAWN], &entry,
+                  passed, structure, sets, &family, &structure_family);
+
+  score_t sum = entry.score;
+  outside_pawn_terms<true>(board, &entry, &sum, placement, &family, out);
+}
+
+
+// The entry as the collecting pass writes it, every field whatever the
+// weights. `out` is not cleared first, so a field the pass leaves unwritten
+// keeps whatever the caller put there, which is what the zero-slot case reads.
+void pawn_entry_collected(bb_t white_pawns, bb_t black_pawns, pawn_entry_t* out)
+{
+  int passed[2][5];
+  int structure[2][PS_FEATURE_COUNT];
+  bb_t sets[2];
+  passer_family_t family;
+  structure_family_t structure_family;
+
+  pawn_pass<true>(white_pawns, black_pawns, out, passed, structure, sets,
+                  &family, &structure_family);
 }
 
 
@@ -2195,7 +2628,7 @@ static inline int cheap_score(const board_t* board, const pawn_entry_t* entry)
   EVAL_TRACE_ACCUMULATORS(board);
 
   score_t pawns = entry->score;
-  outside_pawn_terms<false>(board, entry, &pawns, nullptr, nullptr);
+  outside_pawn_terms<false>(board, entry, &pawns, nullptr, nullptr, nullptr);
 
   // Summed into the accumulated pair before the interpolation rather than
   // tapered on its own. One integer division instead of two, on a function that
@@ -2266,6 +2699,9 @@ static void pawn_entry_fill(bb_t white_pawns,
 
 int evaluate_cheap(const board_t* board)
 {
+  // Not value-initialised: the pass writes S102's space bytes wherever their
+  // one reader is compiled in, so nothing reads them unwritten, and zeroing
+  // them here moved evaluate()'s object code at the family's identity.
   pawn_entry_t entry;
   pawn_entry_fill(board->bitboards[W_PAWN], board->bitboards[B_PAWN], &entry);
 
@@ -2317,12 +2753,17 @@ pawn_table_census_t pawn_table_census;
 // construction, and this is what says so of every hit a Debug search takes.
 static bool pawn_entry_is_fresh(const pawn_entry_t* entry)
 {
-  pawn_entry_t fresh;
+  // Value-initialised: the pass writes S102's space bytes only where their
+  // reader is compiled in, and leaves the table's zero otherwise, which this
+  // zero then matches.
+  pawn_entry_t fresh{};
   pawn_entry_fill(entry->white_pawns, entry->black_pawns, &fresh);
 
   return fresh.passers == entry->passers && fresh.score == entry->score &&
          fresh.white_files == entry->white_files &&
-         fresh.black_files == entry->black_files;
+         fresh.black_files == entry->black_files &&
+         fresh.white_space_less == entry->white_space_less &&
+         fresh.black_space_less == entry->black_space_less;
 }
 #endif
 

@@ -1,0 +1,26 @@
+# S102 phase 1, 2026-11-11: adocs/data/S102_phase1_cost.sh's output (S102_phase1_cost.patch), nice 15, -j6, under S124's
+# screen's load: node counts on every build first, then instructions only (tools/perf_counters), five interleaved runs, the
+# first printed and the spread beside it. No cycle, wall or nps figure is read. Measured on the tree before clang-format
+# reflowed src/evaluation.cpp; the patch was regenerated on the formatted text, the lines it copies whitespace apart.
+
+base bench 4707943 bench16 11777699
+set bench 4707943 bench16 11777699
+loop bench 4707943 bench16 11777699
+space bench 4707943 bench16 11777699
+set_space bench 4707943 bench16 11777699
+loop_space bench 4707943 bench16 11777699
+bench: base 10412999700 (spread 693)
+  set        11010461627 (spread 531)  +5.738 %
+  loop       11079874520 (spread 1013)  +6.404 %
+  space      10520581165 (spread 899)  +1.033 %
+  set_space  11063505889 (spread 2699)  +6.247 %
+  loop_space 11121744345 (spread 291)  +6.806 %
+  loop against set: +0.630 %
+bench 16: base 28072925645 (spread 476)
+  set        29762318934 (spread 3322)  +6.018 %
+  loop       29951320521 (spread 2464)  +6.691 %
+  space      28365827644 (spread 4159)  +1.043 %
+  set_space  29906594746 (spread 3812)  +6.532 %
+  loop_space 30064876981 (spread 419)  +7.096 %
+  loop against set: +0.635 %
+S102-COST1-DONE

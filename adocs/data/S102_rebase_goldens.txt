@@ -1,0 +1,1682 @@
+# S102 phase 1 rebased, 2026-11-13: every golden's script on the rebased tree, each built by its own header's line
+# against build/src/libchesso_engine_trace.a (and build-clang's, for the one clang line), run from the repository
+# root. The tree: e6ef283 with S341's landing diff (sha256 220865a0...) applied, tree 205719ec, then S102's delivery A
+# and the B1 delta (DEC-361) by git apply --3way, conflicts resolved, staged and uncommitted, in ../chesso-s102p1b.
+# So: S341's endgame population (the tree's own shuffle) and its two factor pairs, S102's family at its identity, and
+# B1's scaled step in the case and in every program that copies its difference. Sections 1 to 13 run 2026-11-13,
+# section 1b 2026-12-01 once build-clang existed (the clang stage of tools/gate_extra.sh); nothing fitted, played or
+# timed. Each program's output verbatim but doctest's two banner lines, then its exit status. The old tree's runs,
+# for comparison: S102_b1_reading.txt and S102_preconditions.txt. The landing rebases this tree onto d10092f, whose
+# src/, tests/ and tools/ are this base's byte for byte (S341 landed as 2e25582).
+
+== 1. adocs/data/S124_factor_gradient_rows.cpp, g++ 13.3 (DEC-356's rule as DEC-359 re-picked it; case_check()
+==    ends at ENDGAME_SCALE_END and takes B1's step)
+base: 5717 rows; the case's worst 8.52919e-06 at 646, next 7.75486e-06 at 484
+round 1: TARGET 646, base |g| 2.536382e-10, the rule wants 7.609145e-10
+  pick after 303 eligible pairs (candidate 452 of 11436): |g| 5.401193e-08
+    1Q6/7k/7b/8/8/8/K7/8 w - - 0 1
+    8/k7/8/8/8/7B/7K/1q6 b - - 0 1
+  the case with 5719 rows: worst 1.3848e-06 at 679 (|g| 1.925e-09), next 8.7432e-07 at 435
+round 2: TARGET 679, base |g| 1.925360e-09, the rule wants 5.776079e-09
+  pick after 4 eligible pairs (candidate 464 of 11436): |g| 9.443741e-09
+    8/6k1/8/1b3K2/2Q5/8/8/8 w - - 0 1
+    8/8/8/2q5/1B3k2/8/6K1/8 b - - 0 1
+  the case with 5721 rows: worst 8.30801e-07 at 435 (|g| 1.207e-08), next 3.76149e-07 at 636
+picked 4 rows
+PICK 1Q6/7k/7b/8/8/8/K7/8 w - - 0 1
+PICK 8/k7/8/8/8/7B/7K/1q6 b - - 0 1
+PICK 8/6k1/8/1b3K2/2Q5/8/8/8 w - - 0 1
+PICK 8/8/8/2q5/1B3k2/8/6K1/8 b - - 0 1
+reproduces the landed pair (tests/test_endgame_positions.hpp's factor_gradient_rows): yes
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 0 skipped
+[doctest] assertions: 6186 | 6186 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 1b. the same program, clang++-22 -stdlib=libc++ against build-clang's trace library, as its header says; then
+==     diff of the two outputs
+clang++-22 -stdlib=libc++ against build-clang/src/libchesso_engine_trace.a: exit 0
+diff against the g++ output (section 1):
+  (none: the two outputs are identical, line for line)
+
+== 2. adocs/data/S101_gradient_rows.cpp, DEC-316's pair as DEC-354 re-picked it
+tests/test_eval_positions.hpp: 132 rows, marker found, 104 rows before it
+base, 104 rows: parameter 984 analytic +2.824164e-05, the rule wants at least 8.472493e-05
+candidate 1  |g| 2.771e-05  -  1k3B2/8/8/8/8/8/8/4K3 b - - 0 1
+candidate 2  |g| 2.771e-05  -  1k3N2/8/8/8/8/8/8/4K3 b - - 0 1
+candidate 3  |g| 2.827e-05  -  1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+candidate 4  |g| 2.771e-05  -  1r2k2r/8/8/8/3BB3/4K3/8/8 w k - 1 2
+candidate 5  |g| 9.488e-05  PICK  1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+5 eligible pairs tried
+pick, for tests/test_eval_positions.hpp:
+    "1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2",
+    "4k3/8/8/8/8/8/r3p2r/1R2K2R b K - 1 2",
+the case's relative error at parameter 984, h 0.01 over its scale (B1), no part of the rule:
+  base: 1.74237e-09, analytic +2.824164e-05, numeric +2.824164e-05, difference 4.921e-14
+  with the pair: 1.68158e-09, analytic +9.488194e-05, numeric +9.488194e-05, difference 1.596e-13
+reproduces the landed pair: yes
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 0 skipped
+[doctest] assertions: 83 | 83 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 3. adocs/data/S083_tuner_preconditions.cpp clamp (B1 in its clause (3)), the case carrying +50
+clamp: 132 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0)
+ push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+  +10      0        0.0      144.4      130.59   9.08e-07         -1         -1  binds on none or all; fd past 2e-7; 
+  +20      0        0.0      141.8      133.25   1.72e-07         -1         -1  binds on none or all; 
+  +30      0        0.0      207.2       67.82   9.61e-08         -1         -1  binds on none or all; 
+  +40      4      280.4      253.3        2.18   1.24e-07          0    0.00835  ok
+  +50      6      360.4      225.4       38.29   1.72e-07          0    0.00686  ok  <- CHOSEN
+  +60      8      440.4      256.8        0.36   2.58e-07          0    0.00515  a row within 1 cp of the kink; fd past 2e-7; 
+  +70     12      520.4      258.2       13.98   1.69e-07          0     0.0052  ok
+  +80     16      600.4      268.1        6.79   2.84e-07          0    0.00392  fd past 2e-7; 
+  +90     24      680.4      269.0        0.79   2.84e-07          0     0.0031  a row within 1 cp of the kink; fd past 2e-7; 
+ +100     26      760.4      263.2       11.76   4.42e-07          0    0.00406  fd past 2e-7; 
+ +110     34      840.4      274.4        0.59   2.84e-07          0    0.00233  a row within 1 cp of the kink; fd past 2e-7; 
+ +120     41      920.4      267.7        7.28   3.73e-07          0    0.00266  fd past 2e-7; 
+ +130     42     1000.4      257.4       12.72   2.69e-06          0    0.00261  fd past 2e-7; 
+ +140     44     1080.4      263.7        2.42   1.83e-06          0    0.00273  fd past 2e-7; 
+ +150     49     1160.4      262.3        0.59   3.05e-07          0    0.00263  a row within 1 cp of the kink; fd past 2e-7; 
+ +160     50     1240.4      264.5        7.27   2.84e-07          0    0.00258  fd past 2e-7; 
+ +170     53     1320.4      268.7        6.33   9.18e-07          0    0.00243  fd past 2e-7; 
+ +180     56     1400.4      269.5        4.18   3.73e-07          0     0.0023  fd past 2e-7; 
+ +190     58     1480.4      274.0        0.95   2.84e-07          0    0.00222  a row within 1 cp of the kink; fd past 2e-7; 
+ +200     64     1560.4      264.8        4.32   8.64e-07          0    0.00201  fd past 2e-7; 
+clamp: the rule picks +50, every row 38.29 from the kink; the case carries +50
+exit 0
+
+== 4. adocs/data/S102_coverage_rows.cpp, S102_COVERAGE_DATA = S083's corpus (sha256 2e0e3de9...)
+tests/test_eval_positions.hpp: 132 rows, 124 before S102's block (marker found), the block ends at row 132
+landed block: 4 pairs, 0 not eligible
+the list, 124 rows: 10 of 24 needs open
+  open outpost_mg[0]
+  open outpost_mg[2]
+  open outpost_mg[3]
+  open outpost_mg[4]
+  open outpost_mg[6]
+  open outpost_eg[0]
+  open outpost_eg[2]
+  open outpost_eg[3]
+  open outpost_eg[4]
+  open outpost_eg[6]
+all_test_fens(): 28 eligible candidates close an open need
+pick, phase 3, closes 4: outpost_mg[3] outpost_eg[3] outpost_mg[4] outpost_eg[4]
+  3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1
+.tuning/s083/curve/s0/cand_6226944_s1.tsv: 6740 read, 192 candidates kept
+pick, phase 14, closes 2: outpost_mg[6] outpost_eg[6]
+  r6r/1b1kb1p1/p2p1n1p/2p1p3/N3Pp2/1P1P1N2/1BP2PPP/R4RK1 b - - 1 19
+pick, phase 20, closes 2: outpost_mg[0] outpost_eg[0]
+  r2r2k1/1p4pp/4p3/1qbnPp2/p4P2/P4N1P/1PQB2PK/R6R w - - 0 26
+pick, phase 17, closes 2: outpost_mg[2] outpost_eg[2]
+  2q1r1k1/1b4pp/p7/3p1p2/2pQpP2/P2n3P/1P2NPP1/1R3RK1 b - - 4 29
+check gradient: 132 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 2.928e-08, over S102's family 1.789e-07
+check both ways: 2960 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (8 picked rows, 8 landed)
+
+8 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S102 coverage, closes outpost_mg[3] outpost_eg[3] outpost_mg[4] outpost_eg[4]
+    "3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1",
+    "8/8/8/8/2K5/8/2pp4/3kn2R w - - 0 1",
+    // S102 coverage, closes outpost_mg[6] outpost_eg[6]
+    "r6r/1b1kb1p1/p2p1n1p/2p1p3/N3Pp2/1P1P1N2/1BP2PPP/R4RK1 b - - 1 19",
+    "r4rk1/1bp2ppp/1p1p1n2/n3pP2/2P1P3/P2P1N1P/1B1KB1P1/R6R w - - 1 19",
+    // S102 coverage, closes outpost_mg[0] outpost_eg[0]
+    "r2r2k1/1p4pp/4p3/1qbnPp2/p4P2/P4N1P/1PQB2PK/R6R w - - 0 26",
+    "r6r/1pqb2pk/p4n1p/P4p2/1QBNpP2/4P3/1P4PP/R2R2K1 b - - 0 26",
+    // S102 coverage, closes outpost_mg[2] outpost_eg[2]
+    "2q1r1k1/1b4pp/p7/3p1p2/2pQpP2/P2n3P/1P2NPP1/1R3RK1 b - - 4 29",
+    "1r3rk1/1p2npp1/p2N3p/2PqPp2/3P1P2/P7/1B4PP/2Q1R1K1 w - - 4 29",
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 0 skipped
+[doctest] assertions: 6140 | 6140 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 5. adocs/data/S121_coverage_rows.cpp, S121_COVERAGE_DATA = S083's corpus
+tests/test_eval_positions.hpp: 132 rows, 42 before S121's block (marker found), the block ends at row 80
+landed block: 19 pairs, 0 not eligible
+the list, 42 rows: 55 of 132 needs open
+  open mobility_knight_mg[7]
+  open mobility_bishop_mg[9]
+  open mobility_bishop_mg[11]
+  open mobility_bishop_mg[12]
+  open mobility_bishop_mg[13]
+  open mobility_rook_mg[6]
+  open mobility_rook_mg[13]
+  open mobility_rook_mg[14]
+  open mobility_queen_mg[0]
+  open mobility_queen_mg[2]
+  open mobility_queen_mg[3]
+  open mobility_queen_mg[10]
+  open mobility_queen_mg[13]
+  open mobility_queen_mg[14]
+  open mobility_queen_mg[15]
+  open mobility_queen_mg[16]
+  open mobility_queen_mg[18]
+  open mobility_queen_mg[19]
+  open mobility_queen_mg[20]
+  open mobility_queen_mg[21]
+  open mobility_queen_mg[22]
+  open mobility_queen_mg[23]
+  open mobility_queen_mg[24]
+  open mobility_queen_mg[25]
+  open mobility_queen_mg[26]
+  open mobility_queen_mg[27]
+  open mobility_knight_eg[7]
+  open mobility_bishop_eg[9]
+  open mobility_bishop_eg[11]
+  open mobility_bishop_eg[12]
+  open mobility_bishop_eg[13]
+  open mobility_rook_eg[6]
+  open mobility_rook_eg[13]
+  open mobility_rook_eg[14]
+  open mobility_queen_eg[0]
+  open mobility_queen_eg[1]
+  open mobility_queen_eg[2]
+  open mobility_queen_eg[3]
+  open mobility_queen_eg[4]
+  open mobility_queen_eg[5]
+  open mobility_queen_eg[10]
+  open mobility_queen_eg[13]
+  open mobility_queen_eg[14]
+  open mobility_queen_eg[15]
+  open mobility_queen_eg[16]
+  open mobility_queen_eg[18]
+  open mobility_queen_eg[19]
+  open mobility_queen_eg[20]
+  open mobility_queen_eg[21]
+  open mobility_queen_eg[22]
+  open mobility_queen_eg[23]
+  open mobility_queen_eg[24]
+  open mobility_queen_eg[25]
+  open mobility_queen_eg[26]
+  open mobility_queen_eg[27]
+all_test_fens(): 313 eligible candidates close an open need
+pick, phase 6, closes 4: mobility_bishop_mg[13] mobility_bishop_eg[13] mobility_rook_mg[14] mobility_rook_eg[14]
+  4k2r/8/8/8/3BB3/4K3/8/r7 w k - 1 2
+pick, phase 17, closes 4: mobility_rook_mg[6] mobility_rook_eg[6] mobility_queen_mg[10] mobility_queen_eg[10]
+  4r1k1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+pick, phase 17, closes 4: mobility_knight_mg[7] mobility_knight_eg[7] mobility_queen_mg[13] mobility_queen_eg[13]
+  5rk1/pp4pp/2n1p3/2R3Q1/8/2q4r/P1P2PPP/5RK1 w - - 1 2
+pick, phase 22, closes 4: mobility_bishop_mg[9] mobility_bishop_eg[9] mobility_queen_eg[4] mobility_queen_eg[5]
+  rn1qk2N/ppp1n1pp/4b3/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+pick, phase 8, closes 2: mobility_rook_mg[13] mobility_rook_eg[13]
+  1r2k2r/R6R/8/8/8/8/4K3/8 w - - 1 2
+pick, phase 18, closes 2: mobility_queen_mg[3] mobility_queen_eg[3]
+  3k4/8/1K6/8/8/8/1ppppppp/RqRRRRRR w - - 0 2
+pick, phase 6, closes 2: mobility_queen_mg[25] mobility_queen_eg[25]
+  4k3/r7/8/5Q2/8/8/4K3/8 w - - 0 2
+pick, phase 17, closes 2: mobility_queen_mg[15] mobility_queen_eg[15]
+  5rk1/pp4pp/4p3/2R3Q1/3n4/5q1r/P1P2PPP/5RK1 w - - 1 2
+pick, phase 17, closes 2: mobility_queen_mg[16] mobility_queen_eg[16]
+  5rk1/pp4pp/4p3/2R3Q1/3n4/7r/P1q2PPP/5RK1 w - - 0 2
+pick, phase 22, closes 2: mobility_queen_mg[0] mobility_queen_eg[0]
+  r1bqk2N/pppnn1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+pick, phase 23, closes 2: mobility_queen_mg[2] mobility_queen_eg[2]
+  rnRq1k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2n b Q - 0 8
+pick, phase 22, closes 2: mobility_queen_mg[14] mobility_queen_eg[14]
+  rnb1k2N/ppp1n1pp/3q4/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+pick, phase 22, closes 1: mobility_queen_eg[1]
+  rn1qk2N/pppbn1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+.tuning/s083/curve/s0/cand_6226944_s1.tsv: 6226944 rows read, 658 candidates kept
+pick, phase 8, closes 4: mobility_queen_mg[18] mobility_queen_eg[18] mobility_queen_mg[19] mobility_queen_eg[19]
+  1Q6/5p2/8/3k1K2/7p/P7/6PP/4q3 w - - 0 43
+pick, phase 17, closes 4: mobility_bishop_mg[12] mobility_bishop_eg[12] mobility_queen_mg[23] mobility_queen_eg[23]
+  1r3k1r/p5p1/3b4/Q2B2B1/7P/P7/2q4P/4R2K w - - 0 35
+pick, phase 8, closes 4: mobility_queen_mg[21] mobility_queen_eg[21] mobility_queen_mg[22] mobility_queen_eg[22]
+  8/4Q3/7p/1k3K1P/8/8/8/q7 w - - 4 68
+pick, phase 22, closes 4: mobility_bishop_mg[11] mobility_bishop_eg[11] mobility_queen_mg[20] mobility_queen_eg[20]
+  r1b1k1nr/3p2pp/5q2/p1bQ4/4B3/1P3P2/R1P3PP/2B1K1NR b Kk - 0 17
+pick, phase 8, closes 4: mobility_queen_mg[24] mobility_queen_eg[24] mobility_queen_mg[26] mobility_queen_eg[26]
+  8/8/8/4q2p/7K/5Q2/8/2k5 b - - 5 72
+pick, phase 6, closes 2: mobility_queen_mg[27] mobility_queen_eg[27]
+  5k2/8/p7/4q3/7p/1P1R4/3K4/8 b - - 5 70
+check gradient: 80 rows, 0 parameters at or under 1e-12, the smallest |gradient| over the mobility span 6.063e-08
+check both ways: 2856 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (38 picked rows, 38 landed)
+
+38 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S121 coverage, closes mobility_bishop_mg[13] mobility_bishop_eg[13] mobility_rook_mg[14] mobility_rook_eg[14]
+    "4k2r/8/8/8/3BB3/4K3/8/r7 w k - 1 2",
+    "R7/8/4k3/3bb3/8/8/8/4K2R b K - 1 2",
+    // S121 coverage, closes mobility_rook_mg[6] mobility_rook_eg[6] mobility_queen_mg[10] mobility_queen_eg[10]
+    "4r1k1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2",
+    "5rk1/p1p2ppp/2Q4R/3N4/2r3q1/4P3/PP4PP/4R1K1 b - - 1 2",
+    // S121 coverage, closes mobility_knight_mg[7] mobility_knight_eg[7] mobility_queen_mg[13] mobility_queen_eg[13]
+    "5rk1/pp4pp/2n1p3/2R3Q1/8/2q4r/P1P2PPP/5RK1 w - - 1 2",
+    "5rk1/p1p2ppp/2Q4R/8/2r3q1/2N1P3/PP4PP/5RK1 b - - 1 2",
+    // S121 coverage, closes mobility_bishop_mg[9] mobility_bishop_eg[9] mobility_queen_eg[4] mobility_queen_eg[5]
+    "rn1qk2N/ppp1n1pp/4b3/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9",
+    "rnbq1k1r/pp1Pbppp/2p5/8/2B5/4B3/PPP1N1PP/RN1QK2n b Q - 2 9",
+    // S121 coverage, closes mobility_rook_mg[13] mobility_rook_eg[13]
+    "1r2k2r/R6R/8/8/8/8/4K3/8 w - - 1 2",
+    "8/4k3/8/8/8/8/r6r/1R2K2R b - - 1 2",
+    // S121 coverage, closes mobility_queen_mg[3] mobility_queen_eg[3]
+    "3k4/8/1K6/8/8/8/1ppppppp/RqRRRRRR w - - 0 2",
+    "rQrrrrrr/1PPPPPPP/8/8/8/1k6/8/3K4 b - - 0 2",
+    // S121 coverage, closes mobility_queen_mg[25] mobility_queen_eg[25]
+    "4k3/r7/8/5Q2/8/8/4K3/8 w - - 0 2",
+    "8/4k3/8/8/5q2/8/R7/4K3 b - - 0 2",
+    // S121 coverage, closes mobility_queen_mg[15] mobility_queen_eg[15]
+    "5rk1/pp4pp/4p3/2R3Q1/3n4/5q1r/P1P2PPP/5RK1 w - - 1 2",
+    "5rk1/p1p2ppp/5Q1R/3N4/2r3q1/4P3/PP4PP/5RK1 b - - 1 2",
+    // S121 coverage, closes mobility_queen_mg[16] mobility_queen_eg[16]
+    "5rk1/pp4pp/4p3/2R3Q1/3n4/7r/P1q2PPP/5RK1 w - - 0 2",
+    "5rk1/p1Q2ppp/7R/3N4/2r3q1/4P3/PP4PP/5RK1 b - - 0 2",
+    // S121 coverage, closes mobility_queen_mg[0] mobility_queen_eg[0]
+    "r1bqk2N/pppnn1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9",
+    "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPNN1PP/R1BQK2n b Q - 2 9",
+    // S121 coverage, closes mobility_queen_mg[2] mobility_queen_eg[2]
+    "rnRq1k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2n b Q - 0 8",
+    "rnbqk2N/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/RNrQ1K1R w q - 0 8",
+    // S121 coverage, closes mobility_queen_mg[14] mobility_queen_eg[14]
+    "rnb1k2N/ppp1n1pp/3q4/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9",
+    "rnbq1k1r/pp1Pbppp/2p5/8/2B5/3Q4/PPP1N1PP/RNB1K2n b Q - 2 9",
+    // S121 coverage, closes mobility_queen_eg[1]
+    "rn1qk2N/pppbn1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9",
+    "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPBN1PP/RN1QK2n b Q - 2 9",
+    // S121 coverage, closes mobility_queen_mg[18] mobility_queen_eg[18] mobility_queen_mg[19] mobility_queen_eg[19]
+    "1Q6/5p2/8/3k1K2/7p/P7/6PP/4q3 w - - 0 43",
+    "4Q3/6pp/p7/7P/3K1k2/8/5P2/1q6 b - - 0 43",
+    // S121 coverage, closes mobility_bishop_mg[12] mobility_bishop_eg[12] mobility_queen_mg[23] mobility_queen_eg[23]
+    "1r3k1r/p5p1/3b4/Q2B2B1/7P/P7/2q4P/4R2K w - - 0 35",
+    "4r2k/2Q4p/p7/7p/q2b2b1/3B4/P5P1/1R3K1R b - - 0 35",
+    // S121 coverage, closes mobility_queen_mg[21] mobility_queen_eg[21] mobility_queen_mg[22] mobility_queen_eg[22]
+    "8/4Q3/7p/1k3K1P/8/8/8/q7 w - - 4 68",
+    "Q7/8/8/8/1K3k1p/7P/4q3/8 b - - 4 68",
+    // S121 coverage, closes mobility_bishop_mg[11] mobility_bishop_eg[11] mobility_queen_mg[20] mobility_queen_eg[20]
+    "r1b1k1nr/3p2pp/5q2/p1bQ4/4B3/1P3P2/R1P3PP/2B1K1NR b Kk - 0 17",
+    "2b1k1nr/r1p3pp/1p3p2/4b3/P1Bq4/5Q2/3P2PP/R1B1K1NR w Kk - 0 17",
+    // S121 coverage, closes mobility_queen_mg[24] mobility_queen_eg[24] mobility_queen_mg[26] mobility_queen_eg[26]
+    "8/8/8/4q2p/7K/5Q2/8/2k5 b - - 5 72",
+    "2K5/8/5q2/7k/4Q2P/8/8/8 w - - 5 72",
+    // S121 coverage, closes mobility_queen_mg[27] mobility_queen_eg[27]
+    "5k2/8/p7/4q3/7p/1P1R4/3K4/8 b - - 5 70",
+    "8/3k4/1p1r4/7P/4Q3/P7/8/5K2 w - - 5 70",
+===============================================================================
+[doctest] test cases:       1 |       1 passed | 0 failed | 0 skipped
+[doctest] assertions: 6232657 | 6232657 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 5. adocs/data/S123_coverage_rows.cpp, S123_COVERAGE_DATA = S083's corpus
+tests/test_eval_positions.hpp: 132 rows, 80 before S123's block (marker found), the block ends at row 88
+landed block: 4 pairs, 0 not eligible
+the list, 80 rows: 11 of 58 needs open
+  open passed_safe_mg[3]
+  open passed_safe_mg[5]
+  open candidate_passer_mg[0]
+  open candidate_passer_mg[1]
+  open candidate_passer_mg[2]
+  open candidate_passer_mg[4]
+  open passed_safe_eg[5]
+  open candidate_passer_eg[0]
+  open candidate_passer_eg[1]
+  open candidate_passer_eg[2]
+  open candidate_passer_eg[4]
+all_test_fens(): 63 eligible candidates close an open need
+pick, phase 3, closes 2: passed_safe_mg[5] passed_safe_eg[5]
+  3KB2r/2PP4/8/2k5/8/8/8/8 b - - 0 1
+pick, phase 22, closes 2: candidate_passer_mg[1] candidate_passer_eg[1]
+  r3r1k1/pp3pbp/1qp1b1p1/2BP4/2B5/Q1n2N2/P4PPP/3R1K1R b - - 0 18
+pick, phase 2, closes 1: passed_safe_mg[3]
+  2k5/6p1/6Pp/pr1pP2P/P4K2/8/8/8 b - - 1 1
+.tuning/s083/curve/s0/cand_6226944_s1.tsv: 6226944 read, 187 candidates kept
+pick, phase 20, closes 6: candidate_passer_mg[0] candidate_passer_eg[0] candidate_passer_mg[2] candidate_passer_eg[2] candidate_passer_mg[4] candidate_passer_eg[4]
+  5rkr/pp1b2qp/3P3p/3P4/N1PbR3/Q5p1/P1B2P1P/6KR w - - 0 30
+check gradient: 88 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 5.512e-08, over S123's family 1.261e-07
+check both ways: 2872 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (8 picked rows, 8 landed)
+
+8 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S123 coverage, closes passed_safe_mg[5] passed_safe_eg[5]
+    "3KB2r/2PP4/8/2k5/8/8/8/8 b - - 0 1",
+    "8/8/8/8/2K5/8/2pp4/3kb2R w - - 0 1",
+    // S123 coverage, closes candidate_passer_mg[1] candidate_passer_eg[1]
+    "r3r1k1/pp3pbp/1qp1b1p1/2BP4/2B5/Q1n2N2/P4PPP/3R1K1R b - - 0 18",
+    "3r1k1r/p4ppp/q1N2n2/2b5/2bp4/1QP1B1P1/PP3PBP/R3R1K1 w - - 0 18",
+    // S123 coverage, closes passed_safe_mg[3]
+    "2k5/6p1/6Pp/pr1pP2P/P4K2/8/8/8 b - - 1 1",
+    "8/8/8/p4k2/PR1Pp2p/6pP/6P1/2K5 w - - 1 1",
+    // S123 coverage, closes candidate_passer_mg[0] candidate_passer_eg[0] candidate_passer_mg[2] candidate_passer_eg[2] candidate_passer_mg[4] candidate_passer_eg[4]
+    "5rkr/pp1b2qp/3P3p/3P4/N1PbR3/Q5p1/P1B2P1P/6KR w - - 0 30",
+    "6kr/p1b2p1p/q5P1/n1pBr3/3p4/3p3P/PP1B2QP/5RKR b - - 0 30",
+===============================================================================
+[doctest] test cases:       1 |       1 passed | 0 failed | 0 skipped
+[doctest] assertions: 6232704 | 6232704 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 5. adocs/data/S125_coverage_rows.cpp, S125_COVERAGE_DATA = S083's corpus
+tests/test_eval_positions.hpp: 132 rows, 88 before S125's block (marker found), the block ends at row 92
+landed block: 2 pairs, 0 not eligible
+the list, 88 rows: 15 of 60 needs open
+  open doubled_file_mg[0]
+  open doubled_file_mg[1]
+  open doubled_file_mg[3]
+  open doubled_file_mg[5]
+  open backward_rank_mg[1]
+  open phalanx_mg[2]
+  open phalanx_mg[4]
+  open supported_mg[4]
+  open doubled_file_eg[0]
+  open doubled_file_eg[1]
+  open doubled_file_eg[3]
+  open doubled_file_eg[5]
+  open backward_rank_eg[1]
+  open phalanx_eg[2]
+  open phalanx_eg[4]
+all_test_fens(): 0 eligible candidates close an open need
+.tuning/s083/curve/s0/cand_6226944_s1.tsv: 6226944 read, 478 candidates kept
+pick, phase 9, closes 9: doubled_file_mg[0] doubled_file_eg[0] doubled_file_mg[1] doubled_file_eg[1] phalanx_mg[2] phalanx_eg[2] phalanx_mg[4] phalanx_eg[4] supported_mg[4]
+  6k1/1p1B1pp1/r2p3p/2rP3P/4PP2/PppP2P1/2p2RK1/2R5 w - - 0 42
+pick, phase 4, closes 6: doubled_file_mg[3] doubled_file_eg[3] doubled_file_mg[5] doubled_file_eg[5] backward_rank_mg[1] backward_rank_eg[1]
+  6r1/kp4P1/p1p3Rp/3pP2P/1P2p1P1/4P3/1PPK4/8 w - - 1 35
+check gradient: 92 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 5.272e-08, over S125's family 8.158e-08
+check both ways: 2880 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (4 picked rows, 4 landed)
+
+4 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S125 coverage, closes doubled_file_mg[0] doubled_file_eg[0] doubled_file_mg[1] doubled_file_eg[1] phalanx_mg[2] phalanx_eg[2] phalanx_mg[4] phalanx_eg[4] supported_mg[4]
+    "6k1/1p1B1pp1/r2p3p/2rP3P/4PP2/PppP2P1/2p2RK1/2R5 w - - 0 42",
+    "2r5/2P2rk1/pPPp2p1/4pp2/2Rp3p/R2P3P/1P1b1PP1/6K1 b - - 0 42",
+    // S125 coverage, closes doubled_file_mg[3] doubled_file_eg[3] doubled_file_mg[5] doubled_file_eg[5] backward_rank_mg[1] backward_rank_eg[1]
+    "6r1/kp4P1/p1p3Rp/3pP2P/1P2p1P1/4P3/1PPK4/8 w - - 1 35",
+    "8/1ppk4/4p3/1p2P1p1/3Pp2p/P1P3rP/KP4p1/6R1 b - - 1 35",
+===============================================================================
+[doctest] test cases:       1 |       1 passed | 0 failed | 0 skipped
+[doctest] assertions: 6232722 | 6232722 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 5. adocs/data/S101_coverage_rows.cpp, S101_COVERAGE_DATA = S083's corpus
+tests/test_eval_positions.hpp: 132 rows, 92 before S101's block (marker found), the block ends at row 104
+landed block: 6 pairs, 0 not eligible
+the list, 92 rows: 14 of 48 needs open
+  open threat_pawn_mg[0]
+  open threat_minor_mg[0]
+  open hanging_piece_mg[3]
+  open threat_king_mg[0]
+  open threat_king_mg[1]
+  open threat_king_mg[2]
+  open threat_king_mg[3]
+  open threat_pawn_eg[0]
+  open threat_minor_eg[0]
+  open hanging_piece_eg[3]
+  open threat_king_eg[0]
+  open threat_king_eg[1]
+  open threat_king_eg[2]
+  open threat_king_eg[3]
+all_test_fens(): 122 eligible candidates close an open need
+pick, phase 17, closes 4: hanging_piece_mg[3] hanging_piece_eg[3] threat_king_mg[3] threat_king_eg[3]
+  5rk1/pp4pp/4p3/2R3Q1/3n4/2q5/P1P2PPr/5RK1 w - - 0 2
+pick, phase 8, closes 2: threat_pawn_mg[0] threat_pawn_eg[0]
+  1k5K/8/8/8/8/8/pppppppp/NNNNNNNN w - - 1 2
+pick, phase 2, closes 2: threat_king_mg[0] threat_king_eg[0]
+  4k3/8/1K6/p3Pp1r/Pp5p/6pP/6P1/8 b - - 1 1
+pick, phase 12, closes 2: threat_minor_mg[0] threat_minor_eg[0]
+  r1N1k2r/ppp1n1pp/1b6/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+pick, phase 12, closes 2: threat_king_mg[1] threat_king_eg[1]
+  r1nNk2r/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+pick, phase 22, closes 2: threat_king_mg[2] threat_king_eg[2]
+  rnbq1k1r/pp1PbBpp/2p5/8/8/8/PPP1N1PP/RNBQK2n b Q - 0 8
+check gradient: 104 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 4.664e-08, over S101's family 1.098e-07
+check both ways: 2904 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (12 picked rows, 12 landed)
+
+12 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S101 coverage, closes hanging_piece_mg[3] hanging_piece_eg[3] threat_king_mg[3] threat_king_eg[3]
+    "5rk1/pp4pp/4p3/2R3Q1/3n4/2q5/P1P2PPr/5RK1 w - - 0 2",
+    "5rk1/p1p2ppR/2Q5/3N4/2r3q1/4P3/PP4PP/5RK1 b - - 0 2",
+    // S101 coverage, closes threat_pawn_mg[0] threat_pawn_eg[0]
+    "1k5K/8/8/8/8/8/pppppppp/NNNNNNNN w - - 1 2",
+    "nnnnnnnn/PPPPPPPP/8/8/8/8/8/1K5k b - - 1 2",
+    // S101 coverage, closes threat_king_mg[0] threat_king_eg[0]
+    "4k3/8/1K6/p3Pp1r/Pp5p/6pP/6P1/8 b - - 1 1",
+    "8/6p1/6Pp/pP5P/P3pP1R/1k6/8/4K3 w - - 1 1",
+    // S101 coverage, closes threat_minor_mg[0] threat_minor_eg[0]
+    "r1N1k2r/ppp1n1pp/1b6/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9",
+    "r3k2r/pp2bppp/2p5/8/8/1B6/PPP1N1PP/R1n1K2R b KQkq - 2 9",
+    // S101 coverage, closes threat_king_mg[1] threat_king_eg[1]
+    "r1nNk2r/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9",
+    "r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/R1NnK2R b KQkq - 2 9",
+    // S101 coverage, closes threat_king_mg[2] threat_king_eg[2]
+    "rnbq1k1r/pp1PbBpp/2p5/8/8/8/PPP1N1PP/RNBQK2n b Q - 0 8",
+    "rnbqk2N/ppp1n1pp/8/8/8/2P5/PP1pBbPP/RNBQ1K1R w q - 0 8",
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 0 skipped
+[doctest] assertions: 5820 | 5820 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 5. adocs/data/S124_coverage_rows.cpp, S124_COVERAGE_DATA = S083's corpus
+tests/test_eval_positions.hpp: 132 rows, 106 before S124's block (marker found), the block ends at row 124
+landed block: 9 pairs, 0 not eligible
+the list, 106 rows: 13 of 19 needs open
+  open mopup_mg[0]
+  open mopup_mg[1]
+  open mopup_mg[2]
+  open mopup_eg[0]
+  open mopup_eg[1]
+  open mopup_eg[2]
+  open endgame_scale[1]
+  open endgame_scale[4]
+  open endgame_scale[5]
+  open endgame_scale[9]
+  open endgame_scale[10]
+  open endgame_scale[11]
+  open endgame_scale[12]
+all_test_fens(): 36 eligible candidates close an open need
+pick, phase 2, closes 4: mopup_mg[0] mopup_eg[0] mopup_mg[1] mopup_eg[1]
+  4k3/r7/8/8/8/8/4K3/8 w - - 0 2
+pick, phase 3, closes 1: endgame_scale[1]
+  1r2k3/N7/8/8/8/8/4K3/8 w - - 1 2
+.tuning/s083/curve/s0/cand_6226944_s1.tsv: 359421 read, 448 candidates kept
+pick, phase 2, closes 2: mopup_mg[2] mopup_eg[2]
+  8/8/8/2N1K3/2B5/4k3/8/8 b - - 6 55
+pick, phase 2, closes 1: endgame_scale[5]
+  8/2p5/8/2P3K1/3P4/7r/8/5k2 w - - 0 70
+pick, phase 2, closes 1: endgame_scale[11]
+  6k1/5p1p/pB4pP/4Pp2/PP6/8/2b2KP1/8 w - - 0 34
+pick, phase 1, closes 1: endgame_scale[4]
+  8/2k5/5K2/4N3/8/2p5/2P5/8 b - - 0 68
+pick, phase 2, closes 1: endgame_scale[9]
+  5b2/8/2P5/3BK2k/8/8/8/8 b - - 0 49
+pick, phase 6, closes 1: endgame_scale[12]
+  8/4R1pk/8/4P3/5Bbp/P1K5/4r3/8 b - - 0 64
+pick, phase 2, closes 1: endgame_scale[10]
+  8/5pk1/B3p3/3pb1p1/1P6/6P1/5P2/6K1 w - - 0 50
+check gradient: 124 rows, 0 parameters at or under 1e-12, the smallest |gradient| from MOB_MG_BASE on 3.117e-08, over S124's family 1.020e-06
+check both ways: 2944 positions, 0 features not moved both ways
+reproduces the landed block: yes, pair for pair and in order (18 picked rows, 18 landed)
+
+18 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S124 coverage, closes mopup_mg[0] mopup_eg[0] mopup_mg[1] mopup_eg[1]
+    "4k3/r7/8/8/8/8/4K3/8 w - - 0 2",
+    "8/4k3/8/8/8/8/R7/4K3 b - - 0 2",
+    // S124 coverage, closes endgame_scale[1]
+    "1r2k3/N7/8/8/8/8/4K3/8 w - - 1 2",
+    "8/4k3/8/8/8/8/n7/1R2K3 b - - 1 2",
+    // S124 coverage, closes mopup_mg[2] mopup_eg[2]
+    "8/8/8/2N1K3/2B5/4k3/8/8 b - - 6 55",
+    "8/8/4K3/2b5/2n1k3/8/8/8 w - - 6 55",
+    // S124 coverage, closes endgame_scale[5]
+    "8/2p5/8/2P3K1/3P4/7r/8/5k2 w - - 0 70",
+    "5K2/8/7R/3p4/2p3k1/8/2P5/8 b - - 0 70",
+    // S124 coverage, closes endgame_scale[11]
+    "6k1/5p1p/pB4pP/4Pp2/PP6/8/2b2KP1/8 w - - 0 34",
+    "8/2B2kp1/8/pp6/4pP2/Pb4Pp/5P1P/6K1 b - - 0 34",
+    // S124 coverage, closes endgame_scale[4]
+    "8/2k5/5K2/4N3/8/2p5/2P5/8 b - - 0 68",
+    "8/2p5/2P5/8/4n3/5k2/2K5/8 w - - 0 68",
+    // S124 coverage, closes endgame_scale[9]
+    "5b2/8/2P5/3BK2k/8/8/8/8 b - - 0 49",
+    "8/8/8/8/3bk2K/2p5/8/5B2 w - - 0 49",
+    // S124 coverage, closes endgame_scale[12]
+    "8/4R1pk/8/4P3/5Bbp/P1K5/4r3/8 b - - 0 64",
+    "8/4R3/p1k5/5bBP/4p3/8/4r1PK/8 w - - 0 64",
+    // S124 coverage, closes endgame_scale[10]
+    "8/5pk1/B3p3/3pb1p1/1P6/6P1/5P2/6K1 w - - 0 50",
+    "6k1/5p2/6p1/1p6/3PB1P1/b3P3/5PK1/8 b - - 0 50",
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 0 skipped
+[doctest] assertions: 6359 | 6359 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 6. adocs/data/S135_gradient_rows.cpp (DEC-347: a coverage row since S121; it refuses at this layout, as its
+==    header records)
+tests/test_eval_positions.hpp: 132 rows, marker found, 40 rows before it
+DEC-316's rule targets mobility_mg[1], the bishop's middlegame
+mobility weight, one of four a half at S135's layout. This layout
+has 66 a half, a table since S121 (12cab3c): the bishop's
+middlegame mobility is 14 cells there, with no single weight to
+target. The pair, rows 41 and 42 of tests/test_eval_positions.hpp,
+is re-derived at 18c2d9a, S135's landing tree, and is a coverage
+row since S121 (DEC-347). Nothing is picked.
+===============================================================================
+adocs/data/S135_gradient_rows.cpp:241:
+TEST CASE:  S135: pick the fixture rows that move mobility_mg[1] off zero
+
+adocs/data/S135_gradient_rows.cpp:290: FATAL ERROR: no mobility_mg[1] at this layout; the pair is re-derived at 18c2d9a
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed | 0 skipped
+[doctest] assertions: 8 | 7 passed | 1 failed |
+[doctest] Status: FAILURE!
+exit 1
+
+== 7. adocs/data/S124_gradient_rows.cpp (moot since DEC-354; exits 1 by its own clause, as its header records)
+tests/test_eval_positions.hpp: 132 rows, marker absent
+base, 124 rows, +40 on the king safety weights: parameter 996 analytic +2.155830e-04, the rule wants at least 6.467491e-04
+candidate 1  |g| 2.122e-04  -  1k3B2/8/8/8/8/8/8/4K3 b - - 0 1
+candidate 2  |g| 2.122e-04  -  1k3N2/8/8/8/8/8/8/4K3 b - - 0 1
+candidate 3  |g| 2.088e-04  -  1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+candidate 4  |g| 2.122e-04  -  1r2k2r/8/8/8/3BB3/4K3/8/8 w k - 1 2
+candidate 5  |g| 2.122e-04  -  1r2k2r/R6R/8/8/8/8/4K3/8 w k - 1 2
+candidate 6  |g| 2.122e-04  -  1r2k2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQk - 0 9
+candidate 7  |g| 2.122e-04  -  1r2k3/8/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 8  |g| 2.122e-04  -  1r2k3/R7/8/8/8/8/4K3/1R6 w - - 1 2
+candidate 9  |g| 2.122e-04  -  1r2k3/R7/8/8/8/8/4K3/2R5 w - - 1 2
+candidate 10  |g| 2.122e-04  -  1r2k3/R7/B7/8/8/8/4K3/8 w - - 1 2
+candidate 11  |g| 2.133e-04  -  1r2k3/RP6/8/3K4/8/8/8/8 w - - 1 2
+candidate 12  |g| 2.122e-04  -  1r4k1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 13  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/R7/4K3 b - - 0 1
+candidate 14  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/r7/1R2K3 b - - 1 1
+candidate 15  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/r7/2KR4 b - - 1 1
+candidate 16  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/r7/2R1K3 b - - 1 1
+candidate 17  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/r7/3RK3 b - - 1 1
+candidate 18  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/r7/R2K4 b - - 1 1
+candidate 19  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/r7/R3K3 w Q - 0 1
+candidate 20  |g| 2.122e-04  -  1r6/4k3/8/8/8/8/r7/R4K2 b - - 1 1
+candidate 21  |g| 2.122e-04  -  1rN1k2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQk - 2 9
+candidate 22  |g| 2.122e-04  -  2k5/6p1/4K1Pp/pr1pP2P/P7/8/8/8 b - - 1 1
+candidate 23  |g| 2.122e-04  -  2k5/6p1/4P1Pp/pr1p1K1P/P7/8/8/8 b - - 0 1
+candidate 24  |g| 2.122e-04  -  2k5/6p1/6Pp/pr1pP2P/P5K1/8/8/8 b - - 1 1
+candidate 25  |g| 2.122e-04  -  2k5/6p1/6Pp/pr1pPK1P/P7/8/8/8 w - d6 0 1
+candidate 26  |g| 2.122e-04  -  2kr3r/8/8/8/3BB3/4K3/8/8 w - - 1 2
+candidate 27  |g| 2.122e-04  -  2kr3r/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 28  |g| 2.122e-04  -  2kr4/8/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 29  |g| 2.122e-04  -  2kr4/R7/8/8/8/8/4K3/1R6 w - - 1 2
+candidate 30  |g| 2.096e-04  -  2r1k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+candidate 31  |g| 2.122e-04  -  2r1k2r/8/8/8/3BB3/4K3/8/8 w k - 1 2
+candidate 32  |g| 2.122e-04  -  2r1k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+candidate 33  |g| 2.122e-04  -  2r1k2r/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 34  |g| 2.122e-04  -  2r1k2r/R6R/8/8/8/8/4K3/8 w k - 1 2
+candidate 35  |g| 2.122e-04  -  2r1k2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQk - 0 9
+candidate 36  |g| 2.122e-04  -  2r1k3/8/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 37  |g| 2.122e-04  -  2r1k3/N7/8/8/8/8/4K3/8 w - - 1 2
+candidate 38  |g| 2.122e-04  -  2r1k3/R7/8/8/8/8/4K3/1R6 w - - 1 2
+candidate 39  |g| 2.122e-04  -  2r1k3/R7/8/8/8/8/4K3/2R5 w - - 1 2
+candidate 40  |g| 2.122e-04  -  2r1k3/R7/B7/8/8/8/4K3/8 w - - 1 2
+candidate 41  |g| 2.122e-04  -  2r1k3/RK6/8/8/8/8/8/8 w - - 1 2
+candidate 42  |g| 2.127e-04  -  2r1k3/RP6/8/3K4/8/8/8/8 w - - 1 2
+candidate 43  |g| 2.122e-04  -  2r3k1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 44  |g| 2.122e-04  -  2r5/4k3/8/8/8/8/R7/4K3 b - - 0 1
+candidate 45  |g| 2.122e-04  -  2r5/4k3/8/8/8/8/r7/1R2K3 b - - 1 1
+candidate 46  |g| 2.122e-04  -  2r5/4k3/8/8/8/8/r7/2R1K3 b - - 1 1
+candidate 47  |g| 2.122e-04  -  2r5/4k3/8/8/8/8/r7/3RK3 b - - 1 1
+candidate 48  |g| 2.122e-04  -  2r5/4k3/8/8/8/8/r7/R2K4 b - - 1 1
+candidate 49  |g| 2.122e-04  -  2r5/4k3/8/8/8/8/r7/R3K3 w Q - 0 1
+candidate 50  |g| 2.122e-04  -  2r5/4k3/8/8/8/8/r7/R4K2 b - - 1 1
+candidate 51  |g| 2.122e-04  -  2rNk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQk - 2 9
+candidate 52  |g| 2.137e-04  -  3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1
+candidate 53  |g| 1.606e-04  -  3k4/8/1K6/8/8/8/p1pppppp/RRqRRRRR w - - 0 2
+candidate 54  |g| 1.579e-04  -  3k4/8/1K6/8/8/8/p1pppppp/qRRRRRRR w - - 0 2
+candidate 55  |g| 1.642e-04  -  3k4/8/1K6/8/8/8/pp1ppppp/RRRqRRRR w - - 0 2
+candidate 56  |g| 1.504e-04  -  3k4/8/1K6/8/8/8/pp1ppppp/RqRRRRRR w - - 0 2
+candidate 57  |g| 1.447e-04  -  3k4/8/1K6/8/8/8/pppp1ppp/RRRRRqRR w - - 0 2
+candidate 58  |g| 1.536e-04  -  3k4/8/1K6/8/8/8/pppp1ppp/RRRqRRRR w - - 0 2
+candidate 59  |g| 1.448e-04  -  3k4/8/1K6/8/8/8/ppppp1pp/RRRRqRRR w - - 0 2
+candidate 60  |g| 1.736e-04  -  3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRq w - - 0 2
+candidate 61  |g| 1.549e-04  -  3k4/8/1K6/8/8/8/pppppp1p/RRRRRqRR w - - 0 2
+candidate 62  |g| 1.508e-04  -  3k4/8/1K6/8/8/8/ppppppp1/RRRRRRqR w - - 0 2
+candidate 63  |g| 2.122e-04  -  3r2k1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 64  |g| 2.049e-04  -  3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+candidate 65  |g| 2.122e-04  -  3rk2r/8/8/8/3BB3/4K3/8/8 w k - 1 2
+candidate 66  |g| 2.122e-04  -  3rk2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+candidate 67  |g| 2.122e-04  -  3rk2r/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 68  |g| 2.122e-04  -  3rk2r/R6R/8/8/8/8/4K3/8 w k - 1 2
+candidate 69  |g| 2.122e-04  -  3rk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQk - 0 9
+candidate 70  |g| 2.122e-04  -  3rk3/8/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 71  |g| 2.122e-04  -  3rk3/N7/8/8/8/8/4K3/8 w - - 1 2
+candidate 72  |g| 2.122e-04  -  3rk3/R7/8/8/8/8/4K3/1R6 w - - 1 2
+candidate 73  |g| 2.122e-04  -  3rk3/R7/8/8/8/8/4K3/2R5 w - - 1 2
+candidate 74  |g| 2.122e-04  -  3rk3/R7/B7/8/8/8/4K3/8 w - - 1 2
+candidate 75  |g| 2.122e-04  -  3rk3/RK6/8/8/8/8/8/8 w - - 1 2
+candidate 76  |g| 2.088e-04  -  4k2r/2P3P1/8/8/8/4K3/8/r7 w k - 1 2
+candidate 77  |g| 2.052e-04  -  4k2r/2P3P1/8/8/8/4K3/r7/8 w k - 1 2
+candidate 78  |g| 2.049e-04  -  4k2r/2P3P1/8/8/r7/4K3/8/8 w k - 1 2
+candidate 79  |g| 2.087e-04  -  4k2r/2P3P1/8/r7/8/4K3/8/8 w k - 1 2
+candidate 80  |g| 2.088e-04  -  4k2r/2P3P1/r7/8/8/4K3/8/8 w k - 1 2
+candidate 81  |g| 2.122e-04  -  4k2r/8/8/8/3BB3/4K3/r7/8 w k - 1 2
+candidate 82  |g| 2.122e-04  -  4k2r/8/8/8/r2BB3/4K3/8/8 w k - 1 2
+candidate 83  |g| 2.122e-04  -  4k2r/8/8/r7/3BB3/4K3/8/8 w k - 1 2
+candidate 84  |g| 2.122e-04  -  4k2r/8/r7/8/3BB3/4K3/8/8 w k - 1 2
+candidate 85  |g| 2.088e-04  -  4k2r/r1P3P1/8/8/8/4K3/8/8 w k - 1 2
+candidate 86  |g| 2.122e-04  -  4k2r/r3P2R/8/8/8/8/8/4K3 w k - 0 2
+candidate 87  |g| 2.122e-04  -  4k2r/r6R/8/8/8/8/4K3/8 w - - 0 2
+candidate 88  |g| 2.122e-04  -  4k2r/r6R/8/8/8/8/4K3/8 w k - 0 2
+candidate 89  |g| 2.122e-04  -  4k2r/r7/8/8/3BB3/4K3/8/8 w k - 1 2
+candidate 90  |g| 2.122e-04  -  4k3/8/2K5/p3Pp1r/Pp5p/6pP/6P1/8 b - - 1 1
+candidate 91  |g| 2.122e-04  -  4k3/8/3K4/p3Pp1r/Pp5p/6pP/6P1/8 b - - 1 1
+candidate 92  |g| 2.122e-04  -  4k3/8/4P3/p1K2p1r/Pp5p/6pP/6P1/8 b - - 0 1
+candidate 93  |g| 2.122e-04  -  4k3/8/8/8/8/8/8/1K3b2 w - - 0 2
+candidate 94  |g| 2.122e-04  -  4k3/8/8/8/8/8/8/1K3n2 w - - 0 2
+candidate 95  |g| 2.122e-04  -  4k3/8/8/8/8/8/R3p2r/4K2R b K - 0 1
+candidate 96  |g| 2.122e-04  -  4k3/8/8/8/8/8/r3p2R/R3K3 b Q - 0 1
+candidate 97  |g| 2.122e-04  -  4k3/8/8/8/8/8/r3p2r/1R2K2R b K - 1 1
+candidate 98  |g| 2.122e-04  -  4k3/8/8/8/8/8/r3p2r/2R1K2R b K - 1 1
+candidate 99  |g| 2.122e-04  -  4k3/8/8/8/8/8/r3p2r/3RK2R b K - 1 1
+candidate 100  |g| 2.122e-04  -  4k3/8/8/8/8/8/r3p2r/R3K1R1 b Q - 1 1
+candidate 101  |g| 2.122e-04  -  4k3/8/8/8/8/8/r3p2r/R3K2R w KQ - 0 1
+candidate 102  |g| 2.122e-04  -  4k3/8/8/8/8/8/r3p2r/R3KR2 b Q - 1 1
+candidate 103  |g| 2.122e-04  -  4k3/8/8/p1K1Pp1r/Pp5p/6pP/6P1/8 w - f6 0 1
+candidate 104  |g| 2.122e-04  -  4k3/8/8/p2KPp1r/Pp5p/6pP/6P1/8 b - - 1 1
+candidate 105  |g| 2.122e-04  -  4k3/8/8/p3Pp1r/Pp1K3p/6pP/6P1/8 b - - 1 1
+candidate 106  |g| 2.122e-04  -  4k3/8/8/p3Pp1r/PpK4p/6pP/6P1/8 b - - 1 1
+candidate 107  |g| 2.122e-04  -  4k3/8/8/pK2Pp1r/Pp5p/6pP/6P1/8 b - - 1 1
+candidate 108  |g| 2.122e-04  -  4k3/8/rR6/8/8/4K3/8/8 w - - 0 2
+candidate 109  |g| 2.122e-04  -  4k3/r7/8/8/8/8/4K3/1R6 w - - 0 2
+candidate 110  |g| 2.122e-04  -  4k3/r7/8/8/8/8/4K3/2R5 w - - 0 2
+candidate 111  |g| 2.122e-04  -  4k3/r7/B7/8/8/8/4K3/8 w - - 0 2
+candidate 112  |g| 2.122e-04  -  4k3/r7/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 113  |g| 2.078e-04  -  4k3/rP6/8/3K4/8/8/8/8 w - - 0 2
+candidate 114  |g| 2.122e-04  -  5r1k/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 115  |g| 2.122e-04  -  5r2/pp3kpp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 116  |g| 2.122e-04  -  5rk1/1p4pp/4p3/p1R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - a6 0 2
+candidate 117  |g| 2.122e-04  -  5rk1/1p4pp/p3p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 0 2
+candidate 118  |g| 2.122e-04  -  5rk1/p5pp/1p2p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 0 2
+candidate 119  |g| 2.122e-04  -  5rk1/p5pp/4p3/1pR3Q1/3n4/2q4r/P1P2PPP/5RK1 w - b6 0 2
+candidate 120  |g| 2.122e-04  -  5rk1/pp4p1/4p2p/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 0 2
+candidate 121  |g| 2.122e-04  -  5rk1/pp4p1/4p3/2R3Qp/3n4/2q4r/P1P2PPP/5RK1 w - h6 0 2
+candidate 122  |g| 2.122e-04  -  5rk1/pp4pp/4p2r/2R3Q1/3n4/2q5/P1P2PPP/5RK1 w - - 1 2
+candidate 123  |g| 2.122e-04  -  5rk1/pp4pp/4p3/1nR3Q1/8/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 124  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R2nQ1/8/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 125  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/1q1n4/7r/P1P2PPP/5RK1 w - - 1 2
+candidate 126  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/2qn4/7r/P1P2PPP/5RK1 w - - 1 2
+candidate 127  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n3r/2q5/P1P2PPP/5RK1 w - - 1 2
+candidate 128  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/1q5r/P1P2PPP/5RK1 w - - 1 2
+candidate 129  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/2q1r3/P1P2PPP/5RK1 w - - 1 2
+candidate 130  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/2q2r2/P1P2PPP/5RK1 w - - 1 2
+candidate 131  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/2q3r1/P1P2PPP/5RK1 w - - 1 2
+candidate 132  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 0 1
+candidate 133  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/2qr4/P1P2PPP/5RK1 w - - 1 2
+candidate 134  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/3q3r/P1P2PPP/5RK1 w - - 1 2
+candidate 135  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/4q2r/P1P2PPP/5RK1 w - - 1 2
+candidate 136  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/6qr/P1P2PPP/5RK1 w - - 1 2
+candidate 137  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/7r/P1P2PPP/4qRK1 w - - 1 2
+candidate 138  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/7r/P1P2PPP/q4RK1 w - - 1 2
+candidate 139  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/7r/P1Pq1PPP/5RK1 w - - 1 2
+candidate 140  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/7r/PqP2PPP/5RK1 w - - 1 2
+candidate 141  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/3n4/q6r/P1P2PPP/5RK1 w - - 1 2
+candidate 142  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/8/1nq4r/P1P2PPP/5RK1 w - - 1 2
+candidate 143  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Q1/8/2q4r/P1n2PPP/5RK1 w - - 0 2
+candidate 144  |g| 2.122e-04  -  5rk1/pp4pp/4p3/2R3Qr/3n4/2q5/P1P2PPP/5RK1 w - - 1 2
+candidate 145  |g| 2.122e-04  -  5rk1/pp4pp/4p3/q1R3Q1/3n4/7r/P1P2PPP/5RK1 w - - 1 2
+candidate 146  |g| 2.122e-04  -  5rk1/pp4pp/8/2R1p1Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 0 2
+candidate 147  |g| 2.122e-04  -  5rk1/pp5p/4p1p1/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 0 2
+candidate 148  |g| 2.122e-04  -  6k1/pp3rpp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 149  |g| 2.122e-04  -  6k1/pp4pp/4p3/2R2rQ1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 150  |g| 2.122e-04  -  6k1/pp4pp/4p3/2R3Q1/3n1r2/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 151  |g| 2.122e-04  -  6k1/pp4pp/4p3/2R3Q1/3n4/2q2r1r/P1P2PPP/5RK1 w - - 1 2
+candidate 152  |g| 2.122e-04  -  6k1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2rPP/5RK1 w - - 0 2
+candidate 153  |g| 2.122e-04  -  6k1/pp4pp/4pr2/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 154  |g| 4.044e-04  -  7K/1k6/8/8/8/8/pppppppp/NNNNNNNN w - - 1 2
+candidate 155  |g| 4.184e-04  -  7K/k7/8/8/8/8/pppppppp/NNNNNNNN w - - 1 2
+candidate 156  |g| 2.124e-04  -  7N/4k1PN/8/8/8/8/8/K7 b - - 1 1
+candidate 157  |g| 2.122e-04  -  7R/8/4k3/3bb3/8/8/8/R3K3 b Q - 1 1
+candidate 158  |g| 2.114e-04  -  7R/8/4k3/8/8/8/2p3p1/R3K3 b Q - 1 1
+candidate 159  |g| 2.122e-04  -  7k/b7/3P4/2P5/8/4K3/8/8 b - - 0 1
+candidate 160  |g| 2.122e-04  -  7k/b7/4P3/2Pp4/8/4K3/8/8 b - - 0 1
+candidate 161  |g| 2.122e-04  -  7k/b7/8/2PpP3/3K4/8/8/8 b - - 1 1
+candidate 162  |g| 2.122e-04  -  7k/b7/8/2PpP3/5K2/8/8/8 b - - 1 1
+candidate 163  |g| 2.122e-04  -  7k/b7/8/2PpP3/8/3K4/8/8 b - - 1 1
+candidate 164  |g| 2.122e-04  -  7k/b7/8/2PpP3/8/4K3/8/8 w - d6 0 1
+candidate 165  |g| 2.122e-04  -  7k/b7/8/2PpP3/8/5K2/8/8 b - - 1 1
+candidate 166  |g| 2.122e-04  -  7k/b7/8/2PpP3/8/8/3K4/8 b - - 1 1
+candidate 167  |g| 2.122e-04  -  7k/b7/8/2PpP3/8/8/4K3/8 b - - 1 1
+candidate 168  |g| 2.122e-04  -  7k/b7/8/2PpP3/8/8/5K2/8 b - - 1 1
+candidate 169  |g| 2.122e-04  -  8/3k4/8/8/2pPp3/8/B7/7K w - - 1 2
+candidate 170  |g| 2.122e-04  -  8/4k3/8/8/2pPp3/8/B7/7K w - - 1 2
+candidate 171  |g| 2.122e-04  -  8/4k3/8/8/5q2/8/R7/4K3 b - - 0 1
+candidate 172  |g| 2.122e-04  -  8/4k3/8/8/8/8/R6r/4K2R b - - 0 1
+candidate 173  |g| 2.122e-04  -  8/4k3/8/8/8/8/R6r/4K2R b K - 0 1
+candidate 174  |g| 2.122e-04  -  8/4k3/8/8/8/8/R7/4K3 b - - 0 1
+candidate 175  |g| 2.122e-04  -  8/4k3/8/8/8/8/n2K4/R7 b - - 1 1
+candidate 176  |g| 2.122e-04  -  8/4k3/8/8/8/8/n3K3/R7 b - - 1 1
+candidate 177  |g| 2.122e-04  -  8/4k3/8/8/8/8/n4K2/R7 b - - 1 1
+candidate 178  |g| 2.122e-04  -  8/4k3/8/8/8/8/n7/1R2K3 b - - 1 1
+candidate 179  |g| 2.122e-04  -  8/4k3/8/8/8/8/n7/2R1K3 b - - 1 1
+candidate 180  |g| 2.122e-04  -  8/4k3/8/8/8/8/n7/3RK3 b - - 1 1
+candidate 181  |g| 2.122e-04  -  8/4k3/8/8/8/8/n7/R2K4 b - - 1 1
+candidate 182  |g| 2.122e-04  -  8/4k3/8/8/8/8/n7/R3K3 w Q - 0 1
+candidate 183  |g| 2.122e-04  -  8/4k3/8/8/8/8/n7/R4K2 b - - 1 1
+candidate 184  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6R/R3K3 b - - 0 1
+candidate 185  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6R/R3K3 b Q - 0 1
+candidate 186  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/1R2K2R b - - 1 1
+candidate 187  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/1R2K2R b K - 1 1
+candidate 188  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/2KR3R b - - 1 1
+candidate 189  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/2R1K2R b - - 1 1
+candidate 190  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/2R1K2R b K - 1 1
+candidate 191  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/3RK2R b - - 1 1
+candidate 192  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/3RK2R b K - 1 1
+candidate 193  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R2K3R b - - 1 1
+candidate 194  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3K1R1 b - - 1 1
+candidate 195  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3K1R1 b Q - 1 1
+candidate 196  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3K2R w - - 0 1
+candidate 197  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3K2R w K - 0 1
+candidate 198  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3K2R w KQ - 0 1
+candidate 199  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3K2R w Q - 0 1
+candidate 200  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3KR2 b - - 1 1
+candidate 201  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R3KR2 b Q - 1 1
+candidate 202  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R4K1R b - - 1 1
+candidate 203  |g| 2.122e-04  -  8/4k3/8/8/8/8/r6r/R4RK1 b - - 1 1
+candidate 204  |g| 2.122e-04  -  8/4k3/8/8/8/b7/R7/4K3 b - - 0 1
+candidate 205  |g| 2.122e-04  -  8/4k3/8/8/8/b7/r7/1R2K3 b - - 1 1
+candidate 206  |g| 2.122e-04  -  8/4k3/8/8/8/b7/r7/2R1K3 b - - 1 1
+candidate 207  |g| 2.122e-04  -  8/4k3/8/8/8/b7/r7/3RK3 b - - 1 1
+candidate 208  |g| 2.122e-04  -  8/4k3/8/8/8/b7/r7/R2K4 b - - 1 1
+candidate 209  |g| 2.122e-04  -  8/4k3/8/8/8/b7/r7/R3K3 w Q - 0 1
+candidate 210  |g| 2.122e-04  -  8/4k3/8/8/8/b7/r7/R4K2 b - - 1 1
+candidate 211  |g| 2.122e-04  -  8/5k2/8/8/2pPp3/8/B7/7K w - - 1 2
+candidate 212  |g| 2.122e-04  -  8/6p1/6Pp/pP1k3P/P3pP1R/8/8/4K3 w - - 1 2
+candidate 213  |g| 2.122e-04  -  8/6p1/6Pp/pP5P/P1k1pP1R/8/8/4K3 b - f3 0 1
+candidate 214  |g| 2.122e-04  -  8/6p1/6Pp/pP5P/P1k2P1R/4p3/8/4K3 w - - 0 2
+candidate 215  |g| 2.122e-04  -  8/6p1/6Pp/pP5P/P2kpP1R/8/8/4K3 w - - 1 2
+candidate 216  |g| 2.122e-04  -  8/6p1/6Pp/pP5P/P3pP1R/1k6/8/4K3 w - - 1 2
+candidate 217  |g| 2.122e-04  -  8/6p1/6Pp/pP5P/P3pP1R/2k5/8/4K3 w - - 1 2
+candidate 218  |g| 2.122e-04  -  8/6p1/6Pp/pP5P/P3pP1R/3k4/8/4K3 w - - 1 2
+candidate 219  |g| 2.122e-04  -  8/6p1/6Pp/pP5P/Pk2pP1R/8/8/4K3 w - - 1 2
+candidate 220  |g| 2.122e-04  -  8/6p1/6Pp/pPk4P/P3pP1R/8/8/4K3 w - - 1 2
+candidate 221  |g| 2.122e-04  -  8/7R/4k3/3bb3/8/8/8/R3K3 b Q - 1 1
+candidate 222  |g| 2.107e-04  -  8/7R/4k3/8/8/8/2p3p1/R3K3 b Q - 1 1
+candidate 223  |g| 2.122e-04  -  8/8/3k4/8/2pPp3/8/B7/7K w - - 1 2
+candidate 224  |g| 2.122e-04  -  8/8/4k3/3bb2R/8/8/8/R3K3 b Q - 1 1
+candidate 225  |g| 2.122e-04  -  8/8/4k3/3bb3/7R/8/8/R3K3 b Q - 1 1
+candidate 226  |g| 2.122e-04  -  8/8/4k3/3bb3/8/7R/8/R3K3 b Q - 1 1
+candidate 227  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/3K4/R6R b - - 1 1
+candidate 228  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/4K3/R6R b - - 1 1
+candidate 229  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/5K2/R6R b - - 1 1
+candidate 230  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/7R/R3K3 b Q - 1 1
+candidate 231  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/1R2K2R b K - 1 1
+candidate 232  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/2KR3R b - - 1 1
+candidate 233  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/2R1K2R b K - 1 1
+candidate 234  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/3RK2R b K - 1 1
+candidate 235  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/R2K3R b - - 1 1
+candidate 236  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/R3K1R1 b Q - 1 1
+candidate 237  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/R3K2R w KQ - 0 1
+candidate 238  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/R3KR2 b Q - 1 1
+candidate 239  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/R4K1R b - - 1 1
+candidate 240  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/8/R4RK1 b - - 1 1
+candidate 241  |g| 2.122e-04  -  8/8/4k3/3bb3/8/8/R7/4K2R b K - 1 1
+candidate 242  |g| 2.122e-04  -  8/8/4k3/3bb3/8/R7/8/4K2R b K - 1 1
+candidate 243  |g| 2.122e-04  -  8/8/4k3/3bb3/R7/8/8/4K2R b K - 1 1
+candidate 244  |g| 2.106e-04  -  8/8/4k3/7R/8/8/2p3p1/R3K3 b Q - 1 1
+candidate 245  |g| 2.122e-04  -  8/8/4k3/8/2p5/3p4/B7/7K w - - 0 2
+candidate 246  |g| 2.122e-04  -  8/8/4k3/8/2pP4/4p3/B7/7K w - - 0 2
+candidate 247  |g| 2.122e-04  -  8/8/4k3/8/2pPp3/8/B7/7K b - d3 0 1
+candidate 248  |g| 2.113e-04  -  8/8/4k3/8/7R/8/2p3p1/R3K3 b Q - 1 1
+candidate 249  |g| 2.113e-04  -  8/8/4k3/8/8/7R/2p3p1/R3K3 b Q - 1 1
+candidate 250  |g| 2.115e-04  -  8/8/4k3/8/8/8/2p1K1p1/R6R b - - 1 1
+candidate 251  |g| 2.116e-04  -  8/8/4k3/8/8/8/2p2Kp1/R6R b - - 1 1
+candidate 252  |g| 2.112e-04  -  8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 1
+candidate 253  |g| 2.114e-04  -  8/8/4k3/8/8/8/2p3p1/2R1K2R b K - 1 1
+candidate 254  |g| 2.105e-04  -  8/8/4k3/8/8/8/2p3p1/3RK2R b K - 1 1
+candidate 255  |g| 2.115e-04  -  8/8/4k3/8/8/8/2p3p1/R3K1R1 b Q - 1 1
+candidate 256  |g| 2.113e-04  -  8/8/4k3/8/8/8/2p3p1/R3K2R w KQ - 0 1
+candidate 257  |g| 2.106e-04  -  8/8/4k3/8/8/8/2p3p1/R3KR2 b Q - 1 1
+candidate 258  |g| 2.113e-04  -  8/8/4k3/8/8/8/2p3pR/R3K3 b Q - 1 1
+candidate 259  |g| 2.116e-04  -  8/8/4k3/8/8/8/2pK2p1/R6R b - - 1 1
+candidate 260  |g| 2.112e-04  -  8/8/4k3/8/8/8/R1p3p1/4K2R b K - 1 1
+candidate 261  |g| 2.112e-04  -  8/8/4k3/8/8/R7/2p3p1/4K2R b K - 1 1
+candidate 262  |g| 2.122e-04  -  8/8/4k3/8/8/Rr6/8/4K3 b - - 0 1
+candidate 263  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/3K4/R7 b - - 1 1
+candidate 264  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/4K3/R7 b - - 1 1
+candidate 265  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/5K2/R7 b - - 1 1
+candidate 266  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/8/1R2K3 b - - 1 1
+candidate 267  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/8/2KR4 b - - 1 1
+candidate 268  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/8/2R1K3 b - - 1 1
+candidate 269  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/8/3RK3 b - - 1 1
+candidate 270  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/8/R2K4 b - - 1 1
+candidate 271  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/8/R3K3 w Q - 0 1
+candidate 272  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/8/R4K2 b - - 1 1
+candidate 273  |g| 2.122e-04  -  8/8/4k3/8/8/pr6/R7/4K3 b - - 1 1
+candidate 274  |g| 2.112e-04  -  8/8/4k3/8/R7/8/2p3p1/4K2R b K - 1 1
+candidate 275  |g| 2.122e-04  -  8/8/4k3/R2bb3/8/8/8/4K2R b K - 1 1
+candidate 276  |g| 2.105e-04  -  8/8/4k3/R7/8/8/2p3p1/4K2R b K - 1 1
+candidate 277  |g| 2.122e-04  -  8/8/5k2/8/2pPp3/8/B7/7K w - - 1 2
+candidate 278  |g| 2.122e-04  -  8/8/8/3k4/2pPp3/8/B7/7K w - - 1 2
+candidate 279  |g| 2.122e-04  -  8/8/8/4r3/3k4/8/3K4/R6R b - - 1 1
+candidate 280  |g| 2.122e-04  -  8/8/8/4r3/3k4/8/5K2/R6R b - - 1 1
+candidate 281  |g| 2.122e-04  -  8/8/8/4r3/3k4/8/8/R2K3R b - - 1 1
+candidate 282  |g| 2.122e-04  -  8/8/8/4r3/3k4/8/8/R4K1R b - - 1 1
+candidate 283  |g| 2.122e-04  -  8/8/8/5k2/2pPp3/8/B7/7K w - - 1 2
+candidate 284  |g| 2.152e-04  -  8/8/8/8/2K5/8/2pp4/3kb2R w - - 0 2
+candidate 285  |g| 2.177e-04  -  8/8/8/8/2K5/8/2pp4/3kn2R w - - 0 2
+candidate 286  |g| 2.125e-04  -  8/8/8/8/3k4/8/Rp6/4K3 b - - 0 1
+candidate 287  |g| 2.157e-04  -  8/8/8/8/3k4/8/rp1K4/R7 b - - 1 1
+candidate 288  |g| 2.170e-04  -  8/8/8/8/3k4/8/rp2K3/R7 b - - 1 1
+candidate 289  |g| 2.179e-04  -  8/8/8/8/3k4/8/rp3K2/R7 b - - 1 1
+candidate 290  |g| 2.169e-04  -  8/8/8/8/3k4/8/rp6/1R2K3 b - - 1 1
+candidate 291  |g| 2.140e-04  -  8/8/8/8/3k4/8/rp6/2R1K3 b - - 1 1
+candidate 292  |g| 2.152e-04  -  8/8/8/8/3k4/8/rp6/R2K4 b - - 1 1
+candidate 293  |g| 2.159e-04  -  8/8/8/8/3k4/8/rp6/R3K3 w Q - 0 1
+candidate 294  |g| 2.170e-04  -  8/8/8/8/3k4/8/rp6/R4K2 b - - 1 1
+candidate 295  |g| 2.122e-04  -  8/8/8/8/8/2k5/1r6/K7 w - - 0 1
+candidate 296  |g| 2.122e-04  -  8/8/8/8/8/8/rk1K4/R7 b - - 1 1
+candidate 297  |g| 2.122e-04  -  8/8/8/8/8/8/rk2K3/R7 b - - 1 1
+candidate 298  |g| 2.122e-04  -  8/8/8/8/8/8/rk3K2/R7 b - - 1 1
+candidate 299  |g| 2.122e-04  -  8/8/8/8/8/8/rk6/2R1K3 b - - 1 1
+candidate 300  |g| 2.122e-04  -  8/8/8/8/8/8/rk6/3RK3 b - - 1 1
+candidate 301  |g| 2.122e-04  -  8/8/8/8/8/8/rk6/R2K4 b - - 1 1
+candidate 302  |g| 2.122e-04  -  8/8/8/8/8/8/rk6/R3K3 w Q - 0 1
+candidate 303  |g| 2.122e-04  -  8/8/8/8/8/8/rk6/R4K2 b - - 1 1
+candidate 304  |g| 2.122e-04  -  8/8/8/p4k2/PR1Pp2p/6pP/6P1/2K5 w - - 1 2
+candidate 305  |g| 2.122e-04  -  8/8/8/p5k1/PR1Pp2p/6pP/6P1/2K5 w - - 1 2
+candidate 306  |g| 2.122e-04  -  8/8/8/p7/PR1P1k1p/4p1pP/6P1/2K5 w - - 0 2
+candidate 307  |g| 2.122e-04  -  8/8/8/p7/PR1Pp2p/4k1pP/6P1/2K5 w - - 1 2
+candidate 308  |g| 2.122e-04  -  8/8/8/p7/PR1Ppk1p/6pP/6P1/2K5 b - d3 0 1
+candidate 309  |g| 2.122e-04  -  8/R7/4k3/3bb3/8/8/8/4K2R b K - 1 1
+candidate 310  |g| 2.105e-04  -  8/R7/4k3/8/8/8/2p3p1/4K2R b K - 1 1
+candidate 311  |g| 2.512e-04  -  Nnnnnnnn/P1PPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 312  |g| 1.321e-05  -  Qrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 313  |g| 2.122e-04  -  R7/8/4k3/3bb3/8/8/8/4K2R b K - 1 1
+candidate 314  |g| 2.112e-04  -  R7/8/4k3/8/8/8/2p3p1/4K2R b K - 1 1
+candidate 315  |g| 2.353e-04  -  Rnnnnnnn/P1PPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 316  |g| 3.098e-04  -  k6K/8/8/8/8/8/1ppppppp/NbNNNNNN w - - 0 2
+candidate 317  |g| 3.007e-04  -  k6K/8/8/8/8/8/1ppppppp/NnNNNNNN w - - 0 2
+candidate 318  |g| 2.507e-04  -  k6K/8/8/8/8/8/1ppppppp/NrNNNNNN w - - 0 2
+candidate 319  |g| 3.439e-04  -  k6K/8/8/8/8/8/p1pppppp/NNbNNNNN w - - 0 2
+candidate 320  |g| 3.449e-04  -  k6K/8/8/8/8/8/p1pppppp/NNnNNNNN w - - 0 2
+candidate 321  |g| 2.700e-04  -  k6K/8/8/8/8/8/p1pppppp/NNrNNNNN w - - 0 2
+candidate 322  |g| 4.351e-04  -  k6K/8/8/8/8/8/p1pppppp/nNNNNNNN w - - 0 2
+candidate 323  |g| 2.884e-04  -  k6K/8/8/8/8/8/p1pppppp/rNNNNNNN w - - 0 2
+candidate 324  |g| 2.966e-04  -  k6K/8/8/8/8/8/pp1ppppp/NNNbNNNN w - - 0 2
+candidate 325  |g| 2.937e-04  -  k6K/8/8/8/8/8/pp1ppppp/NNNnNNNN w - - 0 2
+candidate 326  |g| 3.418e-04  -  k6K/8/8/8/8/8/pp1ppppp/NbNNNNNN w - - 0 2
+candidate 327  |g| 3.126e-04  -  k6K/8/8/8/8/8/pp1ppppp/NnNNNNNN w - - 0 2
+candidate 328  |g| 2.555e-04  -  k6K/8/8/8/8/8/pp1ppppp/NrNNNNNN w - - 0 2
+candidate 329  |g| 2.694e-04  -  k6K/8/8/8/8/8/ppp1pppp/NNNNbNNN w - - 0 2
+candidate 330  |g| 2.732e-04  -  k6K/8/8/8/8/8/ppp1pppp/NNNNnNNN w - - 0 2
+candidate 331  |g| 2.740e-04  -  k6K/8/8/8/8/8/ppp1pppp/NNbNNNNN w - - 0 2
+candidate 332  |g| 2.829e-04  -  k6K/8/8/8/8/8/ppp1pppp/NNnNNNNN w - - 0 2
+candidate 333  |g| 2.841e-04  -  k6K/8/8/8/8/8/pppp1ppp/NNNNNbNN w - - 0 2
+candidate 334  |g| 2.936e-04  -  k6K/8/8/8/8/8/pppp1ppp/NNNNNnNN w - - 0 2
+candidate 335  |g| 2.810e-04  -  k6K/8/8/8/8/8/pppp1ppp/NNNbNNNN w - - 0 2
+candidate 336  |g| 2.815e-04  -  k6K/8/8/8/8/8/pppp1ppp/NNNnNNNN w - - 0 2
+candidate 337  |g| 2.789e-04  -  k6K/8/8/8/8/8/ppppp1pp/NNNNNNbN w - - 0 2
+candidate 338  |g| 2.852e-04  -  k6K/8/8/8/8/8/ppppp1pp/NNNNNNnN w - - 0 2
+candidate 339  |g| 2.694e-04  -  k6K/8/8/8/8/8/ppppp1pp/NNNNbNNN w - - 0 2
+candidate 340  |g| 2.705e-04  -  k6K/8/8/8/8/8/ppppp1pp/NNNNnNNN w - - 0 2
+candidate 341  |g| 3.090e-04  -  k6K/8/8/8/8/8/pppppp1p/NNNNNNNb w - - 0 2
+candidate 342  |g| 3.833e-04  -  k6K/8/8/8/8/8/pppppp1p/NNNNNNNn w - - 0 2
+candidate 343  |g| 2.671e-04  -  k6K/8/8/8/8/8/pppppp1p/NNNNNNNr w - - 0 2
+candidate 344  |g| 3.463e-04  -  k6K/8/8/8/8/8/pppppp1p/NNNNNbNN w - - 0 2
+candidate 345  |g| 3.464e-04  -  k6K/8/8/8/8/8/pppppp1p/NNNNNnNN w - - 0 2
+candidate 346  |g| 2.622e-04  -  k6K/8/8/8/8/8/pppppp1p/NNNNNrNN w - - 0 2
+candidate 347  |g| 2.963e-04  -  k6K/8/8/8/8/8/ppppppp1/NNNNNNbN w - - 0 2
+candidate 348  |g| 2.824e-04  -  k6K/8/8/8/8/8/ppppppp1/NNNNNNnN w - - 0 2
+candidate 349  |g| 5.117e-04  -  k6K/8/8/8/8/8/pppppppp/NNNNNNNN b - - 0 1
+candidate 350  |g| 2.122e-04  -  k7/1R6/2K5/8/8/8/8/8 b - - 0 1
+candidate 351  |g| 2.130e-04  -  k7/8/8/8/8/8/4K1pn/7n w - - 1 2
+candidate 352  |g| 2.401e-04  -  nBnnnnnn/1PPPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 353  |g| 2.467e-04  -  nBnnnnnn/PP1PPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 354  |g| 2.380e-04  -  nNnnnnnn/1PPPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 355  |g| 2.408e-04  -  nNnnnnnn/PP1PPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 356  |g| 2.245e-04  -  nRnnnnnn/1PPPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 357  |g| 2.259e-04  -  nRnnnnnn/PP1PPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 358  |g| 2.471e-04  -  nnBnnnnn/P1PPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 359  |g| 2.311e-04  -  nnBnnnnn/PPP1PPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 360  |g| 2.472e-04  -  nnNnnnnn/P1PPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 361  |g| 2.335e-04  -  nnNnnnnn/PPP1PPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 362  |g| 2.302e-04  -  nnRnnnnn/P1PPPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 363  |g| 2.370e-04  -  nnnBnnnn/PP1PPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 364  |g| 2.330e-04  -  nnnBnnnn/PPPP1PPP/8/8/8/8/8/K6k b - - 0 1
+candidate 365  |g| 2.363e-04  -  nnnNnnnn/PP1PPPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 366  |g| 2.331e-04  -  nnnNnnnn/PPPP1PPP/8/8/8/8/8/K6k b - - 0 1
+candidate 367  |g| 2.298e-04  -  nnnnBnnn/PPP1PPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 368  |g| 2.298e-04  -  nnnnBnnn/PPPPP1PP/8/8/8/8/8/K6k b - - 0 1
+candidate 369  |g| 2.308e-04  -  nnnnNnnn/PPP1PPPP/8/8/8/8/8/K6k b - - 0 1
+candidate 370  |g| 2.301e-04  -  nnnnNnnn/PPPPP1PP/8/8/8/8/8/K6k b - - 0 1
+candidate 371  |g| 2.338e-04  -  nnnnnBnn/PPPP1PPP/8/8/8/8/8/K6k b - - 0 1
+candidate 372  |g| 2.475e-04  -  nnnnnBnn/PPPPPP1P/8/8/8/8/8/K6k b - - 0 1
+candidate 373  |g| 2.362e-04  -  nnnnnNnn/PPPP1PPP/8/8/8/8/8/K6k b - - 0 1
+candidate 374  |g| 2.475e-04  -  nnnnnNnn/PPPPPP1P/8/8/8/8/8/K6k b - - 0 1
+candidate 375  |g| 2.279e-04  -  nnnnnRnn/PPPPPP1P/8/8/8/8/8/K6k b - - 0 1
+candidate 376  |g| 2.324e-04  -  nnnnnnBn/PPPPP1PP/8/8/8/8/8/K6k b - - 0 1
+candidate 377  |g| 2.369e-04  -  nnnnnnBn/PPPPPPP1/8/8/8/8/8/K6k b - - 0 1
+candidate 378  |g| 2.341e-04  -  nnnnnnNn/PPPPP1PP/8/8/8/8/8/K6k b - - 0 1
+candidate 379  |g| 2.333e-04  -  nnnnnnNn/PPPPPPP1/8/8/8/8/8/K6k b - - 0 1
+candidate 380  |g| 2.400e-04  -  nnnnnnnB/PPPPPP1P/8/8/8/8/8/K6k b - - 0 1
+candidate 381  |g| 2.522e-04  -  nnnnnnnN/PPPPPP1P/8/8/8/8/8/K6k b - - 0 1
+candidate 382  |g| 2.293e-04  -  nnnnnnnR/PPPPPP1P/8/8/8/8/8/K6k b - - 0 1
+candidate 383  |g| 2.576e-04  -  nnnnnnnn/PPPPPPPP/8/8/8/8/1K6/7k b - - 1 1
+candidate 384  |g| 2.502e-04  -  nnnnnnnn/PPPPPPPP/8/8/8/8/8/1K5k b - - 1 1
+candidate 385  |g| 2.399e-04  -  nnnnnnnn/PPPPPPPP/8/8/8/8/8/K6k w - - 0 1
+candidate 386  |g| 2.586e-04  -  nnnnnnnn/PPPPPPPP/8/8/8/8/K7/7k b - - 1 1
+candidate 387  |g| 2.122e-04  -  r1N1k1nr/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 388  |g| 2.122e-04  -  r1N1k1r1/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQq - 2 9
+candidate 389  |g| 2.122e-04  -  r1N1k2r/1pp1n1pp/8/p1b5/8/2P5/PP2BPPP/R3K2R w KQkq a6 0 9
+candidate 390  |g| 2.122e-04  -  r1N1k2r/1pp1n1pp/p7/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 391  |g| 2.122e-04  -  r1N1k2r/p1p1n1pp/1p6/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 392  |g| 2.122e-04  -  r1N1k2r/p1p1n1pp/8/1pb5/8/2P5/PP2BPPP/R3K2R w KQkq b6 0 9
+candidate 393  |g| 2.122e-04  -  r1N1k2r/pp2n1pp/2p5/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 394  |g| 2.122e-04  -  r1N1k2r/ppp1n1p1/7p/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 395  |g| 2.122e-04  -  r1N1k2r/ppp1n1p1/8/2b4p/8/2P5/PP2BPPP/R3K2R w KQkq h6 0 9
+candidate 396  |g| 2.122e-04  -  r1N1k2r/ppp1n1pp/3b4/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 397  |g| 2.122e-04  -  r1N1k2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R b KQkq - 1 8
+candidate 398  |g| 2.122e-04  -  r1N1k2r/ppp1n1pp/8/8/1b6/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 399  |g| 2.122e-04  -  r1N1k2r/ppp1n1pp/8/8/3b4/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 400  |g| 2.122e-04  -  r1N1k2r/ppp1n1pp/8/8/8/2P1b3/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 401  |g| 2.122e-04  -  r1N1k2r/ppp1n1pp/8/8/8/b1P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 402  |g| 2.122e-04  -  r1N1k2r/ppp1n2p/6p1/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 403  |g| 2.122e-04  -  r1N1k2r/ppp1n2p/8/2b3p1/8/2P5/PP2BPPP/R3K2R w KQkq g6 0 9
+candidate 404  |g| 2.122e-04  -  r1N1k2r/ppp3pp/2n5/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 405  |g| 2.122e-04  -  r1N1k2r/ppp3pp/6n1/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 406  |g| 2.122e-04  -  r1N1k2r/ppp3pp/8/2b2n2/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 407  |g| 2.122e-04  -  r1N1k2r/ppp3pp/8/2bn4/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 408  |g| 2.122e-04  -  r1N1kr2/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQq - 2 9
+candidate 409  |g| 2.122e-04  -  r1N2k1r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 410  |g| 2.122e-04  -  r1N2rk1/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 411  |g| 2.122e-04  -  r1N4r/ppp1nkpp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 412  |g| 2.122e-04  -  r1N4r/pppkn1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 413  |g| 2.122e-04  -  r1Nk3r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 414  |g| 2.106e-04  -  r1bqk2N/ppp1n1pp/2n5/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 415  |g| 2.077e-04  -  r1bqk2N/ppp1n1pp/n7/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 416  |g| 2.122e-04  -  r1n1k2r/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 417  |g| 2.122e-04  -  r2N1k1r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 418  |g| 2.122e-04  -  r2N1rk1/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 419  |g| 2.122e-04  -  r2N3r/pppkn1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 420  |g| 2.122e-04  -  r2Nk1nr/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 421  |g| 2.122e-04  -  r2Nk1r1/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQq - 2 9
+candidate 422  |g| 2.122e-04  -  r2Nk2r/1pp1n1pp/8/p1b5/8/2P5/PP2BPPP/R3K2R w KQkq a6 0 9
+candidate 423  |g| 2.122e-04  -  r2Nk2r/1pp1n1pp/p7/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 424  |g| 2.122e-04  -  r2Nk2r/p1p1n1pp/1p6/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 425  |g| 2.122e-04  -  r2Nk2r/p1p1n1pp/8/1pb5/8/2P5/PP2BPPP/R3K2R w KQkq b6 0 9
+candidate 426  |g| 2.122e-04  -  r2Nk2r/pp2n1pp/2p5/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 427  |g| 2.122e-04  -  r2Nk2r/ppp1n1p1/7p/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 428  |g| 2.122e-04  -  r2Nk2r/ppp1n1p1/8/2b4p/8/2P5/PP2BPPP/R3K2R w KQkq h6 0 9
+candidate 429  |g| 2.122e-04  -  r2Nk2r/ppp1n1pp/1b6/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 430  |g| 2.122e-04  -  r2Nk2r/ppp1n1pp/3b4/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 431  |g| 2.122e-04  -  r2Nk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R b KQkq - 1 8
+candidate 432  |g| 2.122e-04  -  r2Nk2r/ppp1n1pp/8/8/1b6/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 433  |g| 2.122e-04  -  r2Nk2r/ppp1n1pp/8/8/3b4/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 434  |g| 2.122e-04  -  r2Nk2r/ppp1n1pp/8/8/8/2P1b3/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 435  |g| 2.122e-04  -  r2Nk2r/ppp1n1pp/8/8/8/b1P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 436  |g| 2.122e-04  -  r2Nk2r/ppp1n2p/6p1/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 437  |g| 2.122e-04  -  r2Nk2r/ppp1n2p/8/2b3p1/8/2P5/PP2BPPP/R3K2R w KQkq g6 0 9
+candidate 438  |g| 2.122e-04  -  r2Nk2r/ppp3pp/2n5/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 439  |g| 2.122e-04  -  r2Nk2r/ppp3pp/6n1/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 440  |g| 2.122e-04  -  r2Nk2r/ppp3pp/8/2b2n2/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 441  |g| 2.122e-04  -  r2Nk2r/ppp3pp/8/2bn4/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 442  |g| 2.122e-04  -  r2Nkr2/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQq - 2 9
+candidate 443  |g| 2.122e-04  -  r2k3r/8/8/3K4/4R3/8/8/8 w - - 1 2
+candidate 444  |g| 2.122e-04  -  r2k3r/8/8/8/3BB3/4K3/8/8 w - - 1 2
+candidate 445  |g| 2.122e-04  -  r2k3r/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 446  |g| 2.122e-04  -  r2k3r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 0 9
+candidate 447  |g| 2.122e-04  -  r2k4/8/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 448  |g| 2.122e-04  -  r2k4/N7/8/8/8/8/4K3/8 w - - 1 2
+candidate 449  |g| 2.122e-04  -  r2k4/R7/8/8/8/8/4K3/1R6 w - - 1 2
+candidate 450  |g| 2.122e-04  -  r2k4/R7/8/8/8/8/4K3/2R5 w - - 1 2
+candidate 451  |g| 2.122e-04  -  r2k4/R7/B7/8/8/8/4K3/8 w - - 1 2
+candidate 452  |g| 2.122e-04  -  r2k4/RK6/8/8/8/8/8/8 w - - 1 2
+candidate 453  |g| 2.129e-04  -  r2k4/RP6/8/3K4/8/8/8/8 w - - 1 2
+candidate 454  |g| 2.101e-04  -  r3k1r1/2P3P1/8/8/8/4K3/8/8 w q - 1 2
+candidate 455  |g| 2.122e-04  -  r3k1r1/8/8/8/3BB3/4K3/8/8 w q - 1 2
+candidate 456  |g| 2.122e-04  -  r3k1r1/R3P2R/8/8/8/8/8/4K3 w q - 1 2
+candidate 457  |g| 2.122e-04  -  r3k1r1/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 458  |g| 2.122e-04  -  r3k1r1/R6R/8/8/8/8/4K3/8 w q - 1 2
+candidate 459  |g| 2.092e-04  -  r3k2r/2P3P1/8/8/8/4K3/8/8 b kq - 0 1
+candidate 460  |g| 2.122e-04  -  r3k2r/8/8/8/3BB3/4K3/8/8 b kq - 0 1
+candidate 461  |g| 2.122e-04  -  r3k2r/R3P2R/8/8/8/8/8/4K3 b kq - 0 1
+candidate 462  |g| 2.122e-04  -  r3k2r/R6R/8/8/8/8/4K3/8 b - - 0 1
+candidate 463  |g| 2.122e-04  -  r3k2r/R6R/8/8/8/8/4K3/8 b k - 0 1
+candidate 464  |g| 2.122e-04  -  r3k2r/R6R/8/8/8/8/4K3/8 b kq - 0 1
+candidate 465  |g| 2.122e-04  -  r3k2r/R6R/8/8/8/8/4K3/8 b q - 0 1
+candidate 466  |g| 2.122e-04  -  r3k2r/pp2bppp/2p1B3/8/8/8/PPP1N1PP/R1n1K2R b KQkq - 2 8
+candidate 467  |g| 2.122e-04  -  r3k2r/pp2bppp/2p1B3/8/8/8/PPP1N1PP/R2nK2R b KQkq - 2 8
+candidate 468  |g| 2.122e-04  -  r3k2r/pp2bppp/2p1B3/8/8/8/PPP1N1PP/Rn2K2R b KQkq - 2 8
+candidate 469  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/1B6/8/8/PPP1N1PP/R1n1K2R b KQkq - 2 8
+candidate 470  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/1B6/8/8/PPP1N1PP/R2nK2R b KQkq - 2 8
+candidate 471  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/1B6/8/8/PPP1N1PP/Rn2K2R b KQkq - 2 8
+candidate 472  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/3B4/8/8/PPP1N1PP/R1n1K2R b KQkq - 2 8
+candidate 473  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/3B4/8/8/PPP1N1PP/R2nK2R b KQkq - 2 8
+candidate 474  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/3B4/8/8/PPP1N1PP/Rn2K2R b KQkq - 2 8
+candidate 475  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/1PB5/8/P1P1N1PP/R1n1K2R b KQkq b3 0 8
+candidate 476  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/1PB5/8/P1P1N1PP/R2nK2R b KQkq b3 0 8
+candidate 477  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/1PB5/8/P1P1N1PP/Rn2K2R b KQkq b3 0 8
+candidate 478  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B2N2/8/PPP3PP/R1n1K2R b KQkq - 2 8
+candidate 479  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B2N2/8/PPP3PP/R2nK2R b KQkq - 2 8
+candidate 480  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B2N2/8/PPP3PP/Rn2K2R b KQkq - 2 8
+candidate 481  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B3P1/8/PPP1N2P/R1n1K2R b KQkq g3 0 8
+candidate 482  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B3P1/8/PPP1N2P/R2nK2R b KQkq g3 0 8
+candidate 483  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B3P1/8/PPP1N2P/Rn2K2R b KQkq g3 0 8
+candidate 484  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B4P/8/PPP1N1P1/R1n1K2R b KQkq h3 0 8
+candidate 485  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B4P/8/PPP1N1P1/R2nK2R b KQkq h3 0 8
+candidate 486  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B4P/8/PPP1N1P1/Rn2K2R b KQkq h3 0 8
+candidate 487  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/1P6/P1P1N1PP/R1n1K2R b KQkq - 0 8
+candidate 488  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/1P6/P1P1N1PP/R2nK2R b KQkq - 0 8
+candidate 489  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/1P6/P1P1N1PP/Rn2K2R b KQkq - 0 8
+candidate 490  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/2N5/PPP3PP/R1n1K2R b KQkq - 2 8
+candidate 491  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/2N5/PPP3PP/R2nK2R b KQkq - 2 8
+candidate 492  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/2N5/PPP3PP/Rn2K2R b KQkq - 2 8
+candidate 493  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/2P5/PP2N1PP/R1n1K2R b KQkq - 0 8
+candidate 494  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/2P5/PP2N1PP/R2nK2R b KQkq - 0 8
+candidate 495  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/2P5/PP2N1PP/Rn2K2R b KQkq - 0 8
+candidate 496  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/6N1/PPP3PP/R1n1K2R b KQkq - 2 8
+candidate 497  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/6N1/PPP3PP/R2nK2R b KQkq - 2 8
+candidate 498  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/6N1/PPP3PP/Rn2K2R b KQkq - 2 8
+candidate 499  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/6P1/PPP1N2P/R1n1K2R b KQkq - 0 8
+candidate 500  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/6P1/PPP1N2P/R2nK2R b KQkq - 0 8
+candidate 501  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/6P1/PPP1N2P/Rn2K2R b KQkq - 0 8
+candidate 502  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/7P/PPP1N1P1/R1n1K2R b KQkq - 0 8
+candidate 503  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/7P/PPP1N1P1/R2nK2R b KQkq - 0 8
+candidate 504  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/7P/PPP1N1P1/Rn2K2R b KQkq - 0 8
+candidate 505  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/1R1nK2R b Kkq - 2 8
+candidate 506  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/1R2K2R b Kkq - 0 8
+candidate 507  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/1Rn1K2R b Kkq - 2 8
+candidate 508  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/2R1K2R b Kkq - 0 8
+candidate 509  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/2RnK2R b Kkq - 2 8
+candidate 510  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/3RK2R b Kkq - 0 8
+candidate 511  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R1n1K1R1 b Qkq - 2 8
+candidate 512  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R1n1K2R w KQkq - 1 8
+candidate 513  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R1n1KR2 b Qkq - 2 8
+candidate 514  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R1n2K1R b kq - 2 8
+candidate 515  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R1n2RK1 b kq - 2 8
+candidate 516  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R1nK3R b kq - 2 8
+candidate 517  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R2K3R b kq - 0 8
+candidate 518  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R2n1K1R b kq - 2 8
+candidate 519  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R2n1RK1 b kq - 2 8
+candidate 520  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R2nK1R1 b Qkq - 2 8
+candidate 521  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R2nK2R w KQkq - 1 8
+candidate 522  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/R2nKR2 b Qkq - 2 8
+candidate 523  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/Rn1K3R b kq - 2 8
+candidate 524  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/Rn2K1R1 b Qkq - 2 8
+candidate 525  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/Rn2K2R w KQkq - 1 8
+candidate 526  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/Rn2KR2 b Qkq - 2 8
+candidate 527  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/Rn3K1R b kq - 2 8
+candidate 528  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/Rn3RK1 b kq - 2 8
+candidate 529  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1NKPP/R1n4R b kq - 2 8
+candidate 530  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP1NKPP/Rn5R b kq - 2 8
+candidate 531  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/R1N1K2R b KQkq - 0 8
+candidate 532  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/R1NnK2R b KQkq - 2 8
+candidate 533  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/R1n1K1NR b KQkq - 2 8
+candidate 534  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/R2nK1NR b KQkq - 2 8
+candidate 535  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/Rn2K1NR b KQkq - 2 8
+candidate 536  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/RnN1K2R b KQkq - 2 8
+candidate 537  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPPKN1PP/R1n4R b kq - 2 8
+candidate 538  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/8/PPPKN1PP/R2n3R b kq - 2 8
+candidate 539  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/P7/1PP1N1PP/R1n1K2R b KQkq - 0 8
+candidate 540  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/P7/1PP1N1PP/R2nK2R b KQkq - 0 8
+candidate 541  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2B5/P7/1PP1N1PP/Rn2K2R b KQkq - 0 8
+candidate 542  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2BN4/8/PPP3PP/R1n1K2R b KQkq - 2 8
+candidate 543  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2BN4/8/PPP3PP/R2nK2R b KQkq - 2 8
+candidate 544  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/2BN4/8/PPP3PP/Rn2K2R b KQkq - 2 8
+candidate 545  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/8/1B6/PPP1N1PP/R1n1K2R b KQkq - 2 8
+candidate 546  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/8/1B6/PPP1N1PP/R2nK2R b KQkq - 2 8
+candidate 547  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/8/1B6/PPP1N1PP/Rn2K2R b KQkq - 2 8
+candidate 548  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/8/3B4/PPP1N1PP/R1n1K2R b KQkq - 2 8
+candidate 549  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/8/3B4/PPP1N1PP/R2nK2R b KQkq - 2 8
+candidate 550  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/8/3B4/PPP1N1PP/Rn2K2R b KQkq - 2 8
+candidate 551  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/P1B5/8/1PP1N1PP/R1n1K2R b KQkq a3 0 8
+candidate 552  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/P1B5/8/1PP1N1PP/R2nK2R b KQkq a3 0 8
+candidate 553  |g| 2.122e-04  -  r3k2r/pp2bppp/2p5/8/P1B5/8/1PP1N1PP/Rn2K2R b KQkq a3 0 8
+candidate 554  |g| 2.122e-04  -  r3k2r/pp2bppp/B1p5/8/8/8/PPP1N1PP/R1n1K2R b KQkq - 2 8
+candidate 555  |g| 2.122e-04  -  r3k2r/pp2bppp/B1p5/8/8/8/PPP1N1PP/R2nK2R b KQkq - 2 8
+candidate 556  |g| 2.122e-04  -  r3k2r/pp2bppp/B1p5/8/8/8/PPP1N1PP/Rn2K2R b KQkq - 2 8
+candidate 557  |g| 2.093e-04  -  r3k3/2P3P1/7r/8/8/4K3/8/8 w q - 1 2
+candidate 558  |g| 2.094e-04  -  r3k3/2P3P1/8/7r/8/4K3/8/8 w q - 1 2
+candidate 559  |g| 2.060e-04  -  r3k3/2P3P1/8/8/7r/4K3/8/8 w q - 1 2
+candidate 560  |g| 2.064e-04  -  r3k3/2P3P1/8/8/8/4K3/7r/8 w q - 1 2
+candidate 561  |g| 2.096e-04  -  r3k3/2P3P1/8/8/8/4K3/8/7r w q - 1 2
+candidate 562  |g| 2.093e-04  -  r3k3/2P3Pr/8/8/8/4K3/8/8 w q - 1 2
+candidate 563  |g| 2.122e-04  -  r3k3/7r/8/8/3BB3/4K3/8/8 w q - 1 2
+candidate 564  |g| 2.122e-04  -  r3k3/8/7r/8/3BB3/4K3/8/8 w q - 1 2
+candidate 565  |g| 2.122e-04  -  r3k3/8/8/7r/3BB3/4K3/8/8 w q - 1 2
+candidate 566  |g| 2.122e-04  -  r3k3/8/8/8/3BB2r/4K3/8/8 w q - 1 2
+candidate 567  |g| 2.122e-04  -  r3k3/8/8/8/3BB3/4K3/7r/8 w q - 1 2
+candidate 568  |g| 2.122e-04  -  r3k3/8/8/8/3BB3/4K3/8/7r w q - 1 2
+candidate 569  |g| 2.122e-04  -  r3k3/8/PR6/8/8/4K3/8/8 b q - 0 1
+candidate 570  |g| 2.122e-04  -  r3k3/N7/8/8/8/8/4K3/8 b q - 0 1
+candidate 571  |g| 2.122e-04  -  r3k3/R3P2r/8/8/8/8/8/4K3 w q - 0 2
+candidate 572  |g| 2.122e-04  -  r3k3/R6r/8/8/8/8/4K3/8 w - - 0 2
+candidate 573  |g| 2.122e-04  -  r3k3/R6r/8/8/8/8/4K3/8 w q - 0 2
+candidate 574  |g| 2.122e-04  -  r3k3/R7/8/8/8/8/4K3/1R6 b q - 0 1
+candidate 575  |g| 2.122e-04  -  r3k3/R7/8/8/8/8/4K3/2R5 b q - 0 1
+candidate 576  |g| 2.122e-04  -  r3k3/R7/B7/8/8/8/4K3/8 b q - 0 1
+candidate 577  |g| 2.122e-04  -  r3k3/RK6/8/8/8/8/8/8 b q - 0 1
+candidate 578  |g| 2.132e-04  -  r3k3/RP6/8/3K4/8/8/8/8 b q - 0 1
+candidate 579  |g| 2.058e-04  -  r3kr2/2P3P1/8/8/8/4K3/8/8 w q - 1 2
+candidate 580  |g| 2.122e-04  -  r3kr2/8/8/8/3BB3/4K3/8/8 w q - 1 2
+candidate 581  |g| 2.122e-04  -  r3kr2/R3P2R/8/8/8/8/8/4K3 w q - 1 2
+candidate 582  |g| 2.122e-04  -  r3kr2/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 583  |g| 2.122e-04  -  r3kr2/R6R/8/8/8/8/4K3/8 w q - 1 2
+candidate 584  |g| 2.122e-04  -  r3r1k1/Qp3pbp/1qp1b1p1/2B5/2BP4/2n2N2/P4PPP/3R1K1R b - - 0 18
+candidate 585  |g| 2.122e-04  -  r3r1k1/pp2Bpbp/1qp1b1p1/8/2BP4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 586  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1B1p1/2B5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 0 18
+candidate 587  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 588  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B1N3/2BP4/Q1n5/P4PPP/3R1K1R b - - 5 18
+candidate 589  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B3N1/2BP4/Q1n5/P4PPP/3R1K1R b - - 5 18
+candidate 590  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/1QBP4/2n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 591  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP2P1/Q1n2N2/P4P1P/3R1K1R b - g3 0 18
+candidate 592  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP3N/Q1n5/P4PPP/3R1K1R b - - 5 18
+candidate 593  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP3P/Q1n2N2/P4PP1/3R1K1R b - h3 0 18
+candidate 594  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/1Qn2N2/P4PPP/3R1K1R b - - 5 18
+candidate 595  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/2Q2N2/P4PPP/3R1K1R b - - 0 18
+candidate 596  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/2n2N2/P4PPP/2QR1K1R b - - 5 18
+candidate 597  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/2n2N2/PQ3PPP/3R1K1R b - - 5 18
+candidate 598  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N1P/P4PP1/3R1K1R b - - 0 18
+candidate 599  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P2R1PPP/5K1R b - - 5 18
+candidate 600  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/1R3K1R b - - 5 18
+candidate 601  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/2R2K1R b - - 5 18
+candidate 602  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/3R1K1R w - - 4 18
+candidate 603  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/3R1KR1 b - - 5 18
+candidate 604  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/3R2KR b - - 5 18
+candidate 605  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/3RK2R b - - 5 18
+candidate 606  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/4RK1R b - - 5 18
+candidate 607  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/R4K1R b - - 5 18
+candidate 608  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2NP1/P4P1P/3R1K1R b - - 0 18
+candidate 609  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n5/P2N1PPP/3R1K1R b - - 5 18
+candidate 610  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n5/P4PPP/3R1KNR b - - 5 18
+candidate 611  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n5/P4PPP/3RNK1R b - - 5 18
+candidate 612  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1nR1N2/P4PPP/5K1R b - - 5 18
+candidate 613  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/3P4/Q1n2N2/P3BPPP/3R1K1R b - - 5 18
+candidate 614  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/3P4/Q1nB1N2/P4PPP/3R1K1R b - - 5 18
+candidate 615  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/3P4/QBn2N2/P4PPP/3R1K1R b - - 5 18
+candidate 616  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2B5/Q1BP4/2n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 617  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/2BB4/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 618  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/8/1BBP4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 619  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qp1b1p1/Q1B5/2BP4/2n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 620  |g| 2.122e-04  -  r3r1k1/pp3pbp/1qpBb1p1/8/2BP4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 621  |g| 2.122e-04  -  r3r1k1/pp3pbp/Bqp1b1p1/2B5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 622  |g| 2.122e-04  -  r3r1k1/pp3pbp/Qqp1b1p1/2B5/2BP4/2n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 623  |g| 2.122e-04  -  r3rBk1/pp3pbp/1qp1b1p1/8/2BP4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+candidate 624  |g| 2.122e-04  -  r4k1r/8/8/3K4/4R3/8/8/8 w - - 1 2
+candidate 625  |g| 2.122e-04  -  r4k1r/8/8/8/3BB3/4K3/8/8 w - - 1 2
+candidate 626  |g| 2.122e-04  -  r4k1r/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 627  |g| 2.122e-04  -  r4k2/8/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 628  |g| 2.122e-04  -  r4k2/N7/8/8/8/8/4K3/8 w - - 1 2
+candidate 629  |g| 2.122e-04  -  r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2
+candidate 630  |g| 2.122e-04  -  r4k2/R7/8/8/8/8/4K3/2R5 w - - 1 2
+candidate 631  |g| 2.122e-04  -  r4k2/R7/B7/8/8/8/4K3/8 w - - 1 2
+candidate 632  |g| 2.122e-04  -  r4k2/RK6/8/8/8/8/8/8 w - - 1 2
+candidate 633  |g| 2.135e-04  -  r4k2/RP6/8/3K4/8/8/8/8 w - - 1 2
+candidate 634  |g| 2.122e-04  -  r4rk1/8/8/8/3BB3/4K3/8/8 w - - 1 2
+candidate 635  |g| 2.122e-04  -  r4rk1/R6R/8/8/8/8/4K3/8 w - - 1 2
+candidate 636  |g| 2.122e-04  -  r5k1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 w - - 1 2
+candidate 637  |g| 2.099e-04  -  r6r/2P1k1P1/8/8/8/4K3/8/8 w - - 1 2
+candidate 638  |g| 2.102e-04  -  r6r/2P2kP1/8/8/8/4K3/8/8 w - - 1 2
+candidate 639  |g| 2.103e-04  -  r6r/2Pk2P1/8/8/8/4K3/8/8 w - - 1 2
+candidate 640  |g| 2.122e-04  -  r6r/3k4/8/3K4/4R3/8/8/8 w - - 1 2
+candidate 641  |g| 2.122e-04  -  r6r/3k4/8/8/3BB3/4K3/8/8 w - - 1 2
+candidate 642  |g| 2.122e-04  -  r6r/4k3/8/8/3BB3/4K3/8/8 w - - 1 2
+candidate 643  |g| 2.122e-04  -  r6r/5k2/8/3K4/4R3/8/8/8 w - - 1 2
+candidate 644  |g| 2.122e-04  -  r6r/5k2/8/8/3BB3/4K3/8/8 w - - 1 2
+candidate 645  |g| 2.122e-04  -  r7/3k4/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 646  |g| 2.122e-04  -  r7/4k3/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 647  |g| 2.122e-04  -  r7/5k2/PR6/8/8/4K3/8/8 w - - 1 2
+candidate 648  |g| 2.122e-04  -  r7/N2k4/8/8/8/8/4K3/8 w - - 1 2
+candidate 649  |g| 2.122e-04  -  r7/N3k3/8/8/8/8/4K3/8 w - - 1 2
+candidate 650  |g| 2.122e-04  -  r7/N4k2/8/8/8/8/4K3/8 w - - 1 2
+candidate 651  |g| 2.122e-04  -  r7/RK1k4/8/8/8/8/8/8 w - - 1 2
+candidate 652  |g| 2.122e-04  -  r7/RK2k3/8/8/8/8/8/8 w - - 1 2
+candidate 653  |g| 2.122e-04  -  r7/RK3k2/8/8/8/8/8/8 w - - 1 2
+candidate 654  |g| 2.130e-04  -  r7/RP1k4/8/3K4/8/8/8/8 w - - 1 2
+candidate 655  |g| 2.133e-04  -  r7/RP2k3/8/3K4/8/8/8/8 w - - 1 2
+candidate 656  |g| 2.136e-04  -  r7/RP3k2/8/3K4/8/8/8/8 w - - 1 2
+candidate 657  |g| 2.122e-04  -  rN1k3r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 658  |g| 2.122e-04  -  rN2k1nr/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 659  |g| 2.122e-04  -  rN2k1r1/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQq - 2 9
+candidate 660  |g| 2.122e-04  -  rN2k2r/1pp1n1pp/8/p1b5/8/2P5/PP2BPPP/R3K2R w KQkq a6 0 9
+candidate 661  |g| 2.122e-04  -  rN2k2r/1pp1n1pp/p7/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 662  |g| 2.122e-04  -  rN2k2r/p1p1n1pp/1p6/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 663  |g| 2.122e-04  -  rN2k2r/p1p1n1pp/8/1pb5/8/2P5/PP2BPPP/R3K2R w KQkq b6 0 9
+candidate 664  |g| 2.122e-04  -  rN2k2r/pp2n1pp/2p5/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 665  |g| 2.122e-04  -  rN2k2r/ppp1n1p1/7p/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 666  |g| 2.122e-04  -  rN2k2r/ppp1n1p1/8/2b4p/8/2P5/PP2BPPP/R3K2R w KQkq h6 0 9
+candidate 667  |g| 2.122e-04  -  rN2k2r/ppp1n1pp/1b6/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 668  |g| 2.122e-04  -  rN2k2r/ppp1n1pp/3b4/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 669  |g| 2.122e-04  -  rN2k2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R b KQkq - 1 8
+candidate 670  |g| 2.122e-04  -  rN2k2r/ppp1n1pp/8/8/1b6/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 671  |g| 2.122e-04  -  rN2k2r/ppp1n1pp/8/8/3b4/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 672  |g| 2.122e-04  -  rN2k2r/ppp1n1pp/8/8/8/2P1b3/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 673  |g| 2.122e-04  -  rN2k2r/ppp1n1pp/8/8/8/b1P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 674  |g| 2.122e-04  -  rN2k2r/ppp1n2p/6p1/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 0 9
+candidate 675  |g| 2.122e-04  -  rN2k2r/ppp1n2p/8/2b3p1/8/2P5/PP2BPPP/R3K2R w KQkq g6 0 9
+candidate 676  |g| 2.122e-04  -  rN2k2r/ppp3pp/2n5/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 677  |g| 2.122e-04  -  rN2k2r/ppp3pp/6n1/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 678  |g| 2.122e-04  -  rN2k2r/ppp3pp/8/2b2n2/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 679  |g| 2.122e-04  -  rN2k2r/ppp3pp/8/2bn4/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 680  |g| 2.122e-04  -  rN2kr2/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQq - 2 9
+candidate 681  |g| 2.122e-04  -  rN3k1r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 682  |g| 2.122e-04  -  rN3rk1/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 683  |g| 2.122e-04  -  rN5r/ppp1nkpp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQ - 2 9
+candidate 684  |g| 2.122e-04  -  rNn1k2r/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9
+candidate 685  |g| 4.489e-05  -  rQrrrrrr/1PPPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 686  |g| 1.708e-04  -  rQrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 687  |g| 2.081e-04  -  rn1qk2N/ppp1n1pp/8/2b2b2/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 688  |g| 2.076e-04  -  rn1qk2N/ppp1n1pp/8/2b5/6b1/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 689  |g| 2.078e-04  -  rn1qk2N/ppp1n1pp/8/2b5/8/2P4b/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 690  |g| 2.122e-04  -  rnBq1k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2n b Q - 0 8
+candidate 691  |g| 2.122e-04  -  rnNq1k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2n b Q - 0 8
+candidate 692  |g| 2.076e-04  -  rnb1k2N/ppp1n1pp/8/2b5/3q4/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 693  |g| 2.076e-04  -  rnb1k2N/ppp1n1pp/8/2b5/8/2Pq4/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 694  |g| 2.076e-04  -  rnb1k2N/ppp1n1pp/8/2bq4/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 695  |g| 2.082e-04  -  rnb1k2N/pppqn1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 696  |g| 2.097e-04  -  rnbq1k1N/ppp1n1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w - - 2 9
+candidate 697  |g| 1.873e-04  -  rnbq1k1r/pp1Pbppp/2p1B3/8/8/8/PPP1N1PP/RNBQK2n b Q - 2 8
+candidate 698  |g| 1.941e-04  -  rnbq1k1r/pp1Pbppp/2p4B/8/2B5/8/PPP1N1PP/RN1QK2n b Q - 2 8
+candidate 699  |g| 1.848e-04  -  rnbq1k1r/pp1Pbppp/2p5/1B6/8/8/PPP1N1PP/RNBQK2n b Q - 2 8
+candidate 700  |g| 1.869e-04  -  rnbq1k1r/pp1Pbppp/2p5/3B4/8/8/PPP1N1PP/RNBQK2n b Q - 2 8
+candidate 701  |g| 1.886e-04  -  rnbq1k1r/pp1Pbppp/2p5/3Q4/2B5/8/PPP1N1PP/RNB1K2n b Q - 2 8
+candidate 702  |g| 1.904e-04  -  rnbq1k1r/pp1Pbppp/2p5/6B1/2B5/8/PPP1N1PP/RN1QK2n b Q - 2 8
+candidate 703  |g| 1.846e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/1PB5/8/P1P1N1PP/RNBQK2n b Q b3 0 8
+candidate 704  |g| 1.857e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B2B2/8/PPP1N1PP/RN1QK2n b Q - 2 8
+candidate 705  |g| 1.864e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B2N2/8/PPP3PP/RNBQK2n b Q - 2 8
+candidate 706  |g| 1.902e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B3P1/8/PPP1N2P/RNBQK2n b Q g3 0 8
+candidate 707  |g| 1.898e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B4P/8/PPP1N1P1/RNBQK2n b Q h3 0 8
+candidate 708  |g| 1.885e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/1P6/P1P1N1PP/RNBQK2n b Q - 0 8
+candidate 709  |g| 1.816e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/2N5/PPP1N1PP/R1BQK2n b Q - 2 8
+candidate 710  |g| 1.832e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/2N5/PPP3PP/RNBQK2n b Q - 2 8
+candidate 711  |g| 1.828e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/2P5/PP2N1PP/RNBQK2n b Q - 0 8
+candidate 712  |g| 1.880e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/3Q4/PPP1N1PP/RNB1K2n b Q - 2 8
+candidate 713  |g| 1.847e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/4B3/PPP1N1PP/RN1QK2n b Q - 2 8
+candidate 714  |g| 1.825e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/6N1/PPP3PP/RNBQK2n b Q - 2 8
+candidate 715  |g| 1.858e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/6P1/PPP1N2P/RNBQK2n b Q - 0 8
+candidate 716  |g| 1.902e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/7P/PPP1N1P1/RNBQK2n b Q - 0 8
+candidate 717  |g| 2.163e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1N1PP/RNBQ1K1R b - - 0 8
+candidate 718  |g| 1.824e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1N1PP/RNBQ1K1n b - - 2 8
+candidate 719  |g| 2.167e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1N1PP/RNBQK1R1 b Q - 0 8
+candidate 720  |g| 1.876e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2n w Q - 0 9
+candidate 721  |g| 1.876e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2n w Q - 1 8
+candidate 722  |g| 2.162e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1N1PP/RNBQKR2 b Q - 0 8
+candidate 723  |g| 2.168e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP3PP/RNBQK1NR b KQ - 0 8
+candidate 724  |g| 1.887e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP3PP/RNBQK1Nn b Q - 2 8
+candidate 725  |g| 1.837e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPBN1PP/RN1QK2n b Q - 2 8
+candidate 726  |g| 1.977e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPKN1PP/RNBQ3n b - - 2 8
+candidate 727  |g| 1.838e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPNN1PP/R1BQK2n b Q - 2 8
+candidate 728  |g| 1.854e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPQN1PP/RNB1K2n b Q - 2 8
+candidate 729  |g| 1.878e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/N7/PPP1N1PP/R1BQK2n b Q - 2 8
+candidate 730  |g| 1.834e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2B5/P7/1PP1N1PP/RNBQK2n b Q - 0 8
+candidate 731  |g| 1.870e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2BN4/8/PPP3PP/RNBQK2n b Q - 2 8
+candidate 732  |g| 1.900e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/2BQ4/8/PPP1N1PP/RNB1K2n b Q - 2 8
+candidate 733  |g| 1.855e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/8/1B6/PPP1N1PP/RNBQK2n b Q - 2 8
+candidate 734  |g| 1.825e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/8/3B4/PPP1N1PP/RNBQK2n b Q - 2 8
+candidate 735  |g| 1.844e-04  -  rnbq1k1r/pp1Pbppp/2p5/8/P1B5/8/1PP1N1PP/RNBQK2n b Q a3 0 8
+candidate 736  |g| 1.890e-04  -  rnbq1k1r/pp1Pbppp/2pQ4/8/2B5/8/PPP1N1PP/RNB1K2n b Q - 2 8
+candidate 737  |g| 1.882e-04  -  rnbq1k1r/pp1Pbppp/B1p5/8/8/8/PPP1N1PP/RNBQK2n b Q - 2 8
+candidate 738  |g| 2.122e-04  -  rnbq1k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQ - 0 9
+candidate 739  |g| 2.278e-04  -  rnbq1k1r/ppp1n1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w - - 0 9
+candidate 740  |g| 2.083e-04  -  rnbq3N/pppkn1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w - - 2 9
+candidate 741  |g| 2.076e-04  -  rnbqk1nN/ppp3pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 742  |g| 2.320e-04  -  rnbqk1nr/ppp3pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w kq - 0 9
+candidate 743  |g| 2.122e-04  -  rnbqk1r1/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQq - 0 9
+candidate 744  |g| 2.306e-04  -  rnbqk1r1/ppp1n1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 0 9
+candidate 745  |g| 2.085e-04  -  rnbqk2N/1pp1n1pp/8/p1b5/8/2P5/PP1pBPPP/RNBQ1K1R w q a6 0 9
+candidate 746  |g| 2.090e-04  -  rnbqk2N/1pp1n1pp/p7/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 0 9
+candidate 747  |g| 2.076e-04  -  rnbqk2N/p1p1n1pp/1p6/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 0 9
+candidate 748  |g| 2.084e-04  -  rnbqk2N/p1p1n1pp/8/1pb5/8/2P5/PP1pBPPP/RNBQ1K1R w q b6 0 9
+candidate 749  |g| 2.094e-04  -  rnbqk2N/pp2n1pp/2p5/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 0 9
+candidate 750  |g| 2.076e-04  -  rnbqk2N/ppp1n1p1/7p/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 0 9
+candidate 751  |g| 2.076e-04  -  rnbqk2N/ppp1n1p1/8/2b4p/8/2P5/PP1pBPPP/RNBQ1K1R w q h6 0 9
+candidate 752  |g| 2.081e-04  -  rnbqk2N/ppp1n1pp/1b6/8/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 753  |g| 2.096e-04  -  rnbqk2N/ppp1n1pp/3b4/8/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 754  |g| 2.077e-04  -  rnbqk2N/ppp1n1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R b q - 0 8
+candidate 755  |g| 2.077e-04  -  rnbqk2N/ppp1n1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R b q - 1 8
+candidate 756  |g| 2.122e-04  -  rnbqk2N/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/RNbQ1K1R w q - 0 9
+candidate 757  |g| 2.122e-04  -  rnbqk2N/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/RNnQ1K1R w q - 0 9
+candidate 758  |g| 2.122e-04  -  rnbqk2N/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/RNrQ1K1R w q - 0 9
+candidate 759  |g| 2.084e-04  -  rnbqk2N/ppp1n1pp/8/8/1b6/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 760  |g| 2.078e-04  -  rnbqk2N/ppp1n1pp/8/8/3b4/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 761  |g| 2.078e-04  -  rnbqk2N/ppp1n1pp/8/8/8/2P1b3/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 762  |g| 2.110e-04  -  rnbqk2N/ppp1n1pp/8/8/8/2P5/PP1pBbPP/RNBQ1K1R w q - 0 9
+candidate 763  |g| 2.076e-04  -  rnbqk2N/ppp1n1pp/8/8/8/b1P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 764  |g| 2.081e-04  -  rnbqk2N/ppp1n2p/6p1/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 0 9
+candidate 765  |g| 2.076e-04  -  rnbqk2N/ppp1n2p/8/2b3p1/8/2P5/PP1pBPPP/RNBQ1K1R w q g6 0 9
+candidate 766  |g| 2.091e-04  -  rnbqk2N/ppp3pp/2n5/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 767  |g| 2.096e-04  -  rnbqk2N/ppp3pp/6n1/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 768  |g| 2.079e-04  -  rnbqk2N/ppp3pp/8/2b2n2/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 769  |g| 2.078e-04  -  rnbqk2N/ppp3pp/8/2bn4/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+candidate 770  |g| 2.122e-04  -  rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/RNBQ1K1R b kq - 0 8
+candidate 771  |g| 2.122e-04  -  rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/RNBQK1R1 b Qkq - 0 8
+candidate 772  |g| 2.122e-04  -  rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/RNBQKR2 b Qkq - 0 8
+candidate 773  |g| 2.122e-04  -  rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/RNBQKB1R b KQkq - 0 8
+candidate 774  |g| 2.122e-04  -  rnbqkb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+candidate 775  |g| 2.122e-04  -  rnbqkr2/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQq - 0 9
+candidate 776  |g| 2.273e-04  -  rnbqkr2/ppp1n1pp/8/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 0 9
+candidate 777  |g| 2.648e-05  -  rrQrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 778  |g| 2.088e-04  -  rrrQrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 779  |g| 1.830e-04  -  rrrQrrrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 780  |g| 1.280e-04  -  rrrrQrrr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 781  |g| 9.192e-05  -  rrrrrQrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 782  |g| 3.305e-06  -  rrrrrQrr/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 783  |g| 3.453e-05  -  rrrrrrQr/PPPPPPP1/8/8/8/1k6/8/3K4 b - - 0 1
+candidate 784  |g| 8.253e-05  -  rrrrrrrQ/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+===============================================================================
+adocs/data/S124_gradient_rows.cpp:338:
+TEST CASE:  S124: pick the fixture rows DEC-316 owes passed_king_enemy_mg[5] at +40
+
+adocs/data/S124_gradient_rows.cpp:441: FATAL ERROR: no eligible pair of all_test_fens() puts the gradient at its multiple
+
+===============================================================================
+[doctest] test cases:    1 |    0 passed | 1 failed | 0 skipped
+[doctest] assertions: 3493 | 3492 passed | 1 failed |
+[doctest] Status: FAILURE!
+exit 1
+
+== 8. adocs/data/S102_gradient_reading.cpp -tc='S102*' (check_differences() B1's; the Richardson lines its own)
+gradient case, 132 rows: parameters 1190 to 1213, 24 checked; worst relative error 1.22447e-08 at 1193 (bound 1e-6); smallest |gradient| 1.78897e-07 at 1193 (floor 1e-12)
+factor case, 5721 rows: parameter 1190 |gradient| 0
+factor case, 5721 rows: parameter 1191 |gradient| 0
+factor case, 5721 rows: parameter 1196 |gradient| 0
+factor case, 5721 rows: parameter 1199 |gradient| 0
+factor case, 5721 rows: parameter 1200 |gradient| 0
+factor case, 5721 rows: parameter 1205 |gradient| 0
+factor case over the block: 6 of 24 at or under 1e-12; worst relative error 1.19635e-07 at 1193
++10: 1025 9.08e-07 (|g| 2.13e-08) 141 1.72e-07 (|g| 2.07e-08) 1163 9.78e-08 (|g| 3.46e-08) 828 8.69e-08 (|g| 4.89e-08) 292 8.69e-08 (|g| 4.89e-08)
++20: 141 1.72e-07 (|g| 2.07e-08) 1025 1.5e-07 (|g| 3.46e-08) 642 7.51e-08 (|g| 1.05e-07) 882 5.47e-08 (|g| 1.39e-07) 857 5.47e-08 (|g| 1.39e-07)
++30: 141 9.61e-08 (|g| 2.07e-08) 828 8.89e-08 (|g| 8.64e-08) 292 8.89e-08 (|g| 8.64e-08) 181 8.89e-08 (|g| 8.64e-08) 525 5.93e-08 (|g| 7.86e-08)
++40: 1211 1.24e-07 (|g| 7.57e-07) 141 9.61e-08 (|g| 2.07e-08) 1150 9.42e-08 (|g| 5.88e-08) 828 5.6e-08 (|g| 1.15e-07) 292 5.6e-08 (|g| 1.15e-07)
+  +40 parameter 1211: analytic 7.569347253e-07, central h 0.005 7.56935703e-07 (1.29e-06), h 0.0025 7.569349592e-07 (3.09e-07), Richardson 7.569347112e-07 (1.86e-08)
+  +40 parameter 141: analytic 2.067663462e-08, central h 0.005 2.067663263e-08 (9.61e-08), h 0.0025 2.067662708e-08 (3.65e-07), Richardson 2.067662523e-08 (4.54e-07)
+  +40 parameter 1150: analytic 5.879980392e-08, central h 0.005 5.879980947e-08 (9.42e-08), h 0.0025 5.879982057e-08 (2.83e-07), Richardson 5.879982427e-08 (3.46e-07)
++50: 141 1.72e-07 (|g| 2.07e-08) 641 1.15e-07 (|g| 9.33e-09) 525 8.2e-08 (|g| 7.86e-08) 913 7.81e-08 (|g| 1.89e-07) 1156 5.05e-08 (|g| 2.04e-07)
+  +50 parameter 141: analytic 2.067663462e-08, central h 0.005 2.067663818e-08 (1.72e-07), h 0.0025 2.067664928e-08 (7.09e-07), Richardson 2.067665298e-08 (8.88e-07)
+  +50 parameter 641: analytic -9.32827811e-09, central h 0.005 -9.32827704e-09 (1.15e-07), h 0.0025 -9.328282591e-09 (4.8e-07), Richardson -9.328284441e-09 (6.79e-07)
+  +50 parameter 525: analytic 7.857121154e-08, central h 0.005 7.85712051e-08 (8.2e-08), h 0.0025 7.85712051e-08 (8.2e-08), Richardson 7.85712051e-08 (8.2e-08)
++60: 59 2.58e-07 (|g| 2.73e-08) 141 9.61e-08 (|g| 2.07e-08) 120 9.36e-08 (|g| 5.76e-08) 1206 6.53e-08 (|g| 1.29e-07) 525 5.93e-08 (|g| 7.86e-08)
++70: 1015 1.69e-07 (|g| 2.39e-08) 840 9.73e-08 (|g| 7.55e-08) 460 9.73e-08 (|g| 7.55e-08) 141 9.61e-08 (|g| 2.07e-08) 568 8.4e-08 (|g| 5.2e-08)
++80: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 1052 1.81e-07 (|g| 6.42e-08) 141 1.72e-07 (|g| 2.07e-08)
++90: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 949 2.15e-07 (|g| 3.04e-07) 1164 1.96e-07 (|g| 6.38e-08)
++100: 413 4.42e-07 (|g| 1.69e-08) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 141 1.72e-07 (|g| 2.07e-08)
++110: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 413 1.9e-07 (|g| 5.96e-08) 141 1.72e-07 (|g| 2.07e-08)
++120: 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 434 3.03e-07 (|g| 1.48e-08) 141 1.72e-07 (|g| 2.07e-08)
++130: 886 2.69e-06 (|g| 8.54e-10) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 307 2.15e-07 (|g| 3.21e-08)
++140: 1154 1.83e-06 (|g| 3.15e-09) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 805 1.73e-07 (|g| 4.75e-08)
++150: 1155 3.05e-07 (|g| 2.37e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 1.72e-07 (|g| 2.07e-08)
++160: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 9.61e-08 (|g| 2.07e-08) 1052 9.27e-08 (|g| 6.42e-08)
++170: 1055 9.18e-07 (|g| 2.42e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 9.61e-08 (|g| 2.07e-08)
++180: 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 141 9.61e-08 (|g| 2.07e-08) 1052 9.27e-08 (|g| 6.42e-08)
++190: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 1.72e-07 (|g| 2.07e-08) 307 1.31e-07 (|g| 3.21e-08)
++200: 917 8.64e-07 (|g| 6.37e-09) 413 3.23e-07 (|g| 1.65e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09)
+Richardson +10: worst 7.42e-07 at 1025
+Richardson +20: worst 4.26e-07 at 642
+Richardson +30: worst 7.78e-07 at 1159
+Richardson +40: worst 4.54e-07 at 141
+Richardson +50: worst 8.88e-07 at 141
+Richardson +60: worst 8.26e-07 at 59
+Richardson +70: worst 1.07e-06 at 1015
+Richardson +80: worst 5.92e-07 at 546
+Richardson +90: worst 1.16e-06 at 546
+Richardson +100: worst 1.38e-06 at 546
+Richardson +110: worst 8.88e-07 at 141
+Richardson +120: worst 4.82e-07 at 1058
+Richardson +130: worst 5.98e-06 at 886
+Richardson +140: worst 5.21e-07 at 1154
+Richardson +150: worst 8.88e-07 at 141
+Richardson +160: worst 1.16e-06 at 546
+Richardson +170: worst 1.16e-06 at 546
+Richardson +180: worst 6.07e-07 at 1155
+Richardson +190: worst 8.88e-07 at 141
+Richardson +200: worst 1.55e-06 at 1155
+===============================================================================
+[doctest] test cases:     3 |     3 passed | 0 failed | 22 skipped
+[doctest] assertions: 11854 | 11854 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 9. adocs/data/S083_tuner_preconditions.cpp walk, at ADAGRAD_HOLD_STEP 2
+walk: 136 gauge-fixture rows, 300 epochs, K 1.0
+  adam at lr 1
+    material/table pawn    plain   -3.5900  held  +2.96e-16  
+    material/table knight  plain   +1.4435  held  +1.64e-15  
+    material/table bishop  plain   -1.0713  held  +2.16e-15  
+    material/table rook    plain   +0.7778  held  +1.13e-14  
+    material/table queen   plain   -1.6349  held  -1.78e-15  
+    psqt_mg[king]          plain   +1.2150  held  +1.11e-15  
+    psqt_eg[king]          plain   +3.0580  held  +9.99e-16  
+    smallest plain walk 0.7778 (material/table rook); runs apart 5.12e-13; plain travelled 1642.0
+  adagrad at lr 2
+    material/table pawn    plain   -4.0730  held  -1.55e-15  
+    material/table knight  plain   +2.4677  held  -4.72e-16  
+    material/table bishop  plain   -1.5775  held  +8.88e-16  
+    material/table rook    plain   -0.1133  held  -7.77e-16  
+    material/table queen   plain   -1.6247  held  -6.22e-15  
+    psqt_mg[king]          plain   +1.1855  held  +1.33e-15  
+    psqt_eg[king]          plain   +2.2396  held  +2.78e-16  
+    smallest plain walk 0.1133 (material/table rook); runs apart 9.09e-13; plain travelled 1370.9
+walk: every plain shift clears the case's floor 0.01
+exit 0
+
+== 10. adocs/data/S310_adagrad_step.cpp, the case carrying 2
+S310: the case's fixture 136 rows, less DEC-316's pair 134; 1214 parameters; bound 1e-06, QUIET 1e-09
+
+== the shipped constants, the case's fixture, 136 rows: apart by epoch
+  step      25      50     100     150     200     250     300     400     500     600     700     800     900    1000    1100    1200
+     1   3e-12   7e-13   7e-13   6e-13   9e-13   8e-13   1e-12   1e-12   9e-13   9e-13   1e-12   6e-13   1e-12   6e-13   7e-13   5e-13
+     2   5e-13   1e-12   8e-13   1e-12   6e-13   5e-13   9e-13   8e-13   7e-13   7e-13   8e-13   7e-13   9e-13   1e-12   1e-12   9e-13
+     3   2e-12   1e-12   7e-13   1e-12   4e-13   4e-13   4e-13   1e-12   1e-12   2e-12   2e-12   1e-12   2e-12   2e-12   2e-12   2e-12
+     4   4e-12   1e-12   1e-12   9e-13   8e-13   2e-12   6e-13   7e-13   9e-13   1e-12   2e-12   2e-12   2e-12   3e-12   3e-12   3e-12
+     5   2e-12   1e-12   2e-12   1e-12   7e-13   2e-12   2e-12   1e-12   1e-12   1e-12   2e-12   1e-12   9e-13   1e-12   1e-12   1e-12
+     6   2e-07   2e-08   9e-09   5e-09   3e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09   1e-09
+     7   9e-11   1e-10   5e-11   3e-11   2e-11   1e-11   1e-11   4e-12   4e-12   4e-12   5e-12   4e-12   5e-12   4e-12   5e-12   5e-12
+     8   1e-08   6e-05   9e-04   2e-04   2e-04   2e-04   1e-04   4e-05   3e-05   3e-05   3e-05   3e-05   3e-05   3e-05   3e-05   3e-05
+     9   6e-12   4e-08   2e-03   2e-05   2e-05   8e-06   6e-06   2e-05   1e-05   6e-06   1e-05   1e-05   1e-05   1e-05   1e-05   7e-06
+    10   9e-12   3e-10   1e-01   2e-02   1e+00   1e-01   2e-01   2e-01   6e-02   3e-02   2e-02   7e-02   6e-02   3e-02   5e-02   6e-02
+    12   2e-10   2e-08   4e-01   2e+01   8e+00   5e+00   1e+00   1e+00   9e-01   8e-01   8e-01   8e-01   9e-01   9e-01   9e-01   9e-01
+    15   3e-08   2e-02   2e+02   7e+01   6e+00   5e+00   5e+00   6e+00   2e+02   2e+00   2e+00   2e+00   2e+00   2e+00   2e+00   2e+00
+    20   2e-11   3e-11   7e-11   1e-08   3e+02   4e+01   3e+02   3e+02   2e+02   2e+02   1e+02   3e+02   1e+02   1e+02   7e+01   5e+01
+    30   2e-10   3e-07   9e-08   2e-07   6e-08   5e-08   3e-08   3e-08   4e-08   4e-08   5e-08   6e-08   1e-07   4e-07   2e-02   3e-02
+adam 1   1e-12   8e-13   7e-13   1e-12   9e-13   9e-13   5e-13   1e-12   1e-12   9e-13   1e-12   7e-13   7e-13   2e-12   2e-12   2e-12
+
+== the shipped constants, the fixture less DEC-316's pair, 134 rows: apart by epoch
+  step      25      50     100     150     200     250     300     400     500     600     700     800     900    1000    1100    1200
+     1   6e-13   1e-12   9e-13   1e-12   9e-13   1e-12   2e-12   1e-12   7e-13   7e-13   8e-13   1e-12   1e-12   1e-12   9e-13   1e-12
+     2   1e-12   1e-12   2e-12   1e-12   1e-12   1e-12   5e-13   9e-13   1e-12   9e-13   9e-13   8e-13   1e-12   1e-12   7e-13   7e-13
+     3   6e-13   9e-13   7e-13   7e-13   9e-13   1e-12   1e-12   7e-13   6e-13   6e-13   8e-13   1e-12   2e-12   2e-12   2e-12   2e-12
+     4   2e-12   1e-12   1e-12   8e-13   1e-12   6e-13   9e-13   1e-12   9e-13   1e-12   1e-12   1e-12   8e-13   1e-12   1e-12   9e-13
+     5   5e-12   2e-12   3e-12   8e-13   1e-12   2e-12   2e-12   2e-12   8e-13   2e-12   1e-12   2e-12   3e-12   2e-12   2e-12   2e-12
+     6   4e-10   8e-11   4e-11   2e-11   1e-11   7e-12   3e-12   2e-12   1e-11   5e-12   5e-12   3e-12   2e-12   2e-12   2e-12   2e-12
+     7   2e-12   2e-11   6e-12   2e-12   8e-13   5e-12   9e-13   3e-12   4e-12   3e-12   1e-11   4e-12   3e-12   1e-11   6e-12   3e-12
+     8   1e-06   2e-03   3e-01   3e-01   2e-01   7e-01   1e-01   2e-01   3e-01   4e-01   3e-01   6e-02   1e-01   4e-01   3e-01   2e-01
+     9   4e-10   4e-05   5e+01   8e-01   4e-01   6e-01   3e-01   7e-02   9e-02   2e-01   3e-01   2e-01   4e-01   6e-01   2e-01   2e-01
+    10   6e-09   2e-02   4e+00   1e+00   2e+00   9e-01   4e-01   3e-01   6e-01   3e-01   3e-01   2e-01   5e-01   2e-01   3e-01   4e-01
+    12   5e-08   4e-05   5e+02   1e+02   4e+01   7e+00   2e+00   2e+00   9e-01   6e-01   4e-01   3e-01   2e-01   2e-01   2e-01   2e-01
+    15   4e-10   2e-06   4e-02   3e+00   3e+02   1e+02   2e+02   1e+02   8e+01   6e+01   4e+01   3e+01   3e+01   3e+01   2e+01   2e+01
+    20   2e-11   3e-10   3e+01   4e+02   1e+02   7e+01   3e+02   2e+02   2e+02   1e+02   1e+02   1e+02   9e+01   8e+01   6e+01   6e+01
+    30   5e-08   2e-06   1e-05   2e-05   3e-04   5e-04   9e-01   8e+01   5e+02   1e+02   3e+02   2e+02   8e+01   8e+01   3e+00   1e+00
+adam 1   1e-12   8e-13   9e-13   6e-13   7e-13   9e-13   9e-13   8e-13   1e-12   1e-12   1e-12   1e-12   2e-12   4e-12   1e-12   2e-12
+
+== the family, worst apart at any read through epoch 1200; a, the case's fixture; b, less DEC-316's pair
+  step   a ship    a +-1    a +-3   a +-10   b ship    b +-1    b +-3   b +-10     worst    >Q |   at 300     walk   travel      hold  min walk
+     1  2.7e-12  7.8e-12  7.0e-12  1.6e-11  3.7e-12  7.5e-12  6.2e-12  4.7e-11  4.66e-11     0 | 1.31e-12   0.8049   1314.7  8.88e-15    0.0723
+     2  1.5e-12  4.0e-12  3.3e-12  9.3e-12  1.8e-12  5.1e-12  5.6e-12  1.1e-11  1.09e-11     0 | 9.09e-13   0.1133   1370.9  6.22e-15    0.0074
+     3  2.2e-12  3.3e-12  3.1e-12  2.8e-12  2.0e-12  2.6e-12  2.5e-12  3.1e-12  3.30e-12     0 | 3.69e-13   0.2303   1470.2  4.88e-15    0.0116
+     4  4.1e-12  1.2e-10  1.7e-11  8.4e-11  1.8e-12  4.6e-11  1.3e-11  3.7e-12  1.18e-10     0 | 5.97e-13   0.4988   1535.4  6.00e-15    0.0189
+     5  2.6e-12  2.7e-08  3.8e-10  2.0e-08  5.1e-12  7.1e-08  5.0e-09  7.2e-10  7.11e-08     9 | 1.96e-12   0.5662   1581.1  5.55e-15    0.0083
+     6  2.2e-07  7.2e-08  1.4e-08  2.0e-08  4.5e-10  2.6e-08  3.5e-08  2.9e-08  2.17e-07    31 | 1.09e-09   0.4603   1617.8  8.88e-15    0.0368
+     7  1.2e-10  5.8e-06  1.4e-02  3.4e-04  2.3e-11  1.4e-07  4.2e-06  1.3e-02  1.37e-02    60 | 1.01e-11   0.3942   1646.9  1.24e-14    0.0011
+     8  7.2e-02  3.7e+00  3.8e+01  9.6e-03  6.6e-01  1.7e-01  1.6e+01  4.6e-01  3.80e+01    89 | 1.32e-04   0.3711   1666.7  3.11e-15    0.0048
+     9  2.1e-03  2.6e+02  2.0e+02  1.2e+02  5.2e+01  1.4e+02  1.7e+02  2.6e+02  2.64e+02    95 | 6.08e-06   0.2100   1679.7  4.44e-15    0.0089
+    10  9.9e+00  2.9e+02  1.7e+02  2.0e+02  8.2e+01  2.6e+02  2.6e+02  2.4e+02  2.92e+02    97 | 1.92e-01   0.1050   1699.8  1.18e-14    0.0000
+    12  8.6e+01  5.3e+02  5.9e+02  3.2e+02  5.4e+02  4.9e+02  4.0e+02  3.0e+02  5.94e+02    98 | 1.01e+00   0.1706   1726.8  8.66e-15    0.0007
+    15  3.0e+02  5.5e+02  1.5e+03  7.2e+02  2.6e+02  1.0e+03  1.1e+03  1.2e+03  1.47e+03    98 | 4.73e+00   0.1148   1737.9  7.77e-15    0.0022
+    20  4.5e+02  1.3e+03  8.3e+02  1.5e+03  4.5e+02  2.4e+03  1.1e+03  1.0e+03  2.41e+03    98 | 3.48e+02   0.7539   2037.5  5.11e-15    0.0021
+    30  3.3e-02  8.5e+02  1.3e+03  1.8e+03  5.1e+02  8.8e+02  2.9e+03  1.6e+03  2.94e+03    94 | 3.40e-08   1.0457   3737.1  8.22e-15    0.0152
+first step past QUIET, by member:        6 5 6 5 8 5 5 6
+
+onset 5; half 2.5; the rule picks 2, the case carries 2
+at 2 on the case's fixture: apart 9.09e-13 at epoch 300, worst 1.48e-12 through 1200; every read of the family at most 1.09e-11, 5.0 decades under the bound; smallest plain walk 0.1133, 11 times its floor; travelled 1370.9; holds at most 6.22e-15
+exit 0
+
+== 11. adocs/data/S102_b1_reading.cpp -tc='S102 B1*'
+gradient case, 132 rows, 1214 parameters, h 0.01: worst 1.44054e-07 at 992 (6.94x under 1e-6); check_differences() over the range 1.44054e-07 at 992
+  1.   992 rel  1.44e-07 |g| 8.675e-08 s    1.750 h_p 5.7143e-03
+  2.   141 rel  9.61e-08 |g| 2.068e-08 s    1.000 h_p 1.0000e-02
+  3.    59 rel  8.72e-08 |g| 6.929e-08 s    1.000 h_p 1.0000e-02
+  4.   642 rel  8.08e-08 |g| 6.058e-08 s    1.000 h_p 1.0000e-02
+  5.   774 rel  2.58e-08 |g| 6.028e-07 s    1.000 h_p 1.0000e-02
+endgame factor case, 5721 rows, 494 parameters, h 0.01: worst 8.30801e-07 at 435 (1.20x under 1e-6)
+  1.   435 rel  8.31e-07 |g| 1.207e-08 s    1.000 h_p 1.0000e-02
+  2.   636 rel  3.76e-07 |g| 9.260e-09 s    1.000 h_p 1.0000e-02
+  3.   567 rel  3.26e-07 |g| 2.085e-08 s    1.000 h_p 1.0000e-02
+  4.   543 rel   1.8e-07 |g| 1.893e-08 s    1.000 h_p 1.0000e-02
+  5.   642 rel  1.69e-07 |g| 2.458e-08 s    1.000 h_p 1.0000e-02
+nonlinear group case, 2960 rows, 10 parameters, h 0.01: worst 9.97809e-08 at 1217 (10.02x under 1e-6); check_differences() over the range 9.97809e-08 at 1217
+  1.  1217 rel  9.98e-08 |g| 1.829e-06 s   37.688 h_p 2.6534e-04
+  2.  1219 rel  6.16e-08 |g| 5.787e-06 s    8.094 h_p 1.2355e-03
+  3.  1220 rel  2.43e-08 |g| 4.955e-06 s    8.750 h_p 1.1429e-03
+  4.  1222 rel  1.91e-08 |g| 1.119e-06 s    1.266 h_p 7.9012e-03
+  5.  1214 rel  8.65e-09 |g| 2.316e-05 s   12.562 h_p 7.9602e-04
+clamp case at +40, 132 rows, 1214 parameters, h 0.005: worst 1.23673e-07 at 1211 (8.09x under 1e-6); check_differences() over the range 1.23673e-07 at 1211
+  1.  1211 rel  1.24e-07 |g| 7.569e-07 s   13.000 h_p 3.8462e-04
+  2.   141 rel  9.61e-08 |g| 2.068e-08 s    1.000 h_p 5.0000e-03
+  3.  1150 rel  9.42e-08 |g| 5.880e-08 s    1.000 h_p 5.0000e-03
+  4.   828 rel   5.6e-08 |g| 1.147e-07 s    1.000 h_p 5.0000e-03
+  5.   292 rel   5.6e-08 |g| 1.147e-07 s    1.000 h_p 5.0000e-03
+clamp case at +50, 132 rows, 1214 parameters, h 0.005: worst 1.72353e-07 at 141 (5.80x under 1e-6); check_differences() over the range 1.72353e-07 at 141
+  1.   141 rel  1.72e-07 |g| 2.068e-08 s    1.000 h_p 5.0000e-03
+  2.   641 rel  1.15e-07 |g| 9.328e-09 s    1.000 h_p 5.0000e-03
+  3.   525 rel   8.2e-08 |g| 7.857e-08 s    1.000 h_p 5.0000e-03
+  4.   913 rel  7.81e-08 |g| 1.889e-07 s    1.500 h_p 3.3333e-03
+  5.  1156 rel  5.05e-08 |g| 2.043e-07 s    1.046 h_p 4.7806e-03
+gradient case, unplanted worst 1.44054e-07 at 992
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-05: the parameter  1.01e-05 (unplanted  9.61e-08); the case  1.01e-05 at 141 -> RED at 1e-6
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  9.61e-08); the case    0.0001 at 141 -> RED at 1e-6
+  (ii) 1213          1213 |g| 2.437e-04 s  64.000 e 1e-05: the parameter     1e-05 (unplanted  2.35e-09); the case     1e-05 at 1213 -> RED at 1e-6
+  (ii) 1213          1213 |g| 2.437e-04 s  64.000 e 1e-04: the parameter    0.0001 (unplanted  2.35e-09); the case    0.0001 at 1213 -> RED at 1e-6
+  (iii) median |g|   1151 |g| 6.799e-06 s   1.000 e 1e-05: the parameter     1e-05 (unplanted  6.96e-10); the case     1e-05 at 1151 -> RED at 1e-6
+  (iii) median |g|   1151 |g| 6.799e-06 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  6.96e-10); the case    0.0001 at 1151 -> RED at 1e-6
+  6 of 6 planted read red
+clamp case at +40, unplanted worst 1.23673e-07 at 1211
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-05: the parameter  1.01e-05 (unplanted  9.61e-08); the case  1.01e-05 at 141 -> RED at 1e-6
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  9.61e-08); the case    0.0001 at 141 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.357e-04 s  64.000 e 1e-05: the parameter     1e-05 (unplanted  1.44e-09); the case     1e-05 at 1213 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.357e-04 s  64.000 e 1e-04: the parameter    0.0001 (unplanted  1.44e-09); the case    0.0001 at 1213 -> RED at 1e-6
+  (iii) median |g|   1069 |g| 7.321e-06 s   1.000 e 1e-05: the parameter     1e-05 (unplanted   8.9e-10); the case     1e-05 at 1069 -> RED at 1e-6
+  (iii) median |g|   1069 |g| 7.321e-06 s   1.000 e 1e-04: the parameter    0.0001 (unplanted   8.9e-10); the case    0.0001 at 1069 -> RED at 1e-6
+  6 of 6 planted read red
+clamp case at +50, unplanted worst 1.72353e-07 at 141
+  (i) smallest |g|    641 |g| 9.328e-09 s   1.000 e 1e-05: the parameter  1.01e-05 (unplanted  1.15e-07); the case  1.01e-05 at 641 -> RED at 1e-6
+  (i) smallest |g|    641 |g| 9.328e-09 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  1.15e-07); the case    0.0001 at 641 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.377e-04 s  64.000 e 1e-05: the parameter     1e-05 (unplanted   2.4e-09); the case     1e-05 at 1213 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.377e-04 s  64.000 e 1e-04: the parameter    0.0001 (unplanted   2.4e-09); the case    0.0001 at 1213 -> RED at 1e-6
+  (iii) median |g|    634 |g| 7.494e-06 s   1.000 e 1e-05: the parameter     1e-05 (unplanted  3.87e-11); the case     1e-05 at 634 -> RED at 1e-6
+  (iii) median |g|    634 |g| 7.494e-06 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  3.87e-11); the case    0.0001 at 634 -> RED at 1e-6
+  6 of 6 planted read red
+===============================================================================
+[doctest] test cases:     2 |     2 passed | 0 failed | 22 skipped
+[doctest] assertions: 18317 | 18317 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 12. adocs/data/S102_count_check.cpp over S083's corpus and S082's three fixed views, read in place
+
+.tuning/s083/curve/s0/cand_6226944_s1.tsv
+rows 6226944; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        88456    1.421      88799    1.426
+Q_N5 knight rank 5       277487    4.456     286950    4.608
+Q_N6 knight rank 6        75785    1.217      76216    1.224
+Q_N78 knight 7-8           9254    0.149       9262    0.149
+Q_NX exchange             79712    1.280      79712    1.280
+Q_NH hole                849640   13.645     918120   14.744
+O_N4W flank              111096    1.784     111537    1.791
+Q_B bishop               256343    4.117     262198    4.211
+Q_RCHS reach             847512   13.610     897417   14.412
+S_PUB space count       5391436   86.582    6226944  100.000
+S_XO times open         3583016   57.541    4200090   67.450
+S_XP times pieces       5596934   89.883    6210235   99.732
+
+.tuning/s082/pool.tsv.qs.validation
+rows 1015332; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        14579    1.436      14618    1.440
+Q_N5 knight rank 5        45750    4.506      47178    4.647
+Q_N6 knight rank 6        11936    1.176      12001    1.182
+Q_N78 knight 7-8           1611    0.159       1611    0.159
+Q_NX exchange             14934    1.471      14934    1.471
+Q_NH hole                143085   14.092     155188   15.284
+O_N4W flank               18028    1.776      18111    1.784
+Q_B bishop                45191    4.451      46323    4.562
+Q_RCHS reach             134853   13.282     142876   14.072
+S_PUB space count        872936   85.975    1015332  100.000
+S_XO times open          600736   59.166     710746   70.001
+S_XP times pieces        907973   89.426    1011946   99.667
+
+.tuning/s082/pool.tsv.root.validation
+rows 1015607; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        15459    1.522      15500    1.526
+Q_N5 knight rank 5        50925    5.014      52647    5.184
+Q_N6 knight rank 6        13413    1.321      13502    1.329
+Q_N78 knight 7-8           1802    0.177       1802    0.177
+Q_NX exchange             15390    1.515      15390    1.515
+Q_NH hole                142633   14.044     154438   15.206
+O_N4W flank               19138    1.884      19231    1.894
+Q_B bishop                47582    4.685      48786    4.804
+Q_RCHS reach             140582   13.842     149205   14.691
+S_PUB space count        877457   86.397    1015607  100.000
+S_XO times open          580455   57.154     683277   67.278
+S_XP times pieces        913803   89.976    1012826   99.726
+
+.tuning/s082/pool.tsv.pv.validation
+rows 988086; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        13835    1.400      13859    1.403
+Q_N5 knight rank 5        46481    4.704      48084    4.866
+Q_N6 knight rank 6        14197    1.437      14313    1.449
+Q_N78 knight 7-8           1911    0.193       1913    0.194
+Q_NX exchange             19036    1.927      19036    1.927
+Q_NH hole                171924   17.400     187825   19.009
+O_N4W flank               16464    1.666      16528    1.673
+Q_B bishop                47287    4.786      48662    4.925
+Q_RCHS reach             130212   13.178     137057   13.871
+S_PUB space count        834415   84.448     988086  100.000
+S_XO times open          674479   68.261     810137   81.991
+S_XP times pieces        877591   88.817     980003   99.182
+S102-COUNTS-OK
+exit 0
+
+-- the four files' sha256, the old run's
+2e0e3de9a4beb0e42f13062b748c7dcb86111a74eb0ea7d7f051351f80872c53  .tuning/s083/curve/s0/cand_6226944_s1.tsv
+2b508067fb64693bb4b278a2455fb9d101eaa742975a4b53f4ff56e6fa16981e  .tuning/s082/pool.tsv.qs.validation
+58bcbb315fd82bd332372d0b2f1df7d7370693568bd27fa9ed6f17b8e74652d6  .tuning/s082/pool.tsv.root.validation
+24c4f671131c4a6f3f945ef0f5bb0d8cf85969b41d2e846e745539ef2d53ffdd  .tuning/s082/pool.tsv.pv.validation
+
+== 13. INV-6: chesso bench (the base is e6ef283's src/ by git archive, built Release in a scratch directory;
+==     S341 touches no src/ file), then tools/search_bench.py at depths 9 and 12, node counts and best moves
+==     only (its times dropped: nothing is timed), then adocs/data/S102_objdiff.py over the two evaluation.cpp.o
+.tuning/s102b/ref/build      4707943 nodes
+build                        4707943 nodes
+build-tune                   4707943 nodes
+== .tuning/s102b/ref/build/src/chesso depth 9
+  midgame 25473 nodes  best c3d5
+  kiwipete 127664 nodes  best e2a6
+  tactical 34197 nodes  best d7c8q
+== build/src/chesso depth 9
+  midgame 25473 nodes  best c3d5
+  kiwipete 127664 nodes  best e2a6
+  tactical 34197 nodes  best d7c8q
+== .tuning/s102b/ref/build/src/chesso depth 12
+  midgame 94541 nodes  best c3d5
+  kiwipete 353715 nodes  best e2a6
+  tactical 409231 nodes  best d7c8r
+== build/src/chesso depth 12
+  midgame 94541 nodes  best c3d5
+  kiwipete 353715 nodes  best e2a6
+  tactical 409231 nodes  best d7c8r
+-- S102_objdiff.py base.o landing.o
+  identical     14    14  capture_score(board_t const*, unsigned int)
+  identical    435   435  endgame_family_counts(board_t const*, endgame_family_t*)
+  identical    470   470  evaluate(board_t const*)
+  identical    488   488  evaluate(board_t const*, pawn_table_t*)
+  identical    456   456  evaluate_cheap(board_t const*)
+  identical     50    50  evaluate_expensive_terms(board_t const*, int*, int*, int*)
+  identical    494   494  evaluate_lazy(board_t const*, int, int, bool*)
+  identical    520   520  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*)
+  gone        1126     -  evaluate_pawns(board_t const*, int*, int (*) [5], int (*) [3], int (*) [7], unsigned long*, passer_family_t*, structure_family_t*)
+  identical      6     6  game_phase(board_t const*)
+  identical   1457  1457  int evaluate_mobility_and_king_safety<false>(board_t const*, pawn_shelter_t*, int (*) [9], int*, int*, int*, threat_family_t*, king_danger_t*) [clone .constprop.0]
+  identical   1843  1843  int evaluate_mobility_and_king_safety<true>(board_t const*, pawn_shelter_t*, int (*) [9], int*, int*, int*, threat_family_t*, king_danger_t*) [clone .isra.0]
+  identical     24    24  king_danger_counts(board_t const*, king_danger_t*)
+  identical     23    23  king_safety_features(board_t const*, int (*) [9])
+  new            -    44  outpost_space_counts(board_t const*, outpost_space_t*)
+  differs       23    41  passed_pawn_counts(board_t const*, int (*) [5])
+  differs       23    41  passed_pawn_sets(board_t const*, unsigned long*)
+  differs       23    41  passer_family_counts(board_t const*, passer_family_t*)
+  new            -    21  pawn_entry_collected(unsigned long, unsigned long, pawn_entry_t*)
+  differs       23    41  pawn_structure_counts(board_t const*, int (*) [3])
+  differs       23    44  piece_placement_counts(board_t const*, int (*) [7])
+  identical    102   102  score_move(game_t const*, search_state_t const*, unsigned int, unsigned int, unsigned long, unsigned int)
+  differs       23    40  structure_family_counts(board_t const*, structure_family_t*)
+  identical     24    24  threat_family_counts(board_t const*, threat_family_t*)
+  new            -   896  void outside_pawn_terms<true>(board_t const*, pawn_entry_t const*, int*, int (*) [7], passer_family_t*, outpost_space_t*)
+  identical    403   403  void pawn_pass<false>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*) [clone .constprop.0]
+  new            -   626  void pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)
+every function the search reaches is identical modulo padding
+exit 0

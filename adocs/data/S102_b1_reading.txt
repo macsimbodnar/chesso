@@ -1,0 +1,250 @@
+# S102 phase 1, 2026-11-11: option B1 built for the owner's ruling (not landed), read on the tree that carries it --
+# the follow-ups' tree (../chesso-s102p1, branch s102p1 at 42f2aa7, delivery A staged) plus the B1 delta, staged and
+# uncommitted. B1 is the rule adocs/data/S102_clamp_options.cpp wrote on 2026-11-11 before it first ran: each column's
+# central difference at h_p = h / s_p, s_p the largest |d score / d p| over the fixture's rows at the case's parameters,
+# each the central difference of the row's score at 2^-10, floored at 1; the metric, each case's h and every bound
+# unchanged. Every run at nice 15 under the tuner job's load; nothing fitted, played or timed. The programs are the
+# ones named, built as their headers say, against build/src/libchesso_engine_trace.a.
+
+== 1. adocs/data/S102_b1_reading.cpp, -tc='S102 B1*' (first run built without -DCHESSO_SOURCE_DIR, so the group case
+==    could not read the JSON suites and stopped; the build line gained it and this is the second run, verbatim)
+gradient case, 132 rows, 1214 parameters, h 0.01: worst 1.44054e-07 at 992 (6.94x under 1e-6); check_differences() over the range 1.44054e-07 at 992
+  1.   992 rel  1.44e-07 |g| 8.675e-08 s    1.750 h_p 5.7143e-03
+  2.   141 rel  9.61e-08 |g| 2.068e-08 s    1.000 h_p 1.0000e-02
+  3.    59 rel  8.72e-08 |g| 6.929e-08 s    1.000 h_p 1.0000e-02
+  4.   642 rel  8.08e-08 |g| 6.058e-08 s    1.000 h_p 1.0000e-02
+  5.   774 rel  2.58e-08 |g| 6.028e-07 s    1.000 h_p 1.0000e-02
+endgame factor case, 5717 rows, 494 parameters, h 0.01: worst 7.23043e-07 at 1202 (1.38x under 1e-6)
+  1.  1202 rel  7.23e-07 |g| 1.662e-09 s    1.000 h_p 1.0000e-02
+  2.   739 rel  6.27e-07 |g| 1.811e-08 s    1.000 h_p 1.0000e-02
+  3.   676 rel  4.15e-07 |g| 2.746e-09 s    1.000 h_p 1.0000e-02
+  4.   644 rel  2.37e-07 |g| 9.002e-09 s    1.000 h_p 1.0000e-02
+  5.   666 rel  2.06e-07 |g| 2.230e-08 s    1.000 h_p 1.0000e-02
+nonlinear group case, 2960 rows, 10 parameters, h 0.01: worst 9.97809e-08 at 1217 (10.02x under 1e-6); check_differences() over the range 9.97809e-08 at 1217
+  1.  1217 rel  9.98e-08 |g| 1.829e-06 s   37.688 h_p 2.6534e-04
+  2.  1219 rel  6.16e-08 |g| 5.787e-06 s    8.094 h_p 1.2355e-03
+  3.  1220 rel  2.43e-08 |g| 4.955e-06 s    8.750 h_p 1.1429e-03
+  4.  1222 rel  1.91e-08 |g| 1.119e-06 s    1.266 h_p 7.9012e-03
+  5.  1214 rel  8.65e-09 |g| 2.316e-05 s   12.562 h_p 7.9602e-04
+clamp case at +40, 132 rows, 1214 parameters, h 0.005: worst 1.23673e-07 at 1211 (8.09x under 1e-6); check_differences() over the range 1.23673e-07 at 1211
+  1.  1211 rel  1.24e-07 |g| 7.569e-07 s   13.000 h_p 3.8462e-04
+  2.   141 rel  9.61e-08 |g| 2.068e-08 s    1.000 h_p 5.0000e-03
+  3.  1150 rel  9.42e-08 |g| 5.880e-08 s    1.000 h_p 5.0000e-03
+  4.   828 rel   5.6e-08 |g| 1.147e-07 s    1.000 h_p 5.0000e-03
+  5.   292 rel   5.6e-08 |g| 1.147e-07 s    1.000 h_p 5.0000e-03
+clamp case at +50, 132 rows, 1214 parameters, h 0.005: worst 1.72353e-07 at 141 (5.80x under 1e-6); check_differences() over the range 1.72353e-07 at 141
+  1.   141 rel  1.72e-07 |g| 2.068e-08 s    1.000 h_p 5.0000e-03
+  2.   641 rel  1.15e-07 |g| 9.328e-09 s    1.000 h_p 5.0000e-03
+  3.   525 rel   8.2e-08 |g| 7.857e-08 s    1.000 h_p 5.0000e-03
+  4.   913 rel  7.81e-08 |g| 1.889e-07 s    1.500 h_p 3.3333e-03
+  5.  1156 rel  5.05e-08 |g| 2.043e-07 s    1.046 h_p 4.7806e-03
+gradient case, unplanted worst 1.44054e-07 at 992
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-05: the parameter  1.01e-05 (unplanted  9.61e-08); the case  1.01e-05 at 141 -> RED at 1e-6
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  9.61e-08); the case    0.0001 at 141 -> RED at 1e-6
+  (ii) 1213          1213 |g| 2.437e-04 s  64.000 e 1e-05: the parameter     1e-05 (unplanted  2.35e-09); the case     1e-05 at 1213 -> RED at 1e-6
+  (ii) 1213          1213 |g| 2.437e-04 s  64.000 e 1e-04: the parameter    0.0001 (unplanted  2.35e-09); the case    0.0001 at 1213 -> RED at 1e-6
+  (iii) median |g|   1151 |g| 6.799e-06 s   1.000 e 1e-05: the parameter     1e-05 (unplanted  6.96e-10); the case     1e-05 at 1151 -> RED at 1e-6
+  (iii) median |g|   1151 |g| 6.799e-06 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  6.96e-10); the case    0.0001 at 1151 -> RED at 1e-6
+  6 of 6 planted read red
+clamp case at +40, unplanted worst 1.23673e-07 at 1211
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-05: the parameter  1.01e-05 (unplanted  9.61e-08); the case  1.01e-05 at 141 -> RED at 1e-6
+  (i) smallest |g|    141 |g| 2.068e-08 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  9.61e-08); the case    0.0001 at 141 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.357e-04 s  64.000 e 1e-05: the parameter     1e-05 (unplanted  1.44e-09); the case     1e-05 at 1213 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.357e-04 s  64.000 e 1e-04: the parameter    0.0001 (unplanted  1.44e-09); the case    0.0001 at 1213 -> RED at 1e-6
+  (iii) median |g|   1069 |g| 7.321e-06 s   1.000 e 1e-05: the parameter     1e-05 (unplanted   8.9e-10); the case     1e-05 at 1069 -> RED at 1e-6
+  (iii) median |g|   1069 |g| 7.321e-06 s   1.000 e 1e-04: the parameter    0.0001 (unplanted   8.9e-10); the case    0.0001 at 1069 -> RED at 1e-6
+  6 of 6 planted read red
+clamp case at +50, unplanted worst 1.72353e-07 at 141
+  (i) smallest |g|    641 |g| 9.328e-09 s   1.000 e 1e-05: the parameter  1.01e-05 (unplanted  1.15e-07); the case  1.01e-05 at 641 -> RED at 1e-6
+  (i) smallest |g|    641 |g| 9.328e-09 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  1.15e-07); the case    0.0001 at 641 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.377e-04 s  64.000 e 1e-05: the parameter     1e-05 (unplanted   2.4e-09); the case     1e-05 at 1213 -> RED at 1e-6
+  (ii) 1213          1213 |g| 3.377e-04 s  64.000 e 1e-04: the parameter    0.0001 (unplanted   2.4e-09); the case    0.0001 at 1213 -> RED at 1e-6
+  (iii) median |g|    634 |g| 7.494e-06 s   1.000 e 1e-05: the parameter     1e-05 (unplanted  3.87e-11); the case     1e-05 at 634 -> RED at 1e-6
+  (iii) median |g|    634 |g| 7.494e-06 s   1.000 e 1e-04: the parameter    0.0001 (unplanted  3.87e-11); the case    0.0001 at 634 -> RED at 1e-6
+  6 of 6 planted read red
+===============================================================================
+[doctest] test cases:     2 |     2 passed | 0 failed | 22 skipped
+[doctest] assertions: 18313 | 18313 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 2. adocs/data/S083_tuner_preconditions.cpp clamp, B1 in its copy of the case's difference
+== 2a. with the case still carrying +40
+clamp: 132 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0)
+ push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+  +10      0        0.0      144.4      130.59   9.08e-07         -1         -1  binds on none or all; fd past 2e-7; 
+  +20      0        0.0      141.8      133.25   1.72e-07         -1         -1  binds on none or all; 
+  +30      0        0.0      207.2       67.82   9.61e-08         -1         -1  binds on none or all; 
+  +40      4      280.4      253.3        2.18   1.24e-07          0    0.00835  ok
+  +50      6      360.4      225.4       38.29   1.72e-07          0    0.00686  ok  <- CHOSEN
+  +60      8      440.4      256.8        0.36   2.58e-07          0    0.00515  a row within 1 cp of the kink; fd past 2e-7; 
+  +70     12      520.4      258.2       13.98   1.69e-07          0     0.0052  ok
+  +80     16      600.4      268.1        6.79   2.84e-07          0    0.00392  fd past 2e-7; 
+  +90     24      680.4      269.0        0.79   2.84e-07          0     0.0031  a row within 1 cp of the kink; fd past 2e-7; 
+ +100     26      760.4      263.2       11.76   4.42e-07          0    0.00406  fd past 2e-7; 
+ +110     34      840.4      274.4        0.59   2.84e-07          0    0.00233  a row within 1 cp of the kink; fd past 2e-7; 
+ +120     41      920.4      267.7        7.28   3.73e-07          0    0.00266  fd past 2e-7; 
+ +130     42     1000.4      257.4       12.72   2.69e-06          0    0.00261  fd past 2e-7; 
+ +140     44     1080.4      263.7        2.42   1.83e-06          0    0.00273  fd past 2e-7; 
+ +150     49     1160.4      262.3        0.59   3.05e-07          0    0.00263  a row within 1 cp of the kink; fd past 2e-7; 
+ +160     50     1240.4      264.5        7.27   2.84e-07          0    0.00258  fd past 2e-7; 
+ +170     53     1320.4      268.7        6.33   9.18e-07          0    0.00243  fd past 2e-7; 
+ +180     56     1400.4      269.5        4.18   3.73e-07          0     0.0023  fd past 2e-7; 
+ +190     58     1480.4      274.0        0.95   2.84e-07          0    0.00222  a row within 1 cp of the kink; fd past 2e-7; 
+ +200     64     1560.4      264.8        4.32   8.64e-07          0    0.00201  fd past 2e-7; 
+clamp: the rule picks +50, every row 38.29 from the kink; the case carries +40
+exit 2
+
+== 2b. with CLAMP_PUSH 50 in the case (the sweep identical to 2a, line for line; its last two lines)
+clamp: the rule picks +50, every row 38.29 from the kink; the case carries +50
+exit 0
+
+== 3. adocs/data/S124_factor_gradient_rows.cpp, DEC-356's pair, B1 in case_check()
+base: 5715 rows; the case's worst 3.4757e-06 at 726, next 5.91782e-07 at 739
+round 1: TARGET 726, base |g| 1.983401e-09, the rule wants 5.950203e-09
+  pick after 157 eligible pairs (candidate 233 of 11339): |g| 1.295079e-07
+    8/8/8/3r4/8/1k6/8/K3R3 w - - 0 1
+    k3r3/8/1K6/8/3R4/8/8/8 b - - 0 1
+  the case with 5717 rows: worst 7.23043e-07 at 1202 (|g| 1.662e-09), next 6.27485e-07 at 739
+picked 2 rows
+PICK 8/8/8/3r4/8/1k6/8/K3R3 w - - 0 1
+PICK k3r3/8/1K6/8/3R4/8/8/8 b - - 0 1
+reproduces the landed pair (tests/test_endgame_positions.hpp's factor_gradient_rows): yes
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 0 skipped
+[doctest] assertions: 5955 | 5955 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 4. adocs/data/S101_gradient_rows.cpp, DEC-316's pair as DEC-354 re-picked it (its rule reads the analytic gradient
+==    alone; B1 moves only the reading printed after the pick)
+tests/test_eval_positions.hpp: 132 rows, marker found, 104 rows before it
+base, 104 rows: parameter 984 analytic +2.824164e-05, the rule wants at least 8.472493e-05
+candidate 1  |g| 2.771e-05  -  1k3B2/8/8/8/8/8/8/4K3 b - - 0 1
+candidate 2  |g| 2.771e-05  -  1k3N2/8/8/8/8/8/8/4K3 b - - 0 1
+candidate 3  |g| 2.827e-05  -  1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+candidate 4  |g| 2.771e-05  -  1r2k2r/8/8/8/3BB3/4K3/8/8 w k - 1 2
+candidate 5  |g| 9.488e-05  PICK  1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+5 eligible pairs tried
+pick, for tests/test_eval_positions.hpp:
+    "1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2",
+    "4k3/8/8/8/8/8/r3p2r/1R2K2R b K - 1 2",
+the case's relative error at parameter 984, h 0.01 over its scale (B1), no part of the rule:
+  base: 1.74237e-09, analytic +2.824164e-05, numeric +2.824164e-05, difference 4.921e-14
+  with the pair: 1.68158e-09, analytic +9.488194e-05, numeric +9.488194e-05, difference 1.596e-13
+reproduces the landed pair: yes
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 0 skipped
+[doctest] assertions: 83 | 83 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 5. adocs/data/S124_gradient_rows.cpp (moot since DEC-354; exits 1 by its own clause, as its header records), the
+==    candidate lines elided
+tests/test_eval_positions.hpp: 132 rows, marker absent
+base, 124 rows, +40 on the king safety weights: parameter 996 analytic +2.155830e-04, the rule wants at least 6.467491e-04
+===============================================================================
+adocs/data/S124_gradient_rows.cpp:338:
+TEST CASE:  S124: pick the fixture rows DEC-316 owes passed_king_enemy_mg[5] at +40
+
+adocs/data/S124_gradient_rows.cpp:441: FATAL ERROR: no eligible pair of all_test_fens() puts the gradient at its multiple
+
+===============================================================================
+[doctest] test cases:    1 |    0 passed | 1 failed | 0 skipped
+[doctest] assertions: 3493 | 3492 passed | 1 failed |
+[doctest] Status: FAILURE!
+exit 1
+
+== 6. adocs/data/S135_gradient_rows.cpp (DEC-347: a coverage row since S121; it refuses at this layout, as its header
+==    records; it reads no finite difference)
+tests/test_eval_positions.hpp: 132 rows, marker found, 40 rows before it
+DEC-316's rule targets mobility_mg[1], the bishop's middlegame
+mobility weight, one of four a half at S135's layout. This layout
+has 66 a half, a table since S121 (12cab3c): the bishop's
+middlegame mobility is 14 cells there, with no single weight to
+target. The pair, rows 41 and 42 of tests/test_eval_positions.hpp,
+is re-derived at 18c2d9a, S135's landing tree, and is a coverage
+row since S121 (DEC-347). Nothing is picked.
+===============================================================================
+adocs/data/S135_gradient_rows.cpp:241:
+TEST CASE:  S135: pick the fixture rows that move mobility_mg[1] off zero
+
+adocs/data/S135_gradient_rows.cpp:290: FATAL ERROR: no mobility_mg[1] at this layout; the pair is re-derived at 18c2d9a
+
+===============================================================================
+[doctest] test cases: 1 | 0 passed | 1 failed | 0 skipped
+[doctest] assertions: 8 | 7 passed | 1 failed |
+[doctest] Status: FAILURE!
+exit 1
+
+== 7. adocs/data/S102_gradient_reading.cpp -tc='S102*' (its check_differences() calls are B1's; its Richardson lines
+==    are its own plain step and read as before)
+gradient case, 132 rows: parameters 1190 to 1213, 24 checked; worst relative error 1.22447e-08 at 1193 (bound 1e-6); smallest |gradient| 1.78897e-07 at 1193 (floor 1e-12)
+factor case, 5717 rows: parameter 1190 |gradient| 0
+factor case, 5717 rows: parameter 1199 |gradient| 0
+factor case over the block: 2 of 24 at or under 1e-12; worst relative error 7.23043e-07 at 1202
++10: 1025 9.08e-07 (|g| 2.13e-08) 141 1.72e-07 (|g| 2.07e-08) 1163 9.78e-08 (|g| 3.46e-08) 828 8.69e-08 (|g| 4.89e-08) 292 8.69e-08 (|g| 4.89e-08)
++20: 141 1.72e-07 (|g| 2.07e-08) 1025 1.5e-07 (|g| 3.46e-08) 642 7.51e-08 (|g| 1.05e-07) 882 5.47e-08 (|g| 1.39e-07) 857 5.47e-08 (|g| 1.39e-07)
++30: 141 9.61e-08 (|g| 2.07e-08) 828 8.89e-08 (|g| 8.64e-08) 292 8.89e-08 (|g| 8.64e-08) 181 8.89e-08 (|g| 8.64e-08) 525 5.93e-08 (|g| 7.86e-08)
++40: 1211 1.24e-07 (|g| 7.57e-07) 141 9.61e-08 (|g| 2.07e-08) 1150 9.42e-08 (|g| 5.88e-08) 828 5.6e-08 (|g| 1.15e-07) 292 5.6e-08 (|g| 1.15e-07)
+  +40 parameter 1211: analytic 7.569347253e-07, central h 0.005 7.56935703e-07 (1.29e-06), h 0.0025 7.569349592e-07 (3.09e-07), Richardson 7.569347112e-07 (1.86e-08)
+  +40 parameter 141: analytic 2.067663462e-08, central h 0.005 2.067663263e-08 (9.61e-08), h 0.0025 2.067662708e-08 (3.65e-07), Richardson 2.067662523e-08 (4.54e-07)
+  +40 parameter 1150: analytic 5.879980392e-08, central h 0.005 5.879980947e-08 (9.42e-08), h 0.0025 5.879982057e-08 (2.83e-07), Richardson 5.879982427e-08 (3.46e-07)
++50: 141 1.72e-07 (|g| 2.07e-08) 641 1.15e-07 (|g| 9.33e-09) 525 8.2e-08 (|g| 7.86e-08) 913 7.81e-08 (|g| 1.89e-07) 1156 5.05e-08 (|g| 2.04e-07)
+  +50 parameter 141: analytic 2.067663462e-08, central h 0.005 2.067663818e-08 (1.72e-07), h 0.0025 2.067664928e-08 (7.09e-07), Richardson 2.067665298e-08 (8.88e-07)
+  +50 parameter 641: analytic -9.32827811e-09, central h 0.005 -9.32827704e-09 (1.15e-07), h 0.0025 -9.328282591e-09 (4.8e-07), Richardson -9.328284441e-09 (6.79e-07)
+  +50 parameter 525: analytic 7.857121154e-08, central h 0.005 7.85712051e-08 (8.2e-08), h 0.0025 7.85712051e-08 (8.2e-08), Richardson 7.85712051e-08 (8.2e-08)
++60: 59 2.58e-07 (|g| 2.73e-08) 141 9.61e-08 (|g| 2.07e-08) 120 9.36e-08 (|g| 5.76e-08) 1206 6.53e-08 (|g| 1.29e-07) 525 5.93e-08 (|g| 7.86e-08)
++70: 1015 1.69e-07 (|g| 2.39e-08) 840 9.73e-08 (|g| 7.55e-08) 460 9.73e-08 (|g| 7.55e-08) 141 9.61e-08 (|g| 2.07e-08) 568 8.4e-08 (|g| 5.2e-08)
++80: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 1052 1.81e-07 (|g| 6.42e-08) 141 1.72e-07 (|g| 2.07e-08)
++90: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 949 2.15e-07 (|g| 3.04e-07) 1164 1.96e-07 (|g| 6.38e-08)
++100: 413 4.42e-07 (|g| 1.69e-08) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 141 1.72e-07 (|g| 2.07e-08)
++110: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 413 1.9e-07 (|g| 5.96e-08) 141 1.72e-07 (|g| 2.07e-08)
++120: 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 434 3.03e-07 (|g| 1.48e-08) 141 1.72e-07 (|g| 2.07e-08)
++130: 886 2.69e-06 (|g| 8.54e-10) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 307 2.15e-07 (|g| 3.21e-08)
++140: 1154 1.83e-06 (|g| 3.15e-09) 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 805 1.73e-07 (|g| 4.75e-08)
++150: 1155 3.05e-07 (|g| 2.37e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 1.72e-07 (|g| 2.07e-08)
++160: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 9.61e-08 (|g| 2.07e-08) 1052 9.27e-08 (|g| 6.42e-08)
++170: 1055 9.18e-07 (|g| 2.42e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 9.61e-08 (|g| 2.07e-08)
++180: 691 3.73e-07 (|g| 8.44e-09) 689 3.73e-07 (|g| 8.44e-09) 546 3.73e-07 (|g| 8.44e-09) 141 9.61e-08 (|g| 2.07e-08) 1052 9.27e-08 (|g| 6.42e-08)
++190: 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09) 141 1.72e-07 (|g| 2.07e-08) 307 1.31e-07 (|g| 3.21e-08)
++200: 917 8.64e-07 (|g| 6.37e-09) 413 3.23e-07 (|g| 1.65e-08) 691 2.84e-07 (|g| 8.44e-09) 689 2.84e-07 (|g| 8.44e-09) 546 2.84e-07 (|g| 8.44e-09)
+Richardson +10: worst 7.42e-07 at 1025
+Richardson +20: worst 4.26e-07 at 642
+Richardson +30: worst 7.78e-07 at 1159
+Richardson +40: worst 4.54e-07 at 141
+Richardson +50: worst 8.88e-07 at 141
+Richardson +60: worst 8.26e-07 at 59
+Richardson +70: worst 1.07e-06 at 1015
+Richardson +80: worst 5.92e-07 at 546
+Richardson +90: worst 1.16e-06 at 546
+Richardson +100: worst 1.38e-06 at 546
+Richardson +110: worst 8.88e-07 at 141
+Richardson +120: worst 4.82e-07 at 1058
+Richardson +130: worst 5.98e-06 at 886
+Richardson +140: worst 5.21e-07 at 1154
+Richardson +150: worst 8.88e-07 at 141
+Richardson +160: worst 1.16e-06 at 546
+Richardson +170: worst 1.16e-06 at 546
+Richardson +180: worst 6.07e-07 at 1155
+Richardson +190: worst 8.88e-07 at 141
+Richardson +200: worst 1.55e-06 at 1155
+===============================================================================
+[doctest] test cases:     3 |     3 passed | 0 failed | 22 skipped
+[doctest] assertions: 11850 | 11850 passed | 0 failed |
+[doctest] Status: SUCCESS!
+exit 0
+
+== 8. tests/test_tuner_gradient.cpp "a planted error in the gradient reads red under the scaled step"
+== 8a. as landed in the delta, build/tests/test_tuner_gradient -tc='a planted error in the gradient*'
+/home/max/ws/chesso-s102p1/tests/test_tuner_gradient.cpp:872: MESSAGE: planted at 1213, scale 64, |g| 0.000243708: 2.34508e-09 clean, 1.00022e-05 planted
+/home/max/ws/chesso-s102p1/tests/test_tuner_gradient.cpp:872: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 9.61199e-08 clean, 1.0096e-05 planted
+[doctest] test cases:   1 |   1 passed | 0 failed | 21 skipped
+[doctest] assertions: 141 | 141 passed | 0 failed |
+== 8b. seen red: the same case with check_differences() floored at the case's largest |analytic| (DEC-316's recorded
+==     and rejected normwise metric), applied by hand to the test file, built, run and reverted (sha256 equal)
+/home/max/ws/chesso-s102p1/tests/test_tuner_gradient.cpp:868: MESSAGE: planted at 1213, scale 64, |g| 0.000243708: 3.16461e-10 clean, 1.34978e-06 planted
+/home/max/ws/chesso-s102p1/tests/test_tuner_gradient.cpp:868: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 1.10049e-12 clean, 1.15592e-10 planted
+/home/max/ws/chesso-s102p1/tests/test_tuner_gradient.cpp:872: ERROR: CHECK( red.worst >= 1e-6 ) is NOT correct!
+[doctest] test cases:   1 |   0 passed | 1 failed | 21 skipped
+[doctest] assertions: 141 | 140 passed | 1 failed |

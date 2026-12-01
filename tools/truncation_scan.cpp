@@ -39,6 +39,14 @@
 // where the stored and the current signs agree -- and the tuner's tests hold
 // that (tests/test_tuner_gradient.cpp).
 //
+// **It is S102's identity check too** (DEC-351 (8)): the outposts and space
+// sit in stage one's positional pair, so on a build whose weights are off
+// zero a cell traced into another's index, the family on the wrong site or
+// the open-files product traced without its multiplier is refused here
+// (adocs/data/S102_phase1_plants.sh). They add no division, so the bound is
+// unmoved. It reads no pawn table, so space's byte in the entry is the
+// table's tests' (tests/test_evaluation.cpp) and not this scan's.
+//
 // **Each row is read off its own share of S122's curve since DEC-355
 // (2026-11-06).** The curve's four truncations, T per king and per half, put
 // that row's tuner_trace::curve_residual() C into smooth - exact, under 1 in

@@ -1,0 +1,73 @@
+# S102 phase 1, 2026-11-11: adocs/data/S102_count_check.cpp over S083's corpus and S082's three fixed views, read in place
+# on the landing (build/'s trace library, nice 15, under S124's screen's load). FEN column only. 'differs' is the rows on
+# which White's count and Black's differ, the research pass's own column (S102_census.txt's S083 %); 'fires' either count non-zero.
+
+2e0e3de9a4beb0e42f13062b748c7dcb86111a74eb0ea7d7f051351f80872c53  .tuning/s083/curve/s0/cand_6226944_s1.tsv
+2b508067fb64693bb4b278a2455fb9d101eaa742975a4b53f4ff56e6fa16981e  .tuning/s082/pool.tsv.qs.validation
+58bcbb315fd82bd332372d0b2f1df7d7370693568bd27fa9ed6f17b8e74652d6  .tuning/s082/pool.tsv.root.validation
+24c4f671131c4a6f3f945ef0f5bb0d8cf85969b41d2e846e745539ef2d53ffdd  .tuning/s082/pool.tsv.pv.validation
+
+.tuning/s083/curve/s0/cand_6226944_s1.tsv
+rows 6226944; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        88456    1.421      88799    1.426
+Q_N5 knight rank 5       277487    4.456     286950    4.608
+Q_N6 knight rank 6        75785    1.217      76216    1.224
+Q_N78 knight 7-8           9254    0.149       9262    0.149
+Q_NX exchange             79712    1.280      79712    1.280
+Q_NH hole                849640   13.645     918120   14.744
+O_N4W flank              111096    1.784     111537    1.791
+Q_B bishop               256343    4.117     262198    4.211
+Q_RCHS reach             847512   13.610     897417   14.412
+S_PUB space count       5391436   86.582    6226944  100.000
+S_XO times open         3583016   57.541    4200090   67.450
+S_XP times pieces       5596934   89.883    6210235   99.732
+
+.tuning/s082/pool.tsv.qs.validation
+rows 1015332; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        14579    1.436      14618    1.440
+Q_N5 knight rank 5        45750    4.506      47178    4.647
+Q_N6 knight rank 6        11936    1.176      12001    1.182
+Q_N78 knight 7-8           1611    0.159       1611    0.159
+Q_NX exchange             14934    1.471      14934    1.471
+Q_NH hole                143085   14.092     155188   15.284
+O_N4W flank               18028    1.776      18111    1.784
+Q_B bishop                45191    4.451      46323    4.562
+Q_RCHS reach             134853   13.282     142876   14.072
+S_PUB space count        872936   85.975    1015332  100.000
+S_XO times open          600736   59.166     710746   70.001
+S_XP times pieces        907973   89.426    1011946   99.667
+
+.tuning/s082/pool.tsv.root.validation
+rows 1015607; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        15459    1.522      15500    1.526
+Q_N5 knight rank 5        50925    5.014      52647    5.184
+Q_N6 knight rank 6        13413    1.321      13502    1.329
+Q_N78 knight 7-8           1802    0.177       1802    0.177
+Q_NX exchange             15390    1.515      15390    1.515
+Q_NH hole                142633   14.044     154438   15.206
+O_N4W flank               19138    1.884      19231    1.894
+Q_B bishop                47582    4.685      48786    4.804
+Q_RCHS reach             140582   13.842     149205   14.691
+S_PUB space count        877457   86.397    1015607  100.000
+S_XO times open          580455   57.154     683277   67.278
+S_XP times pieces        913803   89.976    1012826   99.726
+
+.tuning/s082/pool.tsv.pv.validation
+rows 988086; the walk differs on 0, the trace on 0
+feature                 differs        %      fires        %
+Q_N4 knight rank 4        13835    1.400      13859    1.403
+Q_N5 knight rank 5        46481    4.704      48084    4.866
+Q_N6 knight rank 6        14197    1.437      14313    1.449
+Q_N78 knight 7-8           1911    0.193       1913    0.194
+Q_NX exchange             19036    1.927      19036    1.927
+Q_NH hole                171924   17.400     187825   19.009
+O_N4W flank               16464    1.666      16528    1.673
+Q_B bishop                47287    4.786      48662    4.925
+Q_RCHS reach             130212   13.178     137057   13.871
+S_PUB space count        834415   84.448     988086  100.000
+S_XO times open          674479   68.261     810137   81.991
+S_XP times pieces        877591   88.817     980003   99.182
+S102-COUNTS-OK

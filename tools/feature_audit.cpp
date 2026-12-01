@@ -529,6 +529,10 @@ std::string column_name(size_t i)
        tuner_layout::KS_CURVE_COUNT},
       {"mopup", tuner_layout::MOP_MG_BASE, tuner_layout::MOP_EG_BASE,
        tuner_layout::MOPUP_COUNT},
+      {"outpost", tuner_layout::OUT_MG_BASE, tuner_layout::OUT_EG_BASE,
+       tuner_layout::OUTPOST_COUNT},
+      {"space", tuner_layout::SPC_MG_BASE, tuner_layout::SPC_EG_BASE,
+       tuner_layout::SPACE_COUNT},
   };
 
   // S124's factors, one half each, by endgame_cell_t.
@@ -1853,8 +1857,15 @@ int main(int argc, char** argv)
               tuner_trace::feature_table().base[eval_trace::TERM_MOPUP],
               "king safety family (S122)");
       support(tuner_trace::feature_table().base[eval_trace::TERM_MOPUP],
-              tuner_trace::feature_table().base[eval_trace::TERM_COUNT],
+              tuner_trace::feature_table().base[eval_trace::TERM_OUTPOST],
               "mop-up (S124)");
+      // S102's two families, a line a cell and half, for DEC-326 (5)'s ties.
+      support(tuner_trace::feature_table().base[eval_trace::TERM_OUTPOST],
+              tuner_trace::feature_table().base[eval_trace::TERM_SPACE],
+              "outposts (S102)");
+      support(tuner_trace::feature_table().base[eval_trace::TERM_SPACE],
+              tuner_trace::feature_table().base[eval_trace::TERM_COUNT],
+              "space (S102)");
 
       // S124's cells have no feature: a cell's support is the rows whose E1
       // at the shipped weights picks it, at a phase below 24 (its column is
@@ -2081,6 +2092,28 @@ int main(int argc, char** argv)
       targets.push_back({PASSER_NAMES[i],
                          {PAWN_TYPE},
                          feature_of(eval_trace::TERM_PASSED_PAWN, i)});
+    }
+
+    // S102's twelve (DEC-351 (7)), each against the tables of the men it
+    // names: a knight or a bishop and the pawns that make its square an
+    // outpost; space's three against the pawns alone, the one table its count
+    // reads. The research pass's own form (adocs/data/S102_census.txt).
+    static const char* const outpost_names[OUTPOST_FEATURE_COUNT] = {
+        "outpost knight 4",  "outpost knight 5", "outpost knight 6",
+        "outpost knight 78", "outpost exchange", "outpost hole",
+        "outpost flank",     "outpost bishop",   "outpost reach"};
+    for (size_t i = 0; i < static_cast<size_t>(OUTPOST_FEATURE_COUNT); ++i) {
+      const size_t piece = (i == OUTPOST_BISHOP) ? BISHOP_TYPE : KNIGHT_TYPE;
+      targets.push_back({outpost_names[i],
+                         {piece, PAWN_TYPE},
+                         feature_of(eval_trace::TERM_OUTPOST, i)});
+    }
+
+    static const char* const space_names[SPACE_FEATURE_COUNT] = {
+        "space count", "space open", "space pieces"};
+    for (size_t i = 0; i < static_cast<size_t>(SPACE_FEATURE_COUNT); ++i) {
+      targets.push_back(
+          {space_names[i], {PAWN_TYPE}, feature_of(eval_trace::TERM_SPACE, i)});
     }
 
     // One occupancy block per piece type, built once and shared.

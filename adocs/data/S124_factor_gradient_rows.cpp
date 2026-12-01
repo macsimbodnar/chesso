@@ -88,6 +88,32 @@
 // It prints the base's reading, each round's TARGET and pick, the case's worst
 // with the pair, and whether the pick reproduces the landed pair. It reads no
 // file, so it runs from any directory.
+//
+// THE CASE'S REACHED SET FOLLOWED, 2026-11-11 (S102's phase 1). S102 appended
+// its outposts and space after S124's block, and the case's two loops from
+// MOP_MG_BASE, which ran to PARAM_COUNT while S124's block was last, end at
+// ENDGAME_SCALE_END since (a test correction, the S102 step file). case_check()
+// still ran to PARAM_COUNT and so read S102's twelve middlegame halves, which
+// the product does not reach and the case no longer reads; it ends where the
+// case ends, so that it again runs the case's own check over its reached
+// parameters, as the case writes it. The rule, its candidates and its pick are
+// unchanged; what it read on S102's phase 1 tree is in the S102 step file.
+//
+// OPTION B1, 2026-11-11 (S102's phase 1, landed with it by DEC-361; the S102
+// step file). The case takes each column's central difference at h / s_p, s_p
+// the largest |d score / d p| over its rows at its parameters, each the central
+// difference of the row's score at 2^-10, floored at 1; case_check() follows.
+// TARGET is the case's worst, so the scaled step can move it: the program
+// still exits 1 unless its pick is the landed pair.
+//
+// AT S102'S LANDING, 2026-11-13, on S341's population: both changes above in,
+// the program prints S341's lines unchanged, under g++ 13.3 and clang++-22 with
+// libc++ alike -- base 5717 rows, 8.52919e-6 at 646; round 1 the same pair
+// after 303 eligible pairs, the case 1.3848e-6 at 679; round 2 the same pair
+// after 4 more, the case 8.30801e-7 at 435 over 5721 rows, 636 next at
+// 3.76149e-7; "reproduces the landed pair: yes", exit 0. Since S341 "the
+// landed pair" above reads the landed pairs, factor_gradient_rows' four rows.
+// Both outputs are in adocs/data/S102_rebase_goldens.txt.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest.h>
 #include <algorithm>
@@ -244,7 +270,8 @@ struct case_reading_t
 
 
 // The case's check over its reached parameters, as the case writes it: the
-// relative error of a central difference at h 0.01 against gradient().
+// relative error of a central difference at h 0.01 over the column's scale
+// (option B1, the header) against gradient().
 case_reading_t case_check(const dataset_t& data, std::vector<double> params)
 {
   case_reading_t r;
@@ -258,20 +285,33 @@ case_reading_t case_check(const dataset_t& data, std::vector<double> params)
   for (const auto& f : tuner_trace::feature_table().features) {
     if (f.site == tuner_trace::SITE_POSITIONAL) { reached[f.eg] = 1; }
   }
-  for (size_t p = MOP_MG_BASE; p < PARAM_COUNT; ++p) { reached[p] = 1; }
+  // S124's block alone, where the case's loop ends since S102 (the header).
+  for (size_t p = MOP_MG_BASE; p < ENDGAME_SCALE_END; ++p) { reached[p] = 1; }
 
   const auto& model = tuner_trace::engine_model();
+  constexpr double slope_step = 1.0 / 1024.0;
   for (size_t p = 0; p < PARAM_COUNT; ++p) {
     if (!reached[p]) { continue; }
     const double saved = params[p];
-    params[p] = saved + 0.01;
+    // Option B1's scale (the header): the largest |d score / d p| over the
+    // rows, floored at 1.
+    double largest = 0.0;
+    for (size_t row = 0; row < data.size(); ++row) {
+      params[p] = saved + slope_step;
+      const double s_up = tuner_trace::score(model, data, row, params.data());
+      params[p] = saved - slope_step;
+      const double s_down = tuner_trace::score(model, data, row, params.data());
+      largest = std::max(largest, std::fabs(s_up - s_down) / (2.0 * slope_step));
+    }
+    const double h = 0.01 / std::max(1.0, largest);
+    params[p] = saved + h;
     const double up = tuner_trace::error_range(
         model, data, params.data(), 1.0, index, 0, index.size(), 1, target);
-    params[p] = saved - 0.01;
+    params[p] = saved - h;
     const double down = tuner_trace::error_range(
         model, data, params.data(), 1.0, index, 0, index.size(), 1, target);
     params[p] = saved;
-    const double n = (up - down) / 0.02;
+    const double n = (up - down) / (2.0 * h);
     const double s = std::max(std::fabs(n), std::fabs(r.analytic[p]));
     const double e = (s > 1e-12) ? std::fabs(n - r.analytic[p]) / s
                                  : std::fabs(n - r.analytic[p]);

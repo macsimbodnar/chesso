@@ -7,6 +7,33 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-11-12, by hand.
 
+## 2026-12-01 04:00: S349 and S102's phase 1 are in; S267's prep lands next, then the gauntlet
+
+**Committed since the section below, none pushed:** `5a3bfe4` S349 (`rating.sh` identifies its candidate; fast check
+one medium and three lows, fixed first; ledger 67 runs) and S102's phase 1 with DEC-361's per-column step (47 files,
+`No functional change`, bench 4707943; fast check nothing blocking). S102 stays in `plan_current`: its screen waits
+on DEC-366's outcome and on S126. Its fast check's lows, recorded and not acted on: `ADAGRAD_HOLD_STEP` 3 -> 2 and
+`CLAMP_PUSH` +40 -> +50 are rule-picked by their scripts with thin margins (the hold case's smallest plain walk
+0.1133, 11 times its floor; the clamp case 1.72e-7 against 2e-7); the factor case reads 8.31e-7, 1.20 under its
+bound; `tests/test_tuner_box.sh` hard-codes `tail -n 37` for the appended blocks.
+- **`gate_extra` on the tree that landed** (S102's worktree, `src/`, `tests/` and `tools/` byte-equal to HEAD's):
+  prose, citations, debug, sanitize ok; clang `GATE-EXTRA-DONE` on its second run, the first timed out one test at
+  60.07 s under another agent's load (25 s alone). The perft stage is still owed for a full weekly reading.
+- **Worktrees removed at their steps' close, blobs verified:** S124's two (the screen's fits and logs, part B's
+  frozen build and P1's run directory copied to `.tuning/coord/S124/keep/` first), S341's (evidence to
+  `.tuning/coord/S341/`), S349's. Left: `../chesso-s102p1b` and the superseded `../chesso-s102p1` until S102's
+  record is settled, `../chesso-s267` until its prep lands.
+- **DEC-369 (uncommitted until the prep's commit, set aside under `.tuning/coord/S267/aside/` with S355 and S356)**
+  makes the reading exact: h is the t half-width of the seven-anchor mean; the day's list; the gate first; the
+  32+0.32 pair is HEAD against `1680439`; a stopped gauntlet or drift point restarts from zero, the 32+0.32 run
+  resumes under DEC-362; R enters `specs.md` as a dated reading that is not the claim; no commit from the gauntlet's
+  launch to the last run's end.
+- **S267's prep is being adapted** in `../chesso-s267`: the pins (`head`, `cand_sha256`, `bench`) move to the
+  untracked `.tuning/coord/S267/pins.env`, because a tracked edit would trip S349's `-dirty` test, and the reader
+  follows the candidate's new name `chesso-<sha>`. Then: apply the prep diff with DEC-369, S355 and S356, gate,
+  commit; `cmake --build build -j12` at that HEAD; write `pins.env`; `adocs/data/S267_reading.sh check gauntlet`;
+  create `.tuning/coord/NO_COMPILE`; launch the gauntlet, then the drift point, then the 32+0.32 run.
+
 ## 2026-12-01 02:40: S124 is done; the audit bundle is committed; S349 and S267's prep land next, then the reading
 
 **Committed, none pushed:** `3c91ba6` (the two reviews, DEC-364 to DEC-368, S343 to S354, the new order) and the

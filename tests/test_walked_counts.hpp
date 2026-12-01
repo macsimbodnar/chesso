@@ -2,9 +2,9 @@
 // The evaluation's counts walked by hand from a FEN's placement -- mobility,
 // king safety, passed pawns, pawn structure, piece placement, since S123 the
 // passed pawn family, since S125 the pawn structure family, since S101 the
-// threat family, since S122 the king safety family and since S124 the endgame
-// family's cells and mop-up -- a second implementation the engine's own
-// counts are checked against. S276.
+// threat family, since S122 the king safety family, since S124 the endgame
+// family's cells and mop-up and since S102 the outposts and space -- a second
+// implementation the engine's own counts are checked against. S276.
 //
 // These walks are the feature half of tools/eval_model.hpp, the hand-written
 // mirror of evaluate() the tuner fitted from S028 to S262 and
@@ -1908,6 +1908,203 @@ inline bool endgame_family_features(const std::string& placement,
           14 - distance(row, file, own / 8, own % 8, false);
       out->mopup[side][MOPUP_CORNER] = corner;
     }
+  }
+
+  return true;
+}
+
+
+// S102's outposts and space, src/evaluation.hpp's definitions walked square
+// by square from the placement, sharing no code with the engine: no fill, no
+// shift and no mask. Whether an enemy pawn can ever attack a square is asked
+// of every enemy pawn on the two files beside it; whether an own pawn defends
+// it, of the two squares one rank behind it diagonally; a rear square, of the
+// file ahead of it. Reach is walked knight by knight, each of its eight jumps
+// asked whether it lands on an outpost square no own man holds -- the
+// per-knight form, where the engine computes the set-wise one, so the two
+// forms the research pass showed equal are held equal here on every position.
+// Per side, WHITE first, in outpost_feature_t's and space_feature_t's orders;
+// `space` is each side's count and its two products, as the engine's
+// outpost_space_t holds them.
+struct outpost_space_walk_t
+{
+  int outpost[2][OUTPOST_FEATURE_COUNT];
+  int space[2][SPACE_FEATURE_COUNT];
+};
+
+
+inline bool outpost_space_features(const std::string& placement,
+                                   outpost_space_walk_t* out)
+{
+  // kind_at[row][file]: the piece kind, 0 pawn to 5 king, -1 for empty;
+  // side_at: 0 White, 1 Black.
+  int kind_at[8][8];
+  int side_at[8][8];
+
+  int square = 0;
+  for (const char c : placement) {
+    if (c == '/') { continue; }
+
+    if (c >= '1' && c <= '8') {
+      for (int k = 0; k < c - '0'; ++k, ++square) {
+        if (square > 63) { return false; }
+        kind_at[square / 8][square % 8] = -1;
+        side_at[square / 8][square % 8] = -1;
+      }
+      continue;
+    }
+
+    bool black = false;
+    const int kind = piece_from_char(c, &black);
+    if (kind < 0 || square > 63) { return false; }
+
+    kind_at[square / 8][square % 8] = kind;
+    side_at[square / 8][square % 8] = black ? 1 : 0;
+    square++;
+  }
+
+  if (square != 64) { return false; }
+
+  *out = outpost_space_walk_t{};
+
+  const auto at = [&](int row, int file, int side, int kind) {
+    return row >= 0 && row < 8 && file >= 0 && file < 8 &&
+           kind_at[row][file] == kind && side_at[row][file] == side;
+  };
+
+  int open = 0;
+  for (int file = 0; file < 8; ++file) {
+    bool pawn = false;
+    for (int row = 0; row < 8; ++row) {
+      pawn = pawn || at(row, file, 0, 0) || at(row, file, 1, 0);
+    }
+    if (!pawn) { open++; }
+  }
+
+  for (int side = 0; side < 2; ++side) {
+    const int enemy = 1 - side;
+    // The row step toward this side's promotion: up the board for White,
+    // whose eighth rank is row 0.
+    const int forward = (side == 0) ? -1 : 1;
+    const auto own_rank = [&](int row) {
+      return (side == 0) ? 8 - row : row + 1;
+    };
+
+    // An enemy pawn on a file beside the square, on the far side of it from
+    // this side's point of view: it can advance to the rank in front of the
+    // square and attack it.
+    const auto attackable = [&](int row, int file) {
+      for (const int df : {-1, 1}) {
+        for (int r = 0; r < 8; ++r) {
+          if (!at(r, file + df, enemy, 0)) { continue; }
+          if ((side == 0) ? (r < row) : (r > row)) { return true; }
+        }
+      }
+      return false;
+    };
+    const auto defended = [&](int row, int file) {
+      return at(row - forward, file - 1, side, 0) ||
+             at(row - forward, file + 1, side, 0);
+    };
+    const auto enemy_attacks = [&](int row, int file) {
+      return at(row + forward, file - 1, enemy, 0) ||
+             at(row + forward, file + 1, enemy, 0);
+    };
+    const auto behind_own = [&](int row, int file) {
+      for (int r = row + forward; r >= 0 && r < 8; r += forward) {
+        if (at(r, file, side, 0)) { return true; }
+      }
+      return false;
+    };
+    const auto in_region = [&](int row, int file) {
+      const int rank = own_rank(row);
+      return (rank == 4 && (file == 3 || file == 4)) || rank >= 5;
+    };
+    const auto outpost = [&](int row, int file) {
+      return in_region(row, file) && !attackable(row, file) &&
+             defended(row, file);
+    };
+
+    // A square's colour from its row and file; the enemy can exchange a
+    // minor for a man there if it has any knight, or a bishop on that colour.
+    bool enemy_knight = false;
+    bool enemy_bishop_on[2] = {false, false};
+    for (int row = 0; row < 8; ++row) {
+      for (int file = 0; file < 8; ++file) {
+        if (at(row, file, enemy, 1)) { enemy_knight = true; }
+        if (at(row, file, enemy, 2)) {
+          enemy_bishop_on[(row + file) % 2] = true;
+        }
+      }
+    }
+
+    int* o = out->outpost[side];
+    int count = 0;
+    int pieces = 0;
+
+    for (int row = 0; row < 8; ++row) {
+      for (int file = 0; file < 8; ++file) {
+        const int rank = own_rank(row);
+        const bool knight = at(row, file, side, 1);
+        const bool bishop = at(row, file, side, 2);
+
+        if (side_at[row][file] == side && kind_at[row][file] >= 1 &&
+            kind_at[row][file] <= 4) {
+          pieces++;
+        }
+
+        if (in_region(row, file) && !attackable(row, file)) {
+          if (defended(row, file)) {
+            if (knight) {
+              o[OUTPOST_KNIGHT_RANK4 + ((rank == 4)   ? 0
+                                        : (rank == 5) ? 1
+                                        : (rank == 6) ? 2
+                                                      : 3)]++;
+              if (!enemy_knight && !enemy_bishop_on[(row + file) % 2]) {
+                o[OUTPOST_EXCHANGE]++;
+              }
+            }
+            if (bishop) { o[OUTPOST_BISHOP]++; }
+          } else if (knight) {
+            o[OUTPOST_HOLE]++;
+          }
+        }
+
+        if (knight && rank == 4 && file != 3 && file != 4 &&
+            !attackable(row, file) && defended(row, file)) {
+          o[OUTPOST_FLANK]++;
+        }
+
+        if (rank >= 2 && rank <= 4 && file >= 2 && file <= 5 &&
+            !at(row, file, side, 0) && !enemy_attacks(row, file)) {
+          count += behind_own(row, file) ? 2 : 1;
+        }
+      }
+    }
+
+    // Reach, knight by knight: a jump onto an outpost square no own man
+    // stands on, the knight counted once whatever else it reaches.
+    static constexpr int jumps[8][2] = {{1, 2},  {2, 1},  {-1, 2},  {-2, 1},
+                                        {1, -2}, {2, -1}, {-1, -2}, {-2, -1}};
+    for (int row = 0; row < 8; ++row) {
+      for (int file = 0; file < 8; ++file) {
+        if (!at(row, file, side, 1)) { continue; }
+
+        bool reaches = false;
+        for (const auto& jump : jumps) {
+          const int r = row + jump[0];
+          const int f = file + jump[1];
+          if (r < 0 || r > 7 || f < 0 || f > 7) { continue; }
+          if (side_at[r][f] == side) { continue; }
+          if (outpost(r, f)) { reaches = true; }
+        }
+        if (reaches) { o[OUTPOST_REACH]++; }
+      }
+    }
+
+    out->space[side][SPACE_AREA] = count;
+    out->space[side][SPACE_OPEN] = count * open;
+    out->space[side][SPACE_PIECES] = count * pieces;
   }
 
   return true;
