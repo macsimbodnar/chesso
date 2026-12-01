@@ -7,6 +7,34 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-01, by hand.
 
+## 2026-12-01 19:40: the fit ended and stopped twice for the coordinator; the audit is triaged
+
+**S126's fit ended 19:24, `S126-FIT-DONE`:** two margin rounds (275, then 325), a patience stop at best epoch 4000,
+validation 0.084846 to 0.081738 at the training K, 0 groups zeroed, the clamp binding on 0.163 % of rows at 325.
+Pieces: pawn 84 to 96, knight 371 to 366, bishop 352 to 335, rook 519 to 515, queen 983 to 1025. Candidate
+`.tuning/s126/fit/r2_m325/e20000/fit.hpp` (sha256 `418c9103...`). **Nothing is pasted. Two stops are open:**
+- **The guard stopped on its second condition** (`S126-GUARD-STOPPED`, `.tuning/s126/guard/reading.txt`): the gain on
+  HEAD's guard games is +0.002197 +/- 0.000127 (17.3 errors, condition 1 passes), on the fixed set at its own K
+  +0.002852 +/- 0.000133; they differ by 0.000655 against 0.000474 allowed. Beside it S122's side sample, fresh
+  games of the corpus's own engine, reads +0.002274 +/- 0.000123: the same as HEAD's games and not as the fixed
+  set. DEC-371 (1)'s recommended answer is regeneration by HEAD; the side sample says the gap is between the
+  fixed set and any fresh games, not between the two engines.
+- **The movement report shows cells walked far at flat gain** (DEC-371 (5)): 50 columns moved by 200 or more and
+  12 by 400 or more. `mobility_queen_mg[25..27]` 79 to 1502 and `_eg` -22 to -980; a king square of the
+  middlegame table 661 to -55; `ks_curve_mg[constant]` -96 to -670 with `[queen attackers]` 175 to 658;
+  `ks_curve_eg[queen attackers]` -512 to -703.
+- **Next:** a fresh agent reads both stops by measurement (what the thin cells cost on each held-out set, why the
+  fixed set reads higher than fresh games) and proposes the remedy; trial fits are an hour each and the
+  coordinator launches them. No paste and no SPRT until both stops are ruled.
+
+**The audit of the tools and methods is triaged** (`adocs/audit/2026-12-01_tools_methods.md`, twelve findings, four
+medium, eight low, no recorded verdict shown wrong): S361 (`fastchess.sh` knows what build it plays, F01 and F02),
+S362 (the gate is held by its own test, F03, F07, F08, F10, F11; ahead of S350 and S359), S363 (the harness
+resumes a stopped match itself, F04), S364 (the SPSA driver, F05 and F06; before S127), S365 (the tuner's
+numbers, F09), S366 (the release script, F12). Its four regression tests are in `tests/`, red and unregistered
+until their steps land. **S367** is the other half of the owner's request: a ranked, costed list of improvements
+to the methods, each checked against the rules, for the owner to choose from.
+
 ## 2026-12-01 18:30: the owner's correction: no network before the 3000 mark; the fit is running
 
 **The owner, about 18:22:** "Ciirection. we are not bulding network yet, only after the 3000 Elo". **DEC-378**: S029
