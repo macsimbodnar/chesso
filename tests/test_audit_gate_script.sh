@@ -1,14 +1,21 @@
 #!/usr/bin/env bash
 #
 # Regression test for adocs/audit/2026-12-01_tools_methods.md, findings F03,
-# F07 and F08. Written by the audit, NOT registered in tests/CMakeLists.txt:
-# cases 2 and 4 are red at bbe2cec and the audit fixes nothing. Run it by hand:
+# F07 and F08. Written by the audit, which left it out of tests/CMakeLists.txt:
+# cases 2 and 4 were red at bbe2cec and the audit fixes nothing. S362 fixed
+# both and registered it in the fast label; each case was seen red first, at
+# e6037c2 (cases 2 and 4), on that gate with its suite deleted (case 1), and
+# under adocs/data/S362_script_mutants.py's G27, an H0 log read as no verdict
+# (case 3, the precondition).
+# By hand:
 #
 #   bash tests/test_audit_gate_script.sh [path-to-gate.sh]
 #
 # The sandbox is tests/test_gate_script.sh's: a throwaway git repository, stubs
 # for cmake, ctest and clang-format.sh, and a build/src/chesso that prints a
-# canned signature. No engine is built and no suite runs.
+# canned signature. No engine is built and no suite runs. Since S362 the gate
+# reads both build directories' caches before the suite (F10), so the sandbox
+# carries the three lines of each it reads.
 #
 # F03. NO TEST HOLDS THE GATE TO RUNNING THE SUITE. tests/test_gate_script.sh
 # stubs cmake and ctest to exit 0 and never makes one fail, so it passes on a
@@ -69,12 +76,17 @@ STUB
   printf '#!/bin/sh\ncat > /dev/null\necho "bestmove e2e4"\necho "12345 nodes 999 nps"\n' \
     > "$tmp/repo/build/src/chesso"
   chmod +x "$tmp/repo/clang-format.sh" "$tmp/repo/build/src/chesso"
+  mkdir -p "$tmp/repo/build-tune"
+  printf 'CMAKE_BUILD_TYPE:STRING=Release\nCHESSO_TUNE:BOOL=OFF\nCMAKE_HOME_DIRECTORY:INTERNAL=%s\n' \
+    "$tmp/repo" > "$tmp/repo/build/CMakeCache.txt"
+  printf 'CMAKE_BUILD_TYPE:STRING=Release\nCHESSO_TUNE:BOOL=ON\nCMAKE_HOME_DIRECTORY:INTERNAL=%s\n' \
+    "$tmp/repo" > "$tmp/repo/build-tune/CMakeCache.txt"
   cp "$gate_script" "$tmp/repo/tools/gate.sh"
   chmod +x "$tmp/repo/tools/gate.sh"
   git -C "$tmp/repo" init -q
   git -C "$tmp/repo" config user.email audit@example.invalid
   git -C "$tmp/repo" config user.name audit
-  printf 'build\n' > "$tmp/repo/.gitignore"
+  printf 'build\nbuild-tune\n' > "$tmp/repo/.gitignore"
   printf 'notes\n' > "$tmp/repo/adocs/notes.md"
   git -C "$tmp/repo" add -A
   git -C "$tmp/repo" commit -q -m "audit sandbox, base"

@@ -516,11 +516,26 @@ set_tests_properties(test_rating_script PROPERTIES LABELS "fast" TIMEOUT 60)
 # throwaway git repository whose PATH holds stubs for cmake, ctest and
 # clang-format.sh. git is real, because the touched-paths and message reading
 # is the half of the logic a stub would hide. No suite runs and no game is
-# played, so it costs nothing and does not depend on the machine.
+# played, so it costs nothing and does not depend on the machine. Since S362
+# the stubs record every call and can each be turned red, so the test fails on
+# a gate that stops running the suite (2026-12-01_tools_methods-F03), and the
+# cases cover what the gate reads of the two caches (F10), a file that enters
+# by rename (F07) and every number of DEC-220's block (F08).
 add_test(NAME test_gate_script
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh)
 set_tests_properties(test_gate_script PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S362: 2026-12-01_tools_methods wrote this file and observed cases 2 and 4 red
+# at bbe2cec -- a file renamed and grown past 20 MB passed --message (F07), and
+# a block with its estimate's sign and its verdict turned over passed (F08) --
+# with case 1, the suite red in build-tune, red on a gate with the suite
+# deleted (F03), and left it out of this file for the fix to register. Same
+# sandbox as test_gate_script, so nothing is built and no suite runs.
+add_test(NAME test_audit_gate_script
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_audit_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh)
+set_tests_properties(test_audit_gate_script PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S197: the second tier of the gate. gate_extra.sh is detached and watched
 # (WATCHERS rule, DEC-061), so a run that ends without exactly one

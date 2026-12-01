@@ -1,0 +1,55 @@
+# S362, 2026-12-01: adocs/data/S362_script_mutants.py's 35 cuts to tools/gate.sh,
+# each run against tests/test_gate_script.sh and tests/test_audit_gate_script.sh
+# at the tree that completed S362, after its fast check. A mutant is killed when
+# either test prints a FAIL line; the columns are the case numbers that did.
+# Produced by
+#
+#   python3 adocs/data/S362_script_mutants.py <outdir>
+#   for m in <outdir>/*.sh; do
+#     bash tests/test_gate_script.sh "$m"          # FAIL: <case>...
+#     bash tests/test_audit_gate_script.sh "$m"    # FAIL: case <n>...
+#   done
+#
+# G01 is the audit's cut (2026-12-01_tools_methods-F03, `sed '158,163d'` of the
+# gate before S362): the TESTS rule's whole command deleted. Before S362 the
+# test printed `ok` over it. G28 to G30 are the three of nine mutants the fast
+# check planted that survived G01 to G27's tests; G31 to G35 cut what the step
+# added after the fast check. Run under a tuner fit's load; nothing here is
+# timed.
+G01_no_suite                 killed    test_gate_script: 25 26 27 28              test_audit_gate_script: 1
+G02_suite_unchecked          killed    test_gate_script: 26 27                    test_audit_gate_script: 1
+G03_no_tune_build            killed    test_gate_script: 25 26 28                 test_audit_gate_script: -
+G04_no_tune_suite            killed    test_gate_script: 25 26 27 28              test_audit_gate_script: 1
+G05_no_build_suite           killed    test_gate_script: 25 26 27 28              test_audit_gate_script: -
+G06_no_format                killed    test_gate_script: 25 26 28                 test_audit_gate_script: -
+G07_build_no_tests_pass      killed    test_gate_script: 25 26 27 28              test_audit_gate_script: -
+G08_tune_no_tests_pass       killed    test_gate_script: 25 26 27 28              test_audit_gate_script: -
+G09_no_cache_check           killed    test_gate_script: 28                       test_audit_gate_script: -
+G10_build_type_unchecked     killed    test_gate_script: 28                       test_audit_gate_script: -
+G11_tune_unchecked           killed    test_gate_script: 28                       test_audit_gate_script: -
+G12_renames_in_message_mode  killed    test_gate_script: 29                       test_audit_gate_script: 2
+G13_first_result_block       killed    test_gate_script: 11 21 22 23 30 31 32 33 34 35  test_audit_gate_script: -
+G14_no_elo                   killed    test_gate_script: 31                       test_audit_gate_script: -
+G15_no_elo_error             killed    test_gate_script: 31                       test_audit_gate_script: -
+G16_no_nelo                  killed    test_gate_script: 31                       test_audit_gate_script: -
+G17_no_nelo_error            killed    test_gate_script: 31                       test_audit_gate_script: -
+G18_no_llr                   killed    test_gate_script: 31                       test_audit_gate_script: -
+G19_no_llr_lower             killed    test_gate_script: 31                       test_audit_gate_script: -
+G20_no_llr_upper             killed    test_gate_script: 31                       test_audit_gate_script: -
+G21_no_verdict               killed    test_gate_script: 31 33 34                 test_audit_gate_script: -
+G22_no_n                     killed    test_gate_script: 31                       test_audit_gate_script: -
+G23_no_w                     killed    test_gate_script: 31                       test_audit_gate_script: -
+G24_no_l                     killed    test_gate_script: 31                       test_audit_gate_script: -
+G25_no_d                     killed    test_gate_script: 31                       test_audit_gate_script: -
+G26_no_pentanomial           killed    test_gate_script: 31                       test_audit_gate_script: -
+G27_verdict_h1_only          killed    test_gate_script: -                        test_audit_gate_script: 3
+G28_shas_anywhere_in_log     killed    test_gate_script: 35                       test_audit_gate_script: -
+G29_verdict_anywhere_in_log  killed    test_gate_script: 34                       test_audit_gate_script: -
+G30_unreadable_tune_is_on    killed    test_gate_script: 28                       test_audit_gate_script: -
+G31_no_elo0                  killed    test_gate_script: 31                       test_audit_gate_script: -
+G32_no_elo1                  killed    test_gate_script: 31                       test_audit_gate_script: -
+G33_gitlink_sized            killed    test_gate_script: 36                       test_audit_gate_script: -
+G34_type_change_dropped      killed    test_gate_script: 37                       test_audit_gate_script: -
+G35_any_source_directory     killed    test_gate_script: 28                       test_audit_gate_script: -
+# 35 of 35 killed
+# unmutated tools/gate.sh: test_gate_script ok, test_audit_gate_script ok

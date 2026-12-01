@@ -201,7 +201,7 @@ same lines in `rating.sh`. No command-line change.
 
 ### 2026-12-01_tools_methods-F03 — medium — `tests/test_gate_script.sh` passes on a `tools/gate.sh` with the TESTS rule's whole command deleted
 
-Status: planned -- S362
+Status: closed -- S362, 2026-12-01; no audit has re-run it since. Previously: planned -- S362
 
 **Evidence.** `tools/gate.sh:4` gives the gate's first job: "Runs the TESTS
 rule's suite in both builds". `:158-163` is that command, ending
@@ -357,7 +357,7 @@ covered; the tool is not.
 
 ### 2026-12-01_tools_methods-F07 — low — the gate's 20 MB rule misses a file that enters by rename in `--message` mode, and catches it by ref
 
-Status: planned -- S362
+Status: closed -- S362, 2026-12-01; no audit has re-run it since. Previously: planned -- S362
 
 **Evidence.** `tools/gate.sh:143`:
 `git diff --cached --raw --no-abbrev --diff-filter=AM`. `git diff` detects
@@ -392,7 +392,7 @@ modes read one thing.
 
 ### 2026-12-01_tools_methods-F08 — low — DEC-220's block is held to its log by two shas; estimate, LLR, verdict and counts are unchecked
 
-Status: planned -- S362
+Status: closed -- S362, 2026-12-01; no audit has re-run it since. Previously: planned -- S362
 
 **Evidence.** `tools/gate.sh:237-257` checks the six lines' shape and that the
 `cand` and `ref` tokens are those of a `Results of` line in the named log. The
@@ -468,7 +468,7 @@ outside [0, 1). Correct the header's usage line.
 
 ### 2026-12-01_tools_methods-F10 — low — `tools/gate.sh` never asks what `build/` and `build-tune/` are, and its `ctest` calls exit 0 on no tests
 
-Status: planned -- S362
+Status: closed -- S362, 2026-12-01; no audit has re-run it since. Previously: planned -- S362
 
 **Evidence (from the text, and one `ctest` call).** `grep -c CMakeCache
 tools/gate.sh` is 0. `:158-161` builds and tests two directories by name. The
@@ -499,7 +499,7 @@ AGENTS.md, so the flag is a wording change there, the coordinator's.
 
 ### 2026-12-01_tools_methods-F11 — low — `gate_extra.sh`'s Debug stage states a reason for its six binaries that the tree no longer bears out
 
-Status: planned -- S362
+Status: closed -- S362, 2026-12-01; no audit has re-run it since. Previously: planned -- S362
 
 **Evidence (grep; nothing run).** `tools/gate_extra.sh:211-215`: "The six
 binaries are the ones that drive make_move and unmake_move; the tuner, script,

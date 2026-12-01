@@ -29,7 +29,7 @@ Updated: 2026-12-01, by hand.
   landed and go after blob checks.
 - **Trials, for the record:** `.tuning/s126/trial_lambda_half/` (done, feasible, gain on the fixed set +0.001756);
   `.tuning/s126/trial_lambda_quarter/` was stopped by the coordinator at epoch 6100 and is read nowhere.
-- **S362** (the gate held by its own test) is ready in `../chesso-s362`, fast-checked, and lands next. Two questions
+- **S362 is in** (the gate held by its own test; 35 planted cuts killed; the block checked field by field). Two questions
   from it wait on the owner: `--no-tests=error` in `AGENTS.md`'s quoted TESTS command, and whether the weekly Debug
   list (DEC-167 (2)) gains the nine cheap move-making tests.
 

@@ -1,17 +1,24 @@
 #!/usr/bin/env bash
 #
-# Smoke test for tools/gate.sh, the commit gate. S189, DEC-140; S233, DEC-220.
+# Smoke test for tools/gate.sh, the commit gate. S189, DEC-140; S233, DEC-220;
+# S362.
 #
-# The gate has two jobs. The first is to compare one number the binary prints
-# with one number the commit message claims, and to be right about when the
-# number is owed. The second, from S233, is to hold a verdict-closing commit's
-# result block to DEC-220's shape and to the log it names. That is seventeen
-# cases, with S241's three on file size and S256's four on a working-tree
-# candidate after them, and none of them needs a real engine or a real suite:
-# the sandbox is a throwaway git repository whose PATH holds stubs for cmake,
-# ctest and clang-format.sh that exit 0, and a `build/src/chesso` that prints
-# a canned signature line. So this test measures the gate's logic and nothing
-# about the machine it runs on.
+# The gate has three jobs. The first is to run the TESTS rule's suite in both
+# build directories and stop on any red in it. The second is to compare one
+# number the binary prints with one number the commit message claims, and to
+# be right about when the number is owed. The third, from S233, is to hold a
+# verdict-closing commit's result block to DEC-220's shape and to the log it
+# names. None of the cases needs a real engine or a real suite: the sandbox is
+# a throwaway git repository whose PATH holds stubs for cmake, ctest and
+# clang-format.sh that record every call and exit 0 unless a case turns one
+# red, two CMakeCache.txt files holding the lines the gate reads, and a
+# `build/src/chesso` that prints a canned signature line. So this test
+# measures the gate's logic and nothing about the machine it runs on.
+#
+# Until S362 every stub was a bare `exit 0` and none recorded anything, so the
+# test passed on a gate.sh with the TESTS rule's whole command deleted
+# (2026-12-01_tools_methods-F03). Cases 25 to 28 are the guard; the cut is
+# G01 in adocs/data/S362_script_mutants.py.
 #
 #   1. `Bench: <n>` matching the binary, src/ touched      -> GATE-DONE, exit 0
 #   2. `Bench: <n>` not matching                           -> GATE-FAILED, both
@@ -31,8 +38,8 @@
 # DEC-220's result block, S233. An `SPRT |` line in the message is the trigger
 # and the log it names is the evidence:
 #
-#  11. a whole block over a tracked log whose `Results of` line carries the
-#      same two shas                                        -> GATE-DONE
+#  11. a whole block over a tracked log whose last result carries the same
+#      two shas and, since S362, every number the block states -> GATE-DONE
 #  12. one of the six lines missing                         -> GATE-FAILED
 #                                                              naming that line
 #  13. one of the six malformed                             -> GATE-FAILED
@@ -65,6 +72,59 @@
 #  23. the diff staged, in --message mode                   -> GATE-DONE
 #  24. a log naming `cand-1a2b3c44<hex>`: the `+` is a literal, not a regex
 #      quantifier                                           -> GATE-FAILED
+#
+# The suite itself and what it builds, S362 (F03, F10):
+#
+#  25. a green commit: calls.log holds both directories built, both tested
+#      under `-L fast` with `--no-tests=error`, the format check, then the
+#      bench, in that order and nothing else              -> GATE-DONE
+#  26. `cmake --build` red in build, `ctest` red in build, the same two in
+#      build-tune, `clang-format.sh` red, each in turn   -> GATE-FAILED for the
+#                                                             suite, last line,
+#                                                             no bench read
+#  27. a fast label that selects nothing, in each directory -> GATE-FAILED,
+#      over a ctest stub shown to exit 0 without the flag     no bench read
+#  28. `build` Debug, RelWithDebInfo or tune; `build-tune` not tune, Debug,
+#      unconfigured, or with an empty or IGNORE CHESSO_TUNE; a cache configured
+#      from another checkout or from a path that is gone -> GATE-FAILED naming
+#                                                             the directory,
+#                                                             nothing called;
+#      `build-tune` with CHESSO_TUNE=1, and a cache configured from this
+#      checkout through a symlink                         -> GATE-DONE
+#
+# A file that enters by rename, S362 (F07):
+#
+#  29. a tracked file under the line, renamed and grown past it, shown to be
+#      a rename to a plain `git diff --cached`: staged in --message mode, then
+#      committed and read by ref                          -> GATE-FAILED each,
+#                                                             naming file and
+#                                                             size, no suite
+#
+# Every number of DEC-220's block against its log's last result, S362 (F08):
+#
+#  30. the whole block over a log with a progress block and a final one
+#                                                          -> GATE-DONE
+#  31. the `{e0, e1}` pair's two ends, the Elo, its error, the nElo, its
+#      error, the LLR, its two bounds, the verdict (twice), N, W, L, D and the
+#      pentanomial, each turned alone
+#                                                          -> GATE-FAILED naming
+#                                                             the field
+#  32. the progress block's numbers                        -> GATE-FAILED; the
+#      final block's spelt `+5.75`, `4.370`                -> GATE-DONE
+#  33. a log with no `completed -` line: `none`            -> GATE-DONE; `H1`
+#                                                          -> GATE-FAILED
+#  34. its only `completed -` line above the last `Results of` line: `none`
+#                                                          -> GATE-DONE; `H1`
+#                                                          -> GATE-FAILED
+#  35. a progress block naming other shas: the final shas  -> GATE-DONE; the
+#      progress block's                                    -> GATE-FAILED
+#
+# Entries the size loop must read right, S362's fast check:
+#
+#  36. a submodule pointer, mode 160000, staged and then committed
+#                                                          -> GATE-DONE each
+#  37. a symlink replaced by a 21 MB file, a type change, staged and then
+#      committed                                           -> GATE-FAILED each
 #
 # Usage: test_gate_script.sh <gate.sh>
 
@@ -102,26 +162,80 @@ done
 cp "$gate_script" "$tmp/repo/tools/gate.sh"
 chmod +x "$tmp/repo/tools/gate.sh"
 
-# The suite the gate runs, stubbed green. A red one is not a case here: the
-# gate reports it as itself and the branch is one `|| fail`.
-for stub in cmake ctest; do
-  printf '#!/bin/sh\nexit 0\n' > "$tmp/stub/$stub"
-  chmod +x "$tmp/stub/$stub"
-done
-printf '#!/bin/sh\nexit 0\n' > "$tmp/repo/clang-format.sh"
-chmod +x "$tmp/repo/clang-format.sh"
+# The suite the gate runs, stubbed: green by default, and every call recorded
+# in calls.log with its arguments, so a case can ask what the gate ran and in
+# what order (S362, 2026-12-01_tools_methods-F03 -- until then every stub was
+# a bare `exit 0`, and the test passed on a gate.sh with the whole TESTS
+# command deleted). A file under $tmp/red turns one call red:
+#
+#   cmake_build, cmake_build-tune   `cmake --build <dir>` exits 2
+#   ctest_build, ctest_build-tune   `ctest --test-dir <dir>` exits 8
+#   empty_build, empty_build-tune   that ctest selects no test: it prints what
+#                                   ctest prints and exits 0, or 8 under
+#                                   `--no-tests=error`, as ctest does
+#   clang_format                    `clang-format.sh` exits 1
+calls="$tmp/calls.log"
+mkdir -p "$tmp/red"
+cat > "$tmp/stub/cmake" << STUB
+#!/bin/sh
+echo "cmake \$*" >> "$calls"
+case "\$* " in
+  *"--build build "*) [ -e "$tmp/red/cmake_build" ] && exit 2 ;;
+  *"--build build-tune "*) [ -e "$tmp/red/cmake_build-tune" ] && exit 2 ;;
+esac
+exit 0
+STUB
+cat > "$tmp/stub/ctest" << STUB
+#!/bin/sh
+echo "ctest \$*" >> "$calls"
+case "\$* " in
+  *"--test-dir build "*) dir=build ;;
+  *"--test-dir build-tune "*) dir=build-tune ;;
+  *) dir=none ;;
+esac
+[ -e "$tmp/red/ctest_\$dir" ] && exit 8
+if [ -e "$tmp/red/empty_\$dir" ]; then
+  echo "No tests were found!!!"
+  case "\$* " in *" --no-tests=error "*) exit 8 ;; esac
+fi
+exit 0
+STUB
+cat > "$tmp/repo/clang-format.sh" << STUB
+#!/bin/sh
+echo "clang-format.sh \$*" >> "$calls"
+[ -e "$tmp/red/clang_format" ] && exit 1
+exit 0
+STUB
+chmod +x "$tmp/stub/cmake" "$tmp/stub/ctest" "$tmp/repo/clang-format.sh"
+
+# The two caches the gate reads before the suite (S362, F10): `build` Release
+# with CHESSO_TUNE off, `build-tune` Release with it on, each configured from
+# the repository it sits in. Only the lines the gate reads; a case that bends
+# one rewrites it and puts it back. `-` writes an empty CHESSO_TUNE.
+set_cache()
+{
+  # set_cache <repo> <dir> <build type> <CHESSO_TUNE value> [source directory]
+  local tune="$4"
+  [[ "$tune" == "-" ]] && tune=""
+  mkdir -p "$1/$2"
+  printf '# This is the CMakeCache file.\nCMAKE_BUILD_TYPE:STRING=%s\nCHESSO_TUNE:BOOL=%s\nCMAKE_HOME_DIRECTORY:INTERNAL=%s\n' \
+    "$3" "$tune" "${5:-$1}" > "$1/$2/CMakeCache.txt"
+}
+set_cache "$tmp/repo" build Release OFF
+set_cache "$tmp/repo" build-tune Release ON
 
 # The binary. `bench` is reached over stdin, so the stub reads its input away
 # and prints the eight bestmove lines and the signature, which is the shape
-# `bench_of` parses.
+# `bench_of` parses. It records its call too: a `chesso bench` line in
+# calls.log is the signature being read.
 set_bench()
 {
   if [[ "$1" == "none" ]]; then
-    printf '#!/bin/sh\ncat > /dev/null\necho "bestmove e2e4"\n' \
-      > "$tmp/repo/build/src/chesso"
+    printf '#!/bin/sh\ncat > /dev/null\necho "chesso bench" >> "%s"\necho "bestmove e2e4"\n' \
+      "$calls" > "$tmp/repo/build/src/chesso"
   else
-    printf '#!/bin/sh\ncat > /dev/null\necho "bestmove e2e4"\necho "%s nodes 999 nps"\n' \
-      "$1" > "$tmp/repo/build/src/chesso"
+    printf '#!/bin/sh\ncat > /dev/null\necho "chesso bench" >> "%s"\necho "bestmove e2e4"\necho "%s nodes 999 nps"\n' \
+      "$calls" "$1" > "$tmp/repo/build/src/chesso"
   fi
   chmod +x "$tmp/repo/build/src/chesso"
 }
@@ -147,8 +261,17 @@ commit()
 
 run_gate()
 {
+  run_gate_in "$tmp/repo" "$@"
+}
+
+run_gate_in()
+{
+  # run_gate_in <repo> [gate arguments ...]
+  local repo="$1"
+  shift
+  : > "$calls"
   (
-    cd "$tmp/repo" || exit 127
+    cd "$repo" || exit 127
     export PATH="$tmp/stub"
     ./tools/gate.sh "$@"
   ) > "$tmp/out.txt" 2>&1
@@ -319,6 +442,8 @@ cp "$gate_script" "$tmp/repo2/tools/gate.sh"
 chmod +x "$tmp/repo2/tools/gate.sh"
 cp "$tmp/repo/clang-format.sh" "$tmp/repo2/clang-format.sh"
 cp "$tmp/repo/build/src/chesso" "$tmp/repo2/build/src/chesso"
+set_cache "$tmp/repo2" build Release OFF
+set_cache "$tmp/repo2" build-tune Release ON
 
 git -C "$tmp/repo2" init -q
 git -C "$tmp/repo2" config user.email smoke@example.invalid
@@ -353,17 +478,56 @@ fi
 
 # --- DEC-220's result block, cases 11 to 17 (S233) -------------------------
 #
-# The evidence a block is checked against: a fastchess log, tracked, carrying
-# the `Results of cand-<sha> vs ref-<sha>` line the two shas have to match.
-# Four lines of it are enough -- the gate reads that one line and nothing else.
+# The evidence a block is checked against: a fastchess log, tracked, whose
+# last result block carries the `Results of cand-<sha> vs ref-<sha>` line the
+# two shas have to match and every number the block states (S362, F08). The
+# shape is fastchess's own: a progress block mid-run, whose numbers are not the
+# run's and must not be read as them, then the final block, the `completed -`
+# line that names the verdict, and the match's end.
 mkdir -p "$tmp/repo/adocs/data"
-cat > "$tmp/repo/adocs/data/S999_sprt.log" <<'LOG'
+write_log()
+{
+  # write_log <path> <cand token> [shape]. The shapes bend the log above its
+  # last result, which the gate must not read (S362's fast check):
+  #   nocompleted     no `completed -` line at all
+  #   earlycompleted  one, but above the last `Results of` line, none below
+  #   othershas       the progress block names other shas than the final one
+  local shape="${3:-}" early="$2" early_ref=5d6e7f8
+  if [[ "$shape" == "othershas" ]]; then
+    early=0f0f0f0
+    early_ref=e0e0e0e
+  fi
+  {
+    cat << LOG
+Started game 1 of 30000 (cand-$early vs ref-$early_ref)
 --------------------------------------------------
-Results of cand-1a2b3c4 vs ref-5d6e7f8 (8+0.08, 1t, 16MB, noob_3moves.epd):
+Results of cand-$early vs ref-$early_ref (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 3.10 +/- 6.20, nElo: 4.02 +/- 8.03
+LOS: 83.65 %, DrawRatio: 34.69 %, PairsRatio: 1.06
+Games: 7000, Wins: 2180, Losses: 2118, Draws: 2702, Points: 3531.0 (50.44 %)
+Ptnml(0-2): [300, 820, 1214, 830, 336], WL/DD Ratio: 0.81
+LLR: 1.20 (40.8%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+LOG
+    [[ "$shape" != "earlycompleted" ]] || echo "SPRT ([0.00, 5.00]) completed - H1 was accepted"
+    cat << LOG
+Finished game 14510 (ref-5d6e7f8 vs cand-$2): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of cand-$2 vs ref-5d6e7f8 (8+0.08, 1t, 16MB, noob_3moves.epd):
 Elo: 5.75 +/- 4.37, nElo: 7.44 +/- 5.65
+LOS: 99.50 %, DrawRatio: 34.76 %, PairsRatio: 1.07
+Games: 14510, Wins: 4559, Losses: 4319, Draws: 5632, Points: 7375.0 (50.83 %)
+Ptnml(0-2): [603, 1695, 2522, 1729, 706], WL/DD Ratio: 0.82
 LLR: 2.97 (100.9%) (-2.94, 2.94) [0.00, 5.00]
 --------------------------------------------------
 LOG
+    [[ "$shape" == "nocompleted" || "$shape" == "earlycompleted" ]] \
+      || echo "SPRT ([0.00, 5.00]) completed - H1 was accepted"
+    echo "Finished match"
+    echo "Total Time: 06:49:00 (hours:minutes:seconds)"
+  } > "$1"
+}
+write_log "$tmp/repo/adocs/data/S999_sprt.log" 1a2b3c4
 git -C "$tmp/repo" add adocs/data/S999_sprt.log
 git -C "$tmp/repo" commit -q -m "the run log a block points at"
 
@@ -570,12 +734,7 @@ printf 'diff --git a/src/x.cpp b/src/x.cpp\n--- a/src/x.cpp\n+++ b/src/x.cpp\n' 
   > "$tmp/repo/adocs/data/S997_candidate.diff"
 wt_blob="$(git -C "$tmp/repo" hash-object --no-filters adocs/data/S997_candidate.diff)"
 wt_hex="${wt_blob:0:12}"
-cat > "$tmp/repo/adocs/data/S997_sprt.log" <<LOG
---------------------------------------------------
-Results of cand-1a2b3c4+$wt_hex vs ref-5d6e7f8 (8+0.08, 1t, 16MB, noob_3moves.epd):
-Elo: 5.75 +/- 4.37, nElo: 7.44 +/- 5.65
---------------------------------------------------
-LOG
+write_log "$tmp/repo/adocs/data/S997_sprt.log" "1a2b3c4+$wt_hex"
 git -C "$tmp/repo" add adocs/data/S997_sprt.log adocs/data/S997_candidate.diff
 git -C "$tmp/repo" commit -q -m "a working-tree run's log and its diff"
 line_SPRT="SPRT | cand 1a2b3c4+$wt_hex vs ref 5d6e7f8, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo"
@@ -630,6 +789,410 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]]; then
 fi
 line_SPRT="SPRT | cand 1a2b3c4 vs ref 5d6e7f8, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo"
 line_Log="Log | adocs/data/S999_sprt.log"
+
+# --- The suite itself, cases 25 to 28 (S362, F03) ---------------------------
+#
+# What the gate called, one token per line of calls.log: `build:<dir>` for
+# `cmake --build <dir>`, `test:<dir>` for `ctest --test-dir <dir>` -- with
+# `,no-label` when it lacks `-L fast` and `,no-tests-pass` when it lacks
+# `--no-tests=error` -- `format` for `clang-format.sh --check`, `bench` for the
+# signature being read, and the raw line for anything else.
+called()
+{
+  local line dir out=""
+  while IFS= read -r line; do
+    case "$line " in
+      "cmake --build build "*) out="$out build:build" ;;
+      "cmake --build build-tune "*) out="$out build:build-tune" ;;
+      "ctest "*)
+        dir="?"
+        case "$line " in
+          *" --test-dir build "*) dir=build ;;
+          *" --test-dir build-tune "*) dir=build-tune ;;
+        esac
+        case "$line " in *" -L fast "*) ;; *) dir="$dir,no-label" ;; esac
+        case "$line " in *" --no-tests=error "*) ;; *) dir="$dir,no-tests-pass" ;; esac
+        out="$out test:$dir"
+        ;;
+      "clang-format.sh --check "*) out="$out format" ;;
+      "chesso bench "*) out="$out bench" ;;
+      *) out="$out [$line]" ;;
+    esac
+  done < "$calls"
+  echo "${out# }"
+}
+whole_chain="build:build test:build build:build-tune test:build-tune format bench"
+
+# 25. The TESTS rule's chain, whole and in order, then the signature: both
+#     directories built, both tested under the fast label with
+#     `--no-tests=error`, the format check, and only then the binary's bench.
+#     This is also the precondition of every red case after it: the same
+#     commit, with every stub green, goes green.
+commit "a functional change the suite cases start from
+
+Bench: 12345
+Co-Authored-By: nobody <nobody@example.invalid>" src/h.cpp
+status="$(run_gate)"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "25: the green commit the suite cases start from exited $status"; show
+fi
+if [[ "$(called)" != "$whole_chain" ]]; then
+  fail "25: the gate called [$(called)], not [$whole_chain]"; show
+fi
+
+# 26. Each command of the chain red in turn. The gate stops on it, ends with
+#     its one marker for the suite, and never reads the signature. Without
+#     the `|| fail` a red `&&` list does not stop the script under `set -e`,
+#     and with the command deleted the gate goes green; both are red here
+#     (G01 and G02 in adocs/data/S362_script_mutants.py).
+for red in cmake_build ctest_build cmake_build-tune ctest_build-tune clang_format; do
+  : > "$tmp/red/$red"
+  status="$(run_gate)"
+  rm -f "$tmp/red/$red"
+  case "$red" in
+    cmake_*) token="build:${red#cmake_}" ;;
+    ctest_*) token="test:${red#ctest_}" ;;
+    *) token="format" ;;
+  esac
+  if [[ "$status" -eq 0 ]]; then
+    fail "26/$red: a red $token exited 0"; show
+  fi
+  if [[ "$(failed_markers)" -ne 1 || "$(done_markers)" -ne 0 ]] \
+     || ! tail -n 1 "$tmp/out.txt" | grep -q '^GATE-FAILED: TESTS rule command failed'; then
+    fail "26/$red: expected one GATE-FAILED for the suite as the last line"; show
+  fi
+  case " $(called) " in
+    *" $token "*) ;;
+    *) fail "26/$red: the gate never called $token, so its red did not stop it: [$(called)]" ;;
+  esac
+  case " $(called) " in
+    *" bench "*) fail "26/$red: the signature was read after a red $token: [$(called)]" ;;
+  esac
+done
+
+# 27. A fast label that selects nothing, in each directory in turn. ctest
+#     prints "No tests were found!!!" and exits 0 unless told otherwise, so the
+#     precondition is that the stub does exactly that without the flag, and
+#     the gate is red only because it passes `--no-tests=error` (F10).
+for dir in build build-tune; do
+  : > "$tmp/red/empty_$dir"
+  if ! PATH="$tmp/stub" ctest --test-dir "$dir" -L fast > /dev/null; then
+    fail "27/$dir precondition: an empty label without --no-tests=error is already red"
+  fi
+  status="$(run_gate)"
+  rm -f "$tmp/red/empty_$dir"
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]]; then
+    fail "27/$dir: a fast label that selects nothing went green, exit $status"; show
+  fi
+  case " $(called) " in
+    *" bench "*) fail "27/$dir: the signature was read over an empty label: [$(called)]" ;;
+  esac
+done
+
+# 28. What the two directories are, read before the suite (F10): `build`
+#     Release with CHESSO_TUNE off, `build-tune` Release with it on, both
+#     configured from this repository. Each bent cache is refused by directory
+#     with nothing called, and put back; case 25 is the precondition. The rows
+#     are `<dir> <build type> <CHESSO_TUNE> <source> <expected>`, `-` for an
+#     empty CHESSO_TUNE (S362's fast check: an unreadable value read as on
+#     passed), and <source> one of: here, this repository's own path; link, the
+#     same reached through a symlink, which is this checkout and goes green;
+#     other, another checkout's (repo2's), whose tree the suite would build and
+#     bench instead of this one; gone, a path that no longer exists. CMake reads
+#     `1` as on, so that row is the tune build it is and goes green.
+ln -s "$tmp/repo" "$tmp/repo_link"
+for row in "build Debug OFF here red" "build RelWithDebInfo OFF here red" \
+           "build Release ON here red" "build-tune Release OFF here red" \
+           "build-tune Debug ON here red" "build-tune missing - here red" \
+           "build-tune Release - here red" "build-tune Release IGNORE here red" \
+           "build Release OFF other red" "build-tune Release ON gone red" \
+           "build-tune Release 1 here green" "build Release OFF link green"; do
+  read -r dir type tune source expected <<< "$row"
+  case "$source" in
+    here) home="$tmp/repo" ;;
+    link) home="$tmp/repo_link" ;;
+    other) home="$tmp/repo2" ;;
+    gone) home="$tmp/no_such_checkout" ;;
+  esac
+  if [[ "$type" == "missing" ]]; then
+    rm -f "$tmp/repo/$dir/CMakeCache.txt"
+  else
+    set_cache "$tmp/repo" "$dir" "$type" "$tune" "$home"
+  fi
+  status="$(run_gate)"
+  set_cache "$tmp/repo" build Release OFF
+  set_cache "$tmp/repo" build-tune Release ON
+  if [[ "$expected" == "green" ]]; then
+    if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+      fail "28/$row: a cache that is this checkout's $dir/ did not go green through the whole chain, exit $status: [$(called)]"; show
+    fi
+    continue
+  fi
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]]; then
+    fail "28/$row: a $dir/ cache reading [$type $tune $source] was not refused, exit $status"; show
+  fi
+  if ! grep -q "GATE-FAILED: $dir/ " "$tmp/out.txt"; then
+    fail "28/$row: the marker does not name $dir/"; show
+  fi
+  if [[ "$type" != "missing" && "$type" != "Release" ]] && ! grep -q "$type" "$tmp/out.txt"; then
+    fail "28/$row: the marker does not name the build type $type"; show
+  fi
+  if [[ "$source" != "here" ]] && ! grep -qF "$home" "$tmp/out.txt"; then
+    fail "28/$row: the marker does not name the source directory $home"; show
+  fi
+  if [[ -n "$(called)" ]]; then
+    fail "28/$row: the gate called [$(called)] before refusing the cache"; show
+  fi
+done
+rm -f "$tmp/repo_link"
+
+# --- A file that enters by rename, case 29 (S362, F07) ---------------------
+#
+# 29. A tracked file under the line, renamed and grown past it. Its own
+#     repository, because the file is 21 MB. Until S362 message mode read the
+#     staged tree with rename detection on, saw an R and its filter dropped it,
+#     while the same commit read by ref was an A and refused: both must
+#     refuse. The precondition is that a plain `git diff --cached`, which the
+#     gate read, does see a rename here.
+mkdir -p "$tmp/repo3/tools" "$tmp/repo3/build/src" "$tmp/repo3/adocs/data"
+cp "$gate_script" "$tmp/repo3/tools/gate.sh"
+chmod +x "$tmp/repo3/tools/gate.sh"
+cp "$tmp/repo/clang-format.sh" "$tmp/repo3/clang-format.sh"
+cp "$tmp/repo/build/src/chesso" "$tmp/repo3/build/src/chesso"
+set_cache "$tmp/repo3" build Release OFF
+set_cache "$tmp/repo3" build-tune Release ON
+git -C "$tmp/repo3" init -q
+git -C "$tmp/repo3" config user.email smoke@example.invalid
+git -C "$tmp/repo3" config user.name smoke
+head -c 15000000 /dev/zero | tr '\0' 'x' > "$tmp/repo3/adocs/data/report.txt"
+git -C "$tmp/repo3" add adocs/data/report.txt
+git -C "$tmp/repo3" commit -q -m "a report under the line"
+git -C "$tmp/repo3" mv adocs/data/report.txt adocs/data/report_v2.txt
+head -c 6500000 /dev/zero | tr '\0' 'x' >> "$tmp/repo3/adocs/data/report_v2.txt"
+git -C "$tmp/repo3" add adocs/data/report_v2.txt
+printf 'Rename and extend the report\n' > "$tmp/message.txt"
+renamed="$(git -C "$tmp/repo3" -c diff.renames=true diff --cached --raw)"
+if [[ "$renamed" != *$'\tadocs/data/report.txt\tadocs/data/report_v2.txt'* ]] \
+   || (($(wc -c < "$tmp/repo3/adocs/data/report_v2.txt") <= 20 * 1024 * 1024)); then
+  fail "29 precondition: the fixture is not a rename past the line: [$renamed]"
+fi
+status="$(run_gate_in "$tmp/repo3" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q 'adocs/data/report_v2.txt.* 21500000 bytes' "$tmp/out.txt"; then
+  fail "29: a file grown past the line under a new name passed --message, exit $status"; show
+fi
+if [[ -n "$(called)" ]]; then
+  fail "29: the suite ran before the size refusal: [$(called)]"
+fi
+git -C "$tmp/repo3" commit -q -F "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo3")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q 'adocs/data/report_v2.txt.* 21500000 bytes' "$tmp/out.txt"; then
+  fail "29: the committed rename past the line was not refused by ref, exit $status"; show
+fi
+rm -rf "$tmp/repo3"
+
+# --- Every number of the block against its log, cases 30 to 33 (S362, F08) --
+#
+# 30. Precondition: the whole block over S999's log, whose last result is the
+#     block's word for word, and whose earlier progress block is not.
+commit "$(block)" docs/manual.md
+status="$(run_gate)"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "30: a block that says what its log's last result says exited $status"; show
+fi
+
+# 31. One number, or the verdict, turned in each field the gate compares. Each
+#     is refused, names the field and quotes the block's value. `field|line`,
+#     the line one of the six with one thing changed. The bounds pair of the
+#     `SPRT |` line is held to the `[e0, e1]` of the log's last `LLR:` line
+#     since S362's fast check: tools/ledger.py classes a row fast or slow by it.
+line_Elo_ok="$line_Elo" line_LLR_ok="$line_LLR" line_Games_ok="$line_Games"
+line_SPRT_ok="$line_SPRT"
+for turned in \
+  "elo0|SPRT | cand 1a2b3c4 vs ref 5d6e7f8, 8+0.08, Hash=16, noob_3moves.epd, {-5, 5} nElo" \
+  "elo1|SPRT | cand 1a2b3c4 vs ref 5d6e7f8, 8+0.08, Hash=16, noob_3moves.epd, {0, 10} nElo" \
+  "Elo|Elo | -5.75 +/- 4.37, nElo 7.44 +/- 5.65" \
+  "Elo error|Elo | 5.75 +/- 4.73, nElo 7.44 +/- 5.65" \
+  "nElo|Elo | 5.75 +/- 4.37, nElo 7.45 +/- 5.65" \
+  "nElo error|Elo | 5.75 +/- 4.37, nElo 7.44 +/- 5.56" \
+  "LLR|LLR | -2.97 (-2.94, 2.94) -> H1" \
+  "LLR lower bound|LLR | 2.97 (-2.25, 2.94) -> H1" \
+  "LLR upper bound|LLR | 2.97 (-2.94, 2.25) -> H1" \
+  "verdict|LLR | 2.97 (-2.94, 2.94) -> H0" \
+  "verdict|LLR | 2.97 (-2.94, 2.94) -> none" \
+  "N|Games | N: 14511 W: 4559 L: 4319 D: 5632, Ptnml [603, 1695, 2522, 1729, 706]" \
+  "W|Games | N: 14510 W: 4319 L: 4319 D: 5632, Ptnml [603, 1695, 2522, 1729, 706]" \
+  "L|Games | N: 14510 W: 4559 L: 4559 D: 5632, Ptnml [603, 1695, 2522, 1729, 706]" \
+  "D|Games | N: 14510 W: 4559 L: 4319 D: 5623, Ptnml [603, 1695, 2522, 1729, 706]" \
+  "pentanomial|Games | N: 14510 W: 4559 L: 4319 D: 5632, Ptnml [706, 1695, 2522, 1729, 603]"; do
+  field="${turned%%|*}"
+  bent="${turned#*|}"
+  name="${bent%% |*}"
+  eval "line_$name=\$bent"
+  git -C "$tmp/repo" commit -q --amend -m "$(block)"
+  status="$(run_gate)"
+  line_Elo="$line_Elo_ok" line_LLR="$line_LLR_ok" line_Games="$line_Games_ok"
+  line_SPRT="$line_SPRT_ok"
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]]; then
+    fail "31/$field: a block whose $field is not its log's passed: [$bent]"; show
+    continue
+  fi
+  if ! grep -qF "the block's $field is [" "$tmp/out.txt"; then
+    fail "31/$field: the marker does not name the $field"; show
+  fi
+done
+
+# 32. The progress block's numbers, which are in the log, are not the run's:
+#     a block copied from mid-run is refused. And the same numbers spelt
+#     otherwise -- a leading `+`, a trailing zero -- are the log's and pass.
+line_Elo="Elo | 3.10 +/- 6.20, nElo 4.02 +/- 8.03"
+line_LLR="LLR | 1.20 (-2.94, 2.94) -> none"
+line_Games="Games | N: 7000 W: 2180 L: 2118 D: 2702, Ptnml [300, 820, 1214, 830, 336]"
+git -C "$tmp/repo" commit -q --amend -m "$(block)"
+status="$(run_gate)"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]]; then
+  fail "32: a block copied from the log's progress block passed"; show
+fi
+line_Elo="Elo | +5.75 +/- 4.370, nElo +7.44 +/- 5.65"
+line_LLR="LLR | +2.97 (-2.94, 2.940) -> H1"
+line_Games="$line_Games_ok"
+git -C "$tmp/repo" commit -q --amend -m "$(block)"
+status="$(run_gate)"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "32: the log's numbers spelt with a + and a trailing zero were refused"; show
+fi
+line_Elo="$line_Elo_ok" line_LLR="$line_LLR_ok"
+
+# 33. A log with no `completed -` line: the run stopped short of a bound, and
+#     its verdict is `none`. `none` passes over it and H1 is refused.
+write_log "$tmp/repo/adocs/data/S996_sprt.log" 1a2b3c4 nocompleted
+git -C "$tmp/repo" add adocs/data/S996_sprt.log
+git -C "$tmp/repo" commit -q -m "a run log with no verdict"
+line_Log="Log | adocs/data/S996_sprt.log"
+line_LLR="LLR | 2.97 (-2.94, 2.94) -> none"
+commit "$(block)" docs/manual.md
+status="$(run_gate)"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "33: a 'none' block over a log with no completed line exited $status"; show
+fi
+line_LLR="$line_LLR_ok"
+git -C "$tmp/repo" commit -q --amend -m "$(block)"
+status="$(run_gate)"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -qF "the block's verdict is [H1]" "$tmp/out.txt"; then
+  fail "33: an H1 block over a log with no completed line passed"; show
+fi
+line_Log="Log | adocs/data/S999_sprt.log"
+
+# --- What lies above the last result, cases 34 and 35 (S362's fast check) ---
+#
+# 34. A `completed -` line above the last `Results of` line and none below it:
+#     the verdict is the last result's, so `none` passes and H1 is refused. A
+#     gate that searched the whole log for the verdict passed H1.
+write_log "$tmp/repo/adocs/data/S994_sprt.log" 1a2b3c4 earlycompleted
+git -C "$tmp/repo" add adocs/data/S994_sprt.log
+git -C "$tmp/repo" commit -q -m "a run log whose only verdict line is above its last result"
+line_Log="Log | adocs/data/S994_sprt.log"
+line_LLR="LLR | 2.97 (-2.94, 2.94) -> none"
+commit "$(block)" docs/manual.md
+status="$(run_gate)"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "34: a 'none' block over a log whose verdict line is above its last result exited $status"; show
+fi
+line_LLR="$line_LLR_ok"
+git -C "$tmp/repo" commit -q --amend -m "$(block)"
+status="$(run_gate)"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -qF "the block's verdict is [H1]" "$tmp/out.txt"; then
+  fail "34: an H1 block passed on a verdict line above the log's last result"; show
+fi
+
+# 35. A progress block naming other shas than the final one. The block is
+#     held to the last `Results of` line, so the final shas pass -- the
+#     precondition -- and a block naming the progress block's shas over the
+#     final block's numbers is refused, naming both pairs. A gate that looked
+#     for the shas anywhere in the log passed it.
+write_log "$tmp/repo/adocs/data/S993_sprt.log" 1a2b3c4 othershas
+git -C "$tmp/repo" add adocs/data/S993_sprt.log
+git -C "$tmp/repo" commit -q -m "a run log whose progress block names other shas"
+line_Log="Log | adocs/data/S993_sprt.log"
+commit "$(block)" docs/manual.md
+status="$(run_gate)"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "35: a block naming the final result's shas exited $status"; show
+fi
+line_SPRT="SPRT | cand 0f0f0f0 vs ref e0e0e0e, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo"
+git -C "$tmp/repo" commit -q --amend -m "$(block)"
+status="$(run_gate)"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q '0f0f0f0' "$tmp/out.txt" || ! grep -q 'cand-1a2b3c4 vs ref-5d6e7f8' "$tmp/out.txt"; then
+  fail "35: a block naming the progress block's shas was not refused naming both pairs"; show
+fi
+line_SPRT="$line_SPRT_ok"
+line_Log="Log | adocs/data/S999_sprt.log"
+
+# --- Entries the size loop must not trip on, cases 36 and 37 (S362) --------
+#
+# A scratch repository of its own, as for case 29.
+mkdir -p "$tmp/repo4/tools" "$tmp/repo4/build/src" "$tmp/repo4/docs" "$tmp/repo4/tests/doctest"
+cp "$gate_script" "$tmp/repo4/tools/gate.sh"
+chmod +x "$tmp/repo4/tools/gate.sh"
+cp "$tmp/repo/clang-format.sh" "$tmp/repo4/clang-format.sh"
+cp "$tmp/repo/build/src/chesso" "$tmp/repo4/build/src/chesso"
+set_cache "$tmp/repo4" build Release OFF
+set_cache "$tmp/repo4" build-tune Release ON
+git -C "$tmp/repo4" init -q
+git -C "$tmp/repo4" config user.email smoke@example.invalid
+git -C "$tmp/repo4" config user.name smoke
+echo "notes" > "$tmp/repo4/docs/notes.md"
+git -C "$tmp/repo4" add docs/notes.md
+git -C "$tmp/repo4" commit -q -m "base"
+
+# 36. A submodule pointer -- tests/doctest is one -- is a gitlink, mode
+#     160000, whose id names a commit of another repository: `git cat-file -s`
+#     on it fails, and until S362 the gate died `GATE-FAILED: exited 128`, so a
+#     doctest bump could not pass. Staged in --message mode, then committed and
+#     read by ref -> GATE-DONE each. The empty directory is an unpopulated
+#     submodule, which `git diff` reads as no change.
+git -C "$tmp/repo4" update-index --add \
+  --cacheinfo 160000,0123456789abcdef0123456789abcdef01234567,tests/doctest
+printf 'Bump tests/doctest\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo4" --message "$tmp/message.txt")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "36: a staged submodule pointer did not pass --message, exit $status"; show
+fi
+git -C "$tmp/repo4" commit -q -F "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo4")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]]; then
+  fail "36: a committed submodule pointer did not pass by ref, exit $status"; show
+fi
+
+# 37. A type change, status T, is the other entry `--diff-filter=AM` dropped:
+#     a tracked symlink replaced by a 21 MB file adds a blob as surely as an A
+#     does. Refused in --message mode and by ref, naming the file.
+ln -s notes.md "$tmp/repo4/docs/report"
+git -C "$tmp/repo4" add docs/report
+git -C "$tmp/repo4" commit -q -m "a link"
+rm -f "$tmp/repo4/docs/report"
+head -c 21000000 /dev/zero > "$tmp/repo4/docs/report"
+git -C "$tmp/repo4" add docs/report
+printf 'Replace the link with the report\n' > "$tmp/message.txt"
+if ! git -C "$tmp/repo4" diff --cached --raw --no-renames | grep -q $' T\tdocs/report$'; then
+  fail "37 precondition: the fixture is not a type change"
+fi
+status="$(run_gate_in "$tmp/repo4" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q 'docs/report.* 21000000 bytes' "$tmp/out.txt"; then
+  fail "37: a link turned into a 21 MB file passed --message, exit $status"; show
+fi
+git -C "$tmp/repo4" commit -q -F "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo4")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q 'docs/report.* 21000000 bytes' "$tmp/out.txt"; then
+  fail "37: a link turned into a 21 MB file passed by ref, exit $status"; show
+fi
+rm -rf "$tmp/repo4"
 
 # 9. Static. bash 3.2 on the MacBook has none of these (S167, S177), and the
 #    comments in the script name no such form, so the whole file is searched.

@@ -45,8 +45,11 @@ set -euo pipefail
 #   Log | adocs/data/<file>
 #
 # An `SPRT |` line is the trigger: with one in the message all six are owed,
-# each in that shape, and the two shas have to be the `cand-<sha>` and
-# `ref-<sha>` of the named log's own `Results of` line. A message with no
+# each in that shape, and they have to say what the named log's last result
+# says -- the two shas its `Results of` line names, the Elo and nElo with their
+# errors, the LLR with its bounds, the `{e0, e1}` pair, N, W, L, D, the
+# pentanomial, and the verdict of its `completed -` line below that `Results
+# of` line, `none` when it has none (S362). A message with no
 # `SPRT |` line is not touched by any of this. A candidate played from a dirty
 # working tree is `cand <HEAD>+<hex>` (S256), and its diff is owed in the tree
 # under adocs/data/, found by that blob id.
@@ -58,6 +61,12 @@ set -euo pipefail
 # with the run and go to the owner's archive; the tree takes the reading and
 # a report trimmed to it. Checked before the suite, on the same tree the
 # signature is read from.
+#
+# AND WHAT IT BUILDS, S362. Before the suite the two caches are read: `build`
+# must be Release with CHESSO_TUNE off and `build-tune` Release with it on, both
+# configured from this checkout, or "both builds" is not the two programs
+# DEC-118 put in the gate. Both `ctest` calls carry `--no-tests=error`, so a
+# label that selects nothing is red.
 #
 # ON THIS MACHINE: `clang-format.sh` pins major 23 and the workstation has 22,
 # so `export CLANG_FORMAT_MAJOR=22` before running this (`.moltke.local.md`,
@@ -136,29 +145,95 @@ fi
 # an SPRT log, which DEC-220 requires in the tree, read 4 to 7 MB over 30000
 # games, and nothing above the line has been evidence yet. Read from the
 # staged index in message mode and from the commit otherwise -- the same tree
-# the signature is read from -- as added or modified blobs; a deletion or a
-# pure rename moves no bytes in.
+# the signature is read from -- as added, modified or type-changed blobs; a
+# deletion moves no bytes in.
+#
+# `--no-renames` in both modes, so both read one thing (S362,
+# 2026-12-01_tools_methods-F07). `git diff` detects renames by default and
+# `git diff-tree` does not, so a file renamed and grown past the line was a
+# status R the filter dropped in message mode -- the mode that runs before the
+# commit exists -- and an A that was refused by ref, after it. Read without
+# renames a rename is a deletion and an addition, and the added blob is sized;
+# no tracked file is over the line, so a pure rename refuses nothing today.
+#
+# Two more entries, both found by S362's fast check. A type change, status T --
+# a symlink replaced by a file -- adds a blob as an A does and was filtered out
+# with `--diff-filter=AM`. And a submodule pointer, mode 160000 (tests/doctest
+# is one), names a commit of another repository that `git cat-file -s` cannot
+# read: the gate died `GATE-FAILED: exited 128` on it, so a doctest bump could
+# not pass. A gitlink adds no bytes to this tree, so it is skipped by its mode.
 max_blob_bytes=$((20 * 1024 * 1024))
 if [[ -n "$message_file" ]]; then
-  added="$(git diff --cached --raw --no-abbrev --diff-filter=AM)"
+  added="$(git diff --cached --raw --no-abbrev --no-renames --diff-filter=AMT)"
 else
-  added="$(git diff-tree -r --no-commit-id --raw --no-abbrev --diff-filter=AM "$ref")"
+  added="$(git diff-tree -r --no-commit-id --raw --no-abbrev --no-renames --diff-filter=AMT "$ref")"
 fi
-while read -r _ _ _ blob _ path; do
+while read -r _ mode _ blob _ path; do
   [[ -n "$path" ]] || continue
+  [[ "$mode" != "160000" ]] || continue
   bytes="$(git cat-file -s "$blob")"
   ((bytes <= max_blob_bytes)) \
     || fail "[$path] is $bytes bytes, over the $max_blob_bytes this tree takes (DEC-235): keep it with the run, commit its reading"
 done <<< "$added"
 
-# THE SUITE FIRST. Verbatim the TESTS rule's command, and read as one status:
-# piping ctest into anything hides the status behind the pipe's last stage
-# (DEV_MANUAL.md, "Test"). A failure here is a failure of the gate, not a
-# signature question, so it is reported as itself.
+# WHAT THE TWO DIRECTORIES ARE, before the suite (S362,
+# 2026-12-01_tools_methods-F10). The suite below builds and tests them by name,
+# and "both builds" means two different programs only when they are: `build`
+# Release with CHESSO_TUNE off, the shipping code, and `build-tune` Release with
+# it on, the code every tuning run plays, where src/search_params.hpp is a
+# settable variable instead of a constant (DEC-118). A `build-tune` configured
+# without the option is the shipping build tested twice, and the break DEC-118
+# was written for goes unseen again. Release, because that is the binary that
+# ships and that fastchess.sh plays, and the configuration the fast label's
+# 60 s per-test limit is set for (CHESSO_TEST_TIMEOUT, tests/CMakeLists.txt).
+# tools/gate_extra.sh refuses a wrong cache for its own directories the same way
+# (configure_and_verify). CHESSO_TUNE is read as CMake reads a boolean, so a
+# directory configured with `-DCHESSO_TUNE=1` is the tune build it is; any other
+# value, an empty one or IGNORE among them, is refused rather than guessed.
+#
+# And each must be this checkout's (S362's fast check): CMAKE_HOME_DIRECTORY,
+# the source tree the cache was configured from, has to be this repository. A
+# `build/` copied or linked in from another checkout would be built, tested and
+# benched from that checkout's sources, and the gate would vouch for a tree it
+# never compiled. Compared as physical paths, `pwd -P` on both sides, so a
+# repository reached through a symlink -- macOS's /tmp is one -- is itself.
+repo_physical="$(pwd -P)"
+cache_or_fail()
+{
+  local dir="$1" want="$2" cache="$1/CMakeCache.txt" type tune home home_physical=""
+  [[ -f "$cache" ]] \
+    || fail "$dir/ is not configured: no $cache; configure it as DEV_MANUAL.md's Build section gives"
+  home="$(sed -n 's/^CMAKE_HOME_DIRECTORY:[A-Z]*=//p' "$cache")"
+  if [[ -n "$home" ]]; then
+    home_physical="$(cd "$home" 2> /dev/null && pwd -P || true)"
+  fi
+  [[ -n "$home_physical" && "$home_physical" == "$repo_physical" ]] \
+    || fail "$dir/ was configured from [$home], not from this checkout [$repo_physical]; remove $dir/ and configure it as DEV_MANUAL.md's Build section gives"
+  type="$(sed -n 's/^CMAKE_BUILD_TYPE:[A-Z]*=//p' "$cache")"
+  [[ "$type" == "Release" ]] \
+    || fail "$dir/ is configured CMAKE_BUILD_TYPE=[$type], and the gate tests Release; remove $dir/ and configure it as DEV_MANUAL.md's Build section gives"
+  tune="$(sed -n 's/^CHESSO_TUNE:[A-Z]*=//p' "$cache" | tr '[:lower:]' '[:upper:]')"
+  case "$tune" in
+    ON | YES | TRUE | Y | 1) tune=ON ;;
+    OFF | NO | FALSE | N | 0) tune=OFF ;;
+    *) fail "$dir/ carries CHESSO_TUNE=[$tune] in $cache, which is neither on nor off; remove $dir/ and configure it as DEV_MANUAL.md's Build section gives" ;;
+  esac
+  [[ "$tune" == "$want" ]] \
+    || fail "$dir/ is configured with CHESSO_TUNE $tune, and the gate needs it $want there (DEC-118); remove $dir/ and configure it as DEV_MANUAL.md's Build section gives"
+}
+cache_or_fail build OFF
+cache_or_fail build-tune ON
+
+# THE SUITE FIRST. The TESTS rule's command, read as one status: piping ctest
+# into anything hides the status behind the pipe's last stage (DEV_MANUAL.md,
+# "Test"). A failure here is a failure of the gate, not a signature question,
+# so it is reported as itself. `--no-tests=error` on both ctest calls (S362,
+# F10): without it a label that selects nothing prints "No tests were found!!!"
+# and exits 0, and the gate would go green on a suite that ran nothing.
 cmake --build build -j8 \
-  && ctest --test-dir build -L fast --output-on-failure \
+  && ctest --test-dir build -L fast --output-on-failure --no-tests=error \
   && cmake --build build-tune -j8 \
-  && ctest --test-dir build-tune -L fast --output-on-failure \
+  && ctest --test-dir build-tune -L fast --output-on-failure --no-tests=error \
   && ./clang-format.sh --check \
   || fail "TESTS rule command failed"
 
@@ -247,14 +322,134 @@ if ((sprt_lines != 0)); then
   git ls-files --error-unmatch "$log_path" > /dev/null 2>&1 \
     || fail "the log [$log_path] is not tracked; a verdict's evidence is committed with it"
 
+  # The log's last result: from its last `Results of` line to its end. fastchess
+  # prints a result block at an interval through the run and the run's own at
+  # its end, followed by the `completed -` line when the SPRT reached a bound,
+  # so the last block is the run's result and every one above it is progress.
+  results_n="$(grep -n '^Results of ' "$log_path" | tail -n 1 | cut -d: -f1 || true)"
+  [[ -n "$results_n" ]] \
+    || fail "[$log_path] carries no 'Results of cand-<sha> vs ref-<sha>' line; it is not a fastchess run log"
+  final="$(sed -n "${results_n},\$p" "$log_path")"
+  results_line="$(sed -n 1p <<< "$final")"
+
   # The `+` of a working-tree token is a literal here and a quantifier to
   # grep -E, which would read `1a2b3c4+` as one or more 4s.
-  if ! grep -qE "^Results of cand-${cand_sha//+/\\+} vs ref-$ref_sha( |\$)" "$log_path"; then
-    results_line="$(grep -E '^Results of ' "$log_path" | head -1 || true)"
-    [[ -n "$results_line" ]] \
-      || fail "[$log_path] carries no 'Results of cand-<sha> vs ref-<sha>' line; it is not a fastchess run log"
-    fail "the block says cand $cand_sha vs ref $ref_sha, [$log_path] says [$results_line]"
+  grep -qE "^Results of cand-${cand_sha//+/\\+} vs ref-$ref_sha( |\$)" <<< "$results_line" \
+    || fail "the block says cand $cand_sha vs ref $ref_sha, the last result in [$log_path] is [$results_line]"
+
+  # EVERY NUMBER OF THE BLOCK AGAINST THAT RESULT (S362,
+  # 2026-12-01_tools_methods-F08). The shas alone pin which run a block is
+  # about and not what it says about it; tools/ledger.py prints plan.md's
+  # ledger from the block and never from the log, so a typed digit or a turned
+  # sign would become a ledger row, a class mean and a price, in a history that
+  # is not rewritten. Compared: the Elo and nElo with their errors, the LLR with
+  # its bounds, the `{e0, e1}` bounds pair of the `SPRT |` line against the
+  # `[e0, e1]` the log's `LLR:` line carries -- tools/ledger.py classes a row
+  # fast or slow by it (parse_bounds) -- the verdict, N, W, L, D and the
+  # pentanomial. Not compared: the control, hash and book of the `SPRT |` line,
+  # and the `Wall |` line, whose time comes from `Total Time` and whose
+  # forfeits from fastchess.sh's census, not from the result block
+  # (DEV_MANUAL.md).
+  #
+  # Numbers are compared as numbers in one spelling -- no leading `+`, no
+  # trailing zeros after the point, `-0` as `0` -- so `+5.75` and `5.750` are
+  # the log's `5.75`. Each regex is held in a variable and written with bracket
+  # expressions rather than backslashes: an unquoted variable on the right of
+  # `=~` reaches the libc regex as written, in bash 3.2 as in bash 5, where a
+  # backslash typed inside `[[ ]]` is read differently by different versions.
+  same_number()
+  {
+    printf '%s\n' "$1" | sed -E 's/^[+]//; s/([.][0-9]*[1-9])0+$/\1/; s/[.]0*$//; s/^-0$/0/'
+  }
+  agree()
+  {
+    # agree <what> <block's value> <log's value>
+    [[ "$(same_number "$2")" == "$(same_number "$3")" ]] \
+      || fail "the block's $1 is [$2], the last result in [$log_path] says [$3]"
+  }
+  block_line()
+  {
+    printf '%s\n' "$message" | grep -E "^$1 [|]" | head -1
+  }
+  log_line()
+  {
+    grep -m 1 -E "^$1" <<< "$final" || true
+  }
+  number='([-+]?[0-9]+([.][0-9]+)?)'
+  count='([0-9]+)'
+  ptnml='[[]([0-9, ]+)[]]'
+  re_block_elo="^Elo [|] $number [+]/- $number, nElo $number [+]/- $number\$"
+  re_log_elo="^Elo: $number [+]/- $number, nElo: $number [+]/- $number"
+  re_block_llr="^LLR [|] $number [(]$number, $number[)] -> (H1|H0|none)\$"
+  re_log_llr="^LLR: $number [(][^)]*[)] [(]$number, $number[)] [[]$number, $number[]]"
+  re_block_bounds="[{]$number, $number[}] nElo\$"
+  re_log_verdict='completed - (H[01]) was accepted'
+  re_block_games="^Games [|] N: $count W: $count L: $count D: $count, Ptnml $ptnml\$"
+  re_log_games="^Games: $count, Wins: $count, Losses: $count, Draws: $count"
+  re_log_ptnml="^Ptnml[(]0-2[)]: $ptnml"
+
+  line="$(block_line Elo)"
+  [[ "$line" =~ $re_block_elo ]] || fail "cannot read the block's [$line]"
+  b_elo="${BASH_REMATCH[1]}" b_elo_err="${BASH_REMATCH[3]}"
+  b_nelo="${BASH_REMATCH[5]}" b_nelo_err="${BASH_REMATCH[7]}"
+  line="$(log_line 'Elo: ')"
+  [[ "$line" =~ $re_log_elo ]] \
+    || fail "the last result in [$log_path] carries no 'Elo: <x> +/- <y>, nElo: <x> +/- <y>' line"
+  l_elo="${BASH_REMATCH[1]}" l_elo_err="${BASH_REMATCH[3]}"
+  l_nelo="${BASH_REMATCH[5]}" l_nelo_err="${BASH_REMATCH[7]}"
+  agree "Elo" "$b_elo" "$l_elo"
+  agree "Elo error" "$b_elo_err" "$l_elo_err"
+  agree "nElo" "$b_nelo" "$l_nelo"
+  agree "nElo error" "$b_nelo_err" "$l_nelo_err"
+
+  line="$(block_line LLR)"
+  [[ "$line" =~ $re_block_llr ]] || fail "cannot read the block's [$line]"
+  b_llr="${BASH_REMATCH[1]}" b_llr_lo="${BASH_REMATCH[3]}" b_llr_hi="${BASH_REMATCH[5]}"
+  b_verdict="${BASH_REMATCH[7]}"
+  line="$(log_line 'LLR: ')"
+  [[ "$line" =~ $re_log_llr ]] \
+    || fail "the last result in [$log_path] carries no 'LLR: <l> (<pct>) (<a>, <b>) [<e0>, <e1>]' line"
+  l_llr="${BASH_REMATCH[1]}" l_llr_lo="${BASH_REMATCH[3]}" l_llr_hi="${BASH_REMATCH[5]}"
+  l_elo0="${BASH_REMATCH[7]}" l_elo1="${BASH_REMATCH[9]}"
+  agree "LLR" "$b_llr" "$l_llr"
+  agree "LLR lower bound" "$b_llr_lo" "$l_llr_lo"
+  agree "LLR upper bound" "$b_llr_hi" "$l_llr_hi"
+
+  line="$(block_line SPRT)"
+  [[ "$line" =~ $re_block_bounds ]] || fail "cannot read the bounds pair of the block's [$line]"
+  b_elo0="${BASH_REMATCH[1]}" b_elo1="${BASH_REMATCH[3]}"
+  agree "elo0" "$b_elo0" "$l_elo0"
+  agree "elo1" "$b_elo1" "$l_elo1"
+
+  # `SPRT ([e0, e1]) completed - H0 was accepted`, after the last result, is
+  # the verdict; a run stopped short of a bound prints no such line, and its
+  # block says `none`.
+  l_verdict="none"
+  line="$(grep -m 1 -E "$re_log_verdict" <<< "$final" || true)"
+  if [[ "$line" =~ $re_log_verdict ]]; then
+    l_verdict="${BASH_REMATCH[1]}"
   fi
+  [[ "$b_verdict" == "$l_verdict" ]] \
+    || fail "the block's verdict is [$b_verdict], the last result in [$log_path] says [$l_verdict]${line:+, [$line]}"
+
+  line="$(block_line Games)"
+  [[ "$line" =~ $re_block_games ]] || fail "cannot read the block's [$line]"
+  b_n="${BASH_REMATCH[1]}" b_w="${BASH_REMATCH[2]}" b_l="${BASH_REMATCH[3]}" b_d="${BASH_REMATCH[4]}"
+  b_ptnml="${BASH_REMATCH[5]}"
+  line="$(log_line 'Games: ')"
+  [[ "$line" =~ $re_log_games ]] \
+    || fail "the last result in [$log_path] carries no 'Games: <n>, Wins: <w>, Losses: <l>, Draws: <d>' line"
+  l_n="${BASH_REMATCH[1]}" l_w="${BASH_REMATCH[2]}" l_l="${BASH_REMATCH[3]}" l_d="${BASH_REMATCH[4]}"
+  agree "N" "$b_n" "$l_n"
+  agree "W" "$b_w" "$l_w"
+  agree "L" "$b_l" "$l_l"
+  agree "D" "$b_d" "$l_d"
+  line="$(log_line 'Ptnml[(]0-2[)]: ')"
+  [[ "$line" =~ $re_log_ptnml ]] \
+    || fail "the last result in [$log_path] carries no 'Ptnml(0-2): [<5>]' line"
+  l_ptnml="${BASH_REMATCH[1]}"
+  [[ "${b_ptnml// /}" == "${l_ptnml// /}" ]] \
+    || fail "the block's pentanomial is [$b_ptnml], the last result in [$log_path] says [$l_ptnml]"
 
   # A CANDIDATE PLAYED FROM THE WORKING TREE, S256. fastchess.sh names it
   # `cand-<HEAD>+<hex>`, the hex the start of the blob id of the diff it saved,

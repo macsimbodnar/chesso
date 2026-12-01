@@ -15,3 +15,12 @@ done:
 `adocs/audit/2026-12-01_adversarial.md`, F04, from the script's text, not run. The gate is what makes "every commit is green" and the `Bench:`
 trailer mean something; two of its side paths compare a message with the wrong binary. `2026-09-10_adversarial-F06`'s
 closure was partial. Filler under DEC-171: the ordinary path is not affected.
+
+## Noted 2026-12-01, from S362's fast check
+
+In ref mode the gate also reads the DEC-220 block's log from the working tree and the index (`[[ -f "$log_path" ]]`,
+the `grep` and `sed` reads, `ls-files`), not from the ref's tree: `tools/gate.sh <old ref>` gives a false red after a
+log is later edited, moved or trimmed, and ref mode on HEAD judges an unstaged edit of the log. Nothing is misjudged
+today (all 47 logs are byte-identical at HEAD and at their own commits). The fix belongs with this step's: read the
+log with `git show "$ref:$log_path"` in ref mode, beside the bench of the tree the ref names. No `accepts:` line is
+rewritten; this is the same defect's second face.

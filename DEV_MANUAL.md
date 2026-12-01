@@ -970,8 +970,46 @@ tools/gate.sh --build-parent              # for 'No functional change' over an
 
 It prints `GATE-DONE <total>` or `GATE-FAILED: <reason>` as its last line,
 success and failure both, so a detached run can be watched (WATCHERS rule).
-What it does, in order: `cmake --build build` and the `fast` suite, the same
-two for `build-tune`, `./clang-format.sh --check`, then the signature.
+What it does, in order: refuses a file over 20 MB that the commit adds
+(DEC-235); reads the two caches; `cmake --build build` and the `fast` suite,
+the same two for `build-tune`, `./clang-format.sh --check`; then the bench, the
+result block if there is one, and the signature. Any red in the chain is
+`GATE-FAILED: TESTS rule command failed`, and the chain stops there: no bench is
+read after it.
+
+**What it reads before the suite, since S362.** Both are refusals that cost
+nothing, so they come first:
+
+- **The size of what the commit adds**, as added, modified or type-changed
+  blobs, from the staged index with `--message` and from the commit otherwise.
+  Both modes read with `--no-renames`, so a file renamed and grown past the
+  line is an added blob and is refused in either. Until S362 `--message` read
+  with `git diff`'s default rename detection, saw the file as a rename and
+  passed it, and the same commit was refused by ref after it existed
+  (2026-12-01_tools_methods-F07). A type change, a symlink replaced by a file,
+  is sized as well, and a submodule pointer (mode 160000, as `tests/doctest`
+  is) is skipped: it names a commit of another repository, and until S362 the
+  gate died on it `GATE-FAILED: exited 128`, so a doctest bump could not pass.
+- **What `build/` and `build-tune/` are.** `build/CMakeCache.txt` must say
+  `CMAKE_BUILD_TYPE` `Release` and `CHESSO_TUNE` off, `build-tune/CMakeCache.txt`
+  `Release` and `CHESSO_TUNE` on, with CHESSO_TUNE read as CMake reads a boolean
+  (`ON`, `1`, `YES`, `TRUE`, `Y` and their opposites, any case; an empty value
+  or `IGNORE` is refused, not guessed), and each must carry this checkout as its
+  `CMAKE_HOME_DIRECTORY`, compared as physical paths so a symlinked path to the
+  repository is the repository. A missing cache, another build type, the wrong
+  tune setting or a directory configured from another checkout is refused
+  naming the directory, with nothing built: a `build-tune` configured without
+  the option is the shipping build tested twice, which is the divergence
+  DEC-118 put the second directory in the gate to catch (F10), and a `build/`
+  configured from another checkout would build, test and bench that
+  checkout's sources. Reconfigure the directory as the Build section above
+  gives.
+
+Both `ctest` calls in the gate carry `--no-tests=error`, so a `fast` label that
+selects nothing in either directory is red; without it ctest prints `No tests
+were found!!!` and exits 0 (F10). The TESTS rule's copy of the command in
+`AGENTS.md`, and this file's under "Test" below, which `--gate` holds equal to
+it, do not carry the flag yet; running the command by hand is the same suite.
 
 What it enforces is DEC-140. A commit touching `src/` carries exactly one of
 `Bench: <n>` or `No functional change`, and the gate refuses a message that
@@ -1057,13 +1095,34 @@ space becomes visible.
 An `SPRT |` line is the trigger. With one in the message the gate requires all
 six lines, one of each, each matching a tight pattern -- the six in `BLOCK_RE`
 in `tools/ledger.py` are the same patterns -- and it then reads the `Log |`
-path, which must exist, must be tracked, and must carry a `Results of
-cand-<sha> vs ref-<sha>` line whose two shas are the `SPRT |` line's (with a
-working-tree token, `cand-<HEAD>+<hex>`, and the diff it names in the tree). A
-missing line, a repeated line, a line out of shape, an untracked or absent log,
-a sha disagreement and a missing diff are each a `GATE-FAILED` naming what is
-wrong; a
-message with no `SPRT |` line is not touched by any of it. On success the gate
+path, which must exist and must be tracked. What the block is held to is the
+log's **last result**: from its last `Results of` line to its end, the block
+fastchess prints when the run ends, every earlier one being progress. Its
+`Results of cand-<sha> vs ref-<sha>` line must carry the `SPRT |` line's two
+shas (with a working-tree token, `cand-<HEAD>+<hex>`, and the diff it names in
+the tree), and **since S362 every number of the block must be that result's**
+(2026-12-01_tools_methods-F08): the Elo and the nElo with their errors against
+its `Elo:` line, the LLR and its two bounds against its `LLR:` line, the
+`SPRT |` line's `{e0, e1}` against the `[e0, e1]` that `LLR:` line ends on --
+`tools/ledger.py` classes a row fast or slow by that pair -- N, W, L and D
+against its `Games:` line, the pentanomial against its `Ptnml(0-2):` line, and
+the verdict against the `SPRT (...) completed - H0|H1 was accepted` line below
+that `Results of` line, `none` when there is none below it. A progress block
+above it counts for nothing, its shas and a verdict line among it included.
+Numbers compare as numbers, so `+5.75` and `5.750` are `5.75`. Not compared:
+the control, hash and book of the `SPRT |` line, and the `Wall |` line, which
+is built from the census and `Total Time` rather than read from the result. A missing line, a repeated line,
+a line out of shape, an untracked or absent log, a sha disagreement, a number
+or verdict that is not the log's and a missing diff are each a `GATE-FAILED`
+naming what is wrong -- for a number, the field, the block's value and the
+log's; a
+message with no `SPRT |` line is not touched by any of it. Until S362 only the
+two shas were held to the log, and `tools/ledger.py` prints `plan.md`'s ledger
+from the block, so a turned sign or verdict would have become a ledger row.
+`adocs/data/S362_block_replay.py` runs every block in `git log` through the
+gate against its log as it is in that commit's own tree: 47 of 47 pass, and
+each refuses its verdict turned, its Elo raised by 0.01 and its `e1` raised by
+1 (`adocs/data/S362_block_replay.txt`). On success the gate
 prints one extra line, `SPRT block checked: cand <sha> vs ref <sha> against
 <log>` -- with `, diff <path>` after it for a working-tree token -- before it
 reaches the signature. The check runs immediately after the
@@ -1072,8 +1131,42 @@ the build finishes, not before it starts.
 
 Why the commit and not only the step file: `git log` becomes the measurement
 ledger, and `tools/ledger.py` regenerates `plan.md`'s ledger table from it
-(see "What a verdict costs, measured"). Cases 11 to 17 and 21 to 24 of
-`tests/test_gate_script.sh` are the gate half of that.
+(see "What a verdict costs, measured"). Cases 11 to 17, 21 to 24 and 30 to 35
+of `tests/test_gate_script.sh`, and cases 3 and 4 of
+`tests/test_audit_gate_script.sh`, are the gate half of that.
+
+**The gate's own tests fail when the gate stops running the suite** (S362,
+2026-12-01_tools_methods-F03). Until S362 `test_gate_script`'s stubs for
+`cmake`, `ctest` and `clang-format.sh` were a bare `exit 0`, and it printed `ok`
+over a `gate.sh` with the TESTS rule's whole command deleted. The stubs now
+record every call in order and can each be turned red: case 25 requires both
+directories built and tested under `-L fast --no-tests=error`, the format
+check, then the bench, in that order; case 26 turns each of the five commands
+red in turn and requires the suite's `GATE-FAILED` as the last line with no
+bench read; case 27 is a label that selects nothing; case 28 the caches;
+cases 36 and 37 a submodule pointer and a type change in the size loop.
+`test_audit_gate_script`, which the audit wrote and S362 registered, holds a
+red tune suite, the rename and a turned block. Both run in the `fast` label
+over a scratch repository, nothing built: 17.0 s and 3.2 s by hand on
+2026-12-01 under a tuner fit's load (12 on 12 threads), single readings, and
+6.9 s and 2.0 s inside a gate run at load 5 before the fast check's cases 34
+to 37 joined, against the 0.24 s `test_gate_script` cost at S189 -- the 21 MB
+files of cases 18 to 20, 29 and 37 and the 51 gate runs S362 added. The cuts
+they were observed red under are `adocs/data/S362_script_mutants.py`, 35 of
+them, all killed
+(`adocs/data/S362_script_mutants.txt`): a shell-script mutant is outside
+`tools/mutation_check.py`'s registry, which refuses a file outside `src/`, so
+they live beside S197's and S298's for `gate_extra.sh`. Run them after any
+edit to `gate.sh`:
+
+```bash
+python3 adocs/data/S362_script_mutants.py .tuning/gate_mutants
+for m in .tuning/gate_mutants/*.sh; do
+    bash tests/test_gate_script.sh "$m" > /dev/null 2>&1 \
+        && bash tests/test_audit_gate_script.sh "$m" > /dev/null 2>&1 \
+        && echo "SURVIVED $m"
+done
+```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position
 counts. The gate is one number for the whole tree; `search_bench.py` is three
@@ -1126,7 +1219,10 @@ has no hooks and no marker file, so it is a rule an agent follows and nothing
 runs it for you (DEC-109). `-j8` is this machine's core count -- the gate read
 `-j12` while the Linux machine DEC-049 names was the one in use. It is `&&`
 throughout on purpose: every stage's exit status reaches the shell, and the
-first failure stops the chain.
+first failure stops the chain. `tools/gate.sh` runs the same chain with
+`--no-tests=error` on both `ctest` calls since S362, after refusing a
+`build/` or `build-tune/` whose cache is not the configuration above ("The
+gate" above).
 
 **Why `build-tune` is in it, S143 and DEC-118.** `src/search_params.hpp` is
 deliberately different code in the two builds -- `inline constexpr int` in the
@@ -1267,7 +1363,7 @@ five units short in each):
 |---|---|---|---|
 | 1 | `prose` | stale tense in `adocs/plan.md`, `tools/plan_prose_check.py --prose` — the one mode of that tool the fast label does not run | 0 s |
 | 2 | `citations` | nothing the automatic gate cannot — `--citations` is in the fast label as `test_plan_citation_freshness` since S187 (DEC-159). It costs a second and re-asserts it outside the sanitizer build; the `accepts:` named both modes and it is kept for that | 0 s |
-| 3 | `debug` | INV-2 and INV-4 and every other `assert(` in `src/`, over the six binaries that drive `make_move` — `test_chesso`, `test_openings`, `test_movegen`, `test_evaluation`, `test_search`, `test_engine`. Both gated builds are Release, where those asserts are dead | 364 s |
+| 3 | `debug` | INV-2 and INV-4 and every other `assert(` in `src/`, over the six binaries the owner named in DEC-167 (2) — `test_chesso`, `test_openings`, `test_movegen`, `test_evaluation`, `test_search`, `test_engine`. Both gated builds are Release, where those asserts are dead. The six drive `make_move` and are not all that do: eight more registered fast binaries, the two script tests that run `tools/datagen` and the slow label's `test_perft` do too, and none of them runs in a Debug build (2026-12-01_tools_methods-F11; the comment above `stage_debug()` names them, `adocs/data/S362_debug_times.txt` has their Debug cost) | 364 s |
 | 4 | `sanitize` | out-of-bounds reads, use-after-free, signed overflow, bad shifts, misaligned loads, and leaks on Linux — ASan and UBSan over the `fast` label, plus `bench` | 632 s |
 | 5 | `perft` | INV-1 at the depths the fast label does not reach, `ctest -L slow` | 52 s |
 | 6 | `clang` | a compile break only clang reports — the whole tree under clang and libc++, Release and tune, then both `fast` labels (S297, S298). Both gated builds are GCC, and the owner's Mac builds with Apple clang | 274 s |

@@ -209,10 +209,19 @@ stage_citations()
 }
 
 # INV-2 and INV-4, the PV assert in src/search.cpp, and every other assert( in
-# src/. The six binaries are the ones that drive make_move and unmake_move; the
-# tuner, script, audit and surface tests make no moves, and the three mate
-# binaries are out on cost -- test_mate_breadth alone is about 697 s in Debug
-# (DEC-167 question 2).
+# src/. The six binaries are the list the owner fixed in DEC-167 (2). Each
+# drives make_move and unmake_move, and they are not the only ones that do: at
+# this tree eight more registered fast-label binaries make moves or search --
+# test_leaf_walk, test_datagen, test_audit_datagen_mate_on_hundredth,
+# test_audit_fen_semantics, test_en_passant_key, test_audit_go_infinite,
+# test_invariants and test_uci_surface -- as do the two script tests that run
+# tools/datagen, test_datagen_exit and test_datagen_repetition, and the slow
+# label's test_perft, which stage 5 runs in Release. None of them runs in a
+# Debug build anywhere, since both gated builds are Release
+# (2026-12-01_tools_methods-F11). The three mate binaries are out on cost --
+# test_mate_breadth alone is about 697 s in Debug (DEC-167 question 2). Whether
+# the list widens is the owner's question; S362 measured the Debug cost of the
+# others for it (adocs/data/S362_debug_times.txt).
 #
 # The regex is anchored because an unanchored `test_search` also matches
 # test_search_params.

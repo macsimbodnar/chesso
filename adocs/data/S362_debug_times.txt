@@ -1,0 +1,77 @@
+# S362, 2026-12-01: Debug wall time of the registered tests that make moves or
+# search and are not in DEC-167 (2)'s six (2026-12-01_tools_methods-F11).
+#
+# SINGLE READINGS UNDER LOAD, NOT BENCHMARKS. One ctest run each, one at a time,
+# in a Debug build of ba8ad2a plus S362's working tree (no src/ change) at
+# /home/max/ws/chesso-s362/build-debug, GCC, ccache. The workstation (i7-8700K,
+# 6 cores, 12 threads) was running a tuner fit at about 830 % CPU and two
+# python checks the whole time; the one-minute load average before each test is
+# on its `==` line and ran 7.55 to 13.88. A test sharing a core with a tuner
+# thread runs slower than on an idle machine, so read these as upper sizes.
+#
+# Selection, by grep of each registered test's source at this tree for
+# make_move, unmake_move, play_move (tests/test_helpers.hpp), the search entry
+# points and `go`/`bench` over UCI: eight fast-label C++ binaries and the two
+# script tests that run tools/datagen. Not measured: test_perft (slow label,
+# INV-1 deep perft, stage 5 runs it in Release) and the three mate binaries
+# (DEC-167 (2) keeps them out on cost).
+#
+# Command, from the worktree root:
+#   cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+#   cmake --build build-debug -j6 --target test_leaf_walk test_datagen \
+#     test_audit_datagen_mate_on_hundredth test_audit_fen_semantics test_en_passant_key \
+#     test_audit_go_infinite test_invariants test_uci_surface datagen
+#   for t in <the ten>; do ctest --test-dir build-debug --output-on-failure \
+#     --no-tests=error -R "^${t}\$"; done
+#
+# Readings, seconds: test_leaf_walk 297.08, test_datagen 0.07,
+# test_audit_datagen_mate_on_hundredth 0.06, test_audit_fen_semantics 0.08,
+# test_en_passant_key 0.07, test_audit_go_infinite 2.78, test_invariants 18.39,
+# test_uci_surface 59.79; the eight 378.32. test_datagen_exit 2.87,
+# test_datagen_repetition 3.72; the two 6.59. All ten 384.91, every one passed.
+# test_leaf_walk is 77 % of it; the other seven fast binaries 81.24. Stage 3's six read 364 s in DEV_MANUAL.md.
+#
+# The run's console, as written:
+start 2026-12-01T20:55:57+01:00 loadavg 7.55 3.34 2.35 16/1029 1475272
+== test_leaf_walk loadavg 7.55 3.34 2.35 14/1029 1475273
+1/1 Test #11: test_leaf_walk ...................   Passed  297.08 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) = 297.09 sec
+== test_datagen loadavg 13.39 8.98 4.98 17/1033 1485471
+1/1 Test #12: test_datagen .....................   Passed    0.07 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   0.07 sec
+== test_audit_datagen_mate_on_hundredth loadavg 13.39 8.98 4.98 15/1033 1485476
+1/1 Test #13: test_audit_datagen_mate_on_hundredth ...   Passed    0.06 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   0.07 sec
+== test_audit_fen_semantics loadavg 13.39 8.98 4.98 15/1033 1485481
+1/1 Test #32: test_audit_fen_semantics .........   Passed    0.08 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   0.08 sec
+== test_en_passant_key loadavg 13.39 8.98 4.98 15/1033 1485486
+1/1 Test #33: test_en_passant_key ..............   Passed    0.07 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   0.07 sec
+== test_audit_go_infinite loadavg 13.39 8.98 4.98 5/1023 1485491
+1/1 Test #35: test_audit_go_infinite ...........   Passed    2.78 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   2.78 sec
+== test_invariants loadavg 13.44 9.07 5.03 15/1031 1485619
+1/1 Test #36: test_invariants ..................   Passed   18.39 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =  18.39 sec
+== test_uci_surface loadavg 13.88 9.45 5.25 6/1017 1486224
+1/1 Test #38: test_uci_surface .................   Passed   59.79 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =  59.79 sec
+== test_datagen_exit loadavg 12.56 9.97 5.69 5/1025 1488441
+1/1 Test #15: test_datagen_exit ................   Passed    2.87 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   2.87 sec
+== test_datagen_repetition loadavg 12.56 9.97 5.69 4/1019 1488618
+1/1 Test #17: test_datagen_repetition ..........   Passed    3.72 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   3.73 sec
+end 2026-12-01T21:02:22+01:00 loadavg 11.87 9.87 5.68 6/1014 1488780
+DEBUG-TIMES-DONE
