@@ -1,0 +1,926 @@
+# S124 part B: the 46 `Incomplete mating PV` warnings of part B's SPRT (F1's three cells alone,
+# cand-7214ce5+9c54781f5309, against 7214ce5, 8+0.08, Hash 16, two segments: 2026-11-13 07:20:57 to 12:08:21 and,
+# resumed under DEC-362, 2026-12-01 00:29 to 01:06:22, adocs/data/S124_partB_sprt.log), each checked and not assumed
+# residue, part A's method (adocs/data/S124_partA_sprt_mate_pvs.txt). 2026-12-01, by the Opus 5.5 subagent recording
+# part B's H0. Every chess claim here is a tool's: python-chess puts the position on a board and checks the lines,
+# Stockfish gives the distance, the engines give their own lines.
+#
+# INPUTS, read only: the untrimmed consoles .tuning/s124b_sprt.console (segment 1) and
+# .tuning/s124b_sprt_resume1.console (segment 2), whose line numbers the rows below give (the trimmed log drops 21
+# PV-past-a-rule blocks, so its line numbers differ: the warnings sit at the log's lines 7014 to 23576 and 24389 to
+# 26901), and the run's .tuning/sprt_s124_20261113_072057/games.pgn, all in chesso_S124_partB_sprt_2026-12-01.tar.xz in
+# the owner's archive; the two binaries the run played: the reference
+# ../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso (sha256 26f526638ee4e05b..., bench 4707943, the same file part
+# A's reference was) and the candidate's kept copy
+# .tuning/coord/S124/partB_resume/chesso-candidate.eP57w4 (sha256 05bdb5e098cbe700..., bench 4707943). Every command ran
+# from the main checkout's root; both scripts ran unchanged as committed. The PGN holds games 10057, 10058, 10059, 10061
+# and 10064 twice (adocs/data/S124_partB_segments.txt); the script finds a warning's game by its FEN and move list, and
+# no warning falls in those games.
+#
+# THE ORACLE. DEC-319 (3)'s, Stockfish at 5000000 nodes through python-chess (TOOLCHAIN.md's safe form), from the bare
+# FEN and with the game's moves. It reads a mate at every position, so DEC-320's deeper reading does not arise. The
+# comparison is S296_compare.py's `classify`.
+#
+# READING.
+#   - 46 lines from 15 searches in 10 games. Segment 1: 11 lines, the reference's 8 from 6 searches in 5 games (2910,
+#     4411, 5372, 6744, 8604) and the candidate's 3 from 3 searches in 2 games (5761, 9796). Segment 2: 35 lines, all the
+#     reference's, 6 searches in 3 games: game 10117's four consecutive searches at plies 201 to 207 print 33 of them,
+#     games 10149 and 11114 one each.
+#   - No printed distance is shorter than the oracle's, and each side is the oracle's: of the 92 readings (each line from
+#     the bare FEN and with the game's history) 30 are `ok` and 62 `longer`; none `short`, `sign` or `nomate`. The
+#     brief's stop, a distance shorter than the position's, does not arise.
+#   - Each line is legal and shorter than the distance it claims (1 to 16 plies of 9 to 31): DEC-122's short-line class
+#     (DEC-162, S202's), S296's shallow-iteration shape among them (lines printed at depths 1 to 4); that the mates came
+#     off entries the games' earlier searches wrote is inferred from the depths and node counts, as S136, S121, the
+#     family and part A inferred it; no entry is traced.
+#   - Cold, at each warning's depth, a fresh process on each binary: no incomplete line on either. Mostly cp lines and no
+#     mate; where a cold search prints mates (the reference, game 10117's positions at depths 12 to 14), each line is
+#     complete and ends in checkmate.
+#   - Warm, each game replayed at the PGN's per-move node counts through one process of the warning side's binary: one
+#     short line, the same class, and nothing shorter than the oracle's distance. Game 4411 at ply 119, the reference:
+#     depth 1, 35 nodes, mate 10 with 1 of 19 plies, where the game printed mate 13 at depth 3 and mate 15 at depth 4;
+#     the oracle reads mate 10 there. Every other replay prints only complete mate lines or none at the warning's turn,
+#     and no earlier turn of any replayed game prints an incomplete line. The replays' tables diverge from the games'.
+#   - Rates per 10000 games a side (S296_sprt_mate_pvs.py rates): the candidate 2.64 lines and 2.64 searches, the
+#     reference 37.86 lines and 10.57 searches. The game is the unit (S121): the candidate 2 games of 11358, the
+#     reference 8. Pooled over the fourteen earlier runs below (part A's and the thirteen it pooled): 16 games with a
+#     warning in 281240 side-games, 0.57 per 10000; one side's 11358 games expect 0.65, so the candidate's 2 has Poisson
+#     probability 0.14 and the reference's 8 has 4.3e-7. **The reference's count is not residue at the record's rate.**
+#     It is the same binary that printed in 2 of part A's 24760 games; what differs is the games it played. Nine of the
+#     ten games with a warning are resignations against the candidate in which the two-sided rule waited for the
+#     candidate's own report, by 1, 3, 13, 19, 31, 39, 71, 79 and 87 plies; seven of the ten end in a cell F1 scales
+#     (either side strong), and the ten last 121 to 258 plies (S124_adjudication.py's rules, read for these ten games by
+#     .tuning/coord/S124/partB_record/warn_games.py, not committed, output below). Inferred, not traced: F1's scaled
+#     report keeps such endings on the board while the reference searches mates in them (S124_adjudication.txt), and
+#     the short-line class those searches print is counted per game. A count of a known class with a likely cause,
+#     recorded; no distance is wrong and the candidate's own rate is the record's.
+#
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py warnings .tuning/s124b_sprt.console .tuning/sprt_s124_20261113_072057/games.pgn
+console line 7038, ref-7214ce5: info score mate 13 time 60 depth 13 nodes 203281 nps 3359461 hashfull 87 pv f3f2 h1h2 e2f4 d3d2 f2f3 d2b2 a7h7 h2g1 f4e2 b2e2 f3e2 g1g2 h7h4 g2g3 h4e4
+  game 2910 (Round 1455), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 1-0 {adjudication}, 180 plies; the warning at ply 172, White to move, the PGN's White is ref-7214ce5
+  searched position: 8/R7/8/8/8/3r1K2/4N3/7k w - - 39 90
+  move played there: f3f2 (n=203281); claimed mate 13, needs 25 plies; line short: 15 of 25 plies, legal
+console line 7042, ref-7214ce5: info score mate 12 time 62 depth 12 nodes 221888 nps 3538544 hashfull 151 pv e2f4 d3d2 f2f3 d2b2 a7h7 h2g1 f4e2 b2e2 f3e2 g1g2 h7h4 g2g3 h4e4
+  game 2910 (Round 1455), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 1-0 {adjudication}, 180 plies; the warning at ply 174, White to move, the PGN's White is ref-7214ce5
+  searched position: 8/R7/8/8/8/3r4/4NK1k/8 w - - 41 91
+  move played there: e2f4 (n=283243); claimed mate 12, needs 23 plies; line short: 13 of 23 plies, legal
+console line 10652, ref-7214ce5: info score mate 13 time 0 depth 3 nodes 1503 nps 4186629 hashfull 0 pv g2h2 h7g7 h2g2
+  game 4411 (Round 2206), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 121 plies; the warning at ply 119, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3R4/7K/4b3/5k2/8/8/6r1/8 b - - 17 63
+  move played there: f5f6 (n=1519595); claimed mate 13, needs 25 plies; line short: 3 of 25 plies, legal
+console line 10656, ref-7214ce5: info score mate 15 time 0 depth 4 nodes 2750 nps 4038179 hashfull 0 pv g2h2 h7g7 h2g2 g7h7
+  game 4411 (Round 2206), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 121 plies; the warning at ply 119, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3R4/7K/4b3/5k2/8/8/6r1/8 b - - 17 63
+  move played there: f5f6 (n=1519595); claimed mate 15, needs 29 plies; line short: 4 of 29 plies, legal
+console line 12990, ref-7214ce5: info score mate 5 time 0 depth 4 nodes 1278 nps 3661891 hashfull 0 pv g7g6 h6h7 f4d5 h1f1
+  game 5372 (Round 2686), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 1-0 {adjudication}, 258 plies; the warning at ply 256, White to move, the PGN's White is ref-7214ce5
+  searched position: 8/5KR1/7k/8/5N2/8/8/7r w - - 89 132
+  move played there: g7g6 (n=519983); claimed mate 5, needs 9 plies; line short: 4 of 9 plies, legal
+console line 13928, cand-7214ce5+9c54781f5309: info score mate -12 time 174 depth 14 nodes 623552 nps 3568987 hashfull 304 pv e2g2 h7a7 a2b1 c4d2 g2d2 c3d2 b1b2 a7d7 b2a3 d7d4 a3b2 d4h4 b2b3 h4g4
+  game 5761 (Round 2881), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 141 plies; the warning at ply 138, White to move, the PGN's White is cand-7214ce5+9c54781f5309
+  searched position: 8/7r/8/8/2n5/2k5/K3R3/8 w - - 30 73
+  move played there: e2g2 (n=625307); claimed mate -12, needs 24 plies; line short: 14 of 24 plies, legal
+console line 13932, cand-7214ce5+9c54781f5309: info score mate -9 time 1 depth 8 nodes 3461 nps 3265094 hashfull 0 pv a2b1 c4d2 g2d2 c3d2 b1b2 a7a4 b2b3 a4g4
+  game 5761 (Round 2881), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 141 plies; the warning at ply 140, White to move, the PGN's White is cand-7214ce5+9c54781f5309
+  searched position: 8/r7/8/8/2n5/2k5/K5R1/8 w - - 32 74
+  move played there: a2b1 (n=182573); claimed mate -9, needs 18 plies; line short: 8 of 18 plies, legal
+console line 16282, ref-7214ce5: info score mate 10 time 0 depth 8 nodes 1213 nps 2750566 hashfull 0 pv h3h6 f7g7 h6f6 g7h7 e5e6 h7g7 f6f4 g7g6
+  game 6744 (Round 3372), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 1-0 {adjudication}, 142 plies; the warning at ply 140, White to move, the PGN's White is ref-7214ce5
+  searched position: 8/5k2/8/4K3/8/7R/8/8 w - - 1 74
+  move played there: e5f5 (n=877740); claimed mate 10, needs 19 plies; line short: 8 of 19 plies, legal
+console line 20776, ref-7214ce5: info score mate 11 time 0 depth 2 nodes 110 nps 1182795 hashfull 0 pv f6e5 f8g8
+  game 8604 (Round 4302), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 1-0 {adjudication}, 146 plies; the warning at ply 144, White to move, the PGN's White is ref-7214ce5
+  searched position: 5k2/R7/4KB2/8/8/8/4r3/8 w - - 15 76
+  move played there: f6e5 (n=18155); claimed mate 11, needs 21 plies; line short: 2 of 21 plies, legal
+console line 20780, ref-7214ce5: info score mate 11 time 0 depth 3 nodes 210 nps 1478873 hashfull 0 pv f6e5 f8g8 a7g7
+  game 8604 (Round 4302), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 1-0 {adjudication}, 146 plies; the warning at ply 144, White to move, the PGN's White is ref-7214ce5
+  searched position: 5k2/R7/4KB2/8/8/8/4r3/8 w - - 15 76
+  move played there: f6e5 (n=18155); claimed mate 11, needs 21 plies; line short: 3 of 21 plies, legal
+console line 23636, cand-7214ce5+9c54781f5309: info score mate 7 time 22 depth 9 nodes 68723 nps 3076368 hashfull 51 pv c7c1 a1a2 a8e4 d2c2 e4c2 e7g6 c2g6 f4f5 g6f5 b6e6
+  game 9796 (Round 4898), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 0-1 {adjudication}, 153 plies; the warning at ply 147, Black to move, the PGN's Black is cand-7214ce5+9c54781f5309
+  searched position: q3b2k/2r1N1p1/1Q2p3/4P1Pp/p4P2/P7/1P1R2P1/K7 b - - 0 77
+  move played there: c7c1 (n=434080); claimed mate 7, needs 13 plies; line short: 10 of 13 plies, legal
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py warnings .tuning/s124b_sprt_resume1.console .tuning/sprt_s124_20261113_072057/games.pgn
+console line 175, ref-7214ce5: info score mate 12 time 20 depth 10 nodes 67100 nps 3235294 hashfull 37 pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 201, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/4n1R1/8/5k2/8/7K b - - 71 104
+  move played there: e5g4 (n=648157); claimed mate 12, needs 23 plies; line short: 11 of 23 plies, legal
+console line 179, ref-7214ce5: info score mate 12 time 48 depth 11 nodes 183303 nps 3793836 hashfull 92 pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4 g7g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 201, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/4n1R1/8/5k2/8/7K b - - 71 104
+  move played there: e5g4 (n=648157); claimed mate 12, needs 23 plies; line short: 12 of 23 plies, legal
+console line 183, ref-7214ce5: info score mate 12 time 89 depth 12 nodes 332817 nps 3711658 hashfull 152 pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 201, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/4n1R1/8/5k2/8/7K b - - 71 104
+  move played there: e5g4 (n=648157); claimed mate 12, needs 23 plies; line short: 13 of 23 plies, legal
+console line 187, ref-7214ce5: info score mate 12 time 164 depth 13 nodes 648157 nps 3933898 hashfull 263 pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 201, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/4n1R1/8/5k2/8/7K b - - 71 104
+  move played there: e5g4 (n=648157); claimed mate 12, needs 23 plies; line short: 13 of 23 plies, legal
+console line 191, ref-7214ce5: info score mate 11 time 0 depth 1 nodes 6 nps 500000 hashfull 0 pv f3g3
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 1 of 21 plies, legal
+console line 195, ref-7214ce5: info score mate 11 time 0 depth 2 nodes 27 nps 490909 hashfull 0 pv f3g3 h1g1
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 2 of 21 plies, legal
+console line 199, ref-7214ce5: info score mate 11 time 0 depth 3 nodes 70 nps 804597 hashfull 0 pv f3g3 h1g1 g4e3
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 3 of 21 plies, legal
+console line 203, ref-7214ce5: info score mate 11 time 0 depth 4 nodes 128 nps 1007874 hashfull 0 pv f3g3 h1g1 g4e3 f5g5
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 4 of 21 plies, legal
+console line 207, ref-7214ce5: info score mate 11 time 14 depth 9 nodes 23282 nps 1555036 hashfull 14 pv f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 9 of 21 plies, legal
+console line 211, ref-7214ce5: info score mate 11 time 18 depth 10 nodes 36212 nps 1942599 hashfull 17 pv f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4 g7g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 10 of 21 plies, legal
+console line 215, ref-7214ce5: info score mate 11 time 25 depth 11 nodes 68437 nps 2659813 hashfull 35 pv f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 11 of 21 plies, legal
+console line 219, ref-7214ce5: info score mate 11 time 40 depth 12 nodes 122027 nps 3019648 hashfull 59 pv f3g3 h1g1 g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4 h2g2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 11, needs 21 plies; line short: 12 of 21 plies, legal
+console line 223, ref-7214ce5: info score mate 13 time 119 depth 14 nodes 419703 nps 3515807 hashfull 194 pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1 g2f2 e1e7 f2g2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 203, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/5k2/8/7K b - - 73 105
+  move played there: f3g3 (n=419703); claimed mate 13, needs 25 plies; line short: 16 of 25 plies, legal
+console line 227, ref-7214ce5: info score mate 12 time 0 depth 3 nodes 581 nps 4401515 hashfull 0 pv g4e3 f5g5 g3f3
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 12, needs 23 plies; line short: 3 of 23 plies, legal
+console line 231, ref-7214ce5: info score mate 12 time 1 depth 7 nodes 8433 nps 5426640 hashfull 2 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 12, needs 23 plies; line short: 7 of 23 plies, legal
+console line 235, ref-7214ce5: info score mate 16 time 2 depth 8 nodes 14983 nps 5528782 hashfull 3 pv g4e3 f5g5 g3f3 g1h1 e3g4 g5f5 f3g3 h1g1
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 16, needs 31 plies; line short: 8 of 31 plies, legal
+console line 239, ref-7214ce5: info score mate 12 time 9 depth 10 nodes 52511 nps 5619154 hashfull 28 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1 g2f2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 12, needs 23 plies; line short: 12 of 23 plies, legal
+console line 243, ref-7214ce5: info score mate 12 time 18 depth 11 nodes 118004 nps 6237327 hashfull 61 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1 g2f2 e1e7
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 12, needs 23 plies; line short: 13 of 23 plies, legal
+console line 247, ref-7214ce5: info score mate 12 time 47 depth 12 nodes 223301 nps 4719953 hashfull 104 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1 g2f2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 12, needs 23 plies; line short: 12 of 23 plies, legal
+console line 251, ref-7214ce5: info score mate 12 time 89 depth 13 nodes 397567 nps 4433222 hashfull 165 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1 g2f2 e1e7
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 12, needs 23 plies; line short: 13 of 23 plies, legal
+console line 255, ref-7214ce5: info score mate 12 time 186 depth 14 nodes 733200 nps 3923541 hashfull 309 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1 g2f2 e1e7 f2g2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 205, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/5R2/6n1/6k1/8/6K1 b - - 75 106
+  move played there: g4e3 (n=733200); claimed mate 12, needs 23 plies; line short: 14 of 23 plies, legal
+console line 259, ref-7214ce5: info score mate 11 time 0 depth 1 nodes 7 nps 500000 hashfull 0 pv g3f3
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 1 of 21 plies, legal
+console line 263, ref-7214ce5: info score mate 11 time 0 depth 2 nodes 29 nps 500000 hashfull 0 pv g3f3 g1h1
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 2 of 21 plies, legal
+console line 267, ref-7214ce5: info score mate 11 time 0 depth 3 nodes 77 nps 827956 hashfull 0 pv g3f3 g1h1 d8d1
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 3 of 21 plies, legal
+console line 271, ref-7214ce5: info score mate 11 time 0 depth 4 nodes 127 nps 954887 hashfull 0 pv g3f3 g1h1 d8d1 h1h2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 4 of 21 plies, legal
+console line 275, ref-7214ce5: info score mate 11 time 0 depth 5 nodes 202 nps 1097826 hashfull 0 pv g3f3 g1h1 d8d1 h1h2 e3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 5 of 21 plies, legal
+console line 279, ref-7214ce5: info score mate 11 time 0 depth 6 nodes 279 nps 1223684 hashfull 0 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 6 of 21 plies, legal
+console line 283, ref-7214ce5: info score mate 11 time 0 depth 7 nodes 374 nps 1355072 hashfull 0 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 7 of 21 plies, legal
+console line 287, ref-7214ce5: info score mate 11 time 0 depth 8 nodes 470 nps 1473354 hashfull 0 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 8 of 21 plies, legal
+console line 291, ref-7214ce5: info score mate 11 time 0 depth 9 nodes 693 nps 1711111 hashfull 0 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 9 of 21 plies, legal
+console line 295, ref-7214ce5: info score mate 11 time 0 depth 10 nodes 1432 nps 2366942 hashfull 0 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1e1 g2f2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 10 of 21 plies, legal
+console line 299, ref-7214ce5: info score mate 11 time 12 depth 12 nodes 40773 nps 3330855 hashfull 19 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1d7 g2f2 d7e7 f2g2
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 12 of 21 plies, legal
+console line 303, ref-7214ce5: info score mate 11 time 27 depth 13 nodes 106934 nps 3844472 hashfull 59 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1d7 g2f2 d7e7 f2g2 e7f7
+  game 10117 (Round 5059), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 209 plies; the warning at ply 207, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 3r4/8/8/6R1/8/4n1k1/8/6K1 b - - 77 107
+  move played there: g3f3 (n=463450); claimed mate 11, needs 21 plies; line short: 13 of 21 plies, legal
+console line 371, ref-7214ce5: info score mate 9 time 0 depth 3 nodes 184 nps 2329113 hashfull 0 pv f3f4 h2h3 g6g1
+  game 10149 (Round 5075), cand-7214ce5+9c54781f5309 vs ref-7214ce5, 0-1 {adjudication}, 147 plies; the warning at ply 145, Black to move, the PGN's Black is ref-7214ce5
+  searched position: 8/8/6r1/8/5R2/5k2/7K/8 b - - 0 76
+  move played there: f3f4 (n=579916); claimed mate 9, needs 17 plies; line short: 3 of 17 plies, legal
+console line 2711, ref-7214ce5: info score mate 13 time 0 depth 1 nodes 30 nps 731707 hashfull 0 pv d5e7
+  game 11114 (Round 5557), ref-7214ce5 vs cand-7214ce5+9c54781f5309, 1-0 {adjudication}, 182 plies; the warning at ply 172, White to move, the PGN's White is ref-7214ce5
+  searched position: 7k/3r4/5K2/3N4/R7/8/8/8 w - - 79 90
+  move played there: d5e7 (n=1414708); claimed mate 13, needs 25 plies; line short: 1 of 25 plies, legal
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py oracle .tuning/s124b_sprt.console .tuning/sprt_s124_20261113_072057/games.pgn
+oracle: Stockfish dev-20260810-5062aee5, go nodes 5000000, python-chess analyse, ucinewgame per call, default Hash and Threads
+console line 7038, ref-7214ce5, game 2910, White to move: engine mate 13 at depth 13
+  oracle (fen): mate 12, depth 69, nodes 5000109, pv f3f2 h1h2 e2f4 d3d2 f2f3 d2b2 -> longer
+  oracle (history): mate 12, depth 69, nodes 5000109, pv f3f2 h1h2 e2f4 d3d2 f2f3 d2b2 -> longer
+console line 7042, ref-7214ce5, game 2910, White to move: engine mate 12 at depth 12
+  oracle (fen): mate 11, depth 70, nodes 5000377, pv e2f4 d3d2 f2f3 d2b2 a7h7 h2g1 -> longer
+  oracle (history): mate 11, depth 70, nodes 5000377, pv e2f4 d3d2 f2f3 d2b2 a7h7 h2g1 -> longer
+console line 10652, ref-7214ce5, game 4411, Black to move: engine mate 13 at depth 3
+  oracle (fen): mate 10, depth 72, nodes 5000452, pv f5f6 d8f8 e6f7 f8f7 f6f7 h7h6 -> longer
+  oracle (history): mate 10, depth 72, nodes 5000452, pv f5f6 d8f8 e6f7 f8f7 f6f7 h7h6 -> longer
+console line 10656, ref-7214ce5, game 4411, Black to move: engine mate 15 at depth 4
+  oracle (fen): mate 10, depth 72, nodes 5000452, pv f5f6 d8f8 e6f7 f8f7 f6f7 h7h6 -> longer
+  oracle (history): mate 10, depth 72, nodes 5000452, pv f5f6 d8f8 e6f7 f8f7 f6f7 h7h6 -> longer
+console line 12990, ref-7214ce5, game 5372, White to move: engine mate 5 at depth 4
+  oracle (fen): mate 5, depth 163, nodes 5000382, pv g7g6 h6h7 f4d5 h7h8 g6g8 h8h7 -> ok
+  oracle (history): mate 5, depth 163, nodes 5000382, pv g7g6 h6h7 f4d5 h7h8 g6g8 h8h7 -> ok
+console line 13928, cand-7214ce5+9c54781f5309, game 5761, White to move: engine mate -12 at depth 14
+  oracle (fen): mate -9, depth 78, nodes 5000404, pv e2g2 h7a7 a2b1 c4d2 g2d2 c3d2 -> longer
+  oracle (history): mate -9, depth 78, nodes 5000404, pv e2g2 h7a7 a2b1 c4d2 g2d2 c3d2 -> longer
+console line 13932, cand-7214ce5+9c54781f5309, game 5761, White to move: engine mate -9 at depth 8
+  oracle (fen): mate -8, depth 87, nodes 5000201, pv a2b1 c4d2 g2d2 c3d2 b1b2 a7a4 -> longer
+  oracle (history): mate -8, depth 87, nodes 5000201, pv a2b1 c4d2 g2d2 c3d2 b1b2 a7a4 -> longer
+console line 16282, ref-7214ce5, game 6744, White to move: engine mate 10 at depth 8
+  oracle (fen): mate 8, depth 81, nodes 5000474, pv h3g3 f7e7 g3g7 e7f8 g7d7 f8e8 -> longer
+  oracle (history): mate 8, depth 81, nodes 5000474, pv h3g3 f7e7 g3g7 e7f8 g7d7 f8e8 -> longer
+console line 20776, ref-7214ce5, game 8604, White to move: engine mate 11 at depth 2
+  oracle (fen): mate 11, depth 70, nodes 5000174, pv f6e5 f8g8 a7g7 g8f8 g7h7 e2g2 -> ok
+  oracle (history): mate 11, depth 70, nodes 5000174, pv f6e5 f8g8 a7g7 g8f8 g7h7 e2g2 -> ok
+console line 20780, ref-7214ce5, game 8604, White to move: engine mate 11 at depth 3
+  oracle (fen): mate 11, depth 70, nodes 5000174, pv f6e5 f8g8 a7g7 g8f8 g7h7 e2g2 -> ok
+  oracle (history): mate 11, depth 70, nodes 5000174, pv f6e5 f8g8 a7g7 g8f8 g7h7 e2g2 -> ok
+console line 23636, cand-7214ce5+9c54781f5309, game 9796, Black to move: engine mate 7 at depth 9
+  oracle (fen): mate 6, depth 102, nodes 5000021, pv c7c1 a1a2 a8e4 d2d3 e4d3 e7g6 -> longer
+  oracle (history): mate 6, depth 102, nodes 5000021, pv c7c1 a1a2 a8e4 d2d3 e4d3 e7g6 -> longer
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py oracle .tuning/s124b_sprt_resume1.console .tuning/sprt_s124_20261113_072057/games.pgn
+oracle: Stockfish dev-20260810-5062aee5, go nodes 5000000, python-chess analyse, ucinewgame per call, default Hash and Threads
+console line 175, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 10
+  oracle (fen): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+  oracle (history): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+console line 179, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 11
+  oracle (fen): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+  oracle (history): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+console line 183, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 12
+  oracle (fen): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+  oracle (history): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+console line 187, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 13
+  oracle (fen): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+  oracle (history): mate 12, depth 43, nodes 5000486, pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 -> ok
+console line 191, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 1
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 195, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 2
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 199, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 3
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 203, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 4
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 207, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 9
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 211, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 10
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 215, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 11
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 219, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 12
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> ok
+console line 223, ref-7214ce5, game 10117, Black to move: engine mate 13 at depth 14
+  oracle (fen): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> longer
+  oracle (history): mate 11, depth 69, nodes 5000082, pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 -> longer
+console line 227, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 3
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 231, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 7
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 235, ref-7214ce5, game 10117, Black to move: engine mate 16 at depth 8
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 239, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 10
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 243, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 11
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 247, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 12
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 251, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 13
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 255, ref-7214ce5, game 10117, Black to move: engine mate 12 at depth 14
+  oracle (fen): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+  oracle (history): mate 10, depth 71, nodes 5000184, pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 -> longer
+console line 259, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 1
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 263, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 2
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 267, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 3
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 271, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 4
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 275, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 5
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 279, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 6
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 283, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 7
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 287, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 8
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 291, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 9
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 295, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 10
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 299, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 12
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 303, ref-7214ce5, game 10117, Black to move: engine mate 11 at depth 13
+  oracle (fen): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+  oracle (history): mate 9, depth 75, nodes 5000508, pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 -> longer
+console line 371, ref-7214ce5, game 10149, Black to move: engine mate 9 at depth 3
+  oracle (fen): mate 5, depth 245, nodes 1288212, pv f3f4 h2h3 g6g5 h3h2 f4f3 h2h1 -> longer
+  oracle (history): mate 5, depth 245, nodes 1288212, pv f3f4 h2h3 g6g5 h3h2 f4f3 h2h1 -> longer
+console line 2711, ref-7214ce5, game 11114, White to move: engine mate 13 at depth 1
+  oracle (fen): mate 12, depth 49, nodes 5000414, pv d5e7 d7d6 f6f7 h8h7 e7f5 d6d7 -> longer
+  oracle (history): mate 12, depth 50, nodes 5000095, pv d5e7 d7d6 f6f7 h8h7 e7f5 d6d7 -> longer
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py cold .tuning/s124b_sprt.console .tuning/sprt_s124_20261113_072057/games.pgn --engines cand=.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4 ref=../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso
+console line 7038, ref-7214ce5, game 2910: printed mate 13 at depth 13, 15 plies
+  cand, cold, go depth 13:
+    last: info score cp 104 time 41 depth 13 nodes 173466 nps 4167851 hashfull 86 pv f3f2 h1h2 a7g7 d3a3 g7g2 h2h3 g2g6 a3a4 e2g1 h3h4 g6d6 h4h5 d6f6 h5g4 f2e1 g4g3
+    no mate line; bestmove f3f2 ponder h1h2
+  ref, cold, go depth 13:
+    last: info score cp 407 time 36 depth 13 nodes 150014 nps 4143689 hashfull 64 pv f3f2 h1h2 e2f4 d3d2 f2f3 h2h1 a7g7 d2h2 f4e2 h2h3 f3e4 h1h2 e2f4 h3b3
+    no mate line; bestmove f3f2 ponder h1h2
+console line 7042, ref-7214ce5, game 2910: printed mate 12 at depth 12, 13 plies
+  cand, cold, go depth 12:
+    last: info score cp 117 time 33 depth 12 nodes 139314 nps 4165963 hashfull 68 pv a7g7 d3a3 g7g2 h2h3 g2g6 a3a2 g6e6 h3g4 f2f1 g4g5 f1e1 a2a1 e1f2
+    no mate line; bestmove a7g7 ponder d3a3
+  ref, cold, go depth 12:
+    last: info score cp 610 time 29 depth 12 nodes 123264 nps 4208542 hashfull 55 pv e2f4 d3d2 f2f3 h2g1 f4e2 d2e2 f3e2 g1h2 e2d3 h2g3 a7g7 g3f3 d3d4 f3f4
+    no mate line; bestmove e2f4 ponder d3d2
+console line 10652, ref-7214ce5, game 4411: printed mate 13 at depth 3, 3 plies
+  cand, cold, go depth 3:
+    last: info score cp 124 time 0 depth 3 nodes 481 nps 3700000 hashfull 0 pv g2h2 h7g7 h2e2
+    no mate line; bestmove g2h2 ponder h7g7
+  ref, cold, go depth 3:
+    last: info score cp 447 time 0 depth 3 nodes 1083 nps 5157142 hashfull 0 pv f5f4 h7h6 g2e2
+    no mate line; bestmove f5f4 ponder h7h6
+console line 10656, ref-7214ce5, game 4411: printed mate 15 at depth 4, 4 plies
+  cand, cold, go depth 4:
+    last: info score cp 65 time 0 depth 4 nodes 2205 nps 4383697 hashfull 1 pv f5f6 d8f8 f6e7 f8f1
+    no mate line; bestmove f5f6 ponder d8f8
+  ref, cold, go depth 4:
+    last: info score cp 433 time 0 depth 4 nodes 1907 nps 5224657 hashfull 0 pv f5f4 h7h6 f4f3 d8e8
+    no mate line; bestmove f5f4 ponder h7h6
+console line 12990, ref-7214ce5, game 5372: printed mate 5 at depth 4, 4 plies
+  cand, cold, go depth 4:
+    last: info score cp 103 time 0 depth 4 nodes 2499 nps 4446619 hashfull 0 pv f4e6 h1e1 g7g6 h6h7
+    no mate line; bestmove f4e6 ponder h1e1
+  ref, cold, go depth 4:
+    last: info score cp 452 time 0 depth 4 nodes 1825 nps 4777486 hashfull 1 pv g7g6 h6h7 g6g7 h7h8
+    no mate line; bestmove g7g6 ponder h6h7
+console line 13928, cand-7214ce5+9c54781f5309, game 5761: printed mate -12 at depth 14, 14 plies
+  cand, cold, go depth 14:
+    last: info score cp -749 time 19 depth 14 nodes 85780 nps 4426669 hashfull 37 pv a2a1 c3b3 e2e1 b3c2 e1e2 c4d2 e2d2 c2d2 a1b1 h7a7 b1b2 a7a4 b2b3 a4d4 b3b2 d4d3 b2b1 d3g3 b1a1
+    no mate line; bestmove a2a1 ponder c3b3
+  ref, cold, go depth 14:
+    last: info score cp -744 time 11 depth 14 nodes 49114 nps 4464503 hashfull 19 pv a2a1 h7h1 a1a2 h1h6 e2f2 h6a6 a2b1 c4d2 f2d2 c3d2 b1b2 a6a4 b2b3 a4f4 b3b2 f4f3 b2a1 f3c3 a1b2 c3h3 b2a2 h3c3
+    no mate line; bestmove a2a1 ponder h7h1
+console line 13932, cand-7214ce5+9c54781f5309, game 5761: printed mate -9 at depth 8, 8 plies
+  cand, cold, go depth 8:
+    last: info score cp -729 time 0 depth 8 nodes 4312 nps 5061032 hashfull 0 pv a2b1 c4d2 g2d2 c3d2 b1b2 a7a4 b2b3 a4g4 b3a3 d2c3
+    no mate line; bestmove a2b1 ponder c4d2
+  ref, cold, go depth 8:
+    last: info score cp -752 time 0 depth 8 nodes 3149 nps 4610541 hashfull 0 pv a2b1 c4d2 g2d2 c3d2 b1b2 a7a4 b2b3 a4g4 b3a3 d2c3 a3a2 c3d2
+    no mate line; bestmove a2b1 ponder c4d2
+console line 16282, ref-7214ce5, game 6744: printed mate 10 at depth 8, 8 plies
+  cand, cold, go depth 8:
+    last: info score cp 693 time 1 depth 8 nodes 7288 nps 5978671 hashfull 2 pv h3g3 f7e7 g3g7 e7f8 e5f6 f8e8 g7e7 e8d8
+    no mate line; bestmove h3g3 ponder f7e7
+  ref, cold, go depth 8:
+    last: info score cp 693 time 1 depth 8 nodes 7288 nps 6078398 hashfull 2 pv h3g3 f7e7 g3g7 e7f8 e5f6 f8e8 g7e7 e8d8
+    no mate line; bestmove h3g3 ponder f7e7
+console line 20776, ref-7214ce5, game 8604: printed mate 11 at depth 2, 2 plies
+  cand, cold, go depth 2:
+    last: info score cp 88 time 0 depth 2 nodes 108 nps 2842105 hashfull 0 pv e6f5 f8e8
+    no mate line; bestmove e6f5 ponder f8e8
+  ref, cold, go depth 2:
+    last: info score cp 462 time 0 depth 2 nodes 118 nps 2510638 hashfull 0 pv e6f5 f8g8
+    no mate line; bestmove e6f5 ponder f8g8
+console line 20780, ref-7214ce5, game 8604: printed mate 11 at depth 3, 3 plies
+  cand, cold, go depth 3:
+    last: info score cp 105 time 0 depth 3 nodes 406 nps 4019801 hashfull 0 pv e6f5 f8e8 a7a8
+    no mate line; bestmove e6f5 ponder f8e8
+  ref, cold, go depth 3:
+    last: info score cp 475 time 0 depth 3 nodes 781 nps 4943037 hashfull 0 pv e6f5 f8g8 a7c7
+    no mate line; bestmove e6f5 ponder f8g8
+console line 23636, cand-7214ce5+9c54781f5309, game 9796: printed mate 7 at depth 9, 10 plies
+  cand, cold, go depth 9:
+    last: info score cp 862 time 12 depth 9 nodes 47249 nps 3877954 hashfull 24 pv c7c1 a1a2 a8e4 d2d3 e4c4 d3b3 a4b3 b6b3 c1a1 a2a1 c4b3
+    no mate line; bestmove c7c1 ponder a1a2
+  ref, cold, go depth 9:
+    last: info score cp 862 time 12 depth 9 nodes 47249 nps 3816558 hashfull 24 pv c7c1 a1a2 a8e4 d2d3 e4c4 d3b3 a4b3 b6b3 c1a1 a2a1 c4b3
+    no mate line; bestmove c7c1 ponder a1a2
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py cold .tuning/s124b_sprt_resume1.console .tuning/sprt_s124_20261113_072057/games.pgn --engines cand=.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4 ref=../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso
+console line 175, ref-7214ce5, game 10117: printed mate 12 at depth 10, 11 plies
+  cand, cold, go depth 10:
+    last: info score cp 111 time 9 depth 10 nodes 41000 nps 4289600 hashfull 17 pv e5g4 g5f5 f3e2 f5f7 g4e5 f7g7 e5f3 h1g2 d8e8 g7g4 e8e7 g4g8 e7e3
+    no mate line; bestmove e5g4 ponder g5f5
+  ref, cold, go depth 10:
+    last: info score cp 480 time 8 depth 10 nodes 38498 nps 4326104 hashfull 17 pv e5g4 g5f5 f3g3 h1g1 d8a8 f5f1 a8a2 f1c1 g4e3 g1h1 a2h2 h1g1 h2g2 g1h1
+    no mate line; bestmove e5g4 ponder g5f5
+console line 179, ref-7214ce5, game 10117: printed mate 12 at depth 11, 12 plies
+  cand, cold, go depth 11:
+    last: info score cp 111 time 14 depth 11 nodes 58582 nps 4023212 hashfull 23 pv e5g4 g5f5 f3e2 f5f7 g4e5 f7g7 e5f3 h1g2 d8e8 g7g4 e8e7 g4g8
+    no mate line; bestmove e5g4 ponder g5f5
+  ref, cold, go depth 11:
+    last: info score cp 476 time 24 depth 11 nodes 102968 nps 4186371 hashfull 49 pv e5g4 g5f5 f3g3 h1g1 d8a8 f5f7 a8a1 f7f1 a1a6 f1b1 a6a3 g1f1 a3f3 f1e2 g3g2
+    no mate line; bestmove e5g4 ponder g5f5
+console line 183, ref-7214ce5, game 10117: printed mate 12 at depth 12, 13 plies
+  cand, cold, go depth 12:
+    last: info score cp 169 time 25 depth 12 nodes 105408 nps 4183023 hashfull 46 pv e5g4 g5f5 f3g3 h1g1 d8a8 f5f7 a8a6 g1f1 a6a1 f1e2 g3g2 f7h7 g4h2 h7h8 g2g1
+    no mate line; bestmove e5g4 ponder g5f5
+  ref, cold, go depth 12:
+    last: info score cp 479 time 31 depth 12 nodes 127407 nps 4054577 hashfull 66 pv e5g4 g5f5 f3g3 h1g1 d8a8 f5f7 a8a1 f7f1 a1a6 f1b1 g4e5 g1f1 a6f6 f1e1 f6f2 b1b7 g3g2
+    no mate line; bestmove e5g4 ponder g5f5
+console line 187, ref-7214ce5, game 10117: printed mate 12 at depth 13, 13 plies
+  cand, cold, go depth 13:
+    last: info score cp 173 time 40 depth 13 nodes 169975 nps 4226026 hashfull 72 pv e5g4 g5f5 f3g3 h1g1 d8a8 f5f7 a8a3 f7f8 a3a2 g1f1 g4h2 f1e1 g3g2 e1d1 g2h1 f8h8 a2a1 d1c2 a1f1 c2b2 f1f2 b2b1
+    no mate line; bestmove e5g4 ponder g5f5
+  ref, cold, go depth 13:
+    last: info score cp 478 time 47 depth 13 nodes 198143 nps 4148809 hashfull 99 pv f3f2 g5g2 f2f3 g2g7 d8d2 g7g8 d2c2 g8g7 c2c1 g7g1 c1c3 g1g5 e5g4 h1g1
+    no mate line; bestmove f3f2 ponder g5g2
+console line 191, ref-7214ce5, game 10117: printed mate 11 at depth 1, 1 plies
+  cand, cold, go depth 1:
+    last: info score cp 94 time 0 depth 1 nodes 13 nps 1444444 hashfull 0 pv f3e2
+    no mate line; bestmove f3e2
+  ref, cold, go depth 1:
+    last: info score cp 472 time 0 depth 1 nodes 13 nps 1300000 hashfull 0 pv f3g3
+    no mate line; bestmove f3g3
+console line 195, ref-7214ce5, game 10117: printed mate 11 at depth 2, 2 plies
+  cand, cold, go depth 2:
+    last: info score cp 80 time 0 depth 2 nodes 69 nps 1642857 hashfull 0 pv f3e2 f5g5
+    no mate line; bestmove f3e2 ponder f5g5
+  ref, cold, go depth 2:
+    last: info score cp 435 time 0 depth 2 nodes 89 nps 2022727 hashfull 0 pv f3e2 h1g2
+    no mate line; bestmove f3e2 ponder h1g2
+console line 199, ref-7214ce5, game 10117: printed mate 11 at depth 3, 3 plies
+  cand, cold, go depth 3:
+    last: info score cp 108 time 0 depth 3 nodes 497 nps 3882812 hashfull 0 pv f3g3 f5f1 g4f2
+    no mate line; bestmove f3g3 ponder f5f1
+  ref, cold, go depth 3:
+    last: info score cp 521 time 0 depth 3 nodes 538 nps 3870503 hashfull 0 pv f3g3 f5f1 d8d2
+    no mate line; bestmove f3g3 ponder f5f1
+console line 203, ref-7214ce5, game 10117: printed mate 11 at depth 4, 4 plies
+  cand, cold, go depth 4:
+    last: info score cp 108 time 0 depth 4 nodes 680 nps 4473684 hashfull 0 pv f3g3 f5f1 g4f2 h1g1
+    no mate line; bestmove f3g3 ponder f5f1
+  ref, cold, go depth 4:
+    last: info score cp 490 time 0 depth 4 nodes 1001 nps 5133333 hashfull 0 pv f3g3 f5f1 d8d2 f1f7
+    no mate line; bestmove f3g3 ponder f5f1
+console line 207, ref-7214ce5, game 10117: printed mate 11 at depth 9, 9 plies
+  cand, cold, go depth 9:
+    last: info score cp 118 time 4 depth 9 nodes 19002 nps 4232071 hashfull 15 pv f3e2 f5c5 d8d1 h1g2 g4e3 g2g3 d1g1 g3h2 g1g2 h2h1 e2f1
+    no mate line; bestmove f3e2 ponder f5c5
+  ref, cold, go depth 9:
+    last: info score cp 498 time 7 depth 9 nodes 31154 nps 4234606 hashfull 21 pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 d8d2 g5g8 e3g4 g8f8 f3e2
+    no mate line; bestmove f3g3 ponder h1g1
+console line 211, ref-7214ce5, game 10117: printed mate 11 at depth 10, 10 plies
+  cand, cold, go depth 10:
+    last: info score cp 136 time 10 depth 10 nodes 44826 nps 4174909 hashfull 36 pv f3e2 f5c5 d8d1 h1g2 g4e3 g2g3 e2f1 c5e5 d1d3 e5e6 e3c4 g3h2 c4d2
+    no mate line; bestmove f3e2 ponder f5c5
+  ref, cold, go depth 10:
+    last: info score cp 477 time 9 depth 10 nodes 39322 nps 4094335 hashfull 25 pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 d8d2 g5g8 e3g4 g8f8 f3g3 h1g1 d2g2 g1f1
+    no mate line; bestmove f3g3 ponder h1g1
+console line 215, ref-7214ce5, game 10117: printed mate 11 at depth 11, 11 plies
+  cand, cold, go depth 11:
+    last: info score cp 136 time 17 depth 11 nodes 73748 nps 4214171 hashfull 46 pv f3e2 f5c5 d8d1 h1g2 g4e3 g2g3 e2f1 c5c7 e3d5 c7a7 f1g1 g3f3 d5b4 f3e2 d1f1
+    no mate line; bestmove f3e2 ponder f5c5
+  ref, cold, go depth 11:
+    last: info score cp 489 time 11 depth 11 nodes 46270 nps 4137160 hashfull 32 pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 d8d2 g5g8 e3g4 g8f8 f3g3 h1g1 d2g2 g1f1 g4e3 f1e1 g2c2
+    no mate line; bestmove f3g3 ponder h1g1
+console line 219, ref-7214ce5, game 10117: printed mate 11 at depth 12, 12 plies
+  cand, cold, go depth 12:
+    last: info score cp 136 time 26 depth 12 nodes 110272 nps 4165136 hashfull 68 pv f3e2 f5c5 d8d1 h1g2 g4e3 g2g3 e2f1 c5e5 d1d3 e5e6 e3d1 g3f4 d1f2 e6f6 f1g1 f4f5
+    no mate line; bestmove f3e2 ponder f5c5
+  ref, cold, go depth 12:
+    last: info score cp 710 time 15 depth 12 nodes 63469 nps 4077150 hashfull 41 pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h2 e3g4 g5g4 f3g4 h2g2 d8d2 g2f1 d2h2 f1g1 h2b2
+    no mate line; bestmove f3g3 ponder h1g1
+console line 223, ref-7214ce5, game 10117: printed mate 13 at depth 14, 16 plies
+  cand, cold, go depth 14:
+    last: info score cp 707 time 75 depth 14 nodes 338129 nps 4455984 hashfull 170 pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 d8d4 h1g1 d4d1 g1h2 e3g4 g5g4 f3g4 h2g2 d1d2 g2g1 d2e2 g1f1
+    no mate line; bestmove f3g3 ponder h1g1
+  ref, cold, go depth 14:
+    last: info score cp 1079 time 26 depth 14 nodes 116142 nps 4359030 hashfull 64 pv f3g3 h1g1 g4e3 f5g5 g3f3 g1h2 e3g4 g5g4 f3g4 h2g2 d8d2 g2f1 g4f3 f1g1 d2f2 g1h1 f2b2 h1g1 b2d2
+    no mate line; bestmove f3g3 ponder h1g1
+console line 227, ref-7214ce5, game 10117: printed mate 12 at depth 3, 3 plies
+  cand, cold, go depth 3:
+    last: info score cp 91 time 0 depth 3 nodes 1087 nps 5009216 hashfull 0 pv g4e3 f5g5 g3f4
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 3:
+    last: info score cp 506 time 0 depth 3 nodes 1073 nps 5391959 hashfull 0 pv d8b8 f5f1 b8b2
+    no mate line; bestmove d8b8 ponder f5f1
+console line 231, ref-7214ce5, game 10117: printed mate 12 at depth 7, 7 plies
+  cand, cold, go depth 7:
+    last: info score cp 113 time 1 depth 7 nodes 8713 nps 4454498 hashfull 2 pv g4e3 f5g5 g3f3 g5h5 d8d1 g1h2 f3f2
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 7:
+    last: info score cp 511 time 1 depth 7 nodes 6808 nps 4523588 hashfull 4 pv d8c8 f5f1 c8c2 f1a1 c2g2 g1f1 g2b2
+    no mate line; bestmove d8c8 ponder f5f1
+console line 235, ref-7214ce5, game 10117: printed mate 16 at depth 8, 8 plies
+  cand, cold, go depth 8:
+    last: info score cp 145 time 2 depth 8 nodes 11799 nps 4663636 hashfull 4 pv g4e3 f5g5 g3f3 g1h1 f3f2 g5h5 d8d1 h1h2 f2f1
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 8:
+    last: info score cp 505 time 4 depth 8 nodes 19185 nps 4545131 hashfull 8 pv d8e8 f5f1 e8e2 f1f8 e2c2 g1f1 g4e3 f1e1 g3g2
+    no mate line; bestmove d8e8 ponder f5f1
+console line 239, ref-7214ce5, game 10117: printed mate 12 at depth 10, 12 plies
+  cand, cold, go depth 10:
+    last: info score cp 152 time 6 depth 10 nodes 30789 nps 4446707 hashfull 12 pv g4e3 f5g5 g3f3 g1h1 f3f2 g5h5 d8d1 h1h2 e3f1 h2h3 d1d3 h3h4 f1g3
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 10:
+    last: info score cp 484 time 9 depth 10 nodes 39617 nps 4325944 hashfull 20 pv d8c8 f5f7 c8c1 f7f1 c1c7 f1f8 c7c2 g1f1 g4e3 f1e1 g3g2
+    no mate line; bestmove d8c8 ponder f5f7
+console line 243, ref-7214ce5, game 10117: printed mate 12 at depth 11, 13 plies
+  cand, cold, go depth 11:
+    last: info score cp 164 time 8 depth 11 nodes 38650 nps 4482718 hashfull 15 pv g4e3 f5g5 g3f3 g1h1 f3f2 g5h5 d8d1 h1h2 e3f1 h2h3 f2g1 h3g4 f1e3 g4g3 d1f1
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 11:
+    last: info score cp 483 time 12 depth 11 nodes 53327 nps 4342589 hashfull 26 pv d8c8 f5f7 c8c1 f7f1 c1c7 f1a1 c7c3 g1f1 c3c2 a1a3 g3f4 a3a7 f4g3
+    no mate line; bestmove d8c8 ponder f5f7
+console line 247, ref-7214ce5, game 10117: printed mate 12 at depth 12, 12 plies
+  cand, cold, go depth 12:
+    last: info score cp 711 time 13 depth 12 nodes 58697 nps 4462292 hashfull 27 pv g4e3 f5g5 g3f3 g1h2 e3g4 g5g4 f3g4 h2g2 d8d2 g2f1 d2h2 f1g1 h2e2 g1f1
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 12:
+    last: info score cp 764 time 24 depth 12 nodes 105730 nps 4292209 hashfull 55 pv g4e3 f5g5 g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2f2 g1h1 f2g2
+    no mate line; bestmove g4e3 ponder f5g5
+console line 251, ref-7214ce5, game 10117: printed mate 12 at depth 13, 13 plies
+  cand, cold, go depth 13:
+    last: info score cp 722 time 24 depth 13 nodes 128693 nps 5198666 hashfull 60 pv g4e3 f5g5 g3f3 g1h1 f3f2 g5h5 f2g3 h5g5 e3g4 g5g4 g3g4 h1g2 d8d2 g2f1 g4f3 f1g1 d2d3
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 13:
+    depth 13 nodes   677844 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    last: info score mate 10 time 107 depth 13 nodes 677844 nps 6319693 hashfull 347 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2c2 g1h1 f3g3 h1g1 c2c1
+    0 incomplete; bestmove g4e3 ponder f5g5
+console line 255, ref-7214ce5, game 10117: printed mate 12 at depth 14, 14 plies
+  cand, cold, go depth 14:
+    last: info score cp 722 time 42 depth 14 nodes 257473 nps 6078354 hashfull 109 pv g4e3 f5g5 g3f3 g1h1 f3f2 g5h5 f2g3 h5g5 e3g4 g5g4 g3g4 h1g2 d8d2 g2f1 g4f3 f1g1 d2d3
+    no mate line; bestmove g4e3 ponder f5g5
+  ref, cold, go depth 14:
+    depth 13 nodes   677844 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth 14 nodes  1020183 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    last: info score mate 10 time 154 depth 14 nodes 1020183 nps 6589520 hashfull 453 pv g4e3 f5g5 g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2c2 g1h1 f3g3 h1g1 c2c1
+    0 incomplete; bestmove g4e3 ponder f5g5
+console line 259, ref-7214ce5, game 10117: printed mate 11 at depth 1, 1 plies
+  cand, cold, go depth 1:
+    last: info score cp 91 time 0 depth 1 nodes 13 nps 1181818 hashfull 0 pv g3f4
+    no mate line; bestmove g3f4
+  ref, cold, go depth 1:
+    last: info score cp 420 time 0 depth 1 nodes 15 nps 1363636 hashfull 0 pv g3f3
+    no mate line; bestmove g3f3
+console line 263, ref-7214ce5, game 10117: printed mate 11 at depth 2, 2 plies
+  cand, cold, go depth 2:
+    last: info score cp 77 time 0 depth 2 nodes 125 nps 2155172 hashfull 0 pv g3f3 g5g6
+    no mate line; bestmove g3f3 ponder g5g6
+  ref, cold, go depth 2:
+    last: info score cp 410 time 0 depth 2 nodes 75 nps 1923076 hashfull 0 pv g3f3 g5g7
+    no mate line; bestmove g3f3 ponder g5g7
+console line 267, ref-7214ce5, game 10117: printed mate 11 at depth 3, 3 plies
+  cand, cold, go depth 3:
+    last: info score cp 117 time 0 depth 3 nodes 427 nps 3990654 hashfull 0 pv e3g4 g5f5 d8d1
+    no mate line; bestmove e3g4 ponder g5f5
+  ref, cold, go depth 3:
+    last: info score cp 457 time 0 depth 3 nodes 418 nps 4019230 hashfull 0 pv e3g4 g1f1 g3f3
+    no mate line; bestmove e3g4 ponder g1f1
+console line 271, ref-7214ce5, game 10117: printed mate 11 at depth 4, 4 plies
+  cand, cold, go depth 4:
+    last: info score cp 117 time 0 depth 4 nodes 657 nps 3532258 hashfull 0 pv e3g4 g5f5 d8d1 f5f1
+    no mate line; bestmove e3g4 ponder g5f5
+  ref, cold, go depth 4:
+    last: info score cp 451 time 0 depth 4 nodes 742 nps 4496969 hashfull 1 pv g3f3 g5g7 d8d1 g1h2
+    no mate line; bestmove g3f3 ponder g5g7
+console line 275, ref-7214ce5, game 10117: printed mate 11 at depth 5, 5 plies
+  cand, cold, go depth 5:
+    last: info score cp 113 time 0 depth 5 nodes 1765 nps 4304878 hashfull 3 pv g3f3 g5h5 d8d1 g1h2 f3f2
+    no mate line; bestmove g3f3 ponder g5h5
+  ref, cold, go depth 5:
+    last: info score cp 453 time 0 depth 5 nodes 1445 nps 3926630 hashfull 2 pv g3f3 g5g7 d8d1 g1h2 e3g4
+    no mate line; bestmove g3f3 ponder g5g7
+console line 279, ref-7214ce5, game 10117: printed mate 11 at depth 6, 6 plies
+  cand, cold, go depth 6:
+    last: info score cp 100 time 0 depth 6 nodes 2624 nps 4093603 hashfull 3 pv g3f3 g5h5 d8d1 g1h2 f3f2 h5h8
+    no mate line; bestmove g3f3 ponder g5h5
+  ref, cold, go depth 6:
+    last: info score cp 453 time 0 depth 6 nodes 2203 nps 4618448 hashfull 2 pv g3f3 g5g7 d8d1 g1h2 e3g4 h2h3
+    no mate line; bestmove g3f3 ponder g5g7
+console line 283, ref-7214ce5, game 10117: printed mate 11 at depth 7, 7 plies
+  cand, cold, go depth 7:
+    last: info score cp 690 time 1 depth 7 nodes 4613 nps 4571853 hashfull 5 pv g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4
+    no mate line; bestmove g3f3 ponder g5g7
+  ref, cold, go depth 7:
+    last: info score cp 690 time 1 depth 7 nodes 5302 nps 4574633 hashfull 6 pv g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4
+    no mate line; bestmove g3f3 ponder g5g7
+console line 287, ref-7214ce5, game 10117: printed mate 11 at depth 8, 8 plies
+  cand, cold, go depth 8:
+    last: info score cp 136 time 1 depth 8 nodes 8370 nps 4227272 hashfull 6 pv g3f3 g1h1 f3f2 g5h5 d8d1 h1h2 e3f1 h2h3 f1g3
+    no mate line; bestmove g3f3 ponder g1h1
+  ref, cold, go depth 8:
+    last: info score cp 689 time 1 depth 8 nodes 5812 nps 4457055 hashfull 6 pv g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4 h2g2 d1d4
+    no mate line; bestmove g3f3 ponder g5g7
+console line 291, ref-7214ce5, game 10117: printed mate 11 at depth 9, 9 plies
+  cand, cold, go depth 9:
+    last: info score cp 152 time 2 depth 9 nodes 12572 nps 4296650 hashfull 9 pv g3f3 g1h1 f3f2 g5h5 d8d1 h1h2 e3f1 h2h3 d1d3 h3h4 f1g3
+    no mate line; bestmove g3f3 ponder g1h1
+  ref, cold, go depth 9:
+    last: info score cp 707 time 1 depth 9 nodes 6708 nps 4563265 hashfull 6 pv g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4 h2g2 d1d2 g2g1 d2e2 g1f1
+    no mate line; bestmove g3f3 ponder g5g7
+console line 295, ref-7214ce5, game 10117: printed mate 11 at depth 10, 10 plies
+  cand, cold, go depth 10:
+    last: info score cp 192 time 3 depth 10 nodes 17250 nps 4353861 hashfull 12 pv g3f3 g1h1 f3f2 g5h5 d8d1 h1h2 e3f1 h2h3 f2g1 h5h8 g1h1 h3g4 f1h2
+    no mate line; bestmove g3f3 ponder g1h1
+  ref, cold, go depth 10:
+    last: info score cp 714 time 1 depth 10 nodes 9070 nps 4719042 hashfull 8 pv g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4 h2g2 d1d2 g2f1 d2b2 f1e1 g4g3 e1d1 g3g2
+    no mate line; bestmove g3f3 ponder g5g7
+console line 299, ref-7214ce5, game 10117: printed mate 11 at depth 12, 12 plies
+  cand, cold, go depth 12:
+    last: info score cp 714 time 7 depth 12 nodes 32084 nps 4515693 hashfull 16 pv g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4 h2g2 d1d2 g2g1 g4g3 g1f1 g3f3 f1e1 d2d6 e1f1
+    no mate line; bestmove g3f3 ponder g5g7
+  ref, cold, go depth 12:
+    depth 12 nodes   118342 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    last: info score mate 9 time 22 depth 12 nodes 118342 nps 5276999 hashfull 57 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2d1 g1h2 d1a1 h2h3 a1h1
+    0 incomplete; bestmove g3f3 ponder g1h1
+console line 303, ref-7214ce5, game 10117: printed mate 11 at depth 13, 13 plies
+  cand, cold, go depth 13:
+    last: info score cp 714 time 53 depth 13 nodes 221086 nps 4126663 hashfull 113 pv g3f3 g1h1 d8h8 h1g1 h8a8 g5g6 e3g4 g6g4 f3g4 g1g2 a8a2 g2f1 g4f3 f1e1 f3g2 e1d1
+    no mate line; bestmove g3f3 ponder g1h1
+  ref, cold, go depth 13:
+    depth 12 nodes   118342 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth 13 nodes   408302 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    last: info score mate 9 time 66 depth 13 nodes 408302 nps 6180775 hashfull 208 pv g3f3 g1h1 d8d1 h1h2 e3g4 g5g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2d1 g1h2 d1a1 h2h3 a1h1
+    0 incomplete; bestmove g3f3 ponder g1h1
+console line 371, ref-7214ce5, game 10149: printed mate 9 at depth 3, 3 plies
+  cand, cold, go depth 3:
+    last: info score cp 663 time 0 depth 3 nodes 108 nps 2117647 hashfull 0 pv f3f4 h2h3 g6f6
+    no mate line; bestmove f3f4 ponder h2h3
+  ref, cold, go depth 3:
+    last: info score cp 663 time 0 depth 3 nodes 108 nps 2037735 hashfull 0 pv f3f4 h2h3 g6f6
+    no mate line; bestmove f3f4 ponder h2h3
+console line 2711, ref-7214ce5, game 11114: printed mate 13 at depth 1, 1 plies
+  cand, cold, go depth 1:
+    last: info score cp 98 time 0 depth 1 nodes 64 nps 3047619 hashfull 0 pv d5b6
+    no mate line; bestmove d5b6
+  ref, cold, go depth 1:
+    last: info score cp 524 time 0 depth 1 nodes 66 nps 3000000 hashfull 0 pv a4a5
+    no mate line; bestmove a4a5
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py replay .tuning/s124b_sprt.console .tuning/sprt_s124_20261113_072057/games.pgn --engines ref-7214ce5=../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso cand-7214ce5+9c54781f5309=.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4
+game 2910, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 172 at the PGN's node counts:
+  the warning's ply 172, go nodes 203281:
+    last: info score cp 791 time 27 depth 19 nodes 135850 nps 5006818 hashfull 45 pv f3f2 h1h2 e2f4 d3d2 f2f3 d2b2 a7h7 h2g1 f4e2 b2e2 f3e2 g1g2 h7g7 g2h3 e2f3 h3h4 f3f4 h4h5 f4f5 h5h4 g7g4 h4h3 f5f4 h3h2 f4f3 h2h3 g4a4 h3h2 f3f2
+    bestmove f3f2 ponder h1h2
+  incomplete mate lines at the earlier turns: 0
+game 2910, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 174 at the PGN's node counts:
+  the warning's ply 174, go nodes 283243:
+    last: info score cp 833 time 20 depth 17 nodes 112622 nps 5480122 hashfull 42 pv e2f4 d3d2 f2f3 h2h1 f4e2 d2e2 f3e2 h1g2 a7g7 g2h3 e2f3 h3h4 f3f4 h4h3 f4e5 h3h2 e5f5 h2h1 f5f4 h1h2 f4e4 h2h1 g7e7
+    bestmove e2f4 ponder d3d2
+  incomplete mate lines at the earlier turns: 0
+game 4411, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 119 at the PGN's node counts:
+  the warning's ply 119, go nodes 1519595:
+    depth  1 nodes       35 mate  10 pv  1 plies: short: 1 of 19 plies, legal
+    last: info score cp 817 time 223 depth 18 nodes 1519595 nps 6809045 hashfull 534 pv f5f6 d8f8 e6f7 f8f7 f6f7 h7h6 g2g7 h6h5 f7f6 h5h4 f6f5 h4h3 f5f4 h3h2 f4f3 h2h1 f3f2 h1h2 g7h7
+    bestmove f5f6 ponder d8f8
+  incomplete mate lines at the earlier turns: 0
+game 5372, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 256 at the PGN's node counts:
+  the warning's ply 256, go nodes 519983:
+    depth  1 nodes       24 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth  2 nodes       49 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth  3 nodes      100 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth  4 nodes      465 mate   7 pv 13 plies: complete: 13 plies, checkmate
+    depth  5 nodes     1105 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth  6 nodes     1687 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth  7 nodes     2404 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth  8 nodes     3311 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth  9 nodes     4927 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 10 nodes    10242 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 11 nodes    30443 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 12 nodes    61674 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 13 nodes   144344 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 14 nodes   328620 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 14 nodes   519983 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    last: info score mate 5 time 75 depth 14 nodes 519983 nps 6859119 hashfull 194 pv g7g6 h6h7 f4d5 h1f1 d5f6 f1f6 g6f6 h7h8 f6h6
+    bestmove g7g6 ponder h6h7
+  incomplete mate lines at the earlier turns: 0
+game 5761, cand-7214ce5+9c54781f5309 (.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4), replayed to ply 138 at the PGN's node counts:
+  the warning's ply 138, go nodes 625307:
+    depth 14 nodes   539731 mate  -9 pv 18 plies: complete: 18 plies, checkmate
+    last: info score mate -9 time 95 depth 14 nodes 539731 nps 5642652 hashfull 272 pv e2g2 h7a7 a2b1 c4d2 g2d2 c3d2 b1b2 a7d7 b2b3 d7d4 b3b2 d4d3 b2a1 d2c2 a1a2 d3f3 a2a1 f3a3
+    bestmove e2g2 ponder h7a7
+  incomplete mate lines at the earlier turns: 0
+game 5761, cand-7214ce5+9c54781f5309 (.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4), replayed to ply 140 at the PGN's node counts:
+  the warning's ply 140, go nodes 182573:
+    last: info score cp -759 time 1 depth 13 nodes 7985 nps 5736350 hashfull 0 pv a2b1 c4d2 g2d2 c3d2 b1b2 a7a4 b2b3 a4d4 b3b2 d4d3 b2a2 d3c3 a2b1
+    bestmove a2b1 ponder c4d2
+  incomplete mate lines at the earlier turns: 0
+game 6744, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 140 at the PGN's node counts:
+  the warning's ply 140, go nodes 877740:
+    depth  9 nodes     9192 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth 10 nodes    19489 mate   8 pv 15 plies: complete: 15 plies, checkmate
+    depth 11 nodes    35532 mate   8 pv 15 plies: complete: 15 plies, checkmate
+    depth 12 nodes    64314 mate   8 pv 15 plies: complete: 15 plies, checkmate
+    depth 13 nodes   129092 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth 14 nodes   235623 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth 15 nodes   409820 mate   8 pv 15 plies: complete: 15 plies, checkmate
+    depth 16 nodes   726611 mate   8 pv 15 plies: complete: 15 plies, checkmate
+    depth 16 nodes   877740 mate   8 pv 15 plies: complete: 15 plies, checkmate
+    last: info score mate 8 time 125 depth 16 nodes 877740 nps 6992606 hashfull 124 pv h3g3 f7e7 g3g7 e7f8 g7b7 f8e8 e5d6 e8f8 d6e6 f8g8 e6f6 g8h8 f6g6 h8g8 b7b8
+    bestmove h3g3 ponder f7e7
+  incomplete mate lines at the earlier turns: 0
+game 8604, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 144 at the PGN's node counts:
+  the warning's ply 144, go nodes 18155:
+    last: info score cp 2264 time 1 depth 10 nodes 6089 nps 5199829 hashfull 1 pv f6e5 f8g8 a7g7 g8f8 g7h7 e2g2 h7c7 g2g6 e5f6 g6f6 e6f6 f8g8
+    bestmove f6e5 ponder f8g8
+  incomplete mate lines at the earlier turns: 0
+game 9796, cand-7214ce5+9c54781f5309 (.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4), replayed to ply 147 at the PGN's node counts:
+  the warning's ply 147, go nodes 434080:
+    depth 12 nodes   398784 mate   6 pv 11 plies: complete: 11 plies, checkmate
+    last: info score mate 6 time 82 depth 12 nodes 398784 nps 4844138 hashfull 261 pv c7c1 a1a2 a8e4 e7g6 e4g6 f4f5 g6f5 d2c2 f5c2 b6c7 c2b1
+    bestmove c7c1 ponder a1a2
+  incomplete mate lines at the earlier turns: 0
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py replay .tuning/s124b_sprt_resume1.console .tuning/sprt_s124_20261113_072057/games.pgn --engines ref-7214ce5=../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso cand-7214ce5+9c54781f5309=.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4
+game 10117, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 201 at the PGN's node counts:
+  the warning's ply 201, go nodes 648157:
+    last: info score cp 698 time 102 depth 12 nodes 648157 nps 6344466 hashfull 297 pv e5g4 g5f5 f3g3 h1g1 g4e3 f5g5 g3f3 g1h1 f3f2 g5h5 f2g3 h5g5 e3g4 g5g4 g3g4
+    bestmove e5g4 ponder g5f5
+  incomplete mate lines at the earlier turns: 0
+game 10117, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 203 at the PGN's node counts:
+  the warning's ply 203, go nodes 419703:
+    depth 12 nodes    41541 mate  11 pv 21 plies: complete: 21 plies, checkmate
+    depth 13 nodes   188249 mate  11 pv 21 plies: complete: 21 plies, checkmate
+    depth 14 nodes   369147 mate  11 pv 21 plies: complete: 21 plies, checkmate
+    last: info score mate 11 time 59 depth 14 nodes 369147 nps 6206863 hashfull 187 pv f3g3 h1g1 g4e3 f5g5 g3f3 g5g6 d8d1 g1h2 e3g4 g6g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2c2 g1h1 f3g3 h1g1 c2c1
+    bestmove f3g3 ponder h1g1
+  incomplete mate lines at the earlier turns: 0
+game 10117, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 205 at the PGN's node counts:
+  the warning's ply 205, go nodes 733200:
+    depth  1 nodes       24 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  2 nodes       63 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  3 nodes      107 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  4 nodes      166 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  5 nodes      250 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  6 nodes      335 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  7 nodes      445 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  8 nodes      714 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth  9 nodes     5858 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth 10 nodes    24310 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth 11 nodes    62771 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth 12 nodes   128213 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth 13 nodes   323622 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth 14 nodes   590938 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    depth 14 nodes   733200 mate  10 pv 19 plies: complete: 19 plies, checkmate
+    last: info score mate 10 time 118 depth 14 nodes 733200 nps 6165074 hashfull 289 pv g4e3 f5g5 g3f3 g5g6 d8d1 g1h2 e3g4 g6g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2c2 g1h1 f3g3 h1g1 c2c1
+    bestmove g4e3 ponder f5g5
+  incomplete mate lines at the earlier turns: 0
+game 10117, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 207 at the PGN's node counts:
+  the warning's ply 207, go nodes 463450:
+    depth  1 nodes        7 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  2 nodes       29 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  3 nodes       76 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  4 nodes      124 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  5 nodes      197 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  6 nodes      272 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  7 nodes      367 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  8 nodes      463 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth  9 nodes      577 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth 13 nodes    82551 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth 14 nodes   213358 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    depth 14 nodes   463450 mate   9 pv 17 plies: complete: 17 plies, checkmate
+    last: info score mate 9 time 70 depth 14 nodes 463450 nps 6568541 hashfull 196 pv g3f3 g5g7 d8d1 g1h2 e3g4 g7g4 f3g4 h2g2 d1d2 g2f1 g4f3 f1g1 d2c2 g1h1 f3g3 h1g1 c2c1
+    bestmove g3f3 ponder g5g7
+  incomplete mate lines at the earlier turns: 0
+game 10149, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 145 at the PGN's node counts:
+  the warning's ply 145, go nodes 579916:
+    depth  8 nodes     5950 mate   7 pv 13 plies: complete: 13 plies, checkmate
+    depth  9 nodes    13288 mate   6 pv 11 plies: complete: 11 plies, checkmate
+    depth 10 nodes    21353 mate   6 pv 11 plies: complete: 11 plies, checkmate
+    depth 11 nodes    35176 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 12 nodes    56338 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 13 nodes    93247 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 14 nodes   148192 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 15 nodes   283599 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    depth 16 nodes   476577 mate   5 pv  9 plies: complete: 9 plies, checkmate
+    last: info score mate 5 time 67 depth 16 nodes 476577 nps 7104288 hashfull 108 pv f3f4 h2h3 g6g7 h3h2 f4f3 h2h1 f3f2 h1h2 g7h7
+    bestmove f3f4 ponder h2h3
+  incomplete mate lines at the earlier turns: 0
+game 11114, ref-7214ce5 (../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso), replayed to ply 172 at the PGN's node counts:
+  the warning's ply 172, go nodes 1414708:
+    last: info score cp 735 time 254 depth 16 nodes 1414708 nps 5552359 hashfull 623 pv d5e7 d7d6 f6f7 h8h7 e7f5 d6d7 f7f6 d7b7 a4h4 h7g8 f5e7 b7e7 f6e7 g8g7 h4g4 g7h6 e7f6 h6h7 g4h4 h7g8 h4h1 g8f8
+    bestmove d5e7 ponder d7d6
+  incomplete mate lines at the earlier turns: 0
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py rates adocs/data/S124_partB_sprt.log adocs/data/S124_partA_sprt.log adocs/data/S124_sprt.log adocs/data/S122_sprt.log adocs/data/S101_sprt.log adocs/data/S125_sprt.log adocs/data/S123_sprt.log adocs/data/S121_sprt.log adocs/data/S136_sprt.log adocs/data/S296_sprt.log adocs/data/S135_sprt.log adocs/data/S293_sprt.log adocs/data/S292_sprt.log adocs/data/S289_sprt.log adocs/data/S283_sprt.log
+adocs/data/S124_partB_sprt.log: 11358 games; cand 3 lines, 3 searches, 2.64 and 2.64 per 10000; ref 43 lines, 12 searches, 37.86 and 10.57 per 10000
+adocs/data/S124_partA_sprt.log: 24760 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 3 lines, 2 searches, 1.21 and 0.81 per 10000
+adocs/data/S124_sprt.log: 3310 games; cand 3 lines, 1 searches, 9.06 and 3.02 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S122_sprt.log: 2919 games; cand 5 lines, 1 searches, 17.13 and 3.43 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S101_sprt.log: 1638 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S125_sprt.log: 2511 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S123_sprt.log: 1168 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S121_sprt.log: 3160 games; cand 8 lines, 3 searches, 25.32 and 9.49 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S136_sprt.log: 21017 games; cand 3 lines, 2 searches, 1.43 and 0.95 per 10000; ref 2 lines, 1 searches, 0.95 and 0.48 per 10000
+adocs/data/S296_sprt.log: 18514 games; cand 5 lines, 3 searches, 2.70 and 1.62 per 10000; ref 2 lines, 1 searches, 1.08 and 0.54 per 10000
+adocs/data/S135_sprt.log: 13406 games; cand 6 lines, 2 searches, 4.48 and 1.49 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S293_sprt.log: 10957 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 1 lines, 1 searches, 0.91 and 0.91 per 10000
+adocs/data/S292_sprt.log: 23804 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S289_sprt.log: 8716 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 4 lines, 2 searches, 4.59 and 2.29 per 10000
+adocs/data/S283_sprt.log: 4740 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S121_sprt_mate_pvs.py games adocs/data/S124_partB_sprt.log adocs/data/S124_partA_sprt.log adocs/data/S124_sprt.log adocs/data/S122_sprt.log adocs/data/S101_sprt.log adocs/data/S125_sprt.log adocs/data/S123_sprt.log adocs/data/S121_sprt.log adocs/data/S136_sprt.log adocs/data/S296_sprt.log adocs/data/S135_sprt.log adocs/data/S293_sprt.log adocs/data/S292_sprt.log adocs/data/S289_sprt.log adocs/data/S283_sprt.log
+adocs/data/S124_partB_sprt.log: 11358 games; cand 2 games with a warning, ref 8
+adocs/data/S124_partA_sprt.log: 24760 games; cand 0 games with a warning, ref 2
+adocs/data/S124_sprt.log: 3310 games; cand 1 games with a warning, ref 0
+adocs/data/S122_sprt.log: 2919 games; cand 1 games with a warning, ref 0
+adocs/data/S101_sprt.log: 1638 games; cand 0 games with a warning, ref 0
+adocs/data/S125_sprt.log: 2511 games; cand 0 games with a warning, ref 0
+adocs/data/S123_sprt.log: 1168 games; cand 0 games with a warning, ref 0
+adocs/data/S121_sprt.log: 3160 games; cand 1 games with a warning, ref 0
+adocs/data/S136_sprt.log: 21017 games; cand 2 games with a warning, ref 1
+adocs/data/S296_sprt.log: 18514 games; cand 3 games with a warning, ref 1
+adocs/data/S135_sprt.log: 13406 games; cand 2 games with a warning, ref 0
+adocs/data/S293_sprt.log: 10957 games; cand 0 games with a warning, ref 1
+adocs/data/S292_sprt.log: 23804 games; cand 0 games with a warning, ref 0
+adocs/data/S289_sprt.log: 8716 games; cand 0 games with a warning, ref 1
+adocs/data/S283_sprt.log: 4740 games; cand 0 games with a warning, ref 0
+(exit 0)
+
+# The ten games with a warning: kind, the candidate's result, length, each side's cell at the final position (13 is
+# none), and whose report the resignation waited for and by how many plies (S124_adjudication.py's cell() and
+# held_out(), imported unchanged), .tuning/coord/S124/partB_record/warn_games.py, not committed:
+$ ~/.venv/chess/bin/python -I .tuning/coord/S124/partB_record/warn_games.py .tuning/sprt_s124_20261113_072057/games.pgn 2910,4411,5372,6744,8604,10117,10149,11114,5761,9796
+2910 2026-11-13T08:43 adjudication cand 0.0 plies 180 cells w/b (0, 0) held ('cand', 13) 8/R7/8/8/8/5K2/4r2k/8 w - - 0 94
+4411 2026-11-13T09:26 adjudication cand 0.0 plies 121 cells w/b (0, 1) held ('cand', 3) 5R2/7K/4bk2/8/8/8/6r1/8 b - - 19 64
+5372 2026-11-13T09:53 adjudication cand 0.0 plies 258 cells w/b (1, 0) held ('cand', 87) 8/5K1k/6R1/8/5N2/8/8/7r w - - 91 133
+5761 2026-11-13T10:05 adjudication cand 0.0 plies 141 cells w/b (0, 1) held ('cand', 39) 8/r7/8/8/2n5/2k5/6R1/1K6 b - - 33 74
+6744 2026-11-13T10:32 adjudication cand 0.0 plies 142 cells w/b (13, 13) held ('cand', 1) 8/4k3/8/5K2/8/7R/8/8 w - - 3 75
+8604 2026-11-13T11:26 adjudication cand 0.0 plies 146 cells w/b (1, 0) held ('cand', 19) 6k1/R7/4K3/4B3/8/8/4r3/8 w - - 17 77
+9796 2026-11-13T12:00 adjudication cand 1.0 plies 153 cells w/b (13, 13) held ('ref', 3) 4b2k/6p1/1Q2p1N1/4P1Pp/p4P2/P2q4/KP4P1/2r5 b - - 1 80
+10117 2026-12-01T00:30 adjudication cand 0.0 plies 209 cells w/b (0, 1) held ('cand', 71) 3r4/6R1/8/8/8/4nk2/8/6K1 b - - 79 108
+10149 2026-12-01T00:31 adjudication cand 0.0 plies 147 cells w/b (13, 13) held ('cand', 31) 8/8/6r1/8/5k2/7K/8/8 b - - 1 77
+11114 2026-12-01T00:58 adjudication cand 0.0 plies 182 cells w/b (1, 0) held ('cand', 79) 6k1/3r4/5K2/5N2/7R/8/8/8 w - - 89 95
+(exit 0)
+

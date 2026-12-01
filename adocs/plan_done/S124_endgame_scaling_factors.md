@@ -3,12 +3,12 @@ goal:       the endgame half of the score is scaled toward a draw by what is act
 accepts:    an SPRT verdict, recorded whatever it is; the factor scales **only the endgame half** of the tapered score and not the whole score; each case -- strong-side pawn count, opposite-coloured bishops, and the mop-up and specialised-endgame cases this family gains (DEC-258) -- is screened separately before the family's one SPRT (DEC-259), and a case the corpus barely holds is screened on a tool-labelled position set instead (tablebase WDL or Stockfish through python-chess, never the agent's reading, CHESS rule), because the surveyed record shows several such cases measuring zero and being removed again; mop-up is shown to convert: won lone-king positions, labelled won by a tablebase, are mated by the engine in self-play at a fixed node budget within a move bound stated before the run; every constant is fitted (DEC-084); the existing insufficient-material draw detection is not duplicated by this and the step says how the two divide
 touches:    src/evaluation.cpp, src/evaluation.hpp, src/eval_tables.hpp, src/eval_trace.hpp, tools/tuner_trace.hpp, tools/tuner_groups.hpp, tools/tuner_layout.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tools/audit_design.hpp, tools/truncation_scan.cpp, tools/eval_spread.cpp, tests/CMakeLists.txt, tests/test_evaluation.cpp, tests/test_eval_positions.hpp, tests/test_endgame_positions.hpp, tests/test_eval_model.cpp, tests/test_eval_trace.cpp, tests/test_tuner_gradient.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_box.sh, tests/test_audit_design.cpp, tests/test_walked_counts.hpp, adocs/data/S101_gradient_rows.cpp, adocs/data/S310_adagrad_step.cpp, adocs/data/S122_screen.py, adocs/data/S083_truncation_pick.py, DEV_MANUAL.md, tests/test_search.cpp, tests/test_mate_pv.cpp, adocs/data/S192_anchors.py, adocs/data/S123_coverage_rows.cpp, adocs/data/S125_coverage_rows.cpp, adocs/data/S101_coverage_rows.cpp, .tuning/verify_fit.py, tests/test_mate_carry.cpp, tests/test_mate_breadth.cpp, adocs/data/S170_cases.tsv
 excludes:   tablebases, which are S129; the 50-move decay, which is a separate small term in the reserve; the complexity term, which is S266
-decisions:  DEC-071, DEC-084, DEC-258, DEC-259
+decisions:  DEC-071, DEC-084, DEC-258, DEC-259, DEC-350, DEC-358, DEC-362, DEC-363, DEC-364, DEC-365
 closes:
 blocks:
 paused_by:
 author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-11-03
-done:
+done:       2026-12-01, closed at part B by DEC-364 (the record is the commit that moves this file): three {0, 5} SPRTs at 8+0.08, each H0 -- family -13.23 +/- 8.24 / 3310 (`7f3acee`), mop-up alone -0.27 +/- 2.95 / 24760 (`390a043`), F1's three cells alone -2.69 +/- 4.48 / 11358 (this commit), the last two pooled over two segments under DEC-362; part C (F2 alone) not played, recorded as not measured; factor on E1 alone, LONE divides it from the draw detector; cells screened in three parts with the tablebase guard (F3 refused); P1 862 of 984 within 100 plies; ships the identity, bench 4707943, mop-up at zero (DEC-365); 13 cells and mop-up's 6 free for S126; no src/ change at the close, tier 2 not owed; DEV_MANUAL.md and MANUAL.md read, unchanged; plan_prose_check all modes and gate_extra prose+citations clean; both gated builds green in the coordinator's gate.
 
 ## Amended 2026-10-08, DEC-259: screened offline, one SPRT for the family
 
@@ -2995,3 +2995,406 @@ is built, Debug, and benches 4707943.
   and the rest of the part land with its verdict.
 - `touches:` widened by parts A and B: `tests/test_mate_carry.cpp` (each part's grid in the ceilings command),
   `tests/test_mate_breadth.cpp` and `adocs/data/S170_cases.tsv` (part B's floor and budgets).
+
+## 2026-12-01: part B, H0
+
+One Opus 5.5 subagent, briefed by the coordinator: the record on the main tree at `d10092f`, left unstaged for the
+coordinator, and S124's close (the next section). No match, fit or timing.
+
+`adocs/data/S124_sprt.sh` as pinned for part B by the coordinator (the file written 2026-11-13 07:20:49; it lands as
+`adocs/data/S124_partB_sprt.sh`) was launched 07:20:57 from `../chesso-s124p2`. Its working tree (F1's three cells
+alone, bench 4707943) played its HEAD `7214ce5` (the family at its identity, bench 4707943) **in two segments under
+DEC-362**, and ended `SPRT-RUN-DONE rc=0`:
+
+```
+SPRT | cand 7214ce5+9c54781f5309 vs ref 7214ce5, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo
+Elo | -2.69 +/- 4.48, nElo -3.84 +/- 6.39
+LLR | -2.98 (-2.94, 2.94) -> H0
+Games | N: 11358 W: 2995 L: 3083 D: 5280, Ptnml [372, 1380, 2234, 1350, 343]
+Wall | 5 h 24 m, 2100.5 games/h, forfeits 0
+Log | adocs/data/S124_partB_sprt.log
+```
+
+`Wall` is the two segments' fastchess `Total Time` summed, 04:47:26 + 00:37:00 = 05:24:26, and its rate N over that
+(S296's rule): segment 1 alone 2099.1 games an hour, segment 2 2111.4.
+
+### The two segments (DEC-362 (5))
+
+- **Segment 1**, 2026-11-13 07:20:57 to 12:08:21, console `.tuning/s124b_sprt.console`. **Stopped by SIGINT to
+  fastchess on the owner's command, the workstation being shut down**, a reason that is not the run's reading. fastchess
+  saved its state and exited; the wrapper's `SPRT-RUN-FAILED: exited 1` is that stop. Total time 04:47:26. The saved
+  state, `config.json` sha256 `e59ab802ec29f0a1bafc9a3fd18f73cc6a50737fcf10c5f635d593ffec48e7fa`: 10056 games, W 2661
+  L 2713 D 4682, 5028 pairs. The last report, at 10040 games: Elo -1.76 +/- 4.75, LLR -2.09.
+- **Segment 2**, resumed 2026-12-01 00:29:23 by `fastchess -config file=config.json` in `../chesso-s124p2`, ended
+  01:06:22, console `.tuning/s124b_sprt_resume1.console`. Total time 00:37:00. The state it left, sha256
+  `16bc569b23fc7313...` (`.tuning/coord/S124/partB_resume/config_final.json`, a copy; the original stays in the
+  worktree's root).
+- One out directory, both segments appended: `.tuning/sprt_s124_20261113_072057/` (`games.pgn`, 11364 games, sha256
+  `2a58f8058a675dce...`; `fastchess.log`; `candidate.diff`, blob `9c54781f5309`). The PGN's first 63109824 bytes (10060
+  games) are the PGN at the stop (sha256 `ff8bbfbe32a0d872...`) and `fastchess.log`'s first 32477 bytes the copy kept
+  at the stop: the resume only appended.
+- Between the segments the machine was booted once more, 2026-11-25 11:19 to 11:57, on the same kernel; the saved
+  state and both binaries read their recorded sha256 after it.
+
+### DEC-362's checks (`adocs/data/S124_partB_segments.txt`, `S124_partB_segments.py`)
+
+- **(1)** The pin did not move: the two states carry the same seed (20261113072057), book, bounds, control, cap and
+  adjudication, and differ in their statistics alone.
+- **(2)** The coordinator's, read after the boot: kernel `7.2.15-76070215-generic`, fastchess alpha 1.8.1
+  20260720-daa3ea2, the book, both binaries and the saved state at their recorded sha256. Read again here: the
+  reference `26f526638ee4e05b...`, the candidate's kept copy and `/tmp`'s `05bdb5e098cbe700...`, the state
+  `e59ab802ec29f0a1...`, the book `2011193b4854...`, `SHA256SUMS` OK.
+- **(3) holds.** W + L + D = 10056 = 2 x 5028 pairs, exact; the pentanomial sums to the same pairs. The first report
+  after the resume read 10058 games, above the saved count, with the same two names and the same bounds.
+- **(4) holds.** Each segment's Elo from its own complete pairs: segment 1 **-1.80, se 2.42** (5028 pairs), segment 2
+  **-9.61, se 7.00** (651 pairs); the difference +7.81, se 7.41, **z +1.05**, inside 2.58. **Segment 2 is short**: its
+  own 95 % half-width is 13.73 Elo and |z| would reach 2.58 only at a difference of 19.12, so this clause could not
+  have seen a moderate change of regime; it holds and says no more. Each side's nodes per second, segment 1 to 2: the
+  candidate 1925.6 -> 1908.9 knps (**-0.87 %**), the reference 1935.2 -> 1926.7 (**-0.44 %**), both inside 3 %. S101's
+  abort rule on the pooled run: 0 forfeits of 11364 a side; terminations 7450 adjudication and 3914 normal, none
+  outside `fastchess.sh`'s expected set (its `SPRT-RUN-INVALID` census never ran, as at part A, so it is read here); no
+  crash, disconnect, stall or illegal move line in either console or `fastchess.log`; no kernel entry and no boot inside
+  either window; the banner as pinned; 5 h 24 m played against the 40 h. Another load: DEC-363's bins, below.
+- **(5)** This section and the commit's body.
+
+**How the PGN reproduces fastchess's figures.** A game's segment is its `GameStartTime`'s date, and a segment counts the
+complete pairs inside it; **fastchess's own accounting is the count, and no pair is dropped as a duplicate.** That
+reproduces fastchess exactly: segment 1 is the state at the stop, segment 2 the final state less it. fastchess resumed at
+game 10057, numbering from its counted games as at part A, and replayed the five of 10057 and up that segment 1 had
+written. **Round 5029 (games 10057 and 10058) is complete in both segments and counted in both**, its first copy in the
+saved state. Games 10059, 10061 and 10064 were half pairs at the stop, counted nowhere and played again. **Round 5027
+is lost**: game 10054 was in flight at the stop and never finished, and the resume began past it, so game 10053 is
+written and counted nowhere. 11364 games are written and 11358 counted. Read without round 5029's first copy, segment
+1 reads -1.80, se 2.42, z +1.05: no figure moves.
+
+### DEC-363's bins, read before the verdict was written
+
+Each side's nodes per second in ten-minute bins of `GameStartTime`, 34 bins over every game written
+(`S124_partB_segments.txt`):
+- **No bin is out of line**: none reads either side more than 3 % under the run's rate (1923.7 and 1934.3 knps). The
+  lowest is segment 2's first, a partial bin of 29 games at 00:29, the candidate -2.91 % and the reference -2.28 %; the
+  next segment 1's last, 12:00, both -1.5 %, when the journal shows the desktop session closing before the shutdown
+  (inferred).
+  No dip like part A's.
+- **The two sides' ratio does not hold exactly.** The candidate's rate is the reference's -0.50 % over segment 1's games
+  and -0.93 % over segment 2's; by bin -0.50 % (29 bins, sd 0.19 points) and -1.00 % (5 bins, sd 0.19), a shift of -0.50
+  points, z -5.36 over the bins, no single bin past 3 sd of the run's ratio. Small against DEC-362 (4)'s 3 % and on the
+  side that pays the factor's gate in every evaluation, but real. Its cause is not established. On `status.md`'s record
+  of the day two review agents ran on the machine during segment 2, barred from building while the sentinel stood; the
+  coordinator's `claude` process had used 1 min 44 s of CPU over its 47 minutes when read at 01:13, inferred to include
+  the reviewers' own work and not their child processes. That they moved the ratio is not shown, nor that the boot
+  did. **Whether S101's "another load on the machine" reaches it is the coordinator's to rule**, as part A's dip was
+  (DEC-363); DEC-363 voids an asymmetric dip, and this is a half-point asymmetry with no dip. Nothing here voids the run.
+
+### The inspection, before the verdict was read as the record
+
+- **Banner** (segment 1's console): `landing-check: every scale factor at F and mop-up at zero`; candidate `7214ce5
+  2026-11-11 + uncommitted changes`, `diff .../sprt_s124_20261113_072057/candidate.diff blob 9c54781f5309`, reference
+  `7214ce5 2026-11-11`, `arch native tune off`, padding on both, 8+0.08, hash 16, 12 of 12 cores, `noob_3moves.epd`,
+  seed 20261113072057, `elo0=0 elo1=5 alpha=0.05 beta=0.05`, cap 20950 rounds and 41900 games, out
+  `.tuning/sprt_s124_20261113_072057`. No `relay`, `A/A CALIBRATION` or load-guard line. `id name`s
+  `cand-7214ce5+9c54781f5309 Chesso 7214ce5-dirty native` and `ref-7214ce5 Chesso 7214ce5 native`; `Started game 1 of
+  41900`. All as the pin says. The pin's sentence dates itself "2026-11-13 07:25, before a game of part B is played";
+  the file was written 07:20:49 and its blob is in the run's `candidate.diff` (07:20:57), so the text predates the first
+  game and only its stated minute is late, as at part A.
+- **Binaries.**
+  - The reference `../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso`, sha256 `26f526638ee4e05b...`, written
+    2026-11-12 03:10:58 and not since, benches **4707943**. The main checkout's `.ref-builds/7214ce5/build/src/chesso`
+    is byte-equal to it.
+  - The candidate: fastchess played `/tmp/chesso-candidate.eP57w4` in both segments (segment 2 from the kept copy,
+    restored after the boot). The kept copy `.tuning/coord/S124/partB_resume/chesso-candidate.eP57w4`, `/tmp`'s file and
+    the worktree's `build/src/chesso` are byte-equal, sha256 `05bdb5e098cbe700...`; it benches **4707943**: F1's cells
+    move no node of `bench`. It differs from the reference where the cells reach: at depth 1, one bishop a side on
+    squares of opposite colours, 54 against 177 with one pawn and 76 against 323 with two; knight against bishop -36
+    against -24; king and pawn against a lone king 145 on both (the engines' scores, quoted as data). The "31 against
+    56" of the part's candidate section was read on a position it does not record, so these are this record's own.
+  - `git -C ../chesso-s124p2 diff HEAD --binary --full-index`, read 2026-12-01 after the run, equals the run's
+    `candidate.diff` byte for byte; the staged diff equals `.tuning/coord/S124/S124_partB_cached.diff` (sha256
+    `26484f5e...`), saved again as `S124_partB_final_cached.diff` with the HEAD diffs and a tree object of the index,
+    `partB_tree.sha` (`2fd0c0e5...`), no ref pointing at it.
+- **Crashes, disconnects, illegal moves**: none in either console or in `fastchess.log`, whose 67 entries are the
+  console's warnings.
+- **Forfeits**: `tools/forfeit_report.py --max-pct 1.0` reads 0 of 11364 for each engine, exit 0.
+- **Console warnings**: 21 PV-past-a-rule blocks (18 after a threefold, 3 after the fifty-move rule) and **46
+  `Incomplete mating PV`**, read below.
+- **Quarters** (`S121_sprt_mate_pvs.py quarters`, all 11364 games written): **-10.0, +1.6, +1.0, -3.1**, each +/- 9.1
+  to 9.4; chi-square 3.74 on 3 degrees of freedom, p 0.29. Each side's nodes per second by the same quarters: the
+  candidate 1926, 1923, 1929, 1916 knps, the reference 1935, 1932, 1942, 1928. Quarters 1 to 3 are segment 1; quarter 4
+  holds segment 1's last 1537 games and segment 2's 1304.
+- **Kernel journal**, 2026-11-13 07:20 to 12:09 (boot `405a369c`) and 2026-12-01 00:29 to 01:07 (boot `7d354b21`): no
+  kernel entry in either. At error level only user space: in segment 1 `cosmic-notifications` at 07:22:52 and, 12:05:43
+  to 12:06:18, the desktop's panel applets exiting 137, the greeter, `bluetoothd` and `cosmic-session`; in segment 2
+  one `cosmic-greeter` line at 00:30:01. No machine check, OOM, thermal or suspend line.
+
+The run stands, the coordinator's ruling on the ratio aside.
+
+### The 46 `Incomplete mating PV` warnings (`adocs/data/S124_partB_sprt_mate_pvs.txt`)
+
+Part A's method, by the committed scripts run unchanged; the oracle DEC-319 (3)'s, Stockfish at 5000000 nodes through
+python-chess in `TOOLCHAIN.md`'s safe form.
+
+- **46 lines, 15 searches, 10 games**: the reference's 43 lines in 12 searches of 8 games, the candidate's 3 in 3 of 2;
+  game 10117's four consecutive searches print 33 of them.
+- **No printed distance is shorter than the oracle's**, and every side is the oracle's: 92 readings, from the bare FEN
+  and with the game's history, 30 `ok` and 62 `longer`. DEC-320's deeper reading does not arise.
+- Each line is legal and shorter than its distance: DEC-122's short-line class (DEC-162, S202's), S296's
+  shallow-iteration shape among them; the entry is inferred, not traced.
+- Cold at each warning's depth, on both binaries: no incomplete line. Warm, each game replayed at the PGN's node counts
+  through the warning side's binary: one short line, game 4411's at ply 119, the reference, depth 1, mate 10 with 1 of
+  19 plies, the oracle's distance; none elsewhere.
+- **Rates: the reference's is not residue.** The candidate 2 games of 11358, the reference 8. Pooled over the fourteen
+  earlier runs (part A's and the thirteen it pooled), 16 games in 281240 side-games, 0.57 per 10000: one side expects
+  0.65, so the candidate's 2 has Poisson probability 0.14 and the reference's 8 has 4.3e-7. The reference is the binary
+  that printed in 2 of part A's 24760 games; what differs is the games. **Nine of the ten games are resignations against
+  the candidate that waited for the candidate's own report**, by 1 to 87 plies, seven of the ten ending in a cell F1
+  scales, 121 to 258 plies long. Inferred, not traced: F1's scaled report keeps lone endings on the board while the
+  reference searches mates in them, and the class those searches print is counted per game. No distance is wrong.
+
+### The adjudication reading, `2026-12-01_plan_adversarial-F05` (`adocs/data/S124_adjudication.txt`)
+
+Asked by the plan review: a term that scales the reported endgame score changes when its own games are adjudicated.
+Over the family's, part A's and part B's PGNs, every game written; a reading, not a verdict.
+
+| run | games | resignation | draw rule | played out | resignations the candidate's way | its score, played out |
+|---|---|---|---|---|---|---|
+| family | 3310 | 1770 (53.5 %) | 432 (13.1 %) | 1108 | 822, 46.4 % | 0.5000 |
+| part A | 24763 | 12801 (51.7 %) | 2824 (11.4 %) | 9138 | 6389, 49.9 % | 0.5002 |
+| part B | 11364 | 6079 (53.5 %) | 1371 (12.1 %) | 3914 | 2997, 49.3 % | 0.4999 |
+
+- **Every run's result is made by its resignations.** Games played out are draws but for six mates in 39437.
+- **With F1 live, the resignations the candidate loses wait for its own report; those it wins do not.** In
+  resignations the reference won, the candidate was the last to reach -400 cp in 2177 of 3082 in part B, by 4.9 plies
+  when it was, against 4200 of 6412 and 2.2 plies in part A; in games ending in an F1 cell (either side strong), 482 of
+  641 and **13.6 plies** against 597 of 1030 and **2.4**; the family 257 of 264 and 15.2. In resignations it won, its
+  own wait is 1.8 to 2.1 plies in both parts. Only the candidate's evaluation differs between parts A and B.
+- Games ending in an F1 cell: 21.7 % of part B's, the candidate 0.458 over them; 17.9 % of part A's, 0.495; the family
+  23.0 %, 0.382. More end by the fifty-move rule (18.7 % against 13.6 %).
+- **What it does not show**: whether any result changed (a delayed resignation that still came kept its result; one
+  that ended in a draw by rule changed it in the candidate's favour, and the PGN cannot say which), so neither the size
+  nor the sign of the instrument's effect on the verdict; the cell the engine used (the PGN holds no stage-one score,
+  so "in an F1 cell" is a superset); and an effect size, the subsets being selected by play that differs between the
+  runs. F1's worth where nobody adjudicates would take a run with the resignation off.
+- The port of `endgame_cell()` is checked: its cells equal the engine's for each side on every final position of the
+  three runs (`S124_cell_check`, 0 differences from the walk and the trace), and the engine's own pick at the landed
+  weights puts 1530 of part B's final positions in an F1 cell, 2173 of part A's and 422 of the family's, against the
+  superset's 2465, 4425 and 760.
+
+### The verdict, by the pre-registration
+
+**The H0 row executes.** At 8+0.08 F1's three cells alone are not shown to gain: H0's 0 nElo is preferred to H1's 5 at
+alpha = beta = 0.05.
+
+- **F1's cells are recorded as zero at this control and stay at F.** Nothing was committed, so nothing reverts: no file
+  under `src/` or `tests/`, no golden data file and no golden's script of part B is carried (the sort below).
+  `achesso`'s `endgame_scale` stays at 128 in every cell as landed, bench 4707943. The measured paste stays
+  reproducible as `adocs/data/S124_partB_candidate.diff` (blob `9c54781f5309`, DEC-254).
+- **The stopping run's Elo is biased (DEC-063) and is not the effect size**: -2.69 +/- 4.48 at a stop in 11358 games.
+- **The owner's stops on part B did not fire** (part B's candidate section) and are moot on H0; part B's one red,
+  `test_audit_design`'s first case at its precondition, is moot with it.
+- **Part C is not played (DEC-364)**: the pre-registration's H0 row named part C next; DEC-364, written before this
+  verdict, stops the bisection at part B unless it read H1. S124 closes (the next section).
+
+**What H0 leaves unmeasured.** F1 at any other control; F1 where nobody adjudicates (the reading above); F1 with F2,
+which the family measured together with mop-up and read H0; F2 alone.
+
+### The trim, the diff and the archive
+
+- **`adocs/data/S124_partB_sprt.log`**: both consoles through one `tools/trim_console.py --summary`, segment 1 (24213
+  lines), one plain line `=== DEC-362 BREAK: ...` saying where the stop and the resume fall, then segment 2 (3296
+  lines); 27518 lines, 2224895 bytes. The 21 PV-past-a-rule blocks (84 lines) are dropped and counted at the foot; each
+  part is `cmp` equal to its console through `trim_console.py` alone. The mating-PV warnings sit at its lines 7014 to
+  23576 and 24389 to 26901. The gate's check greps the log for `Results of cand-7214ce5+9c54781f5309 vs ref-7214ce5`
+  and finds 568, the two segments' reports under the same names; `tools/ledger.py`'s repeated-verdict key (cand, ref,
+  log) differs from the family's and part A's.
+- **`adocs/data/S124_partB_candidate.diff`**: the run's `candidate.diff`, 64808 bytes, `cmp` equal; `git hash-object`
+  gives `9c54781f530949989bb0ca7f649b52da879e2df8`, the banner's blob.
+- **`chesso_S124_partB_sprt_2026-12-01.tar.xz`** in the owner's archive (DEC-235), 17594988 bytes, sha256
+  `a1d07c6106dc5edc0b4f090ec77112eb2a487ab21716e070632c0bbdc88e5fd0`: both consoles, the out directory (PGN,
+  `fastchess.log`, `candidate.diff`) and `.tuning/coord/S124/partB_resume/` (the state at the stop, the final state, the
+  console and `fastchess.log` as kept at the stop, the candidate binary, both sums files), 12 files. Built under
+  `.tuning/`, `xz -t` and the listing read, every file extracted and `cmp` equal to its original, the sidecar naming the
+  bare file; both moved in, `sha256sum -c` read from inside the folder, no conflict copy. The originals stay in
+  `.tuning/`. None of S124's three archives holds the reference binary; its copies are the two
+  `.ref-builds/7214ce5/`.
+
+### What lands with the record, and what does not
+
+Part B's tree held 10 staged files and the pin. Each is sorted by one test: is it true on `achesso`, where every cell
+sits at F?
+
+| file | | why |
+|---|---|---|
+| `S124_sprt.sh` as pinned for part B | lands as `S124_partB_sprt.sh` | as played, its blob (`d08cfb39...`) the one in `S124_partB_candidate.diff`; the family's `S124_sprt.sh` stays |
+| `S124_partB_sweep_s170.txt` | lands, labelled | part B's grid, a reading of its frozen build (its header says so), blob `489568e8...`; in no `--ceilings` command on `achesso` |
+| `src/evaluation.cpp` | not | the paste |
+| `tests/test_mate_breadth.cpp`, `test_mate_carry.cpp`, `test_search.cpp`, `test_tuner_gradient.cpp` | not | part B's goldens: `EXACT_FLOOR` 165, its grid in the ceilings command, `mate_probcut_hides` re-mined, `CLAMP_PUSH` +50 |
+| `adocs/data/S170_cases.tsv` | not | part B's budgets, C 500000 and D 4000000 |
+| `S192_anchors.py` | not | a golden's script with the family's model; landing a tool change is the step's that next frees the cells |
+| `S124_phase1_plants.patch` | not | regenerated by context for part B's arrays; `achesso`'s copy still does not apply past `5048611` (the family's finding) |
+
+New with the record: `S124_partB_sprt.log`, `S124_partB_candidate.diff`, `S124_partB_segments.py` and `.txt`,
+`S124_partB_sprt_mate_pvs.txt`, `S124_adjudication.py` and `.txt`, with `adocs/data/README.md`'s rows; the README's
+rows for `S124_partA_goldens.txt` and `S124_partB_goldens.txt` now say never shipped. `S124_partB_segments.py`
+imports part A's reader, statistics and LLR port from `S124_partA_segments.py` and leaves that file as committed.
+
+### Findings beyond the record, not fixed
+
+- **The instrument and the term interact** (the adjudication reading): a part that scales the reported endgame score
+  delays its own losing resignations under `fastchess.sh`'s two-sided rule. Recorded for S126, whose refit moves the
+  same cells; no rule changes here.
+- **fastchess's resume, again**: the round completed after the last state save is counted twice (5029) and the round in
+  flight at the stop is lost (5027), as part A's finding said to expect. The resume path still skips
+  `fastchess.sh`'s census; no step gives the harness a resume yet (DEC-362's consequences), and `DEV_MANUAL.md`
+  describes none.
+- The pin's sentence states 07:25 for a text written at 07:20:49, and keeps the removed bracket's closing `]`; the
+  script's usage line still names the family's console. As played, so as landed.
+- The ratio shift across the stop (DEC-363's bins above), the coordinator's to rule.
+
+## 2026-12-01: S124 closes (DEC-364)
+
+Part B read H0, so by DEC-364, written before its verdict, **part C is not played and S124 completes with the family at
+its identity**. Mop-up stays at zero (DEC-365).
+
+### What S124 leaves in the tree
+
+- **The family's code at its identity** (DEC-350, landed 2026-11-06, `No functional change`): `endgame_cell()`,
+  `scaled_taper()`, `mopup_counts()` and `mopup_terms()` in `src/evaluation.cpp`, the thirteen factors at 128 and
+  mop-up's six weights at zero, gated by `endgame_scale_live` and `mopup_live` out of the search's `evaluate_cheap()`,
+  so no node moves (INV-6, `adocs/data/S124_inv6.txt`, bench 4707943) and nothing is paid; marked `[[maybe_unused]]`
+  for clang since S340.
+- **The tuner's 19 columns**, `PARAM_COUNT` 1190: groups `mopup` and `endgame_scale`, parts `endgame_scale.f1` to
+  `.f3`, the box, the factor's exact, smooth and gradient forms, the trace's two candidate cells; `feature_audit`'s
+  columns and local form, and the headers of `truncation_scan` and `eval_spread`; their tests (the walk over
+  `tests/test_endgame_positions.hpp`, the factor's gradient case, the cell truncation rows, the trace's refusal case).
+- **P1's instrument**: `adocs/data/S124_p1.py` on `tools/spsa_driver.py`'s `Config`, with P0's conversion test
+  (`S124_p0.py`, `S124_conversion.py`), described in `DEV_MANUAL.md` as the form for the next evaluation SPSA.
+- **The screen's tools and readings**: `S124_screen.sh` and `S124_screen.py`, the tablebase guard (`S124_tb_probe.py`,
+  `S124_guard.py`), `S124_screen_F1.txt`, `_F2.txt`, `_F3.txt` and the decided F1 + F2 fit with its log and K
+  (`S124_screen_f1_f2_fit.hpp`, `.log`, `_k.refit`); the phase 1 and phase 2 plants scripts.
+- **The three SPRTs' records**: each log, played diff, mating-PV reading and script as played; the two parts' segment
+  readings; the A/A of 2026-11-12; the adjudication reading.
+
+### What S124 measured
+
+```
+SPRT | cand 7214ce5+632626a385c6 vs ref 7214ce5, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo
+Elo | -13.23 +/- 8.24, nElo -19.03 +/- 11.84
+LLR | -2.95 (-2.94, 2.94) -> H0
+Games | N: 3310 W: 822 L: 948 D: 1540, Ptnml [122, 428, 632, 400, 73]
+
+SPRT | cand 7214ce5+361ef1a30802 vs ref 7214ce5, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo
+Elo | -0.27 +/- 2.95, nElo -0.39 +/- 4.33
+LLR | -2.96 (-2.94, 2.94) -> H0
+Games | N: 24760 W: 6391 L: 6410 D: 11959, Ptnml [696, 3000, 5004, 2987, 693]
+
+SPRT | cand 7214ce5+9c54781f5309 vs ref 7214ce5, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo
+Elo | -2.69 +/- 4.48, nElo -3.84 +/- 6.39
+LLR | -2.98 (-2.94, 2.94) -> H0
+Games | N: 11358 W: 2995 L: 3083 D: 5280, Ptnml [372, 1380, 2234, 1350, 343]
+```
+
+The family (F1, F2 and mop-up, `7f3acee`), part A (mop-up alone, `390a043`) and part B (F1's three cells alone, this
+record), 18 h 44 m of play in all. Beside them: the screen (F1 and F2 kept on held-out loss, F3 refused by the
+tablebase guard), P1 (mop-up converts 862 of 984 tablebase-won lone-king starts at 100000 nodes within 100 plies
+against head's 759; KBNvK 63 of 184), the cost (+1.112 % instructions for the factor, +0.970 % for mop-up, +1.969 %
+both), and the adjudication reading.
+
+### What is not measured
+
+- **F2 alone**: recorded as not measured, not as zero (DEC-364). Nothing played speaks for it; the screen kept it.
+- F3: refused by the guard and never played.
+- Mop-up's conversions in play the harness does not adjudicate (DEC-365), and F1's worth there (the adjudication
+  reading).
+- Any part at another control; the cells refit with every other constant free.
+
+### What lapses
+
+- **The candidate trees' reds and golden moves.** The family's seven reds (the gradient case, first-mate, "removing a
+  piece moves the score", the en passant precondition, `test_audit_design`'s first case, the repetition precondition,
+  the planted bounds), part A's three, part B's one, and every golden a candidate tree re-derived (the family's
+  anchors, coverage blocks and the rest of its DEC-142 rows; part A's anchors; part B's `EXACT_FLOOR` 165, `CLAMP_PUSH`
+  +50, `mate_probcut_hides`' new row and S170 budgets) lapse with the trees that carried them. `achesso`'s goldens
+  stand as landed.
+- **The owner's two stops on the family** (`C_mate7_depth11`'s ceiling 4 -> 10, `test_tuner_gradient`'s bound) were
+  moot on its H0 and did not fire on either part.
+- **Part C's pre-registration** in `S124_sprt.sh`, and part A's question to the owner, which DEC-365 answers.
+- The trees' diffs stay in `adocs/data/` (`S124_candidate.diff`, `S124_partA_candidate.diff`,
+  `S124_partB_candidate.diff`), each rebuilds its candidate on `7214ce5`.
+
+### What S126 inherits
+
+- **The thirteen cells and mop-up's six as free parameters**, at 128 and zero on `achesso`, in the tuner's columns
+  today (DEC-364, DEC-365, DEC-367).
+- **The screen's decided fits as readings, not seeds to trust**: the family they came from lost and both parts read
+  zero. F1's alone, `endgame_scale {46, 0, 128, ..., 20, 128, 128, 128}` at K 1.2647
+  (`../chesso-s124p2/.tuning/s124/screen/fits/f1/full/r2/fit.hpp`, sha256 `7cdb056b...`, in that worktree alone; its
+  three cells are in `S124_partB_candidate.diff`); F1 and F2's, `{45, 0, 9, 29, 81, 114, 86, 128, 123, 19, 128, 128,
+  128}` at K 1.3248 (`S124_screen_f1_f2_fit.hpp`); F3's refused fit; P1's mop-up vector (`S124_p1_final.txt`).
+- **`test_audit_design`'s first case and `feature_audit`'s refusal at cells off F**: met on `achesso`, where every
+  cell is at F, and red again the moment a refit moves one; the family's option (b), a design for cells off F, is S126's to
+  take or rule (the family's "Reds left" 4).
+- **The adjudication reading**: a refit that scales the reported endgame score is read by an instrument that
+  adjudicates on it.
+- Still open under DEC-171: `S124_phase1_plants.patch` does not apply past `5048611`, the coordinator's step.
+
+### The accepts, clause by clause
+
+- "an SPRT verdict, recorded whatever it is": **holds**, three, each H0 (above).
+- "the factor scales **only the endgame half**": **holds**: E1, stage one's endgame value with the material in it,
+  inside the one taper (DEC-350 (1)); stage two and its clamp untouched.
+- "each case ... screened separately before the family's one SPRT (DEC-259)": **holds as amended by DEC-350**: the
+  cells screened in three parts, F1 to F3, on held-out loss; mop-up by P1's SPSA on conversion (DEC-350 (4), DEC-358);
+  no specialised endgame beyond the cells (the research pass, "none beyond the cells").
+- "a case the corpus barely holds is screened on a tool-labelled position set": **holds as amended by DEC-350**: the
+  tablebase guard on every part's rows of five men or fewer (it refused F3), and P0's and P1's tablebase-labelled starts.
+- "mop-up is shown to convert ... within a move bound stated before the run": **holds**: P1, 862 of 984 fresh starts
+  within the 100-ply bound, KBNvK 63 of 184 said as it is. Shown, not shipped (DEC-365).
+- "every constant is fitted (DEC-084)": **holds for every value measured**: the cells by the screen, mop-up by SPSA, no
+  seed from another engine (F is DEC-134 form (b)). What ships is the identity, at which no constant acts (INV-6),
+  because each fitted value lost or was not played (DEC-364, DEC-365); that is recorded, not repaired.
+- "the existing insufficient-material draw detection is not duplicated ... and the step says how the two divide":
+  **holds**: LONE is the cells' first test and holds every position the detector calls dead, which the search draws
+  before `evaluate()` (phase 1, "The design as built").
+- The amendment's bisection (DEC-259 (c)): **stopped at part B by DEC-364**, recorded rather than played.
+
+### Documents
+
+- `DEV_MANUAL.md` and `MANUAL.md` read: neither changes. What `DEV_MANUAL.md` says of S124 (the clang note, P1's
+  instrument as the form for an evaluation SPSA, the tuner's 1190, the factor's gradient case, the trace and the
+  audit's columns) describes code that stays; it states no shipped fit and no pending part. `MANUAL.md` names no
+  evaluation number and no S124 option.
+- `adocs/specs.md`: the wording below, the coordinator's.
+
+### Draft wording for specs.md, the coordinator's
+
+- The `evaluation` row: in place of "its fitted family read H0 on 2026-11-12, Elo -13.23 +/- 8.24 over 3310 games, an
+  early stop (`adocs/data/S124_sprt.log`), so nothing of the fit shipped and its bisection, mop-up first, is pending":
+  "its fitted family read H0 on 2026-11-12 (Elo -13.23 +/- 8.24 over 3310 games, `adocs/data/S124_sprt.log`), mop-up
+  alone H0 on 2026-11-13 (-0.27 +/- 2.95 over 24760, `S124_partA_sprt.log`) and F1's three cells alone H0 on
+  2026-12-01 (-2.69 +/- 4.48 over 11358, `S124_partB_sprt.log`), each an early stop; F2's ten cells were not measured
+  alone, so nothing of any fit ships and S124 closed with the family at its identity, its thirteen factors and mop-up's
+  six left to S126's refit (DEC-364, DEC-365)".
+- The `absent, evaluation` row: after "S124's 19 -- the thirteen factors at 128 and mop-up's six at zero, in no
+  expression --", add "and so since S124 closed on three H0 verdicts (DEC-364)".
+
+### S124's worktrees, read and not removed
+
+- **`../chesso-s124p2`** (branch `s124p2` at `7214ce5`, on `achesso`; 2.3 GB). Saved first under
+  `.tuning/coord/S124/`: the staged diff as `S124_partB_final_cached.diff` (`cmp` equal to the recorded
+  `S124_partB_cached.diff`, sha256 `26484f5e...`), the HEAD diffs (`S124_partB_final_wt_head_full.diff` is the run's
+  `candidate.diff`, blob `9c54781f5309`), a tree object of the index (`partB_tree.sha`), fastchess's final state
+  (`partB_resume/config_final.json`). Gitignored and **not elsewhere**: the screen's work under `.tuning/s124/screen/`
+  (35 MB; its readings `read/F1.txt` to `F3.txt` and the F1 + F2 fit `c56cd322...` are in `adocs/data/`, but F1's
+  decided fit `fits/f1/full/r2/fit.hpp`, `7cdb056b...`, F3's `fits/f1_f2_f3/full/r5/fit.hpp`, `5f64f240...`, every
+  other round's and quarter's fit, the guard's census files and the screen's logs are not); part B's frozen tune build
+  and libraries under `.tuning/s124/pb/bin/` (its `chesso` is the kept candidate); the scratch of phase 2a, phase 2b,
+  part B's goldens and the family's cost builds (`.tuning/s124p2/`, `.tuning/s124/p2b/`, `pb/`, `cost_masks/`, about
+  940 MB, mostly build copies, their readings in `adocs/data/`). Rebuildable or held elsewhere: `build/`, `build-tune/`,
+  `build-debug/`, `books/` (byte-equal to the main checkout's), `.ref-builds/7214ce5/` (a nested worktree, 258 MB; its
+  reference binary is byte-equal to the main checkout's `.ref-builds/7214ce5/build/src/chesso`).
+- **`../chesso-s124spsa`** (branch `s124p1spsa` at `54c892d`, on `achesso`, clean; 1.1 GB). P1's evidence that
+  `adocs/data/` holds is byte-equal to the run's (`p1.log`, `final.txt`, `setup.json`, `select.txt`, the four
+  conversion tables, the trajectory). **Not elsewhere**: `.tuning/s124/p1/run/` (`run.json`, `checkpoint.json`, 150
+  iteration files), `train.tsv`, `test/fresh.tsv`, `test/kbb_train.tsv`, `logs/` and `bin/` (P1's final and head
+  binaries, `b10455a6...` and `a2404865...`), about 10 MB; the rest is build copies (`.tuning/s124p1/`, `scratch/`,
+  `build/`).

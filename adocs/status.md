@@ -7,7 +7,25 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-11-12, by hand.
 
-## 2026-12-01 01:45: part B read H0 and S124 closes; the plan is reordered on two adversarial reviews
+## 2026-12-01 02:40: S124 is done; the audit bundle is committed; S349 and S267's prep land next, then the reading
+
+**Committed, none pushed:** `3c91ba6` (the two reviews, DEC-364 to DEC-368, S343 to S354, the new order) and the
+record that moves S124 to `plan_done`: part B H0, Elo -2.69 +/- 4.48, LLR -2.98, 11358 games, 5 h 24 m over two
+segments. DEC-362 (3) and (4) hold (segment 1 -1.80, se 2.42; segment 2 -9.61, se 7.00, 651 pairs; z +1.05);
+DEC-363's bins clean. **The coordinator's ruling: the run stands.** The candidate's rate against the reference's
+moved from -0.50 % to -0.93 % across the stop, both sides inside DEC-362 (4)'s 3 %; two read-only review agents
+ran beside segment 2 and the cause is not established. The machine was also booted once between the segments,
+2026-11-25 11:19 to 11:57, same kernel, state and binaries at their sha256. Archive
+`chesso_S124_partB_sprt_2026-12-01.tar.xz` (sha256 `a1d07c61...`).
+- **A reading S126 inherits (`adocs/data/S124_adjudication.txt`):** every run's result is made by its
+  resignations, and with F1 live the resignations the candidate loses wait for its own scaled report, 13.6 plies
+  on average in F1's cells against 2.4 in part A. It does not show any result changed. A term that scales the
+  reported score meets the harness's adjudication; S126's research pass says what it does about that.
+- S124's worktrees `../chesso-s124p2` and `../chesso-s124spsa` go now, after the fits, logs and P1's run files
+  only they hold are copied to `.tuning/coord/S124/keep/` (the step file's close lists them).
+- The ledger's row for part B is regenerated with the next commit.
+
+## 2026-12-01 01:45 (superseded above where they differ): part B read H0 and S124 closes; the plan is reordered on two adversarial reviews
 
 **Nothing plays. Four agents work in the compile window; the next thing on the machine is S267's reading.**
 

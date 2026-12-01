@@ -1,0 +1,226 @@
+# S124: how the family's, part A's and part B's SPRTs ended their games, by kind and by the candidate's result, and
+# whose report each resignation waited for. 2026-12-01, by the Opus 5.5 subagent recording part B's H0, asked by the plan
+# review (`2026-12-01_plan_adversarial-F05`: "a term that scales the reported endgame score changes when its own games
+# are adjudicated"). A reading, not a verdict. Counts games, results, the engines' own reported scores and material on a
+# board (python-chess); no chess judgement.
+#
+# INPUTS, read only: the three runs' games.pgn, every game written (the counted games plus the few a stop or the verdict
+# left half paired: 3310, 24763 and 11364): the family's .tuning/sprt_s124_20261112_031052/ (cand-7214ce5+632626a385c6,
+# F1, F2 and mop-up live, archived in chesso_S124_sprt_2026-11-12.tar.xz), part A's .tuning/sprt_s124_20261112_060554/
+# (mop-up alone, every cell at F, chesso_S124_partA_sprt_2026-11-13.tar.xz) and part B's
+# .tuning/sprt_s124_20261113_072057/ (F1's three cells alone, chesso_S124_partB_sprt_2026-12-01.tar.xz). The harness's
+# rules as the saved state records them: a resignation when both engines report 400 cp or more against one side for
+# three moves, a draw when both report 10 cp or less for eight moves from move 40, no tablebase adjudication.
+#
+# READING.
+#   - Every run's result is made by its resignations. Games played to a normal end are draws but for six mates in 39437
+#     games (the candidate's score over them 0.5000, 0.5002 and 0.4999); the candidate's score over resignations is the
+#     run's score (the family 822 of 1770, part A 6389 of 12801, part B 2997 of 6079). The shares hardly move: by
+#     resignation 53.5, 51.7 and 53.5 %, by the draw rule 13.1, 11.4 and 12.1 %. So whatever moves a resignation's timing
+#     moves what the SPRT reads.
+#   - **With F1 live, the resignations the candidate loses wait for its report; those it wins do not.** Over every
+#     resignation the reference won, the candidate's own report was the last to reach -400 in 2177 of 3082 in part B, by
+#     4.9 plies on average when it was, against 4200 of 6412 and 2.2 plies in part A, whose cells sit at F; over those
+#     whose final position lies in an F1 cell, 482 of 641 and 13.6 plies in part B against 597 of 1030 and 2.4 in part
+#     A; the family, F1 and F2 live, 257 of 264 and 15.2. Where the candidate won, no such wait: its own wait 1.8 to 2.1
+#     plies in parts A and B, in F1 cells or not. Only the candidate's evaluation differs between parts A and B. Part B's
+#     game 5372 waited 87 plies (S124_partB_sprt_mate_pvs.txt).
+#   - Games ending in an F1 cell are more frequent with F1 live and score worse for the candidate: 2465 of 11364 (21.7 %)
+#     in part B, the candidate 0.458 over them; 4425 of 24763 (17.9 %) in part A, 0.495; the family 760 of 3310 (23.0
+#     %), 0.382. More of them are played out to the fifty-move rule (18.7 % against 13.6 %) and fewer to a threefold
+#     (5.4 against 8.8 %). Over games ending in an F2 cell and none of F1's the candidate reads 0.518 in part B and 0.504
+#     in part A.
+#   WHAT IT DOES NOT SHOW.
+#   - Whether any game's result was changed by the adjudication. A PGN holds what happened, not what the unadjudicated
+#     game would have done. A delayed resignation that still ended as one kept its result; a delay that ended in a draw
+#     by rule changed it, in the candidate's favour, and nothing here tells which draws those were. The net effect on
+#     the verdict, its sign included, is not read here.
+#   - The cell the engine used. It scales by the cell of the side its stage-one score favours, which a PGN does not
+#     hold; "in an F1 cell" is either side's cell being one of F1's, a superset. The port itself is checked below: its
+#     cells equal the engine's endgame_family_counts() for each side on every final position of the three runs, and
+#     the engine's own pick by E1's sign at the landed weights (which the factors do not move) puts 1530 of part B's
+#     final positions in an F1 cell (13.5 %), 2173 of part A's (8.8 %) and 422 of the family's (12.7 %), against the
+#     superset's 2465, 4425 and 760. The tables above are the superset's.
+#   - An effect size. The final position is an outcome of play, and play differs between the runs, so the subsets are
+#     selected differently in each; 0.458 against 0.495 is not F1's Elo and is not read as a part's verdict, which stays
+#     the pooled SPRT's. What F1 is worth where nobody adjudicates would take a run with the resignation off (DEC-365's
+#     rejected option (c) is that kind of run).
+#
+$ ~/.venv/chess/bin/python -I adocs/data/S124_adjudication.py family=.tuning/sprt_s124_20261112_031052/games.pgn partA=.tuning/sprt_s124_20261112_060554/games.pgn partB=.tuning/sprt_s124_20261113_072057/games.pgn
+family: 3310 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         1770  53.5%     822      0    948   115.8
+  adj. draw rule            432  13.1%       0    432      0   187.2
+  normal, threefold         754  22.8%       0    754      0    97.3
+  normal, fifty-move        175   5.3%       0    175      0   254.4
+  normal, insufficient      168   5.1%       0    168      0   182.7
+  normal, stalemate          11   0.3%       0     11      0   168.6
+  resignations the candidate's way: 822 of 1770, 46.4 %; the candidate's score over every game 0.4810, over games adjudicated 0.4714, over games played out 0.5000
+  resignations won by the candidate (822): the last to reach 400 the candidate 401, the reference 421; mean wait 3.2 plies; the candidate's wait 4.3, the reference's 2.1
+  resignations won by the reference (948): the last to reach 400 the candidate 812, the reference 136; mean wait 7.3 plies; the candidate's wait 8.2, the reference's 1.8
+family, the final position in an F1 cell (either side strong): 760 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation          349  45.9%      85      0    264   152.1
+  adj. draw rule            231  30.4%       0    231      0   227.8
+  normal, threefold          30   3.9%       0     30      0   198.3
+  normal, fifty-move        140  18.4%       0    140      0   257.6
+  normal, insufficient        8   1.1%       0      8      0   218.1
+  normal, stalemate           2   0.3%       0      2      0   305.5
+  resignations the candidate's way: 85 of 349, 24.4 %; the candidate's score over every game 0.3822, over games adjudicated 0.3457, over games played out 0.5000
+  resignations won by the candidate (85): the last to reach 400 the candidate 70, the reference 15; mean wait 6.3 plies; the candidate's wait 7.1, the reference's 2.9
+  resignations won by the reference (264): the last to reach 400 the candidate 257, the reference 7; mean wait 14.8 plies; the candidate's wait 15.2, the reference's 1.3
+family, the final position in an F2 cell and none of F1's: 959 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation          688  71.7%     367      0    321   124.2
+  adj. draw rule             88   9.2%       0     88      0   162.1
+  normal, threefold         158  16.5%       0    158      0   133.9
+  normal, fifty-move         20   2.1%       0     20      0   246.6
+  normal, stalemate           5   0.5%       0      5      0   132.8
+  resignations the candidate's way: 367 of 688, 53.3 %; the candidate's score over every game 0.5240, over games adjudicated 0.5296, over games played out 0.5000
+  resignations won by the candidate (367): the last to reach 400 the candidate 205, the reference 162; mean wait 3.5 plies; the candidate's wait 4.5, the reference's 2.2
+  resignations won by the reference (321): the last to reach 400 the candidate 279, the reference 42; mean wait 6.7 plies; the candidate's wait 7.4, the reference's 2.0
+
+partA: 24763 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation        12801  51.7%    6389      0   6412   111.5
+  adj. draw rule           2824  11.4%       0   2824      0   173.7
+  normal, mate                3   0.0%       3      0      0    61.3
+  normal, threefold        6256  25.3%       0   6256      0   104.0
+  normal, fifty-move        860   3.5%       0    860      0   258.0
+  normal, insufficient     1961   7.9%       0   1961      0   184.2
+  normal, stalemate          58   0.2%       0     58      0   173.7
+  resignations the candidate's way: 6389 of 12801, 49.9 %; the candidate's score over every game 0.4996, over games adjudicated 0.4993, over games played out 0.5002
+  resignations won by the candidate (6389): the last to reach 400 the candidate 2225, the reference 4164; mean wait 2.1 plies; the candidate's wait 1.8, the reference's 2.3
+  resignations won by the reference (6412): the last to reach 400 the candidate 4200, the reference 2212; mean wait 2.1 plies; the candidate's wait 2.2, the reference's 1.8
+partA, the final position in an F1 cell (either side strong): 4425 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         2015  45.5%     985      0   1030   150.0
+  adj. draw rule           1364  30.8%       0   1364      0   211.6
+  normal, threefold         389   8.8%       0    389      0   201.6
+  normal, fifty-move        603  13.6%       0    603      0   269.0
+  normal, insufficient       53   1.2%       0     53      0   198.7
+  normal, stalemate           1   0.0%       0      1      0   296.0
+  resignations the candidate's way: 985 of 2015, 48.9 %; the candidate's score over every game 0.4949, over games adjudicated 0.4933, over games played out 0.5000
+  resignations won by the candidate (985): the last to reach 400 the candidate 423, the reference 562; mean wait 2.5 plies; the candidate's wait 2.1, the reference's 2.8
+  resignations won by the reference (1030): the last to reach 400 the candidate 597, the reference 433; mean wait 2.3 plies; the candidate's wait 2.4, the reference's 2.2
+partA, the final position in an F2 cell and none of F1's: 7525 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         5217  69.3%    2635      0   2582   119.6
+  adj. draw rule            636   8.5%       0    636      0   153.6
+  normal, threefold        1541  20.5%       0   1541      0   131.6
+  normal, fifty-move        116   1.5%       0    116      0   245.4
+  normal, stalemate          15   0.2%       0     15      0   156.5
+  resignations the candidate's way: 2635 of 5217, 50.5 %; the candidate's score over every game 0.5035, over games adjudicated 0.5045, over games played out 0.5000
+  resignations won by the candidate (2635): the last to reach 400 the candidate 983, the reference 1652; mean wait 2.2 plies; the candidate's wait 1.9, the reference's 2.3
+  resignations won by the reference (2582): the last to reach 400 the candidate 1648, the reference 934; mean wait 2.1 plies; the candidate's wait 2.3, the reference's 1.8
+
+partB: 11364 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         6079  53.5%    2997      0   3082   113.0
+  adj. draw rule           1371  12.1%       0   1371      0   181.0
+  normal, mate                3   0.0%       1      0      2    57.3
+  normal, threefold        2732  24.0%       0   2732      0   101.0
+  normal, fifty-move        545   4.8%       0    545      0   253.4
+  normal, insufficient      605   5.3%       0    605      0   176.5
+  normal, stalemate          29   0.3%       0     29      0   177.4
+  resignations the candidate's way: 2997 of 6079, 49.3 %; the candidate's score over every game 0.4962, over games adjudicated 0.4943, over games played out 0.4999
+  resignations won by the candidate (2997): the last to reach 400 the candidate 1031, the reference 1966; mean wait 2.0 plies; the candidate's wait 1.8, the reference's 2.2
+  resignations won by the reference (3082): the last to reach 400 the candidate 2177, the reference 905; mean wait 3.9 plies; the candidate's wait 4.9, the reference's 1.8
+partB, the final position in an F1 cell (either side strong): 2465 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         1074  43.6%     433      0    641   151.5
+  adj. draw rule            768  31.2%       0    768      0   216.9
+  normal, threefold         134   5.4%       0    134      0   200.9
+  normal, fifty-move        460  18.7%       0    460      0   258.6
+  normal, insufficient       23   0.9%       0     23      0   197.9
+  normal, stalemate           6   0.2%       0      6      0   226.5
+  resignations the candidate's way: 433 of 1074, 40.3 %; the candidate's score over every game 0.4578, over games adjudicated 0.4435, over games played out 0.5000
+  resignations won by the candidate (433): the last to reach 400 the candidate 196, the reference 237; mean wait 2.3 plies; the candidate's wait 2.0, the reference's 2.4
+  resignations won by the reference (641): the last to reach 400 the candidate 482, the reference 159; mean wait 10.7 plies; the candidate's wait 13.6, the reference's 2.0
+partB, the final position in an F2 cell and none of F1's: 3335 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         2385  71.5%    1251      0   1134   120.5
+  adj. draw rule            252   7.6%       0    252      0   151.7
+  normal, threefold         653  19.6%       0    653      0   132.1
+  normal, fifty-move         39   1.2%       0     39      0   236.0
+  normal, stalemate           6   0.2%       0      6      0   137.7
+  resignations the candidate's way: 1251 of 2385, 52.5 %; the candidate's score over every game 0.5175, over games adjudicated 0.5222, over games played out 0.5000
+  resignations won by the candidate (1251): the last to reach 400 the candidate 460, the reference 791; mean wait 2.1 plies; the candidate's wait 1.9, the reference's 2.3
+  resignations won by the reference (1134): the last to reach 400 the candidate 754, the reference 380; mean wait 2.2 plies; the candidate's wait 2.4, the reference's 1.8
+
+(exit 0)
+
+# The port against the engine. Each run's final positions written one FEN a line, and the port's per-side cells
+# counted (.tuning/coord/S124/partB_record/cells_xcheck.py, not committed; cells 0 to 12 and 13 for none):
+$ ~/.venv/chess/bin/python -I .tuning/coord/S124/partB_record/cells_xcheck.py .tuning/sprt_s124_20261113_072057/games.pgn=.tuning/coord/S124/partB_record/finals_B.tsv .tuning/sprt_s124_20261112_060554/games.pgn=.tuning/coord/S124/partB_record/finals_A.tsv .tuning/sprt_s124_20261112_031052/games.pgn=.tuning/coord/S124/partB_record/finals_F.tsv
+.tuning/coord/S124/partB_record/finals_B.tsv python White's [1308, 304, 68, 991, 216, 51, 1314, 248, 67, 350, 70, 23, 175, 6179] Black's [1293, 292, 73, 1005, 224, 55, 1266, 248, 56, 354, 67, 22, 175, 6234]
+.tuning/coord/S124/partB_record/finals_A.tsv python White's [2233, 457, 126, 2466, 542, 120, 2844, 566, 115, 507, 228, 50, 505, 14004] Black's [2272, 422, 140, 2455, 475, 115, 2911, 517, 109, 521, 218, 46, 505, 14057]
+.tuning/coord/S124/partB_record/finals_F.tsv python White's [417, 81, 85, 313, 46, 17, 322, 81, 10, 99, 24, 5, 50, 1760] Black's [399, 63, 80, 352, 42, 17, 310, 82, 10, 97, 28, 3, 50, 1777]
+(exit 0)
+
+# adocs/data/S124_cell_check.cpp as built for phase 2a (../chesso-s124p2/.tuning/s124p2/S124_cell_check, the cells'
+# code byte for byte 7214ce5's and achesso's): the engine's cells per side against the walk and the trace, and the
+# cell E1's sign picks at the landed weights ('picked'):
+$ ../chesso-s124p2/.tuning/s124p2/S124_cell_check .tuning/coord/S124/partB_record/finals_B.tsv .tuning/coord/S124/partB_record/finals_A.tsv .tuning/coord/S124/partB_record/finals_F.tsv
+
+.tuning/coord/S124/partB_record/finals_B.tsv
+rows 11364; the walk differs on 0, the trace's cells on 0
+cell                 picked        %      White's      Black's
+P=0 d<=0                704    6.195         1308         1293
+P=0 d=1                 496    4.365          304          292
+P=0 d>=2                 91    0.801           68           73
+P=1 d<=0                679    5.975          991         1005
+P=1 d=1                 359    3.159          216          224
+P=1 d>=2                 91    0.801           51           55
+P=2 d<=0               1089    9.583         1314         1266
+P=2 d=1                 405    3.564          248          248
+P=2 d>=2                116    1.021           67           56
+OCB_PURE P<=2           330    2.904          350          354
+OCB_PURE P=3-4           83    0.730           70           67
+OCB_PURE P>=5            30    0.264           23           22
+OCB_ROOK                174    1.531          175          175
+none                   6717   59.108         6179         6234
+mop-up's domain 18 rows (0.158 %), of them KBN 0
+mop-up counts non-zero, White's then Black's: centre 10 7, kings 11 7, corner 0 0
+
+.tuning/coord/S124/partB_record/finals_A.tsv
+rows 24763; the walk differs on 0, the trace's cells on 0
+cell                 picked        %      White's      Black's
+P=0 d<=0               1104    4.458         2233         2272
+P=0 d=1                 621    2.508          457          422
+P=0 d>=2                192    0.775          126          140
+P=1 d<=0               1785    7.208         2466         2455
+P=1 d=1                 760    3.069          542          475
+P=1 d>=2                210    0.848          120          115
+P=2 d<=0               2516   10.160         2844         2911
+P=2 d=1                 891    3.598          566          517
+P=2 d>=2                208    0.840          115          109
+OCB_PURE P<=2           448    1.809          507          521
+OCB_PURE P=3-4          264    1.066          228          218
+OCB_PURE P>=5            62    0.250           50           46
+OCB_ROOK                504    2.035          505          505
+none                  15198   61.374        14004        14057
+mop-up's domain 3 rows (0.012 %), of them KBN 0
+mop-up counts non-zero, White's then Black's: centre 2 1, kings 2 1, corner 0 0
+
+.tuning/coord/S124/partB_record/finals_F.tsv
+rows 3310; the walk differs on 0, the trace's cells on 0
+cell                 picked        %      White's      Black's
+P=0 d<=0                208    6.284          417          399
+P=0 d=1                 122    3.686           81           63
+P=0 d>=2                157    4.743           85           80
+P=1 d<=0                234    7.069          313          352
+P=1 d=1                  68    2.054           46           42
+P=1 d>=2                 33    0.997           17           17
+P=2 d<=0                234    7.069          322          310
+P=2 d=1                 135    4.079           81           82
+P=2 d>=2                 19    0.574           10           10
+OCB_PURE P<=2            92    2.779           99           97
+OCB_PURE P=3-4           28    0.846           24           28
+OCB_PURE P>=5             6    0.181            5            3
+OCB_ROOK                 50    1.511           50           50
+none                   1924   58.127         1760         1777
+mop-up's domain 7 rows (0.211 %), of them KBN 1
+mop-up counts non-zero, White's then Black's: centre 3 4, kings 3 4, corner 0 1
+S124-CELLS-OK
+(exit 0)

@@ -1,0 +1,200 @@
+# S124 part B: DEC-362's checks (3) and (4) on the run stopped for the owner's shutdown and resumed, DEC-363's
+# ten-minute bins, and the inspection's quarters, binaries and machine readings. 2026-12-01, by the Opus 5.5 subagent
+# recording part B's H0. Counts games, scores and node rates and quotes the engines' own scores; no chess judgement.
+#
+# INPUTS, read only, all in chesso_S124_partB_sprt_2026-12-01.tar.xz in the owner's archive: the run's games.pgn (both
+# segments appended, .tuning/sprt_s124_20261113_072057/), fastchess's saved state at the stop (config.json, sha256
+# e59ab802ec29f0a1..., kept as .tuning/coord/S124/partB_resume/config.json) and the same file as the resumed run left
+# it (sha256 16bc569b23fc7313..., kept as partB_resume/config_final.json), and both consoles. Every command ran from the
+# main checkout's root.
+#
+# READING.
+#   (3) holds. The state at the stop: W 2661 + L 2713 + D 4682 = 10056 = 2 x 5028 pairs, exact; its pentanomial sums
+#       to the same pairs. Everything in it but the statistics is the final state's (the engines, both binaries' paths,
+#       the book, seed 20261113072057, bounds, 20950 rounds, the adjudication). The first report after the resume
+#       (resumed console, line 28) reads 10058 games, above the saved 10056, the same two names and the same bounds
+#       (-2.94, 2.94) [0.00, 5.00]. The PGN's first 63109824 bytes (10060 games) read sha256 ff8bbfbe32a0d872..., the
+#       PGN at the stop, and fastchess.log's first 32477 bytes are the copy kept at the stop: the resume only appended.
+#   (4) holds. Segment 1 -1.80 Elo, se 2.42 (5028 pairs); segment 2 -9.61, se 7.00 (651 pairs); the difference +7.81,
+#       se 7.41, z +1.05, inside 2.58. Segment 2 is short: its own 95 % half-width is 13.73 Elo, and |z| would reach
+#       2.58 only at a difference of 19.12 Elo, so this clause could not have seen a moderate change of regime; it
+#       holds, and that is all it says. Nodes per second, segment 1 -> 2: the candidate 1925.6 -> 1908.9 knps (-0.87 %),
+#       the reference 1935.2 -> 1926.7 (-0.44 %), both inside 3 %. S101's abort rule on the pooled run: 0 forfeits of
+#       11364 a side (tools/forfeit_report.py --max-pct 1.0, exit 0); terminations 7450 adjudication and 3914 normal,
+#       none outside fastchess.sh's expected set (its SPRT-RUN-INVALID census did not run: segment 1's wrapper died at
+#       the stop and segment 2 ran fastchess directly, so it is read here); no crash, disconnect, stall or illegal move
+#       line in either console or in fastchess.log; no kernel entry in either window and no boot inside either; the
+#       banner as pinned; 5 h 24 m 26 s played, inside the 40 h. Another load: DEC-363's bins, below.
+#   HOW THE SEGMENTS ARE CUT. A game's segment is its GameStartTime's date; segment 1 is file positions 1 to 10060,
+#       segment 2 10061 to 11364. A segment counts the complete pairs inside it, fastchess's own accounting, and no pair
+#       is dropped as a duplicate. That reproduces fastchess exactly: segment 1 is the state at the stop, pentanomial
+#       and W/L/D, segment 2 the final state less it, the two pooled the final state. What the PGN holds beside them:
+#       fastchess resumed at game 10057, numbering from its 10056 counted games, so the five of 10057 and up that
+#       segment 1 had written were played again. Round 5029 (games 10057 and 10058) is complete in both segments and
+#       counted in both, its first copy in the state at the stop. Games 10059, 10061 and 10064 were written in segment
+#       1 as half pairs (their partners in flight at the stop), counted nowhere, and played again. Game 10054 was in
+#       flight at the stop and never finished, so round 5027 is lost: game 10053 is written and counted nowhere. 11364
+#       games are written and 11358 counted; not counted are game 10053, segment 1's games 10059, 10061 and 10064, and
+#       games 11359 and 11361 (their partners in flight at the verdict). Read without round 5029's first copy anyway,
+#       segment 1 reads -1.80, se 2.42, z +1.05 against segment 2: no figure moves.
+#   DEC-363's BINS, read before the verdict was written: each side's nodes per second in ten-minute bins of
+#       GameStartTime over every game written, 34 bins. No bin reads either side more than 3 % under the run's own rate
+#       (1923.7 and 1934.3 knps); the lowest is segment 2's first, a partial bin of 29 games at 00:29, the candidate
+#       -2.91 % and the reference -2.28 %, and the next lowest segment 1's last, 12:00, both -1.5 %. No dip like part
+#       A's. The two sides' ratio does not hold exactly across the stop: the candidate's rate is the reference's -0.50 %
+#       over segment 1's games and -0.93 % over segment 2's; by bin, -0.50 % (29 bins, sd 0.19 points) and -1.00 % (5
+#       bins, sd 0.19), a shift of -0.50 points, z -5.36 over the bins; no single bin is past 3 sd of the run's
+#       ratio. So in segment 2 the candidate ran half a point slower against the reference than before the stop, far
+#       inside DEC-362 (4)'s 3 % and in the side that already pays the factor's gate. Its cause is not established. On
+#       the record of the day (adocs/status.md, 2026-12-01 00:35) two review agents ran on the machine during segment
+#       2, barred from building while the sentinel stood; the coordinator's claude process, read at 01:13, had used 1
+#       min 44 s of CPU over its 47 minutes, which is inferred to hold the reviewers' in-process work and not their
+#       child processes. That they made the shift is not shown, nor that the boot did. Whether S101's "another load on
+#       the machine" reaches it is the coordinator's to rule, as part A's dip was (DEC-363); by the clauses as written
+#       the run is not void.
+#   THE BINARIES. The reference ../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso, sha256 26f526638ee4e05b...,
+#       written 2026-11-12 03:10:58 and not since, benches 4707943. The candidate fastchess played,
+#       /tmp/chesso-candidate.eP57w4 (segment 2 from the kept copy restored after the boot), its kept copy
+#       .tuning/coord/S124/partB_resume/chesso-candidate.eP57w4 and the worktree's build/src/chesso are byte-equal,
+#       sha256 05bdb5e098cbe700..., and bench 4707943 too: F1's three cells move no node of bench. They differ where the
+#       cells reach: at depth 1, with one bishop a side on squares of opposite colours, the candidate reads 54 against
+#       the reference's 177 with one pawn and 76 against 323 with two; knight against bishop (P=0, d=0) -36 against -24;
+#       a lone king against king and pawn, no cell, 145 on both. The step file's own pair, 31 against 56, was read on a
+#       position it does not record, so these four positions are this reading's, the engines' scores quoted as data.
+#   THE QUARTERS (S121_sprt_mate_pvs.py, all 11364 games written): -10.0, +1.6, +1.0, -3.1, each +/- 9.1 to 9.4;
+#       chi-square 3.74 on 3 degrees of freedom, p 0.29. Each side's nodes per second by the same quarters: the candidate
+#       1926, 1923, 1929, 1916 knps, the reference 1935, 1932, 1942, 1928. Quarters 1 to 3 are segment 1; quarter 4
+#       holds segment 1's last 1537 games and segment 2's 1304.
+#   THE JOURNAL. Kernel, 2026-11-13 07:20 to 12:09 (boot 405a369c) and 2026-12-01 00:29 to 01:07 (boot 7d354b21): no
+#       entry in either. At error level only user space: in segment 1 cosmic-notifications at 07:22:52, and from 12:05:43
+#       to 12:06:18 the desktop's panel applets exiting 137, the greeter, bluetoothd and cosmic-session (the session
+#       closing before the shutdown, inferred); in segment 2 one cosmic-greeter line at 00:30:01. No machine check, OOM,
+#       thermal or suspend line. The same kernel release, 7.2.15-76070215-generic, in both boots and in the boot of
+#       2026-11-25 11:19 to 11:57 between the segments, after which the saved state still read its recorded sha256.
+
+$ python3 -I adocs/data/S124_partB_segments.py .tuning/sprt_s124_20261113_072057/games.pgn .tuning/coord/S124/partB_resume/config.json .tuning/coord/S124/partB_resume/config_final.json .tuning/s124b_sprt.console .tuning/s124b_sprt_resume1.console
+games in the PGN: 11364
+segment 1: 10060 games, file positions 1 to 10060, started 2026-11-13T07:20:57 +0100 to 2026-11-13T12:08:08 +0100, last end 2026-11-13T12:08:21 +0100
+segment 2: 1304 games, file positions 10061 to 11364, started 2026-12-01T00:29:24 +0100 to 2026-12-01T01:06:00 +0100, last end 2026-12-01T01:06:22 +0100
+games in neither: 0
+game numbers written twice: 5: 10057 (positions 10056/10069, segments 1/2), 10058 (positions 10059/10063, segments 1/2), 10059 (positions 10054/10061, segments 1/2), 10061 (positions 10060/10062, segments 1/2), 10064 (positions 10058/10072, segments 1/2)
+game numbers 1 to 11361 absent from the PGN: [10054, 11360]
+segment 1: 5028 complete pairs (10056 games), half pairs not counted: game 10053 (round 5027, position 10055, 12:07:57), game 10059 (round 5030, position 10054, 12:08:03), game 10061 (round 5031, position 10060, 12:08:04), game 10064 (round 5032, position 10058, 12:08:08)
+segment 2: 651 complete pairs (1302 games), half pairs not counted: game 11359 (round 5680, position 11361, 01:05:59), game 11361 (round 5681, position 11363, 01:06:00)
+rounds complete in both segments, counted in both: [5029]
+segment 1 ptnml [325, 1202, 2000, 1202, 299], W L D (2661, 2713, 4682); the state at the stop [325, 1202, 2000, 1202, 299], W L D (2661, 2713, 4682): equal
+segment 2 ptnml [47, 178, 234, 148, 44], W L D (334, 370, 598); final state less the stop's [47, 178, 234, 148, 44], W L D (334, 370, 598): equal
+pooled ptnml [372, 1380, 2234, 1350, 343]; the final state [372, 1380, 2234, 1350, 343], W L D (2995, 3083, 5280): equal
+segment 1: 5028 pairs, s 0.49741 (sd per pair 0.2468), Elo -1.80 se 2.42 (95 % +/- 4.74), nElo -2.57 se 3.46 (95 % +/- 6.79)
+segment 2: 651 pairs, s 0.48618 (sd per pair 0.2570), Elo -9.61 se 7.00 (95 % +/- 13.73), nElo -13.22 se 9.63 (95 % +/- 18.87)
+pooled   : 5679 pairs, s 0.49613 (sd per pair 0.2480), Elo -2.69 se 2.29 (95 % +/- 4.48), nElo -3.84 se 3.26 (95 % +/- 6.39)
+segments 1 vs 2: Elo difference +7.81, se of the difference 7.41, z +1.05, |z| <= 2.58
+segments 1 vs 2: same in score per game, difference +0.01124, se 0.01066, z +1.05
+segments 1 vs 2: |z| reaches 2.58 at an Elo difference of 19.12; segment 2's own 95 % half-width is 13.73 Elo
+segment 1 less the rounds also in segment 2: 5027 pairs, s 0.49741 (sd per pair 0.2468), Elo -1.80 se 2.42 (95 % +/- 4.74), nElo -2.57 se 3.47 (95 % +/- 6.79)
+that variant vs segment 2: Elo difference +7.81, se of the difference 7.41, z +1.05, |z| <= 2.58
+that variant vs segment 2: same in score per game, difference +0.01124, se 0.01066, z +1.05
+nps cand: segment 1 1925.6 knps, segment 2 1908.9 knps, -0.87 % (within 3 %)
+nps ref: segment 1 1935.2 knps, segment 2 1926.7 knps, -0.44 % (within 3 %)
+segment 1: the candidate's rate is the reference's -0.50 %
+segment 2: the candidate's rate is the reference's -0.93 %
+terminations: {'adjudication': 7450, 'normal': 3914}
+verdict of (4)'s first two clauses: hold
+
+the LLR port against fastchess's own reports: 568 checked, 0 differ at two decimals
+the port on the final state's pentanomial [372, 1380, 2234, 1350, 343]: LLR -2.9812
+the port on segment 1 alone [325, 1202, 2000, 1202, 299]: LLR -2.1132; on segment 2 alone [47, 178, 234, 148, 44]: LLR -0.8453
+
+DEC-363: each side's nodes per second in ten-minute bins of GameStartTime, every game written
+the run: cand 1923.7 knps, ref 1934.3 knps, the candidate's rate the reference's -0.54 %
+  2026-11-13 07:20  326 games  cand 1923 knps (-0.03 %)  ref 1934 knps (-0.01 %)  cand/ref -0.56 %
+  2026-11-13 07:30  339 games  cand 1930 knps (+0.33 %)  ref 1944 knps (+0.50 %)  cand/ref -0.71 %
+  2026-11-13 07:40  356 games  cand 1924 knps (+0.01 %)  ref 1932 knps (-0.14 %)  cand/ref -0.40 %
+  2026-11-13 07:50  348 games  cand 1939 knps (+0.78 %)  ref 1942 knps (+0.39 %)  cand/ref -0.16 %
+  2026-11-13 08:00  357 games  cand 1917 knps (-0.36 %)  ref 1922 knps (-0.61 %)  cand/ref -0.29 %
+  2026-11-13 08:10  353 games  cand 1918 knps (-0.31 %)  ref 1927 knps (-0.40 %)  cand/ref -0.46 %
+  2026-11-13 08:20  348 games  cand 1934 knps (+0.54 %)  ref 1943 knps (+0.46 %)  cand/ref -0.47 %
+  2026-11-13 08:30  348 games  cand 1926 knps (+0.12 %)  ref 1932 knps (-0.10 %)  cand/ref -0.32 %
+  2026-11-13 08:40  355 games  cand 1915 knps (-0.43 %)  ref 1927 knps (-0.36 %)  cand/ref -0.61 %
+  2026-11-13 08:50  354 games  cand 1925 knps (+0.05 %)  ref 1936 knps (+0.09 %)  cand/ref -0.58 %
+  2026-11-13 09:00  348 games  cand 1931 knps (+0.37 %)  ref 1934 knps (-0.04 %)  cand/ref -0.14 %
+  2026-11-13 09:10  348 games  cand 1921 knps (-0.16 %)  ref 1930 knps (-0.22 %)  cand/ref -0.49 %
+  2026-11-13 09:20  352 games  cand 1921 knps (-0.13 %)  ref 1932 knps (-0.14 %)  cand/ref -0.53 %
+  2026-11-13 09:30  348 games  cand 1926 knps (+0.10 %)  ref 1936 knps (+0.08 %)  cand/ref -0.53 %
+  2026-11-13 09:40  352 games  cand 1918 knps (-0.28 %)  ref 1925 knps (-0.48 %)  cand/ref -0.34 %
+  2026-11-13 09:50  346 games  cand 1932 knps (+0.44 %)  ref 1942 knps (+0.38 %)  cand/ref -0.49 %
+  2026-11-13 10:00  356 games  cand 1915 knps (-0.45 %)  ref 1926 knps (-0.40 %)  cand/ref -0.59 %
+  2026-11-13 10:10  360 games  cand 1912 knps (-0.59 %)  ref 1926 knps (-0.44 %)  cand/ref -0.69 %
+  2026-11-13 10:20  352 games  cand 1925 knps (+0.05 %)  ref 1940 knps (+0.30 %)  cand/ref -0.79 %
+  2026-11-13 10:30  345 games  cand 1936 knps (+0.62 %)  ref 1943 knps (+0.44 %)  cand/ref -0.36 %
+  2026-11-13 10:40  353 games  cand 1924 knps (+0.02 %)  ref 1937 knps (+0.15 %)  cand/ref -0.68 %
+  2026-11-13 10:50  348 games  cand 1932 knps (+0.43 %)  ref 1947 knps (+0.68 %)  cand/ref -0.79 %
+  2026-11-13 11:00  348 games  cand 1933 knps (+0.48 %)  ref 1944 knps (+0.50 %)  cand/ref -0.56 %
+  2026-11-13 11:10  341 games  cand 1941 knps (+0.92 %)  ref 1959 knps (+1.27 %)  cand/ref -0.89 %
+  2026-11-13 11:20  343 games  cand 1949 knps (+1.29 %)  ref 1952 knps (+0.90 %)  cand/ref -0.16 %
+  2026-11-13 11:30  350 games  cand 1920 knps (-0.22 %)  ref 1928 knps (-0.32 %)  cand/ref -0.45 %
+  2026-11-13 11:40  353 games  cand 1924 knps (+0.04 %)  ref 1933 knps (-0.05 %)  cand/ref -0.46 %
+  2026-11-13 11:50  348 games  cand 1933 knps (+0.46 %)  ref 1938 knps (+0.19 %)  cand/ref -0.28 %
+  2026-11-13 12:00  285 games  cand 1894 knps (-1.56 %)  ref 1905 knps (-1.52 %)  cand/ref -0.58 %
+  2026-12-01 00:20   29 games  cand 1868 knps (-2.91 %)  ref 1890 knps (-2.28 %)  cand/ref -1.19 %
+  2026-12-01 00:30  351 games  cand 1901 knps (-1.17 %)  ref 1917 knps (-0.91 %)  cand/ref -0.80 %
+  2026-12-01 00:40  356 games  cand 1908 knps (-0.82 %)  ref 1927 knps (-0.40 %)  cand/ref -0.97 %
+  2026-12-01 00:50  358 games  cand 1913 knps (-0.54 %)  ref 1929 knps (-0.26 %)  cand/ref -0.82 %
+  2026-12-01 01:00  210 games  cand 1921 knps (-0.13 %)  ref 1945 knps (+0.54 %)  cand/ref -1.21 %
+34 bins; cand 1868 to 1949 knps, ref 1890 to 1959 knps; cand/ref -1.21 % to -0.14 %, sd 0.26 % about the run's -0.54 %
+bins LOW (either side more than 3 % under the run's rate): none
+bins RATIO (cand/ref more than 3 sd from the run's): none
+cand/ref by bin: segment 1 29 bins mean -0.50 % sd 0.19 %; segment 2 5 bins mean -1.00 % sd 0.19 %; the shift -0.50 points, se 0.09, z -5.36
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S121_sprt_mate_pvs.py quarters .tuning/sprt_s124_20261113_072057/games.pgn
+quarter 1: games 1 to 2841 of 11364 (2841), Elo -10.0 +/- 9.4
+quarter 2: games 2842 to 5682 of 11364 (2841), Elo +1.6 +/- 9.4
+quarter 3: games 5683 to 8523 of 11364 (2841), Elo +1.0 +/- 9.1
+quarter 4: games 8524 to 11364 of 11364 (2841), Elo -3.1 +/- 9.4
+run Elo -2.63 over 11364 games; chi-square 3.74 on 3 df, p 0.29
+(exit 0)
+
+# Beside it, not a committed tool: each side's nodes per second by the same quarters, the family's side check
+# (.tuning/coord/S124/nps_quarters.py, its rule the one S124_partA_segments.py reads per segment).
+$ python3 -I .tuning/coord/S124/nps_quarters.py .tuning/sprt_s124_20261113_072057/games.pgn
+quarter 1: games 1 to 2841 (2841), cand 1926 knps, ref 1935 knps; started 07:20:57 to 08:41:52
+quarter 2: games 2842 to 5682 (2841), cand 1923 knps, ref 1932 knps; started 08:41:53 to 10:02:53
+quarter 3: games 5683 to 8523 (2841), cand 1929 knps, ref 1942 knps; started 10:02:53 to 11:24:10
+quarter 4: games 8524 to 11361 (2841), cand 1916 knps, ref 1928 knps; started 11:24:12 to 01:06:00
+(exit 0)
+
+$ python3 tools/forfeit_report.py --max-pct 1.0 .tuning/sprt_s124_20261113_072057/games.pgn
+  cand-7214ce5+9c54781f5309 11364 games, 0 forfeits, 0.00 %
+  ref-7214ce5      11364 games, 0 forfeits, 0.00 %
+(exit 0)
+
+$ grep -h '^\[Termination' .tuning/sprt_s124_20261113_072057/games.pgn | sort | uniq -c
+   7450 [Termination "adjudication"]
+   3914 [Termination "normal"]
+
+$ grep -inE "disconnect|crash|illegal|stall|timeout|error|exception" .tuning/s124b_sprt.console .tuning/s124b_sprt_resume1.console .tuning/sprt_s124_20261113_072057/fastchess.log | wc -l
+0
+
+$ journalctl -k --since "2026-11-13 07:20:00" --until "2026-11-13 12:09:00"; journalctl -k --since "2026-12-01 00:29:00" --until "2026-12-01 01:07:00"
+-- No entries --
+-- No entries --
+
+$ for b in ../chesso-s124p2/.ref-builds/7214ce5/build/src/chesso .tuning/coord/S124/partB_resume/chesso-candidate.eP57w4; do $b bench | tail -1; done   # nps omitted
+4707943 nodes (nps omitted)
+4707943 nodes (nps omitted)
+
+# The engines' own depth-1 lines (a UCI session per search: uci, ucinewgame, position fen, go depth 1, read to
+# bestmove; time and nps omitted), .tuning/coord/S124/partB_record/depth1.py, not committed:
+8/4k3/8/3b4/8/2B1P3/4K3/8 w - - 0 1
+  ref  info score cp 177 depth 1 nodes 50 hashfull 0 pv e2d3 | bestmove e2d3
+  cand info score cp 54 depth 1 nodes 44 hashfull 0 pv e2d3 | bestmove e2d3
+8/4k3/8/3b4/8/2B1P3/3PK3/8 w - - 0 1
+  ref  info score cp 323 depth 1 nodes 48 hashfull 0 pv e2d3 | bestmove e2d3
+  cand info score cp 76 depth 1 nodes 40 hashfull 0 pv e2d3 | bestmove e2d3
+8/4k3/4b3/8/8/2N5/4K3/8 w - - 0 1
+  ref  info score cp -24 depth 1 nodes 36 hashfull 0 pv e2e3 | bestmove e2e3
+  cand info score cp -36 depth 1 nodes 38 hashfull 0 pv e2e3 | bestmove e2e3
+8/4k3/8/8/8/4P3/4K3/8 w - - 0 1
+  ref  info score cp 145 depth 1 nodes 19 hashfull 0 pv e2d3 | bestmove e2d3
+  cand info score cp 145 depth 1 nodes 19 hashfull 0 pv e2d3 | bestmove e2d3
