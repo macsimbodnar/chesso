@@ -1,0 +1,11 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Nawito_22.07_20261202_121912 .tuning/s152_probe_nawito.console .tuning/s152_probe_nawito.census
+S152-LOAD: STANDS
+S152 probe reading: Nawito-22.07 (list Nawito 22.07), /home/max/ws/chesso/.tuning/s152_probe_Nawito_22.07_20261202_121912
+  A0 ok   census: S152-LOAD: STANDS
+  A1 ok   probe: S152-PROBE-RUN-DONE OK /home/max/ws/chesso/.tuning/s152_probe_Nawito_22.07_20261202_121912
+  A2 ok   0 time forfeit(s) in its games
+  A3 ok   400 games, 200 and 200 against the bridges; Threads absent; Hash max 2048
+  A4 ok   max CPU over age 0.527 against 0.80
+  A5 ok   solved 2753.3 (2788.5 on Leorik 2.4, 2718.2 on Weiss 1.1), list 2743, off +10.3 against 100
+S152-PROBE ADMIT Nawito-22.07
+rc=0

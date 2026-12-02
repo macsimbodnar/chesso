@@ -1,0 +1,11 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_FabChess_v1.16_BMI2_20261202_115334 .tuning/s152_probe_fabchess.console .tuning/s152_probe_fabchess.census
+S152-LOAD: STANDS
+S152 probe reading: FabChess v1.16 BMI2 (list FabChess 1.16), /home/max/ws/chesso/.tuning/s152_probe_FabChess_v1.16_BMI2_20261202_115334
+  A0 ok   census: S152-LOAD: STANDS
+  A1 ok   probe: S152-PROBE-RUN-DONE OK /home/max/ws/chesso/.tuning/s152_probe_FabChess_v1.16_BMI2_20261202_115334
+  A2 ok   0 time forfeit(s) in its games
+  A3 ok   400 games, 200 and 200 against the bridges; Threads default 1; Hash max 131072
+  A4 ok   max CPU over age 0.545 against 0.80
+  A5 ok   solved 3030.4 (3034.9 on Leorik 2.4, 3026.0 on Weiss 1.1), list 3053, off -22.6 against 100
+S152-PROBE ADMIT FabChess v1.16 BMI2
+rc=0

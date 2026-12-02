@@ -771,6 +771,13 @@ set_tests_properties(test_s152_probe PROPERTIES LABELS "fast" TIMEOUT 60)
 add_test(NAME test_s152_load_census
          COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_load_census.py --self-test)
 set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
+# The void-anchor rule with two anchors over the forfeit rate: tools/forfeit_report.py prints them on
+# one line, `FORFEIT-RATE-EXCEEDED: A, B`, which `S152_reading.sh read` and `S152_gauntlet_solve.sh`
+# took as one engine until 2026-12-02 (DEC-383), voiding a run the rule reads. A fabricated run in a
+# sandbox tree, the scripts copied in; ordo is required on PATH and never run. ~1 s.
+add_test(NAME test_s152_void_anchor
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_s152_void_anchor.sh)
+set_tests_properties(test_s152_void_anchor PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one

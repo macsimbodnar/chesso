@@ -125,7 +125,9 @@ agent derives (DEC-074, superseding DEC-071's "any landed step an SPRT credits
 with 20 Elo or more"). Per-change decisions stay with the SPRT. The gauntlet
 still has to be re-read sometimes, because every other figure here is self-play
 against an earlier chesso and the factor between the two scales is not yet
-measured; it costs about 5 hours a time since DEC-073.
+measured; it costs about 4.1 to 4.6 hours a time at 10+0.2 over the nine anchors
+S152 set (6012 games, DEC-383), and 12.3 to 13.9 hours at S152's second
+control, 30+0.6.
 
 ## Prime directive
 

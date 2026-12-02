@@ -7,6 +7,29 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-02, by hand.
 
+## 2026-12-02 13:10: S152's anchors are set at nine; the claim is launched after this commit
+
+- **The set (DEC-383):** the six incumbents plus Nawito 22.07 (2743 on the list), Puffin 5.0 (2978) and FabChess 1.16
+  (3053); Stash v21.0 out. Each new anchor passed a 400-game probe against Leorik 2.4 and Weiss 1.1 without this
+  engine in it: Nawito solved 2753.3, Puffin 3001.5, FabChess 3030.4, no game lost on time, one thread each
+  (`adocs/data/S152_probe_*.txt`).
+- **Refused, each by the rule as written:** Asymptote 0.8 and Daydreamer (exit on a `quit` sent with `uci`),
+  MinkoChess 1.3 (twelve threads by default): that slot, near 2941, is empty. Protector 1.9.0 and Invictus r382 do not
+  build. Amoeba 3.4 voided its probe on thirteen promotions sent uppercase. Supernova 2.4 voided its probe on
+  disconnects.
+- **Found on the way and fixed before any game of the claim:** the probe's thread sampler raced its marker
+  (`f405c31`); Supernova's voided probe left ten engines running at full speed after fastchess died on a signal
+  (ended by hand; a pre-launch `ps` check is now in the pre-registration; S371 files the real fix); the claim's reader
+  never counted a finished run's games and now refuses unless every pairing holds twice the rounds (a test, red
+  first); two anchors over the forfeit rate were read as one name and would have voided a run the rule reads
+  (the commit's fast check; both scripts split the line now, `test_s152_void_anchor`).
+- **Filed:** S370 (`identify()` asks in the form `TOOLCHAIN.md` warns about) and S371 (runs reap their engines), both
+  fillers, not before S152's last run.
+- **Next on the machine:** the claim at 10+0.2, 6012 games, 4.1 to 4.6 hours, `.tuning/coord/NO_COMPILE` up and no
+  commit until the second control ends; its reading, census first; then the second control at 30+0.6, 12.3 to 13.9
+  hours, overnight. Another load on the machine above the census limits (120 CPU-s in ten minutes) voids a run.
+- **The binaries of the refused candidates** stay under `/home/max/ws/engines/`; removing them is the owner's.
+
 ## 2026-12-02 10:33: S152, the claim, is on the machine next (DEC-382); its preparation is in
 
 - **Order (DEC-382):** S152 now, on HEAD with mop-up (`b5948dd`, bench 4586026); S126 behind it on DEC-381 (4)'s

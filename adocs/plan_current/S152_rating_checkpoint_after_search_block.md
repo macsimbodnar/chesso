@@ -20,7 +20,7 @@ touches:    rating.sh, adocs/data/, adocs/specs.md, adocs/plan.md, references.ts
 excludes:   changing the reference manifest or the rating procedure, which S087 and
             S088 fixed; any conclusion about an individual patch, which a gauntlet
             cannot attribute
-decisions:  DEC-019, DEC-020, DEC-072, DEC-074, DEC-077, DEC-108, DEC-258, DEC-366, DEC-369, DEC-370, DEC-371, DEC-372, DEC-374, DEC-377, DEC-378, DEC-382
+decisions:  DEC-019, DEC-020, DEC-072, DEC-074, DEC-077, DEC-108, DEC-258, DEC-366, DEC-369, DEC-370, DEC-371, DEC-372, DEC-374, DEC-377, DEC-378, DEC-382, DEC-383
 closes:     2026-08-21_adversarial-F04
 blocks:
 paused_by:
@@ -595,7 +595,10 @@ chesso absent, after S369's verdict. **No probe figure changes the claim's timin
 through the admission rule as written.** (2) The manifest commit and `second_tc`'s ruling, the last commit. The claim
 plays HEAD after S369's verdict -- HEAD with mop-up if S369 reads H1, HEAD otherwise (DEC-382 (1)). (3) **The claim**: `S152_reading.sh gauntlet`, `rating.sh` rated at
 10+0.2, Hash 128, 334 rounds a pairing, 668 games each, on the extended `references.tsv` -- the six incumbents and the
-admitted, P of 6 to 10, 668 P games -- with `chesso` the clean build of the pinned commit. (4) **The second control**:
+admitted, P of 6 to 10, 668 P games -- with `chesso` the clean build of the pinned commit. At nine anchors, 6012 games,
+it takes 4.1 to 4.6 hours at 1470 to 1299 games an hour, over DEC-155's four-hour line, and **it is played in the
+day all the same: the night goes to the second control, the longer run, and nothing better waits for the machine
+meanwhile** (the coordinator's ruling, DEC-383). (4) **The second control**:
 `S152_reading.sh second <the claim's OUT>`, the same at `second_tc`, only after a claim run that `read` found valid
 (the stage refuses an OUT without `S152_VALID.txt`, whose census does not stand, or which is not a 10+0.2 run); a
 void claim run restarts from zero first. The pins -- `head`, `bench`, `cand_sha256`,
@@ -727,6 +730,11 @@ each control separately). `rating.sh` voids on the forfeit rate, and every breac
   which refuses and plays nothing. The anchor is dropped by the same kind of manifest commit under the same
   minimums, and nothing is played until the manifest and the list agree. The reader refuses the same on the run's
   saved page.
+- **The dropping commit, corrected 2026-12-02 to what the code requires (DEC-383; the rule unchanged -- who is
+  dropped, when, the minimums).** "Removes its row and nothing else" holds as written for the three anchors S152
+  added. `S152_reading.sh` pins the six incumbents' rows (its `incumbents` list) and refuses a manifest without
+  every one of them, so dropping an incumbent under either case above also removes it from that list, in the same
+  commit, and nothing else.
 - **`second` on a claim that did not end valid**: refused by the stage (no `S152_VALID.txt`, a census that does not
   stand, a run not at 10+0.2, other pins).
 - **A probe voided twice by a bridge**: the next bridge of Leorik 2.4, Weiss 1.1, Blunder 8.5.5, Leorik 2.1,
@@ -761,7 +769,11 @@ adocs/data/S152_anchor_ratings_2026-11-28.tsv` and, for the second, `--beside`);
 gauntlet's directory, the consoles, the load logs and censuses, the pins and any void run's, built under `.tuning/`,
 `xz -t` and `sha256sum -c` there, then moved in. No DEC-220 block: none is an SPRT. **No commit from the claim's
 launch to the second control's end (DEC-369 (7))**, but the one manifest commit the restart rule above names; every
-gauntlet stage refuses a HEAD that is not `head`; status edits stay uncommitted until the record.
+gauntlet stage refuses a HEAD that is not `head`. **Corrected 2026-12-02 (DEC-383): no tracked file is edited from
+the claim's launch until the second control has launched** -- `S152_reading.sh` and `rating.sh` refuse a launch on
+any tracked change (`git diff --quiet HEAD`), so a status edit made between the claim's end and the second's launch
+would refuse the second. Status edits are made after the second control has launched, and stay uncommitted until
+the record.
 
 **Launch, watchers and the checklist.** Each launch on its own command line from `/home/max/ws/chesso`, the PID from
 `$!`, and **the watcher armed at once**, before the banner check, so the census starts with the run:
@@ -807,6 +819,29 @@ read gauntlet "$OUT" .tuning/s152_gauntlet.console .tuning/s152_gauntlet.census`
 then `S152-READ-VOID ...` or the reading and `S152_VALID.txt`. Then `check second "$OUT"`, launch, watcher, banner, and
 `read second` the same way. After the last: `NO_COMPILE` removed, the record.
 
+**Added after probe 3 and before any game of the claim (2026-12-02, DEC-383): no engine left over.** Before every
+launch still to come -- the remaining probes, the claim and the second control -- this must print nothing:
+
+```bash
+ps -eo pid,args | awk '$2 ~ /^\/home\/max\/ws\/engines\// || $2 ~ /chesso$/ || $2 ~ /\/chesso-rated\./ || $2 ~ /(^|\/)fastchess$/'
+```
+
+and after any `INVALID` or `FAILED` marker the same check comes before anything else. A process it prints is ended
+by its PID, never by name. Why: Supernova's probe ended with fastchess killed by a signal (exit 141), and ten of its
+engines ran on, re-parented, at full CPU (item 10 of the rulings below). `rating.sh` plays chesso as its snapshot
+`${TMPDIR:-/tmp}/chesso-rated.XXXXXX`, which `chesso$` alone does not match; the pattern names it, and fastchess.
+
+**Added after probe 3 and before any game of the claim (2026-12-02, DEC-383): the count of every pairing.** A rule
+written before any number of the claim exists. `read gauntlet` and `read second` read a run only if every pairing the
+reader solves holds exactly 2 x rounds games, `rounds` as the run's own report states it (668 at 334), and the
+report's opponents are `references.tsv`'s rows -- in a hand solve under the void-anchor rule, the run's opponents
+less exactly the anchors the solve names. Otherwise `S152_gauntlet_reading.py` prints `REFUSED: <why>` and exits 1,
+no `S152_VALID.txt` is written, and the run is void like any run `read` does not find valid. Why: the rated-OK path
+checked the first game's banner and ordo against the PGN, never the count, so a fastchess that ended early with
+exit 0 and no crash line would have been read on fewer games. Reading fastchess's source at the installed commit
+(`daa3ea2`) shows no such path -- an interrupt exits 1, a signal kills it, and only a finished tournament or an
+SPRT stop exits 0 -- and the check stands whether or not one exists.
+
 **Open on the day, none reached by these runs unless said** (BUGS as scoped by DEC-171): `2026-12-01_adversarial`
 F01 and F03 (S348, the SAN parser; fastchess reads the book itself), F04 (S350, the gate), F05 (S351, a `position`
 with an unknown base; fastchess sends `startpos` or `fen`), F07 (S353, a fullmove number over 65535; no book line has
@@ -814,7 +849,13 @@ one), F08 (S354, tab-separated UCI tokens; fastchess sends spaces); `2026-12-01_
 `fastchess.sh`'s build identity; `rating.sh` checks its own, S349), F04 (S363, the harness's resume; a gauntlet
 restarts from zero), F05 and F06 (S364, the SPSA driver), F09 (S365, the tuner), F12 (S366, the release script);
 `2026-12-01_plan_adversarial-F12` (S345, tablebases); S355, the list's client string, which this script stands in for
-by fetching the list itself. **DEC-381's defect, won elementary endings drawn without adjudication, is S369's**: if
+by fetching the list itself; **S370, `rating.sh`'s `identify()` sending `uci` and `quit` at once** (found at the
+install, DEC-383), which cannot move this reading: it can only refuse a run before its first game, and every anchor
+in the manifest answers that form, or the run refuses before a game and nothing is read; **S371, the runs not ending
+their engines when fastchess dies on a signal** (found at probe 3, DEC-383), which cannot move this reading either:
+such a run is already void (`rating.sh` stops on fastchess's non-zero status and prints `RATING-RUN-FAILED`), and the
+engines it leaves load the next run, which the pre-launch check above, the stage's load wait and the census catch
+before or while it plays. **DEC-381's defect, won elementary endings drawn without adjudication, is S369's**: if
 S369 reads H1 the claim plays the engine with mop-up; if not, the engine as it stands, and `rating.sh`'s two-sided
 adjudication scores those endings as `fastchess.sh` does. The coordinator records which at launch.
 
@@ -930,3 +971,97 @@ it passes MinkoChess (A4 would reject it).
   summary at the marker and read A4.
 - Not fixed, a smoke's artifact: `ordo -D` did not converge on one 8-game PGN (the A5 solve spun until stopped);
   `-W` alone or no flag returned at once. A probe's 200 games a pairing are S267's form, which `-W -D` solved.
+
+### Ruled on the install, 2026-12-02 (the coordinator on delegation, DEC-383), the probes and the manifest
+
+1. **B1 stays empty.** The selection rule is applied as written ("the set grows by fewer"): the Install loop's test
+   was fixed before the candidates were tried, and changing how a candidate is asked after seeing which ones fail is
+   the freedom DEC-382 (7) removes. Asymptote 0.8 is not probed and not admitted; `rating.sh` is not touched before
+   the claim.
+2. **`rating.sh`'s `identify()` sending `uci` and `quit` at once** (the form TOOLCHAIN.md bans for `go`) is a tool
+   defect not reachable in play: S370, a filler step, not started before this step's last run, and named among the
+   pre-registration's open defects with why it cannot move this reading.
+3. **B3 is FabChess 1.16, its reserve 2, the BMI2 build**, by the rule's own chain; its probe decides it. MinkoChess
+   1.3's `SMP` is read as a threads option under R5.4. A finding, the rule unchanged: A3 and `check probe` read only
+   an option named `Threads`, and the `SMP` default of 12 was caught by reading the option list, by neither of them;
+   no candidate in play depends on it.
+4. **The claim is played in the day** although nine anchors put it over DEC-155's four-hour line; the pre-registration
+   says why where it states the estimate.
+5. **The second control is 30+0.6** (DEC-382 (5)); `S152_reading.sh`'s `second_tc` holds it from the manifest commit.
+6. **Installed under `/home/max/ws/engines/` and not in the manifest**, kept there because removal is the owner's:
+   `amoeba-3.4.bin` (rejected by its probe, item 7), `supernova-2.4.bin` and its build tree `supernova-2.4/`
+   (rejected by its probe, item 9), `asymptote-0.8.bin`, `daydreamer-2.0.0-pre2.bin`, `minkochess-1.3.bin`, the failed
+   build trees `protector-1.9.0/` and `invictus-r382/`, and Stash v21.0's `stash-21.0.bin` and `stash-21.0/`.
+
+7. **Amoeba 3.4 is rejected by A1, and B2 goes to its reserve 1, Puffin 5.0** (2978 on the list). Its probe ended
+   `S152-PROBE-RUN-DONE INVALID`: fastchess logged 13 `Illegal move` warnings, every one Amoeba's and every one a
+   promotion sent with an uppercase piece letter (`f2e1Q`, `f7f8Q`, `f7g8Q`, `e7e8Q`, `c2c1Q` and eight more), where
+   `UCI.txt` writes a promotion in lowercase ("e7e8q (for promotion)"). 400 games are in the PGN; the census stood.
+   The void is the candidate's own, not a bridge's, so it is not played again: A1 as written.
+8. **A reader gap, the rule unchanged, no script change now.** For a probe the candidate itself voided, `read probe`
+   prints `S152-READ-VOID` and its void's cause, and never `S152-PROBE REJECT`: it stops before `S152_probe.py`
+   applies A0 to A5. A1 rejects such a candidate all the same. The verdict is read from the void's cause lines,
+   which name the engine; a void a bridge caused reads the same way, and only the cause tells the two apart.
+9. **Supernova 2.4 is rejected by A1, and slot A goes to its reserve 1, Nawito 22.07** (2743 on the list). Its probe
+   ended `S152-PROBE-RUN-DONE INVALID` about two minutes in: 25 log lines of `Engine Supernova 2.4 disconnects` and
+   `stalled / disconnected`, the first at 12:15:33 in game 17 against Leorik 2.4; 27 games in the PGN, 8 of them
+   ended outside normal, adjudication and time forfeit; `fastchess exited 141`; the census stood; `read probe`
+   printed `S152-READ-VOID` (item 8's gap). The candidate's own void, not played again. Beside it, as a fact: its
+   8-game smoke at 11:02 the same morning was clean (fastchess exited 0, 8 games, no harness line, 0 forfeits).
+10. **Engines left running after a void.** After Supernova's probe, with fastchess gone, ten engine processes of that
+   probe ran on, re-parented, at full CPU: seven `Leorik-2.4.bin`, two `supernova-2.4.bin`, one `weiss-1.1.bin`,
+   started 12:14:58 to 12:15:35; the one-minute load read 83.5 at 12:18:40. The coordinator found them by `ps`
+   before the next launch and ended them by PID (TERM sufficed) at 12:18:55. The installs of Nawito 22.07 and Puffin
+   5.0 (item 11), 12:17 to 12:18, ran beside them; no timed run was read under them (FabChess's probe ended at 12:14,
+   before Supernova's began). The pre-launch check above is the rule taken from it.
+11. **Installed 12:17 to 12:18, `check probe` OK for both:**
+   - **Nawito 22.07**: the author's Linux binary `Nawito-22.07-linux-x64` (dynamically linked), without its
+     `Nawito.ini`; md5 `8592e7d5a0cdd28e923ba459d68bc0a2`, `id name Nawito-22.07`. Its whole option list: `OwnBook`
+     default false, `Book File` empty, `Hash` default 256 min 16 max 2048, `Clear Hash`, `UCI_AnalyseMode` default
+     false; no `Threads` and no `Ponder` option. It answers `uci` and `quit` sent at once.
+   - **Puffin 5.0**: md5 `1456f251e1ca8d0df7769e525c6aff78`, `id name Puffin 5.0`, `Hash` default 32 max 512,
+     `Threads` default 1. The `uci` answer, with `quit` sent at once, took 0.411, 0.381 and 0.310 s, measured under
+     item 10's load. One `strace -f -e trace=openat,mkdir,unlink,connect` run of `uci` and `quit`: no `connect` at
+     all; writes only in `/tmp`, .NET's `clr-debug-pipe-<pid>-*` and `dotnet-diagnostic-<pid>-*-socket`, removed at
+     its exit (`/tmp` the same before and after); beside itself it looked for `netcoredeps/` and
+     `libcoreclrtraceptprovider.so`, both absent; no other file of its own, no settings file. The trace and the
+     answers are under `.tuning/coord/S152/anchors/puffin-5.0/`.
+12. **Two gaps found after probe 3, ruled before any game of the claim.** The count of every pairing is now checked
+   by the reader, in `read gauntlet` and `read second` alike: the pre-registration's addition of the same date has
+   the rule, and the reader's self-test has the cases, seen red before the change. Nothing ending fastchess's engines
+   when fastchess dies on a signal is S371, a filler step not before this step's last run, covered meanwhile by the
+   pre-launch check.
+13. **Two anchors over the forfeit rate were read as one, fixed before the claim** (the coordinator's fast check of
+   the manifest commit, medium). `tools/forfeit_report.py` prints every engine over the rate on one line,
+   `FORFEIT-RATE-EXCEEDED: A, B`; `S152_reading.sh read` took the line as one engine and `S152_gauntlet_solve.sh`
+   compared it whole, so item 1 of the void-anchor rule ("at most two anchors over the rate ... the reading is taken
+   over the anchors left") voided a run with two. Both now split the line on ", " and refuse a manifest name that
+   holds it; `forfeit_report.py` is unchanged. `tests/test_s152_void_anchor.sh` (`test_s152_void_anchor`) failed
+   on the old scripts and passes on the new: two over the rate reach the solve, three void at the count. On real
+   files, S267's second gauntlet with an eighth anchor added (a renamed copy of Blunder 8.5.5's 668 games, seven
+   of them made time losses) now reads `S152-VALID void-anchor Clone X Stash v21.0`, R 3043.08 over S267's six;
+   S267's own one-engine solve still reproduces its six solves, byte for byte.
+
+The candidates table, the Install block and the probe commands above name Protector 1.9.0 and Asymptote 0.8 as first
+choices; the install record and these rulings replace them: the probes are Amoeba 3.4 (B2, rejected), FabChess 1.16
+(B3), Supernova 2.4 (A, rejected), Nawito 22.07 (A's reserve 1) and Puffin 5.0 (B2's reserve 1), in that order.
+
+**The probes**, launched by the coordinator at `f405c31` one at a time, each read by `read probe` before anything of
+it was opened; the records are `adocs/data/S152_probe_amoeba.txt`, `S152_probe_fabchess.txt`,
+`S152_probe_supernova.txt`, `S152_probe_nawito.txt` and `S152_probe_puffin.txt`:
+
+| slot | candidate | OUT under `.tuning/` | played | verdict |
+|---|---|---|---|---|
+| B2 | Amoeba 3.4 | `s152_probe_Amoeba_3.4.l64p_l_20261202_113152` | 11:31:52 to about 11:52 | **REJECT, A1**: `S152-READ-VOID` on the candidate's 13 illegal moves |
+| B3 | FabChess 1.16 | `s152_probe_FabChess_v1.16_BMI2_20261202_115334` | 11:53:34 to about 12:14 | **ADMIT**: 0 forfeits, 400 games, 200 and 200, Threads 1, Hash max 131072, 0.545 of a core, solved 3030.4 against list 3053 (-22.6) |
+| A | Supernova 2.4 | `s152_probe_Supernova_2.4_20261202_121458` | 12:14:55 to about 12:17 | **REJECT, A1**: `S152-READ-VOID` on 25 disconnect and stall lines naming Supernova |
+| A | Nawito 22.07 | `s152_probe_Nawito_22.07_20261202_121912` | launched 12:19:20; the stage waited 195 s for the load (2.60 at its start), played 12:22:28 to about 12:41 | **ADMIT**: 0 forfeits, 400 games, 200 and 200, Threads absent, Hash max 2048, 0.527 of a core, solved 2753.3 against list 2743 (+10.3) |
+| B2 | Puffin 5.0 | `s152_probe_Puffin_5.0_20261202_124146` | 12:41:47, no load wait, to about 13:01 | **ADMIT**: 0 forfeits, 400 games, 200 and 200, Threads 1, Hash max 512, 0.524 of a core, solved 3001.5 against list 2978 (+23.5) |
+
+**The manifest commit** (DEC-382 (2), DEC-383): `references.tsv` loses Stash v21.0's row and gains the admitted
+anchors' rows in list-rating order, its header saying how each was built or fetched; `DEV_MANUAL.md`'s set, its
+cost of a rated run and its Hash and Threads sentences follow; `second_tc` is 30+0.6. The set it leaves: Blunder 7.1.0
+(2388), Leorik 2.1 (2567), Blunder 8.5.5 (2662), Nawito 22.07 (2743), Leorik 2.4 (2829), Puffin 5.0 (2978), Weiss
+1.1 (2987), FabChess 1.16 (3053), Stash v30.0 (3153) on the list computed 2026-11-28: nine anchors, seven families,
+five within 200 of 3000. The pre-launch check printed nothing after each probe from Nawito's on, and Puffin left no
+.NET file in `/tmp`.

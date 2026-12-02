@@ -2,7 +2,7 @@
 """S152's reading: the claim's anchor mean at 10+0.2, and the second control beside it.
 
     python3 -I adocs/data/S152_gauntlet_reading.py <outdir> [--head SHA] [--ratings TSV] [--console LOG]
-                                                   [--beside OUTDIR2] [--min-anchors 6]
+                                                   [--beside OUTDIR2] [--min-anchors 6] [--manifest TSV]
     python3 -I adocs/data/S152_gauntlet_reading.py --re-table READING.txt
     python3 -I adocs/data/S152_gauntlet_reading.py --self-test
 
@@ -28,6 +28,14 @@ WHAT IT ADDS TO S267's READER.
   - Two refusals before anything is read: a directory whose `S152_LOAD.txt` does not end
     `S152-LOAD: STANDS` (abort clause (4), `S152_load_census.py`), and an anchor whose list name
     is on the run's page other than exactly once (`S152_select.py`'s `matches`).
+  - The count, added 2026-12-02 after probe 3 and before any game of the claim (DEC-383): every
+    pairing read holds exactly 2 x rounds games, `rounds` as the run's own report states it, and
+    the report's `opponents` are the manifest's rows (`references.tsv`, or `--manifest`) -- in a
+    hand solve under the void-anchor rule, the run's report's opponents, less exactly the engines
+    the solve names. The rated-OK path had checked the first game's banner and ordo against the
+    PGN, never the count. It applies to `--beside`, the second control's path, the same.
+  Every refusal prints `REFUSED: <why>` on stderr and exits 1, and `S152_reading.sh read` then
+  writes no `S152_VALID.txt`.
   - The random-effects interval (the methods study, section 7; proposal 4), beside and deciding
     nothing: each solve's standard error is its ordo95 / 1.96; the inverse-variance mean;
     Cochran's Q on n - 1 degrees of freedom and I-squared; the DerSimonian-Laird between-anchor
@@ -68,6 +76,11 @@ CLAIM_TC = '10+0.2'
 MIN_ANCHORS = 6
 Refused = S267.Refused
 TC_LINE = re.compile(r'^tc (\S+)  hash (\d+)MB  concurrency (\d+) of (\d+) cores$', re.M)
+ROUNDS_LINE = re.compile(r'^rounds (\d+)  -> (\d+) games$', re.M)
+OPPONENTS_LINE = re.compile(r'^opponents   (.*)$', re.M)
+BY_HAND_LINE = re.compile(r'^S152 gauntlet solved by hand, the void-anchor rule: (.+) left out$', re.M)
+RUN_LINE = re.compile(r'^run         (\S.*)$', re.M)
+MANIFEST = os.path.join(HERE, '..', '..', 'references.tsv')
 TABLE_ROW = re.compile(
     r'^(?P<uci>.+?)\s{2,}(?P<ccrl>.+?)\s+(?P<list>\d{4})\s+(?P<err>\d+|\?)\s+(?P<games>\d+|-)\s+'
     r'(?P<score>[\d.]+%|-)\s+(?P<solve>[\d.]+)\s+(?P<ordo95>[\d.]+)\s+(?P<off>[+-][\d.]+)$')
@@ -119,6 +132,62 @@ def control(report):
     return m.group(1)
 
 
+def manifest_names(path):
+    """The uci names of a manifest's rows, in its order: rating.sh's reading of references.tsv."""
+    names = []
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('#') or not line.strip():
+                continue
+            c = line.rstrip('\n').split('\t')
+            if len(c) >= 3:
+                names.append(c[0])
+    if not names:
+        raise Refused('%s names no engine' % path)
+    return names
+
+
+def pairings(rows, report, manifest):
+    """Every pairing read holds 2 x rounds games, rounds as the run's own report states it, and the
+    report's opponents are the manifest's rows -- less, in a hand solve under the void-anchor rule,
+    exactly the engines it names. Added 2026-12-02 after probe 3 (DEC-383): the rated-OK path
+    checked the first game's banner and ordo against the PGN, and never the count."""
+    names = manifest_names(manifest)
+    with open(report, encoding='utf-8', errors='replace') as f:
+        text = f.read()
+    m = ROUNDS_LINE.search(text)
+    if not m:
+        raise Refused('%s has no "rounds <n>  -> <games> games" line: the pairings cannot be counted' % report)
+    rounds, total = int(m.group(1)), int(m.group(2))
+    solved = [r['uci'] for r in rows]
+    hand = BY_HAND_LINE.search(text)
+    left = []
+    played = text
+    if hand:
+        run = RUN_LINE.search(text)
+        if not run:
+            raise Refused('%s is a hand solve with no "run" line naming the run it solved' % report)
+        with open(os.path.join(run.group(1).strip(), 'report.txt'), encoding='utf-8', errors='replace') as f:
+            played = f.read()
+        left = [n for n in names if n not in solved]
+        if hand.group(1) not in (' '.join(left), ' '.join(reversed(left))):
+            raise Refused('%s left out "%s", and the manifest less the anchors it solves is "%s"'
+                          % (report, hand.group(1), ' '.join(left)))
+    opponents = OPPONENTS_LINE.search(played)
+    if not opponents or opponents.group(1) != ' '.join(names):
+        raise Refused('the run played opponents "%s", and the manifest %s names "%s"'
+                      % (opponents.group(1) if opponents else '(no opponents line)', manifest, ' '.join(names)))
+    if total != 2 * rounds * len(names):
+        raise Refused('%s says %d rounds and %d games, not 2 x %d x %d' % (report, rounds, total, rounds, len(names)))
+    if solved != [n for n in names if n not in left]:
+        raise Refused('%s solves %s, and the manifest less the left-out is %s'
+                      % (report, solved, [n for n in names if n not in left]))
+    short = ['%s %s' % (r['uci'], r['games']) for r in rows if r['games'] != 2 * rounds]
+    if short:
+        raise Refused('pairing(s) not holding 2 x %d = %d games, as %s states: %s'
+                      % (rounds, 2 * rounds, report, ', '.join(short)))
+
+
 def outcome(R):
     return 'met' if R >= MARK else 'not met'
 
@@ -127,7 +196,7 @@ def claim_line(R, n):
     return 'THE CLAIM: R %.2f over %d anchors, %s (DEC-258 (1): R against 3000 at 10+0.2)' % (R, n, outcome(R))
 
 
-def read(outdir, head=None, console=None, min_anchors=MIN_ANCHORS):
+def read(outdir, head=None, console=None, min_anchors=MIN_ANCHORS, manifest=None):
     load = os.path.join(outdir, 'S152_LOAD.txt')
     try:
         with open(load, encoding='utf-8') as f:
@@ -149,6 +218,7 @@ def read(outdir, head=None, console=None, min_anchors=MIN_ANCHORS):
     names = [r['uci'] for r in rows]
     if len(set(names)) != len(names):
         raise Refused('%s solves an anchor twice: %s' % (outdir, names))
+    pairings(rows, facts['report'], MANIFEST if manifest is None else manifest)
     if len(rows) < min_anchors:
         raise Refused('%s solves %d anchors, under the pre-registered minimum of %d: the reading '
                       'is void (the step file, "The rule for an anchor that voids a run")'
@@ -201,7 +271,7 @@ def beside(rows1, f1, tc1, rows2, f2, tc2):
 
 
 def run(args):
-    rows, facts = read(args.outdir, args.head, args.console, args.min_anchors)
+    rows, facts = read(args.outdir, args.head, args.console, args.min_anchors, args.manifest)
     out = ['S152 gauntlet reading', 'report        %s' % facts['report'],
            'control       %s%s' % (facts['tc'], '  (the claim)' if facts['tc'] == CLAIM_TC else '  (second control)'),
            'list fetched  %s' % ', '.join(sorted(facts['fetched']))]
@@ -224,7 +294,7 @@ def run(args):
         out += rendered(moved, f2, 'the same games, ratings from %s' % os.path.basename(args.ratings))
         out.append('R moves by %+.2f' % (f2['R'] - f1['R']))
     if args.beside:
-        rows2, facts2 = read(args.beside, args.head, None, args.min_anchors)
+        rows2, facts2 = read(args.beside, args.head, None, args.min_anchors, args.manifest)
         out.append('')
         f2, lines2 = block(rows2, facts2, 'the other directory, %s' % args.beside)
         out += lines2
@@ -319,15 +389,27 @@ def self_test():
     #    S267's gather: the control is read, the claim's line printed; a run at another control
     #    is the second control; under six anchors it is refused; two directories side by side.
     with tempfile.TemporaryDirectory() as d:
-        def make(dirname, tc, solves, sha='1a2b3c4', load='S152-LOAD: STANDS', twin=''):
+        # Each fabricated run carries rating.sh's `opponents` and `rounds` lines and a manifest of its
+        # own, `<dir>.references.tsv`, read through rd(). One round is two games a pairing, as each
+        # fabricated pairing holds; `rounds` above 1 makes every pairing short of what the report says.
+        def make(dirname, tc, solves, sha='1a2b3c4', load='S152-LOAD: STANDS', twin='', rounds=1,
+                 manifest=None, opponents=True, report_head=(), played_against=None):
             path = os.path.join(d, dirname)
             os.mkdir(path)
             head = '   # PLAYER           :  RATING  ERROR  POINTS  PLAYED   (%)\n'
             names = ['Alpha %d' % i for i in range(len(solves))]
             lists = [2700 + 60 * i for i in range(len(solves))]
-            report = ['tc %s  hash 128MB  concurrency 12 of 12 cores' % tc,
-                      'terminations outside normal/adjudication/time forfeit  0',
-                      'log lines matching disconnect, stall, illegal move or crash  0']
+            manifest = names if manifest is None else manifest
+            with open(path + '.references.tsv', 'w') as fh:
+                fh.write('# uci_name\tbinary\tccrl_name\tsource\ttag\tmd5\n'
+                         + ''.join('%s\t/x/%d\t%s\ts\tt\t0\n' % (n, i, n) for i, n in enumerate(manifest)))
+            report = list(report_head)
+            if opponents:
+                report.append('opponents   %s' % ' '.join(manifest if played_against is None else played_against))
+            report += ['tc %s  hash 128MB  concurrency 12 of 12 cores' % tc,
+                       'rounds %d  -> %d games' % (rounds, 2 * rounds * len(manifest)),
+                       'terminations outside normal/adjudication/time forfeit  0',
+                       'log lines matching disconnect, stall, illegal move or crash  0']
             anchors = []
             pgn = []
             game = '[White "%s"]\n[Black "%s"]\n[Result "%s"]\n\n1. e4 *\n\n'
@@ -358,8 +440,11 @@ def self_test():
             with open(os.path.join(path, 'S152_LOAD.txt'), 'w') as fh:
                 fh.write('S152 load census: fabricated\n%s\n' % load)
             return path
+
+        def rd(path, *arguments):
+            return read(path, *arguments, manifest=path + '.references.tsv')
         claim = make('claim', '10+0.2', [3010.0, 2990.0, 3020.0, 3005.0, 2995.0, 3030.0, 2985.0])
-        rows4, facts4 = read(claim, head='1a2b3c4')
+        rows4, facts4 = rd(claim, '1a2b3c4')
         expect('fabricated: control', facts4['tc'], '10+0.2')
         expect('fabricated: ordo tables agree', facts4['ordo_checked'], True)
         expect('fabricated: PGN agrees', facts4['pgn_checked'], True)
@@ -369,7 +454,7 @@ def self_test():
         mean_at = [i for i, l in enumerate(lines4) if l.startswith('anchor mean R')]
         expect('fabricated: the claim line, above every qualifier', bool(claim_at) and claim_at[0] < mean_at[0], True)
         second = make('second', '30+0.6', [3030.0, 3000.0, 3035.0, 3010.0, 3015.0, 3040.0, 2990.0])
-        rows5, facts5 = read(second, head='1a2b3c4')
+        rows5, facts5 = rd(second, '1a2b3c4')
         f5, lines5 = block(rows5, facts5, 'fabricated second')
         expect('second: not the claim', any(l.startswith('SECOND CONTROL 30+0.6: R 3017.14 over 7') for l in lines5), True)
         expect('second: no claim line', any(l.startswith('THE CLAIM') for l in lines5), False)
@@ -377,18 +462,48 @@ def self_test():
         # the seven differences 20, 10, 15, 5, 20, 10, 5 sum to 85: mean 85 / 7 = 12.14
         expect('beside: paired mean', any('second minus claim: +12.14' in l for l in side), True)
         five = make('five', '10+0.2', [3010.0, 2990.0, 3020.0, 3005.0, 2995.0])
-        expect('refuses five anchors', _refuses(read, five), True)
-        expect('refuses another head', _refuses(read, claim, 'd10092f'), True)
+        expect('refuses five anchors', _refuses(rd, five), True)
+        expect('refuses another head', _refuses(rd, claim, 'd10092f'), True)
         dirty = make('dirty', '10+0.2', [3010.0] * 7, sha='1a2b3c4-dirty')
-        expect('refuses a -dirty candidate', _refuses(read, dirty), True)
+        expect('refuses a -dirty candidate', _refuses(rd, dirty), True)
         void = make('void', '10+0.2', [3010.0] * 7, load='S152-LOAD: VOID make[9] 900.0 in a window (limit 300)')
-        expect('refuses a run whose census is VOID', _refuses(read, void), True)
+        expect('refuses a run whose census is VOID', _refuses(rd, void), True)
         noload = make('noload', '10+0.2', [3010.0] * 7)
         os.remove(os.path.join(noload, 'S152_LOAD.txt'))
-        expect('refuses a run without a census', _refuses(read, noload), True)
+        expect('refuses a run without a census', _refuses(rd, noload), True)
         twin = make('twin', '10+0.2', [3010.0] * 7,
                     twin='<tr><td>Alpha 3</td><td>2800</td><td>+30</td><td>-30</td></tr>')
-        expect('refuses an anchor on the list twice', _refuses(read, twin), True)
+        expect('refuses an anchor on the list twice', _refuses(rd, twin), True)
+
+        # 5. The pairings' count, added 2026-12-02 after probe 3 (DEC-383): a run whose report says
+        #    two rounds a pairing and whose pairings hold one round's games is short, and refused; so
+        #    is a report whose opponents are not the manifest's rows. A hand solve under the
+        #    void-anchor rule is read when the anchors it solves are the manifest less the ones it
+        #    names, and refused when it names another.
+        short = make('short', '10+0.2', [3010.0, 2990.0, 3020.0, 3005.0, 2995.0, 3030.0, 2985.0], rounds=2)
+        expect('refuses a run whose pairings are short of 2 x rounds games', _refuses(rd, short), True)
+        expect('refuses a short run as --beside, the path `read second` takes, exit 1',
+               main([claim, '--head', '1a2b3c4', '--beside', short, '--manifest', claim + '.references.tsv']), 1)
+        eight = ['Alpha %d' % i for i in range(8)]
+        more = make('more', '10+0.2', [3010.0] * 7, manifest=eight)
+        expect('refuses a report solving fewer anchors than the manifest has rows', _refuses(rd, more), True)
+        renamed = make('renamed', '10+0.2', [3010.0] * 7,
+                       played_against=['Alpha %d' % i for i in range(6)] + ['Beta 6'])
+        expect('refuses a report whose opponents line is not the manifest', _refuses(rd, renamed), True)
+        played = os.path.join(d, 'played')
+        os.mkdir(played)
+        with open(os.path.join(played, 'report.txt'), 'w') as fh:
+            fh.write('opponents   %s\ntc 10+0.2  hash 128MB  concurrency 12 of 12 cores\nrounds 1  -> 16 games\n'
+                     % ' '.join(eight))
+        by_hand = 'S152 gauntlet solved by hand, the void-anchor rule: %s left out'
+        hand = make('hand', '10+0.2', [3010.0, 2990.0, 3020.0, 3005.0, 2995.0, 3030.0, 2985.0], manifest=eight,
+                    opponents=False, report_head=(by_hand % 'Alpha 7', 'run         %s' % played))
+        rows6, _ = rd(hand, '1a2b3c4')
+        expect('reads a hand solve that left out what it names', [r['uci'] for r in rows6],
+               ['Alpha %d' % i for i in range(7)])
+        other = make('other', '10+0.2', [3010.0] * 7, manifest=eight,
+                     opponents=False, report_head=(by_hand % 'Alpha 3', 'run         %s' % played))
+        expect('refuses a hand solve naming another engine than it left out', _refuses(rd, other), True)
 
     print('%d failure(s)' % len(failures))
     return 1 if failures else 0
@@ -411,6 +526,7 @@ def main(argv):
     p.add_argument('--console', help="the detached run's console, checked for RATING-RUN-DONE rated OK")
     p.add_argument('--beside', help='the second control, read the same way and printed beside')
     p.add_argument('--min-anchors', type=int, default=MIN_ANCHORS)
+    p.add_argument('--manifest', help="the manifest the run was played on; default the tree's references.tsv")
     p.add_argument('--re-table', help="a recorded reading's as-solved table: its random-effects line")
     p.add_argument('--self-test', action='store_true')
     args = p.parse_args(argv)

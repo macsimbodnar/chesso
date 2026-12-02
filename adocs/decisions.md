@@ -18615,3 +18615,61 @@ Rejected:     Holding the claim for the refit (days of work in front of a readin
 Consequences: `plan.md`'s order: S152, S126. Decided on 2026-12-01 while S369's match played, when nothing could
               be committed; recorded on 2026-12-02 with S152's preparation, after S369 read H1 (`b5948dd`), so
               the engine of (1) is HEAD with mop-up.
+
+## DEC-383  2026-12-02  S152's anchor set as the rule left it after the installs and the probes, and three additions made before any game of the claim
+Tags:         rating, claim, anchors, selection, probes, harness, s152, s370, s371, dec-382, dec-377, dec-370,
+              dec-258, dec-155, dec-171, dec-069
+Context:      DEC-382 (2) and (6) extend S152's anchor set by a rule written before the candidates were tried:
+              a slot's first choice, then two reserves, each installed by the step file's Install loop (`uci` and
+              `quit` sent together, five seconds for `uciok`) and admitted by a probe that does not contain this
+              engine (A0 to A5); a slot whose three all fail stays empty. On 2026-12-02 the installs and the
+              probes went as follows, every refusal by the rule as written. **The slot near 2941:** Asymptote 0.8
+              and Daydreamer 2.0.0-pre2 exit on a `quit` that arrives with `uci`, before answering; MinkoChess 1.3
+              defaults to twelve search threads under an option named `SMP`. **The slot near 3119:** Protector
+              1.9.0 and Invictus r382 do not build with this machine's compiler; FabChess 1.16, the second
+              reserve, was admitted (solved 3030.4 against 3053 on the list). **The slot near 3035:** Amoeba 3.4
+              voided its own probe, thirteen promotions sent with an uppercase letter, which fastchess logs as
+              illegal moves (A1); Puffin 5.0, the first reserve, was
+              admitted (solved 3001.5 against 2978). **The slot near 2700:** Supernova 2.4 voided its own probe, engine
+              disconnects in 8 of its first 27 games, after a clean smoke of 8 (A1); Nawito 22.07, the first
+              reserve, was admitted (solved 2753.3 against 2743). Supernova's voided probe also left ten engine
+              processes running at full speed after fastchess had died on a signal; they were found before the
+              next launch and ended. Reading the scripts for the same fault in the claim's harness found that
+              nothing counted a finished run's games.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The slot near 2941 stays empty.** Asymptote 0.8 answers when `quit` comes later and played 8
+              smoke games clean, and `rating.sh`'s own `identify()` asks in the same form; the Install loop and
+              `rating.sh` are not changed to admit it. `identify()`'s form is a defect of the tool, S370, a
+              filler (DEC-171), not before S152's last run.
+              (2) **The set the claim is read on:** DEC-370's six, FabChess 1.16, Nawito 22.07 and Puffin 5.0:
+              nine anchors. Stash v21.0's row leaves the manifest (DEC-377 (3)).
+              (3) **A probe voided by its own candidate is a rejection under A1 and is not replayed**; the reader
+              prints `S152-READ-VOID` for it and not `REJECT`, a gap in the reader, the rule unchanged.
+              (4) **Added before any game of the claim, each because a way to read a damaged run was found:**
+              the claim's reader refuses unless every pairing holds exactly twice the run's rounds and the
+              report's anchors are the manifest's rows (a test, red first); before every launch, and after any
+              void, no engine, snapshot or fastchess process may be alive (a `ps` line in the pre-registration);
+              runs ending their own engines on every exit path is S371, a filler, not before S152's last run.
+              (5) **MinkoChess's `SMP` default was caught by reading its option list**, not by the rule, which
+              reads only an option named `Threads`. Recorded; no anchor in the set depends on it.
+              (6) **The claim is played in the day** although nine anchors put it at 4.1 to 4.6 hours, over DEC-155's line: the
+              night goes to the second control, the longer run, and nothing better waits for the machine.
+              (7) The binaries and build trees of the candidates that failed stay under `/home/max/ws/engines/`,
+              out of the manifest; removing them is the owner's.
+              (8) **A fault in the scripts against the rule, corrected before any game of the claim** (the fast
+              check of this commit): two anchors over the forfeit rate were taken as one name, so the run would
+              have been voided where the void-anchor rule reads it over the rest. Both scripts now split the
+              line (a test, red first). The rule is unchanged. Two sentences of the procedure are corrected to
+              what the code requires: dropping an incumbent also edits the script's pinned list in the same
+              commit, and no tracked file is edited between the claim's launch and the second control's.
+Why:          Changing how a candidate is asked, or replaying a candidate's own void, after seeing which ones
+              fail is the freedom DEC-382 (7) removes; the three additions close ways a damaged run could be
+              read, and none of them can move a sound one.
+Rejected:     Changing `identify()` and the Install loop to `TOOLCHAIN.md`'s safe form now and probing Asymptote
+              (a rung at 2941 for an admission test decided after its results, and an edit to the rating tool on
+              the day of the claim). Replaying Supernova's probe on the strength of its clean smoke (the rule
+              replays a bridge's void, not a candidate's). Accepting Amoeba by telling fastchess to tolerate its
+              promotions (no such setting is in `rating.sh`, and the anchor would then play under settings no
+              other anchor has). A third reserve for any slot (the rule names two).
+Consequences: Nothing between 2850 and 2949 on the list is in the set. The claim's hours and ceiling are the
+              step file's for nine anchors.

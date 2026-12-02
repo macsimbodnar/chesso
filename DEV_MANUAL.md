@@ -5242,17 +5242,17 @@ and no marker on the machine this project is developed on
 **Run it when substantial work has been done to the engine, and not on a
 threshold.** DEC-074 is the owner's decision and it replaced DEC-071's "any
 landed step an SPRT credits with 20 Elo or more". Per-change decisions belong to
-the SPRT; a rated run costs about 3 h 30 m at 10+0.2 over the seven anchors
-S264 left -- S240's valid run 2 played 3340 games in 2 h 28 m 31 s at
-concurrency 12, fastchess's own total, 1349 games an hour, so `668 x pairings
-/ 1349` hours; S264's smoke run read 1299 -- and "substantial" is the owner's
+the SPRT; a rated run costs about 4 h 5 m to 4 h 40 m at 10+0.2 over the nine
+anchors S152 left -- S267's second gauntlet played 4676 games in 3 h 10 m 55 s
+at concurrency 12, 1470 games an hour, and S264's smoke run read 1299, so
+`668 x pairings / 1470` to `/ 1299` hours -- and "substantial" is the owner's
 judgement rather than something an agent totals up and books for itself.
 
 **The two numbers are never quoted against each other.** `ordo`'s intervals are
 trinomial; every SPRT verdict here runs `model=normalized` and reports nElo.
 
 **`ROUNDS` is rounds per pairing, and each round is two games.** The totals
-above are for the seven engines in `references.tsv` today -- `rounds x pairings x
+above are for the nine engines in `references.tsv` today -- `rounds x pairings x
 2` -- so they move when the manifest does, and the run prints the derived total
 before it plays. The rated default is 334 rounds = **668 games per pairing**,
 which is measured and not chosen: S087 got +/-34 at 334 games per pairing and
@@ -5337,16 +5337,24 @@ fastchess writes into the PGN, the console and ordo's tables:
 match on `chesso` reads both, and S240's PGN solved to the same table under
 either name (S349's step file).
 
-**The set is seven rungs from four families, 2389 to 3153 on the list read
-2026-10-12**: Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Stash v21.0, Leorik
-2.4 (S087, S088), then Weiss 1.1 at 2987 and Stash v30.0 at 3153 (S264). The
-two S264 rungs exist because S240's top anchor, Leorik 2.4 at 2830, still
-outscored chesso, and S152's reading near 3000 would otherwise be solved past
-the top of the set. Weiss puts a rung at the mark; Stash v30.0 is v21.0's own
-line, so the two Stash rungs read the scale inside one author's engines
-(DEC-077). The choice, the candidates refused and why are in
-`adocs/data/S264_anchors.md`; the binaries live in `/home/max/ws/engines/`
-(DEC-069), each row's header note in `references.tsv` says how it was built.
+**The set is nine rungs from seven families, 2388 to 3153 on the list computed
+2026-11-28**: Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5 and Leorik 2.4 (S087,
+S088), Weiss 1.1 at 2987 and Stash v30.0 at 3153 (S264), then Nawito 22.07 at
+2743, Puffin 5.0 at 2978 and FabChess 1.16 at 3053 (S152). The two S264 rungs
+exist because S240's top anchor, Leorik 2.4 at 2830, still outscored chesso, and
+S152's reading near 3000 would otherwise be solved past the top of the set;
+Weiss puts a rung at the mark. Stash v21.0, S088's fifth rung, left at S152
+after its forfeit rate voided S267's first gauntlet and put the second under
+DEC-370 (DEC-377 (3)); S152 put Nawito in its place and added Puffin and
+FabChess near the mark, three families new to the set, each chosen by a rule
+written before the list was ranked and admitted by a probe chesso does not play
+(DEC-382 (2), DEC-383; the slot below the mark stayed empty, and two first
+choices failed their probes: Amoeba 3.4 on illegal moves, Supernova 2.4 on
+disconnects). The choices, the
+candidates refused and why are in `adocs/data/S264_anchors.md` and
+`adocs/data/S152_candidates.tsv` with S152's step file; the binaries live in
+`/home/max/ws/engines/` (DEC-069), each row's header note in `references.tsv`
+says how it was built or fetched.
 
 Anchors are read from the CCRL Blitz list at run time, never hardcoded:
 
@@ -5364,13 +5372,15 @@ and as 32-bit -- `Zahak 7.1`, at 2972 and 2900 -- resolves to whichever row
 comes first; no anchor in the set has a twin.
 
 `option.Threads` is deliberately not sent, and chesso's is `min 1 max 1`. The
-five S087 and S088 engines do not expose it; Weiss 1.1 and Stash v30.0 do,
-with a default of 1, so not sending it keeps every engine on one thread.
-`option.Hash=128` is inside every engine's maximum, and the binding one is
-Leorik's 2047 MB (2.1 and 2.4 alike); the Blunders allow 32000, Stash v21.0
-131072, Weiss 1.1 65536 and Stash v30.0 33554432. All read from each binary's
-own `uci` answer on 2026-10-13, S264. The 256 MB once named here as the
-binding maximum belonged to the first set's Blunder 5.0.0.
+four S087 and S088 engines and Nawito 22.07 do not expose it; Weiss 1.1, Stash
+v30.0, Puffin 5.0 and FabChess 1.16 do, with a default of 1, so not sending it
+keeps every engine on one thread. `option.Hash=128` is inside every engine's
+maximum, and the binding one is Puffin 5.0's 512 MB, then Leorik's 2047 (2.1
+and 2.4 alike) and Nawito 22.07's 2048; the Blunders allow 32000, Weiss 1.1
+65536, FabChess 1.16 131072 and Stash v30.0 33554432. All
+read from each binary's own `uci` answer, on 2026-10-13 (S264) and on
+2026-12-02 for S152's three. The 256 MB once named here as the binding maximum
+belonged to the first set's Blunder 5.0.0.
 
 **Weiss 1.1 crashes on a `go` sent before any `isready`**: its hash table is
 allocated by `isready`, so a search before one dereferences a null table (20/20
@@ -5447,9 +5457,11 @@ the instrument and not the engine.
 
 S152 reads the 3000 claim (DEC-258 (1)) on an extended set: Stash v21.0 out
 (DEC-377 (3)), up to four new anchors in (DEC-382 (2)), each admitted on a probe
-first. Its step file holds the selection rule, the candidates, the admission
-rule, the second control's options and the pre-registration; the scripts under
-`adocs/data/` run it, all from the main tree:
+first -- three were, Nawito 22.07, Puffin 5.0 and FabChess 1.16, and the slot
+below the mark stayed empty (DEC-383). Its step file holds the selection rule,
+the candidates, the admission rule, the second control's options and the
+pre-registration; the scripts under `adocs/data/` run it, all from the main
+tree:
 
 ```bash
 adocs/data/S152_reading.sh check probe "<id name>" <binary> "<list name>"   # every check, nothing played
@@ -5492,16 +5504,25 @@ the day's list exactly once. The day's CCRL page is fetched once by `curl` with
 its own client string into `.tuning/coord/S152/list/ccrl_<date>.html` and reused
 that day; `tools/ccrl_rating.py` then reads it as `rating.sh`'s cache and sends
 nothing. `second` refuses a claim run that `read` did not find valid, and reads
-the claim's own page. `second_tc` in the script is a bracketed marker until the
-coordinator rules the control.
+the claim's own page. `second_tc` in the script is 30+0.6, as DEC-382 (5)
+rules; the stage refuses one that is not base+increment, or is 10+0.2.
 
 **The reader** imports S267's (`gather`, `figures`, `render`, unedited), prints
 "THE CLAIM: R <x> over <n> anchors, met|not met" above every qualifier, refuses
 under six anchors, and adds the random-effects interval (DerSimonian-Laird with
 Hartung-Knapp's half-width) and, with `--beside`, the two controls side by side.
+Since S152's third probe it also refuses a run any of whose pairings holds other
+than `2 x rounds` games, `rounds` as the run's own report states it, or whose
+report's opponents are not `references.tsv`'s rows (in a void-anchor hand solve,
+less exactly the anchors it left out), the second control's directory alike: the
+banner and ordo were checked against the PGN, the count never (DEC-383).
 Its `--self-test`, `S152_probe.py --self-test` and `S152_load_census.py
 --self-test` are `test_s152_gauntlet_reading`, `test_s152_probe` and
-`test_s152_load_census` in the fast label.
+`test_s152_load_census` in the fast label. `test_s152_void_anchor`
+(`tests/test_s152_void_anchor.sh`) holds the void-anchor rule with two anchors
+over the forfeit rate: `tools/forfeit_report.py` prints them on one line,
+`FORFEIT-RATE-EXCEEDED: A, B`, and `read` and `S152_gauntlet_solve.sh` split it
+on ", " (a manifest name holding ", " is refused), since 2026-12-02 (DEC-383).
 
 ### Watching a rating run
 

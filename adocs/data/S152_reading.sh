@@ -83,8 +83,9 @@ probe_rounds="100"
 # rating.sh's adjudication line, byte for byte; the probe refuses if rating.sh's has moved.
 adjudication="-draw movenumber=40 movecount=8 score=10 -resign movecount=3 score=400 twosided=true"
 # The second control, ruled by the coordinator before the claim launches (the step file's
-# proposal, DEC-265's form). Refused by `second` and `check second` until it is base+increment.
-second_tc="[COORDINATOR: the ruled second control, base+increment]"
+# proposal, DEC-265's form): 30+0.6, DEC-382 (5). `second` and `check second` refuse a value
+# that is not base+increment, and the claim's own 10+0.2.
+second_tc="30+0.6"
 
 # The six incumbents as references.tsv holds them (S087, S088, S264): uci name, binary, list
 # name, md5. Stash v21.0 is out of the set (DEC-377 (3)) and refused if present.
@@ -182,7 +183,7 @@ case "$mode:$run" in
     ;;
 esac
 
-# The second control must be ruled first: the bracketed marker it holds until then is refused.
+# The second control must be a ruled base+increment, never the claim's own 10+0.2.
 if [[ "$run" == "second" && "$mode" != "read" ]]; then
   [[ "$second_tc" =~ ^[0-9]+(\.[0-9]+)?\+[0-9]+(\.[0-9]+)?$ ]] \
     || fail "second_tc is '$second_tc', not a ruled base+increment: the coordinator rules the second control first"
@@ -224,7 +225,14 @@ if [[ "$mode" == "read" ]]; then
         dir="$out"
         basis="rated-ok"
       elif grep -q "^RATING-RUN-DONE rated INVALID $out\$" "$console"; then
-        mapfile -t over < <(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' "$out/forfeits.txt" 2> /dev/null)
+        # tools/forfeit_report.py prints every engine over the rate on ONE line, joined by ", ";
+        # it is split here, which holds because no manifest name contains ", " -- refused first.
+        # Until 2026-12-02 the line was taken as one engine, and two over the rate voided a run the
+        # rule reads (the fast check of the manifest commit, DEC-383).
+        while IFS= read -r name; do
+          [[ "$name" != *", "* ]] || fail "references.tsv's uci name '$name' holds ', ': FORFEIT-RATE-EXCEEDED cannot be split"
+        done < <(grep -v '^#' references.tsv | awk -F'\t' 'NF >= 3 { print $1 }')
+        mapfile -t over < <(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' "$out/forfeits.txt" 2> /dev/null | sed 's/, /\n/g')
         if ((${#over[@]} < 1 || ${#over[@]} > 2)); then
           echo "S152-READ-VOID $run $out: ${#over[@]} engine(s) over the forfeit rate, or another breach; restart from zero"
           grep -iE 'disconnect|stall|illegal move|crash' "$out/fastchess.log" 2> /dev/null | head -5 | sed 's/^/  log: /'
@@ -446,6 +454,8 @@ case "$run" in
     n_anchors="$(wc -l <<< "$manifest_rows")"
     ((n_anchors >= 6 && n_anchors <= 10)) || fail "$n_anchors anchors in references.tsv, not 6 to 10"
     while IFS= read -r row; do
+      # `read` splits FORFEIT-RATE-EXCEEDED on ", ": no uci name may hold it.
+      [[ "${row%%|*}" != *", "* ]] || fail "references.tsv's uci name '${row%%|*}' holds ', ': FORFEIT-RATE-EXCEEDED could not be split"
       check_row "$row"
       list_names+=("$(cut -d'|' -f3 <<< "$row")")
     done <<< "$manifest_rows"

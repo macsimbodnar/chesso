@@ -85,6 +85,12 @@ mapfile -t rows < <(awk -F'\t' '!/^#/ && NF >= 3 { print $1 "\t" $3 }' "$repo/re
 ((${#rows[@]} >= 3)) || fail "the manifest has ${#rows[@]} engines"
 uci_names=()
 for row in "${rows[@]}"; do uci_names+=("${row%%$'\t'*}"); done
+# tools/forfeit_report.py prints every engine over the rate on ONE line, joined by ", ", and the
+# comparison below splits it: no uci name may hold ", ". Until 2026-12-02 the line was compared
+# whole, so two engines over the rate never matched the two named (DEC-383).
+for name in "${uci_names[@]}"; do
+  [[ "$name" != *", "* ]] || fail "references.tsv's uci name '$name' holds ', ': FORFEIT-RATE-EXCEEDED cannot be split"
+done
 opponents="$(sed -n 's/^opponents   //p' "$run/report.txt" | head -1)"
 [[ "$opponents" == "${uci_names[*]}" ]] \
   || fail "the report's opponents ('$opponents') are not references.tsv's ('${uci_names[*]}')"
@@ -103,7 +109,7 @@ broken="$(grep -ciE 'disconnect|stall|illegal move|crash' "$run/fastchess.log" |
 forfeit_all_status=0
 forfeit_all="$("$repo/tools/forfeit_report.py" "$run/games.pgn" --max-pct 1.0)" || forfeit_all_status=$?
 ((forfeit_all_status == 1)) || fail "the run's forfeit report exited $forfeit_all_status, not 1 (an engine over the rate)"
-over="$(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' <<< "$forfeit_all" | sort)"
+over="$(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' <<< "$forfeit_all" | sed 's/, /\n/g' | sort)"
 want="$(printf '%s\n' "${leave[@]}" | sort)"
 [[ "$over" == "$want" ]] || fail "the engines over 1.0 % are '$(tr '\n' ',' <<< "$over")', not the ones named: void"
 if grep -q '^chesso' <<< "$over"; then fail "chesso is over the rate: void"; fi

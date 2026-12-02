@@ -1,0 +1,10 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Supernova_2.4_20261202_121458 .tuning/s152_probe_supernova.console .tuning/s152_probe_supernova.census
+S152-LOAD: STANDS
+S152-READ-VOID probe /home/max/ws/chesso/.tuning/s152_probe_Supernova_2.4_20261202_121458: S152-PROBE-RUN-DONE INVALID /home/max/ws/chesso/.tuning/s152_probe_Supernova_2.4_20261202_121458
+  the void's cause, from the log and the PGN (no result read):
+  log: [WARN  ] [12:15:33.544810] <     132074702882496> fastchess --- Engine Supernova 2.4 disconnects
+  log: [WARN  ] [12:15:33.611556] <     132074702882496> fastchess --- Engine Supernova 2.4 disconnects
+  log: [WARN  ] [12:15:33.611598] <     132074702882496> fastchess --- Game 17 between Supernova 2.4 and Leorik 2.4 stalled / disconnected
+  log: [WARN  ] [12:15:35.762005] <     132074753226432> fastchess --- Engine Supernova 2.4 disconnects
+  log: [WARN  ] [12:15:35.779273] <     132074753226432> fastchess --- Engine Supernova 2.4 disconnects
+rc=1
