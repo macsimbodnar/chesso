@@ -5,7 +5,8 @@
 # pre-registration is S152's step file, section "Pre-registration, 2026-12-02"; this header carries
 # its binding parts. Written 2026-12-01/02 in S152's preparation while S369's SPRT held the
 # machine, and amended the same night to the coordinator's rulings on the fast check: nothing here
-# was run but `bash -n` and its refusals.
+# was run but `bash -n` and its refusals. Smoked on 2026-12-02 before any probe, and the probe's
+# sampler fixed then: the step file's section "Installed and smoked, 2026-12-02".
 #
 #   adocs/data/S152_reading.sh check probe <uci name> <binary> <list name> [<bridge> <bridge>]
 #   adocs/data/S152_reading.sh probe <uci name> <binary> <list name> [<bridge> <bridge>]
@@ -536,9 +537,6 @@ fi
 # THE PROBE: the candidate against the two bridges, chesso absent, rating.sh's own settings.
 marked=0
 trap 'if ((marked == 0)); then echo "S152-PROBE-RUN-FAILED: exited before the probe could report $out"; fi' EXIT
-nohup python3 -I "$repo/adocs/data/S152_probe.py" sample --binary "$cand_bin" --watch $$ \
-  --out "$out/threads.txt" --ceiling 5400 > /dev/null 2>&1 &
-note "sampler     pid $! -> $out/threads.txt"
 engine_args=()
 while IFS=$'\t' read -r uci bin _rest; do engine_args+=(-engine "cmd=$bin" "name=$uci"); done < "$out/manifest.tsv"
 {
@@ -554,14 +552,26 @@ fastchess "${engine_args[@]}" -tournament gauntlet -seeds 1 \
   -openings "file=$repo/books/8moves_v3.pgn" format=pgn order=random \
   -each "tc=10+0.2" "option.Hash=128" $adjudication -rounds "$probe_rounds" -games 2 -repeat \
   -concurrency "$cores" -recover -pgnout "file=$out/games.pgn" -log "file=$out/fastchess.log" \
-  > "$out/console.txt" 2>&1
+  > "$out/console.txt" 2>&1 &
+fc_pid=$!
+# The sampler watches fastchess, not this stage, and is waited for: its S152-THREADS summary is in
+# threads.txt before the marker. Watching the stage, it wrote the summary up to 20 s after the
+# marker, and the smoke's `read probe` at the marker read A4 as "not sampled" (2026-12-02).
+nohup python3 -I "$repo/adocs/data/S152_probe.py" sample --binary "$cand_bin" --watch "$fc_pid" \
+  --out "$out/threads.txt" --ceiling 5400 > /dev/null 2>&1 &
+sampler_pid=$!
+note "sampler     pid $sampler_pid -> $out/threads.txt"
+wait "$fc_pid"
 fc_status=$?
+wait "$sampler_pid"
+sampler_status=$?
 unexpected="$(grep -h '^\[Termination' "$out/games.pgn" 2> /dev/null | grep -cvE '"(normal|adjudication|time forfeit)"' || true)"
 broken="$(grep -ciE 'disconnect|stall|illegal move|crash' "$out/fastchess.log" 2> /dev/null || true)"
 forfeit_status=0
 "$repo/tools/forfeit_report.py" "$out/games.pgn" --max-pct 1.0 > "$out/forfeits.txt" 2>&1 || forfeit_status=$?
 {
   echo "fastchess exited $fc_status"
+  echo "sampler exited $sampler_status"
   echo "terminations outside normal/adjudication/time forfeit  $unexpected"
   echo "log lines matching disconnect, stall, illegal move or crash  $broken"
 } | tee "$out/census.txt"

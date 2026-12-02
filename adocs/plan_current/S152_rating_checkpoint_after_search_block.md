@@ -882,3 +882,51 @@ first real run of the new form) and `read probe` on it; after the manifest commi
 reading `S152-LOAD: STANDS` placed beside it by hand for the test only and `references.tsv` at S267's seven rows in a
 scratch worktree at `81db9a3` -- it must reproduce `S267_gauntlet_reading.txt`'s six solves (`ordo -n 12` for about
 ten seconds: not while a match plays); the reader on that directory.
+
+### Installed and smoked, 2026-12-02 10:42 to 11:10 CET (an implementing agent; no probe played)
+
+`NO_COMPILE` absent, load 0.0 to 0.4 before the smokes. Downloads re-checked against their `MANIFEST.txt` first.
+
+**The install, by the Install section above.** Builds' logs at `.tuning/coord/S152/anchors/<name>/build.log`:
+
+| slot | candidate | outcome | `/home/max/ws/engines/` | md5 | `id name` | Hash max / Threads default |
+|---|---|---|---|---|---|---|
+| B2 | Amoeba 3.4 | installed | `amoeba-3.4.bin` | `e9e8bcbdddecfcde5009984e3abe4cf3` | `Amoeba 3.4.l64p-l` | 1048576 / 1 |
+| B3 | Protector 1.9.0 | **fails R5.2**: `make COMPILER=GCC protector` stops in `tablebase.c`, `pthread_spinlock_t` unknown under `-ansi`, which every GCC target of its Makefile carries | -- | | | |
+| B3 | Invictus r382, reserve 1 | **fails R5.2**: the cmake build stops, `std::string` used without `<string>`, which gcc 13's library no longer pulls in | -- | | | |
+| B3 | FabChess 1.16, reserve 2 | fetched 09:45:13Z (`FabChessv1.16BMI2`, static-pie, sha256 `7dca0dac...a246d8`; BSD-3-Clause, the tagged source's `LICENSE`), installed | `fabchess-1.16.bin` | `10bc9c9528bdfab60c68788df1902e51` | `FabChess v1.16 BMI2` | 131072 / 1 |
+| B1 | Asymptote 0.8 | **no `uciok` to `printf 'uci\nquit\n'`**: it exits on `quit` before answering; with `quit` 0.05 s later it answers in full; 8 clean games under fastchess | `asymptote-0.8.bin` | `20406818ed74e24be92237246cfbeabf` | `Asymptote 0.8` | 65536 / 1 |
+| B1 | Daydreamer 2.0.0-pre2, reserve 1 | the same (answers with `quit` 0.2 s later, not 0.05 s); and **disconnected** in one of 8 games under fastchess (abandoned at ply 163) | `daydreamer-2.0.0-pre2.bin` | `bf3c0a5f9b9c14fb4402fcd57bd4d80d` | `Daydreamer 2.0.0-pre2 (2.0.0-pre2-dirty-97e5c32)` | 65536 / no option |
+| B1 | MinkoChess 1.3, reserve 2 | answers, but `option name SMP type spin default 12`: twelve search threads by default (R5.4's title); `OwnBook` and `Ponder` default true | `minkochess-1.3.bin` | `a0e36cd7e288a015c10beca5068f5a0d` | `MinkoChess 1.3 x64` | 10240 / no `Threads` |
+| A | Supernova 2.4 | built (`make linux`), installed | `supernova-2.4.bin` | `493020ebcfc8870c20adefc6bd30c1f3` | `Supernova 2.4` | 4096 / 1 |
+
+**B1 is put to the coordinator.** As the Install section's loop reads, all three fail and B1 stays empty. Asymptote's
+failure is the form of the question, TOOLCHAIN's `quit`-before-answer trap: `rating.sh`'s `identify()` and this
+script's `ask_id` send the same `uci` and `quit` at once, so with `rating.sh` as it stands every gauntlet would refuse
+Asymptote before a game. `check probe` refuses it and Daydreamer the same way; the A3 parser reads `Threads` only, so
+it passes MinkoChess (A4 would reject it).
+
+**The smokes**, all under `.tuning/coord/S152/smoke/`:
+
+- `S152_gauntlet_solve.sh` on S267's second gauntlet, leaving out Stash v21.0: the six solves and ordo95s and the
+  side reading (3057.1, 31.4) exactly; the filtered PGN and the six ordo tables byte for byte those of
+  `.tuning/coord/S267/record/solve_six/`; the reader over it, R 3043.08, h 29.78, Q 19.97, tau 27.37,
+  random-effects 3041.48 +/- 30.75. A scratch tree, not a worktree: HEAD's script and tools (identical at
+  `81db9a3`), `81db9a3`'s `references.tsv`, the run's files linked read-only, `S152_LOAD.txt` placed by hand.
+- `check probe`: OK for Amoeba, FabChess, Supernova and MinkoChess; refused for Asymptote and Daydreamer (`id name`
+  empty). `check gauntlet`: refused for the missing pins file, the real precondition. The day's list was fetched at
+  10:48 (`.tuning/coord/S152/list/ccrl_2026-12-02.html`, computed November 28; only its CDN tokens differ from
+  S267's page).
+- The census: five live blocks over 240 s read `S152-LOAD: STANDS` (largest foreign accrual 6.8 CPU-s). The
+  watcher form against fake consoles and `sleep` PIDs: the success and failure markers exit 0, the process's death
+  3, the ceiling 124, each within one 60-s poll, its stdout empty.
+- The probe path, 8 games a candidate (`probe_rounds` 2 in a scratch copy of the stage; not a probe, read for the
+  harness only): Amoeba, FabChess and Supernova by the launch form with watcher, census, banner and `read probe`;
+  Asymptote and Daydreamer by fastchess directly with the stage's arguments. No forfeit, no termination outside
+  normal and adjudication, no harness line, but Daydreamer's disconnect.
+- **A defect, fixed** (`S152_fix1`): the sampler watched the stage and wrote its `S152-THREADS` summary up to 20 s
+  after the marker, so two of three `read probe` runs at the marker read A4 as "not sampled". It now watches
+  fastchess and the stage waits for it before the marker (`census.txt` gains `sampler exited`); the re-smoke had the
+  summary at the marker and read A4.
+- Not fixed, a smoke's artifact: `ordo -D` did not converge on one 8-game PGN (the A5 solve spun until stopped);
+  `-W` alone or no flag returned at once. A probe's 200 games a pairing are S267's form, which `-W -D` solved.
