@@ -7,6 +7,31 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-02, by hand.
 
+## 2026-12-02 10:33: S152, the claim, is on the machine next (DEC-382); its preparation is in
+
+- **Order (DEC-382):** S152 now, on HEAD with mop-up (`b5948dd`, bench 4586026); S126 behind it on DEC-381 (4)'s
+  labels; S127 after. Decided 2026-12-01 while S369's match played, recorded today with the preparation.
+- **S152 is in `plan_current/`.** Its preparation landed unrun (no compile was allowed while the match played):
+  `adocs/data/S152_reading.sh` (stages `check`, `probe`, `gauntlet`, `second`, `read`, `banner`), the load census,
+  the probe reader, the claim's reader, the void-anchor hand solve, the selection rule and its candidates.
+- **Anchors (DEC-377 (3), DEC-382 (2) and (6), the coordinator's on delegation):** Stash v21.0 leaves; the
+  candidates by the selection rule are Supernova 2.4 near 2700, Asymptote 0.8, Amoeba 3.4 and Protector 1.9.0 near
+  the mark, two reserves a slot, fetched and not yet built under `.tuning/coord/S152/anchors/`. Each is admitted
+  by a probe that does not contain this engine: 400 games against Leorik 2.4 and Weiss 1.1, about 21 minutes, clean,
+  no time loss, one thread and Hash 128 honoured, within 100 of its own list rating.
+- **Fixed before any number (DEC-382 (7)):** the load census and its limits (120 CPU-s per 10 minutes, 240 CPU-s per
+  run-hour, from an hour's baseline under S369's match), read before anything showing R is opened; the reading
+  stands for its engine, pass or miss; a re-measurement only on an engine with a new H1, read alone.
+- **Next, in order:** build the four candidates and smoke the scripts (`S152_gauntlet_solve.sh` must reproduce
+  S267's six solves); four probes; the manifest commit and the pins; the claim at 10+0.2, about 4.5 hours at ten
+  anchors, `.tuning/coord/NO_COMPILE` up and no commit until the second control ends; the second control at 30+0.6,
+  10 to 15 hours, overnight.
+- **On R >= 3000:** the mark is recorded as met and the phase question goes to the owner with
+  `adocs/past_the_mark_proposal.md`. Nothing of the network starts before the owner rules (DEC-378).
+- **Ledger regenerated** with S369's H1: 68 verdicts.
+- **Cost rows in `plan.md` are not re-derived** for the order or for ten anchors (its own rule: a reorder and a
+  price that moves in a step file do not re-derive them); S152's step file carries the estimates.
+
 ## 2026-12-02 10:17: S369 read H1 and mop-up ships; S126 is no longer paused
 
 - **The verdict.** The pre-registered `{-5, 0}` non-regression SPRT at 8+0.08 read **H1**: Elo +0.78 +/- 3.30, nElo

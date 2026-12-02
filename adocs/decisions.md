@@ -18553,3 +18553,65 @@ Rejected:     Going on with the refit on the labels as they are (two fifths of i
 Consequences: S126 is paused by S369. S152's claim is read through `rating.sh`, which adjudicates, so the defect
               does not move it; S152 stays behind S126 unless the coordinator reorders. `datagen`'s resignation at
               2000 ended at least 40856 of the pool's 99994 decisive games, counted for the first time.
+
+## DEC-382  2026-12-01  S152's claim is played next after S369's verdict, on the engine as it then stands, with an extended anchor set; the refit follows it
+Tags:         plan, order, rating, claim, anchors, s152, s126, s369, s264, s267, s367, dec-372, dec-374, dec-377,
+              dec-370, dec-258, dec-108, dec-381, dec-378, dec-067, dec-072
+Context:      DEC-372 (3) put S152's claim "on the refit engine", behind S126. On 2026-12-01 the refit's first
+              candidate could not be built (DEC-380) and the refit was paused by a defect whose fix is being measured
+              (DEC-381, S369); it then needs labels filtered or a corpus regenerated, which is days. The engine at
+              `81db9a3` read R 3043.1 with h 29.8 over six anchors on 2026-12-01 (S267), a reading and not the
+              claim. The owner's fixed goal is the 3000 mark, and the owner confirmed on 2026-12-01 that nothing of
+              the network starts before it (DEC-378). The methods study (S367, section 7 and proposal 4) read
+              S267's anchors as disagreeing more than their errors allow, so the claim's interval is set by the
+              anchors and not by the games.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **S152 is played next on the machine after S369's verdict**, on the engine as it then stands:
+              HEAD with mop-up if S369 reads H1, HEAD otherwise. It does not wait for S126. This amends DEC-372 (3)
+              and follows DEC-374 (1)'s reasoning one step earlier.
+              (2) **The anchor set is extended before it is played** (DEC-377 (3), S367's proposal 4): Stash v21.0
+              leaves; one anchor near 2700 replaces it; up to three anchors are added within about 150 Elo of the
+              mark, from families not already in the set where that is possible; every pairing keeps the
+              procedure's 668 games (DEC-067, DEC-072). Each new anchor is admitted on a probe before the run, by a
+              rule written first, so the claim is not read on an untested design.
+              (3) **The claim's rule is DEC-258's and is not touched**: the anchor-mean point estimate at 10+0.2.
+              A random-effects interval is printed beside it and decides nothing. The second control is proposed
+              by the preparation and ruled before the run.
+              (4) **S126 follows S152**, on DEC-381 (4)'s labels. If the claim reads 3000 or more, the phase
+              question goes to the owner with the proposal and S126 still runs meanwhile, as DEC-366 (3) had it.
+              (5) **The second control is 30+0.6**, Hash as `rating.sh` has it for a longer control, the same
+              anchors and 668 games a pairing: about 9.5 to 15.4 hours for seven to ten anchors, one long night. It
+              is more than half the doublings from 10+0.2 to the list's own control as this machine scales it, it
+              differs from the claim's run in the clock alone, and it qualifies the claim without moving the bar
+              (DEC-258). 20+0.4 is the fallback if the machine cannot stay on for the night.
+              (6) **A candidate anchor is admitted by a probe that does not contain this engine**: the candidate
+              plays two bridge anchors directly, with `rating.sh`'s own settings; it must run clean, lose no game on
+              time, honour one thread and Hash 128, and solve within 100 of its own list rating through the
+              bridges. That gate catches a broken or wrong binary and is no calibration. The preparation's first
+              probe was a gauntlet with this engine in it, which would have chosen anchors by how this engine
+              scored against them and shown its line before the claim; the fast check found it and it was replaced
+              before any probe ran. No probe figure changes the claim's timing, its engine or its anchors except
+              through that rule. The candidates the selection rule gave, in slot order: Supernova 2.4 near 2700 for
+              Stash v21.0's place, Asymptote 0.8, Amoeba 3.4 and Protector 1.9.0 near the mark, two reserves a
+              slot, every one a binary run as a tool. The rule, its condition that a candidate state a licence
+              included, was written before the candidates were looked at, by the order of the preparation's own
+              actions and with no file to timestamp it; S264's record, read first, names one of the unlicensed
+              engines. Without that condition the two upper slots would be PeSTO 2.210 (2987) and SmarThink 1.98
+              (3073) in place of Amoeba 3.4 and Protector 1.9.0; the step file says so.
+              (7) **What could be chosen after the number is seen is fixed before it** (the preparation's fast
+              check): the abort rule's "another load" is an objective process census with thresholds set from a
+              measured baseline, run before anything that shows R is opened; this reading stands for the engine it
+              is taken on, pass or miss; a re-measurement after a miss is played only on an engine that differs by
+              at least one change landed on an SPRT H1, is pre-registered afresh and is read alone, never pooled
+              and never the better of two; an anchor that fails in the run or is missing from the day's list is
+              dropped or the run restarted by rules written now. The claim is timed on S267's reading by DEC-366's
+              design; its games are new and are read alone.
+Why:          The claim is what the owner's next decisions wait on, the engine already reads above the mark, and
+              the refit can only add to it afterwards.
+Rejected:     Holding the claim for the refit (days of work in front of a reading that does not need it). Playing
+              it on the seven anchors as they are (Stash v21.0 voided both of S267's gauntlets, and the reading
+              would again be DEC-370's six). Spreading the same games over more anchors (below the procedure's
+              floor).
+Consequences: `plan.md`'s order: S152, S126. Decided on 2026-12-01 while S369's match played, when nothing could
+              be committed; recorded on 2026-12-02 with S152's preparation, after S369 read H1 (`b5948dd`), so
+              the engine of (1) is HEAD with mop-up.

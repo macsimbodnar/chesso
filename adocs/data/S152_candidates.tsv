@@ -1,0 +1,60 @@
+# S152's candidates: rules R4 and R5 applied by hand, 2026-12-01/02, in each slot's R3 order
+# (S152_ccrl_windows_2026-11-28.tsv) until a first choice and two reserves passed. Slots filled B2, B3,
+# B1, A. verdict: first, reserve1, reserve2, or passed (with the R5 condition it fails). kind: binary (the
+# author's Linux x86-64 release binary) or build (the author's source release, built here after the match).
+# R5.4 and R5.5 (one thread by default; Hash 128 accepted) are read from the documentation or the binary's
+# option strings now and confirmed from the engine's own `uci` answer at its probe. No engine was started.
+# Columns: slot, rank, list_name, elo, err, games, verdict, condition, licence, kind, release, evidence
+slot	rank	list_name	elo	err	games	verdict	condition	licence	kind	release	evidence
+B2	1	Hakkapeliitta TCEC v2	3045	8	5539	passed	R5.2	GPL-3.0	-	-	the rated build is a 2016 TCEC binary; github.com/mAarnos/Hakkapeliitta ends 2015-09 with Windows binaries of 3.0 only, no tag or release named TCEC v2
+B2	2	PeSTO 2.210	2987	8	5232	passed	R5.1	none stated	-	https://rofchade.nl/wp-content/uploads/2020/01/tkl_PeSTOLin2.210.zip	the author's Linux binary exists (Threads default 1, Hash to 262144, glibc 2.17); no licence or terms in the archive (two binaries and a logo) or on the download page; fetched to read it
+B2	3	Godel 7.0	2996	8	5221	passed	R5.7	-	-	-	the author's page, sites.google.com/site/godelchessengine, answers a Google sign-in; no plain download
+B2	4	Deuterium 2019.2.37.73	3041	8	4959	passed	R5.2	-	-	-	the author's download page offers 2019.2.37.73 for Windows 64-bit and Android only
+B2	5	Gogobello 2.2	2999	8	4814	passed	R5.2	-	-	-	no Linux release found; closed-source freeware
+B2	6	Naum 4.6	3048	8	4762	passed	R5.2	-	-	-	4.6 was made free as a Windows 64-bit build; no Linux build of 4.6 found
+B2	7	Topple 0.8.1	3036	9	4282	passed	R5.2	MIT	-	https://github.com/konsolas/ToppleChess/releases/tag/v0.8.1	release binaries are Windows only; the source's CMakeLists fetches Catch2 and Fathom from GitHub at configure time (FetchContent)
+B2	8	Bobcat 8.0	2967	9	4246	passed	R5.2	GPL-3.0 (src/COPYING.txt)	-	https://github.com/Bobcat/bobcat/releases/tag/v8.0	the tag's source includes windows.h and intrin.h without a guard, so it does not build on Linux without porting; the author's binary is Windows (core2) only; fetched to read it
+B2	9	Amoeba 3.4	3035	10	3279	first	-	GPL-3.0	binary	https://github.com/abulmo/amoeba/releases/tag/v3.4	amoeba-3.4-linux.tar.xz, the author's Linux binary (D, glibc 2.34); Threads and Hash defaults printed at run time, read at the probe
+B2	10	Vengeance 3.0.0	2988	10	3182	passed	R5.2	-	-	-	no release or tag; 3.0.0 is a commit message in bitbucket.org/amarthapa/vengeance (8e2a784, 2023-05-21)
+B2	11	Francesca 0.32	2954	10	3025	passed	R5.2	-	-	-	the author's page offers a Windows WinBoard build only
+B2	12	monty 1.0.0	3044	11	2526	passed	R5.2	AGPL-3.0	-	-	no 1.0.0 tag or release on github.com/official-monty/Monty, only a rolling prerelease
+B2	13	Crafty 25.6	2968	11	2413	passed	R5.3	-	-	-	xboard protocol only (S264)
+B2	14	Ceibo 1.0	2970	11	2406	passed	R5.2	-	-	-	Windows builds through Google Drive only
+B2	15	Crafty 25.3	2973	11	2394	passed	R5.3	-	-	-	as Crafty 25.6, one family
+B2	16	Cheers 1.0.0	3032	11	2348	passed	R5.1	none stated	-	https://github.com/Algorhythm-sxv/Cheers/releases/tag/v1.0.0	the author's Linux AVX2 binary exists; no licence file and no licence field in the repository (the README says free and open source)
+B2	17	Puffin 5.0	2978	11	2340	reserve1	-	GPL-3.0	binary	https://github.com/kurt1288/Puffin/releases/tag/5.0	Puffin-5.0, the author's first Linux binary (C#, self-contained ELF, libz and libstdc++, glibc 2.16), "minimal testing" in the author's words; Threads default 1, Hash to 512 (option strings)
+B2	18	Sturddle 0.99	3016	11	2294	passed	R5.2	GPL-3.0	-	-	no 0.99 release on github.com/cristivlas/sturddle-chess-engine (releases 1.27, 1.04 and two betas)
+B2	19	Sentinel 2.0	2986	11	2269	reserve2	-	GPL-3.0	binary	https://github.com/DanSamek/Sentinel/releases/tag/2.0	sentinel_linux_avx and sentinel_linux, the author's Linux binaries; options read at the probe; the avx build only if its disassembly holds no AVX-512 register
+B3	1	SmarThink 1.98	3073	8	5194	passed	R5.1	none stated	-	http://smarthink.ru/files/smt198.zip	the author's archive carries a Linux build (SmarThink_v198_nix); no licence or terms in it or on the page; fetched to read it
+B3	2	Deep iCE 4.0	3128	8	5177	passed	R5.2	-	-	-	no Linux build found
+B3	3	Rybka 4.1	3138	8	5157	passed	R5.1	-	-	-	commercial
+B3	4	Hannibal 1.7	3125	8	5011	passed	R5.7	-	-	-	the authors' page is a classic Google Site; no Linux build found
+B3	5	Protector 1.9.0	3119	8	4783	first	-	GPL-3.0 (Copying.txt, Readme.txt)	build	https://sourceforge.net/projects/protector/files/Protector_1_9_0.zip	source with src/Makefile (COMPILER=GCC, static, -flto); the author's binary is Win64 only
+B3	6	Pirarucu 3.3.5	3058	8	4743	passed	R5.2	GPL-3.0	-	-	Kotlin; the release is a JVM zip and no JVM is installed
+B3	7	Invictus r382	3131	8	4543	reserve1	-	GPL-3.0	build	https://github.com/ed-apostol/InvictusChess/releases/tag/r382	source with CMakeLists (no fetch, -mbmi2); the author's binaries are Windows only; Edsel Apostol co-wrote Hannibal (rank 4), one family
+B3	8	Senpai 2.0	3109	8	4518	passed	R5.7	-	-	-	the download the author's release post links (amateurschach.de/download/senpai_20.zip) answers 404; third-party mirrors only
+B3	9	FabChess 1.16	3053	9	4349	reserve2	-	BSD-3-Clause	binary	https://github.com/fabianvdW/FabChess/releases/tag/v1.16	the author's Linux binaries (BMI2, POPCNT, OLD); options read at the probe
+B1	1	Asymptote 0.8	2941	8	4773	first	-	GPL-3.0	binary	https://github.com/malu/asymptote/releases/tag/v0.8	asymptote-v0.8-linux-64bit-broadwell.tar.gz, the author's Linux binary (glibc 2.18); Threads default 1, Hash to 65536 (option strings)
+B1	2	Daydreamer 2.0.0-pre2	2899	9	4316	reserve1	-	Apache-2.0 (Cargo.toml)	binary	https://github.com/AaronBecker/daydreamer/releases/tag/2.0.0-pre2	the author's x86_64 Linux binary (glibc 2.14); no Threads option, Hash to 65536 (option strings)
+B1	3	DiscoCheck 5.2.1	2930	9	4227	passed	R5.7	-	-	-	the repository is gone (github.com/lucasart/chess: Not Found)
+B1	4	Murka 3	2899	9	4218	passed	R5.7	-	-	-	the author's download page answers 404; the release was a .rar and no RAR tool is installed
+B1	5	Quazar 0.4	2916	9	4174	passed	R5.7	-	-	-	classic Google Site only
+B1	6	Nemo 1.0.1	2874	9	4106	passed	R5.7	-	-	-	download links dead; a Windows-era release
+B1	7	Zurichess Neuchatel	2921	9	3998	passed	R5.2	-	-	-	the GitHub repository is gone; bitbucket.org/brtzsnr/zurichess is a development fork with no tags
+B1	8	Gaviota 1.0	2870	9	3763	passed	R5.7	-	-	-	binary-only engine on a classic Google Site
+B1	9	Deep Junior Yokohama	2886	9	3751	passed	R5.1	-	-	-	commercial
+B1	10	DisasterArea 1.65	2882	9	3728	passed	R5.2	-	-	-	no release page found
+B1	11	Zappa Mexico II	2870	9	3712	passed	R5.1	-	-	-	commercial
+B1	12	Spark 1.0	2943	9	3699	passed	R5.7	-	-	-	the author's page (members.ziggo.nl) is gone; archived copies only
+B1	13	MinkoChess 1.3	2873	10	3450	reserve2	-	GPL-3.0 (README, Copying.txt)	binary	https://sourceforge.net/projects/umko/files/MinkoChess1.3/MinkoChess1_3.zip	the author's archive carries a static Linux x64 binary and the source; options read at the probe
+A	1	Supernova 2.4	2679	10	3586	first	-	MIT	build	https://github.com/MichaeltheCoder7/Supernova/releases/tag/v2.4	source with a Makefile (`make linux`: gcc -std=c99 -static -flto -Ofast, Fathom bundled); the author's binary is Windows only; Threads default 1, Hash 1 to 4096 (README)
+A	2	Shield 2.1	2743	10	3292	passed	R5.2	-	-	-	Windows (Shield.exe) on a classic Google Site
+A	3	Arminius 2018-12-23	2756	10	3219	passed	R5.2	-	-	-	Windows 64-bit only
+A	4	Pawny 1.2	2761	10	2957	passed	R5.7	-	-	-	the author's page is gone; third-party compiles only
+A	5	Bison 9.11	2751	10	2931	passed	R5.2	GPL-3.0	-	-	the SourceForge archive holds a Windows w32 binary and source that includes windows.h; fetched to read it
+A	6	Chronos 1.9.9	2743	11	2739	passed	R5.2	-	-	-	a WinBoard engine for Windows
+A	7	Fridolin 4.00	2746	11	2727	passed	R5.7	-	-	-	classic Google Site
+A	8	Nawito 22.07	2743	11	2668	reserve1	-	GPL-3.0	binary	https://github.com/etorresf/Nawito64Bit/tree/Nawito-22.07/Linux	the author's Linux x64 binary at the tag (glibc 2.29); OwnBook default false, Hash 16 to 2048, no Threads (option strings); run without its Nawito.ini, which names a book
+A	9	Apotheosis 4.0.1	2746	11	2663	passed	R5.1	none stated	-	https://github.com/spamdrew128/Apotheosis/releases/tag/v4.0.1	the author's Linux binary exists; no licence in the repository
+A	10	Frenzee 3.5.19	2757	11	2662	passed	R5.7	-	-	-	the author's page is gone; CECP
+A	11	Donna 4.1	2703	11	2661	reserve2	-	MIT	binary	https://donnachess.github.io	donna-4.1-linux-64, the author's Go binary; options read at the probe

@@ -5443,6 +5443,66 @@ the way it moved at DEC-049. Record and caveats in
 current figure. `src/` is byte-identical between the two, so the difference is
 the instrument and not the engine.
 
+### S152's claim: probing new anchors, and the two gauntlets
+
+S152 reads the 3000 claim (DEC-258 (1)) on an extended set: Stash v21.0 out
+(DEC-377 (3)), up to four new anchors in (DEC-382 (2)), each admitted on a probe
+first. Its step file holds the selection rule, the candidates, the admission
+rule, the second control's options and the pre-registration; the scripts under
+`adocs/data/` run it, all from the main tree:
+
+```bash
+adocs/data/S152_reading.sh check probe "<id name>" <binary> "<list name>"   # every check, nothing played
+adocs/data/S152_reading.sh probe "<id name>" <binary> "<list name>"         # candidate vs two bridges, 400 games
+adocs/data/S152_reading.sh check gauntlet && adocs/data/S152_reading.sh gauntlet            # the claim, 10+0.2
+adocs/data/S152_reading.sh second <the claim's OUT>                          # the ruled second control
+adocs/data/S152_reading.sh banner <probe|gauntlet|second> <OUT> <console>    # the banner against the pin
+adocs/data/S152_reading.sh read <probe|gauntlet|second> <OUT> <console> <census>   # the only way a run is read
+python3 -I adocs/data/S152_load_census.py log --out <census> --run <PID> --watcher $$    # the watcher, each minute
+python3 -I adocs/data/S152_select.py --unique <page> "<list name>"...       # each name once on the list
+```
+
+**A probe does not contain chesso.** The candidate plays the bridges, Leorik
+2.4 and Weiss 1.1, directly: fastchess under `rating.sh`'s own settings (the
+stage refuses if `rating.sh`'s adjudication line has moved), the candidate as a
+gauntlet's seed, 200 games against each bridge, with a sampler reading every
+candidate process's CPU time over its age from `/proc`. `read probe` admits on a
+standing census, a clean run, no forfeit by the candidate, 400 games with
+`Threads` absent or 1 and `Hash` 128 accepted, no process over 0.80 of a core,
+and its rating solved from its games against the bridges within 100 of its list
+rating -- a gate against a broken or wrong binary, not a calibration: it admits a
+defect of 100 about half the time. A bridge that voids a probe twice is replaced
+by the next of Leorik 2.4, Weiss 1.1, Blunder 8.5.5, Leorik 2.1, Blunder 7.1.0.
+
+**Nothing of a run is opened before `read`.** `rating.sh` prints every
+per-anchor solve before its marker, so abort clause (4), another load on the
+machine, is a census test fixed in advance: the watcher logs every process's CPU
+each minute with `S152_load_census.py log`, and `read` runs `S152_load_census.py
+read` first, prints only its verdict unless it is `S152-LOAD: STANDS`, and only
+then reads the run -- or, on a forfeit void, applies the void-anchor rule with
+`S152_gauntlet_solve.sh` itself. The reader and the solve refuse a directory
+whose `S152_LOAD.txt` does not stand. What counts as the run's own is ancestry
+from the run's and the watcher's PIDs, not names: a second fastchess is foreign.
+
+**The two gauntlets** read their pins -- `head`, `bench`, `cand_sha256`,
+`manifest_sha256` -- from the untracked `.tuning/coord/S152/pins.env`, and refuse
+a tree, binary, bench or `references.tsv` that is not the pin, Stash v21.0 in the
+manifest, any of the six incumbents' rows changed, and an anchor that is not on
+the day's list exactly once. The day's CCRL page is fetched once by `curl` with
+its own client string into `.tuning/coord/S152/list/ccrl_<date>.html` and reused
+that day; `tools/ccrl_rating.py` then reads it as `rating.sh`'s cache and sends
+nothing. `second` refuses a claim run that `read` did not find valid, and reads
+the claim's own page. `second_tc` in the script is a bracketed marker until the
+coordinator rules the control.
+
+**The reader** imports S267's (`gather`, `figures`, `render`, unedited), prints
+"THE CLAIM: R <x> over <n> anchors, met|not met" above every qualifier, refuses
+under six anchors, and adds the random-effects interval (DerSimonian-Laird with
+Hartung-Knapp's half-width) and, with `--beside`, the two controls side by side.
+Its `--self-test`, `S152_probe.py --self-test` and `S152_load_census.py
+--self-test` are `test_s152_gauntlet_reading`, `test_s152_probe` and
+`test_s152_load_census` in the fast label.
+
 ### Watching a rating run
 
 Use a watcher that **exits on the marker**, not one that merely reports it:

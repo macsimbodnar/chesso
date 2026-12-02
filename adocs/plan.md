@@ -94,7 +94,7 @@ gauntlet until it is ruled (DEC-372 (6)).
 **The 2026-10-08 forecast table, "What the gap needs: arithmetic, not a forecast", is retired by DEC-375**, which
 records what this reading made of it; the next number is S152's measurement.
 
-**What is open** is the Open list at the foot of this file: on the machine S126 (DEC-371), S152 and S127; beside them
+**What is open** is the Open list at the foot of this file: on the machine S152 (DEC-382), S126 (DEC-371) and S127; beside them
 the documents and the fillers; S345, on whose reading S129, S032 and S030 are kept, retired or replaced; the
 reserve and the parked entries under "Reserve and parked". What each costs is "What this costs".
 
@@ -392,8 +392,9 @@ is typed by hand.
 | S124 | the endgame family | 1 h 35 m | 3310 | `{0, 5}` | H0, -13.23 +/- 8.24 |
 | S124 | mop-up alone | 11 h 44 m | 24760 | `{0, 5}` | H0, -0.27 +/- 2.95 |
 | S124 | F1's three cells alone | 5 h 24 m | 11358 | `{0, 5}` | H0, -2.69 +/- 4.48 |
+| S369 | mop-up at P1's weights | 9 h 16 m | 19696 | `{-5, 0}` | H1, +0.78 +/- 3.30 |
 
-**The ledger holds 67: mean 5 h 46 m, median 5 h 07 m, 778459 games in 387.10 hours, 2011.0 an hour across the set.** **Fast class**, an effect outside the bounds interval -- twenty-six runs, mean **1 h 39 m**. **Slow class**, inside it, on a bound or a true zero -- 41 runs, mean **8 h 23 m**.
+**The ledger holds 68: mean 5 h 49 m, median 5 h 15 m, 798155 games in 396.37 hours, 2013.7 an hour across the set.** **Fast class**, an effect outside the bounds interval -- twenty-six runs, mean **1 h 39 m**. **Slow class**, inside it, on a bound or a true zero -- 42 runs, mean **8 h 24 m**.
 
 ### Priced by class
 
@@ -487,10 +488,10 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 ## Open
 
-**Reordered 2026-12-01 on S267's reading (DEC-372), after the two adversarial reviews of the same day (`adocs/audit/2026-12-01_plan_adversarial.md`, `adocs/audit/2026-12-01_adversarial.md`, DEC-364 to DEC-368).** The machine: S126's refit (DEC-371), then S152's claim on the refit engine at both controls, then S127 while the network is parked (behind the first shipped net once the owner opens it) -- earlier whenever the machine would otherwise idle. Beside it, needing no machine: the documents and the fillers in compile windows. S102's screen, S266 and S133 are reserve since DEC-372 (1); S025 and S265, reserve files since S023's verdict 1 read H0 (DEC-258 (8), DEC-273), carry Open entries marked reserve, as S102's screen, S266 and S133 do. **The network stays parked until the 3000 mark (the owner, DEC-378, which voids DEC-377's reading):** the phase, the un-parking and the trainer are the owner's and are next raised at S152's reading. **The audit of the tools and methods (`adocs/audit/2026-12-01_tools_methods.md`, twelve findings, four medium) is planned as S361 and S363 to S366**. S362 landed on 2026-12-01 and the methods study, S367, was written the same day (`adocs/methods_study.md`).
+**Reordered 2026-12-01 on S267's reading (DEC-372), after the two adversarial reviews of the same day (`adocs/audit/2026-12-01_plan_adversarial.md`, `adocs/audit/2026-12-01_adversarial.md`, DEC-364 to DEC-368).** The machine, as DEC-382 reordered it on 2026-12-02 after S369's H1: S152's claim on the engine as it stands, at both controls and on the extended anchor set, then S126's refit (DEC-371, DEC-381 (4)), then S127 while the network is parked (behind the first shipped net once the owner opens it) -- earlier whenever the machine would otherwise idle. Beside it, needing no machine: the documents and the fillers in compile windows. S102's screen, S266 and S133 are reserve since DEC-372 (1); S025 and S265, reserve files since S023's verdict 1 read H0 (DEC-258 (8), DEC-273), carry Open entries marked reserve, as S102's screen, S266 and S133 do. **The network stays parked until the 3000 mark (the owner, DEC-378, which voids DEC-377's reading):** the phase, the un-parking and the trainer are the owner's and are next raised at S152's reading. **The audit of the tools and methods (`adocs/audit/2026-12-01_tools_methods.md`, twelve findings, four medium) is planned as S361 and S363 to S366**. S362 landed on 2026-12-01 and the methods study, S367, was written the same day (`adocs/methods_study.md`).
 
-1. S126  **on the machine next; no longer paused: S369 read H1 and mop-up ships (DEC-381 (2))** -- every shipped constant in the evaluation is refitted (DEC-371, DEC-376); phases 1 to 5 landed; the first candidate cannot be built into the engine and is not pasted (DEC-380), and two fifths of its gain was the echo of games the engine failed to win (DEC-381); it resumes on labels filtered or regenerated as DEC-381 (4) says, its candidates read by `feasible` first
-2. S152  **behind S126 (DEC-372 (3))** -- the rating and the claim, once, on the refit engine: both controls, the anchors as DEC-370 leaves them until the owner rules on Stash v21.0, the claim read as the point estimate at 10+0.2 (DEC-258)
+1. S152  **on the machine now (DEC-382)** -- the rating and the claim, once, on the engine as it stands with mop-up: the claim read as the anchor-mean point estimate at 10+0.2 (DEC-258), the second control 30+0.6; the anchor set extended before it is played (Stash v21.0 out, a replacement near 2700 and up to three near the mark, each admitted by a probe that does not contain this engine); the load census, the stopping rule and the anchor-failure rules fixed before any number
+2. S126  **behind S152 (DEC-382 (4)); no longer paused: S369 read H1 and mop-up ships (DEC-381 (2))** -- every shipped constant in the evaluation is refitted (DEC-371, DEC-376); phases 1 to 5 landed; the first candidate cannot be built into the engine and is not pasted (DEC-380), and two fifths of its gain was the echo of games the engine failed to win (DEC-381); it resumes on labels filtered or regenerated as DEC-381 (4) says, its candidates read by `feasible` first
 3. S364  filler (DEC-171), before S127's lane -- `tools/spsa_driver.py run` refuses a used directory and always ends on a marker (`2026-12-01_tools_methods-F05`, `-F06`)
 4. S127  **behind S152 while the network is parked, behind the first shipped net once it is opened, earlier when the machine would idle (DEC-372 (3))** -- the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)
 5. S368  filler (DEC-171), before S126 chooses a candidate if the choice needs the room -- the compile-time overflow proofs of stage one and mobility tightened to what a board `load_FEN` accepts can reach, no play-time code moved (DEC-380)

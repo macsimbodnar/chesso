@@ -1,0 +1,28 @@
+# S152's census baseline, 2026-12-02: the hour abort clause (4)'s thresholds were fixed from.
+#
+# Taken by the preparing agent while S369's {-5, 0} SPRT held every core: one census block a minute,
+# 61 blocks, 00:26:34 to 01:26:39 CET, by adocs/data/S152_load_census.py log (the version before the
+# command-line newline fix, read here by the fixed reader, which skips the continuation lines),
+# --run 3454180 (that match's fastchess.sh, whose tree is the run), --watcher the logging loop.
+# The one-minute load beside it read 12.18 to 13.63. During the hour the coordinator's session and
+# this agent were working (documents, text-only Python), the owner's terminal and btop were open,
+# fwupd ran once. Raw census: .tuning/coord/S152/census_baseline/census.txt (1.3 MB, for the archive).
+#
+# Command, with the DAEMONS the reader carries:
+#   python3 -I adocs/data/S152_load_census.py read .tuning/coord/S152/census_baseline/census.txt \
+#     --run-start 1796167594.694 --detail
+# Largest foreign accrual in any ten minutes: 14.9 CPU-s (claude[12449]); over the hour 43.1
+# (ghostty[2835]). Thresholds fixed from them: WINDOW_SECONDS 120 (about 8x), RUN_PER_HOUR 240
+# (about 5.6x). Below, the reader's output: the top foreign processes' accrual over the hour.
+#
+S152 load census: /home/max/ws/chesso/.tuning/coord/S152/census_baseline/census.txt, 61 blocks over 3605 s
+  largest foreign accrual over the census: ghostty[2835] 43.1 CPU-s (limit 240, 240 an hour)
+  largest foreign accrual in ten minutes:  claude[12449] 14.9 CPU-s (limit 120)
+        43.1  ghostty[2835]
+        36.7  claude[12449]
+        30.6  btop[3675437]
+         1.0  synckeeper[2559]
+         0.4  bash[3454479]
+         0.4  bash[4131625]
+         0.3  bash[212068]
+S152-LOAD: STANDS

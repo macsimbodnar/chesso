@@ -750,6 +750,28 @@ add_test(NAME test_s267_gauntlet_reading
          COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S267_gauntlet_reading.py --self-test)
 set_tests_properties(test_s267_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S152, DEC-258 (1): adocs/data/S152_gauntlet_reading.py, the claim's reader,
+# built on S267's (imported, not edited); adocs/data/S152_probe.py, the anchor
+# probes' admission rule; adocs/data/S152_load_census.py, abort clause (4) as a
+# census test. Registered for the same reason: each is read hours after its
+# run. The reader re-derives S267's R and h and the methods study's
+# random-effects figures from S267's committed reading, reads a fabricated run
+# at two controls and refuses a census that does not stand and an anchor on the
+# list twice; the probe reader applies A0 to A5 to fabricated facts and
+# directories, ordo replaced by fixed tables; the census reads fabricated
+# censuses (a quiet run, a build, a second fastchess, the run reaped by systemd,
+# a load before the first game, a late or gapped census). ~0.3 s, stdlib only,
+# nothing built, no engine and no ordo run.
+add_test(NAME test_s152_gauntlet_reading
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_gauntlet_reading.py --self-test)
+set_tests_properties(test_s152_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_s152_probe
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_probe.py --self-test)
+set_tests_properties(test_s152_probe PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_s152_load_census
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_load_census.py --self-test)
+set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one
 # engine, recorded, and two games sent a position at every ply are replayed
