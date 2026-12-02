@@ -415,22 +415,28 @@ TEST_SUITE("mate PV completeness")
   // (adocs/data/S294_mw02_reach.txt) -- so MW02 survived the whole fast
   // suite. This cell reaches it on a cold table.
   //
-  // GOLDEN (DEC-142): the cell -- the position, line 244 of
-  // adocs/data/S145_mined_set.tsv (game 4411), at `go nodes 150000` on a cold
-  // table at Hash 16 -- the middle of the run of budgets, 130000 to 170000,
-  // where the shipped build prints a line that reaches its mate and the build
-  // with MW02 applied prints the aborted line short. Since S122, whose king
-  // safety family at DEC-353's fit, with LAZY_EVAL_MARGIN 275, left line 162's
-  // cell ending in an iteration with no line, so the rule takes this position
-  // (3 of 318 positions separate; adocs/data/S122_goldens.txt; the oracle
-  // reads it #+7, its line ending in mate). Line 162 (game 4593) at
-  // `go nodes 190000`, run 140000 to 240000, since S101,
-  // whose threat family left line 114's cell ending in an iteration with no
-  // line and opened this run, so the rule takes this position (4 of 318
-  // positions separate; adocs/data/S101_goldens.txt). S125's pawn structure
-  // family had left line 101's run at 30000..60000 and opened line 114's,
-  // 150000..360000, at `go nodes 250000` (4 of 318;
-  // adocs/data/S125_goldens.txt). S123's passed pawn family had
+  // GOLDEN (DEC-142): the cell -- the position, line 101 of
+  // adocs/data/S145_mined_set.tsv (game 3499), at `go nodes 40000` on a cold
+  // table at Hash 16 -- in the run of budgets, 30000 to 60000, where the
+  // shipped build prints a line that reaches its mate and the build with MW02
+  // applied prints the aborted line short. Since S369 shipped S124's mop-up,
+  // which left line 244's cell, a rook and king against a lone king, with no
+  // completed iteration scoring a mate (`completed->mate_found` red at
+  // 150000), so the rule takes this position (2 of 318 positions separate;
+  // the oracle reads it #+4, its line ending in mate;
+  // adocs/data/S369_goldens.txt). Line 244 (game 4411) at `go nodes
+  // 150000`, run 130000 to 170000, since S122, whose king safety family at
+  // DEC-353's fit, with LAZY_EVAL_MARGIN 275, left line 162's cell ending in
+  // an iteration with no line, so the rule takes this position (3 of 318
+  // positions separate; adocs/data/S122_goldens.txt; the oracle reads it #+7,
+  // its line ending in mate). Line 162 (game 4593) at `go nodes 190000`, run
+  // 140000 to 240000, since S101, whose threat family left line 114's cell
+  // ending in an iteration with no line and opened this run, so the rule
+  // takes this position (4 of 318 positions separate;
+  // adocs/data/S101_goldens.txt). S125's pawn structure family had left line
+  // 101's run at 30000..60000 and opened line 114's, 150000..360000, at `go
+  // nodes 250000` (4 of 318; adocs/data/S125_goldens.txt). S123's passed pawn
+  // family had
   // moved line 101's run back from S121's 40000..70000 (3 of 318;
   // adocs/data/S123_goldens.txt), the budget 50000 -> 40000 at line 101 (game
   // 3499); S121's mobility table had moved it from
@@ -440,7 +446,8 @@ TEST_SUITE("mate PV completeness")
   // (adocs/data/S296_goldens.txt).
   // Re-derive: adocs/data/S294_fallback_cell.py, the four stages in its
   // header (sweep both builds over the mined set, then `pick`).
-  // Margin: 20000 nodes below and 20000 above (50000 each way at S101).
+  // Margin: 10000 nodes below and 20000 above (20000 each way at S122, 50000
+  // at S101).
   // Moves legitimately
   // on: any change that moves the tree, and a change to complete_mate_pv() or
   // to the reporting layer's aborted path, S202's ground. Re-derived by the
@@ -463,7 +470,8 @@ TEST_SUITE("mate PV completeness")
     uci_init();
     initialize_game_const_data(&replay);
 
-    const std::string fen = "2k5/5K2/3R4/8/8/8/8/8 w - - 3 104";
+    const std::string fen =
+        "4r1k1/R2b3p/1B1p2p1/P2PpP2/7Q/3q1PP1/6PK/8 w - - 2 36";
 
     {
       stdout_capture_t capture;
@@ -475,7 +483,7 @@ TEST_SUITE("mate PV completeness")
     std::vector<std::string> lines;
     {
       stdout_capture_t capture;
-      uci_process_line("go nodes 150000");
+      uci_process_line("go nodes 40000");
       uci_wait_for_search();
       lines = capture.lines();
     }

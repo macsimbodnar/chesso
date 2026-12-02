@@ -1,0 +1,181 @@
+# S369: the five `Incomplete mating PV` warnings of S369's SPRT (mop-up at P1's weights, cand-97d86ff+951f59fc6b40,
+# against 97d86ff, 8+0.08, Hash 16, {-5, 0} nElo, 2026-12-01 23:25 to 2026-12-02 08:42, adocs/data/S369_sprt.log),
+# each checked and not assumed residue, S124 part A's and part B's method (adocs/data/S124_partA_sprt_mate_pvs.txt,
+# adocs/data/S124_partB_sprt_mate_pvs.txt). 2026-12-02, by the Opus 5.5 subagent preparing S369's landing. Every chess
+# claim here is a tool's: python-chess puts the position on a board and checks the lines, Stockfish gives the distance,
+# the engines give their own lines.
+#
+# WHAT THE WARNING IS. fastchess's `-check-mate-pvs` compares an `info ... score mate N` line's `pv` against the plies
+# the claimed distance needs (2N - 1 for a mate the side to move delivers, 2|N| for one it receives) and warns when
+# the line is shorter. specs.md ("An `info` line that claims a mate shows the mate") and MANUAL.md's `pv` row say what
+# the engine promises: the line reaches the mate "or it is left short, and never wrong" (DEC-122, DEC-150, DEC-162).
+# A short line is that documented class; a defect would be a distance shorter than the position's (S296's subject,
+# DEC-318) or a line that does not deliver at its full length.
+#
+# INPUTS, read only: the untrimmed console .tuning/s369_sprt.console, whose line numbers are the trimmed log's (the
+# log is the console byte for byte plus tools/trim_console.py's foot; no block dropped), and the run's
+# .tuning/sprt_s369_20261201_232531/games.pgn. The reference binary the run played,
+# ../chesso-s369/.ref-builds/97d86ff/build/src/chesso (sha256 432793655e3ccd44..., bench 4707943, written 2026-12-01
+# 23:25:38 and not since). The candidate's played snapshot (/tmp/chesso-candidate.*) was removed by fastchess.sh's
+# exit trap, so `cold` and `replay` ran the rebased landing tree's build, copied to
+# .tuning/coord/S369/mate_pvs/chesso-candidate-rebased (sha256 b481cd4581059a23..., bench 4586026, `id name Chesso
+# 86526f3-dirty`): its src/ is byte-equal to the played diff's src/ (git diff-tree --full-index, sha256 eb5b91bc...),
+# so it searches as the played binary did; only the `id name` string differs. `warnings`, `oracle`, `cold`, `replay`
+# and `quarters` ran from the main checkout's root, `rates` and `games` from the worktree's (S369_sprt.log is there);
+# both scripts ran unchanged as committed.
+#
+# THE ORACLE. DEC-319 (3)'s, Stockfish at 5000000 nodes through python-chess (TOOLCHAIN.md's safe form), from the bare
+# FEN and with the game's moves. It reads a mate at each position, so DEC-320's deeper reading does not arise. The
+# comparison is S296_compare.py's `classify`.
+#
+# READING.
+#   - All five are the candidate's, from three searches in three games; none is the reference's. Game 11447 (Round
+#     5724), the candidate White, which won on adjudication at ply 62: its search at ply 60, depth 1, 39 nodes, mate 8
+#     with 1 of 15 plies. Game 11474 (Round 5737), the candidate Black, which won on adjudication at ply 231, a rook
+#     and king against a bare king: its search at ply 229, depths 10, 12 and 13, mate 9, 10 and 14 with 10 of 17, 12
+#     of 19 and 13 of 27 plies. Game 16915 (Round 8458), the candidate White, which won on adjudication at ply 74: its
+#     search at ply 70, depth 3, 737 nodes, mate 10 with 3 of 19 plies.
+#   - No printed distance is shorter than the oracle's, and each side is the oracle's. Game 11447: mate 8 printed, the
+#     oracle mate 8, `ok`. Game 11474: mate 9, 10 and 14 printed, the oracle mate 8, `longer`. Game 16915: mate 10
+#     printed, the oracle mate 7, `longer`. Each line is legal and shorter than the distance it claims: DEC-122's
+#     short-line class (DEC-162, S202's residue), the shape S296 recorded.
+#   - Cold, at the warning's depth: none reproduces, on either binary; both print cp lines and no mate line.
+#   - Warm, the game replayed at the PGN's per-move node counts through one process of the candidate's build: game
+#     11474 reproduces the class at the warning's turn (depth 10, mate 10, 13 of 19 plies, legal; the search ends at
+#     depth 19 on cp 2269 and plays the game's move f6g5); games 11447 and 16915 print no mate line at the warning's
+#     turn. No earlier turn of any replayed game prints an incomplete line. The replays' tables diverge from the games'.
+#   - Rates per 10000 games a side (S296_sprt_mate_pvs.py rates): the candidate 2.54 lines and 1.52 searches, the
+#     reference 0 and 0. The game is the unit (S121): the candidate 3 games of 19698, the reference 0. Pooled over the
+#     fourteen runs part B pooled: 16 games with a warning in 281240 side-games, 0.57 per 10000; one side's 19698 games
+#     expect 1.12, so the candidate's 3 has Poisson probability 0.10 and the reference's 0 has 0.33. With part B's 10
+#     games in its 22716 side-games added (its reference's 8 not residue at the record's rate): 0.86 per 10000, 1.69
+#     expected, P(>=3) 0.24. Beside it, the same runs by `rates` and `games` below: part A 0 and 2 games, part B 2 and
+#     8, S296 3 and 1, S136 2 and 1 (candidate and reference). A count, recorded, not a finding. One of the three games
+#     is the ending mop-up exists for, a rook against a bare king, where the candidate's searches reach mate scores
+#     the reference's evaluation does not drive toward.
+#   - Quarters (S121_sprt_mate_pvs.py quarters): +1.2, +0.3, -1.1, +2.8 Elo, each about +/- 7.0, chi-square 0.65 on
+#     3 df, p 0.88.
+#
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py warnings .tuning/s369_sprt.console .tuning/sprt_s369_20261201_232531/games.pgn
+console line 27507, cand-97d86ff+951f59fc6b40: info score mate 8 time 0 depth 1 nodes 39 nps 722222 hashfull 0 pv g5f6
+  game 11447 (Round 5724), cand-97d86ff+951f59fc6b40 vs ref-97d86ff, 1-0 {adjudication}, 62 plies; the warning at ply 60, White to move, the PGN's White is cand-97d86ff+951f59fc6b40
+  searched position: 3q3k/pp2br1p/3p1n1P/2pPp1B1/2P5/P4R2/1P4Q1/2K3R1 w - - 5 34
+  move played there: g5f6 (n=186873); claimed mate 8, needs 15 plies; line short: 1 of 15 plies, legal
+console line 27585, cand-97d86ff+951f59fc6b40: info score mate 9 time 4 depth 10 nodes 14348 nps 3584311 hashfull 3 pv f6g5 e8f8 g5g4 f8g8 g4f5 g8f8 f5e6 f8g8 e6e5 g8h8
+  game 11474 (Round 5737), ref-97d86ff vs cand-97d86ff+951f59fc6b40, 0-1 {adjudication}, 231 plies; the warning at ply 229, Black to move, the PGN's Black is cand-97d86ff+951f59fc6b40
+  searched position: 4K3/r7/5k2/6R1/8/8/8/8 b - - 2 118
+  move played there: f6g5 (n=565781); claimed mate 9, needs 17 plies; line short: 10 of 17 plies, legal
+console line 27589, cand-97d86ff+951f59fc6b40: info score mate 10 time 20 depth 12 nodes 65609 nps 3251995 hashfull 21 pv f6g5 e8d8 a7f7 d8e8 g5f6 e8d8 f6e6 d8e8 f7c7 e8f8 c7e7 f8g8
+  game 11474 (Round 5737), ref-97d86ff vs cand-97d86ff+951f59fc6b40, 0-1 {adjudication}, 231 plies; the warning at ply 229, Black to move, the PGN's Black is cand-97d86ff+951f59fc6b40
+  searched position: 4K3/r7/5k2/6R1/8/8/8/8 b - - 2 118
+  move played there: f6g5 (n=565781); claimed mate 10, needs 19 plies; line short: 12 of 19 plies, legal
+console line 27593, cand-97d86ff+951f59fc6b40: info score mate 14 time 48 depth 13 nodes 197798 nps 4044287 hashfull 52 pv f6g5 e8d8 a7f7 d8e8 f7g7 e8d8 g5f6 d8e8 f6e6 e8d8 g7f7 d8e8 e6f6
+  game 11474 (Round 5737), ref-97d86ff vs cand-97d86ff+951f59fc6b40, 0-1 {adjudication}, 231 plies; the warning at ply 229, Black to move, the PGN's Black is cand-97d86ff+951f59fc6b40
+  searched position: 4K3/r7/5k2/6R1/8/8/8/8 b - - 2 118
+  move played there: f6g5 (n=565781); claimed mate 14, needs 27 plies; line short: 13 of 27 plies, legal
+console line 40635, cand-97d86ff+951f59fc6b40: info score mate 10 time 0 depth 3 nodes 737 nps 3109704 hashfull 0 pv f5f8 g8h7 f8f5
+  game 16915 (Round 8458), cand-97d86ff+951f59fc6b40 vs ref-97d86ff, 1-0 {adjudication}, 74 plies; the warning at ply 70, White to move, the PGN's White is cand-97d86ff+951f59fc6b40
+  searched position: 6k1/1brp2r1/1p5p/p1n2Q2/4p2P/P1P3P1/1P6/3B1RK1 w - - 4 39
+  move played there: f5f8 (n=1884710); claimed mate 10, needs 19 plies; line short: 3 of 19 plies, legal
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py oracle .tuning/s369_sprt.console .tuning/sprt_s369_20261201_232531/games.pgn
+oracle: Stockfish dev-20260810-5062aee5, go nodes 5000000, python-chess analyse, ucinewgame per call, default Hash and Threads
+console line 27507, cand-97d86ff+951f59fc6b40, game 11447, White to move: engine mate 8 at depth 1
+  oracle (fen): mate 8, depth 50, nodes 5000315, pv g5f6 e7f6 f3f6 d8f8 g2g7 f8g7 -> ok
+  oracle (history): mate 8, depth 50, nodes 5000315, pv g5f6 e7f6 f3f6 d8f8 g2g7 f8g7 -> ok
+console line 27585, cand-97d86ff+951f59fc6b40, game 11474, Black to move: engine mate 9 at depth 10
+  oracle (fen): mate 8, depth 92, nodes 5000231, pv f6g5 e8d8 g5f6 d8c8 f6e6 c8b8 -> longer
+  oracle (history): mate 8, depth 92, nodes 5000231, pv f6g5 e8d8 g5f6 d8c8 f6e6 c8b8 -> longer
+console line 27589, cand-97d86ff+951f59fc6b40, game 11474, Black to move: engine mate 10 at depth 12
+  oracle (fen): mate 8, depth 92, nodes 5000231, pv f6g5 e8d8 g5f6 d8c8 f6e6 c8b8 -> longer
+  oracle (history): mate 8, depth 92, nodes 5000231, pv f6g5 e8d8 g5f6 d8c8 f6e6 c8b8 -> longer
+console line 27593, cand-97d86ff+951f59fc6b40, game 11474, Black to move: engine mate 14 at depth 13
+  oracle (fen): mate 8, depth 92, nodes 5000231, pv f6g5 e8d8 g5f6 d8c8 f6e6 c8b8 -> longer
+  oracle (history): mate 8, depth 92, nodes 5000231, pv f6g5 e8d8 g5f6 d8c8 f6e6 c8b8 -> longer
+console line 40635, cand-97d86ff+951f59fc6b40, game 16915, White to move: engine mate 10 at depth 3
+  oracle (fen): mate 7, depth 62, nodes 5000126, pv f5f8 g8h7 d1g4 b7d5 g4f5 g7g6 -> longer
+  oracle (history): mate 7, depth 62, nodes 5000126, pv f5f8 g8h7 d1g4 b7d5 g4f5 g7g6 -> longer
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py cold .tuning/s369_sprt.console .tuning/sprt_s369_20261201_232531/games.pgn --engines cand=.tuning/coord/S369/mate_pvs/chesso-candidate-rebased ref=../chesso-s369/.ref-builds/97d86ff/build/src/chesso
+console line 27507, cand-97d86ff+951f59fc6b40, game 11447: printed mate 8 at depth 1, 1 plies
+  cand, cold, go depth 1:
+    last: info score cp 315 time 0 depth 1 nodes 94 nps 3032258 hashfull 0 pv g1e1
+    no mate line; bestmove g1e1
+  ref, cold, go depth 1:
+    last: info score cp 315 time 0 depth 1 nodes 94 nps 3032258 hashfull 0 pv g1e1
+    no mate line; bestmove g1e1
+console line 27585, cand-97d86ff+951f59fc6b40, game 11474: printed mate 9 at depth 10, 10 plies
+  cand, cold, go depth 10:
+    last: info score cp 987 time 2 depth 10 nodes 12721 nps 5331517 hashfull 3 pv f6g5 e8d8 g5f6 d8c8 a7g7 c8d8 f6e5 d8e8 e5d6 e8f8 g7g2 f8f7 d6e5
+    no mate line; bestmove f6g5 ponder e8d8
+  ref, cold, go depth 10:
+    last: info score cp 628 time 2 depth 10 nodes 15251 nps 5242695 hashfull 4 pv f6g5 e8d8 g5f5 d8e8 a7g7 e8f8 g7g2 f8e7 f5f4 e7f6
+    no mate line; bestmove f6g5 ponder e8d8
+console line 27589, cand-97d86ff+951f59fc6b40, game 11474: printed mate 10 at depth 12, 12 plies
+  cand, cold, go depth 12:
+    last: info score cp 989 time 4 depth 12 nodes 25472 nps 5772037 hashfull 4 pv f6g5 e8f8 g5f6 f8e8 a7g7 e8d8 f6e5 d8e8 e5e6 e8d8 g7b7 d8c8 b7g7
+    no mate line; bestmove f6g5 ponder e8f8
+  ref, cold, go depth 12:
+    last: info score cp 638 time 6 depth 12 nodes 36091 nps 5489960 hashfull 13 pv f6g5 e8f8 g5g4 f8e8 a7h7 e8f8 g4g3 f8e8 g3f4 e8d8 h7g7 d8e8
+    no mate line; bestmove f6g5 ponder e8f8
+console line 27593, cand-97d86ff+951f59fc6b40, game 11474: printed mate 14 at depth 13, 13 plies
+  cand, cold, go depth 13:
+    last: info score cp 990 time 5 depth 13 nodes 30325 nps 5825009 hashfull 9 pv f6g5 e8f8 g5f6 f8e8 a7e7 e8d8 f6e6 d8c8 e6d6 c8d8 e7e2 d8c8 e2b2 c8d8
+    no mate line; bestmove f6g5 ponder e8f8
+  ref, cold, go depth 13:
+    last: info score cp 641 time 7 depth 13 nodes 39516 nps 5242934 hashfull 15 pv f6g5 e8f8 g5g4 f8e8 a7h7 e8f8 h7b7 f8e8 b7c7 e8f8 g4g3 f8g8 c7c2
+    no mate line; bestmove f6g5 ponder e8f8
+console line 40635, cand-97d86ff+951f59fc6b40, game 16915: printed mate 10 at depth 3, 3 plies
+  cand, cold, go depth 3:
+    last: info score cp 330 time 0 depth 3 nodes 2400 nps 4624277 hashfull 1 pv f5e5 c7c8 d1e2
+    no mate line; bestmove f5e5 ponder c7c8
+  ref, cold, go depth 3:
+    last: info score cp 330 time 0 depth 3 nodes 2400 nps 4715127 hashfull 1 pv f5e5 c7c8 d1e2
+    no mate line; bestmove f5e5 ponder c7c8
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py replay .tuning/s369_sprt.console .tuning/sprt_s369_20261201_232531/games.pgn --engines cand-97d86ff+951f59fc6b40=.tuning/coord/S369/mate_pvs/chesso-candidate-rebased
+game 11447, cand-97d86ff+951f59fc6b40 (.tuning/coord/S369/mate_pvs/chesso-candidate-rebased), replayed to ply 60 at the PGN's node counts:
+  the warning's ply 60, go nodes 186873:
+    last: info score cp 1459 time 31 depth 11 nodes 186873 nps 5940396 hashfull 123 pv g5f6 e7f6 f3f6 d8e8 g1f1 e8f8 f6f7 f8h6 c1c2 h6g6 g2g6 h7g6 f7b7 h8g8 f1f6 e5e4 f6d6 a7a6 d6d8
+    bestmove g5f6 ponder e7f6
+  incomplete mate lines at the earlier turns: 0
+game 11474, cand-97d86ff+951f59fc6b40 (.tuning/coord/S369/mate_pvs/chesso-candidate-rebased), replayed to ply 229 at the PGN's node counts:
+  the warning's ply 229, go nodes 565781:
+    depth 10 nodes    26552 mate  10 pv 13 plies: short: 13 of 19 plies, legal
+    last: info score cp 2269 time 78 depth 19 nodes 565781 nps 7215858 hashfull 120 pv f6g5 e8f8 g5f5 f8e8 f5e6 e8d8 a7h7 d8c8 e6d6 c8b8 d6c6 b8a8 c6b6 a8b8 h7h8
+    bestmove f6g5 ponder e8f8
+  incomplete mate lines at the earlier turns: 0
+game 16915, cand-97d86ff+951f59fc6b40 (.tuning/coord/S369/mate_pvs/chesso-candidate-rebased), replayed to ply 70 at the PGN's node counts:
+  the warning's ply 70, go nodes 1884710:
+    last: info score cp 1873 time 276 depth 12 nodes 1884710 nps 6821615 hashfull 761 pv f5f8 g8h7 d1g4 b7d5 g4f5 g7g6 f5g6 h7g6 f1f6 g6h5 f6h6 h5g4 h6g6 g4h3 f8f5
+    bestmove f5f8 ponder g8h7
+  incomplete mate lines at the earlier turns: 0
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S296_sprt_mate_pvs.py rates adocs/data/S369_sprt.log adocs/data/S124_partB_sprt.log adocs/data/S124_partA_sprt.log adocs/data/S296_sprt.log adocs/data/S136_sprt.log
+adocs/data/S369_sprt.log: 19698 games; cand 5 lines, 3 searches, 2.54 and 1.52 per 10000; ref 0 lines, 0 searches, 0.00 and 0.00 per 10000
+adocs/data/S124_partB_sprt.log: 11358 games; cand 3 lines, 3 searches, 2.64 and 2.64 per 10000; ref 43 lines, 12 searches, 37.86 and 10.57 per 10000
+adocs/data/S124_partA_sprt.log: 24760 games; cand 0 lines, 0 searches, 0.00 and 0.00 per 10000; ref 3 lines, 2 searches, 1.21 and 0.81 per 10000
+adocs/data/S296_sprt.log: 18514 games; cand 5 lines, 3 searches, 2.70 and 1.62 per 10000; ref 2 lines, 1 searches, 1.08 and 0.54 per 10000
+adocs/data/S136_sprt.log: 21017 games; cand 3 lines, 2 searches, 1.43 and 0.95 per 10000; ref 2 lines, 1 searches, 0.95 and 0.48 per 10000
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S121_sprt_mate_pvs.py games adocs/data/S369_sprt.log adocs/data/S124_partB_sprt.log adocs/data/S124_partA_sprt.log adocs/data/S296_sprt.log adocs/data/S136_sprt.log
+adocs/data/S369_sprt.log: 19698 games; cand 3 games with a warning, ref 0
+adocs/data/S124_partB_sprt.log: 11358 games; cand 2 games with a warning, ref 8
+adocs/data/S124_partA_sprt.log: 24760 games; cand 0 games with a warning, ref 2
+adocs/data/S296_sprt.log: 18514 games; cand 3 games with a warning, ref 1
+adocs/data/S136_sprt.log: 21017 games; cand 2 games with a warning, ref 1
+(exit 0)
+
+$ ~/.venv/chess/bin/python -I adocs/data/S121_sprt_mate_pvs.py quarters .tuning/sprt_s369_20261201_232531/games.pgn
+quarter 1: games 1 to 4924 of 19698 (4924), Elo +1.2 +/- 7.0
+quarter 2: games 4925 to 9849 of 19698 (4925), Elo +0.3 +/- 7.0
+quarter 3: games 9850 to 14773 of 19698 (4924), Elo -1.1 +/- 6.9
+quarter 4: games 14774 to 19698 of 19698 (4925), Elo +2.8 +/- 7.0
+run Elo +0.79 over 19698 games; chi-square 0.65 on 3 df, p 0.88
+(exit 0)
+

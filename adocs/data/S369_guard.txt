@@ -1,0 +1,55 @@
+# S369: the positions tests/test_conversion.cpp plays, by adocs/data/S369_conversion_guard.py, 2026-12-01, worktree
+# chesso-s369 at 97d86ff. Engines: 97d86ff's build/src/chesso (mop-up at zero, bench 4707943) saved as
+# .tuning/s369/bin/chesso_head, sha256 432793655e3ccd44...; the S369 tree's (mop-up at P1's weights, bench 4586026) as
+# .tuning/s369/bin/chesso_cand, sha256 ed450da65513447a.... Every position is a P1 start, and every verdict on one is
+# the Syzygy tables' read through python-chess (CHESS rule).
+#
+# THE PROTOCOL IS NOT P1'S. One engine process plays both sides (datagen's shape), where P1 gave each side its own
+# process; so the counts below are this protocol's and sit beside P1's, not on them: KRvK 156 of 200 here against P1's
+# 157, KBBvK 100 of 126 against 102.
+
+== scan: S369_conversion_guard.py scan --head .tuning/s369/bin/chesso_head --candidate .tuning/s369/bin/chesso_cand --out adocs/data/S369_guard_scan.tsv --workers 10
+scan: 326 starts, two engines, 81 s, records adocs/data/S369_guard_scan.tsv
+S369-GUARD-SCAN-DONE
+
+== pick: S369_conversion_guard.py pick adocs/data/S369_guard_scan.tsv
+scan adocs/data/S369_guard_scan.tsv sha256 d1c7b566d171e06511b11aa97315931b21312e6a8dd81550978cb0fd606aa053
+# S369 guard scan: nodes 100000, head /home/max/ws/chesso/.tuning/s369/bin/chesso_head sha256 432793655e3ccd4423180fdd9e2c4a80f0a46cb270b9147b1eb3d2b28ec46c15, candidate /home/max/ws/chesso/.tuning/s369/bin/chesso_cand sha256 ed450da65513447a7ce03b42f6a5861e0f3aa28bccdf3ed6db9aff8981527fe2, starts adocs/data/S124_p1_head_fresh.tsv sha256 3ea0ebc2aa7efa25ace658d60a11313a360453c00066851c8a4fbf0475d59fb9 and adocs/data/S124_p1_head_kbb.tsv sha256 0c84c2699ec78c5377468a36902406f731606685e234cb91547b65f03bebc8d5, 326 starts, 81 s
+KRvK   starts 200; converted: head 156, candidate 200; head alone 0; qualify (head draws, the candidate mates) 44
+  pick KRvK:136496  5K2/8/4r3/8/3k4/8/8/8 w - - 0 91
+  tables: WDL -2 and DTZ -16 for the side to move; for the side with men WDL 2
+  head      converted 0, 100 plies, ends fifty: f8f7 e6e2 f7f6 d4c3 f6f5 c3d2 f5g5 e2g2 g5f5 g2f2 f5g6 f2g2 g6f6 g2g1 f6e6 g1b1 e6d7 b1c1 d7d6 c1c3 d6d7 c3c5 d7d6 c5a5 d6c7 a5a6 c7b8 a6b6 b8c7 b6a6 c7b7 a6g6 b7c7 g6g4 c7b6 g4g2 b6c6 g2g1 c6b7 g1g5 b7b6 g5g4 b6c6 g4c4 c6b7 c4c5 b7a6 c5c7 a6b5 c7a7 b5c6 a7e7 c6b6 e7f7 b6c6 f7f2 c6c7 f2f8 c7d7 f8f1 d7c7 f1f6 c7d7 f6f1 d7c6 f1f6 c6c7 f6e6 c7b7 e6f6 b7c7 f6f1 c7c6 f1c1 c6b5 d2c3 b5c5 c1c2 c5c6 c3b4 c6d7 b4c5 d7e6 c2e2 e6f5 c5b4 f5f4 b4b5 f4f3 e2c2 f3f4 c2c4 f4f3 c4a4 f3e3 a4a8 e3f4 b5b4 f4e4 a8b8
+  candidate converted 1, 14 plies, ends mate: f8g7 d4e5 g7f7 e5f5 f7g7 e6e7 g7f8 f5f6 f8g8 e7a7 g8h8 f6g6 h8g8 a7a8
+KBBvK  starts 126; converted: head 100, candidate 126; head alone 0; qualify (head draws, the candidate mates) 26
+  pick KBBvK:4267  8/8/5K2/8/2k5/3b4/8/2b5 b - - 0 59
+  tables: WDL 2 and DTZ 20 for the side to move; for the side with men WDL 2
+  head      converted 0, 100 plies, ends fifty: c1b2 f6e7 c4c3 e7d7 c3d2 d7c6 b2a1 c6d7 d3b5 d7d6 b5d3 d6d7 d3e2 d7c6 a1b2 c6d6 b2h8 d6d7 h8b2 d7c6 b2e5 c6d7 e5f6 d7c7 e2f1 c7d6 f6h4 d6d5 h4g5 d5d6 d2e1 d6d7 g5f6 d7d6 f6c3 d6c7 c3e5 c7d7 e5f6 d7c6 e1f2 c6c7 f6b2 c7d7 f2g2 d7c6 b2e5 c6b7 e5f4 b7b6 g2f2 b6c6 f1a6 c6d7 a6d3 d7e7 d3f5 e7f7 f5d7 f7g7 f2e1 g7f7 d7h3 f7e7 e1d2 e7f6 f4c7 f6e7 d2e3 e7e8 e3d2 e8f7 c7d8 f7e8 d8f6 e8f7 f6d8 f7e8 d8g5 e8f7 d2e1 f7g6 g5d8 g6g7 e1e2 g7g6 e2f2 g6f7 h3f1 f7e6 f2e1 e6f5 e1d1 f5e6 d8g5 e6f5 g5c1 f5e6 c1h6 e6d7
+  candidate converted 1, 21 plies, ends mate: c4d5 f6e7 c1g5 e7d7 d3b5 d7c7 d5c5 c7b7 g5e7 b7c7 b5c6 c7b8 c5b6 b8c8 c6b5 c8b8 b5a6 b8a8 a6b7 a8b8 e7d6
+S369-GUARD-PICK-DONE
+
+== verify: S369_conversion_guard.py verify --head .tuning/s369/bin/chesso_head --candidate .tuning/s369/bin/chesso_cand adocs/data/S369_guard_scan.tsv
+head      KRvK   KRvK:136496: converted 0, 100 plies, ends fifty; the scan's move list equal
+head      KBBvK  KBBvK:4267: converted 0, 100 plies, ends fifty; the scan's move list equal
+candidate KRvK   KRvK:136496: converted 1, 14 plies, ends mate; the scan's move list equal
+candidate KBBvK  KBBvK:4267: converted 1, 21 plies, ends mate; the scan's move list equal
+margin, a reading deciding nothing: each pick at the budgets beside 100000, a fresh process a game
+  KRvK   head      80000: mate 58; 90000: mate 88; 110000: mate 46; 120000: fifty 100
+  KRvK   candidate 80000: mate 14; 90000: mate 14; 110000: mate 16; 120000: mate 16
+  KBBvK  head      80000: mate 71; 90000: mate 41; 110000: fifty 100; 120000: fifty 100
+  KBBvK  candidate 80000: mate 17; 90000: mate 25; 110000: mate 21; 120000: mate 19
+S369-GUARD-VERIFY-DONE
+
+== the test binary at 97d86ff's src/ (the guard added, mop-up at zero): build/tests/test_conversion, red, 3.6 s in Release
+TEST CASE:  the engine mates a bare king with a rook inside the fifty-move rule
+/home/max/ws/chesso-s369/tests/test_conversion.cpp:201: ERROR: CHECK( game.mate ) is NOT correct!
+/home/max/ws/chesso-s369/tests/test_conversion.cpp:202: ERROR: CHECK( game.result == win ) is NOT correct!
+TEST CASE:  the engine mates a bare king with two bishops inside the fifty-move rule
+/home/max/ws/chesso-s369/tests/test_conversion.cpp:201: ERROR: CHECK( game.mate ) is NOT correct!
+/home/max/ws/chesso-s369/tests/test_conversion.cpp:202: ERROR: CHECK( game.result == win ) is NOT correct!
+[doctest] test cases:   2 |   0 passed | 2 failed | 0 skipped
+[doctest] assertions: 622 | 618 passed | 4 failed |
+[doctest] Status: FAILURE!
+   its two move lists, read from the INFO lines, equal the scan's head move lists, start by start: True and True
+
+== the test binary on the S369 tree: green, 0.48 s in Release
+== MU01_mopup_weights_zero applied to an export of the S369 tree (.tuning/s369/mu01): chesso benches 4707943, test_conversion red, 4 failed of 622, 6.4 s

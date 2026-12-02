@@ -1,0 +1,67 @@
+# S369's DEC-363 bins over its one fastchess.sh run, the abort rule (4)'s reading, read before the verdict was written.
+# The command, its path relative to the main tree, then its output verbatim. Node rates and counts only.
+
+## S369: cand 97d86ff+951f59fc6b40 against ref 97d86ff, 8+0.08, Hash 16, noob_3moves.epd, {-5, 0} nElo, read 2026-12-02
+$ python3 -I adocs/data/S267_bins.py .tuning/sprt_s369_20261201_232531/games.pgn
+19698 games; the run: cand 1922.6 knps, ref 1932.2 knps, cand/ref -0.50 %
+  2026-12-01 23:20  156 games  cand  1922 knps (-0.04 %)  ref  1928 knps (-0.20 %)  cand/ref -0.34 %
+  2026-12-01 23:30  355 games  cand  1914 knps (-0.45 %)  ref  1918 knps (-0.75 %)  cand/ref -0.19 %
+  2026-12-01 23:40  355 games  cand  1916 knps (-0.34 %)  ref  1925 knps (-0.37 %)  cand/ref -0.47 %
+  2026-12-01 23:50  347 games  cand  1919 knps (-0.20 %)  ref  1928 knps (-0.20 %)  cand/ref -0.49 %
+  2026-12-02 00:00  356 games  cand  1922 knps (-0.01 %)  ref  1938 knps (+0.28 %)  cand/ref -0.78 %
+  2026-12-02 00:10  354 games  cand  1918 knps (-0.26 %)  ref  1924 knps (-0.40 %)  cand/ref -0.36 %
+  2026-12-02 00:20  351 games  cand  1918 knps (-0.26 %)  ref  1934 knps (+0.08 %)  cand/ref -0.83 %
+  2026-12-02 00:30  353 games  cand  1925 knps (+0.12 %)  ref  1932 knps (-0.02 %)  cand/ref -0.36 %
+  2026-12-02 00:40  360 games  cand  1908 knps (-0.75 %)  ref  1921 knps (-0.57 %)  cand/ref -0.68 %
+  2026-12-02 00:50  359 games  cand  1925 knps (+0.11 %)  ref  1940 knps (+0.39 %)  cand/ref -0.77 %
+  2026-12-02 01:00  356 games  cand  1918 knps (-0.25 %)  ref  1924 knps (-0.44 %)  cand/ref -0.31 %
+  2026-12-02 01:10  359 games  cand  1917 knps (-0.31 %)  ref  1928 knps (-0.20 %)  cand/ref -0.61 %
+  2026-12-02 01:20  356 games  cand  1925 knps (+0.13 %)  ref  1933 knps (+0.04 %)  cand/ref -0.41 %
+  2026-12-02 01:30  351 games  cand  1924 knps (+0.06 %)  ref  1930 knps (-0.10 %)  cand/ref -0.34 %
+  2026-12-02 01:40  353 games  cand  1926 knps (+0.15 %)  ref  1941 knps (+0.48 %)  cand/ref -0.82 %
+  2026-12-02 01:50  364 games  cand  1915 knps (-0.41 %)  ref  1921 knps (-0.57 %)  cand/ref -0.33 %
+  2026-12-02 02:00  350 games  cand  1917 knps (-0.30 %)  ref  1921 knps (-0.60 %)  cand/ref -0.19 %
+  2026-12-02 02:10  354 games  cand  1911 knps (-0.60 %)  ref  1922 knps (-0.52 %)  cand/ref -0.58 %
+  2026-12-02 02:20  350 games  cand  1943 knps (+1.05 %)  ref  1949 knps (+0.87 %)  cand/ref -0.32 %
+  2026-12-02 02:30  355 games  cand  1922 knps (-0.02 %)  ref  1933 knps (+0.04 %)  cand/ref -0.56 %
+  2026-12-02 02:40  339 games  cand  1939 knps (+0.84 %)  ref  1948 knps (+0.81 %)  cand/ref -0.46 %
+  2026-12-02 02:50  364 games  cand  1910 knps (-0.63 %)  ref  1921 knps (-0.59 %)  cand/ref -0.53 %
+  2026-12-02 03:00  359 games  cand  1919 knps (-0.20 %)  ref  1925 knps (-0.38 %)  cand/ref -0.32 %
+  2026-12-02 03:10  347 games  cand  1930 knps (+0.40 %)  ref  1937 knps (+0.23 %)  cand/ref -0.33 %
+  2026-12-02 03:20  349 games  cand  1935 knps (+0.66 %)  ref  1942 knps (+0.49 %)  cand/ref -0.33 %
+  2026-12-02 03:30  357 games  cand  1916 knps (-0.32 %)  ref  1927 knps (-0.27 %)  cand/ref -0.54 %
+  2026-12-02 03:40  360 games  cand  1912 knps (-0.57 %)  ref  1925 knps (-0.36 %)  cand/ref -0.70 %
+  2026-12-02 03:50  368 games  cand  1916 knps (-0.36 %)  ref  1924 knps (-0.42 %)  cand/ref -0.43 %
+  2026-12-02 04:00  350 games  cand  1934 knps (+0.59 %)  ref  1940 knps (+0.42 %)  cand/ref -0.33 %
+  2026-12-02 04:10  352 games  cand  1930 knps (+0.41 %)  ref  1939 knps (+0.36 %)  cand/ref -0.45 %
+  2026-12-02 04:20  344 games  cand  1923 knps (+0.03 %)  ref  1933 knps (+0.06 %)  cand/ref -0.53 %
+  2026-12-02 04:30  343 games  cand  1933 knps (+0.54 %)  ref  1943 knps (+0.56 %)  cand/ref -0.51 %
+  2026-12-02 04:40  358 games  cand  1926 knps (+0.17 %)  ref  1934 knps (+0.12 %)  cand/ref -0.44 %
+  2026-12-02 04:50  351 games  cand  1929 knps (+0.32 %)  ref  1942 knps (+0.50 %)  cand/ref -0.68 %
+  2026-12-02 05:00  352 games  cand  1930 knps (+0.36 %)  ref  1939 knps (+0.34 %)  cand/ref -0.47 %
+  2026-12-02 05:10  358 games  cand  1922 knps (-0.02 %)  ref  1931 knps (-0.07 %)  cand/ref -0.44 %
+  2026-12-02 05:20  366 games  cand  1916 knps (-0.34 %)  ref  1927 knps (-0.27 %)  cand/ref -0.57 %
+  2026-12-02 05:30  361 games  cand  1912 knps (-0.58 %)  ref  1924 knps (-0.44 %)  cand/ref -0.63 %
+  2026-12-02 05:40  354 games  cand  1918 knps (-0.26 %)  ref  1923 knps (-0.48 %)  cand/ref -0.28 %
+  2026-12-02 05:50  346 games  cand  1925 knps (+0.10 %)  ref  1936 knps (+0.19 %)  cand/ref -0.58 %
+  2026-12-02 06:00  355 games  cand  1924 knps (+0.07 %)  ref  1926 knps (-0.30 %)  cand/ref -0.13 %
+  2026-12-02 06:10  345 games  cand  1922 knps (-0.06 %)  ref  1936 knps (+0.19 %)  cand/ref -0.74 %
+  2026-12-02 06:20  361 games  cand  1908 knps (-0.78 %)  ref  1919 knps (-0.67 %)  cand/ref -0.61 %
+  2026-12-02 06:30  356 games  cand  1909 knps (-0.72 %)  ref  1922 knps (-0.52 %)  cand/ref -0.70 %
+  2026-12-02 06:40  353 games  cand  1931 knps (+0.45 %)  ref  1939 knps (+0.37 %)  cand/ref -0.42 %
+  2026-12-02 06:50  357 games  cand  1922 knps (-0.04 %)  ref  1931 knps (-0.06 %)  cand/ref -0.47 %
+  2026-12-02 07:00  355 games  cand  1926 knps (+0.16 %)  ref  1936 knps (+0.18 %)  cand/ref -0.52 %
+  2026-12-02 07:10  347 games  cand  1937 knps (+0.77 %)  ref  1946 knps (+0.70 %)  cand/ref -0.43 %
+  2026-12-02 07:20  356 games  cand  1914 knps (-0.44 %)  ref  1927 knps (-0.27 %)  cand/ref -0.66 %
+  2026-12-02 07:30  352 games  cand  1935 knps (+0.65 %)  ref  1941 knps (+0.46 %)  cand/ref -0.30 %
+  2026-12-02 07:40  352 games  cand  1932 knps (+0.46 %)  ref  1943 knps (+0.55 %)  cand/ref -0.59 %
+  2026-12-02 07:50  355 games  cand  1928 knps (+0.29 %)  ref  1944 knps (+0.59 %)  cand/ref -0.80 %
+  2026-12-02 08:00  352 games  cand  1925 knps (+0.12 %)  ref  1933 knps (+0.03 %)  cand/ref -0.40 %
+  2026-12-02 08:10  348 games  cand  1930 knps (+0.37 %)  ref  1943 knps (+0.54 %)  cand/ref -0.67 %
+  2026-12-02 08:20  349 games  cand  1930 knps (+0.40 %)  ref  1939 knps (+0.33 %)  cand/ref -0.43 %
+  2026-12-02 08:30  360 games  cand  1927 knps (+0.24 %)  ref  1939 knps (+0.34 %)  cand/ref -0.60 %
+  2026-12-02 08:40   73 games  cand  1871 knps (-2.70 %)  ref  1874 knps (-3.03 %)  cand/ref -0.16 %  LOW
+57 bins; cand/ref sd 0.17 % about the run's -0.50 %
+bins LOW: 2026-12-02T08:4
+bins RATIO: none
+S267-BINS: STANDS -- LOW bins recorded: 2026-12-02T08:4

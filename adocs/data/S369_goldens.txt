@@ -1,0 +1,332 @@
+# S369: every golden S124's mop-up moves when it ships, each by its script (DEC-142), and the ones read unmoved. 2026-12-01,
+# worktree chesso-s369 at 97d86ff plus the staged change: P1's mop-up weights in src/evaluation.cpp (mopup_mg {96, 149,
+# 0}, mopup_eg {15, 13, 6}, adocs/data/S124_p1_final.txt's lines, the values of adocs/data/S124_partA_candidate.diff),
+# every endgame_scale cell at F. Bench 4707943 -> 4586026, both builds. Engines and outputs under .tuning/s369/ in the
+# main checkout. No fit, match or SPRT.
+#
+# MOVED: the anchors (rook 585 -> 820, cheap 578 -> 813, queen 1023 -> 1358, Kh7 -573 -> -706, the quiet evasion
+# -521 -> -710, the lazy bound 303 -> 538); S124's coverage block (its corner pair ineligible, re-picked from the
+# corpus); the aborted-line cell (line 244 at 150000 -> line 101 at 40000); ADAGRAD_HOLD_STEP 2 -> 1. Moved by design,
+# not goldens: the planted bounds of two quiescence cases, now written from the anchor; "removing a piece moves the
+# score", now with mop-up's share taken out. RE-PICKED BY A NEW SCRIPT on the coordinator's ruling: first-mate's second
+# row, 1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2 at 9 and 5 (adocs/data/S369_first_mate_mine.py, adocs/data/S369_first_mate.txt).
+# NEW: test_conversion's two starts (adocs/data/S369_guard.txt).
+# NOT RE-RUN HERE, the coordinator's (each over five minutes of the machine, or needing mutant builds): section 9.
+
+== 1. the change: src/ differs from 97d86ff in src/evaluation.cpp alone; outside comments, the two arrays
+-constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {0, 0, 0};
+-constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {0, 0, 0};
++constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {96, 149, 0};
++constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {15, 13, 6};
+compile, g++ 13.3 -fsyntax-only -Wall -Wextra -Werror, plain, CHESSO_TUNE, CHESSO_TRACE, both: exit 0 in all four
+the bounds through a diagnostic: stage_one_bound 27929, stage_one_with_mopup 30293 <= 32767 (room 2474); mopup_half 2364 mg, 288 eg
+
+== 2. S192_anchors.py, S124's model taken from part A's diff, at 97d86ff's weights first (git archive 97d86ff src, the script beside it)
+weights from src/eval_tables.hpp + src/evaluation.cpp
+stage two clamped at +/-275, LAZY_EVAL_MARGIN in src/search_params.hpp
+pawn on e2             evaluate 107 vs 107 OK             positional    50 tempo    0 mobility    0 safety   -27  E1   134 cell -
+knight on b1           evaluate 283 vs 283 OK             positional   -95 tempo    0 mobility    7 safety     0  E1   272 cell -
+bishop on c1           evaluate 353 vs 353 OK             positional   -32 tempo    0 mobility   33 safety     0  E1   316 cell -
+rook on d1             evaluate 585 vs 585 OK, cheap 578 vs 578 OK positional    59 tempo    0 mobility   32 safety   -25  E1   583 cell -
+queen on d1            evaluate 1023 vs 1023 OK           positional   -91 tempo    0 mobility   99 safety    32  E1   791 cell -
+bare kings cancel      evaluate 0 vs 0 OK                 positional     0 tempo    0 mobility    0 safety     0  E1     0 cell -
+black in check, Re8    evaluate 247 vs 247 OK             positional   -53 tempo    0 mobility   40 safety   -37  E1   -88 cell -
+black a rook down, Kh7 evaluate -573 vs -573 OK           positional    46 tempo    0 mobility   38 safety   -30  E1   578 cell -
+
+  after Ke1-d1           evaluate   552  -> root  -552
+  after Ke1-d2           evaluate   521  -> root  -521
+  after Ke1-f1           evaluate   585  -> root  -585
+  after Ke1-f2           evaluate   545  -> root  -545
+white in check, Re8    quiesce -521 vs -521 OK
+
+10 of 10 reproduced
+== then on the S369 tree, the anchors updated to what it printed
+weights from src/eval_tables.hpp + src/evaluation.cpp
+stage two clamped at +/-275, LAZY_EVAL_MARGIN in src/search_params.hpp
+pawn on e2             evaluate 107 vs 107 OK             positional    50 tempo    0 mobility    0 safety   -27  E1   134 cell -
+knight on b1           evaluate 283 vs 283 OK             positional   -95 tempo    0 mobility    7 safety     0  E1   272 cell -
+bishop on c1           evaluate 353 vs 353 OK             positional   -32 tempo    0 mobility   33 safety     0  E1   316 cell -
+rook on d1             evaluate 820 vs 820 OK, cheap 813 vs 813 OK positional   294 tempo    0 mobility   32 safety   -25  E1   719 cell -
+queen on d1            evaluate 1358 vs 1358 OK           positional   244 tempo    0 mobility   99 safety    32  E1   927 cell -
+bare kings cancel      evaluate 0 vs 0 OK                 positional     0 tempo    0 mobility    0 safety     0  E1     0 cell -
+black in check, Re8    evaluate 247 vs 247 OK             positional   -53 tempo    0 mobility   40 safety   -37  E1   -88 cell -
+black a rook down, Kh7 evaluate -706 vs -706 OK           positional   179 tempo    0 mobility   38 safety   -30  E1   666 cell -
+
+  after Ke1-d1           evaluate   739  -> root  -739
+  after Ke1-d2           evaluate   710  -> root  -710
+  after Ke1-f1           evaluate   842  -> root  -842
+  after Ke1-f2           evaluate   805  -> root  -805
+white in check, Re8    quiesce -710 vs -710 OK
+
+10 of 10 reproduced
+the lazy bound: QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN = 813 - 275 = 538
+
+== 3. coverage blocks, each program over S083's corpus (.tuning/s083/curve/s0/cand_6226944_s1.tsv), linked to the S369 tree's trace library
+-- S121_coverage_rows, first run
+landed block: 19 pairs, 0 not eligible
+reproduces the landed block: yes, pair for pair and in order (38 picked rows, 38 landed)
+-- S123_coverage_rows, first run
+landed block: 4 pairs, 0 not eligible
+reproduces the landed block: yes, pair for pair and in order (8 picked rows, 8 landed)
+-- S125_coverage_rows, first run
+landed block: 2 pairs, 0 not eligible
+reproduces the landed block: yes, pair for pair and in order (4 picked rows, 4 landed)
+-- S101_coverage_rows, first run
+landed block: 6 pairs, 0 not eligible
+reproduces the landed block: yes, pair for pair and in order (12 picked rows, 12 landed)
+-- S124_coverage_rows, first run
+INELIGIBLE landed pair 3: 8/8/8/2N1K3/2B5/4k3/8/8 b - - 6 55
+landed block: 9 pairs, 1 not eligible
+reproduces the landed block: NO (18 picked rows, 18 landed)
+-- S102_coverage_rows, first run
+landed block: 4 pairs, 0 not eligible
+reproduces the landed block: yes, pair for pair and in order (8 picked rows, 8 landed)
+-- S124's block as the program picks it on the S369 tree:
+18 rows the rule picks, for tests/test_eval_positions.hpp:
+    // S124 coverage, closes mopup_mg[0] mopup_eg[0] mopup_mg[1] mopup_eg[1]
+    "4k3/r7/8/8/8/8/4K3/8 w - - 0 2",
+    "8/4k3/8/8/8/8/R7/4K3 b - - 0 2",
+    // S124 coverage, closes endgame_scale[1]
+    "1r2k3/N7/8/8/8/8/4K3/8 w - - 1 2",
+    "8/4k3/8/8/8/8/n7/1R2K3 b - - 1 2",
+    // S124 coverage, closes mopup_mg[2] mopup_eg[2]
+    "K7/8/8/1N2k3/8/7B/8/8 w - - 1 65",
+    "8/8/7b/8/1n2K3/8/8/k7 b - - 1 65",
+    // S124 coverage, closes endgame_scale[5]
+    "8/2p5/8/2P3K1/3P4/7r/8/5k2 w - - 0 70",
+    "5K2/8/7R/3p4/2p3k1/8/2P5/8 b - - 0 70",
+    // S124 coverage, closes endgame_scale[11]
+    "6k1/5p1p/pB4pP/4Pp2/PP6/8/2b2KP1/8 w - - 0 34",
+    "8/2B2kp1/8/pp6/4pP2/Pb4Pp/5P1P/6K1 b - - 0 34",
+    // S124 coverage, closes endgame_scale[4]
+    "8/2k5/5K2/4N3/8/2p5/2P5/8 b - - 0 68",
+    "8/2p5/2P5/8/4n3/5k2/2K5/8 w - - 0 68",
+    // S124 coverage, closes endgame_scale[9]
+    "5b2/8/2P5/3BK2k/8/8/8/8 b - - 0 49",
+    "8/8/8/8/3bk2K/2p5/8/5B2 w - - 0 49",
+    // S124 coverage, closes endgame_scale[12]
+    "8/4R1pk/8/4P3/5Bbp/P1K5/4r3/8 b - - 0 64",
+    "8/4R3/p1k5/5bBP/4p3/8/4r1PK/8 w - - 0 64",
+    // S124 coverage, closes endgame_scale[10]
+    "8/5pk1/B3p3/3pb1p1/1P6/6P1/5P2/6K1 w - - 0 50",
+    "6k1/5p2/6p1/1p6/3PB1P1/b3P3/5PK1/8 b - - 0 50",
+-- after the corner pair replaced (tests/test_eval_positions.hpp), S124's and S102's (whose base holds S124's rows) again
+-- S124_coverage_rows
+landed block: 9 pairs, 0 not eligible
+reproduces the landed block: yes, pair for pair and in order (18 picked rows, 18 landed)
+-- S102_coverage_rows
+landed block: 4 pairs, 0 not eligible
+reproduces the landed block: yes, pair for pair and in order (8 picked rows, 8 landed)
+
+== 4. the fixture's goldens on the re-picked fixture
+-- S101_gradient_rows (DEC-316's pair)
+candidate 5  |g| 9.488e-05  PICK  1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+reproduces the landed pair: yes
+-- S124_factor_gradient_rows (DEC-356's pair)
+reproduces the landed pair (tests/test_endgame_positions.hpp's factor_gradient_rows): yes
+-- S083_tuner_preconditions both (CLAMP_PUSH and the gauge walk)
+clamp: 132 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0)
+clamp: the rule picks +50, every row 49.64 from the kink; the case carries +50
+walk: 136 gauge-fixture rows, 300 epochs, K 1.0
+    smallest plain walk 0.5773 (material/table rook); runs apart 6.82e-13; plain travelled 1642.4
+    smallest plain walk 0.0297 (material/table rook); runs apart 8.53e-13; plain travelled 1370.6
+walk: every plain shift clears the case's floor 0.01
+-- S310_adagrad_step (ADAGRAD_HOLD_STEP), the case carrying 2: exit 2
+
+onset 5; half 2.5; the rule picks 1, the case carries 2
+at 1 on the case's fixture: apart 6.25e-13 at epoch 300, worst 2.27e-12 through 1200; every read of the family at most 1.85e-10, 3.7 decades under the bound; smallest plain walk 0.4626, 46 times its floor; travelled 1329.3; holds at most 9.21e-15
+-- S310_adagrad_step again, the case carrying 1: exit 0
+onset 5; half 2.5; the rule picks 1, the case carries 1
+at 1 on the case's fixture: apart 6.25e-13 at epoch 300, worst 2.27e-12 through 1200; every read of the family at most 1.85e-10, 3.7 decades under the bound; smallest plain walk 0.4626, 46 times its floor; travelled 1329.3; holds at most 9.21e-15
+S310-RC 0
+-- test_tuner_gradient on the re-picked fixture, ADAGRAD_HOLD_STEP 1: 24 of 24 cases green; its readings
+   gradient case: worst relative error 8.80624e-08 at parameter 992; endgame factor 8.30801e-07 at 435 of 494 over
+   5721 rows; clamp case 1.14734e-07 at 641; adam hold apart 6.82e-13; level hold smallest plain walk 0.255912
+
+== 5. the aborted-line cell: S294_fallback_cell.py sweep (both builds over adocs/data/S145_mined_set.tsv, --jobs 5 each) and pick
+   MW02_aborted_line_no_fallback applied by mutation_check's own apply_mutant to an export of the S369 tree (.tuning/s369/mw02, git archive 97d86ff plus this src/evaluation.cpp), bench 4586026
+separates    1 budgets  20000..20000  2r2k2/6RR/4P1p1/p4p2/3K1P2/P5r1/8/8 w - - 3 48
+separates    4 budgets  30000..60000  4r1k1/R2b3p/1B1p2p1/P2PpP2/7Q/3q1PP1/6PK/8 w - - 2 36
+2 of 318 positions separate
+pick  4r1k1/R2b3p/1B1p2p1/P2PpP2/7Q/3q1PP1/6PK/8 w - - 2 36  go nodes 40000  (run 30000..60000, 4 budgets, margin 10000 nodes below and 20000 above)
+-- the oracle, Stockfish through python-chess (SimpleEngine.analyse, Limit(nodes=5000000), Threads 1, Hash 64) on the cell
+   PovScore(Mate(+4), WHITE), depth 138, 5000062 nodes, pv a7d7 h7h5 h4f6 e8e7 f6e7 d3f5 e7g7
+
+== 6. first-mate: its second row had no mate inside ten iterations with mop-up live, and S188's first-mate picks no
+== position; on the coordinator's ruling adocs/data/S369_first_mate_mine.py is the golden's script for both rows and its
+== rule picks 1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2, first mate at 9, mate 5 (Stockfish #+5 at 5000000 nodes, #+7 at
+== depth 20; the engine's line checkmate); the first row reproduces, 9 and 5; the case green with precondition 3
+== holding. Every run in adocs/data/S369_first_mate.txt.
+
+== 7. read unmoved, each by its script on the S369 tree
+-- S192_node_budget.py build/tests/test_search
+shipping      budget 65024, floor 3251
+the count is  3.56x the shipping floor and 0.18 of the shipping budget
+derived from  c = 16256  (the shipping budget over 4; the floor agrees)
+the count is  0.71 of c
+middle half   [7270, 32512]: the count is inside it
+              [c / sqrt 5, c x sqrt 4], half of the factor from c to either end
+-- S083s_rfp_ply2.py build/src/chesso
+iterations 8, nodes 3820
+first_exact 6
+mate -2 at the last iteration: yes
+-- S121_alpha_window (ALPHA -2108)
+run -2182 .. -2001 (182 alphas)  <- holds the golden
+margin: 74 below, 107 above
+run -1857 .. -1819 (39 alphas)
+shape with a value other than alpha (the rule not firing): 0
+S121-ALPHA-DONE: the golden is inside a run
+-- S122_killer_slots 6 12 (the fence's depth 9: the lowest from 8 that duplicates a second killer)
+depth  7 best 1 killers_0 4 killers_1 3 duplicated 1
+depth  8 best 1 killers_0 5 killers_1 4 duplicated 0
+depth  9 best 1 killers_0 7 killers_1 6 duplicated 4
+depth 10 best 1 killers_0 9 killers_1 8 duplicated 5
+depth 11 best 1 killers_0 11 killers_1 9 duplicated 4
+depth 12 best 1 killers_0 13 killers_1 12 duplicated 8
+-- S188_repair_goldens.py s207 (DRIVE_DEPTH 4)
+# lib: build/src/libchesso_engine.a
+# separating depth: 4  (the case drives 4, 5 and 4)
+
+== 8. test_conversion's starts: adocs/data/S369_guard.txt
+
+== 9. NOT RE-RUN HERE: part A read each unmoved on 7214ce5 plus the same weights (adocs/data/S124_partA_goldens.txt),
+== an engine whose src/ differs from this one by S102's terms at zero and S340's attribute, bench equal at both ends
+== (4707943 and 4586026); that is a reading of another tree, not this one's re-derivation. Commands, the coordinator's:
+   EXACT_FLOOR 157, MATE_IN_THREE_FLOOR 11: adocs/data/S136_overlay_run.py S156_mined_floor_sweep.py src/evaluation.cpp -- --ref HEAD --floor 157 --jobs 12;
+       S136_overlay_run.py S154_floor_margin_sweep.py src/evaluation.cpp -- floor --jobs 12, and -- red --jobs 12
+   short_line_ceiling and the S170 budgets: adocs/data/S203_case_sweep.sh on the S369 tree's frozen chesso, then
+       --ceilings over the thirteen grids tests/test_mate_carry.cpp names plus the new one; adocs/data/S170_pick_budgets.sh
+   capture_mates and the extra ply's row: adocs/data/S230_mine_r01_row.py depths, shipped and the six S091 mutants
+   mate_probcut_hides: adocs/data/S277_mine_mate_row.py's six stages, guard mode, B04 on an export
+   LATE_CAPTURE_*: adocs/data/S261_mine_late_capture.py sweep and pick
+   truncation_positions and cell_truncation_positions: truncation_scan --min 2.8 and adocs/data/S083_truncation_pick.py;
+       the plants script's forced build
+   LazyEvalMargin 275: tools/margin_census at K_0
+   the five census floors: adocs/data/S190_walk_census.py
+
+== 10. SECTION 9, RUN AT THE LANDING (2026-12-02, on the tree rebased onto 86526f3, src/ byte-equal to what played; every
+== command and its output in adocs/data/S369_section9.txt). EVERY GOLDEN HOLDS, NONE MOVES, NO FINDING:
+   EXACT_FLOOR 157: shipping 167, weakened 155, the gate at RfpMinPly 1 red. MATE_IN_THREE_FLOOR 11: m3 12/24 shipping,
+   11/24 weakened (S083's shape). short_line_ceiling 2, 13, 4, 1, 3, 3 over the thirteen grids and with S369's added
+   (adocs/data/S369_sweep_s170.txt, 108 cells, identical cell for cell to S124_partA_sweep_s170.txt; alone 1, 3, 0, 0, 3,
+   0); S170_pick_budgets.sh's TSV byte-identical to S170_cases.tsv (rc 1: D has no stride-1 mate cell, as on S122's grid).
+   capture_mates rows at 8, 8, 10, 12, labels C02 C05 C07 / none / R02 / R02; mate_the_extra_ply_hides mate 4 at 7..12;
+   mate_probcut_hides the landed row at depth 10, mate in 6 (4 of 269 separate, the guard witness at d7..d10);
+   LATE_CAPTURE_POS, SKIP_DEPTH 3, REDUCE_DEPTH 7 exactly; truncation_positions the landed four (105 past 2.8, worst
+   2.875); cell_truncation_positions the landed row (2.906576, the plants patch regenerated by context: its src/
+   context carries mop-up at zero and the tuner.cpp hunk's code moved to tuner_optimiser.hpp, every +/- line the
+   landed patch's, the tuner hunk left out as the forced scan reads neither plant 13 nor 14); LazyEvalMargin 275
+   picked at K 1.2171 and 1.3270 (0.153 % of rows clamped); the five census floors 1000000, 7000, 90, 100000, 100000
+   against 2132167, 15023, 181, 221928, 206212. Each equals part A's recorded output but for timings and one doctest
+   line number (S154 red's throwaway tree carries HEAD's test_engine.cpp: 5966 here, 5949 there).
+
+== 11. TEST_MATE_PV'S OLD KRvK CELL, READ ON BOTH ENGINES (the step file's finding; 2026-12-02, the landing tree rebased onto 86526f3).
+== Line 244 of adocs/data/S145_mined_set.tsv (game 4411), 2k5/5K2/3R4/8/8/8/8/8 w - - 3 104, cold, Hash 16, one fresh process per
+== budget. 97d86ff's side: ../chesso-s369/.ref-builds/97d86ff/build/src/chesso, the reference fastchess.sh built from 97d86ff for
+== S369's SPRT (worktree at 97d86ff, clean; sha256 432793655e3ccd44...; written 2026-12-01 23:25:38; bench 4707943). The tree's
+== side: build/src/chesso of the landing tree (sha256 b481cd4581059a23...; bench 4586026). Run from ../chesso-s369 with the
+== driver below (a scratch file, cell_read.py, reproduced here whole). The first readings, the same day before the rebase's
+== gates, swept the tree also at 400000 to 4000000 nodes: mate 7 at every one, first at depth 15 and 286901 nodes.
+-- cell_read.py
+   # S369: test_mate_pv's old aborted-line cell, line 244 of adocs/data/S145_mined_set.tsv (game 4411), cold, Hash 16,
+   # one fresh process per budget: uci, setoption Hash 16, ucinewgame, isready, position fen, go nodes N, read to bestmove.
+   # Prints every info line that carries a score (depth, score, nodes, pv length) and the bestmove. No chess judgement.
+   import subprocess, sys
+   FEN = "2k5/5K2/3R4/8/8/8/8/8 w - - 3 104"
+   def search(binary, nodes):
+       p = subprocess.Popen([binary], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+       def send(s):
+           p.stdin.write(s + "\n"); p.stdin.flush()
+       def until(prefix):
+           for line in p.stdout:
+               if line.startswith(prefix):
+                   return line.strip()
+       send("uci"); until("uciok")
+       send("setoption name Hash value 16"); send("ucinewgame"); send("isready"); until("readyok")
+       send("position fen " + FEN); send("go nodes %d" % nodes)
+       rows = []
+       for line in p.stdout:
+           t = line.split()
+           if t and t[0] == "info" and "score" in t:
+               i = t.index("score"); pv = t[t.index("pv") + 1:] if "pv" in t else []
+               rows.append("depth %s %s %s nodes %s pv %d plies" % (t[t.index("depth") + 1], t[i + 1], t[i + 2],
+                                                                   t[t.index("nodes") + 1], len(pv)))
+           elif t and t[0] == "bestmove":
+               rows.append(line.strip()); break
+       send("quit"); p.wait()
+       return rows
+   binary = sys.argv[1]
+   for nodes in [int(x) for x in sys.argv[2].split(",")]:
+       print("go nodes %d" % nodes)
+       for r in search(binary, nodes):
+           print("  " + r)
+   $ python3 -I cell_read.py .ref-builds/97d86ff/build/src/chesso 150000
+   go nodes 150000
+     depth 1 cp 700 nodes 53 pv 1 plies
+     depth 2 cp 667 nodes 155 pv 2 plies
+     depth 3 cp 689 nodes 762 pv 3 plies
+     depth 4 cp 678 nodes 1744 pv 4 plies
+     depth 5 cp 733 nodes 3297 pv 5 plies
+     depth 6 cp 701 nodes 5792 pv 6 plies
+     depth 7 cp 739 nodes 6683 pv 7 plies
+     depth 8 cp 739 nodes 8378 pv 9 plies
+     depth 9 cp 755 nodes 11665 pv 11 plies
+     depth 10 cp 786 nodes 18187 pv 13 plies
+     depth 11 cp 786 nodes 26259 pv 14 plies
+     depth 12 mate 9 nodes 107648 pv 17 plies
+     depth 12 mate 9 nodes 150000 pv 17 plies
+     bestmove f7e7 ponder c8c7
+   (exit 0)
+   $ python3 -I cell_read.py build/src/chesso 150000,200000,300000
+   go nodes 150000
+     depth 1 cp 1030 nodes 55 pv 1 plies
+     depth 2 cp 980 nodes 202 pv 2 plies
+     depth 3 cp 1025 nodes 1012 pv 3 plies
+     depth 4 cp 1017 nodes 1584 pv 4 plies
+     depth 5 cp 1073 nodes 3367 pv 5 plies
+     depth 6 cp 1052 nodes 4145 pv 6 plies
+     depth 7 cp 1088 nodes 5026 pv 7 plies
+     depth 8 cp 1130 nodes 6581 pv 9 plies
+     depth 9 cp 1130 nodes 9111 pv 10 plies
+     depth 10 cp 1151 nodes 11977 pv 11 plies
+     depth 11 cp 1151 nodes 16635 pv 13 plies
+     depth 12 cp 1151 nodes 20164 pv 14 plies
+     depth 13 cp 1921 nodes 24229 pv 13 plies
+     depth 14 cp 3068 nodes 27479 pv 16 plies
+     depth 14 cp 3068 nodes 150000 pv 13 plies
+     bestmove f7e7 ponder c8c7
+   go nodes 200000
+     depth 1 cp 1030 nodes 55 pv 1 plies
+     depth 2 cp 980 nodes 202 pv 2 plies
+     depth 3 cp 1025 nodes 1012 pv 3 plies
+     depth 4 cp 1017 nodes 1584 pv 4 plies
+     depth 5 cp 1073 nodes 3367 pv 5 plies
+     depth 6 cp 1052 nodes 4145 pv 6 plies
+     depth 7 cp 1088 nodes 5026 pv 7 plies
+     depth 8 cp 1130 nodes 6581 pv 9 plies
+     depth 9 cp 1130 nodes 9111 pv 10 plies
+     depth 10 cp 1151 nodes 11977 pv 11 plies
+     depth 11 cp 1151 nodes 16635 pv 13 plies
+     depth 12 cp 1151 nodes 20164 pv 14 plies
+     depth 13 cp 1921 nodes 24229 pv 13 plies
+     depth 14 cp 3068 nodes 27479 pv 16 plies
+     depth 14 cp 3068 nodes 200000 pv 13 plies
+     bestmove f7e7 ponder c8c7
+   go nodes 300000
+     depth 1 cp 1030 nodes 55 pv 1 plies
+     depth 2 cp 980 nodes 202 pv 2 plies
+     depth 3 cp 1025 nodes 1012 pv 3 plies
+     depth 4 cp 1017 nodes 1584 pv 4 plies
+     depth 5 cp 1073 nodes 3367 pv 5 plies
+     depth 6 cp 1052 nodes 4145 pv 6 plies
+     depth 7 cp 1088 nodes 5026 pv 7 plies
+     depth 8 cp 1130 nodes 6581 pv 9 plies
+     depth 9 cp 1130 nodes 9111 pv 10 plies
+     depth 10 cp 1151 nodes 11977 pv 11 plies
+     depth 11 cp 1151 nodes 16635 pv 13 plies
+     depth 12 cp 1151 nodes 20164 pv 14 plies
+     depth 13 cp 1921 nodes 24229 pv 13 plies
+     depth 14 cp 3068 nodes 27479 pv 16 plies
+     depth 15 mate 7 nodes 286901 pv 13 plies
+     bestmove f7e7 ponder c8c7
+   (exit 0)

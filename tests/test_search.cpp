@@ -40,7 +40,7 @@ static pawn_correction_t reference_table;
 // "4k3/8/8/8/8/8/8/3RK3 w - - 0 1", White to move, at the shipped weights. Nine
 // cases in this file assert one or both, so they are named once here and a
 // refit edits these two lines rather than eleven. A third line moves with them:
-// the written-out 303 of "a stand pat that is itself a bound is still capped",
+// the written-out 538 of "a stand pat that is itself a bound is still capped",
 // which is this pair's cheap score less LAZY_EVAL_MARGIN (S192).
 // Re-derive: python3 adocs/data/S192_anchors.py, case "rook on d1", which
 // computes both from src/evaluation.cpp's specification rather than from the
@@ -53,9 +53,12 @@ static pawn_correction_t reference_table;
 // (adocs/data/S121_goldens.txt). S122's king safety family moved the first
 // again, 590 to 585, and LAZY_EVAL_MARGIN 184 to 275 the third, 394 to 303;
 // king safety is stage two too, so the cheap score holds
-// (adocs/data/S122_goldens.txt).
-static constexpr int QUIET_ROOK_EVAL = 585;
-static constexpr int QUIET_ROOK_EVAL_CHEAP = 578;
+// (adocs/data/S122_goldens.txt). S124's mop-up, shipped by S369, moved both,
+// 585 to 820 and 578 to 813, and the third with them, 303 to 538: Black's king
+// stands alone on e8 against the rook, mop-up's domain, and mop-up is stage
+// one (adocs/data/S369_goldens.txt).
+static constexpr int QUIET_ROOK_EVAL = 820;
+static constexpr int QUIET_ROOK_EVAL_CHEAP = 813;
 
 
 struct search_fixture_t
@@ -1488,7 +1491,8 @@ TEST_SUITE("search: quiescence")
     // 567; S083's refit on S082's pool to 585 and 580; S135's piece placement
     // fit to 583 and 578, the rook on the open d file; S121's mobility table
     // the first to 590, the rook's own cell; S122's king safety family the
-    // first to 585, the two weak squares the rook makes of d7 and d8. Both are
+    // first to 585, the two weak squares the rook makes of d7 and d8; S124's
+    // mop-up both, to 820 and 813, Black's king alone on e8. Both are
     // the file-scope goldens above.
     REQUIRE_EQ(static_score, QUIET_ROOK_EVAL);
     REQUIRE_EQ(cheap_score, QUIET_ROOK_EVAL_CHEAP);
@@ -1587,7 +1591,7 @@ TEST_SUITE("search: quiescence")
   // a capture. A quiescence that only ever looks at captures finds no move
   // here and calls a perfectly ordinary position a mate.
   //
-  // GOLDEN (DEC-142): -521, quiescence() of "4rk2/8/8/8/8/8/8/4K3 w - - 0 1" in
+  // GOLDEN (DEC-142): -710, quiescence() of "4rk2/8/8/8/8/8/8/4K3 w - - 0 1" in
   // check -- a one-ply negamax, the best of four leaves' -evaluate(), not an
   // evaluation call.
   // Re-derive: python3 adocs/data/S192_anchors.py, LEAVES and QUIESCE_IN_CHECK.
@@ -1634,8 +1638,12 @@ TEST_SUITE("search: quiescence")
     // leaf's White king has the rook's e-file squares in its zone as weak
     // squares, and from d1 and d2 a safe rook check on d8. The leaves are now
     // -552, -521, -585 and -545, Ke1-d2 the best by 24, each still the king
-    // move standing pat (adocs/data/S122_goldens.txt).
-    REQUIRE_EQ(quiesce(fen, -10000000, 10000000), -521);
+    // move standing pat (adocs/data/S122_goldens.txt). S124's mop-up moved it
+    // to -710: in each leaf White's king stands alone against Black's rook,
+    // and the leaves are -739, -710, -842 and -805, Ke1-d2 the best by 29,
+    // each still the king move standing pat (S369,
+    // adocs/data/S369_goldens.txt).
+    REQUIRE_EQ(quiesce(fen, -10000000, 10000000), -710);
   }
 
   // No legal reply to a check is mate, and quiescence has to say so on its
@@ -2797,9 +2805,9 @@ TEST_SUITE("search: quiescence transposition entries")
 
     // Now an entry for this position carrying a static evaluation that is not
     // this position's. The stored *score* is different again and has to be
-    // inert twice over, so that anything but 585 coming back has to have come
+    // inert twice over, so that anything but 820 coming back has to have come
     // from the eval field: a lower bound of -9999 does not answer the node
-    // against a beta of 10000, and it may not raise a stand pat of 585 either.
+    // against a beta of 10000, and it may not raise a stand pat of 820 either.
     //
     // It was an upper bound of -9999 until S130, which is inert on the first
     // count and not on the second: an upper bound below the static score is
@@ -2862,6 +2870,18 @@ TEST_SUITE("search: quiescence transposition entries")
     const int static_score = evaluate(&game.board);
     REQUIRE_EQ(static_score, QUIET_ROOK_EVAL);
 
+    // The planted bounds, 15 above the stand pat and 85 below it. They were
+    // written as 600 and 500 when the anchor read 585, and S124's mop-up,
+    // shipped by S369, took the anchor past both to 820 (S369); written from
+    // the anchor, they move with it at every refit, the anchor being the golden
+    // adocs/data/S192_anchors.py re-derives. Preconditions: one above the stand
+    // pat, one below it and above the alpha of 0 the upper-bound legs use.
+    const int above = QUIET_ROOK_EVAL + 15;
+    const int below = QUIET_ROOK_EVAL - 85;
+    REQUIRE(above > static_score);
+    REQUIRE(below < static_score);
+    REQUIRE(below > 0);
+
     // Precondition for every case below. With nothing planted the node works
     // the number out for itself, so any other answer came from the entry and
     // not from some unrelated property of the position.
@@ -2869,10 +2889,11 @@ TEST_SUITE("search: quiescence transposition entries")
     tt_new_search(&tt);
     REQUIRE_EQ(run(-10000, 10000), static_score);
 
-    // A lower bound raises it. 600 is below beta, so the entry does not answer
-    // the node outright and the number has to arrive through the stand pat.
-    plant(600, TT_BETA_NODE);
-    CHECK_EQ(run(-10000, 10000), 600);
+    // A lower bound raises it. `above` is below beta, so the entry does not
+    // answer the node outright and the number has to arrive through the stand
+    // pat.
+    plant(above, TT_BETA_NODE);
+    CHECK_EQ(run(-10000, 10000), above);
 
     // And the raised number did not leak into the entry's static field. That
     // field is this position's static score; an improved stand pat is not one,
@@ -2880,29 +2901,29 @@ TEST_SUITE("search: quiescence transposition entries")
     // the entry outlives the window. S094's semantics, unchanged by S130.
     const tt_entry_t* raised = tt_get_entry(&tt, &game.board);
     REQUIRE(raised != nullptr);
-    CHECK_EQ(raised->score, 600);
+    CHECK_EQ(raised->score, above);
     CHECK_EQ(raised->eval, static_score);
 
-    // And never the other way. A lower bound of 500 says the value is at least
-    // 500, which is no reason to believe it is only 500.
-    plant(500, TT_BETA_NODE);
+    // And never the other way. A lower bound of `below` says the value is at
+    // least that, which is no reason to believe it is only that.
+    plant(below, TT_BETA_NODE);
     CHECK_EQ(run(-10000, 10000), static_score);
 
-    // An upper bound lowers it. alpha is 0, so 500 is above it and the entry
-    // again does not answer the node outright.
-    plant(500, TT_ALPHA_NODE);
-    CHECK_EQ(run(0, 10000), 500);
+    // An upper bound lowers it. alpha is 0, so `below` is above it and the
+    // entry again does not answer the node outright.
+    plant(below, TT_ALPHA_NODE);
+    CHECK_EQ(run(0, 10000), below);
 
     // And never the other way.
-    plant(600, TT_ALPHA_NODE);
+    plant(above, TT_ALPHA_NODE);
     CHECK_EQ(run(0, 10000), static_score);
 
     // An exact score is the value and replaces it. Today the probe answers
     // this node before a stand pat is ever computed, so the assertion is on
     // what comes back and not on which path served it -- it holds unchanged if
     // a later PV guard sends an exact entry down the stand-pat path instead.
-    plant(600, TT_PV_NODE);
-    CHECK_EQ(run(-10000, 10000), 600);
+    plant(above, TT_PV_NODE);
+    CHECK_EQ(run(-10000, 10000), above);
   }
 
 
@@ -3000,6 +3021,14 @@ TEST_SUITE("search: quiescence transposition entries")
     const int static_score = evaluate(&game.board);
     REQUIRE_EQ(static_score, QUIET_ROOK_EVAL);
 
+    // The planted bounds, from the anchor as in the case above (600 and 500
+    // when it read 585; S369), with the same preconditions.
+    const int above = QUIET_ROOK_EVAL + 15;
+    const int below = QUIET_ROOK_EVAL - 85;
+    REQUIRE(above > static_score);
+    REQUIRE(below < static_score);
+    REQUIRE(below > 0);
+
     // Precondition, and the whole reason the two assertions below are not
     // vacuous: with nothing planted this node stores its stand pat **exact**,
     // and that is correct -- the value of a quiescence node no capture
@@ -3014,13 +3043,13 @@ TEST_SUITE("search: quiescence transposition entries")
     REQUIRE_EQ(plain->type, TT_PV_NODE);
 
     // A lower bound raised the stand pat, so all the node knows is that the
-    // value is at least 600. Storing exact would replace the very entry that
-    // certified `>= 600` with a flatter claim, at the same key and the same
-    // depth, where every later quiescence probe answers from it outright.
-    plant(600, TT_BETA_NODE);
+    // value is at least `above`. Storing exact would replace the very entry
+    // that certified `>= above` with a flatter claim, at the same key and the
+    // same depth, where every later quiescence probe answers from it outright.
+    plant(above, TT_BETA_NODE);
     const tt_entry_t* raised = run(-10000, 10000);
     REQUIRE(raised != nullptr);
-    CHECK_EQ(raised->score, 600);
+    CHECK_EQ(raised->score, above);
     CHECK_EQ(raised->type, TT_BETA_NODE);
 
     // The mirror, and this one is unconditional rather than incidental. An
@@ -3028,10 +3057,10 @@ TEST_SUITE("search: quiescence transposition entries")
     // alpha -- `tt_entry_answers()` would have answered the node otherwise --
     // so the value it caps the stand pat to is always above `alpha0`, and the
     // store's `best_value > alpha0` test therefore always chose exact.
-    plant(500, TT_ALPHA_NODE);
+    plant(below, TT_ALPHA_NODE);
     const tt_entry_t* capped = run(0, 10000);
     REQUIRE(capped != nullptr);
-    CHECK_EQ(capped->score, 500);
+    CHECK_EQ(capped->score, below);
     CHECK_EQ(capped->type, TT_ALPHA_NODE);
   }
 
@@ -3089,7 +3118,7 @@ TEST_SUITE("search: quiescence transposition entries")
 
 
   // Every case above searches a window wide enough that the lazy shortcut
-  // cannot fire, so `static_eval` is the exact 585 in all of them and the
+  // cannot fire, so `static_eval` is the exact 820 in all of them and the
   // substitution is only ever measured against a static score. It is not
   // always one: where the probe carries no eval and the cheap score is already
   // a margin clear of the window, evaluate_lazy() returns `cheap +/-
@@ -3108,7 +3137,7 @@ TEST_SUITE("search: quiescence transposition entries")
 
     static std::atomic_bool never_stop = false;
 
-    // Narrow, and on the beta side: cheap is 578, so 578 - 275 = 303 is
+    // Narrow, and on the beta side: cheap is 813, so 813 - 275 = 538 is
     // already clear of a beta of 100 and the shortcut fires with a lower
     // bound. That is the whole point of the window -- every case above uses
     // (-10000, 10000), where neither test in evaluate_lazy() can pass.
@@ -3143,11 +3172,12 @@ TEST_SUITE("search: quiescence transposition entries")
     REQUIRE_EQ(evaluate_cheap(&game.board), QUIET_ROOK_EVAL_CHEAP);
     REQUIRE_EQ(lazy, QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN);
 
-    // GOLDEN (DEC-142): 303, the same number written out, so the line above
+    // GOLDEN (DEC-142): 538, the same number written out, so the line above
     // cannot pass by both sides moving together -- an assertion spelled only in
     // the symbols it is about asserts nothing (S028).
-    // Re-derive: QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN, today 578 - 275
-    // (394, 578 - 184, until S122's margin moved it);
+    // Re-derive: QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN, today 813 - 275
+    // (303, 578 - 275, until S124's mop-up moved the cheap score;
+    // 394, 578 - 184, until S122's margin moved it);
     // the first from python3 adocs/data/S192_anchors.py, case "rook on d1", the
     // second from src/search_params.hpp.
     // Moves legitimately on: a refit, and **also** an SPSA run or any step that
@@ -3156,20 +3186,20 @@ TEST_SUITE("search: quiescence transposition entries")
     // stays.
     // Margin: exact. Property beside it: the REQUIRE_FALSE(exact) above, which
     // says the shortcut fired at all and carries no number.
-    REQUIRE_EQ(lazy, 303);
+    REQUIRE_EQ(lazy, 538);
     REQUIRE_NE(lazy, evaluate(&game.board));
     REQUIRE(PLANTED > ALPHA);
     REQUIRE(PLANTED < lazy);
     REQUIRE(PLANTED >= BETA);
 
     // Precondition: with nothing planted the node stands pat on the bound
-    // itself, so anything other than 303 below came from the entry.
+    // itself, so anything other than 538 below came from the entry.
     tt_reset(&tt);
     tt_new_search(&tt);
     REQUIRE_EQ(run(), lazy);
 
     // An upper bound of 200 says the value is at most 200, which is less than
-    // the 303 the shortcut established as a lower bound on the static score --
+    // the 538 the shortcut established as a lower bound on the static score --
     // the two claims are about different things and both hold, the entry's
     // being the tighter one. So the cap applies to a stand pat that is itself
     // a bound, exactly as it applies to a static score.
@@ -3187,7 +3217,7 @@ TEST_SUITE("search: quiescence transposition entries")
     // 200 is still at or above beta, so the node fails high and stores a lower
     // bound. It is sound on this path for the same reason as on the static
     // one, and the reason is worth stating because `static_eval` is not exact
-    // here: the shortcut certified `value >= 303`, the cap only lowered the
+    // here: the shortcut certified `value >= 538`, the cap only lowered the
     // number to 200, and `value >= 200` follows. The eval field stays empty --
     // no exact static score was ever computed at this node, and S094's
     // semantics say only an exact one may be stored.
@@ -3251,7 +3281,7 @@ TEST_SUITE("search: quiescence transposition entries")
 
     // Now an entry for this position carrying a static evaluation that is not
     // this position's. Stored at TT_DEPTH_QS, which a depth 1 node may not cut
-    // on, so anything but 585 - margin coming back has to have come from the
+    // on, so anything but 820 - margin coming back has to have come from the
     // eval field.
     //
     // **S234 made the entry's score load-bearing here and the plant moved with
@@ -5696,9 +5726,11 @@ TEST_SUITE("search: draws")
     // S135's piece placement fit to -597 (White's rook on the open a file), and
     // S121's mobility table to -603 (the rook's cell), and S122's king safety
     // family, DEC-353's 1245 fit, to -573: a2 gives two safe rook checks on h7,
-    // from a7 and h2 (adocs/data/S122_goldens.txt).
+    // from a7 and h2 (adocs/data/S122_goldens.txt), and S124's mop-up, shipped
+    // by S369, to -706: Black's king stands alone on h7 against the rook,
+    // centre count 5 and the kings' 1 (adocs/data/S369_goldens.txt).
     //
-    // GOLDEN (DEC-142): -573, evaluate() with Black to move a rook down, after
+    // GOLDEN (DEC-142): -706, evaluate() with Black to move a rook down, after
     // the three moves above. It is the precondition, not the property: what the
     // case asserts is that a draw score beats it.
     // Re-derive: python3 adocs/data/S192_anchors.py, case
@@ -5707,7 +5739,7 @@ TEST_SUITE("search: draws")
     // below zero, so a refit that moves it changes nothing else here.
     // Property beside it: the repetition assertion below, which compares
     // against 0 and not against this value.
-    REQUIRE_EQ(evaluate(&game.board), -573);
+    REQUIRE_EQ(evaluate(&game.board), -706);
 
     static std::atomic_bool never_stop = false;
     never_stop = false;

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
@@ -280,14 +281,15 @@ TEST_SUITE("evaluation: score")
       std::string with;
       std::string without;
       int material;
+      bool mopup;  // Black's bare king against the piece, mop-up's domain
       std::string title;
     };
 
     // clang-format off
     const std::vector<case_t> cases = {
-      {"4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "4k3/8/8/8/8/8/8/4K3 w - - 0 1", piece_value[4], "white queen"},
-      {"4k3/8/8/8/8/8/8/3RK3 w - - 0 1", "4k3/8/8/8/8/8/8/4K3 w - - 0 1", piece_value[3], "white rook"},
-      {"4k3/8/8/8/8/8/4P3/4K3 w - - 0 1","4k3/8/8/8/8/8/8/4K3 w - - 0 1", piece_value[0], "white pawn"},
+      {"4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "4k3/8/8/8/8/8/8/4K3 w - - 0 1", piece_value[4], true,  "white queen"},
+      {"4k3/8/8/8/8/8/8/3RK3 w - - 0 1", "4k3/8/8/8/8/8/8/4K3 w - - 0 1", piece_value[3], true,  "white rook"},
+      {"4k3/8/8/8/8/8/4P3/4K3 w - - 0 1","4k3/8/8/8/8/8/8/4K3 w - - 0 1", piece_value[0], false, "white pawn"},
     };
     // clang-format on
 
@@ -304,16 +306,142 @@ TEST_SUITE("evaluation: score")
     // caught neither.
     constexpr int POSITIONAL_ROOM = 150;
 
+    // S124's mop-up, shipped by S369, adds a share of its own wherever a bare
+    // king faces men and no pawn: the queen's and the rook's positions here.
+    // That share is neither the piece's material nor what the positional terms
+    // make of its square, so it is taken out before the bound is read,
+    // computed from endgame_family_counts() and the shipped arrays as "mop-up
+    // is live at the shipped weights" computes it, and that case holds it.
+    // Before S369 it was zero and the subtraction changed nothing. The
+    // precondition is that the share is there exactly where the case says
+    // mop-up's domain is.
     for (const case_t& test : cases) {
       REQUIRE(load_FEN(test.with, &game));
       const int with = evaluate(&game.board);
+
+      endgame_family_t family;
+      endgame_family_counts(&game.board, &family);
+      int mopup_mg_sum = 0;
+      int mopup_eg_sum = 0;
+      bool in_domain = false;
+      for (int f = 0; f < MOPUP_FEATURE_COUNT; ++f) {
+        REQUIRE_MESSAGE(family.mopup[BLACK][f] == 0, test.title);
+        in_domain = in_domain || (family.mopup[WHITE][f] != 0);
+        mopup_mg_sum += family.mopup[WHITE][f] * mopup_mg[f];
+        mopup_eg_sum += family.mopup[WHITE][f] * mopup_eg[f];
+      }
+      REQUIRE_MESSAGE(in_domain == test.mopup, test.title);
+      const int phase = game_phase(&game.board);
+      const int share = static_cast<int>(std::lround(
+          (static_cast<double>(mopup_mg_sum) * phase +
+           static_cast<double>(mopup_eg_sum) * (GAME_PHASE_MAX - phase)) /
+          GAME_PHASE_MAX));
 
       REQUIRE(load_FEN(test.without, &game));
       const int without = evaluate(&game.board);
 
       REQUIRE_MESSAGE(
-          std::abs((with - without) - test.material) <= POSITIONAL_ROOM,
+          std::abs((with - without - share) - test.material) <= POSITIONAL_ROOM,
           test.title);
+    }
+  }
+
+  // S124's mop-up, shipped by S369: the shipped weights reach
+  // evaluate_cheap(), signed for the side with men. Each pair moves the lone
+  // king and nothing else, the same side to move, so stage one's pair moves by
+  // that king's table entry and mop-up's share alone -- no pawn is on the
+  // board, LONE picks no cell, and material and tempo are the same -- and the
+  // expectation is computed here from endgame_family_counts() and the shipped
+  // arrays, not read off a run. Two truncating divisions separate the
+  // measured difference from that real number by under 2. The precondition
+  // is that mop-up's share outruns them: at 4 or more it does, and then a
+  // mop-up left out, or signed for the lone king, reads at least 2 from the
+  // expectation and fails. Each pair is played for both colours, so a sign
+  // read White-relative where it should be the side with men's fails on one
+  // of them. The KBN pair moves the corner count too.
+  TEST_CASE_FIXTURE(eval_fixture_t,
+                    "mop-up is live at the shipped weights, signed for the "
+                    "side with men")
+  {
+    struct case_t
+    {
+      std::string from;
+      std::string to;
+      int side;  // the side with men
+      std::string title;
+    };
+
+    // clang-format off
+    const std::vector<case_t> cases = {
+      {"4k3/8/8/8/8/8/8/3RK3 w - - 0 1", "8/8/8/4k3/8/8/8/3RK3 w - - 0 1", WHITE, "KRvK, e8 to e5"},
+      {"3rk3/8/8/8/8/8/8/4K3 b - - 0 1", "3rk3/8/8/8/4K3/8/8/8 b - - 0 1", BLACK, "KvKR, e1 to e4"},
+      {"4k3/8/8/8/8/8/8/3QK3 w - - 0 1", "8/8/8/4k3/8/8/8/3QK3 w - - 0 1", WHITE, "KQvK, e8 to e5"},
+      {"3qk3/8/8/8/8/8/8/4K3 b - - 0 1", "3qk3/8/8/8/4K3/8/8/8 b - - 0 1", BLACK, "KvKQ, e1 to e4"},
+      {"8/8/8/8/8/4K3/6k1/2NB4 w - - 0 1", "8/8/8/4k3/8/4K3/8/2NB4 w - - 0 1", WHITE, "KBNvK, g2 to e5"},
+      {"2nb4/6K1/4k3/8/8/8/8/8 b - - 0 1", "2nb4/8/4k3/8/4K3/8/8/8 b - - 0 1", BLACK, "KvKBN, g7 to e4"},
+    };
+    // clang-format on
+
+    for (const case_t& test : cases) {
+      const int lone = 1 - test.side;
+      int squares[2];
+      int counts[2][MOPUP_FEATURE_COUNT];
+      int white_relative[2];
+      int phase = 0;
+
+      for (int i = 0; i < 2; ++i) {
+        REQUIRE_MESSAGE(load_FEN(i == 0 ? test.from : test.to, &game),
+                        test.title);
+        endgame_family_t family;
+        endgame_family_counts(&game.board, &family);
+        for (int f = 0; f < MOPUP_FEATURE_COUNT; ++f) {
+          counts[i][f] = family.mopup[test.side][f];
+          REQUIRE_MESSAGE(family.mopup[lone][f] == 0, test.title);
+        }
+        squares[i] = get_lsb_index(
+            game.board.bitboards[(lone == WHITE) ? W_KING : B_KING]);
+        const int stm = (game.board.active_color == WHITE) ? 1 : -1;
+        white_relative[i] = stm * evaluate_cheap(&game.board);
+        phase = game_phase(&game.board);
+      }
+
+      // The lone king's table entry, mirrored and negated for Black as the
+      // accumulators read it, and mop-up's share, signed for the side with men.
+      const int lone_sign = (lone == WHITE) ? 1 : -1;
+      const int men_sign = (test.side == WHITE) ? 1 : -1;
+      auto table = [&](const int (&psqt)[6][64], int square) {
+        return psqt[W_KING][(lone == WHITE) ? square : (square ^ 56)];
+      };
+      const int psqt_mg_delta =
+          lone_sign * (table(psqt_mg, squares[1]) - table(psqt_mg, squares[0]));
+      const int psqt_eg_delta =
+          lone_sign * (table(psqt_eg, squares[1]) - table(psqt_eg, squares[0]));
+      int mopup_mg_delta = 0;
+      int mopup_eg_delta = 0;
+      bool moved = false;
+      for (int f = 0; f < MOPUP_FEATURE_COUNT; ++f) {
+        const int delta = counts[1][f] - counts[0][f];
+        moved = moved || (delta != 0);
+        mopup_mg_delta += men_sign * delta * mopup_mg[f];
+        mopup_eg_delta += men_sign * delta * mopup_eg[f];
+      }
+
+      const auto tapered = [&](int mg, int eg) {
+        return (static_cast<double>(mg) * phase +
+                static_cast<double>(eg) * (GAME_PHASE_MAX - phase)) /
+               GAME_PHASE_MAX;
+      };
+      const double expected = tapered(psqt_mg_delta + mopup_mg_delta,
+                                      psqt_eg_delta + mopup_eg_delta);
+      const double share = tapered(mopup_mg_delta, mopup_eg_delta);
+
+      // The preconditions: the pair moves a mop-up count, and its share
+      // outruns the two truncations.
+      REQUIRE_MESSAGE(moved, test.title);
+      REQUIRE_MESSAGE(std::abs(share) >= 4.0, test.title);
+
+      const int measured = white_relative[1] - white_relative[0];
+      CHECK_MESSAGE(std::abs(measured - expected) < 2.0, test.title);
     }
   }
 
@@ -407,6 +535,13 @@ TEST_SUITE("evaluation: score")
   // Re-derived by the script on the pasted header after it reproduced all ten
   // at the landing (adocs/data/S122_goldens.txt).
   //
+  // S124's mop-up, shipped by S369 with every cell at F, moved two: the rook
+  // on d1, 585 to 820, and the queen on d1, 1023 to 1358. Black's king stands
+  // alone on e8 against two and four phase units and no pawn, mop-up's
+  // domain, its centre count 3 and the kings' 7. The script models S124's
+  // family since S369 and reproduced all ten at 97d86ff's weights first
+  // (adocs/data/S369_goldens.txt).
+  //
   // Symmetry and ordering say nothing about what a piece is actually worth:
   // every one of these values can be changed without moving any other
   // assertion in this file, and a wrong one costs games rather than crashes.
@@ -433,8 +568,8 @@ TEST_SUITE("evaluation: score")
       {"4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", 107, "pawn on e2"},
       {"4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", 283, "knight on b1"},
       {"4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", 353, "bishop on c1"},
-      {"4k3/8/8/8/8/8/8/3RK3 w - - 0 1", 585, "rook on d1"},
-      {"4k3/8/8/8/8/8/8/3QK3 w - - 0 1", 1023, "queen on d1"},
+      {"4k3/8/8/8/8/8/8/3RK3 w - - 0 1", 820, "rook on d1"},
+      {"4k3/8/8/8/8/8/8/3QK3 w - - 0 1", 1358, "queen on d1"},
       {"4k3/8/8/8/8/8/8/4K3 w - - 0 1",     0, "bare kings cancel"},
     };
     // clang-format on

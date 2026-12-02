@@ -1,0 +1,973 @@
+# S369 section 9's goldens, re-run on the S369 landing tree, 2026-12-02. Tree: /home/max/ws/chesso-s369, HEAD 86526f3 plus
+# the staged change (src/ differs from HEAD in src/evaluation.cpp alone: mopup_mg {96, 149, 0}, mopup_eg {15, 13, 6},
+# every endgame_scale cell at F). Its build/ (Release, chesso bench 4586026, nothing in src/ tests/ tools/ newer than
+# build/src/chesso) is "this tree's build"; build/src/chesso frozen as a copy for item 2 (sha256 b481cd4581059a23...,
+# bench 4586026). Mutants applied to a git-archive export (git archive HEAD plus this tree's src/evaluation.cpp, src/
+# diff -r identical to the worktree's) by tools/mutation_check.py's own load_mutants/validate/apply_mutant, src/search.cpp
+# restored from a pristine copy and cmp'd against the worktree's after each. Every command run with
+# CLANG_FORMAT_MAJOR=22 and PYTHONDONTWRITEBYTECODE=1 (the latter from 1b on; see the note under 1a). Scratch:
+# /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g (removed at the end). Each run: "== item", "$ (cd DIR) command", output, "(exit N)", "(wall S s)".
+# Readings marked "->" are this run's; "part A" is adocs/data/S124_partA_goldens.txt.
+
+== 1a. EXACT_FLOOR: S156 sweep, overlay
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S136_overlay_run.py adocs/data/S156_mined_floor_sweep.py src/evaluation.cpp -- --ref HEAD --floor 157 --jobs 12
+318 positions, depth 10, ref HEAD
+
+  overlaid src/evaluation.cpp from /home/max/ws/chesso-s369
+  RfpMinPly   exact   right sign   wrong sign   wall
+          3     167          171            0   19.5s
+          2     166          172            0   19.3s
+          1     155          160            0   18.4s
+          0     155          160            0   18.4s
+
+  floor 157, asserted by tests/test_mate_breadth.cpp
+    shipping value 167, weakened-guard value 155, gap 12
+
+  the gate built with RfpMinPly defaulting to 1: RED, as it must be
+    /tmp/S156_sweep_ye9pdz3e/tests/test_mate_breadth.cpp:364: MESSAGE: mined set at depth 10: 155 exact, 160 right sign, 0 wrong sign
+    logged: the mined set reads 155 exact at depth 10, under the 157 this engine held when the floor was placed. Mate finding has cost something. adocs/data/S156_mined_floor_sweep.py re-measures the separation; the floor moves only with a reason written down
+(exit 0)
+(wall 111 s)
+-> EXACT_FLOOR 157 (tests/test_mate_breadth.cpp:230) HOLDS: shipping 167, weakened 155, gate red at 155. Band 156..166; 10 under the shipping end, 2 over the weakened end. Identical to part A's section 2 (wall-clock column aside).
+   note: this first run wrote adocs/data/__pycache__/S156_mined_floor_sweep.cpython-312.pyc into the worktree (gitignored; S136_overlay_run's import). Deleted at once; PYTHONDONTWRITEBYTECODE=1 for every later run.
+
+== 1b. MATE_IN_THREE_FLOOR: S154 floor, overlay
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S136_overlay_run.py adocs/data/S154_floor_margin_sweep.py src/evaluation.cpp -- floor --jobs 12
+RfpMinPly swept at HEAD, RfpMaxDepth held at its shipping value.
+The declared minimum is relaxed to 0 in a throwaway worktree: S251 made it 3,
+so a shipping binary refuses 2, 1 and 0 and answers with its default instead.
+82 positions, depth 2m-1+8, per distance m2 26, m3 24, m4 16, m5 16
+
+  overlaid src/evaluation.cpp from /home/max/ws/chesso-s369
+  RfpMinPly=5            m2 26/26 on-time 26 d0  m3 19/24 d5  m4  2/16 d4  m5  1/16 d8  short 0  sign 0
+                         m3 #######.##.###.######..#  churn -  14377205 nodes
+  RfpMinPly=4            m2 26/26 on-time 26 d0  m3 19/24 d6  m4  2/16 d4  m5  1/16 d8  short 0  sign 0
+                         m3 #######.##.###.######..#  churn 0  13888673 nodes
+  RfpMinPly=3            m2 26/26 on-time 26 d0  m3 12/24 d7  m4  3/16 d6  m5  1/16 d5  short 0  sign 0
+                         m3 ##.##...#....#.####.#..#  churn 7  11111279 nodes
+  RfpMinPly=2            m2 26/26 on-time 17 d1  m3 12/24 d6  m4  3/16 d7  m5  1/16 d4  short 0  sign 0
+                         m3 ##.##...#....#.####.#..#  churn 0  11231432 nodes
+  RfpMinPly=1            m2 21/26 on-time 16 d6  m3 11/24 d6  m4  1/16 d5  m5  2/16 d8  short 0  sign 0
+                         m3 .#.##...#....#.####.#..#  churn 1  11722050 nodes
+  RfpMinPly=0            m2 21/26 on-time 16 d6  m3 11/24 d6  m4  1/16 d5  m5  2/16 d8  short 0  sign 0
+                         m3 .#.##...#....#.####.#..#  churn 0  11722050 nodes
+
+  floor, 19.1s
+(exit 0)
+(wall 19 s)
+-> MATE_IN_THREE_FLOOR 11 (tests/test_engine.cpp:5330) HOLDS: m3 12/24 at RfpMinPly 3 (shipping), 11/24 at RfpMinPly 1 (weakened); 1 above the floor shipping, the weakened end AT the floor (does not separate RfpMinPly 1, S083's shape; EXACT_FLOOR carries the separation, DEC-313 (2)). Every line, node counts included, identical to part A's section 2.
+
+== 1c. MATE_IN_THREE_FLOOR: S154 red, overlay
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S136_overlay_run.py adocs/data/S154_floor_margin_sweep.py src/evaluation.cpp -- red --jobs 12
+  overlaid src/evaluation.cpp from /home/max/ws/chesso-s369
+  the gate built with RfpMinPly defaulting to 1: RED, as it must be
+    values: CHECK( false )
+    values: CHECK( false )
+    values: CHECK( false )
+    values: CHECK( false )
+    values: CHECK( false )
+    /tmp/S154_sweep_pcsdu2sh/tests/test_engine.cpp:5966: ERROR: CHECK( exact_by_distance[2] == total_by_distance[2] ) is NOT correct!
+    [doctest] assertions: 3590 | 3569 passed | 21 failed |
+
+  red, 23.1s
+(exit 0)
+(wall 24 s)
+-> the gate built at RfpMinPly 1 is RED (21 failed). Identical to part A but the line number, 5966 here against 5949 there: the throwaway worktree is HEAD's tests/test_engine.cpp, not 7214ce5's. The staged tree's test_engine.cpp hunks are at 4442..4496 only, nowhere near the gate case.
+
+== 2a. S170 grid: S203_case_sweep.sh one process per case on the frozen chesso
+$ (cd /home/max/ws/chesso-s369) /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/sweep170.sh
+assembled 108 rows -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/S369_sweep_s170.txt
+(exit 0)
+(wall 330 s)
+-> the grid: /home/max/ws/chesso/.tuning/coord/S369/goldens/S369_sweep_s170.txt (108 rows, every case's stderr empty). Every line after the comment header is IDENTICAL to adocs/data/S124_partA_sweep_s170.txt, cell for cell (diff empty).
+
+== 2b. --ceilings, the thirteen grids tests/test_mate_carry.cpp names
+$ (cd /home/max/ws/chesso-s369) adocs/data/S203_case_sweep.sh --ceilings adocs/data/S202_sweep_s170.txt adocs/data/S261_sweep_s170.txt adocs/data/S286_sweep_s170.txt adocs/data/S292_sweep_s170.txt adocs/data/S293_sweep_s170.txt adocs/data/S083s_sweep_s170.txt adocs/data/S135_sweep_s170.txt adocs/data/S296_sweep_s170.txt adocs/data/S121_sweep_s170.txt adocs/data/S123_sweep_s170.txt adocs/data/S125_sweep_s170.txt adocs/data/S101_sweep_s170.txt adocs/data/S122_sweep_s170.txt
+The short-line ceiling per case: the worst cell of the recorded grid at
+the stride the case itself carries. tests/test_mate_carry.cpp holds these.
+case                        ceiling
+A_mate8_shallow                   2
+B_mate6_shallow                  13
+C_mate7_depth11                   4
+D_mate_minus6_depth10             1
+E_mate_minus9                     3
+F_mate6_inherited_no_line         3
+(exit 0)
+(wall 0 s)
+
+== 2c. --ceilings, the thirteen plus S369's grid
+$ (cd /home/max/ws/chesso-s369) adocs/data/S203_case_sweep.sh --ceilings adocs/data/S202_sweep_s170.txt adocs/data/S261_sweep_s170.txt adocs/data/S286_sweep_s170.txt adocs/data/S292_sweep_s170.txt adocs/data/S293_sweep_s170.txt adocs/data/S083s_sweep_s170.txt adocs/data/S135_sweep_s170.txt adocs/data/S296_sweep_s170.txt adocs/data/S121_sweep_s170.txt adocs/data/S123_sweep_s170.txt adocs/data/S125_sweep_s170.txt adocs/data/S101_sweep_s170.txt adocs/data/S122_sweep_s170.txt /home/max/ws/chesso/.tuning/coord/S369/goldens/S369_sweep_s170.txt
+The short-line ceiling per case: the worst cell of the recorded grid at
+the stride the case itself carries. tests/test_mate_carry.cpp holds these.
+case                        ceiling
+A_mate8_shallow                   2
+B_mate6_shallow                  13
+C_mate7_depth11                   4
+D_mate_minus6_depth10             1
+E_mate_minus9                     3
+F_mate6_inherited_no_line         3
+(exit 0)
+(wall 0 s)
+
+== 2d. --ceilings, S369's grid alone
+$ (cd /home/max/ws/chesso-s369) adocs/data/S203_case_sweep.sh --ceilings /home/max/ws/chesso/.tuning/coord/S369/goldens/S369_sweep_s170.txt
+The short-line ceiling per case: the worst cell of the recorded grid at
+the stride the case itself carries. tests/test_mate_carry.cpp holds these.
+case                        ceiling
+A_mate8_shallow                   1
+B_mate6_shallow                   3
+C_mate7_depth11                   0
+D_mate_minus6_depth10             0
+E_mate_minus9                     3
+F_mate6_inherited_no_line         0
+(exit 0)
+(wall 0 s)
+
+== 2e. S170_pick_budgets.sh (stdout, the TSV, to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/S369_cases.tsv; stderr below)
+$ (cd /home/max/ws/chesso-s369) bash -c adocs/data/S170_pick_budgets.sh\ adocs/data/S170_cases.tsv\ /home/max/ws/chesso/.tuning/coord/S369/goldens/S369_sweep_s170.txt\ \>\ /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/S369_cases.tsv
+A_mate8_shallow            stride 1  nodes 300000   -> nodes 300000   (1 lines, 0 short)
+B_mate6_shallow            stride 1  nodes 100000   -> nodes 100000   (9 lines, 0 short)
+C_mate7_depth11            stride 1  nodes 100000   -> nodes 100000   (3 lines, 0 short)
+no cell with a mate line for D_mate_minus6_depth10 at stride 1
+E_mate_minus9              stride 1  nodes 300000   -> nodes 300000   (12 lines, 3 short)
+F_mate6_inherited_no_line  stride 2  nodes 300000   -> nodes 300000   (3 lines, 0 short)
+(exit 1)
+(wall 0 s)
+-> cmp /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/S369_cases.tsv adocs/data/S170_cases.tsv: byte-identical. No budget moves; D has no stride-1 cell with a mate line (the picker's rc 1), as on S122's and part A's grids.
+-> short_line_ceiling() (tests/test_mate_carry.cpp:712-717: 2, 13, 4, 1, 3, 3) HOLDS: the thirteen grids answer 2, 13, 4, 1, 3, 3; with S369's grid added the same, no ceiling rises; S369's grid alone 1, 3, 0, 0, 3, 0. All four outputs identical to part A's section 2.
+
+== 3. capture_mates: S230_mine_r01_row.py depths, shipped, export pristine, six S091 mutants; the extra ply's row
+$ (cd /home/max/ws/chesso-s369) /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates.sh
+== shipped: the worktree's build/src/libchesso_engine.a
+- - - - - 5 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - - 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - 4 - 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - - - - - 5 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/shipped.txt
+== export: configure Release, build chesso_engine
+== export pristine
+- - - - - 5 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - - 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - 4 - 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - - - - - 5 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/export_pristine.txt
+== C02
+applied C02_capture_gives_check to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/export/src/search.cpp
+- - - - - - 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - - 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - 4 4 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - - 5 5 5 5 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/C02.txt
+   src/search.cpp restored, equal to the worktree's
+== C05
+applied C05_capture_threshold_sign to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/export/src/search.cpp
+- - - - - - 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - - 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - 4 - 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - 5 5 - 5 5 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/C05.txt
+   src/search.cpp restored, equal to the worktree's
+== C06
+applied C06_capture_no_cap to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/export/src/search.cpp
+- - - - - 5 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - - 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - 4 - 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - - - - - 5 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/C06.txt
+   src/search.cpp restored, equal to the worktree's
+== C07
+applied C07_capture_first_move to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/export/src/search.cpp
+- - - - - - 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - - 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - 4 4 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - - - - - 5 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/C07.txt
+   src/search.cpp restored, equal to the worktree's
+== R01
+applied R01_extra_reduction_gives_check to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/export/src/search.cpp
+- - - - - 5 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - - 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - 4 - 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - - - - 5 5 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/R01.txt
+   src/search.cpp restored, equal to the worktree's
+== R02
+applied R02_extra_reduction_sign to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/export/src/search.cpp
+- - - - - 5 5 5 5 5 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+- - - - 5 5 5 5 5 5 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+- - - - - - - - - 4 	3N1bk1/3Q3p/6p1/p3Bp1n/1p6/3P1P1P/1q5K/8 w - - 0 33
+- - - - - - - 5 5 - 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/R02.txt
+   src/search.cpp restored, equal to the worktree's
+== rebuild the export's pristine library
+== the extra ply's row, shipped (the worktree's build/)
+- - - - 4 4 4 4 4 4 	k7/6Q1/3K4/pp6/1P6/r2p4/8/8 w - - 2 80
+swept 3..12 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/capmates/extra_shipped.txt
+(exit 0)
+(wall 79 s)
+-> every profile (shipped, C02, C05, C06, C07, R01, R02, the extra ply's row) is IDENTICAL to part A's section 7 / section 10 line for line; the export's pristine build reproduces the worktree's build exactly.
+-> capture_mates (tests/test_search.cpp:5483) HOLDS by the case's rule (the row's depth the lowest of its shipped profile; its label the mutants that lose it there): rows 1..4 at 8, 8, 10, 12, mate 5, 5, 4, 5, labels C02 C05 C07 / none / R02 / R02 -- the table's {8,5}, {8,5}, {10,4}, {12,5} and labels. C06 and R01 separate no row.
+-> mate_the_extra_ply_hides (tests/test_search.cpp:4571, depth 8, mate_in 4): shipped profile d7..d12, mate 4 at every one; depth 8 reports mate 4. HOLDS (read on the shipped build only, as part A read it).
+
+== 4. mate_probcut_hides: S277_mine_mate_row.py six stages, guard mode, B04 on the export
+$ (cd /home/max/ws/chesso-s369) /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/probcut.sh
+applied B04_probcut_defender_gate_dropped to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/export/src/search.cpp
+B04 libraries built, src/search.cpp restored
+269 candidates -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/probcut/candidates.fen
+rc 0
+m2:18749:3 m2:26309:5 m2:54322:7 m2:90163:16 	1Rb2bkr/8/4NpPp/3p4/p7/6B1/6PK/8 w - - 4 44
+m2:77888:11 m2:99317:19 m2:247812:39 m2:530815:85 	1k1r3r/RPn1ppb1/Qn4pp/1Np1P3/2p5/5B2/1P3PPP/2B1K2R w K - 3 21
+m2:20661:3 m2:33179:6 m2:59012:10 m2:129487:27 	1k2r3/pp4Q1/2b1P3/2p2P2/6P1/2N5/P6K/4qR2 b - - 0 34
+m2:73312:10 m2:115261:22 m2:235793:41 m2:381548:75 	1n4r1/q4pBk/r2R4/p3n3/1p1P2Q1/P7/P5PP/2R3K1 w - - 4 30
+m2:16189:2 m2:23947:4 m2:53330:8 m2:78586:14 	1qr5/7k/b2p2pB/3p2P1/2p1P3/2P5/5QPP/1r3RK1 w - - 0 38
+m2:17359:2 m2:24772:4 m2:45908:7 m2:94848:18 	2Q5/R3Np1k/5P2/6p1/N7/4n1r1/P3b3/7K b - - 0 34
+m2:40200:5 m2:72124:13 m2:164640:23 m2:264871:53 	2R5/p4p1p/5pk1/5N2/4n3/4P1P1/r6P/5RK1 w - - 3 39
+m2:93727:10 m2:137099:21 m2:392514:44 m2:488389:81 	2b3k1/1p5p/6pb/3Pp3/P3P2P/6N1/1P3q2/7K b - - 0 41
+m2:77632:13 m2:95588:16 m2:248883:32 m2:353571:61 	2r2q1r/pp1k1B2/3p1p1p/5P2/2Q3b1/P5Pp/1P5P/2R1R1K1 w - - 3 27
+m2:253347:29 m2:374181:69 m2:1114630:139 m2:1799390:322 	2rqrk2/3nb3/p4nQ1/2p3N1/Ppb1RB2/8/1P1N1PPP/R5K1 w - - 9 27
+m2:36909:5 m2:59660:9 m2:121150:16 m2:216882:37 	3r1k2/4N1p1/6Q1/p1b5/5Pb1/6P1/3rR1KP/8 b - - 2 38
+m2:90078:10 m2:118956:21 m2:316455:45 m2:475230:92 	3r1r1k/1p4pn/pN1p3p/P2Pp2q/1pB1Pb2/3Q1P2/1PP2P2/RN1R1bK1 b - - 7 28
+m2:13798:1 m2:18945:3 m2:73781:8 m2:102675:17 	4k3/R5P1/p4p2/1p3PK1/2n5/8/6B1/2r5 w - - 0 43
+m2:102371:11 m2:133871:22 m2:333583:41 m2:533091:89 	4r1k1/1p2R3/pqpp3p/2n2Q2/8/P1N4P/1P3PP1/6K1 w - - 1 25
+m2:60096:6 m2:89379:14 m2:233960:27 m2:325519:54 	4r1k1/p4p1p/2p2p2/2N5/1PB5/5q1P/1PPr1P1K/RQ2R3 b - - 0 25
+m2:2546:0 m2:4846:0 m2:10323:1 m2:14788:2 	5rk1/pp3p1p/2p2PpQ/8/n7/P6P/1PP3Pq/5B1K w - - 1 27
+m2:76505:10 m2:111559:21 m2:268770:41 m2:428159:81 	6k1/1R3p2/7p/2b1B1nP/Q1P1P2K/P4P2/1P6/6q1 b - - 3 39
+m2:120345:14 m2:136477:24 m2:605941:75 m2:795850:141 	6k1/4n1p1/p6p/4P3/PpP1P1P1/1P1q4/3r3P/2R4K b - - 0 43
+m2:18495:2 m2:29582:4 m2:78987:10 m2:96567:15 	6qk/7p/2p2p1B/4R2P/4P1Q1/1p4P1/5P2/6K1 w - - 1 43
+m2:20998:4 m2:38742:7 m2:88341:15 m2:134779:27 	7k/2p3pp/8/p3P3/4PP2/P6b/4qQ1P/2B3K1 b - - 0 40
+m2:46899:5 m2:52166:8 m2:159102:19 m2:230505:38 	7k/pp6/4P1p1/7p/7P/6bK/P1B3P1/4q3 b - - 0 39
+m2:183611:24 m2:281518:45 m2:778239:92 m2:1002245:167 	7r/2N2Qpp/p4p1k/8/1b1R4/5PB1/5P1P/6K1 w - - 0 31
+m2:80044:12 m2:124036:17 m2:189221:24 m2:238128:38 	7r/p4kp1/1p1Ppn2/4PppB/8/2P1q3/PP3RPr/1R4K1 b - - 1 23
+m2:32137:4 m2:38097:6 m2:70522:9 m2:219422:36 	8/1kp5/1p2P3/3p1p2/3P3P/2P5/r6P/5qQK b - - 1 52
+m2:43173:5 m2:92633:15 m2:193129:28 m2:284021:47 	8/1p1r2k1/2p4p/3p3r/1Q1P1Rp1/P3P3/1P2BK2/2R4q b - - 4 39
+m2:16932:2 m2:25559:4 m2:78708:11 m2:138709:23 	8/2R5/p4pP1/1b1p4/1P4P1/6k1/1r6/6K1 b - - 4 52
+m2:22992:2 m2:43296:6 m2:82705:11 m2:116891:19 	8/3Q2pr/p7/8/2Nb3q/7R/P6K/4k3 b - - 1 43
+m2:3250:0 m2:5383:0 m2:10135:1 m2:15093:2 	8/8/5kp1/p1pPP3/2P5/P3b1Pp/7P/3b3K b - - 0 39
+m2:11624:1 m2:25925:4 m2:39496:6 m2:81689:15 	8/R2B4/7p/p1r3kP/P2r1p2/6pK/6P1/8 b - - 1 54
+m2:111739:11 m2:160291:25 m2:438095:48 m2:640279:100 	r1q1k3/pb1p1pQ1/1p1P2nB/n6p/1P4pP/2N5/P1B2PP1/R5K1 w - - 1 25
+m2:20703:3 m2:71513:11 m2:215363:28 m2:251050:41 	r2n4/1p2Q3/p1p4p/3P1kp1/2b2P2/P1P3PP/1P3K2/8 w - - 0 35
+m2:81755:9 m2:132337:21 m2:244745:33 m2:482134:85 	r2r3k/1q5p/1pp1pp1Q/3P4/5R2/2P3RP/P4PP1/6K1 w - - 0 28
+m2:266227:31 m2:334440:59 m2:1174054:143 m2:1771242:304 	r4rk1/1b6/1P1p3p/p2Nb3/2P5/P4q2/2BB4/1RQ3K1 b - - 1 27
+m3:28446:3 m3:48029:7 m3:102626:12 m3:147857:23 	1Q6/pp3pk1/5b2/2P3p1/8/P5Pb/2p2P1P/5NK1 b - - 0 35
+-:24575:4 -:35208:6 -:131187:21 m5:1537536:236 	1r6/5pk1/p2pp1p1/Q2B2n1/8/2P1P1q1/1PR3Pr/R5K1 b - - 4 31
+m3:13747:1 m3:20934:3 m3:71936:8 m3:114816:19 	2r4k/3R1Q2/7p/p1p3p1/4P3/P3N1PP/1q3PK1/5b2 w - - 1 39
+m3:22466:3 m3:88814:18 m3:78015:11 m3:327694:50 	3k3r/6R1/3K4/3B4/3N4/pp6/8/8 w - - 0 62
+m3:145750:17 m3:327873:43 m3:456225:53 m3:663090:103 	3r2k1/1bp4p/1p4rQ/p2pNp2/3P4/PqP3R1/1P3PPP/4R1K1 w - - 1 32
+m3:41514:4 m3:60534:9 m3:159100:18 m3:228400:36 	3r2k1/p3Q1p1/2p1p1rp/8/3P1P2/5P2/PP1K3P/R2R2q1 b - - 8 31
+m3:83799:9 m3:121339:20 m3:348612:41 m3:519530:84 	4Q3/1R4pk/4Pp1p/8/8/2B3P1/r4b1P/5K2 w - - 1 45
+m3:253771:32 m3:381345:60 m3:864834:106 m3:1477116:237 	4r2k/1p4rp/p1p3q1/P3b3/4p3/1QPnB2P/1P2n1B1/R5RK b - - 1 31
+-:5251:1 -:9584:1 -:20693:3 -:38222:6 	5K2/5P1B/3k4/8/1p6/5P2/8/q7 b - - 1 59
+m3:122571:12 m3:176144:32 m3:506083:63 m3:746555:122 	5b1r/pp2pppp/k4n2/2Q5/q7/4B2P/PPP2PP1/3R2K1 w - - 1 20
+m3:9566:1 m3:14246:2 m3:46135:6 m3:44378:7 	5k2/R4ppQ/5b1p/1pp5/5p2/2PB3P/5PP1/4r1K1 w - - 1 35
+m3:106434:11 m3:138472:20 m3:465292:49 m3:638195:94 	5r2/1p4Nk/pqp2P2/3p4/1Pn3Q1/2P1p3/P3P3/2K2R2 w - - 3 40
+m3:299381:39 m3:472873:83 m3:1328279:174 m3:2185028:373 	5rk1/5p1p/3p2p1/1P2b3/6q1/1P4N1/r5PP/2KRQ2R b - - 5 27
+m3:35590:3 m3:53770:10 m3:276216:31 m3:395833:69 	6k1/1p1b3R/p1n1p2Q/3p3p/3P3P/P1B2rK1/1PB2n2/8 w - - 0 33
+m3:19844:3 m3:29685:5 m3:57534:9 m3:99530:17 	6k1/4Q3/2P2K2/p7/P3p1P1/8/1q6/8 w - - 9 72
+m3:133818:15 m3:209680:32 m3:531140:61 m3:831145:130 	6kr/2b1R2p/7p/3p1N2/8/1B4P1/3r1PP1/2R3K1 w - - 1 41
+m3:40581:5 m3:66418:10 m3:165749:20 m3:261066:41 	7k/5r2/p1p5/8/P3Q1R1/5pPK/7P/8 w - - 3 49
+m3:11870:2 m3:16401:3 m3:54345:8 m3:77536:14 	8/1R3k1p/5p2/8/8/2P5/PPrr4/6K1 b - - 3 38
+m3:24533:3 m3:41281:6 m3:93425:11 m3:140208:20 	8/1p3pk1/p4Qp1/2q5/8/P2p1P1b/1Pr1n1PP/3RRK2 b - - 4 37
+m3:30563:4 m3:31256:5 m3:105558:16 m3:154358:28 	8/3R4/2k5/5Q2/K7/8/8/1r5q w - - 16 83
+m3:65214:8 m3:95454:15 m3:277995:35 m3:373231:61 	8/6kp/p3P1p1/3pP3/7K/3n1qN1/7P/8 b - - 1 43
+m3:37650:4 m3:42255:7 m3:178247:23 m3:301187:49 	8/6p1/P1p1pPk1/P2p4/7Q/2P2R2/qr4PK/8 w - - 1 38
+m3:24699:3 m3:30846:5 m3:118950:19 m3:161865:28 	8/8/3p2R1/1p4p1/4PkPP/4n3/2r5/6K1 b - - 0 73
+m3:15792:2 m3:21587:3 m3:47187:5 m3:65188:10 	8/k1p5/p5p1/n1q5/1R1Q4/7P/5PK1/8 w - - 4 59
+m3:14212:1 m3:20502:3 m3:70311:8 m3:83219:14 	Qr4kr/5ppB/3b1n2/8/3P4/4Pp1q/PP3P2/R1B2RK1 b - - 0 23
+m3:125052:15 m3:204564:35 m3:499074:63 m3:789174:129 	k2r4/Pq4p1/4p3/Q1ppP2r/3P3p/1R3b1P/5BP1/1R4K1 w - - 1 37
+m3:39817:5 m3:40229:7 m3:93097:12 m3:154892:27 	n7/7r/2pP1R1p/3p1B2/5p1k/1p2P2P/6PK/8 w - - 0 50
+m3:13210:1 m3:28344:4 m3:66417:7 m3:137716:20 	r1b1N1kr/1p2Q2p/6pB/p2p1p2/2q5/5N2/PPP2bPP/R3R1K1 w - - 0 21
+m3:17106:2 m3:42634:6 m3:122174:13 m3:179120:28 	r2r1n1k/2q2p1N/p3pNpQ/2p1P3/PpR5/7P/1P3Bb1/R6K w - - 0 29
+m3:245658:25 m3:342628:54 m3:1259506:131 m3:2055335:325 	r4k2/p1n2Np1/2p1P1Q1/1p1p2p1/1P1N4/P7/2P2RP1/6K1 w - - 1 33
+m3:12672:1 m3:21299:3 m3:52290:6 m3:84098:13 	r4r2/pp3pk1/2p3pp/4P2N/P1B5/5b1q/1P1Q1P2/R3R1K1 b - - 9 28
+m3:107573:13 m3:160608:28 m3:330980:42 m3:667528:117 	r4rk1/7p/p1Nppp1B/1p6/2p1P1b1/P5Q1/1P3PP1/3R2K1 w - - 2 30
+-:60350:10 -:71704:16 -:204637:38 -:463433:95 	r4rk1/pp3p2/3bn2R/3p1QpN/4p3/P7/2BN2PK/R7 w - - 1 28
+m3:273994:31 m3:409414:67 m3:1119048:129 m3:1872077:304 	r5kr/1p1b4/p2QpBB1/8/3P3P/2P5/6K1/1R6 w - - 3 38
+m3:69667:7 m3:156841:22 m3:192273:23 m3:302304:43 	r5rk/1pB4p/p3BRpP/2P5/3p4/8/P5PK/5R2 w - - 1 31
+m3:135716:16 m3:204593:34 m3:785674:98 m3:1217369:199 	rr5k/2n3Rp/8/p5N1/P7/1pQ2p2/5PKP/4R3 w - - 0 32
+m4:109540:14 m4:101735:18 m4:328114:50 m4:600342:109 	1Q2R3/6k1/2pp1p1p/6p1/1p6/3K3P/1PP2q2/r7 b - - 7 49
+m4:33494:4 m4:41274:6 m4:105890:12 m4:147933:26 	1Q3b1k/5R1p/1p1q4/1P1Bp1p1/8/6P1/6KP/8 w - - 3 36
+m4:57467:7 m4:83033:13 m4:239632:30 m4:322577:53 	1R3r2/4Q3/6kp/6p1/4P3/2p2P1P/6PK/2q5 w - - 3 49
+m4:2589:0 m4:4535:0 m4:5426:0 m4:10804:1 	1R4k1/5pp1/8/3P4/4p2P/5pP1/4rP2/r3NK2 b - - 2 45
+m4:34961:6 m4:49881:9 m4:76383:12 m4:138624:26 	1R6/p5kp/6p1/3p1q2/N3p3/P3n1P1/1P5P/R5K1 b - - 2 31
+m4:6347:0 m4:9615:1 m4:33456:3 m4:46970:7 	1kn5/2Q5/1p4p1/1P6/4r1P1/1P3p1q/P4P2/3R2K1 b - - 0 51
+-:12939:2 -:21717:3 -:71916:11 -:100896:17 	2r1r1k1/6q1/1pbBp1R1/p2pP3/P1pP3Q/7P/5P2/1R4K1 w - - 1 48
+m4:148169:18 -:33313:6 m4:85393:15 -:119533:22 	2r2k2/1p3p1b/p2P1Q1p/6p1/3B1p2/P1N2R1P/6PK/2q5 w - - 3 37
+m4:11323:1 m4:37795:6 m4:99737:13 m4:134574:23 	2r2k2/6RR/4P1p1/p4p2/3K1P2/P5r1/8/8 w - - 3 48
+m4:15947:1 m4:30441:4 m4:82083:8 -:78543:12 	3r1rk1/1p4p1/p2p1pP1/3Rp2Q/8/6P1/PPq2PB1/1K5R w - - 0 25
+-:9330:1 -:15248:3 -:42366:6 -:68770:12 	3r2nr/Nn1kb3/4pp2/1B1p3q/3B2p1/6p1/P1P5/3Q1RK1 b - - 1 24
+m4:107016:11 m4:141188:23 m4:429997:49 m4:619966:105 	3r2r1/1p1B1p2/3Rp3/2k1B1p1/4P2p/5P2/6P1/R5K1 w - - 3 37
+-:6552:1 -:6463:1 -:31996:4 -:52693:7 	3r4/p1p4k/6p1/8/2N3B1/1P1Q2qP/P7/7K b - - 0 31
+m4:94062:13 m4:186038:28 m4:309119:42 m4:445099:71 	4r1k1/R2b3p/1B1p2p1/P2PpP2/7Q/3q1PP1/6PK/8 w - - 2 36
+-:20684:4 m4:227312:38 m4:702695:88 m4:982859:164 	4rk2/7Q/1pq5/2pR1p2/2P5/3B4/r1P3K1/3R4 w - - 4 48
+m4:8870:1 m4:11748:2 m4:27383:3 m4:49808:8 	5k2/2R3R1/4P3/4rK1p/p4p2/6b1/2P5/8 w - - 3 40
+m4:50543:8 m4:94977:18 -:113964:21 m4:304509:51 	6k1/1p3rP1/2p2PQ1/4p3/3P4/4PRK1/q7/8 w - - 1 42
+-:5522:1 -:9704:2 -:22792:4 -:40644:8 	6k1/5p1p/2R5/p7/5p2/P5qP/1PP3P1/4r1QK b - - 6 33
+m4:67389:7 m4:113623:17 m4:316476:37 m4:488304:77 	6k1/7p/p6Q/4p3/1Pp3r1/5P2/1qB4K/5RR1 w - - 3 35
+m4:234604:25 m4:349797:55 m4:992653:118 m4:1619618:256 	6k1/Q2b1pp1/4qb1p/3p1p2/6P1/5P1P/1r4B1/K1R4R b - - 1 34
+m4:26685:3 -:36082:4 m4:124853:13 m4:194333:31 	6k1/p2R1p2/6p1/1p1Q4/8/n3P1P1/5qKP/8 w - - 0 37
+-:8955:1 m4:149375:23 m4:396321:43 -:90541:14 	7r/1p3p2/4k2p/3n3P/4p1p1/rPbR4/5PPN/1K5R b - - 0 28
+m4:32816:4 m4:138093:25 m4:201745:26 m4:769026:125 	8/4Ppk1/1pQ5/2pp4/p2P1K2/r1P2P1P/8/8 w - - 1 50
+m4:69169:8 m4:122740:18 m4:287114:36 m4:541362:79 	8/5Qp1/kpp1p1p1/p5P1/P2PR3/7r/1PPbK3/R6q b - - 5 35
+-:7292:1 -:9458:1 -:19104:3 -:28680:5 	8/8/1P6/P7/5k2/4p2P/2r5/6K1 b - - 0 60
+m4:41617:5 m4:65289:11 m4:180121:24 m4:282997:50 	8/8/2R1Q3/5p2/2pp4/3k3P/5KP1/rq6 w - - 1 48
+-:14479:2 -:31664:6 -:40806:8 -:103916:19 	8/8/2p2p1k/p3p3/4P1Q1/2PR4/1r3KP1/8 w - - 1 45
+m4:36525:4 m4:43047:7 m4:132384:14 m4:161718:24 	8/8/6B1/6PP/4p3/4kr2/2p3K1/8 b - - 1 80
+m4:26693:3 m4:70622:10 m4:97285:13 m4:173601:29 	8/Q7/5pkp/1p3P1p/1P6/P3p1P1/3r1q2/R6K b - - 0 44
+-:7233:1 -:10282:2 m5:113826:14 m5:168136:28 	8/p3Q2p/p3pn1k/4N3/8/1P5P/q5PK/8 w - - 2 35
+m4:43442:4 m4:63349:10 m4:163644:19 m4:239881:38 	R1q2Q2/1p4pk/1p2p1p1/1n1pP2p/3P3P/2P1B1P1/5PK1/4r3 w - - 6 38
+-:7299:0 -:10028:1 m4:52330:5 m4:76936:12 	R6k/1b2p2p/2p3p1/2N1Nn2/5P2/7P/6PK/2rr4 b - - 1 35
+m4:101966:18 m4:157550:30 m4:439791:66 m4:711399:137 	r2b1R2/pp1N2pk/4p3/1Q1p4/1P6/P7/1q4PP/7K w - - 2 40
+m4:66571:7 m4:96942:16 m4:280741:34 m4:410891:70 	r3r2k/6pp/R2p4/1P1P1pb1/2P5/4Qp2/5PqP/2R1K3 b - - 3 30
+-:17409:3 m4:319587:59 m4:1246105:151 m4:1783020:333 	r4rk1/p3np2/7B/7Q/6b1/P1K1p3/4B1RP/1R6 w - - 1 27
+m4:57264:7 m4:91982:14 m4:242188:26 m4:329705:53 	r5k1/2R2p2/4p3/2n1P1NQ/4q3/6P1/5PK1/8 w - - 2 52
+-:9831:2 -:18853:5 -:30698:7 -:72726:17 	r5k1/pp1Q3p/6p1/2n2p2/2pP4/B3R3/6PP/3R2K1 w - - 1 33
+-:33661:5 -:90205:16 m4:678072:91 m4:1449242:234 	r7/3p2kp/4p1p1/2p5/p1N1PQ2/P7/B1P3K1/5R2 w - - 0 34
+-:17393:3 -:45847:9 -:54891:11 -:69723:12 	r7/pp4k1/5rp1/1nPp1Q1R/8/1P6/2P2P2/2K3R1 w - - 0 33
+-:24095:5 m4:131445:25 m4:396221:59 m4:575665:109 	rn3r2/pp4k1/2p5/7Q/8/7P/P1qN1P2/4R1K1 w - - 0 27
+-:6870:1 m4:141773:23 m5:244516:37 m4:489077:86 	rn4k1/p4q2/2p1B3/1pbp1p2/7R/2N3P1/PPP1Q2P/7K w - - 0 25
+m4:54695:8 -:126480:21 m4:1366566:164 m4:5606041:860 	rqb2k2/1pr5/4p1Q1/1P2N1pp/2R2n2/P3P3/KB5P/5R2 w - - 10 34
+-:7713:1 -:7413:1 m5:64958:8 m5:93506:14 	1R6/5k2/4p2p/1p2P3/1P3np1/3r1P2/1P3P1P/4K3 b - - 0 41
+-:15644:2 -:22914:3 -:94474:15 m5:381361:67 	1r3k2/3Q4/p2N1p2/2pqp3/2P4P/1P4PK/8/1R6 w - - 0 52
+-:68452:12 m5:464405:80 m5:820092:121 m5:1642613:273 	1r5k/2p3pp/3pQ3/1P1P4/2q5/4K3/r4P1P/3R1R2 b - - 7 36
+-:39709:5 m5:299177:41 m5:302708:42 m5:775355:113 	1rr3k1/5p1Q/p7/q2ppbPp/3P4/P3RP2/2P4P/2K3NR b - - 0 25
+-:24054:4 -:41068:8 m5:229905:36 m5:467814:82 	2Q5/1p3k2/p3pp2/3p4/6r1/1N3NP1/PP2qnKP/2R5 w - - 1 35
+-:7891:1 -:29215:5 -:49054:8 -:156985:21 	2b3k1/r2R4/p3p1B1/1p2p3/1Pq2p1b/P1P4Q/5PPP/3R2K1 w - - 3 42
+-:6992:1 -:10205:2 -:26908:5 m5:671533:107 	2b3nQ/5kP1/p1p1p3/2bpB3/4p1p1/1P6/2P2PP1/1K1R4 w - - 0 27
+-:60879:11 m5:326675:65 m5:1004299:142 m5:1657253:312 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+-:61938:8 -:115228:18 m5:732159:91 m5:896401:136 	2r4k/1p5B/p3pQ1p/P2pb3/1P3q1P/5P2/4bP2/1N4K1 b - - 1 26
+-:8813:1 -:23150:3 -:46173:6 m5:232911:35 	2r5/1p3R2/p5pk/3PQ3/1P5K/P7/6q1/8 b - - 0 65
+-:19952:4 -:64930:14 -:143101:32 m5:854477:169 	3R4/1p3k2/pB6/6p1/2PK4/2R5/P5qP/4r3 b - - 9 45
+-:15158:2 -:20259:3 -:53780:8 -:105168:21 	3R4/8/7p/6k1/3PP1P1/2r5/4K3/r7 b - - 14 62
+-:9037:2 m5:413518:72 m5:1189168:153 m5:1832657:311 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+-:14524:2 -:45337:9 -:78320:13 -:136039:24 	4N3/8/3P1ppk/4p2p/4P2P/1n1P2P1/Q4PK1/3q4 w - - 5 46
+m5:53682:8 m5:108460:19 m5:190860:31 m5:242369:44 	4bq2/7k/4P1p1/p5Q1/P1pB1P1p/7P/6P1/6K1 w - - 3 46
+-:33829:4 -:80931:13 -:92478:15 m5:1045112:167 	4k3/pp3qb1/2p5/2Q1p3/1P6/P1PrBb1p/6RP/6K1 b - - 1 37
+-:17770:2 m5:55004:9 m5:134948:24 m5:240474:38 	5Q2/7p/1R3pk1/6p1/2p1P1P1/K1P3b1/5r2/6n1 w - - 21 63
+-:12608:1 -:12011:2 -:27871:4 -:40876:7 	5Qk1/6r1/p2p1p2/3PpP2/4B2P/5P1P/3r1q2/1R5K b - - 0 63
+-:12853:2 m5:54939:8 m5:116207:14 m5:192568:34 	5k2/3R3p/p7/5N1R/1P2K3/5r1P/5r2/8 w - - 7 49
+-:4255:0 m5:44750:8 m5:93065:12 m5:135007:23 	5k2/4R1R1/p7/2n4p/3B4/7P/2n2P1K/4r3 w - - 5 47
+-:32186:6 -:63447:12 -:56505:10 m5:816920:132 	5r1k/8/pQ6/1p2R1B1/6P1/2P4P/1P3P1K/1q6 w - - 1 39
+-:25041:3 -:39310:6 m5:142013:18 m5:217132:32 	5r2/2Q3k1/3p2p1/7p/p6P/P1P2q1b/5B1K/8 b - - 0 44
+-:16088:2 -:25182:4 -:16969:3 -:27399:5 	6k1/3R4/P6p/5pp1/3p2P1/3K1P2/8/4b3 w - - 3 48
+-:12583:2 -:12262:3 -:88845:13 -:323031:59 	6k1/3r2b1/4p3/2P5/2P5/P5KP/3p1PP1/8 b - - 1 39
+-:8698:1 -:17057:2 -:31348:3 m5:99627:15 	6k1/4rp2/8/p1Q3K1/7P/8/8/8 w - - 7 53
+-:26586:4 -:42569:8 m5:274099:38 m5:485083:79 	6k1/p6r/Q1p1q1p1/2P5/P2pN3/3PbKP1/8/4R3 b - - 6 40
+-:16416:2 -:31151:4 m5:68142:10 m5:88634:13 	6r1/2RR2pk/5P1p/p3N3/8/4b1PK/7r/8 w - - 0 41
+-:20626:4 -:42962:8 m5:202228:30 m5:420248:78 	6rk/5rqp/p7/2P1p3/P3Q3/7n/1P4P1/R2R3K b - - 1 32
+-:4092:0 -:6083:1 -:11531:2 -:20886:3 	7k/5R2/6K1/3R3p/6r1/8/8/8 w - - 3 86
+-:1743:0 -:5954:1 -:10022:1 -:18237:2 	7k/pR3K1p/6p1/4bp1r/5P2/1B4P1/8/8 w - - 6 54
+-:15433:2 -:26344:5 m5:102278:17 m5:228037:40 	8/1p3Q1p/4Np2/8/Pbp1P2k/8/K7/5q2 b - - 15 54
+-:4509:0 m5:9080:1 m5:19674:2 m5:32925:6 	8/1pp2R1P/p5k1/6N1/5P2/7K/3n2P1/7r w - - 1 53
+-:18457:2 -:20973:3 -:66286:8 -:183326:25 	8/2P3pk/4Bp1p/p1K5/1p6/5P2/7P/8 w - - 0 50
+-:19262:4 -:35919:7 -:64890:12 m5:240750:49 	8/2Q5/6kp/2pP1bp1/2P2P2/3p3P/5PK1/4q3 b - - 2 38
+-:11056:2 -:19037:4 -:37379:5 -:181085:27 	8/2k2P2/2b5/p2p4/1p3K2/8/P5Q1/8 w - - 0 52
+-:14372:2 -:11887:2 m5:82852:12 m5:104394:17 	8/5Qk1/p2p4/2pP2q1/2P5/p4p2/6N1/1r2R1K1 b - - 0 61
+-:27492:4 -:62383:12 -:165687:23 m5:927957:152 	8/5p1k/3R2p1/pP6/r1q5/4K3/8/8 b - - 1 57
+m5:17072:2 m5:28646:4 m5:74355:8 m5:122613:19 	Q7/5pk1/4N3/1p2P1pp/1P1P3b/7K/5q1P/8 b - - 0 42
+-:36825:6 -:60057:8 m5:187117:25 -:113523:20 	R2Q1bk1/5q2/4bP1p/2p1P3/3pB3/7P/2P3PK/8 w - - 3 50
+-:29340:4 -:47249:8 m5:701954:91 m5:847424:136 	r1b5/1p3kpp/8/p1PPBpQ1/1n6/6q1/P4RBP/4R1K1 w - - 0 28
+-:7456:1 m5:196699:30 -:17470:4 m5:1371904:195 	r1k3r1/pR3p2/Bp6/4q3/7Q/P5P1/1P4KP/8 w - - 4 36
+-:14651:3 m5:157394:30 m5:314046:46 m5:527597:103 	r3bk2/1p4pQ/2p1p2p/2q1P3/2p3P1/8/2B3KP/3RR3 w - - 6 33
+m5:109797:16 m5:179471:34 m5:404477:59 m5:711707:130 	r4rk1/pq2b3/4p2Q/2n1p2P/1pP5/4B3/PP6/2KR3R w - - 4 28
+-:3117:0 -:16124:2 -:49756:6 -:81614:12 	r6k/3b1pqp/p2p1p2/2pP1P2/4P2Q/P1P3RP/2P4K/R7 w - - 3 36
+-:22756:3 -:32387:6 -:113653:15 m5:238269:42 	r7/p5Rk/2p1p2p/2B1PP2/3P3n/P1P4q/1r3P2/2RQ2K1 b - - 0 35
+-:12228:1 -:27738:5 -:74491:11 -:145888:23 	1Q6/8/P3R3/8/k7/6K1/r7/3q4 w - - 2 74
+-:4114:1 -:14268:3 -:18394:4 -:50459:11 	1k2r3/pp6/2pP2p1/2Q5/4PPK1/P3B2r/4R3/3R3q b - - 6 36
+-:4176:0 -:9193:1 -:18007:2 -:47384:7 	1k6/8/2K5/6R1/1P6/8/8/5b2 w - - 1 72
+-:34724:6 -:46466:10 -:117246:20 m6:612077:104 	1n3rk1/1QN4p/2p5/1pP1P3/8/P3q2P/8/1R5K b - - 1 38
+-:15021:3 -:13379:3 -:47992:9 -:34640:8 	1q1k1r2/4p2p/p3p2b/6p1/3P4/4PB2/PPr5/R1B1K1R1 b - - 1 31
+-:11744:1 -:16240:3 m6:60455:8 m6:113277:20 	1r1rN1k1/3R1p1p/5Qp1/2p1P3/P4P2/2p3nP/5qP1/5RK1 w - - 6 33
+-:4694:1 -:12320:2 -:34762:6 -:63444:12 	2kr4/Qp1rR3/p5p1/P7/4P2p/3PB2P/1P4PK/3q4 w - - 7 42
+-:3116:0 -:3244:0 -:5560:1 -:10823:2 	2r2rk1/pp5p/3p2p1/3P2P1/5p2/P1b2P2/1qN1K2Q/3R3R b - - 1 28
+-:15509:2 -:20899:3 -:150669:22 -:22971:5 	2r3k1/1b1p1p2/3PpPp1/4P2p/P4B2/1P5P/4q1P1/6QK b - - 0 48
+-:15381:3 -:22258:5 -:80581:15 m7:1746746:254 	2r4r/kq3pb1/N3p1p1/QPp1Pn1p/2PPRP2/7P/5BP1/R5K1 w - - 1 31
+-:3675:0 -:6288:1 -:22666:2 -:32992:5 	3RR1nk/6b1/6p1/p5Np/P4P2/7P/8/1r1K4 w - - 11 46
+-:16779:3 -:26152:5 -:54860:11 -:148875:28 	4Q3/p7/2p2p2/P3n2k/7P/2P3P1/5q2/7K b - - 4 42
+-:32804:5 -:60843:9 -:215000:34 -:358009:58 	4r1B1/7k/2b3p1/6Bp/3p1b1P/P1P4q/5Q2/1R4K1 b - - 3 36
+-:9805:2 -:24212:4 -:51388:10 -:99962:20 	4rk2/1R6/6PP/2pR4/3n4/1p4K1/8/8 w - - 3 73
+-:10695:2 -:30786:6 -:55434:11 -:115450:23 	5R2/2p2R1p/7k/n7/8/1p1B4/3q2PP/7K w - - 6 42
+-:100771:18 -:161230:27 m6:462675:71 m6:557909:96 	5qr1/7k/4R2b/p3QppP/1nP5/1PB2NP1/6K1/8 w - - 1 36
+-:13815:3 -:9469:2 -:41429:8 -:90337:18 	5r2/1R6/p2p4/P1pPk2p/B1P1p1pP/8/1P2r3/6K1 b - - 0 58
+-:11570:2 -:30587:5 -:42105:6 m6:120315:18 	7k/5p1p/p2p1N2/2p2P2/4P3/1r3n1P/3K2R1/6R1 w - - 2 42
+-:3052:0 -:4474:0 -:16035:1 -:39809:5 	8/2N1Pkp1/1p1P3p/2p2p2/5p2/1P3P2/6PP/b4K2 w - - 3 41
+-:1805:0 -:2106:0 -:6931:1 -:25924:5 	8/2r2qkp/4QNp1/3P4/8/7P/1p4PK/4r3 b - - 1 45
+-:3353:0 -:5400:1 -:11249:1 -:13279:2 	8/6qk/4Q3/r2B1p2/p6p/P7/3p1P1P/4R2K w - - 0 34
+-:40060:7 -:70726:14 -:182026:32 -:281094:59 	8/pQ3b2/2p2k2/2N1b3/2n5/P5P1/3q2BK/8 b - - 6 44
+-:38470:6 -:38146:8 -:134501:21 -:222735:42 	r5rk/1pp4p/5b1q/3P1pN1/8/PQ2P2b/1PBN4/R5K1 b - - 0 31
+m2:4396:0 m2:7422:1 m2:18484:2 m2:27709:4 	1krbrb2/2p1p1p1/K1P1P1P1/8/8/2Q5/8/8 w - - 0 1
+-:4198:0 -:10613:1 -:18750:3 -:26731:4 	1r6/7K/4k3/8/8/p1p1p2p/P1P1P2P/RBRB4 b - - 0 1
+m2:8480:1 m2:14680:2 m2:42879:5 m2:66905:10 	2brbr1k/1p1p1p2/1P1P1P2/8/5K2/8/8/Q7 w - - 0 1
+m2:22495:3 m2:29863:4 m2:65018:8 m2:75532:12 	2brbr2/1p1p1p2/1P1P1P2/8/2Q5/5K1k/8/8 w - - 0 1
+m2:6498:0 m2:13483:1 m2:20624:2 m2:33578:4 	2k1brbr/3p1p1p/3P1P1P/8/8/8/5QK1/8 w - - 0 1
+m2:10269:1 m2:17696:2 m2:22276:3 m2:47815:7 	2k5/8/8/8/3q4/2p1p1p1/2P1P1P1/2RBRBK1 b - - 0 1
+m2:7138:1 m2:16442:2 m2:26102:3 m2:38891:6 	2rbrbk1/2p1p1p1/2P1P1P1/8/2Q5/8/8/2K5 w - - 0 1
+-:7061:1 -:12060:1 -:8233:1 -:14171:2 	3k4/8/K7/5q2/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+m2:15064:1 m2:23650:3 m2:61394:7 m2:57526:8 	4K3/8/8/4k3/5q2/p1p1p3/P1P1P3/RBRB4 b - - 0 1
+m2:20232:2 m2:12022:1 m2:23176:3 m2:72951:9 	4brbr/3p1p1p/3P1P1P/8/8/8/2Q1K3/6k1 w - - 0 1
+m2:3507:0 m2:4411:0 m2:13157:1 m2:16471:2 	4brbr/p2p1p1p/P2P1P1P/2R5/8/8/4K3/7k w - - 0 1
+-:3829:0 m2:12664:2 -:15099:2 -:13159:2 	4brbr/p2p1p1p/P2P1P1P/6R1/8/K7/8/1k6 w - - 0 1
+m2:12981:1 m2:23370:3 m2:38711:5 m2:77004:11 	4k3/8/3q4/8/8/1p1p1p2/1P1P1P2/2BRBR1K b - - 0 1
+m2:10211:1 m2:9021:1 m2:20297:2 m2:38512:4 	7q/8/5k2/8/8/3p1p1p/3P1P1P/3KBRBR b - - 0 1
+m2:13843:2 m2:23956:4 m2:37606:5 m2:49402:7 	8/3k4/8/7q/8/1p1p1p2/1P1P1P2/1KBRBR2 b - - 0 1
+-:2278:0 -:2819:0 -:7385:1 -:8754:1 	8/4k3/1r6/8/8/p1p1p2p/P1P1P2P/RBRB2K1 b - - 0 1
+m2:4727:0 m2:5409:0 m2:10019:1 -:220:0 	8/7r/1k6/8/8/p2p1p1p/P2P1P1P/1K2BRBR b - - 0 1
+m2:1341:0 m2:2672:0 m2:4068:0 m2:13445:2 	8/8/2n5/8/8/p1np1p1p/P2P1P1P/K1k1BRBR b - - 0 1
+m2:4722:0 m2:5872:1 m2:15108:2 m2:20704:3 	8/8/3n4/8/8/pn1p1p1p/P2P1P1P/1k1KBRBR b - - 0 1
+m2:4450:0 m2:4521:0 -:439:0 -:219:0 	8/8/8/3r4/6k1/p2p1p1p/P2P1P1P/1K2BRBR b - - 0 1
+m2:16273:2 m2:15840:2 m2:37930:4 m2:43715:6 	8/8/8/4k3/6q1/p1p1p3/P1P1P3/RBRB1K2 b - - 0 1
+m2:9707:1 m2:10821:1 m2:39559:4 m2:40207:6 	8/8/8/7q/8/2p1p1p1/2P1PkP1/K1RBRB2 b - - 0 1
+-:4510:0 -:8035:1 -:2080:0 -:8872:1 	rbrb1K2/p1p1p3/P1P1P2k/Q7/8/8/8/8 w - - 0 1
+-:2911:0 -:4728:0 -:5532:1 -:11638:2 	rbrb1k2/p1p1p1Rp/P1P1P2P/8/8/2K5/8/8 w - - 0 1
+-:1802:0 -:2510:0 -:5080:0 -:8520:1 	rbrb4/p1p1p2p/P1P1P2P/2K5/8/k7/2R5/8 w - - 0 1
+m2:11332:1 m2:12699:1 m2:36409:4 m2:51350:7 	rbrb4/p1p1p3/P1P1P3/k7/2K5/7Q/8/8 w - - 0 1
+-:3111:0 -:9302:1 -:10609:1 m3:44105:7 	1krbrb1Q/2p1p1p1/2P1P1P1/2K5/8/8/8/8 w - - 0 1
+-:889:0 -:6255:1 -:14152:2 m3:28036:4 	1krbrb1Q/2p1p1p1/K1P1P1P1/8/8/8/8/8 w - - 0 1
+-:369:0 -:141:0 -:156:0 -:176:0 	3kbrbr/p2p1p1p/P2P1P1P/8/8/8/8/2KR4 w - - 0 1
+-:6691:1 -:7227:1 -:14713:2 -:18339:3 	4K3/1q5k/8/8/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+-:3725:0 -:3188:0 m3:69158:7 -:9547:1 	4brbr/3p1p1p/3P1P1P/8/1K6/2Q5/8/1k6 w - - 0 1
+m3:12249:1 m3:16620:2 m3:30245:4 m3:61905:8 	7K/8/3qk3/8/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+-:295:0 -:125:0 -:129:0 -:131:0 	8/2k5/8/8/r7/p2p1p1p/P2P1P1P/K3BRBR b - - 0 1
+-:9424:1 -:7013:1 -:18602:2 -:21389:3 	8/4q3/6K1/8/7k/p1p1p3/P1P1P3/RBRB4 b - - 0 1
+-:1747:0 -:2073:0 -:2731:0 -:3843:0 	8/5k2/8/8/4r3/p2p1p1p/P2P1P1P/3KBRBR b - - 0 1
+m3:12525:1 -:13428:2 -:19286:2 m3:68498:10 	8/8/2k3q1/8/8/2p1p1p1/2P1P1P1/1KRBRB2 b - - 0 1
+-:3552:0 -:4600:0 -:8591:1 -:2107:0 	8/8/3q4/8/8/p1p1p3/P1P1P3/RBRBk2K b - - 0 1
+-:3694:0 -:5383:1 m3:21237:3 m3:45108:7 	8/8/7k/8/8/1p1p1p2/1P1P1P2/q1BRBRK1 b - - 0 1
+-:943:0 -:154:0 -:301:0 -:462:0 	8/8/8/2r3k1/8/p1p1p2p/P1P1P2P/RBRB3K b - - 0 1
+-:6320:1 -:7499:1 -:11816:2 m3:28022:4 	8/8/8/5k2/8/2p1p1pq/2P1P1P1/1KRBRB2 b - - 0 1
+-:3441:0 -:6173:1 -:21936:3 m3:45756:6 	Q1brbrk1/1p1p1p2/1P1P1P2/8/8/5K2/8/8 w - - 0 1
+-:227:0 -:176:0 -:227:0 -:237:0 	k3brbr/p2p1p1p/P2P1P1P/8/4K3/8/8/R7 w - - 0 1
+-:5107:0 -:6247:1 -:8383:1 -:14781:2 	rbrb4/p1p1p1k1/P1P1P3/6K1/8/3Q4/8/8 w - - 0 1
+-:3772:0 -:13460:2 -:7039:1 -:18472:3 	rbrb4/p1p1p3/P1P1P3/8/8/8/5k1K/1Q6 w - - 0 1
+-:673:0 -:85:0 -:86:0 -:86:0 	rbrbk3/p1p1p2p/P1P1P2P/6K1/8/7R/8/8 w - - 0 1
+-:1769:0 -:2155:0 -:2519:0 -:4085:0 	rbrbk3/p1p1p2p/P1P1P2P/8/1R2K3/8/8/8 w - - 0 1
+-:1076:0 -:2041:0 -:7430:1 -:9048:1 	1K6/2r5/8/3k4/8/p2p1p1p/P2P1P1P/4BRBR b - - 0 1
+-:545:0 -:874:0 -:480:0 -:1049:0 	1k2brbr/p2pKpRp/P2P1P1P/8/8/8/8/8 w - - 0 1
+-:10637:1 -:4807:0 -:25094:3 -:17665:3 	4brbr/3p1p1p/3P1P1P/3K4/2Q5/8/1k6/8 w - - 0 1
+-:1176:0 -:3455:0 -:5986:1 -:7535:1 	4brbr/p2p1p1p/P2P1P1P/8/1K6/2R5/k7/8 w - - 0 1
+m4:4621:0 -:5111:0 -:6408:1 -:9265:1 	7K/4k3/8/8/8/p1p1p2p/P1P1P2P/RBRB3r b - - 0 1
+-:9431:1 -:11436:2 -:14707:2 -:35974:6 	7K/8/3k4/8/q7/p1p1p3/P1P1P3/RBRB4 b - - 0 1
+-:4877:0 -:10024:1 -:7389:1 -:19469:3 	k1K5/8/8/4q3/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+-:911:0 -:1100:0 -:2416:0 -:2760:0 	k3brbr/3p1p1p/3P1P1P/8/K7/8/8/5Q2 w - - 0 1
+-:1073:0 -:2299:0 -:5140:0 -:5044:1 	rbrb4/p1p1p2p/P1P1P2P/8/8/8/7R/1k1K4 w - - 0 1
+-:2343:0 -:6413:1 -:16331:2 m4:64085:8 	rbrb4/p1p1p3/P1P1P3/8/1k1K4/6Q1/8/8 w - - 0 1
+-:3686:0 -:2607:0 -:14927:2 -:10847:2 	rbrb4/p1p1p3/P1P1P3/k3K3/2Q5/8/8/8 w - - 0 1
+-:1199:0 -:2386:0 -:8906:1 -:12488:2 	4brbr/3p1p1p/1k1P1P1P/8/K1Q5/8/8/8 w - - 0 1
+-:1505:0 -:3896:0 -:5107:0 -:8564:1 	7K/6r1/3k4/8/8/p2p1p1p/P2P1P1P/4BRBR b - - 0 1
+-:2397:0 -:3105:0 -:6608:1 -:12164:2 	8/1q6/8/4k3/8/3p1p1p/3P1P1P/K3BRBR b - - 0 1
+-:2603:0 -:4838:0 -:11027:1 -:9766:1 	8/8/K7/5r2/k7/p1p1p2p/P1P1P2P/RBRB4 b - - 0 1
+-:4259:0 -:6440:1 -:10290:1 -:15051:2 	rbrb4/p1p1p2p/P1P1P2P/8/1R6/8/8/3K3k w - - 0 1
+-:3663:0 -:3196:0 -:7307:1 -:7143:1 	rbrb4/p1p1p2p/P1P1P2P/8/8/8/1k1K4/2R5 w - - 0 1
+-:8008:1 -:6041:1 -:6178:1 -:9245:1 	rbrb4/p1p1p3/P1P1P3/6Q1/8/1K5k/8/8 w - - 0 1
+-:10408:1 -:4978:1 -:11702:2 -:14643:2 	rbrb4/p1p1p3/P1P1P3/8/1k6/8/2QK4/8 w - - 0 1
+m4:21010:3 m4:32801:6 m4:106860:12 m4:151957:23 	k7/6Q1/3K4/pp6/1P6/r2p4/8/8 w - - 2 80
+-:1600:0 m3:20146:3 m3:49840:5 m3:57107:8 	k7/6Q1/2K5/pp6/1P6/2rp4/8/8 w - - 4 81
+-:58794:10 -:91447:16 -:337311:54 -:472044:84 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+m4:178153:20 -:23046:4 m4:556458:66 m4:773257:125 	1r5k/2p1n1pp/3Q1r2/p2n1p2/2BPp3/2B1P2q/1P3P1P/2R1R1K1 b - - 3 23
+m3:150639:17 m3:204893:34 m3:490011:63 m3:971487:155 	1r5k/2p1n1pp/3r4/p2n1p2/3Pp3/2B1P2q/1P2BP1P/2R1R1K1 b - - 1 24
+m2:159195:22 m2:239275:41 m2:572372:78 m2:842578:145 	1r5k/2p1n1pp/6r1/p2n1p2/3Pp1B1/2B1P2q/1P3P1P/2R1R1K1 b - - 3 25
+-:10366:2 -:36220:7 -:68338:12 -:246042:40 	6k1/1b5p/pP3B2/2R5/2P1qb1p/1P3pP1/3r1P1P/5QK1 b - - 7 41
+-:16783:3 -:50283:9 -:199130:31 m5:1423148:236 	6k1/1b5p/pP3B2/2R5/2P1qb1p/1P3pP1/5r1P/3Q2K1 b - - 1 42
+-:12590:3 -:19846:4 -:57497:10 -:69189:14 	r5k1/5p2/8/2P5/4pp2/1p1n1PPp/7P/1Q5K b - - 0 48
+-:4094:0 -:4361:0 -:10637:1 -:28482:4 	r5k1/5p2/8/2P5/4pp2/3n1PPp/1Q5P/7K b - - 0 49
+-:9101:1 -:9817:1 -:36268:5 -:55169:9 	1R6/8/2p3p1/P5P1/1p2b2P/4kpK1/6B1/8 b - - 0 53
+-:6395:1 -:16360:3 m5:37231:6 m5:64536:12 	1R6/8/2p3p1/P5P1/1p2b2P/4k3/6pK/8 b - - 1 54
+m4:1076:0 m4:1430:0 m4:3792:0 m4:17553:3 	5R2/8/2p3p1/P5P1/1p2b2P/8/5kpK/8 b - - 3 55
+-:8921:1 m5:66140:10 m5:117229:17 m5:165901:29 	6rr/1p3k2/pPp1p3/2Pp1p1q/P2P1P1b/4PB2/1B4Q1/2R3KR b - - 0 59
+m4:98045:11 m4:146559:23 m4:413813:47 m4:573437:91 	6rr/1p3k2/pPp1p3/2Pp1p2/P2P1P1b/4Pq2/1B4QR/2R3K1 b - - 1 60
+-:27448:6 -:70419:17 -:102231:25 -:158166:37 	1r2r2k/8/p2pp1Q1/8/1PppP3/P2q3P/6P1/1R3RK1 w - - 0 35
+m3:49418:7 m3:90908:17 m3:200936:33 m3:328199:59 	1r2r2k/5R2/p2pp1Q1/8/1PppP3/P3q2P/6P1/1R4K1 w - - 2 36
+m2:9490:1 m2:14572:2 m2:47752:5 m2:67023:11 	1r2r2k/5R2/p2pp1Q1/8/1PppP3/P6q/6P1/1R5K w - - 0 37
+-:74244:12 -:134293:22 m5:518786:71 -:407285:70 	6k1/5pp1/6np/1PP1p3/1Q2P1P1/3r1q1P/1B1R4/6K1 b - - 0 42
+m4:204232:26 m4:332093:53 m4:822677:107 m4:1147275:197 	6k1/5pp1/7p/1PP1p3/1Q1BPnP1/3r1q1P/3R4/6K1 b - - 2 43
+-:8854:1 -:41971:7 -:78875:16 m5:2112258:326 	4R3/1p3Q2/p1n1p1p1/3P2k1/8/1b5P/5PPK/2q5 w - - 2 35
+-:19718:3 -:64168:14 -:111062:21 m6:2967499:452 	r2r2k1/2p2pbp/p1P3p1/6q1/1P1P1n2/2PBNb1P/1BQ2Pp1/R3R1K1 b - - 2 24
+-:6461:1 -:28840:4 m5:2439665:312 m5:6571545:959 	r2r2k1/2p2pbp/p1P3p1/6q1/1P1P4/2PBNb1n/1BQ2PpK/R3R3 b - - 1 25
+m4:582098:74 m4:1328511:185 m4:1804334:245 m4:2561415:339 	r2r2k1/2p2pbp/p1P3p1/6q1/1P1P4/2PBNb1n/1BQ2P1K/R5R1 b - - 0 26
+m3:495441:60 m3:1088834:143 m3:1922082:239 m3:3320222:468 	r2r2k1/2p2pbp/p1P3p1/5Bq1/1P1P4/2P1Nb2/1BQ2P1K/R5n1 b - - 1 27
+swept 7..10 at SeMultiCut 1 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/probcut/shipped.txt
+rc 0
+m2:9473:2 m2:14702:2 m2:30939:4 m2:49651:8 	1Rb2bkr/8/4NpPp/3p4/p7/6B1/6PK/8 w - - 4 44
+m2:56583:9 m2:71422:14 m2:230333:37 m2:496766:79 	1k1r3r/RPn1ppb1/Qn4pp/1Np1P3/2p5/5B2/1P3PPP/2B1K2R w K - 3 21
+m2:16322:2 m2:28233:5 m2:47057:8 m2:109455:23 	1k2r3/pp4Q1/2b1P3/2p2P2/6P1/2N5/P6K/4qR2 b - - 0 34
+m2:47983:7 m2:79932:16 m2:169732:31 m2:269310:57 	1n4r1/q4pBk/r2R4/p3n3/1p1P2Q1/P7/P5PP/2R3K1 w - - 4 30
+m2:8328:1 m2:14436:2 m2:32733:5 m2:65657:12 	1qr5/7k/b2p2pB/3p2P1/2p1P3/2P5/5QPP/1r3RK1 w - - 0 38
+m2:17359:2 m2:23614:4 m2:42006:6 m2:80083:15 	2Q5/R3Np1k/5P2/6p1/N7/4n1r1/P3b3/7K b - - 0 34
+m2:31470:4 m2:61647:11 m2:127739:19 m2:216374:41 	2R5/p4p1p/5pk1/5N2/4n3/4P1P1/r6P/5RK1 w - - 3 39
+m2:81852:9 m2:121770:19 m2:364132:40 m2:478842:76 	2b3k1/1p5p/6pb/3Pp3/P3P2P/6N1/1P3q2/7K b - - 0 41
+m2:45323:5 m2:57641:9 m2:159475:20 m2:236660:38 	2r2q1r/pp1k1B2/3p1p1p/5P2/2Q3b1/P5Pp/1P5P/2R1R1K1 w - - 3 27
+m2:264099:30 m2:393715:70 m2:1079970:134 m2:1730985:298 	2rqrk2/3nb3/p4nQ1/2p3N1/Ppb1RB2/8/1P1N1PPP/R5K1 w - - 9 27
+m2:21833:3 m2:36902:6 m2:64795:9 m2:138711:23 	3r1k2/4N1p1/6Q1/p1b5/5Pb1/6P1/3rR1KP/8 b - - 2 38
+m2:36692:4 m2:55532:10 m2:146431:19 m2:243662:43 	3r1r1k/1p4pn/pN1p3p/P2Pp2q/1pB1Pb2/3Q1P2/1PP2P2/RN1R1bK1 b - - 7 28
+m2:13798:1 m2:18945:3 m2:73781:7 m2:101549:19 	4k3/R5P1/p4p2/1p3PK1/2n5/8/6B1/2r5 w - - 0 43
+m2:49833:5 m2:65230:10 m2:159412:19 m2:274305:45 	4r1k1/1p2R3/pqpp3p/2n2Q2/8/P1N4P/1P3PP1/6K1 w - - 1 25
+m2:41523:4 m2:63777:10 m2:157845:18 m2:230268:38 	4r1k1/p4p1p/2p2p2/2N5/1PB5/5q1P/1PPr1P1K/RQ2R3 b - - 0 25
+m2:2546:0 m2:4846:0 m2:10323:1 m2:14788:2 	5rk1/pp3p1p/2p2PpQ/8/n7/P6P/1PP3Pq/5B1K w - - 1 27
+m2:66169:9 m2:95466:18 m2:237804:35 m2:359847:68 	6k1/1R3p2/7p/2b1B1nP/Q1P1P2K/P4P2/1P6/6q1 b - - 3 39
+m2:115299:14 m2:131560:23 m2:593022:72 m2:772165:137 	6k1/4n1p1/p6p/4P3/PpP1P1P1/1P1q4/3r3P/2R4K b - - 0 43
+m2:11767:1 m2:16044:2 m2:56579:7 m2:56122:9 	6qk/7p/2p2p1B/4R2P/4P1Q1/1p4P1/5P2/6K1 w - - 1 43
+m2:16841:3 m2:33522:6 m2:78544:14 m2:137834:27 	7k/2p3pp/8/p3P3/4PP2/P6b/4qQ1P/2B3K1 b - - 0 40
+m2:36858:4 m2:50084:8 m2:119042:14 m2:263956:40 	7k/pp6/4P1p1/7p/7P/6bK/P1B3P1/4q3 b - - 0 39
+m2:187329:20 m2:273507:44 m2:786352:91 m2:1013573:168 	7r/2N2Qpp/p4p1k/8/1b1R4/5PB1/5P1P/6K1 w - - 0 31
+m2:78287:11 m2:120875:16 m2:202334:26 m2:262568:42 	7r/p4kp1/1p1Ppn2/4PppB/8/2P1q3/PP3RPr/1R4K1 b - - 1 23
+m2:28151:4 m2:29046:4 m2:57246:7 m2:193617:32 	8/1kp5/1p2P3/3p1p2/3P3P/2P5/r6P/5qQK b - - 1 52
+m2:30064:4 m2:66433:11 m2:135445:20 m2:210696:35 	8/1p1r2k1/2p4p/3p3r/1Q1P1Rp1/P3P3/1P2BK2/2R4q b - - 4 39
+m2:16713:2 m2:25051:4 m2:70251:9 m2:133995:22 	8/2R5/p4pP1/1b1p4/1P4P1/6k1/1r6/6K1 b - - 4 52
+m2:16047:2 m2:33826:5 m2:55684:8 m2:73308:13 	8/3Q2pr/p7/8/2Nb3q/7R/P6K/4k3 b - - 1 43
+m2:3250:0 m2:5383:0 m2:10135:1 m2:15093:2 	8/8/5kp1/p1pPP3/2P5/P3b1Pp/7P/3b3K b - - 0 39
+m2:9605:1 m2:23771:4 m2:31591:5 m2:72794:13 	8/R2B4/7p/p1r3kP/P2r1p2/6pK/6P1/8 b - - 1 54
+m2:122796:12 m2:182294:28 m2:522800:58 m2:791202:121 	r1q1k3/pb1p1pQ1/1p1P2nB/n6p/1P4pP/2N5/P1B2PP1/R5K1 w - - 1 25
+m2:15977:2 m2:34208:5 m2:106444:15 m2:102686:16 	r2n4/1p2Q3/p1p4p/3P1kp1/2b2P2/P1P3PP/1P3K2/8 w - - 0 35
+m2:72507:8 m2:120257:19 m2:206304:24 m2:419923:66 	r2r3k/1q5p/1pp1pp1Q/3P4/5R2/2P3RP/P4PP1/6K1 w - - 0 28
+m2:190422:22 m2:244473:42 m2:853523:106 m2:1450607:249 	r4rk1/1b6/1P1p3p/p2Nb3/2P5/P4q2/2BB4/1RQ3K1 b - - 1 27
+m3:16698:2 m3:38606:5 m3:81654:10 m3:123284:19 	1Q6/pp3pk1/5b2/2P3p1/8/P5Pb/2p2P1P/5NK1 b - - 0 35
+-:24575:4 -:35208:6 -:130772:21 m5:763406:117 	1r6/5pk1/p2pp1p1/Q2B2n1/8/2P1P1q1/1PR3Pr/R5K1 b - - 4 31
+m3:12224:1 m3:18616:3 m3:65504:7 m3:108490:17 	2r4k/3R1Q2/7p/p1p3p1/4P3/P3N1PP/1q3PK1/5b2 w - - 1 39
+m3:22466:3 m3:86845:13 m3:68046:9 m3:313165:47 	3k3r/6R1/3K4/3B4/3N4/pp6/8/8 w - - 0 62
+m3:90762:11 m3:252453:30 m3:244196:29 m3:381771:56 	3r2k1/1bp4p/1p4rQ/p2pNp2/3P4/PqP3R1/1P3PPP/4R1K1 w - - 1 32
+m3:30801:3 m3:46135:7 m3:128454:14 m3:196152:30 	3r2k1/p3Q1p1/2p1p1rp/8/3P1P2/5P2/PP1K3P/R2R2q1 b - - 8 31
+m3:75037:8 m3:114463:19 m3:291840:34 m3:475849:75 	4Q3/1R4pk/4Pp1p/8/8/2B3P1/r4b1P/5K2 w - - 1 45
+m3:205397:26 m3:304347:48 m3:579182:73 m3:1062536:170 	4r2k/1p4rp/p1p3q1/P3b3/4p3/1QPnB2P/1P2n1B1/R5RK b - - 1 31
+-:5251:1 -:9584:1 -:20693:3 m3:94079:14 	5K2/5P1B/3k4/8/1p6/5P2/8/q7 b - - 1 59
+m3:52342:5 m3:73291:11 m3:370858:41 m3:593470:94 	5b1r/pp2pppp/k4n2/2Q5/q7/4B2P/PPP2PP1/3R2K1 w - - 1 20
+m3:9108:1 m3:12614:2 m3:48160:6 m3:43235:7 	5k2/R4ppQ/5b1p/1pp5/5p2/2PB3P/5PP1/4r1K1 w - - 1 35
+m3:96016:9 m3:125606:18 m3:435810:46 m3:581658:85 	5r2/1p4Nk/pqp2P2/3p4/1Pn3Q1/2P1p3/P3P3/2K2R2 w - - 3 40
+m3:247415:32 m3:394142:69 m3:1127588:147 m3:1742196:309 	5rk1/5p1p/3p2p1/1P2b3/6q1/1P4N1/r5PP/2KRQ2R b - - 5 27
+m3:35590:4 m3:53770:9 m3:266463:32 m3:392874:70 	6k1/1p1b3R/p1n1p2Q/3p3p/3P3P/P1B2rK1/1PB2n2/8 w - - 0 33
+m3:19844:3 m3:29685:5 m3:56229:9 m3:97160:17 	6k1/4Q3/2P2K2/p7/P3p1P1/8/1q6/8 w - - 9 72
+m3:110926:12 m3:176680:28 m3:449815:52 m3:703154:107 	6kr/2b1R2p/7p/3p1N2/8/1B4P1/3r1PP1/2R3K1 w - - 1 41
+m3:37215:4 m3:62797:9 m3:140371:17 m3:228708:35 	7k/5r2/p1p5/8/P3Q1R1/5pPK/7P/8 w - - 3 49
+m3:11870:1 m3:16401:3 m3:49681:7 m3:66736:12 	8/1R3k1p/5p2/8/8/2P5/PPrr4/6K1 b - - 3 38
+m3:22332:2 m3:39215:5 m3:92850:11 m3:146539:21 	8/1p3pk1/p4Qp1/2q5/8/P2p1P1b/1Pr1n1PP/3RRK2 b - - 4 37
+m3:30077:4 m3:29323:5 m3:97501:15 m3:148971:27 	8/3R4/2k5/5Q2/K7/8/8/1r5q w - - 16 83
+m3:63979:8 m3:93729:15 m3:271051:34 m3:360979:58 	8/6kp/p3P1p1/3pP3/7K/3n1qN1/7P/8 b - - 1 43
+m3:19213:2 m3:30898:5 m3:87107:12 m3:128021:21 	8/6p1/P1p1pPk1/P2p4/7Q/2P2R2/qr4PK/8 w - - 1 38
+m3:13245:1 m3:17655:3 m3:81638:14 m3:115798:19 	8/8/3p2R1/1p4p1/4PkPP/4n3/2r5/6K1 b - - 0 73
+m3:11206:1 m3:15145:2 m3:37253:4 m3:50414:7 	8/k1p5/p5p1/n1q5/1R1Q4/7P/5PK1/8 w - - 4 59
+m3:15370:1 m3:19739:3 m3:66931:7 m3:81916:14 	Qr4kr/5ppB/3b1n2/8/3P4/4Pp1q/PP3P2/R1B2RK1 b - - 0 23
+m3:77865:9 m3:127438:20 m3:317626:39 m3:541142:84 	k2r4/Pq4p1/4p3/Q1ppP2r/3P3p/1R3b1P/5BP1/1R4K1 w - - 1 37
+m3:30389:4 m3:33080:5 m3:79477:11 m3:173800:30 	n7/7r/2pP1R1p/3p1B2/5p1k/1p2P2P/6PK/8 w - - 0 50
+m3:13210:1 m3:28344:4 m3:64385:7 m3:148129:20 	r1b1N1kr/1p2Q2p/6pB/p2p1p2/2q5/5N2/PPP2bPP/R3R1K1 w - - 0 21
+m3:17106:1 m3:27240:4 m3:69069:7 m3:100689:15 	r2r1n1k/2q2p1N/p3pNpQ/2p1P3/PpR5/7P/1P3Bb1/R6K w - - 0 29
+m3:214857:22 m3:310519:49 m3:1301122:136 m3:2186794:348 	r4k2/p1n2Np1/2p1P1Q1/1p1p2p1/1P1N4/P7/2P2RP1/6K1 w - - 1 33
+m3:11161:1 m3:19271:3 m3:45688:5 m3:72157:11 	r4r2/pp3pk1/2p3pp/4P2N/P1B5/5b1q/1P1Q1P2/R3R1K1 b - - 9 28
+m3:75680:9 m3:111719:20 m3:262922:33 m3:619203:108 	r4rk1/7p/p1Nppp1B/1p6/2p1P1b1/P5Q1/1P3PP1/3R2K1 w - - 2 30
+-:60350:10 -:71704:16 -:204637:37 -:463433:94 	r4rk1/pp3p2/3bn2R/3p1QpN/4p3/P7/2BN2PK/R7 w - - 1 28
+m3:247509:29 m3:375801:63 m3:1035139:121 m3:1726028:280 	r5kr/1p1b4/p2QpBB1/8/3P3P/2P5/6K1/1R6 w - - 3 38
+m3:67365:7 m3:149164:22 m3:180146:21 m3:288783:40 	r5rk/1pB4p/p3BRpP/2P5/3p4/8/P5PK/5R2 w - - 1 31
+m3:135716:16 m3:204593:34 m3:743763:89 m3:1180854:188 	rr5k/2n3Rp/8/p5N1/P7/1pQ2p2/5PKP/4R3 w - - 0 32
+m4:61494:8 m4:65924:13 m4:178176:31 m4:460568:87 	1Q2R3/6k1/2pp1p1p/6p1/1p6/3K3P/1PP2q2/r7 b - - 7 49
+m4:19032:2 m4:23768:3 m4:63562:7 m4:86034:14 	1Q3b1k/5R1p/1p1q4/1P1Bp1p1/8/6P1/6KP/8 w - - 3 36
+m4:42969:5 m4:57657:9 m4:188121:23 m4:248776:40 	1R3r2/4Q3/6kp/6p1/4P3/2p2P1P/6PK/2q5 w - - 3 49
+m4:2589:0 m4:4535:0 m4:5426:0 m4:10804:1 	1R4k1/5pp1/8/3P4/4p2P/5pP1/4rP2/r3NK2 b - - 2 45
+m4:34961:6 m4:49882:9 m4:70245:12 m4:135883:26 	1R6/p5kp/6p1/3p1q2/N3p3/P3n1P1/1P5P/R5K1 b - - 2 31
+m4:6041:0 m4:9078:1 m4:31941:3 m4:45615:6 	1kn5/2Q5/1p4p1/1P6/4r1P1/1P3p1q/P4P2/3R2K1 b - - 0 51
+-:12939:2 -:21717:3 -:66211:10 -:99090:17 	2r1r1k1/6q1/1pbBp1R1/p2pP3/P1pP3Q/7P/5P2/1R4K1 w - - 1 48
+m4:87464:11 -:33313:6 m4:85393:15 -:105098:19 	2r2k2/1p3p1b/p2P1Q1p/6p1/3B1p2/P1N2R1P/6PK/2q5 w - - 3 37
+m4:11323:1 m4:37421:6 m4:82789:11 m4:112889:20 	2r2k2/6RR/4P1p1/p4p2/3K1P2/P5r1/8/8 w - - 3 48
+m4:16060:1 m4:30599:4 m4:77105:8 -:75326:11 	3r1rk1/1p4p1/p2p1pP1/3Rp2Q/8/6P1/PPq2PB1/1K5R w - - 0 25
+-:9330:1 -:15248:3 -:42259:6 -:65266:12 	3r2nr/Nn1kb3/4pp2/1B1p3q/3B2p1/6p1/P1P5/3Q1RK1 b - - 1 24
+m4:77583:8 m4:98910:16 m4:276259:32 m4:421922:71 	3r2r1/1p1B1p2/3Rp3/2k1B1p1/4P2p/5P2/6P1/R5K1 w - - 3 37
+-:6552:1 -:6463:1 -:31996:4 -:51777:7 	3r4/p1p4k/6p1/8/2N3B1/1P1Q2qP/P7/7K b - - 0 31
+m4:68263:10 m4:109618:16 m4:195767:28 m4:349369:53 	4r1k1/R2b3p/1B1p2p1/P2PpP2/7Q/3q1PP1/6PK/8 w - - 2 36
+-:20684:4 m4:199496:34 m4:567114:71 m4:790018:132 	4rk2/7Q/1pq5/2pR1p2/2P5/3B4/r1P3K1/3R4 w - - 4 48
+m4:8233:1 m4:10514:1 m4:23808:3 m4:44634:7 	5k2/2R3R1/4P3/4rK1p/p4p2/6b1/2P5/8 w - - 3 40
+m4:38364:6 m4:78720:15 m4:159901:26 m4:282114:46 	6k1/1p3rP1/2p2PQ1/4p3/3P4/4PRK1/q7/8 w - - 1 42
+-:5522:1 -:9704:2 -:22792:4 -:40644:8 	6k1/5p1p/2R5/p7/5p2/P5qP/1PP3P1/4r1QK b - - 6 33
+m4:30701:3 m4:58362:9 m4:144392:17 m4:240675:40 	6k1/7p/p6Q/4p3/1Pp3r1/5P2/1qB4K/5RR1 w - - 3 35
+m4:101324:12 m4:163078:26 m4:500810:63 m4:818256:127 	6k1/Q2b1pp1/4qb1p/3p1p2/6P1/5P1P/1r4B1/K1R4R b - - 1 34
+m4:24358:3 -:36082:4 m4:119516:13 m4:178138:28 	6k1/p2R1p2/6p1/1p1Q4/8/n3P1P1/5qKP/8 w - - 0 37
+-:8955:1 m4:66853:10 m4:182968:20 -:88095:13 	7r/1p3p2/4k2p/3n3P/4p1p1/rPbR4/5PPN/1K5R b - - 0 28
+m4:18705:3 m4:95355:17 m4:97617:13 m4:625283:95 	8/4Ppk1/1pQ5/2pp4/p2P1K2/r1P2P1P/8/8 w - - 1 50
+m4:47796:5 m4:91844:13 m4:215846:28 m4:353009:50 	8/5Qp1/kpp1p1p1/p5P1/P2PR3/7r/1PPbK3/R6q b - - 5 35
+-:7292:1 -:9458:1 -:13399:2 -:46393:7 	8/8/1P6/P7/5k2/4p2P/2r5/6K1 b - - 0 60
+m4:39355:5 m4:62527:11 m4:166808:22 m4:263494:46 	8/8/2R1Q3/5p2/2pp4/3k3P/5KP1/rq6 w - - 1 48
+-:14479:2 -:31664:5 -:40806:8 -:103916:19 	8/8/2p2p1k/p3p3/4P1Q1/2PR4/1r3KP1/8 w - - 1 45
+m4:32122:3 m4:38809:6 m4:109187:11 m4:130788:19 	8/8/6B1/6PP/4p3/4kr2/2p3K1/8 b - - 1 80
+m4:26693:3 m4:65400:9 m4:95675:13 m4:169522:28 	8/Q7/5pkp/1p3P1p/1P6/P3p1P1/3r1q2/R6K b - - 0 44
+-:7233:1 -:10282:2 m5:88536:11 m5:125052:20 	8/p3Q2p/p3pn1k/4N3/8/1P5P/q5PK/8 w - - 2 35
+m4:25303:3 m4:36916:5 m4:105829:11 m4:157294:24 	R1q2Q2/1p4pk/1p2p1p1/1n1pP2p/3P3P/2P1B1P1/5PK1/4r3 w - - 6 38
+-:7299:0 -:10028:1 m4:45027:4 m4:66771:10 	R6k/1b2p2p/2p3p1/2N1Nn2/5P2/7P/6PK/2rr4 b - - 1 35
+m4:82828:16 m4:90533:17 m4:251220:45 m4:462278:91 	r2b1R2/pp1N2pk/4p3/1Q1p4/1P6/P7/1q4PP/7K w - - 2 40
+m4:40136:4 m4:57185:9 m4:220515:26 m4:309688:52 	r3r2k/6pp/R2p4/1P1P1pb1/2P5/4Qp2/5PqP/2R1K3 b - - 3 30
+-:17409:3 m4:287874:53 m4:1059373:129 m4:1462905:275 	r4rk1/p3np2/7B/7Q/6b1/P1K1p3/4B1RP/1R6 w - - 1 27
+m4:47514:5 m4:71010:10 m4:198051:21 m4:278598:43 	r5k1/2R2p2/4p3/2n1P1NQ/4q3/6P1/5PK1/8 w - - 2 52
+-:9831:2 -:18853:4 -:30698:7 -:72726:16 	r5k1/pp1Q3p/6p1/2n2p2/2pP4/B3R3/6PP/3R2K1 w - - 1 33
+-:33661:5 -:90205:15 m5:647627:85 m4:1187017:196 	r7/3p2kp/4p1p1/2p5/p1N1PQ2/P7/B1P3K1/5R2 w - - 0 34
+-:17393:3 -:45847:9 -:54891:11 -:69723:13 	r7/pp4k1/5rp1/1nPp1Q1R/8/1P6/2P2P2/2K3R1 w - - 0 33
+-:24095:5 m4:86372:18 m4:225984:39 m4:357987:71 	rn3r2/pp4k1/2p5/7Q/8/7P/P1qN1P2/4R1K1 w - - 0 27
+-:6870:1 m4:116064:18 m5:206854:30 m4:391576:66 	rn4k1/p4q2/2p1B3/1pbp1p2/7R/2N3P1/PPP1Q2P/7K w - - 0 25
+m4:54695:8 -:126480:20 m4:1077799:131 m4:4066328:626 	rqb2k2/1pr5/4p1Q1/1P2N1pp/2R2n2/P3P3/KB5P/5R2 w - - 10 34
+-:7713:1 -:7413:1 m5:36929:4 m5:54332:8 	1R6/5k2/4p2p/1p2P3/1P3np1/3r1P2/1P3P1P/4K3 b - - 0 41
+-:15644:2 -:22914:3 -:103365:14 m5:253639:44 	1r3k2/3Q4/p2N1p2/2pqp3/2P4P/1P4PK/8/1R6 w - - 0 52
+-:68452:12 m5:283852:53 m5:1233632:161 m5:1809384:311 	1r5k/2p3pp/3pQ3/1P1P4/2q5/4K3/r4P1P/3R1R2 b - - 7 36
+-:39709:5 m6:276002:38 m5:207925:28 m5:643080:91 	1rr3k1/5p1Q/p7/q2ppbPp/3P4/P3RP2/2P4P/2K3NR b - - 0 25
+-:24054:4 -:41068:8 m5:187850:31 m5:314062:60 	2Q5/1p3k2/p3pp2/3p4/6r1/1N3NP1/PP2qnKP/2R5 w - - 1 35
+-:7891:2 -:29215:5 -:49054:8 -:156837:22 	2b3k1/r2R4/p3p1B1/1p2p3/1Pq2p1b/P1P4Q/5PPP/3R2K1 w - - 3 42
+-:6992:1 -:10205:2 -:26908:5 m7:774093:115 	2b3nQ/5kP1/p1p1p3/2bpB3/4p1p1/1P6/2P2PP1/1K1R4 w - - 0 27
+-:60879:11 m5:172569:35 m5:482782:75 m5:812053:160 	2b5/4k2P/2Bp1r2/Q3p3/ppp4q/P1P5/1P4P1/3R2K1 w - - 2 55
+-:61938:8 -:115228:17 m5:698379:86 m5:919839:139 	2r4k/1p5B/p3pQ1p/P2pb3/1P3q1P/5P2/4bP2/1N4K1 b - - 1 26
+-:8813:1 m5:35717:5 -:44012:6 m5:159734:22 	2r5/1p3R2/p5pk/3PQ3/1P5K/P7/6q1/8 b - - 0 65
+-:19952:4 -:64930:14 -:143101:32 m5:784611:153 	3R4/1p3k2/pB6/6p1/2PK4/2R5/P5qP/4r3 b - - 9 45
+-:15158:2 -:20259:4 -:53780:8 -:105053:20 	3R4/8/7p/6k1/3PP1P1/2r5/4K3/r7 b - - 14 62
+-:9037:2 m5:213333:36 m5:487800:63 m5:967944:161 	3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18
+-:14524:2 -:45337:9 -:68447:12 -:130562:24 	4N3/8/3P1ppk/4p2p/4P2P/1n1P2P1/Q4PK1/3q4 w - - 5 46
+m5:29857:5 m5:67149:13 m5:142639:24 m5:181809:33 	4bq2/7k/4P1p1/p5Q1/P1pB1P1p/7P/6P1/6K1 w - - 3 46
+-:33829:5 -:80578:13 -:85182:13 m5:626776:101 	4k3/pp3qb1/2p5/2Q1p3/1P6/P1PrBb1p/6RP/6K1 b - - 1 37
+-:17770:2 m5:53508:9 m5:128890:23 m5:220181:37 	5Q2/7p/1R3pk1/6p1/2p1P1P1/K1P3b1/5r2/6n1 w - - 21 63
+-:12608:1 -:12011:2 -:27086:4 -:40268:7 	5Qk1/6r1/p2p1p2/3PpP2/4B2P/5P1P/3r1q2/1R5K b - - 0 63
+-:12853:2 m5:44743:7 m5:95176:12 m5:162737:29 	5k2/3R3p/p7/5N1R/1P2K3/5r1P/5r2/8 w - - 7 49
+-:4255:0 m5:25231:4 m5:54232:7 m5:75691:12 	5k2/4R1R1/p7/2n4p/3B4/7P/2n2P1K/4r3 w - - 5 47
+-:32186:6 -:54407:10 -:53091:9 m5:443519:72 	5r1k/8/pQ6/1p2R1B1/6P1/2P4P/1P3P1K/1q6 w - - 1 39
+-:25041:3 -:38924:6 m5:118391:15 m5:209074:31 	5r2/2Q3k1/3p2p1/7p/p6P/P1P2q1b/5B1K/8 b - - 0 44
+-:16088:2 -:25182:4 -:16969:3 -:27399:5 	6k1/3R4/P6p/5pp1/3p2P1/3K1P2/8/4b3 w - - 3 48
+-:12583:2 -:12262:3 -:88845:13 -:189858:33 	6k1/3r2b1/4p3/2P5/2P5/P5KP/3p1PP1/8 b - - 1 39
+-:8698:1 -:17057:2 -:31348:3 m5:103283:15 	6k1/4rp2/8/p1Q3K1/7P/8/8/8 w - - 7 53
+-:26586:4 -:42569:8 m5:189501:30 m5:318621:58 	6k1/p6r/Q1p1q1p1/2P5/P2pN3/3PbKP1/8/4R3 b - - 6 40
+-:16416:2 -:29964:4 m5:64220:9 m5:86381:13 	6r1/2RR2pk/5P1p/p3N3/8/4b1PK/7r/8 w - - 0 41
+-:20626:4 -:42962:8 m5:120590:20 m5:315503:64 	6rk/5rqp/p7/2P1p3/P3Q3/7n/1P4P1/R2R3K b - - 1 32
+-:4092:0 -:6083:1 -:11531:2 -:20886:3 	7k/5R2/6K1/3R3p/6r1/8/8/8 w - - 3 86
+-:1743:0 -:5954:1 -:10025:1 -:17557:2 	7k/pR3K1p/6p1/4bp1r/5P2/1B4P1/8/8 w - - 6 54
+-:15433:2 -:26344:5 m5:76645:14 m5:187846:35 	8/1p3Q1p/4Np2/8/Pbp1P2k/8/K7/5q2 b - - 15 54
+-:4509:0 m5:9080:1 m5:19693:2 m5:32386:6 	8/1pp2R1P/p5k1/6N1/5P2/7K/3n2P1/7r w - - 1 53
+-:18457:2 -:20973:3 -:66286:8 -:181931:24 	8/2P3pk/4Bp1p/p1K5/1p6/5P2/7P/8 w - - 0 50
+-:19262:3 -:35919:7 -:64890:11 m5:122492:24 	8/2Q5/6kp/2pP1bp1/2P2P2/3p3P/5PK1/4q3 b - - 2 38
+-:11056:2 -:19037:3 -:37379:5 m6:639413:94 	8/2k2P2/2b5/p2p4/1p3K2/8/P5Q1/8 w - - 0 52
+-:14372:2 -:11887:2 m5:71316:10 m5:90647:15 	8/5Qk1/p2p4/2pP2q1/2P5/p4p2/6N1/1r2R1K1 b - - 0 61
+-:27492:4 -:62383:12 -:165687:22 m5:885434:142 	8/5p1k/3R2p1/pP6/r1q5/4K3/8/8 b - - 1 57
+m5:17072:2 m5:28520:4 m5:68567:8 m5:100141:16 	Q7/5pk1/4N3/1p2P1pp/1P1P3b/7K/5q1P/8 b - - 0 42
+-:36825:6 -:53488:7 m5:171964:23 -:107963:19 	R2Q1bk1/5q2/4bP1p/2p1P3/3pB3/7P/2P3PK/8 w - - 3 50
+-:29340:4 -:47249:9 m5:609384:78 m5:684708:107 	r1b5/1p3kpp/8/p1PPBpQ1/1n6/6q1/P4RBP/4R1K1 w - - 0 28
+-:7456:1 m5:129263:20 -:17470:4 m5:862516:123 	r1k3r1/pR3p2/Bp6/4q3/7Q/P5P1/1P4KP/8 w - - 4 36
+-:14651:3 m5:122222:24 m5:230043:35 m5:416855:82 	r3bk2/1p4pQ/2p1p2p/2q1P3/2p3P1/8/2B3KP/3RR3 w - - 6 33
+m5:81637:12 m5:131110:25 m5:313257:46 m5:515168:95 	r4rk1/pq2b3/4p2Q/2n1p2P/1pP5/4B3/PP6/2KR3R w - - 4 28
+-:3117:0 -:16124:2 -:49758:6 -:81616:12 	r6k/3b1pqp/p2p1p2/2pP1P2/4P2Q/P1P3RP/2P4K/R7 w - - 3 36
+-:22756:3 -:32387:6 -:103909:14 m5:205192:36 	r7/p5Rk/2p1p2p/2B1PP2/3P3n/P1P4q/1r3P2/2RQ2K1 b - - 0 35
+-:12228:1 -:27738:5 -:74141:11 -:142918:23 	1Q6/8/P3R3/8/k7/6K1/r7/3q4 w - - 2 74
+-:4114:1 -:14268:3 -:18394:4 -:50459:11 	1k2r3/pp6/2pP2p1/2Q5/4PPK1/P3B2r/4R3/3R3q b - - 6 36
+-:4176:0 -:9193:1 -:18007:2 -:47384:7 	1k6/8/2K5/6R1/1P6/8/8/5b2 w - - 1 72
+-:34724:6 -:46466:10 -:117246:20 m6:340368:60 	1n3rk1/1QN4p/2p5/1pP1P3/8/P3q2P/8/1R5K b - - 1 38
+-:15021:3 -:13379:3 -:47992:9 -:34640:8 	1q1k1r2/4p2p/p3p2b/6p1/3P4/4PB2/PPr5/R1B1K1R1 b - - 1 31
+-:11744:2 -:16240:3 m6:36578:5 m6:71983:12 	1r1rN1k1/3R1p1p/5Qp1/2p1P3/P4P2/2p3nP/5qP1/5RK1 w - - 6 33
+-:4694:1 -:12320:2 -:34762:6 -:63444:12 	2kr4/Qp1rR3/p5p1/P7/4P2p/3PB2P/1P4PK/3q4 w - - 7 42
+-:3116:0 -:3244:0 -:5560:1 -:10247:2 	2r2rk1/pp5p/3p2p1/3P2P1/5p2/P1b2P2/1qN1K2Q/3R3R b - - 1 28
+-:15509:2 -:20899:3 -:100368:15 -:22971:5 	2r3k1/1b1p1p2/3PpPp1/4P2p/P4B2/1P5P/4q1P1/6QK b - - 0 48
+-:15381:3 -:22258:5 -:93428:17 m7:994757:139 	2r4r/kq3pb1/N3p1p1/QPp1Pn1p/2PPRP2/7P/5BP1/R5K1 w - - 1 31
+-:3675:0 -:6288:1 -:21892:2 -:31819:5 	3RR1nk/6b1/6p1/p5Np/P4P2/7P/8/1r1K4 w - - 11 46
+-:16779:3 -:26152:5 -:54860:10 -:145787:27 	4Q3/p7/2p2p2/P3n2k/7P/2P3P1/5q2/7K b - - 4 42
+-:32804:5 -:57437:10 -:188586:29 -:344740:55 	4r1B1/7k/2b3p1/6Bp/3p1b1P/P1P4q/5Q2/1R4K1 b - - 3 36
+-:9805:2 -:24212:4 -:51388:10 -:99962:21 	4rk2/1R6/6PP/2pR4/3n4/1p4K1/8/8 w - - 3 73
+-:10695:2 -:30786:6 -:55434:11 -:137369:28 	5R2/2p2R1p/7k/n7/8/1p1B4/3q2PP/7K w - - 6 42
+-:100771:18 -:160635:27 m6:426229:66 m6:616207:101 	5qr1/7k/4R2b/p3QppP/1nP5/1PB2NP1/6K1/8 w - - 1 36
+-:13815:3 -:9469:2 -:41430:8 -:221110:38 	5r2/1R6/p2p4/P1pPk2p/B1P1p1pP/8/1P2r3/6K1 b - - 0 58
+-:11570:2 -:30587:5 -:31785:5 -:82257:13 	7k/5p1p/p2p1N2/2p2P2/4P3/1r3n1P/3K2R1/6R1 w - - 2 42
+-:3052:0 -:4474:0 -:16035:1 -:39809:5 	8/2N1Pkp1/1p1P3p/2p2p2/5p2/1P3P2/6PP/b4K2 w - - 3 41
+-:1805:0 -:2106:0 -:6931:1 -:25924:5 	8/2r2qkp/4QNp1/3P4/8/7P/1p4PK/4r3 b - - 1 45
+-:3353:0 -:5400:1 -:11249:1 -:13279:3 	8/6qk/4Q3/r2B1p2/p6p/P7/3p1P1P/4R2K w - - 0 34
+-:40060:7 -:70726:14 -:168708:31 -:281001:59 	8/pQ3b2/2p2k2/2N1b3/2n5/P5P1/3q2BK/8 b - - 6 44
+-:38470:5 -:38146:8 -:127367:19 -:175141:35 	r5rk/1pp4p/5b1q/3P1pN1/8/PQ2P2b/1PBN4/R5K1 b - - 0 31
+m2:4323:0 m2:7381:1 m2:18321:2 m2:27534:4 	1krbrb2/2p1p1p1/K1P1P1P1/8/8/2Q5/8/8 w - - 0 1
+-:4198:0 -:10613:1 -:18750:3 -:26731:4 	1r6/7K/4k3/8/8/p1p1p2p/P1P1P2P/RBRB4 b - - 0 1
+m2:8480:1 m2:14680:2 m2:42654:5 m2:66337:10 	2brbr1k/1p1p1p2/1P1P1P2/8/5K2/8/8/Q7 w - - 0 1
+m2:22495:3 m2:29644:4 m2:62371:7 m2:74989:12 	2brbr2/1p1p1p2/1P1P1P2/8/2Q5/5K1k/8/8 w - - 0 1
+m2:6498:0 m2:13483:1 m2:20274:2 m2:33028:3 	2k1brbr/3p1p1p/3P1P1P/8/8/8/5QK1/8 w - - 0 1
+m2:10147:1 m2:17589:2 m2:21915:3 m2:47468:7 	2k5/8/8/8/3q4/2p1p1p1/2P1P1P1/2RBRBK1 b - - 0 1
+m2:7138:1 m2:16442:2 m2:25949:3 m2:38520:5 	2rbrbk1/2p1p1p1/2P1P1P1/8/2Q5/8/8/2K5 w - - 0 1
+-:7061:1 -:12060:1 -:8233:1 -:14171:2 	3k4/8/K7/5q2/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+m2:15064:1 m2:23650:3 m2:63655:7 m2:57526:8 	4K3/8/8/4k3/5q2/p1p1p3/P1P1P3/RBRB4 b - - 0 1
+m2:20232:2 m2:12022:1 m2:23136:3 m2:72867:9 	4brbr/3p1p1p/3P1P1P/8/8/8/2Q1K3/6k1 w - - 0 1
+m2:3507:0 m2:4411:0 m2:13067:1 m2:16237:2 	4brbr/p2p1p1p/P2P1P1P/2R5/8/8/4K3/7k w - - 0 1
+-:3829:0 m2:12664:2 -:14979:2 -:13068:2 	4brbr/p2p1p1p/P2P1P1P/6R1/8/K7/8/1k6 w - - 0 1
+m2:12788:1 m2:23225:3 m2:37842:5 m2:74631:11 	4k3/8/3q4/8/8/1p1p1p2/1P1P1P2/2BRBR1K b - - 0 1
+m2:10211:1 m2:9021:1 m2:24476:2 m2:38316:4 	7q/8/5k2/8/8/3p1p1p/3P1P1P/3KBRBR b - - 0 1
+m2:13535:2 m2:23880:4 m2:36810:5 m2:49004:7 	8/3k4/8/7q/8/1p1p1p2/1P1P1P2/1KBRBR2 b - - 0 1
+-:2278:0 -:2819:0 -:7385:1 -:8754:1 	8/4k3/1r6/8/8/p1p1p2p/P1P1P2P/RBRB2K1 b - - 0 1
+m2:4727:0 m2:5409:0 m2:9995:1 -:220:0 	8/7r/1k6/8/8/p2p1p1p/P2P1P1P/1K2BRBR b - - 0 1
+m2:1155:0 m2:2381:0 m2:3435:0 m2:11482:2 	8/8/2n5/8/8/p1np1p1p/P2P1P1P/K1k1BRBR b - - 0 1
+m2:3320:0 m2:7084:1 m2:15442:2 m2:20870:3 	8/8/3n4/8/8/pn1p1p1p/P2P1P1P/1k1KBRBR b - - 0 1
+m2:4450:0 m2:4521:0 -:439:0 -:219:0 	8/8/8/3r4/6k1/p2p1p1p/P2P1P1P/1K2BRBR b - - 0 1
+m2:16273:1 m2:15840:2 m2:37793:4 m2:43446:5 	8/8/8/4k3/6q1/p1p1p3/P1P1P3/RBRB1K2 b - - 0 1
+m2:9651:1 m2:10713:1 m2:39243:4 m2:39485:5 	8/8/8/7q/8/2p1p1p1/2P1PkP1/K1RBRB2 b - - 0 1
+-:4510:1 -:8035:1 -:2080:0 -:8872:1 	rbrb1K2/p1p1p3/P1P1P2k/Q7/8/8/8/8 w - - 0 1
+-:2911:0 -:4728:0 -:5532:1 -:11638:2 	rbrb1k2/p1p1p1Rp/P1P1P2P/8/8/2K5/8/8 w - - 0 1
+-:1802:0 -:2510:0 -:5080:0 -:8520:1 	rbrb4/p1p1p2p/P1P1P2P/2K5/8/k7/2R5/8 w - - 0 1
+m2:9344:1 m2:12519:1 m2:36776:4 m2:44953:6 	rbrb4/p1p1p3/P1P1P3/k7/2K5/7Q/8/8 w - - 0 1
+-:3111:0 -:9302:1 -:10609:1 m3:43645:7 	1krbrb1Q/2p1p1p1/2P1P1P1/2K5/8/8/8/8 w - - 0 1
+-:889:0 -:6255:1 -:14152:2 m3:27792:4 	1krbrb1Q/2p1p1p1/K1P1P1P1/8/8/8/8/8 w - - 0 1
+-:369:0 -:141:0 -:156:0 -:176:0 	3kbrbr/p2p1p1p/P2P1P1P/8/8/8/8/2KR4 w - - 0 1
+-:6691:1 -:7227:1 -:14713:2 -:18339:3 	4K3/1q5k/8/8/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+-:3725:0 -:3188:0 m3:68178:7 -:9547:1 	4brbr/3p1p1p/3P1P1P/8/1K6/2Q5/8/1k6 w - - 0 1
+m3:12249:1 m3:16620:2 m3:30093:4 m3:61090:8 	7K/8/3qk3/8/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+-:295:0 -:125:0 -:129:0 -:131:0 	8/2k5/8/8/r7/p2p1p1p/P2P1P1P/K3BRBR b - - 0 1
+-:9424:1 -:7013:1 -:18602:2 -:21389:3 	8/4q3/6K1/8/7k/p1p1p3/P1P1P3/RBRB4 b - - 0 1
+-:1747:0 -:2073:0 -:2731:0 -:3843:0 	8/5k2/8/8/4r3/p2p1p1p/P2P1P1P/3KBRBR b - - 0 1
+m3:12369:1 -:13428:2 -:19286:2 m3:67945:10 	8/8/2k3q1/8/8/2p1p1p1/2P1P1P1/1KRBRB2 b - - 0 1
+-:3552:0 -:4600:0 -:8591:1 -:2107:0 	8/8/3q4/8/8/p1p1p3/P1P1P3/RBRBk2K b - - 0 1
+-:3694:0 -:5383:1 m3:20489:3 m3:44636:7 	8/8/7k/8/8/1p1p1p2/1P1P1P2/q1BRBRK1 b - - 0 1
+-:943:0 -:154:0 -:301:0 -:462:0 	8/8/8/2r3k1/8/p1p1p2p/P1P1P2P/RBRB3K b - - 0 1
+-:6320:1 -:7499:1 -:11816:2 m3:27318:4 	8/8/8/5k2/8/2p1p1pq/2P1P1P1/1KRBRB2 b - - 0 1
+-:3441:0 -:6173:1 -:21838:3 m3:44966:6 	Q1brbrk1/1p1p1p2/1P1P1P2/8/8/5K2/8/8 w - - 0 1
+-:227:0 -:176:0 -:227:0 -:237:0 	k3brbr/p2p1p1p/P2P1P1P/8/4K3/8/8/R7 w - - 0 1
+-:5107:0 -:6247:1 -:8383:1 -:14781:2 	rbrb4/p1p1p1k1/P1P1P3/6K1/8/3Q4/8/8 w - - 0 1
+-:3772:0 -:13460:2 -:7039:1 -:18472:3 	rbrb4/p1p1p3/P1P1P3/8/8/8/5k1K/1Q6 w - - 0 1
+-:673:0 -:85:0 -:86:0 -:86:0 	rbrbk3/p1p1p2p/P1P1P2P/6K1/8/7R/8/8 w - - 0 1
+-:1769:0 -:2155:0 -:2519:0 -:4085:0 	rbrbk3/p1p1p2p/P1P1P2P/8/1R2K3/8/8/8 w - - 0 1
+-:1076:0 -:2041:0 -:7430:1 -:9048:1 	1K6/2r5/8/3k4/8/p2p1p1p/P2P1P1P/4BRBR b - - 0 1
+-:545:0 -:874:0 -:480:0 -:1049:0 	1k2brbr/p2pKpRp/P2P1P1P/8/8/8/8/8 w - - 0 1
+-:10637:1 -:4807:0 -:25094:3 -:17665:3 	4brbr/3p1p1p/3P1P1P/3K4/2Q5/8/1k6/8 w - - 0 1
+-:1176:0 -:3455:0 -:5986:1 -:7535:1 	4brbr/p2p1p1p/P2P1P1P/8/1K6/2R5/k7/8 w - - 0 1
+m4:4621:0 -:5111:1 -:6408:1 -:9265:1 	7K/4k3/8/8/8/p1p1p2p/P1P1P2P/RBRB3r b - - 0 1
+-:9431:1 -:11436:2 -:14707:2 -:35974:6 	7K/8/3k4/8/q7/p1p1p3/P1P1P3/RBRB4 b - - 0 1
+-:4877:0 -:9614:1 -:7389:1 -:19469:3 	k1K5/8/8/4q3/8/3p1p1p/3P1P1P/4BRBR b - - 0 1
+-:911:0 -:1100:0 -:2416:0 -:2760:0 	k3brbr/3p1p1p/3P1P1P/8/K7/8/8/5Q2 w - - 0 1
+-:1073:0 -:2299:0 -:5140:0 -:5044:0 	rbrb4/p1p1p2p/P1P1P2P/8/8/8/7R/1k1K4 w - - 0 1
+-:2343:0 -:6413:1 -:16331:2 m4:63480:8 	rbrb4/p1p1p3/P1P1P3/8/1k1K4/6Q1/8/8 w - - 0 1
+-:3686:0 -:2607:0 -:14927:2 -:10847:2 	rbrb4/p1p1p3/P1P1P3/k3K3/2Q5/8/8/8 w - - 0 1
+-:1199:0 -:2386:0 -:8906:1 -:12488:2 	4brbr/3p1p1p/1k1P1P1P/8/K1Q5/8/8/8 w - - 0 1
+-:1505:0 -:3896:0 -:5107:0 -:8564:1 	7K/6r1/3k4/8/8/p2p1p1p/P2P1P1P/4BRBR b - - 0 1
+-:2397:0 -:3105:0 -:6608:1 -:12164:2 	8/1q6/8/4k3/8/3p1p1p/3P1P1P/K3BRBR b - - 0 1
+-:2603:0 -:4838:0 -:11027:1 -:9766:1 	8/8/K7/5r2/k7/p1p1p2p/P1P1P2P/RBRB4 b - - 0 1
+-:4259:0 -:6440:1 -:10290:1 -:15051:2 	rbrb4/p1p1p2p/P1P1P2P/8/1R6/8/8/3K3k w - - 0 1
+-:3663:0 -:3196:0 -:7307:1 -:7143:1 	rbrb4/p1p1p2p/P1P1P2P/8/8/8/1k1K4/2R5 w - - 0 1
+-:8008:1 -:6041:1 -:6178:1 -:9245:1 	rbrb4/p1p1p3/P1P1P3/6Q1/8/1K5k/8/8 w - - 0 1
+-:10408:1 -:4978:1 -:11702:2 -:14643:2 	rbrb4/p1p1p3/P1P1P3/8/1k6/8/2QK4/8 w - - 0 1
+m4:20435:3 m4:28662:5 m4:75359:9 m4:96501:15 	k7/6Q1/3K4/pp6/1P6/r2p4/8/8 w - - 2 80
+-:1600:0 m3:15606:2 m3:34889:3 m3:45191:6 	k7/6Q1/2K5/pp6/1P6/2rp4/8/8 w - - 4 81
+-:58794:10 -:86081:15 -:322699:54 -:440077:80 	1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22
+m4:80377:9 -:23046:4 m4:261500:29 m4:423224:64 	1r5k/2p1n1pp/3Q1r2/p2n1p2/2BPp3/2B1P2q/1P3P1P/2R1R1K1 b - - 3 23
+m3:82495:9 m3:116136:20 m3:528853:66 m3:983000:152 	1r5k/2p1n1pp/3r4/p2n1p2/3Pp3/2B1P2q/1P2BP1P/2R1R1K1 b - - 1 24
+m2:157390:19 m2:234332:39 m2:582254:75 m2:1027400:165 	1r5k/2p1n1pp/6r1/p2n1p2/3Pp1B1/2B1P2q/1P3P1P/2R1R1K1 b - - 3 25
+-:10366:2 -:36220:7 -:58771:11 -:193207:33 	6k1/1b5p/pP3B2/2R5/2P1qb1p/1P3pP1/3r1P1P/5QK1 b - - 7 41
+-:16783:3 -:50283:10 -:198424:32 m5:803002:129 	6k1/1b5p/pP3B2/2R5/2P1qb1p/1P3pP1/5r1P/3Q2K1 b - - 1 42
+-:12590:2 -:19846:4 -:57196:10 -:69189:14 	r5k1/5p2/8/2P5/4pp2/1p1n1PPp/7P/1Q5K b - - 0 48
+-:4094:0 -:4361:0 m4:31331:3 m4:48743:7 	r5k1/5p2/8/2P5/4pp2/3n1PPp/1Q5P/7K b - - 0 49
+-:9101:1 -:9260:1 -:24416:3 -:44181:7 	1R6/8/2p3p1/P5P1/1p2b2P/4kpK1/6B1/8 b - - 0 53
+-:6395:1 -:16360:3 m5:22476:4 m5:53591:10 	1R6/8/2p3p1/P5P1/1p2b2P/4k3/6pK/8 b - - 1 54
+m4:1076:0 m4:1430:0 m4:3368:0 m4:12965:2 	5R2/8/2p3p1/P5P1/1p2b2P/8/5kpK/8 b - - 3 55
+-:8921:1 m5:50420:8 m5:86009:12 m5:125873:21 	6rr/1p3k2/pPp1p3/2Pp1p1q/P2P1P1b/4PB2/1B4Q1/2R3KR b - - 0 59
+m4:83298:9 m4:124297:19 m4:315811:36 m4:460892:72 	6rr/1p3k2/pPp1p3/2Pp1p2/P2P1P1b/4Pq2/1B4QR/2R3K1 b - - 1 60
+-:27448:6 -:70419:16 -:102231:25 -:347916:78 	1r2r2k/8/p2pp1Q1/8/1PppP3/P2q3P/6P1/1R3RK1 w - - 0 35
+m3:49134:7 m3:90608:16 m3:197552:32 m3:317997:57 	1r2r2k/5R2/p2pp1Q1/8/1PppP3/P3q2P/6P1/1R4K1 w - - 2 36
+m2:9555:1 m2:14664:2 m2:43485:5 m2:60854:10 	1r2r2k/5R2/p2pp1Q1/8/1PppP3/P6q/6P1/1R5K w - - 0 37
+-:74244:11 -:131075:21 m5:389242:53 -:350911:59 	6k1/5pp1/6np/1PP1p3/1Q2P1P1/3r1q1P/1B1R4/6K1 b - - 0 42
+m4:144473:19 m4:259496:39 m4:545727:74 m4:901408:147 	6k1/5pp1/7p/1PP1p3/1Q1BPnP1/3r1q1P/3R4/6K1 b - - 2 43
+-:8854:2 -:41973:7 -:78875:16 m5:1840048:276 	4R3/1p3Q2/p1n1p1p1/3P2k1/8/1b5P/5PPK/2q5 w - - 2 35
+-:19718:3 -:64168:13 -:98143:19 m6:1102454:173 	r2r2k1/2p2pbp/p1P3p1/6q1/1P1P1n2/2PBNb1P/1BQ2Pp1/R3R1K1 b - - 2 24
+-:6461:1 -:28840:4 m5:1115517:144 m5:2191866:318 	r2r2k1/2p2pbp/p1P3p1/6q1/1P1P4/2PBNb1n/1BQ2PpK/R3R3 b - - 1 25
+m4:523043:66 m4:1003750:138 m4:1077406:139 m4:1820889:240 	r2r2k1/2p2pbp/p1P3p1/6q1/1P1P4/2PBNb1n/1BQ2P1K/R5R1 b - - 0 26
+m3:329335:42 m3:596469:78 m3:1112037:135 m3:1330360:186 	r2r2k1/2p2pbp/p1P3p1/5Bq1/1P1P4/2P1Nb2/1BQ2P1K/R5n1 b - - 1 27
+swept 7..10 at SeMultiCut 1 -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/probcut/open.txt
+rc 0
+4 of 269 candidates separate the two sweeps -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/probcut/separators.fen
+rc 0
+guard mode (DEC-238): the mutant's multicut changes the tree on 4 of 4 positions in 1 s -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/probcut/fires_guard.txt, /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/probcut/fires_guard.fen
+rc 0
+  distance moved, not taken by the rule: d9 #4 -> #5	r7/3p2kp/4p1p1/2p5/p1N1PQ2/P7/B1P3K1/5R2 w - - 0 34
+  distance moved, not taken by the rule: d8 #5 -> #6	1rr3k1/5p1Q/p7/q2ppbPp/3P4/P3RP2/2P4P/2K3NR b - - 0 25
+  distance moved, not taken by the rule: d10 #5 -> #7	2b3nQ/5kP1/p1p1p3/2bpB3/4p1p1/1P6/2P2PP1/1K1R4 w - - 0 27
+  d10	#6	run 1	120315 nodes	18 ms	shipped [d10]	open [none]	mutant fires [d7 d8 d9 d10]	7k/5p1p/p2p1N2/2p2P2/4P3/1r3n1P/3K2R1/6R1 w - - 2 42
+
+take: 7k/5p1p/p2p1N2/2p2P2/4P3/1r3n1P/3K2R1/6R1 w - - 2 42
+  depth 10, mate in 6, shipped [d10], guard dropped [none], 120315 nodes, 18 ms
+  witness: guard mode (DEC-238), the rule firing on the mutant's build at [d7 d8 d9 d10]
+rc 0
+(exit 0)
+(wall 64 s)
+-> mate_probcut_hides (tests/test_search.cpp:5107, depth 10) HOLDS: the rule takes 7k/5p1p/p2p1N2/2p2P2/4P3/1r3n1P/3K2R1/6R1 w - - 2 42 at depth 10, mate in 6, shipped [d10], B04 [none], guard-mode witness at d7..d10. 269 candidates, 4 separators, the same three distance-moved lines: identical to part A's section 8 but timings (1 s / 18 ms here, 2 s / 21 ms there). Part A's per-candidate rows are gone, so the sweep rows above are not compared.
+
+== 5a. LATE_CAPTURE_*: S261 sweep over LATE_CAPTURE_POS alone, --lo 3 --hi 9 (the test comment's range)
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S261_mine_late_capture.py sweep --fens /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/late_capture_pos.fen --lo 3 --hi 9 --out /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/cells_3_9.tsv
+1 LQ02 cells, 9 LQ03 cells -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/cells_3_9.tsv
+(exit 0)
+(wall 0 s)
+
+== 5b. S261 pick over 5a's cells
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S261_mine_late_capture.py pick --cells /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/cells_3_9.tsv
+one position for both:
+  LQ02: depth 7 b4e4 ♖ capture loss 100 index 9 ahead - lmr_depth 2 flag 10 nodes 10035  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+  LQ03: depth 3 b4a4 ♖ capture loss 400 index - ahead 9 lmr_depth 0 flag 10 nodes 1399  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+each on its own:
+  LQ02: depth 7 b4e4 ♖ capture loss 100 index 9 ahead - lmr_depth 2 flag 10 nodes 10035  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+  LQ03: depth 3 b4a4 ♖ capture loss 400 index - ahead 9 lmr_depth 0 flag 10 nodes 1399  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+(exit 0)
+(wall 0 s)
+
+== 5c. S261 sweep over LATE_CAPTURE_POS alone, the script's default range (--lo 3 --hi 10)
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S261_mine_late_capture.py sweep --fens /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/late_capture_pos.fen --out /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/cells_3_10.tsv
+1 LQ02 cells, 9 LQ03 cells -> /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/cells_3_10.tsv
+(exit 0)
+(wall 1 s)
+
+== 5d. S261 pick over 5c's cells
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S261_mine_late_capture.py pick --cells /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/late/cells_3_10.tsv
+one position for both:
+  LQ02: depth 7 b4e4 ♖ capture loss 100 index 9 ahead - lmr_depth 2 flag 10 nodes 10035  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+  LQ03: depth 3 b4a4 ♖ capture loss 400 index - ahead 9 lmr_depth 0 flag 10 nodes 1399  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+each on its own:
+  LQ02: depth 7 b4e4 ♖ capture loss 100 index 9 ahead - lmr_depth 2 flag 10 nodes 10035  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+  LQ03: depth 3 b4a4 ♖ capture loss 400 index - ahead 9 lmr_depth 0 flag 10 nodes 1399  4k2r/1p3pb1/B6B/2p1pn1p/Pr2PP2/1PN3P1/n1b3N1/R5K1 b - - 0 35
+(exit 0)
+(wall 0 s)
+-> LATE_CAPTURE_POS / LATE_CAPTURE_SKIP_DEPTH 3 / LATE_CAPTURE_REDUCE_DEPTH 7 (tests/test_search.cpp:10752, 10775, 10776) HOLD, exact: one position for both, LQ02 b4e4 at 7 (loss 100, index 9, lmr_depth 2, flag 10), LQ03 b4a4 at 3 (loss 400, 9 ahead). Over LATE_CAPTURE_POS alone at either range: 1 LQ02 cell, 9 LQ03 cells, the picks identical to part A's section 10. The full re-mine (fens, walk, sweep over the walked pool) was not run, as part A did not.
+
+== 6a. truncation_positions: truncation_scan --min 2.8 (this tree's build/tools), stdout to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/trunc/scan.txt, stderr below
+$ (cd /home/max/ws/chesso-s369) bash -c build/tools/truncation_scan\ --data\ /home/max/ws/chesso/.tuning/s083/curve/s0/cand_6226944_s1.tsv\ --min\ 2.8\ \>\ /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/trunc/scan.txt
+6226944 rows scanned, 108767 past 2.0, 105 past 2.8000, worst 2.875000, each row's taperings' loss; the largest difference 3.690165, 0 past their own bound
+(exit 0)
+(wall 25 s)
+
+== 6b. S083_truncation_pick.py on 6a's stdout
+$ (cd /home/max/ws/chesso-s369) python3 adocs/data/S083_truncation_pick.py /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/trunc/scan.txt
+105 hits, 28 distinct FENs at the maximum 2.875000, phases 5..23, targets 5.00, 11.00, 17.00, 23.00
+2.875000	phase  5	b	5k2/pp3p2/5P2/7p/P6P/3Bb1P1/2PrN3/4K3 b - - 0 32
+2.875000	phase 11	w	8/6bk/1p2p1p1/4p2p/5r2/P6P/2R2BP1/1r1B1K1R w - - 6 38
+2.875000	phase 17	b	2r4k/4np1p/3q1n2/pB1p1P2/P2P4/5Q2/6PP/R4RK1 b - - 0 25
+2.875000	phase 23	w	r1b2rk1/ppp1ppbp/2nq2p1/8/N1B1P3/5N2/PPP2PPP/R1BQ1RK1 w - - 0 10
+    "5k2/pp3p2/5P2/7p/P6P/3Bb1P1/2PrN3/4K3 b - - 0 32",
+    "8/6bk/1p2p1p1/4p2p/5r2/P6P/2R2BP1/1r1B1K1R w - - 6 38",
+    "2r4k/4np1p/3q1n2/pB1p1P2/P2P4/5Q2/6PP/R4RK1 b - - 0 25",
+    "r1b2rk1/ppp1ppbp/2nq2p1/8/N1B1P3/5N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+(exit 0)
+(wall 0 s)
+-> truncation_positions (tests/test_eval_trace.cpp:225) HOLDS: the pick is the landed four, in order. Scan summary and pick identical to part A's section 6.
+
+== 6c0. the plants patch regenerated by context for this tree (scratch; read by 6c)
+$ (cd /home/max/ws/chesso-s369) bash /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/regen_patch.sh
+patching file src/evaluation.cpp
+Hunk #2 FAILED at 1875.
+Hunk #3 succeeded at 2376 (offset 440 lines).
+Hunk #4 succeeded at 2418 (offset 440 lines).
+Hunk #5 succeeded at 2556 with fuzz 1 (offset 445 lines).
+1 out of 5 hunks FAILED -- saving rejects to file /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/regen/rejects
+patching file tools/tuner_trace.hpp
+Hunk #2 succeeded at 682 (offset 8 lines).
+Hunk #3 succeeded at 711 (offset 8 lines).
+Hunk #4 succeeded at 839 (offset 8 lines).
+Hunk #5 succeeded at 1193 (offset 11 lines).
+Hunk #6 succeeded at 1370 (offset 11 lines).
+Hunk #7 succeeded at 1386 (offset 11 lines).
+patching file tools/tuner_groups.hpp
+Hunk #1 succeeded at 747 (offset 121 lines).
+--- src/evaluation.cpp
++++ src/evaluation.cpp
+@@ -1875,8 +1876,15 @@
+ // the screen and mop-up by SPSA on conversion (DEC-084, DEC-350 (4)).
+ // The factors are written as tools/tuner emits them, ENDGAME_SCALE_ONE's 128
+ // each, cell by endgame_cell_t.
++#ifdef S124_FORCED
++// Every cell off F, the values tests/test_eval_trace.cpp forces: a scratch
++// build's, never a candidate's.
++constexpr int endgame_scale[ENDGAME_CELL_COUNT] = {
++    64, 0, 24, 28, 68, 116, 96, 127, 120, 4, 40, 76, 92};
++#else
+ constexpr int endgame_scale[ENDGAME_CELL_COUNT] = {
+     128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128};
++#endif
+ constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {0, 0, 0};
+ constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {0, 0, 0};
+ constexpr std::array<score_t, MOPUP_FEATURE_COUNT> mopup_score =
+evaluation.cpp hunk 2 placed by context
+regenerated patch: 105 +/- lines, byte-identical to the landed patch's outside tools/tuner.cpp
+(exit 0)
+(wall 0 s)
+
+== 6c. cell_truncation_positions: S124_phase1_plants.sh's forced build (patch regenerated by context) and its scan mode, OUT=/tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/plants
+$ (cd /home/max/ws/chesso-s369) /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/plants_forced.sh
+copy: src/ equal to the worktree's
+patch applied:
+patching file src/evaluation.cpp
+patching file tools/tuner_groups.hpp
+patching file tools/tuner_trace.hpp
+forced build done
+forced truncation_scan plant 0: exit 0, 6226944 rows scanned, 111581 past 2.0, 1 past 2.8750, worst 2.906576, each row's taperings' loss; the largest difference 3.690165, 0 past their own bound
+forced truncation_scan plant 1: exit 1, the trace disagrees with evaluate(): 113 against 90: 8/8/8/5p2/1k5K/8/6PP/8 b - - 0 49
+forced truncation_scan plant 2: exit 1, the trace disagrees with evaluate(): 63 against 49: 8/5p2/8/5K2/2k4p/P7/1Q4PP/4q3 w - - 4 45
+forced truncation_scan plant 3: exit 1, the trace disagrees with evaluate(): -5327 against 49: 8/5p2/8/5K2/2k4p/P7/1Q4PP/4q3 w - - 4 45
+forced truncation_scan plant 4: exit 1, the trace disagrees with evaluate(): -130 against -137: 6R1/6pp/4p3/4qpk1/8/R6P/6P1/6K1 w - - 0 49
+forced truncation_scan plant 9: exit 1, 6226944 rows scanned, 111581 past 2.0, 1 past 2.8750, worst 2.906576, each row's taperings' loss; the largest difference 3.690165, 1 past their own bound
+S124-PLANTS-DONE
+(exit 0)
+(wall 110 s)
+-- the forced scan's hits past 2.875 (plant 0), /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/plants/scan_p0.log, whole file:
+2.906576	phase 13	w	1k2r3/1pp5/p7/5q2/3Q4/2N3P1/5P2/3R2K1 w - - 0 32
+-> cell_truncation_positions (tests/test_eval_trace.cpp:307) HOLDS: one hit past 2.875, 2.906576, the landed row. The six scan lines are identical to part A's section 12 (lines 760-765).
+   The landed patch did not apply to this tree (src/evaluation.cpp hunk 2: its context line carries mop-up at zero; tools/tuner.cpp's one hunk: since S126 the in-loop box call lives in tools/tuner_optimiser.hpp's fit_step()). Regenerated by context as part A did (6c0): every +/- line byte-identical to the landed patch's outside tools/tuner.cpp; tools/tuner.cpp's hunk (plants 13 and 14 only) left out. Only the forced build and the script's own scan mode were run, not the script's full doctest/eval/box chain.
+
+== 7. LazyEvalMargin 275: margin_census at K 1.2171 and 1.3270, S122_screen.py clamp --margin 275
+$ (cd /home/max/ws/chesso-s369) /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/margin.sh
+== build/tools/margin_census --data /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv --k 1.2171 (stdout to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/margin/census_1.2171.txt)
+margin census, S122 DEC-344 (4)
+  data       /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv
+  rows       6307294; the trace is evaluate() on every one at the build's weights and margin 275
+  weights    the build's own
+  K          1.2171
+  graded     21023 rows (0.333 %): a king with >= 3 attackers, a queen among them, and a safe check, reading 2
+  x > 0      kings 49.657 % mg, 88.093 % eg, of 12614588
+  bars       rows bound <= 0.5 %, graded mass bound <= 10 % at the clamped score
+
+  margin      bound    %rows     graded   %graded %mass clamped %mass unclamped       loss  bars
+     275       9619    0.153       3171     15.08          9.94            7.84   0.083780  pass
+     150     146966    2.330      11871     56.47         50.45           43.48   0.083891  fail
+     200      47670    0.756       7626     36.27         29.50           24.26   0.083807  fail
+     225      27664    0.439       5835     27.76         21.16           17.08   0.083792  fail
+     250      16084    0.255       4345     20.67         14.77           11.77   0.083784  fail
+     300       5787    0.092       2262     10.76          6.45            5.01   0.083778  pass
+     350       2195    0.035       1139      5.42          2.73            2.12   0.083777  pass
+     400        847    0.013        522      2.48          1.00            0.76   0.083777  pass
+
+pick 275
+rc 0
+== S122_screen.py clamp census_1.2171.txt --margin 275
+clamp: binds on 0.153 % of rows at margin 275, against the bound 1.000 %
+rc 0
+== build/tools/margin_census --data /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv --k 1.3270 (stdout to /tmp/claude-1000/-home-max-ws-chesso/9d10c5d5-ad0d-43c7-9b9b-774c7ae4814f/scratchpad/s369g/margin/census_1.3270.txt)
+margin census, S122 DEC-344 (4)
+  data       /home/max/ws/chesso/.tuning/s122/prepared/corpus.tsv
+  rows       6307294; the trace is evaluate() on every one at the build's weights and margin 275
+  weights    the build's own
+  K          1.3270
+  graded     21023 rows (0.333 %): a king with >= 3 attackers, a queen among them, and a safe check, reading 2
+  x > 0      kings 49.657 % mg, 88.093 % eg, of 12614588
+  bars       rows bound <= 0.5 %, graded mass bound <= 10 % at the clamped score
+
+  margin      bound    %rows     graded   %graded %mass clamped %mass unclamped       loss  bars
+     275       9619    0.153       3171     15.08          9.56            7.41   0.083931  pass
+     150     146966    2.330      11871     56.47         49.89           42.45   0.084031  fail
+     200      47670    0.756       7626     36.27         28.87           23.38   0.083955  fail
+     225      27664    0.439       5835     27.76         20.59           16.35   0.083941  fail
+     250      16084    0.255       4345     20.67         14.29           11.21   0.083934  fail
+     300       5787    0.092       2262     10.76          6.14            4.70   0.083929  pass
+     350       2195    0.035       1139      5.42          2.56            1.97   0.083928  pass
+     400        847    0.013        522      2.48          0.92            0.69   0.083928  pass
+
+pick 275
+rc 0
+== S122_screen.py clamp census_1.3270.txt --margin 275
+clamp: binds on 0.153 % of rows at margin 275, against the bound 1.000 %
+rc 0
+(exit 0)
+(wall 26 s)
+-> LazyEvalMargin 275 (tests/test_search_params.cpp:180, src/search_params.hpp:1096) HOLDS: pick 275 at both K; 250 fails the mass bar (14.77 % / 14.29 % > 10 %), 275 passes (9.94 % / 9.56 %, rows 0.153 %); clamp 0.153 % against 1 %. Every figure identical to part A's section 11.
+
+== 8. the five census floors: S190_walk_census.py (python-chess)
+$ (cd /home/max/ws/chesso-s369) /home/max/.venv/chess/bin/python adocs/data/S190_walk_census.py
+corpus: 2696 FENs at depth 2
+  500/2696  226340 makes
+  1000/2696  307561 makes
+  1500/2696  443848 makes
+  2000/2696  886658 makes
+  2500/2696  1481099 makes
+census
+  makes                2132167
+  castlings            15023
+  en_passants          181
+  promotions           221928
+  capture_promotions   206212
+floors (half, rounded down to one significant figure)
+  makes                1000000
+  castlings            7000
+  en_passants          90
+  promotions           100000
+  capture_promotions   100000
+(exit 0)
+(wall 12 s)
+-> the five census floors (tests/test_invariants.cpp:256-260: 1000000, 7000, 90, 100000, 100000) HOLD: the script's floors equal the test's; census 2132167, 15023, 181, 221928, 206212 equals the test comment's 2026-09-09 census; ratios 2.13, 2.15, 2.01, 2.22, 2.06. Engine-independent (python-chess over the JSON corpus); part A has no such section.

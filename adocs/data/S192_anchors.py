@@ -115,6 +115,21 @@ KS = {  # king_safety_feature_t's order
 #             the rook on d1 590 -> 585, the queen 1021 -> 1023, Re8 199 -> 247,
 #             Kh7 -603 -> -573 and the quiet evasion -541 -> -521
 #             (adocs/data/S122_goldens.txt)
+#  mopup      S124's mop-up (src/evaluation.hpp): None outside its domain, else
+#             (the side with men, centre, kings, corner), that side's own
+#             counts, signed for it into stage one's pair
+#  cells      S124's scale factor: the cell White's being the strong side
+#             selects and Black's, None for no cell, read off the counts by
+#             src/evaluation.hpp's definitions in their order; score() picks
+#             by E1's sign at the weights read. Every case states both; at
+#             S124's landing every cell was at F and mop-up at zero, so no
+#             anchor moved. Taken into the tree by S369 from S124's part A
+#             (adocs/data/S124_partA_candidate.diff), it reproduced all ten at
+#             97d86ff's weights first; with mop-up shipped by S369, every cell
+#             at F, mop-up moves every case with a lone king against a rook or
+#             a queen: the rook on d1 585 -> 820 (cheap 578 -> 813), the queen
+#             1023 -> 1358, Kh7 -573 -> -706 and the quiet evasion -521 -> -710,
+#             no case's E1 picking a cell (adocs/data/S369_goldens.txt)
 CASES = [
     dict(
         title="pawn on e2",
@@ -146,6 +161,8 @@ CASES = [
         # pawn attacks d3 and f3, outside e8's zone; no black pawn, and e2 is
         # six ranks from e8, past the storm's four
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        mopup=None,  # S124: White has a pawn, so outside mop-up's domain
+        cells={"w": None, "b": None},  # LONE: Black has his king alone
     ),
     dict(
         title="knight on b1",
@@ -167,6 +184,8 @@ CASES = [
         # S122: b1 attacks a3, c3 and d2. None is a knight check on e8 (c7,
         # d6, f6, g7) or in its zone; d2 is in e1's zone, one defender
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=1, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        mopup=None,  # S124: knights alone, excepted from the domain
+        cells={"w": None, "b": None},  # LONE
     ),
     dict(
         title="bishop on c1",
@@ -189,11 +208,13 @@ CASES = [
         # diagonals (d7 c6 b5 a4, f7 g6 h5) or in its zone; d2 is in e1's
         # zone, one defender
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=1, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        mopup=None,  # S124: one phase unit, under the domain's two
+        cells={"w": None, "b": None},  # LONE
     ),
     dict(
         title="rook on d1",
         fen="4k3/8/8/8/8/8/8/3RK3 w - - 0 1",
-        anchors={"evaluate": 585, "cheap": 578},   # test_evaluation.cpp "each piece is worth what the tables say";
+        anchors={"evaluate": 820, "cheap": 813},   # test_evaluation.cpp "each piece is worth what the tables say";
         # test_search.cpp "a quiet position stands pat" and eight more sites
         stm="w",
         phase=2,
@@ -214,11 +235,16 @@ CASES = [
         # white class on it, and e1, White's own: no safe check. d7 and d8,
         # in e8's zone, no black man defends: two weak squares
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=2, defenders=0, storm={})},
+        # S124: Black lone on e8 against two phase units and no pawn; e8 is 0
+        # files from the e file and 3 ranks from the fifth, so centre 3; e1 to e8
+        # is 7, so kings 14 - 7 = 7; no knight, so corner 0
+        mopup=("w", 3, 7, 0),
+        cells={"w": None, "b": None},  # LONE
     ),
     dict(
         title="queen on d1",
         fen="4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
-        anchors={"evaluate": 1023},  # test_evaluation.cpp "each piece is worth what the tables say"
+        anchors={"evaluate": 1358},  # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
         phase=4,
         material=[("QUEEN", 1)],
@@ -239,6 +265,8 @@ CASES = [
         # h5 and e2, empty, outside the ring and unguarded: three safe queen
         # checks. d7 and d8 are weak, as for the rook
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 3], weak=2, defenders=0, storm={})},
+        mopup=("w", 3, 7, 0),  # S124: as the rook's, four phase units
+        cells={"w": None, "b": None},  # LONE
     ),
     dict(
         title="bare kings cancel",
@@ -259,6 +287,8 @@ CASES = [
         shelter={"w": {"OPEN_FILE": 3}, "b": {"OPEN_FILE": 3}},
         # S122: nothing but the kings
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        mopup=None,  # S124: both lone, so neither is the side with men
+        cells={"w": None, "b": None},  # LONE
     ),
     # test_search, "a side in check may not stand pat". White Re8 Re1 Kg1,
     # Black Kg8 Qa4 pawns f7 g7 h7, Black to move.
@@ -313,13 +343,18 @@ CASES = [
         # either king on its files
         danger={"w": dict(checks=[0, 0, 0, 3], weak=0, defenders=0, storm={}),
                 "b": dict(checks=[0, 0, 0, 0], weak=2, defenders=0, storm={})},
+        mopup=None,  # S124: no lone king
+        # S124: White strong would read P 0 (no white pawn) and d = 4 - 4 = 0,
+        # two rooks against a queen: P=0 d<=0, cell 0. Black strong reads P 3,
+        # past two with no bishop a side: no cell. E1's sign picks
+        cells={"w": 0, "b": None},
     ),
     # test_search, "the losing side takes an available repetition", after
     # Ra2-b2 Kh8-h7 Rb2-a2. White Ra2 Ka1, Black Kh7, Black to move.
     dict(
         title="black a rook down, Kh7",
         fen="8/7k/8/8/8/8/R7/K7 b - - 3 2",
-        anchors={"evaluate": -573},  # test_search.cpp "the losing side takes an available repetition"
+        anchors={"evaluate": -706},  # test_search.cpp "the losing side takes an available repetition"
         stm="b",
         phase=2,
         material=[("ROOK", 1)],
@@ -339,6 +374,11 @@ CASES = [
         # a2 attacks a7 and h2, both empty, outside the ring, and Black has
         # no man: two safe rook checks. Nothing of Black's reaches a1
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={}), "b": dict(checks=[0, 0, 2, 0], weak=0, defenders=0, storm={})},
+        # S124: Black lone on h7 against the rook; h7 is 3 files from the e file
+        # and 2 ranks from the fifth, so centre 5; a1 to h7 is 7 + 6 = 13, so
+        # kings 1; corner 0
+        mopup=("w", 5, 1, 0),
+        cells={"w": None, "b": None},  # LONE
     ),
 ]
 
@@ -378,6 +418,11 @@ LEAVES = [
         # black class, and d8, empty and outside it: one safe rook check;
         # e1 and e2 are weak. White has no man, so nothing for f8
         danger={"w": dict(checks=[0, 0, 1, 0], weak=2, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        # S124: White lone on d1 against Black's rook; d1 is 0 files from the d
+        # file and 3 ranks from the fourth, centre 3; d1 to f8 is 2 + 7 = 9,
+        # kings 5
+        mopup=("b", 3, 5, 0),
+        cells={"w": None, "b": None},  # LONE
     ),
     dict(
         title="after Ke1-d2",
@@ -400,6 +445,8 @@ LEAVES = [
         # d8, empty and outside it: one safe rook check; e1, e2 and e3 are
         # weak
         danger={"w": dict(checks=[0, 0, 1, 0], weak=3, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        mopup=("b", 2, 6, 0),  # S124: d2 centre 0 + 2; d2 to f8 2 + 6 = 8, kings 6
+        cells={"w": None, "b": None},  # LONE
     ),
     dict(
         title="after Ke1-f1",
@@ -421,6 +468,8 @@ LEAVES = [
         # S122: of f1's rook check squares e8 reaches e1, in the ring, and
         # f8, its own king: no safe check; e1 and e2 are weak
         danger={"w": dict(checks=[0, 0, 0, 0], weak=2, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        mopup=("b", 4, 7, 0),  # S124: f1 centre 1 + 3; f1 to f8 7, kings 7
+        cells={"w": None, "b": None},  # LONE
     ),
     dict(
         title="after Ke1-f2",
@@ -442,10 +491,12 @@ LEAVES = [
         # S122: of f2's rook check squares e8 reaches e2, in the ring, and
         # f8, its own king: no safe check; e1, e2 and e3 are weak
         danger={"w": dict(checks=[0, 0, 0, 0], weak=3, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
+        mopup=("b", 3, 8, 0),  # S124: f2 centre 1 + 2; f2 to f8 6, kings 8
+        cells={"w": None, "b": None},  # LONE
     ),
 ]
 
-QUIESCE_IN_CHECK = -521  # test_search.cpp
+QUIESCE_IN_CHECK = -710  # test_search.cpp
 # "a quiet evasion is a legal answer to a check", on the shipped weights
 
 
@@ -533,9 +584,25 @@ def score(case, w, margin):
             pawn_mg += count * w[name + "_mg"][cell]
             pawn_eg += count * w[name + "_eg"][cell]
 
-    positional = trunc_div(
-        (psqt_mg + pawn_mg) * phase + (psqt_eg + pawn_eg) * endgame, MAX
-    )
+    # S124: mop-up joins the same pair, signed for the side with men, and the
+    # factor scales E1, the material and the pair's endgame half, inside the
+    # one division: (F X + (f - F) E1 (24 - phase)) / (24 F), the cell the one
+    # E1's sign picks, none at E1 = 0
+    mop_mg = mop_eg = 0
+    if case["mopup"] is not None:
+        side, centre, kings, corner = case["mopup"]
+        sign = 1 if side == "w" else -1
+        for i, count in enumerate((centre, kings, corner)):
+            mop_mg += sign * count * w["mopup_mg"][i]
+            mop_eg += sign * count * w["mopup_eg"][i]
+    x = (psqt_mg + pawn_mg + mop_mg) * phase + (psqt_eg + pawn_eg + mop_eg) * endgame
+    e1 = material + psqt_eg + pawn_eg + mop_eg
+    cell = None if e1 == 0 else case["cells"]["w" if e1 > 0 else "b"]
+    if cell is None:
+        positional = trunc_div(x, MAX)
+    else:
+        F = 128
+        positional = trunc_div(F * x + (w["endgame_scale"][cell] - F) * e1 * endgame, MAX * F)
     tempo = trunc_div(w["tempo_mg"] * phase + w["tempo_eg"] * endgame, MAX)
     cheap = stm * (material + positional) + tempo
 
@@ -611,6 +678,8 @@ def score(case, w, margin):
     return dict(
         evaluate=cheap + expensive,
         cheap=cheap,
+        cell=cell,
+        e1=e1,
         positional=positional,
         tempo=tempo,
         mobility=mobility,
@@ -639,7 +708,7 @@ def main():
             else:
                 checks.append("%s %d (was %d)" % (name, got, shipped))
         print(
-            "%-22s %-34s positional %5d tempo %4d mobility %4d safety %5d"
+            "%-22s %-34s positional %5d tempo %4d mobility %4d safety %5d  E1 %5d cell %s"
             % (
                 case["title"],
                 ", ".join(checks),
@@ -647,6 +716,8 @@ def main():
                 parts["tempo"],
                 parts["mobility"],
                 parts["safety"],
+                parts["e1"],
+                "-" if parts["cell"] is None else parts["cell"],
             )
         )
     print()

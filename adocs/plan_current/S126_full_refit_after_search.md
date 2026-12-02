@@ -6,7 +6,7 @@ excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
-paused_by:  S369
+paused_by:
 author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 5 (the labels: the corpus's results against the harness's adjudication and the tablebase, read by measurement) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01
 done:
 

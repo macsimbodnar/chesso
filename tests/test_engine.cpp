@@ -4439,12 +4439,29 @@ TEST_SUITE("engine: aspiration windows")
     // exact. The constant is read as `first_mate_depth - 2` and
     // `- 1` by the preconditions below, so a value one off makes them
     // vacuous rather than red.
-    // Re-derive with `adocs/data/S188_repair_goldens.py first-mate`, which
-    // drives `deepen()`'s own `go depth 10` over both positions and prints
-    // every iteration's kind and value beside the first mate, the precondition
-    // below it and the distances from there on. `mate_in` is re-derived by the
-    // same command: it is the distance every iteration from the first mate on
-    // reports, and the script prints the set.
+    // Re-derive with `~/.venv/chess/bin/python
+    // adocs/data/S369_first_mate_mine.py --engine build/src/chesso --jobs 10`
+    // since S369, both rows: it drives `deepen()`'s own `go depth 10`,
+    // re-derives the first row's two numbers and requires its shape, and picks
+    // the second row by the rule in its header -- of every FEN of
+    // tests/assets/test_jsons/ in file and written order, the first whose mate
+    // first appears at 9 with a centipawn iteration under it and one distance
+    // through 10 -- printing the engine's line and Stockfish's reading beside
+    // it. `mate_in` is that distance. Until S369 this was
+    // `adocs/data/S188_repair_goldens.py first-mate`, which re-derives the two
+    // numbers for the rows it is given and picks no position.
+    //
+    // **S369 re-picked the second row (DEC-142, the coordinator's ruling).**
+    // With S124's mop-up shipped, `r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2` reads
+    // `d8:cp1734` through `d11:cp1734` and first reports its mate, 5, at 12,
+    // past the case's ten iterations, so it no longer had the shape and no
+    // script picked another. The script's pick, `1r2k2r/R3P2R/8/8/8/8/8/4K3 w k
+    // - 1 2`, reads `d8:cp3211 d9:mate5 d10:mate5`; the engine's line at 10 is
+    // 9 plies and checkmate by python-chess; Stockfish reads it #+5 at 5000000
+    // nodes
+    // (#+7 at depth 20). The first row reproduces, 9 and 5
+    // (adocs/data/S369_first_mate.txt). The row before it, which an H0 on S369
+    // restores byte for byte: `{"r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2", 5, 9}`.
     //
     // **S116 moved the first to 10, re-derived by that command (DEC-142,
     // DEC-248).** Razoring drops a hopeless node to quiescence a ply from the
@@ -4476,7 +4493,7 @@ TEST_SUITE("engine: aspiration windows")
     // clang-format off
     const std::vector<case_t> cases = {
       {"r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18", 5, 9},
-      {"r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2",                             5, 9},
+      {"1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2",                          5, 9},
     };
     // clang-format on
 

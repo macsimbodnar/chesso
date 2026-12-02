@@ -425,7 +425,11 @@ inline const std::vector<std::string> positions = {
     // comment (its BASE_ROWS, asserted against this comment's first line),
     // re-checks every row below, and must pick exactly these pairs in this
     // order. Re-derive by its header whenever the counts or the shipped
-    // constants move what it reads (DEC-142).
+    // constants move what it reads (DEC-142). Since S369 shipped mop-up, the
+    // corner pair "8/8/8/2N1K3/2B5/4k3/8/8 b" and its mirror are no longer
+    // eligible, and the rule takes "K7/8/8/1N2k3/8/7B/8/8 w" from the corpus
+    // for the corner; the other eight pairs reproduce
+    // (adocs/data/S369_goldens.txt).
     // S124 coverage, closes mopup_mg[0] mopup_eg[0] mopup_mg[1] mopup_eg[1]
     "4k3/r7/8/8/8/8/4K3/8 w - - 0 2",
     "8/4k3/8/8/8/8/R7/4K3 b - - 0 2",
@@ -433,8 +437,8 @@ inline const std::vector<std::string> positions = {
     "1r2k3/N7/8/8/8/8/4K3/8 w - - 1 2",
     "8/4k3/8/8/8/8/n7/1R2K3 b - - 1 2",
     // S124 coverage, closes mopup_mg[2] mopup_eg[2]
-    "8/8/8/2N1K3/2B5/4k3/8/8 b - - 6 55",
-    "8/8/4K3/2b5/2n1k3/8/8/8 w - - 6 55",
+    "K7/8/8/1N2k3/8/7B/8/8 w - - 1 65",
+    "8/8/7b/8/1n2K3/8/8/k7 b - - 1 65",
     // S124 coverage, closes endgame_scale[5]
     "8/2p5/8/2P3K1/3P4/7r/8/5k2 w - - 0 70",
     "5K2/8/7R/3p4/2p3k1/8/2P5/8 b - - 0 70",

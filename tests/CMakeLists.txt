@@ -466,6 +466,13 @@ endif()
 set_tests_properties(test_mate_carry
      PROPERTIES LABELS "fast" TIMEOUT ${CHESSO_MATE_CARRY_TIMEOUT})
 
+# S369: the engine mates a bare king from two won starts, playing both sides
+# at 100000 nodes a move with no adjudication, the game ended by datagen's own
+# terminal_result(). Its own binary because it plays whole games through one
+# UCI layer, whose table and options no other case may have touched.
+add_doctest_target(test_conversion)
+target_include_directories(test_conversion PRIVATE ../tools)
+
 # The SPRT harness is a shell script, and until S035 nothing in tests/
 # exercised any shell script at all -- which is how a rename could break the
 # only tool that can decide a change (INV-6) and stay broken across a commit.

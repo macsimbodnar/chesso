@@ -1,0 +1,629 @@
+# S369: tests/test_engine.cpp "a narrowed window still finds a mate that appears mid-search", read 2026-12-01 on the
+# chesso-s369 worktree at 97d86ff. HEAD is .tuning/s369/bin/chesso_head (mop-up at zero, bench 4707943); the S369 tree
+# is build/src/chesso (mop-up at P1's weights, bench 4586026).
+#
+# FINDING, THEN THE RULING. With mop-up live the case was red at its second position: adocs/data/S188_repair_goldens.py
+# first-mate, the golden's script then, reads no mate inside the case's ten iterations there, and it picks no position.
+# The coordinator ruled (2026-12-01) that adocs/data/S369_first_mate_mine.py becomes the golden's script, its rule in
+# its header, and that the second row is its first pick and no other. Its run on the S369 tree is the last section.
+#
+# A READING, NOT JUDGED HERE: the same position, r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2, first reports its mate at 9 on
+# 97d86ff and at 12 on the S369 tree, the distance 5 on both (go depth 13, section "depth 13" below): with mop-up on
+# the engine sees that mate three iterations later. S124's part A read the same 12 on its tree.
+
+== S188_repair_goldens.py first-mate --engine .tuning/s369/bin/chesso_head (97d86ff)
+r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+  d1:cp941  d2:cp941  d3:cp1177  d4:cp1170  d5:cp1210  d6:cp1260  d7:cp1281  d8:cp1288  d9:mate5  d10:mate5
+  first_mate_depth: 9
+  precondition 2, the iteration below scores cp: True (['cp'])
+  mate distances from there on: [5]
+r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2
+  d1:cp1213  d2:cp1213  d3:cp1238  d4:cp1236  d5:cp1270  d6:cp1270  d7:cp1294  d8:cp1289  d9:mate5  d10:mate5
+  first_mate_depth: 9
+  precondition 2, the iteration below scores cp: True (['cp'])
+  mate distances from there on: [5]
+rc 0
+
+== S188_repair_goldens.py first-mate --engine build/src/chesso (the S369 tree)
+r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+  d1:cp941  d2:cp941  d3:cp1177  d4:cp1170  d5:cp1210  d6:cp1260  d7:cp1281  d8:cp1288  d9:mate5  d10:mate5
+  first_mate_depth: 9
+  precondition 2, the iteration below scores cp: True (['cp'])
+  mate distances from there on: [5]
+r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2
+  d1:cp1586  d2:cp1586  d3:cp1644  d4:cp1605  d5:cp1684  d6:cp1650  d7:cp1693  d8:cp1734  d9:cp1734  d10:cp1734
+  no mate inside the swept depth -- this position no longer carries the shape the case is about
+rc 1
+
+== adocs/data/S369_first_mate_mine.py, first run: each case's start FEN alone (128), a reader error the amendment in
+== its header records; neither of the case's positions is a start FEN
+-- 97d86ff
+shape  d9  mate 5   BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1
+shape  d9  mate 5   8/8/8/8/b1k5/bbb4K/bbb5/bbb5 b - - 0 1
+shape  d7  mate 4   NNNNNNNN/8/8/4k3/8/3K4/8/N6N w - - 0 1
+shape  d7  mate 4   n6n/8/3k4/8/4K3/8/8/nnnnnnnn b - - 0 1
+128 positions read, 4 with the shape
+candidate: BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1, first mate at 9, mate 5
+S369-FIRST-MATE-MINE-DONE
+-- the S369 tree
+shape  d9  mate 5   BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1
+shape  d9  mate 5   8/8/8/8/b1k5/bbb4K/bbb5/bbb5 b - - 0 1
+shape  d7  mate 4   NNNNNNNN/8/8/4k3/8/3K4/8/N6N w - - 0 1
+shape  d7  mate 4   n6n/8/3k4/8/4K3/8/8/nnnnnnnn b - - 0 1
+128 positions read, 4 with the shape
+candidate: BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1, first mate at 9, mate 5
+S369-FIRST-MATE-MINE-DONE
+
+== adocs/data/S369_first_mate_mine.py, as amended, the reading before the ruling: every FEN of tests/assets/test_jsons/
+== (2696), --jobs 5; its shape then a first mate at any depth 3 to 9 and one distance, the case's first row included
+-- 97d86ff: the case's second position has the shape, and the rule's first pick is another (1r6/4k3/...): the rule
+-- does not re-derive the landed golden, so it is a new rule and stays a reading
+shape  d9  mate 5   1r6/4k3/8/8/8/8/r7/R4K2 b - - 1 1
+shape  d9  mate 5   r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2  (the case's second)
+shape  d7  mate 3   8/8/8/8/3k4/8/rp2K3/R7 b - - 1 1
+shape  d5  mate 3   8/8/8/8/3k4/8/rp3K2/R7 b - - 1 1
+shape  d5  mate 3   r7/RP2k3/8/3K4/8/8/8/8 w - - 1 2
+shape  d5  mate 3   r7/RP3k2/8/3K4/8/8/8/8 w - - 1 2
+shape  d8  mate -4  8/8/4k3/7R/8/8/4p3/R3K3 b Q - 1 1
+shape  d9  mate -4  4k2r/4P3/8/8/r7/4K3/8/8 w k - 1 2
+shape  d8  mate 4   8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 1
+shape  d7  mate 4   8/8/4k3/8/8/8/2p3p1/3RK2R b K - 1 1
+shape  d8  mate 4   1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d8  mate 4   3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d9  mate 5   4k3/8/8/8/8/8/r3p2r/2R1K2R b K - 1 1
+shape  d3  mate 2   r2Nkb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d3  mate 2   r2Nk2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R2nKB1R b KQkq - 2 8
+shape  d9  mate 6   rnbqk2r/ppp1n1pp/8/2b5/2B5/2P5/PP3PPP/R2nK2R b KQkq - 2 8
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/R2nK2R b KQkq - 0 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/R2nK2R b KQkq - 0 8
+shape  d9  mate 6   r1Nbk2r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1kb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d7  mate 5   r1N2k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQ - 2 9
+shape  d7  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R1n2K1R b kq - 2 8
+shape  d8  mate 6   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1nBK2R b KQkq - 2 8
+shape  d8  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1n1KB1R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/B7/2b5/8/2P5/PP3PPP/R1n1K2R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/R1n1K2R b KQkq - 0 8
+shape  d3  mate 3   rN2k2r/pp2bppp/8/2p5/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/p1p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/2p5/p7/2B5/8/PPP1N1PP/RNBQK2R w KQkq a6 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/1pp5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/2p5/1p6/2B5/8/PPP1N1PP/RNBQK2R w KQkq b6 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p5/5p2/2B5/8/PPP1N1PP/RNBQK2R w KQkq f6 0 9
+shape  d5  mate 4   rN2k2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p4p/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p5/7p/2B5/8/PPP1N1PP/RNBQK2R w KQkq h6 0 9
+shape  d3  mate 3   rN2k1r1/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQq - 2 9
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/Rn2K1R1 b Qkq - 2 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/P1P5/1P2BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/P7/2P5/1P2BPPP/Rn2K2R b KQkq a3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/1PP5/P3BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/1P6/2P5/P3BPPP/Rn2K2R b KQkq b3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/5P2/2P5/PP2B1PP/Rn2K2R b KQkq f3 0 8
+shape  d5  mate 4   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P4P/PP2BPP1/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/7P/2P5/PP2BPP1/Rn2K2R b KQkq h3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/Rn2K2R b KQkq - 0 8
+shape  d9  mate 8   r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/2R2K1R b - - 5 18
+shape  d9  mate 5   r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18  (the case's first)
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/qRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/nRRRRRRR w - - 0 2
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/bRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/RRrRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RqRRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RbRRRRRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRqRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRrRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRbRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRrR w - - 0 2
+shape  d9  mate 5   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRnR w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRq w - - 0 2
+shape  d3  mate 3   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRr w - - 0 2
+shape  d7  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRn w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRb w - - 0 2
+shape  d9  mate 7   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRqR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRrR w - - 0 2
+shape  d5  mate 5   8/3k4/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   8/4k3/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   4k3/8/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/8/4K3 b - - 1 1
+shape  d5  mate 5   rrrrrrrr/PPPPPPPP/8/8/8/1k6/3K4/8 b - - 1 1
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/4K3/8 b - - 1 1
+shape  d5  mate 5   Rrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   Nrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 6   Brrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrRrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rQrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rBrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrQrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrRrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrBrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrrRr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 5   rrrrrrNr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrQ/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 3   rrrrrrrR/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d7  mate 4   rrrrrrrN/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrB/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrrrrrRr/PPPPPPP1/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d6  mate -3  N7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  B7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/n7 w - - 0 2
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/b7 w - - 0 2
+shape  d9  mate 5   BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1
+shape  d8  mate -4  BBB5/BBB5/BBB4k/2K5/8/2B5/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BBB4k/2K5/8/8/3B4/8 b - - 1 1
+shape  d9  mate -5  BBB5/BBB5/BBB4k/B7/2K5/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/1BB4k/B1K5/2B5/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/1BB4k/B1K5/8/3B4/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/1BB4k/B1K5/8/8/4B3/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BB5k/B1KB4/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BB5k/B1K5/4B3/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/BB5k/B1K5/8/5B2/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BB6/BBB4k/B1K1B3/8/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BB6/BBB4k/B1K5/5B2/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BB6/BBB4k/B1K5/8/6B1/8/8 b - - 1 1
+shape  d9  mate -4  BBBB4/BB6/BBB4k/B1K5/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BB6/BBB5/BBB1B2k/B1K5/8/8/8/8 b - - 1 1
+shape  d9  mate 5   8/8/8/8/b1k5/bbb4K/bbb5/bbb5 b - - 0 1
+shape  d8  mate -4  8/8/8/8/b1k5/bbb1b2K/bbb5/bb6 w - - 1 2
+shape  d9  mate -4  8/8/8/6b1/b1k5/bbb4K/bbb5/bb6 w - - 1 2
+shape  d9  mate -5  8/8/7b/8/b1k5/bbb4K/bbb5/bb6 w - - 1 2
+shape  d8  mate -4  8/8/8/8/b1k5/bbb4K/bb6/bbbb4 w - - 1 2
+shape  d9  mate -4  8/8/8/8/b1k1b3/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -4  8/8/8/5b2/b1k5/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -5  8/8/8/8/bbk5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/8/2b5/b1k5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/3b4/8/b1k5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/4b3/8/8/b1k5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/8/8/b1k5/bb5K/bbb5/bbb1b3 w - - 1 2
+shape  d9  mate -4  8/8/8/8/b1kb4/bb5K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/8/4b3/b1k5/bb5K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/2b5/8/2k5/bbb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/3b4/8/8/2k5/bbb4K/bbb5/bbb5 w - - 1 2
+shape  d9  mate -5  8/8/8/8/b7/bbbk3K/bbb5/bbb5 w - - 1 2
+shape  d7  mate 4   NNNNNNNN/8/8/4k3/8/3K4/8/N6N w - - 0 1
+shape  d6  mate -3  NNN1NNNN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNN1NNN/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNNNN1N/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNNNN1/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d7  mate 4   n6n/8/3k4/8/4K3/8/8/nnnnnnnn b - - 0 1
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnn1nnnn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnn1nnn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnnnn1nn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnn1nn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnnnn1n w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnnnn1 w - - 1 2
+2696 positions read, 141 with the shape
+candidate: 1r6/4k3/8/8/8/8/r7/R4K2 b - - 1 1, first mate at 9, mate 5
+S369-FIRST-MATE-MINE-DONE
+-- the S369 tree
+shape  d5  mate 3   8/8/8/8/3k4/8/rp2K3/R7 b - - 1 1
+shape  d5  mate 3   8/8/8/8/3k4/8/rp3K2/R7 b - - 1 1
+shape  d5  mate 3   r7/RP2k3/8/3K4/8/8/8/8 w - - 1 2
+shape  d5  mate 3   r7/RP3k2/8/3K4/8/8/8/8 w - - 1 2
+shape  d7  mate 4   8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 1
+shape  d8  mate 4   8/8/4k3/8/8/8/2p3p1/3RK2R b K - 1 1
+shape  d7  mate 4   1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d8  mate 4   3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d9  mate 5   1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+shape  d9  mate 5   2r1k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+shape  d9  mate 5   4k3/8/8/8/8/8/r3p2r/1R2K2R b K - 1 1
+shape  d9  mate 5   4k3/8/8/8/8/8/r3p2r/2R1K2R b K - 1 1
+shape  d3  mate 2   r2Nkb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d3  mate 2   r2Nk2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R2nKB1R b KQkq - 2 8
+shape  d9  mate 6   rnbqk2r/ppp1n1pp/8/2b5/2B5/2P5/PP3PPP/R2nK2R b KQkq - 2 8
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/R2nK2R b KQkq - 0 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/R2nK2R b KQkq - 0 8
+shape  d9  mate 6   r1Nbk2r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1kb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d7  mate 5   r1N2k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQ - 2 9
+shape  d7  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R1n2K1R b kq - 2 8
+shape  d8  mate 6   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1nBK2R b KQkq - 2 8
+shape  d8  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1n1KB1R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/B7/2b5/8/2P5/PP3PPP/R1n1K2R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/R1n1K2R b KQkq - 0 8
+shape  d3  mate 3   rN2k2r/pp2bppp/8/2p5/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/p1p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/2p5/p7/2B5/8/PPP1N1PP/RNBQK2R w KQkq a6 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/1pp5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/2p5/1p6/2B5/8/PPP1N1PP/RNBQK2R w KQkq b6 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p5/5p2/2B5/8/PPP1N1PP/RNBQK2R w KQkq f6 0 9
+shape  d5  mate 4   rN2k2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p4p/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p5/7p/2B5/8/PPP1N1PP/RNBQK2R w KQkq h6 0 9
+shape  d3  mate 3   rN2k1r1/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQq - 2 9
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/Rn2K1R1 b Qkq - 2 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/P1P5/1P2BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/P7/2P5/1P2BPPP/Rn2K2R b KQkq a3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/1PP5/P3BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/1P6/2P5/P3BPPP/Rn2K2R b KQkq b3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/5P2/2P5/PP2B1PP/Rn2K2R b KQkq f3 0 8
+shape  d5  mate 4   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P4P/PP2BPP1/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/7P/2P5/PP2BPP1/Rn2K2R b KQkq h3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/Rn2K2R b KQkq - 0 8
+shape  d9  mate 8   r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/2R2K1R b - - 5 18
+shape  d9  mate 5   r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18  (the case's first)
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/qRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/nRRRRRRR w - - 0 2
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/bRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/RRrRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RqRRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RbRRRRRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRqRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRrRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRbRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRrR w - - 0 2
+shape  d9  mate 5   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRnR w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRq w - - 0 2
+shape  d3  mate 3   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRr w - - 0 2
+shape  d7  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRn w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRb w - - 0 2
+shape  d9  mate 7   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRqR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRrR w - - 0 2
+shape  d5  mate 5   8/3k4/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   8/4k3/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   4k3/8/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/8/4K3 b - - 1 1
+shape  d5  mate 5   rrrrrrrr/PPPPPPPP/8/8/8/1k6/3K4/8 b - - 1 1
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/4K3/8 b - - 1 1
+shape  d5  mate 5   Rrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   Nrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 6   Brrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrRrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rQrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rBrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrQrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrRrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrBrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrrRr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 5   rrrrrrNr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrQ/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 3   rrrrrrrR/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d7  mate 4   rrrrrrrN/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrB/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrrrrrRr/PPPPPPP1/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d6  mate -3  N7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  B7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/n7 w - - 0 2
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/b7 w - - 0 2
+shape  d9  mate 5   BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1
+shape  d8  mate -4  BBB5/BBB5/BBB4k/2K5/8/2B5/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/BBB4k/2K5/8/8/3B4/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/1BB4k/B1K5/2B5/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BB5k/B1KB4/8/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/BB5k/B1K5/4B3/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BB6/BBB4k/B1K1B3/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BBBB4/BB6/BBB4k/B1K5/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BB6/BBB5/BBB1B2k/B1K5/8/8/8/8 b - - 1 1
+shape  d9  mate 5   8/8/8/8/b1k5/bbb4K/bbb5/bbb5 b - - 0 1
+shape  d8  mate -4  8/8/8/8/b1k5/bbb1b2K/bbb5/bb6 w - - 1 2
+shape  d8  mate -4  8/8/8/8/b1k1b3/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -4  8/8/8/5b2/b1k5/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -4  8/8/8/8/b1kb4/bb5K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/2b5/8/2k5/bbb4K/bbb5/bbb5 w - - 1 2
+shape  d7  mate 4   NNNNNNNN/8/8/4k3/8/3K4/8/N6N w - - 0 1
+shape  d6  mate -3  NNN1NNNN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNN1NNN/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNNNN1N/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNNNN1/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d7  mate 4   n6n/8/3k4/8/4K3/8/8/nnnnnnnn b - - 0 1
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnn1nnnn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnn1nnn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnnnn1nn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnn1nn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnnnn1n w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnnnn1 w - - 1 2
+2696 positions read, 123 with the shape
+candidate: 8/8/8/8/3k4/8/rp2K3/R7 b - - 1 1, first mate at 5, mate 3
+S369-FIRST-MATE-MINE-DONE
+
+== depth 13, the old second row on both engines (S188's deepen, go depth 13)
+chesso_head d1:cp1213  d2:cp1213  d3:cp1238  d4:cp1236  d5:cp1270  d6:cp1270  d7:cp1294  d8:cp1289  d9:mate5  d10:mate5  d11:mate5  d12:mate5  d13:mate5
+S369 tree d1:cp1586  d2:cp1586  d3:cp1644  d4:cp1605  d5:cp1684  d6:cp1650  d7:cp1693  d8:cp1734  d9:cp1734  d10:cp1734  d11:cp1734  d12:mate5  d13:mate5
+
+== the golden's script, as ruled: ~/.venv/chess/bin/python adocs/data/S369_first_mate_mine.py --engine build/src/chesso --jobs 10 (exit 0)
+row 1  r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+  d1:cp941  d2:cp941  d3:cp1177  d4:cp1170  d5:cp1210  d6:cp1260  d7:cp1281  d8:cp1288  d9:mate5  d10:mate5
+  first_mate_depth 9, mate_in 5
+  the engine at depth 10: score mate 5, its line b6b5 f1g1 c3e2 g1f1 e2g3 f1g1 b5f1 d1f1 g3e2, 9 plies, checkmate at its end: True
+  stockfish: depth 20: #+5, depth 20, nodes 223838, pv b6b5 f1g1 c3e2 g1f1 e2g3 f1g1 b5f1 d1f1 g3e2; 5000000 nodes: #+5, depth 61, nodes 5000130, pv b6b5 f1g1 c3e2 g1f1 e2g3 f1g1 b5f1 d1f1 g3e2
+shape  d5  mate 3   8/8/8/8/3k4/8/rp2K3/R7 b - - 1 1
+shape  d5  mate 3   8/8/8/8/3k4/8/rp3K2/R7 b - - 1 1
+shape  d5  mate 3   r7/RP2k3/8/3K4/8/8/8/8 w - - 1 2
+shape  d5  mate 3   r7/RP3k2/8/3K4/8/8/8/8 w - - 1 2
+shape  d7  mate 4   8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 1
+shape  d8  mate 4   8/8/4k3/8/8/8/2p3p1/3RK2R b K - 1 1
+shape  d7  mate 4   1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d8  mate 4   3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d9  mate 5   1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2  <- the pick
+shape  d9  mate 5   2r1k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+shape  d9  mate 5   4k3/8/8/8/8/8/r3p2r/1R2K2R b K - 1 1
+shape  d9  mate 5   4k3/8/8/8/8/8/r3p2r/2R1K2R b K - 1 1
+shape  d3  mate 2   r2Nkb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d3  mate 2   r2Nk2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R2nKB1R b KQkq - 2 8
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/R2nK2R b KQkq - 0 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/R2nK2R b KQkq - 0 8
+shape  d9  mate 6   r1Nbk2r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1kb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d7  mate 5   r1N2k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQ - 2 9
+shape  d7  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R1n2K1R b kq - 2 8
+shape  d8  mate 6   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1nBK2R b KQkq - 2 8
+shape  d8  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1n1KB1R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/B7/2b5/8/2P5/PP3PPP/R1n1K2R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/R1n1K2R b KQkq - 0 8
+shape  d3  mate 3   rN2k2r/pp2bppp/8/2p5/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/p1p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/2p5/p7/2B5/8/PPP1N1PP/RNBQK2R w KQkq a6 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/1pp5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/2p5/1p6/2B5/8/PPP1N1PP/RNBQK2R w KQkq b6 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p5/5p2/2B5/8/PPP1N1PP/RNBQK2R w KQkq f6 0 9
+shape  d5  mate 4   rN2k2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p4p/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p5/7p/2B5/8/PPP1N1PP/RNBQK2R w KQkq h6 0 9
+shape  d3  mate 3   rN2k1r1/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQq - 2 9
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/Rn2K1R1 b Qkq - 2 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/P1P5/1P2BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/P7/2P5/1P2BPPP/Rn2K2R b KQkq a3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/1PP5/P3BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/1P6/2P5/P3BPPP/Rn2K2R b KQkq b3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/5P2/2P5/PP2B1PP/Rn2K2R b KQkq f3 0 8
+shape  d5  mate 4   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P4P/PP2BPP1/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/7P/2P5/PP2BPP1/Rn2K2R b KQkq h3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/Rn2K2R b KQkq - 0 8
+shape  d9  mate 8   r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/2R2K1R b - - 5 18
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/qRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/nRRRRRRR w - - 0 2
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/bRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/RRrRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RqRRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RbRRRRRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRqRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRrRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRbRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRrR w - - 0 2
+shape  d9  mate 5   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRnR w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRq w - - 0 2
+shape  d3  mate 3   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRr w - - 0 2
+shape  d7  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRn w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRb w - - 0 2
+shape  d9  mate 7   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRqR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRrR w - - 0 2
+shape  d5  mate 5   8/3k4/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   8/4k3/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   4k3/8/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/8/4K3 b - - 1 1
+shape  d5  mate 5   rrrrrrrr/PPPPPPPP/8/8/8/1k6/3K4/8 b - - 1 1
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/4K3/8 b - - 1 1
+shape  d5  mate 5   Rrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   Nrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 6   Brrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrRrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rQrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rBrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrQrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrRrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrBrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrrRr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 5   rrrrrrNr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrQ/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 3   rrrrrrrR/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d7  mate 4   rrrrrrrN/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrB/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrrrrrRr/PPPPPPP1/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d6  mate -3  N7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  B7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/n7 w - - 0 2
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/b7 w - - 0 2
+shape  d9  mate 5   BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1
+shape  d8  mate -4  BBB5/BBB5/BBB4k/2K5/8/2B5/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/BBB4k/2K5/8/8/3B4/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/1BB4k/B1K5/2B5/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BB5k/B1KB4/8/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/BB5k/B1K5/4B3/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BB6/BBB4k/B1K1B3/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BBBB4/BB6/BBB4k/B1K5/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BB6/BBB5/BBB1B2k/B1K5/8/8/8/8 b - - 1 1
+shape  d9  mate 5   8/8/8/8/b1k5/bbb4K/bbb5/bbb5 b - - 0 1
+shape  d8  mate -4  8/8/8/8/b1k5/bbb1b2K/bbb5/bb6 w - - 1 2
+shape  d8  mate -4  8/8/8/8/b1k1b3/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -4  8/8/8/5b2/b1k5/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -4  8/8/8/8/b1kb4/bb5K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/2b5/8/2k5/bbb4K/bbb5/bbb5 w - - 1 2
+shape  d7  mate 4   NNNNNNNN/8/8/4k3/8/3K4/8/N6N w - - 0 1
+shape  d6  mate -3  NNN1NNNN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNN1NNN/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNNNN1N/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNNNN1/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d7  mate 4   n6n/8/3k4/8/4K3/8/8/nnnnnnnn b - - 0 1
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnn1nnnn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnn1nnn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnnnn1nn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnn1nn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnnnn1n w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnnnn1 w - - 1 2
+2695 candidates read, 121 with a mate first at 3 to 9 under the preconditions
+row 2  1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2
+  d1:cp1359  d2:cp1359  d3:cp3041  d4:cp3041  d5:cp3041  d6:cp3027  d7:cp3132  d8:cp3211  d9:mate5  d10:mate5
+  first_mate_depth 9, mate_in 5
+  the engine at depth 10: score mate 5, its line h7h8 e8f7 e7e8q f7f6 h8f8 f6g5 f8g8 g5h4 a7h7, 9 plies, checkmate at its end: True
+  stockfish: depth 20: #+7, depth 20, nodes 18366, pv h7h8 e8f7 e7e8q f7f6 e8e7 f6g6 h8b8 g6f5 b8f8 f5g4 e7g7 g4h3 f8h8; 5000000 nodes: #+5, depth 245, nodes 4765217, pv h7h8 e8f7 e7e8q f7f6 a7f7 f6g5 e8b8 g5g4 b8g8
+the rows, for tests/test_engine.cpp:
+  {"r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18", 5, 9},
+  {"1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2", 5, 9},
+S369-FIRST-MATE-DONE
+
+== the golden's script, as ruled, on 97d86ff for the record (exit 0): its pick there is not the landed row, which is the second with the shape
+row 1  r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18
+  d1:cp941  d2:cp941  d3:cp1177  d4:cp1170  d5:cp1210  d6:cp1260  d7:cp1281  d8:cp1288  d9:mate5  d10:mate5
+  first_mate_depth 9, mate_in 5
+  the engine at depth 10: score mate 5, its line b6b5 f1g1 c3e2 g1f1 e2g3 f1g1 b5f1 d1f1 g3e2, 9 plies, checkmate at its end: True
+  stockfish: depth 20: #+5, depth 20, nodes 223838, pv b6b5 f1g1 c3e2 g1f1 e2g3 f1g1 b5f1 d1f1 g3e2; 5000000 nodes: #+5, depth 61, nodes 5000130, pv b6b5 f1g1 c3e2 g1f1 e2g3 f1g1 b5f1 d1f1 g3e2
+shape  d9  mate 5   1r6/4k3/8/8/8/8/r7/R4K2 b - - 1 1  <- the pick
+shape  d9  mate 5   r4k2/R7/8/8/8/8/4K3/1R6 w - - 1 2
+shape  d7  mate 3   8/8/8/8/3k4/8/rp2K3/R7 b - - 1 1
+shape  d5  mate 3   8/8/8/8/3k4/8/rp3K2/R7 b - - 1 1
+shape  d5  mate 3   r7/RP2k3/8/3K4/8/8/8/8 w - - 1 2
+shape  d5  mate 3   r7/RP3k2/8/3K4/8/8/8/8 w - - 1 2
+shape  d8  mate -4  8/8/4k3/7R/8/8/4p3/R3K3 b Q - 1 1
+shape  d9  mate -4  4k2r/4P3/8/8/r7/4K3/8/8 w k - 1 2
+shape  d8  mate 4   8/8/4k3/8/8/8/2p3p1/1R2K2R b K - 1 1
+shape  d7  mate 4   8/8/4k3/8/8/8/2p3p1/3RK2R b K - 1 1
+shape  d8  mate 4   1r2k2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d8  mate 4   3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2
+shape  d9  mate 5   4k3/8/8/8/8/8/r3p2r/2R1K2R b K - 1 1
+shape  d3  mate 2   r2Nkb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d3  mate 2   r2Nk2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R2nKB1R b KQkq - 2 8
+shape  d3  mate 2   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/R2nK2R b KQkq - 0 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/R2nK2R b KQkq - 0 8
+shape  d9  mate 6   r1Nbk2r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1kb1r/pp3ppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 2 9
+shape  d9  mate 5   r1N1k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d7  mate 5   r1N2k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQ - 2 9
+shape  d7  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/R1n2K1R b kq - 2 8
+shape  d8  mate 6   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1nBK2R b KQkq - 2 8
+shape  d8  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP3PPP/R1n1KB1R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/B7/2b5/8/2P5/PP3PPP/R1n1K2R b KQkq - 2 8
+shape  d9  mate 5   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/R1n1K2R b KQkq - 0 8
+shape  d3  mate 3   rN2k2r/pp2bppp/8/2p5/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/p1p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/1p2bppp/2p5/p7/2B5/8/PPP1N1PP/RNBQK2R w KQkq a6 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/1pp5/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/p3bppp/2p5/1p6/2B5/8/PPP1N1PP/RNBQK2R w KQkq b6 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p2p2/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2b1pp/2p5/5p2/2B5/8/PPP1N1PP/RNBQK2R w KQkq f6 0 9
+shape  d5  mate 4   rN2k2r/pp2bp1p/2p3p1/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p4p/8/2B5/8/PPP1N1PP/RNBQK2R w KQkq - 0 9
+shape  d3  mate 3   rN2k2r/pp2bpp1/2p5/7p/2B5/8/PPP1N1PP/RNBQK2R w KQkq h6 0 9
+shape  d3  mate 3   rN2k1r1/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2R w KQq - 2 9
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P5/PP2BPPP/Rn2K1R1 b Qkq - 2 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/P1P5/1P2BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/P7/2P5/1P2BPPP/Rn2K2R b KQkq a3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/1PP5/P3BPPP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/1P6/2P5/P3BPPP/Rn2K2R b KQkq b3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P2P2/PP2B1PP/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/5P2/2P5/PP2B1PP/Rn2K2R b KQkq f3 0 8
+shape  d5  mate 4   rnbqk2r/ppp1n1pp/8/2b5/8/2P3P1/PP2BP1P/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/8/2P4P/PP2BPP1/Rn2K2R b KQkq - 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/7P/2P5/PP2BPP1/Rn2K2R b KQkq h3 0 8
+shape  d3  mate 3   rnbqk2r/ppp1n1pp/8/2b5/2P5/8/PP2BPPP/Rn2K2R b KQkq - 0 8
+shape  d9  mate 8   r3r1k1/pp3pbp/1qp1b1p1/2B5/2BP4/Q1n2N2/P4PPP/2R2K1R b - - 5 18
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/qRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/nRRRRRRR w - - 0 2
+shape  d9  mate 6   3k4/8/1K6/8/8/8/p1pppppp/bRRRRRRR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/p1pppppp/RRrRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RqRRRRRR w - - 0 2
+shape  d8  mate 6   3k4/8/1K6/8/8/8/pp1ppppp/RbRRRRRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRqRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRrRR w - - 0 2
+shape  d5  mate 3   3k4/8/1K6/8/8/8/pppp1ppp/RRRRRbRR w - - 0 2
+shape  d3  mate 2   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRrR w - - 0 2
+shape  d9  mate 5   3k4/8/1K6/8/8/8/ppppp1pp/RRRRRRnR w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRq w - - 0 2
+shape  d3  mate 3   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRr w - - 0 2
+shape  d7  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRn w - - 0 2
+shape  d5  mate 4   3k4/8/1K6/8/8/8/pppppp1p/RRRRRRRb w - - 0 2
+shape  d9  mate 7   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRqR w - - 0 2
+shape  d8  mate 5   3k4/8/1K6/8/8/8/ppppppp1/RRRRRRrR w - - 0 2
+shape  d5  mate 5   8/3k4/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   8/4k3/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   4k3/8/1K6/8/8/8/pppppppp/RRRRRRRR w - - 1 2
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/8/4K3 b - - 1 1
+shape  d5  mate 5   rrrrrrrr/PPPPPPPP/8/8/8/1k6/3K4/8 b - - 1 1
+shape  d5  mate 4   rrrrrrrr/PPPPPPPP/8/8/8/1k6/4K3/8 b - - 1 1
+shape  d5  mate 5   Rrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   Nrrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 6   Brrrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrRrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rQrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 6   rBrrrrrr/PP1PPPPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrQrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrRrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 3   rrrrrBrr/PPPP1PPP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 2   rrrrrrRr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d9  mate 5   rrrrrrNr/PPPPP1PP/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrQ/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d3  mate 3   rrrrrrrR/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d7  mate 4   rrrrrrrN/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d5  mate 4   rrrrrrrB/PPPPPP1P/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d8  mate 5   rrrrrrRr/PPPPPPP1/8/8/8/1k6/8/3K4 b - - 0 1
+shape  d6  mate -3  N7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  B7/2PPPPPP/8/8/8/K1k5/8/8 b - - 0 1
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/n7 w - - 0 2
+shape  d6  mate -3  8/8/k1K5/8/8/8/2pppppp/b7 w - - 0 2
+shape  d9  mate 5   BBB5/BBB5/BBB4k/B1K5/8/8/8/8 w - - 0 1
+shape  d8  mate -4  BBB5/BBB5/BBB4k/2K5/8/2B5/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BBB4k/2K5/8/8/3B4/8 b - - 1 1
+shape  d9  mate -5  BBB5/BBB5/BBB4k/B7/2K5/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/1BB4k/B1K5/2B5/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/1BB4k/B1K5/8/3B4/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/1BB4k/B1K5/8/8/4B3/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BB5k/B1KB4/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BBB5/BB5k/B1K5/4B3/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BBB5/BB5k/B1K5/8/5B2/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BB6/BBB4k/B1K1B3/8/8/8/8 b - - 1 1
+shape  d9  mate -4  BBB5/BB6/BBB4k/B1K5/5B2/8/8/8 b - - 1 1
+shape  d8  mate -4  BBB5/BB6/BBB4k/B1K5/8/6B1/8/8 b - - 1 1
+shape  d9  mate -4  BBBB4/BB6/BBB4k/B1K5/8/8/8/8 b - - 1 1
+shape  d8  mate -4  BB6/BBB5/BBB1B2k/B1K5/8/8/8/8 b - - 1 1
+shape  d9  mate 5   8/8/8/8/b1k5/bbb4K/bbb5/bbb5 b - - 0 1
+shape  d8  mate -4  8/8/8/8/b1k5/bbb1b2K/bbb5/bb6 w - - 1 2
+shape  d9  mate -4  8/8/8/6b1/b1k5/bbb4K/bbb5/bb6 w - - 1 2
+shape  d9  mate -5  8/8/7b/8/b1k5/bbb4K/bbb5/bb6 w - - 1 2
+shape  d8  mate -4  8/8/8/8/b1k5/bbb4K/bb6/bbbb4 w - - 1 2
+shape  d9  mate -4  8/8/8/8/b1k1b3/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -4  8/8/8/5b2/b1k5/bbb4K/bb6/bbb5 w - - 1 2
+shape  d9  mate -5  8/8/8/8/bbk5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/8/2b5/b1k5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/3b4/8/b1k5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/4b3/8/8/b1k5/1bb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/8/8/b1k5/bb5K/bbb5/bbb1b3 w - - 1 2
+shape  d9  mate -4  8/8/8/8/b1kb4/bb5K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/8/4b3/b1k5/bb5K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/8/2b5/8/2k5/bbb4K/bbb5/bbb5 w - - 1 2
+shape  d8  mate -4  8/3b4/8/8/2k5/bbb4K/bbb5/bbb5 w - - 1 2
+shape  d9  mate -5  8/8/8/8/b7/bbbk3K/bbb5/bbb5 w - - 1 2
+shape  d7  mate 4   NNNNNNNN/8/8/4k3/8/3K4/8/N6N w - - 0 1
+shape  d6  mate -3  NNN1NNNN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNN1NNN/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/4N3/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNN1NN/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d8  mate -4  NNNNNN1N/8/5N2/4k3/8/3K4/8/N6N b - - 1 1
+shape  d6  mate -3  NNNNNNN1/8/6N1/4k3/8/3K4/8/N6N b - - 1 1
+shape  d7  mate 4   n6n/8/3k4/8/4K3/8/8/nnnnnnnn b - - 0 1
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnn1nnnn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnn1nnn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/4n3/8/nnnnn1nn w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnn1nn w - - 1 2
+shape  d8  mate -4  n6n/8/3k4/8/4K3/5n2/8/nnnnnn1n w - - 1 2
+shape  d6  mate -3  n6n/8/3k4/8/4K3/6n1/8/nnnnnnn1 w - - 1 2
+2695 candidates read, 139 with a mate first at 3 to 9 under the preconditions
+row 2  1r6/4k3/8/8/8/8/r7/R4K2 b - - 1 1
+  d1:cp1213  d2:cp1213  d3:cp1238  d4:cp1236  d5:cp1270  d6:cp1270  d7:cp1294  d8:cp1289  d9:mate5  d10:mate5
+  first_mate_depth 9, mate_in 5
+  the engine at depth 10: score mate 5, its line a2a1 f1e2 b8b3 e2d2 a1a2 d2c1 e7d6 c1d1 b3b1, 9 plies, checkmate at its end: True
+  stockfish: depth 20: #+7, depth 20, nodes 273783, pv a2a1 f1e2 b8d8 e2f3 e7f6 f3g3 f6f5 g3f3 a1a2 f3g3 d8d3 g3h4 a2h2; 5000000 nodes: #+5, depth 139, nodes 5000455, pv a2a1 f1e2 b8b3 e2d2 a1a2 d2c1 e7f6 c1d1 b3b1
+the rows, for tests/test_engine.cpp:
+  {"r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18", 5, 9},
+  {"1r6/4k3/8/8/8/8/r7/R4K2 b - - 1 1", 5, 9},
+S369-FIRST-MATE-DONE

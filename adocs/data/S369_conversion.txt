@@ -1,0 +1,64 @@
+# S369: conversion at 97d86ff and on the S369 tree by S124's P1 instrument unchanged, adocs/data/S369_conversion.sh, launched by the
+# coordinator 2026-12-01 23:07 from the chesso-s369 worktree; records under .tuning/s369/p1/ in the main checkout. Every game is P1's own.
+
+head      /home/max/ws/chesso/.tuning/s369/bin/chesso_head sha256 432793655e3ccd4423180fdd9e2c4a80f0a46cb270b9147b1eb3d2b28ec46c15, bench 4707943
+candidate /home/max/ws/chesso/.tuning/s369/bin/chesso_cand sha256 ed450da65513447a7ce03b42f6a5861e0f3aa28bccdf3ed6db9aff8981527fe2, bench 4586026
+play: 984 starts in 147 s, records /home/max/ws/chesso/.tuning/s369/p1/head_fresh.tsv
+S124-P0-PLAY-OK
+play: 984 starts in 87 s, records /home/max/ws/chesso/.tuning/s369/p1/cand_fresh.tsv
+S124-P0-PLAY-OK
+play: 126 starts in 23 s, records /home/max/ws/chesso/.tuning/s369/p1/head_kbb.tsv
+S124-P0-PLAY-OK
+play: 126 starts in 12 s, records /home/max/ws/chesso/.tuning/s369/p1/cand_kbb.tsv
+S124-P0-PLAY-OK
+== head, fresh
+P0 /home/max/ws/chesso/.tuning/s369/p1/head_fresh.tsv: class, starts, converted (mated within 100 plies), rate; plies to mate over the converted, mean / median / max; the other ends
+  KRvK   starts  200 converted  157 (0.785)  plies 44.2 / 34 / 100  others fifty 41, material 1, threefold 1
+  KQvK   starts  200 converted  200 (1.000)  plies 24.7 / 22 / 58  others none
+  KRBvK  starts  200 converted  191 (0.955)  plies 40.9 / 34 / 98  others fifty 8, material 1
+  KRNvK  starts  200 converted  189 (0.945)  plies 41.2 / 36 / 100  others bound 6, fifty 4, stalemate 1
+  KBNvK  starts  184 converted   22 (0.120)  plies 50.9 / 42 / 100  others fifty 155, material 1, stalemate 6
+  all    starts  984 converted  759 (0.771)  plies 37.7 / 31 / 100  others bound 6, fifty 208, material 3, stalemate 7, threefold 1
+P0-FAILS-TO-CONVERT 225 of 984
+== cand, fresh
+P0 /home/max/ws/chesso/.tuning/s369/p1/cand_fresh.tsv: class, starts, converted (mated within 100 plies), rate; plies to mate over the converted, mean / median / max; the other ends
+  KRvK   starts  200 converted  199 (0.995)  plies 26.2 / 26 / 48  others material 1
+  KQvK   starts  200 converted  200 (1.000)  plies 14.4 / 14 / 26  others none
+  KRBvK  starts  200 converted  200 (1.000)  plies 19.4 / 19 / 32  others none
+  KRNvK  starts  200 converted  200 (1.000)  plies 20.1 / 20 / 46  others none
+  KBNvK  starts  184 converted   63 (0.342)  plies 41.5 / 40 / 94  others fifty 107, stalemate 11, threefold 3
+  all    starts  984 converted  862 (0.876)  plies 21.6 / 20 / 94  others fifty 107, material 1, stalemate 11, threefold 3
+P0-FAILS-TO-CONVERT 122 of 984
+== mcnemar, fresh
+mcnemar: 984 starts; head alone converts 10, the candidate alone 113; z +9.287 one-sided
+  KRvK   starts  200 head  157 candidate  199
+  KQvK   starts  200 head  200 candidate  200
+  KRBvK  starts  200 head  191 candidate  200
+  KRNvK  starts  200 head  189 candidate  200
+  KBNvK  starts  184 head   22 candidate   63
+  KBBvK  starts    0 head    0 candidate    0
+P1 kept
+== head, kbb
+P0 /home/max/ws/chesso/.tuning/s369/p1/head_kbb.tsv: class, starts, converted (mated within 100 plies), rate; plies to mate over the converted, mean / median / max; the other ends
+  KBBvK  starts  126 converted  102 (0.810)  plies 52.9 / 50 / 100  others fifty 24
+  all    starts  126 converted  102 (0.810)  plies 52.9 / 50 / 100  others fifty 24
+P0-FAILS-TO-CONVERT 24 of 126
+== cand, kbb
+P0 /home/max/ws/chesso/.tuning/s369/p1/cand_kbb.tsv: class, starts, converted (mated within 100 plies), rate; plies to mate over the converted, mean / median / max; the other ends
+  KBBvK  starts  126 converted  126 (1.000)  plies 34.3 / 34 / 70  others none
+  all    starts  126 converted  126 (1.000)  plies 34.3 / 34 / 70  others none
+P0-CONVERTS-EVERY-START
+== mcnemar, kbb
+mcnemar: 126 starts; head alone converts 0, the candidate alone 24; z +4.899 one-sided
+  KRvK   starts    0 head    0 candidate    0
+  KQvK   starts    0 head    0 candidate    0
+  KRBvK  starts    0 head    0 candidate    0
+  KRNvK  starts    0 head    0 candidate    0
+  KBNvK  starts    0 head    0 candidate    0
+  KBBvK  starts  126 head  102 candidate  126
+P1 kept
+identity head fresh: 984 of 984 starts play P1's own game
+identity cand fresh: 984 of 984 starts play P1's own game
+identity head kbb  : 126 of 126 starts play P1's own game
+identity cand kbb  : 126 of 126 starts play P1's own game
+S369-CONVERSION-DONE

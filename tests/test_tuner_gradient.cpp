@@ -1764,8 +1764,14 @@ TEST_CASE("the fit holds every gauge still and no score sees the hold")
   // rows) move the onset 6 -> 5, the rule answers 2: `apart` reads 9.09e-13
   // at epoch 300 and at most 1.48e-12 through 1200 on the case's fixture,
   // every read of the 98 starts at most 1.09e-11, the smallest plain walk
-  // 0.1133, 11 times its floor (adocs/data/S102_preconditions.txt).
-  constexpr double ADAGRAD_HOLD_STEP = 2.0;
+  // 0.1133, 11 times its floor (adocs/data/S102_preconditions.txt). S369's
+  // mop-up at P1's weights, with S124's corner pair the coverage rule re-picked
+  // for it, keeps the onset at 5 (members 7 5 5 5 8 6 6 6) and the rule answers
+  // 1: `apart` reads 6.25e-13 at epoch 300 and at most 2.27e-12 through 1200 on
+  // the case's fixture, every read of the 98 starts at most 1.85e-10, the
+  // smallest plain walk 0.4626, 46 times its floor
+  // (adocs/data/S369_goldens.txt).
+  constexpr double ADAGRAD_HOLD_STEP = 1.0;
   const double k = 1.0;
   const int epochs = 300;
 

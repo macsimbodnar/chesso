@@ -2307,10 +2307,17 @@ static void trace_accumulators(const board_t* board)
 // the screen and mop-up by SPSA on conversion (DEC-084, DEC-350 (4)).
 // The factors are written as tools/tuner emits them, ENDGAME_SCALE_ONE's 128
 // each, cell by endgame_cell_t.
+//
+// Mop-up ships since S369 (DEC-381), at the weights S124's P1 fitted by SPSA
+// on conversion after 150 iterations, the corner's middlegame half frozen at
+// zero (DEC-358 kept it), pasted as fitted and not refit: the values of S124's
+// part A (adocs/data/S124_partA_candidate.diff), whose SPRT read zero
+// (DEC-365). It is kept for the won endings it converts where nobody
+// adjudicates, the self-play corpus among them. Every cell stays at F.
 constexpr int endgame_scale[ENDGAME_CELL_COUNT] = {
     128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128};
-constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {0, 0, 0};
-constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {0, 0, 0};
+constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {96, 149, 0};
+constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {15, 13, 6};
 constexpr std::array<score_t, MOPUP_FEATURE_COUNT> mopup_score =
     pack_scores(mopup_mg, mopup_eg);
 
