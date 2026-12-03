@@ -5246,9 +5246,10 @@ and no marker on the machine this project is developed on
 threshold.** DEC-074 is the owner's decision and it replaced DEC-071's "any
 landed step an SPRT credits with 20 Elo or more". Per-change decisions belong to
 the SPRT; a rated run over the sixteen anchors in `references.tsv` since S375
-costs about 7 h 15 m to 8 h 15 m at 10+0.2 -- S152's claim played 6012 games in
-4 h 18 m 49 s, 1393.7 games an hour, S267's second gauntlet read 1470 and S264's
-smoke run 1299, so `668 x pairings / 1470` to `/ 1299` hours, and about three
+costs about 7 h 15 m to 8 h 40 m at 10+0.2 -- S152's claim played 6012 games in
+4 h 18 m 49 s, 1393.7 games an hour, S267's second gauntlet read 1470, S264's
+smoke run 1299 and S375's extension, every pairing near the mark, 1231 (4676
+games in 3 h 47 m 55 s), so `668 x pairings / 1470` to `/ 1231` hours, and about three
 times that at 30+0.6 (S152's second control read 461.7) -- and "substantial" is
 the owner's judgement rather than something an agent totals up and books for
 itself.

@@ -1,0 +1,29 @@
+S375 ext 10+0.2, run, 2026-12-03 12:58:17 +0100
+control     10+0.2
+pins        head=955e1a3 bench=4586026 cand_sha256=817869a6368ab0501e697b6e5417482fce13d26376ec0d9a992f5059831b3b0d manifest_sha256=f9fd38994f4db9d8b62cc012b80937f59a62aeecbdfdb883152dfe10d1fd445b
+head        955e1a3 (2026-12-03 12:57:42 +0100); machine kernel 7.2.15-76070215-generic, 12 cores, load 1.04
+fastchess   fastchess alpha 1.8.1 20260720-daa3ea2; ordo 1.2.6
+gate 1      no difference from 0178dd8 under src/, cmake/, CMakeLists.txt; nothing untracked there
+gate 2      CMAKE_BUILD_TYPE:STRING=Release CHESSO_PGO:STRING=off CHESSO_TUNE:BOOL=OFF CHESSO_ARCH:STRING=native CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++; c++ = /usr/bin/x86_64-linux-gnu-g++-13 13.3.0-6ubuntu2~24.04.1; id name Chesso 955e1a3 native
+gate 3      bench 4586026
+gate 4      /home/max/ws/chesso/build/src/chesso (sha256 817869a6368ab0501e697b6e5417482fce13d26376ec0d9a992f5059831b3b0d) against /home/max/ws/chesso/.tuning/coord/S375/engine/chesso-0178dd8-native (sha256 e2841017c47c8fd7b9f35bfc3c09751e0bfbea4dc7df275a7ae0fc52bb9af4ca)
+            27 byte(s) differ, all inside 1 stamp occurrence(s) of 0178dd8 -> 955e1a3 and the build id
+S375-GATE4-OK
+S375-GATES-OK chesso-955e1a3 817869a6368ab0501e697b6e5417482fce13d26376ec0d9a992f5059831b3b0d
+candidate   /home/max/ws/chesso/build/src/chesso: id name Chesso 955e1a3 native, bench 4586026, sha256 817869a6368ab0501e697b6e5417482fce13d26376ec0d9a992f5059831b3b0d
+anchor      Inanis 1.5.0 (Inanis 1.5.0)  md5 6c09f3a6907e0b8993d8ef03d932c5b6  answers its name
+anchor      Drofa 3.1.0 (Drofa 3.1.0)  md5 dbf7a9b07d20ad6698f81178d7ad971e  answers its name
+anchor      Marvin 3.5.0 (Marvin 3.5.0)  md5 ccca3bd706588954dd0484e3ee46b42b  answers its name
+anchor      Altair (Altair 3.0.0)  md5 14f20a5e008fb1491c43bfb6e152f958  answers its name
+anchor      Counter 3.7 (Counter 3.7)  md5 964704c074e52bcb51298dcfee564dfc  answers its name
+anchor      Topple 0.7.5 (Topple 0.7.5)  md5 0979104b75f70dd98408bcb8e498df10  answers its name
+anchor      Bread Engine 1.6.0 (Bread 1.6.0)  md5 f32547930988a53b0bdccc16b1dc1a48  answers its name
+manifests   claim 0178dd8: 9 rows; extension: 7 rows, 4676 games
+claimdir    /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616
+list        the claim's page, sha256 3f10ed0a8998557f654ae1c5e1a9993ce0293dd82cb829f67eea45e7efacbba2, Computed on November 28, 2026
+expect      4676 games at 10+0.2: 3.2 to 3.6 h; ceiling 25917 s
+cwd         /home/max/ws/chesso/.tuning/s375_ext_10_0.2_20261203_125817 (fastchess's config.json lands here)
+command     env OUT=/home/max/ws/chesso/.tuning/s375_ext_10_0.2_20261203_125817 MANIFEST=/home/max/ws/chesso/.tuning/s375_ext_10_0.2_20261203_125817/manifest_ext.tsv TC=10+0.2 /home/max/ws/chesso/rating.sh
+load        0.96 1.58 5.18 at launch, after 0 s
+run pids    148424 148422
+launched    1796299100.197926661 2026-12-03 12:58:20 +0100

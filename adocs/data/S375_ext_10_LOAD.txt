@@ -1,0 +1,5 @@
+S152 load census: .tuning/s375_ext_10.census, 228 blocks over 13638 s
+  largest foreign accrual over the census: claude[12449] 619.3 CPU-s (limit 909, 240 an hour)
+  largest foreign accrual in ten minutes:  claude[12449] 68.4 CPU-s (limit 120)
+  covers the run: first block 2 s after its first game, last block 31 s before its end, every block logged against process 148422
+S152-LOAD: STANDS

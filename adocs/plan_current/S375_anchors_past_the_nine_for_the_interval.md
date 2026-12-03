@@ -730,3 +730,77 @@ over n = 16. **4676 games a control**: at 10+0.2 3 h 21 m at the claim's 1393.7 
 at S152's second control's measured 461.7 games an hour (`Total Time: 13:01:19` for 6012), the stage's printed
 range 9.5 to 10.8 h, ceiling 77753 s. Resolution, stated before it is read: at n = 16, h is 25.87 at the nine's sd
 of 48.55 and 14.92 at S267's 28. The commands, in order, are `.tuning/coord/S375/ext_commands.sh`.
+
+## The extension at 10+0.2, 2026-12-03 12:58 to 16:47 (launched, watched and read by the coordinator)
+
+Recorded by the implementing agent from 16:48 from the run's own files, every figure re-read from them: the run
+directory `.tuning/s375_ext_10_0.2_20261203_125817`, the stage's console `.tuning/s375_ext_10.console`, its load log
+and census, `.tuning/coord/S375/check_ext_10.txt` and the read's output `.tuning/coord/S375/read_ext_10.txt`.
+Nothing of the run was opened before the read.
+
+**The engine and the pins.** HEAD `955e1a3`, the manifest commit (2026-12-03 12:57:42). `pins.env`: `head=955e1a3`,
+`bench=4586026`, `cand_sha256=817869a6...b3b0d`, `manifest_sha256=f9fd3899...d445b`. `check ext 10+0.2` at 12:58:02
+ended `S375-CHECK-OK`. The run's own gates (`S375_gates.txt`, its preflight): gate 1, no difference from `0178dd8`
+under `src/`, `cmake/` or `CMakeLists.txt`; gate 2, the claim's build configuration, `/usr/bin/c++` g++ 13.3.0,
+`id name Chesso 955e1a3 native`; gate 3, bench 4586026; gate 4, **27 bytes differ from the preserved claim binary,
+all inside the stamp (`0178dd8` -> `955e1a3`) and the build id**; `S375-GATES-OK chesso-955e1a3 817869a6...`.
+
+**The run.** The stage started 12:58:17, load 0.96, no wait; `run pids 148424 148422`; launched 12:58:20.
+`rating.sh` rated at 10+0.2, Hash 128, concurrency 12 of 12, 334 rounds, `MANIFEST` the seven rows HEAD's
+`references.tsv` adds to `0178dd8`'s (Inanis 1.5.0, Drofa 3.1.0, Marvin 3.5.0, Altair, Counter 3.7, Topple 0.7.5,
+Bread Engine 1.6.0), 4676 games, `8moves_v3.pgn`, the claim's page in the OUT so nothing was fetched. Last game
+written 16:46:12; `RATING-RUN-DONE rated OK` at 16:46:20; the watcher exited 0, and the orphan check printed nothing
+before or after (the coordinator's). **fastchess's Total Time 03:47:55, 1231.0 games an hour**: the stage's range
+was 3.2 to 3.6 h and the price 3 h 21 m at the claim's 1393.7; this run was 12 % slower, every pairing near the
+mark (1030 of its games ended normally, 22 %, against 959 of the claim's 6012, 16 %). Terminations: 3646
+adjudication, 1030 normal, none outside the three; log lines for a disconnect, stall, illegal move or crash: 0;
+time forfeits 0 for each of the eight engines.
+
+**The census: STANDS** (`S375_LOAD.txt`): 228 blocks over 13638 s, the first 2 s after the first game and the last 31
+s before the end, every block logged against process 148422. The largest foreign accrual over the run:
+`claude[12449]` 619.3 CPU-s against 909 (240 an hour); in any ten minutes `claude[12449]` 68.4 against 120. The
+load log's one-minute load ran near 12 through the run, at most 14.37.
+
+**The read, 16:46:48 to 16:47:07**: `S152-LOAD: STANDS`, then `S375_pooled.py combine` (the claim's 6012 games and the
+extension's 4676 in one PGN, `chesso-955e1a3` renamed to `chesso-0178dd8` after `S375-GATES-OK`, 10688 games, the
+sweep `rating.sh` issues over all sixteen anchors on the claim's page) and `S375_pooled.py read`: ordo's tables and
+the PGN agree, every pairing holds 668 games.
+
+| anchor | list | solve | ordo95 | | anchor | list | solve | ordo95 |
+|---|---|---|---|---|---|---|---|---|
+| Blunder 7.1.0 | 2388 | 2981.3 | 54.0 | | Stash v30.0 | 3153 | 3000.5 | 23.1 |
+| Leorik 2.1 | 2567 | 2952.3 | 35.0 | | Inanis 1.5.0 | 2994 | 3034.7 | 22.4 |
+| Blunder 8.5.5 | 2662 | 3083.7 | 37.5 | | Drofa 3.1.0 | 2995 | 3015.5 | 22.2 |
+| Nawito 22.07 | 2743 | 3041.0 | 30.2 | | Marvin 3.5.0 | 2996 | 3070.2 | 22.0 |
+| Leorik 2.4 | 2829 | 3093.2 | 29.3 | | Altair 3.0.0 | 2999 | 3105.3 | 23.0 |
+| Puffin 5.0 | 2978 | 3037.0 | 22.8 | | Counter 3.7 | 3003 | 3041.0 | 23.0 |
+| Weiss 1.1 | 2987 | 3046.0 | 24.1 | | Topple 0.7.5 | 3004 | 3071.7 | 21.9 |
+| FabChess 1.16 | 3053 | 3079.9 | 22.4 | | Bread 1.6.0 | 3008 | 3077.8 | 22.6 |
+
+**R 3045.69 over n = 16; sd 42.27; h 22.52 = t(0.975, 15) 2.1314 x 42.27 / 4; R - h 3023.17; spread 153.0** (Altair
+3.0.0's 3105.3 less Leorik 2.1's 2952.3). Re-derived here from the sixteen solves: the same four figures. **The
+reader's last line: `S375-CERTAIN-AT 10+0.2: yes  R 3045.69 - h 22.52 = 3023.17 against 3000, n 16`.** Printed with
+it, as the reader prints it: "coverage: the anchors were extended because the first interval missed 3000, so this
+interval covers less than its nominal 95 %; no correction is applied (DEC-385 (2))".
+
+Beside it and deciding nothing: S152's nine recorded solves against the pooled ones, +0.00 to +0.20 each (the white
+advantage and draw rate fitted over 10688 games instead of 6012); the seven new solves average 3059.46 and the nine
+3034.99; `rating.sh`'s own sweep over the extension's games alone (its report) is within 0.1 of every pooled new
+solve; h_stat 8.07; the fitted line 2790.21 + 0.0882 x list, 3054.7 +/- 23.9 at 3000, 1 - slope 0.912; the mean
+over the twelve anchors within 200 of the mark 3056.07; inverse-variance 3050.96 +/- 6.26; Cochran's Q 120.39 on 15,
+I-squared 88 %, tau 33.97; random-effects 3047.30 +/- 21.80 (Hartung-Knapp).
+
+**Beside the counts, deciding nothing**: fastchess printed 1544 `Bestmove does not match beginning of last PV`
+warnings, Bread Engine 1.6.0 1430, Drofa 3.1.0 109, Topple 0.7.5 5; the trimmer dropped 30155 PV-past-a-rule blocks
+(Counter 3.7 15020, Inanis 1.5.0 13631, Topple 0.7.5 1504) and no `Illegal PV move`. None ended a game.
+
+**What stays unread.** Nothing decides the owner's bar yet: it needs 30+0.6 too (DEC-385 (1), (5)). DEC-258 (1)'s
+claim is S152's and is not read again; fastchess's own standings table at the foot of the report is not read for
+anything.
+
+**What 30+0.6 now is**, tonight: `S375_reading.sh ext 30+0.6 <this OUT> .tuning/s152_second_20261202_175610`
+(`ext_commands.sh` blocks 7 to 10), 4676 games against the same seven, pooled with S152's second control (the nine
+at 30+0.6, read valid, census standing). Priced 10 h 8 m at S152's second control's 461.7 games an hour; at this
+run's ratio to the claim's rate (1231.0 / 1393.7 = 0.883) about 408 games an hour and 11 h 28 m. The stage's ceiling
+is 77753 s, 21 h 36 m. Blocks 0 to 2 are run again first if anything is committed after this run: the stage refuses
+another HEAD, and the rebuild's stamp and gate 4 are redone on the new binary.
