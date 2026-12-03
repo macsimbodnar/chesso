@@ -148,7 +148,9 @@ TOKEN = re.compile(r"""
     | (?P<result>1-0|0-1|1/2-1/2|\*)
     | (?P<san>[A-Za-z][\w+#=\-]*)
 """, re.X)
-EVAL = re.compile(r'^(?P<score>[+-]?M\d+|[+-]?\d+\.\d+)/(?P<depth>\d+)\s+(?P<time>\d+(?:\.\d+)?)s$')
+# The score may be empty: an anchor that answers a move with no score -- FabChess and Nawito, at a position with one
+# legal move -- is written `{/0 0.000s}`, depth 0 and the time it took (the self-test quotes the frame's line).
+EVAL = re.compile(r'^(?P<score>[+-]?M\d+|[+-]?\d+\.\d+)?/(?P<depth>\d+)\s+(?P<time>\d+(?:\.\d+)?)s$')
 KEYVAL = re.compile(r'^[a-z]+=\S*$')
 TC = re.compile(r'^(\d+(?:\.\d+)?)\+(\d+(?:\.\d+)?)$')
 OVERRUN = re.compile(r'loses on time \((\d+)ms overrun\)')
@@ -174,7 +176,9 @@ def parse_comment(text):
         m = EVAL.match(part)
         if m and out['ms'] is None:
             score = m.group('score')
-            if 'M' in score:
+            if score is None:
+                pass
+            elif 'M' in score:
                 n = int(score.lstrip('+-').lstrip('M'))
                 sign = -1 if score.startswith('-') else 1
                 out['mate'] = sign * n
@@ -1130,6 +1134,33 @@ def self_test():
             tmp, 'out', 'A', 'census.txt'))), ('S379-CENSUS-DONE', True))
         expect('and says why, before reading a game', (any('give --method-sha' in l for l in lines),
                                                         any('chesso' in l for l in lines)), (True, False))
+
+        # 6b. A move fastchess records with no score. Frame A, game 50 (chesso-0178dd8 against FabChess v1.16 BMI2,
+        #     round 26), as `games.pgn` holds it:
+        #       15. Qd6+ {+1.65/15 0.296s} Kg8 {/0 0.000s} 16. Nd1 {+2.48/15 0.506s}
+        #     Kg8 was the only legal move there (python-chess's count); FabChess and Nawito answer such a move with
+        #     no score, and fastchess writes the empty score, depth 0 and the time it took. 310 such plies in frame A
+        #     and 639 in frame B, all of those two anchors', none of chesso's. The time is real and the clock takes
+        #     it; there is no score, so the move holds no screen run.
+        expect('a move with no score: its depth and time read, no score', parse_comment('/0 0.000s'),
+               {'book': False, 'cp': None, 'mate': None, 'depth': 0, 'ms': 0, 'reason': None})
+        expect('a move with no score and a time of 2 ms', parse_comment('/0 0.002s')['ms'], 2)
+        noscore = planted_game(1, 'chesso-test', 'Anchor X', '1/2-1/2', 'normal',
+                               BOOK + [('Nf3', '+0.10/10 0.100s'), ('Nf6', '-1.50/10 0.100s'),
+                                       ('Nc3', '+0.10/10 0.100s'), ('Nc6', '/0 0.000s'),
+                                       ('Nb1', '+0.10/10 0.100s'), ('Nb8', '-1.50/10 0.100s'),
+                                       ('Nf3', '+0.10/10 0.100s'), ('Nf6', '-1.60/10 0.100s')],
+                               'Draw by 3-fold repetition')
+        headers, body = split_pgn(noscore)[0]
+        try:
+            g = read_game(0, headers, body)
+            expect('the game is read; the anchor\'s clock takes 0 ms at the scoreless ply',
+                   [(ply, before, after) for ply, before, after in g['clocks'][1]][:2],
+                   [(5, 10200, 10100), (7, 10300, 10300)])
+            expect('the scoreless ply breaks the anchor\'s screen run (-1.50, none, -1.50, -1.60)',
+                   screen_ply(g, 0), -1)
+        except Refused as exc:
+            expect('the game is read', 'Refused: %s' % exc, 'read')
 
         # 7. The clock on a committed record of another step, not a frame (the coordinator's yes, 2026-12-03):
         #    S088's three forfeits. GOLDEN: 1118, 149 and 1309 ms are fastchess's own overruns as the PGN prints
