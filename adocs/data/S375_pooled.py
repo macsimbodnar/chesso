@@ -481,6 +481,8 @@ def read(pooled, claim_dir, tc):
     out = ['S375 POOLED READING at %s: R %.2f over %d anchors, h %.2f, R - h %.2f against 3000'
            % (tc, f['R'], f['n'], f['h_t'], f['R'] - f['h_t']),
            "the bar: R - h >= 3000 at 10+0.2 and at 30+0.6 (the owner, 2026-12-02); DEC-258 (1)'s claim is S152's",
+           'coverage: the anchors were extended because the first interval missed 3000, so this interval '
+           'covers less than its nominal 95 %; no correction is applied (DEC-385 (2))',
            'EVERY FIGURE BELOW QUALIFIES THE READING AND MOVES NO BAR.', '',
            'pooled      %s' % pooled, 'list        %s' % ', '.join(sorted(facts['fetched'])),
            'list date   %s' % facts['list_date'],

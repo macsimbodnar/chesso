@@ -18914,3 +18914,33 @@ Rejected:     Regenerating the corpus first (20 hours and disk the machine does 
 Consequences: S368 moves in front of S126's choice of a candidate and is written beside S375's runs. The refit's
               price in `plan.md` grows by the guard games and by whatever the fallbacks need; re-derived with the
               plan's restructure.
+
+## DEC-388  2026-12-03  DEC-387 corrected in four statements, and the second guard sample's seeds reserved
+Tags:         refit, labels, filter, guard, seeds, correction, s126, dec-387, dec-371, dec-373, dec-376, dec-379,
+              dec-380, dec-381
+Context:      DEC-387 was recorded on the restart's first hand-back. The implementer then read the entry against
+              what was built and measured and found four statements loose or wrong. An entry is not edited; it is
+              corrected by the next one.
+Decision:     By the coordinator, shown to the owner. DEC-387 stands in every ruling; these statements of it are
+              replaced.
+              (1) **Context, K.** "K (1.3083, where the unfiltered corpus read 1.2240)": 1.2240 was read on
+              DEC-373's corpus at the constants before mop-up. Two things moved K, the filtered labels and
+              mop-up in HEAD's constants, and the entry's words credit the filter alone.
+              (2) **(3), what reads the fixed set less H's games.** Not the early stop alone. On these labels
+              the fit's own fixed-set gain (DEC-371 (7)), the guard's fixed set (DEC-376 (5)) and the selection
+              (DEC-380 (4)) read it the same way, each with the whole file's figure printed beside. Every figure
+              already on record keeps its file.
+              (3) **Rejected, the filter.** It repairs no label. It removes the 3.58 % of rows whose games rule H
+              would score differently, and the table-supported draws phase 5 named (1614 games), and keeps every
+              other row as recorded.
+              (4) **(5), the sample's time.** 1 h 47 m by the script's own estimate (6280 s measured on
+              2026-12-01, over S369's change in speed), not 1 h 45 m.
+              (5) **The reservation DEC-376 (4) asks for.** S126's second guard sample, DEC-387 (5): seed
+              2027140000, 12000 games, 12 threads; games [2027140000, 2027152000), workers [2027140000,
+              2027140012). `adocs/data/S126_refit.sh` names it `S126_refit.sh sample` and keeps the first sample's
+              [2027126000, 2027138000) as `S126_refit.sh first sample`. No log or record under `.tuning/` or
+              `adocs/data/` meets the new range by a scan of 2026-12-03; the full `seeds` stage runs inside
+              `sample` before a game is written.
+Why:          A decision that misstates what was measured is read later as the measurement.
+Rejected:     Editing DEC-387 in place (the file is append-only).
+Consequences: None for the order of work.

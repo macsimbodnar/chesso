@@ -7,6 +7,25 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-03, by hand.
 
+## 2026-12-03 09:00: S375's smoke passed and ten candidates are at their probes; S368 is started
+
+- **S375's smoke:** the pooled reader on S152's own nine returns R 3034.87, h 37.32 with every difference +0.00; a
+  rebuilt binary differs from the claim's preserved one in 27 bytes, all inside its stamp and build id; both
+  refusals appear. **Installed and smoked clean (8 games each): Altair 3.0.0, Counter 3.7, Marvin 3.5.0 (no book
+  file), Topple 0.7.5, Drofa 3.1.0, Pingu 4.0.0, Inanis 1.5.0, Amoeba 3.1, Bread 1.6.0, Monolith 2 (no book
+  file). Refused at the build, not repaired: Halogen 8.1, Mr Bob 1.0.0.** The probes are launched one at a time
+  from `.tuning/coord/S375/probe_commands.sh` (one block each: `check probe`, `probe`, the watcher, `banner`,
+  then `read probe` into `adocs/data/S375_probe_<slug>.txt`), about 20 minutes each. Then the manifest's commit
+  (`.tuning/coord/S375/make_manifest_diff.py`), the rebuild, the pins, the extension at 10+0.2.
+- **No request of S375 names the project:** the probe stage fetches the day's list once by plain curl; the
+  extension reads the claim's saved page.
+- **S368** is in `plan_current/` (worktree `chesso-s368`), written with no compile until the machine is free.
+- **S126**'s second hand-back: the guard's seed change, the guard and selection stages on the filtered labels
+  and the K-per-phase option are written (`.tuning/coord/S126/S126_restart_2.diff`, `k_per_phase/`), unbuilt.
+  DEC-388 corrects four statements of DEC-387 and reserves the second guard sample's seeds.
+- **S370's leftover check** runs between two probes, once the day's list is cached:
+  `adocs/data/S152_reading.sh check probe delta .tuning/coord/S370/evidence/tmp/chesso-rating-smoke.XxoM3X/engine_delta "Asymptote 0.8"`.
+
 ## 2026-12-03 08:34: S126's restart is ruled (DEC-387); mop-up left the evaluation 474 of 32767 to spare
 
 - **S126** restarted in the worktree `chesso-s126r` (branch `s126r`, at `f75e546`). Done there: the filter (4902

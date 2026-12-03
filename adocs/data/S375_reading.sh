@@ -106,8 +106,34 @@ ref_bin="$coord/engine/chesso-0178dd8-native"
 pooled_py=(python3 -I "$repo/adocs/data/S375_pooled.py")
 sha256_of() { sha256sum "$1" 2> /dev/null | cut -d' ' -f1; }
 md5_of() { md5sum "$1" 2> /dev/null | cut -d' ' -f1; }
-# `quit` only after the engine has answered (S370; TOOLCHAIN.md's pause form until S370's own lands).
-ask_id() { { { printf 'uci\n'; sleep 1; printf 'quit\n'; } | timeout -k 1 5 "$1" 2> /dev/null | sed -n 's/^id name //p' | head -1 | tr -d '\r'; } || true; }
+# Asking an engine `uci` as S370 landed it in rating.sh's identify() and S152_reading.sh's ask_id,
+# copied so the stage refuses what rating.sh would: `quit` only once `uciok` is in the answer, the
+# engine has ended, or 100 polls of 0.05 s have passed. Status 2, and nothing printed, when no
+# scratch directory can be made. (Until 2026-12-03 this stage paused a fixed second instead.)
+uci_answer()
+{
+  local dir
+  dir="$(mktemp -d "${TMPDIR:-/tmp}/s375-uci.XXXXXX")" || return 2
+  {
+    {
+      printf 'uci\n'
+      polls=0
+      until grep -q '^uciok' "$dir/answer" 2> /dev/null || [[ -e "$dir/ended" ]] || ((polls >= 100)); do
+        sleep 0.05
+        polls=$((polls + 1))
+      done
+      printf 'quit\n'
+    } 2> /dev/null | { timeout -k 1 5 "$1" > "$dir/answer" 2> /dev/null; : > "$dir/ended"; }
+  } || true
+  tr -d '\r' < "$dir/answer"
+  rm -rf "$dir" || true
+}
+ask_id()
+{
+  local answer
+  answer="$(uci_answer "$1")" || return 2
+  { sed -n 's/^id name //p' <<< "$answer" | head -1; } || true
+}
 
 # ------------------------------------------------------------------------------- arguments
 tc=""
@@ -309,7 +335,7 @@ for l in "${cache_lines[@]}"; do grep -qxF "$l" build/CMakeCache.txt || fail "ga
 [[ "$(dpkg-query -W -f '${Version}' g++-13 2> /dev/null)" == "$compiler_version" ]] || fail "gate 2: g++-13 is not $compiler_version"
 newer="$(find src cmake CMakeLists.txt -type f -newer "$binary" 2> /dev/null | head -3)"
 [[ -z "$newer" ]] || fail "gate 2: sources newer than $binary: $newer"
-id="$(ask_id "$binary")"
+id="$(ask_id "$binary")" || fail "gate 2: no scratch directory under ${TMPDIR:-/tmp} to ask $binary for its name"
 [[ "$id" == "Chesso $head_short native" ]] || fail "gate 2: $binary says 'id name $id', not 'Chesso $head_short native'"
 gate "gate 2      ${cache_lines[*]}; c++ = $compiler $compiler_version; id name $id"
 got_bench="$("$binary" bench 2> /dev/null | tail -1 | awk '{ print $1 }')"
@@ -344,7 +370,7 @@ while IFS=$'\t' read -r uci bin ccrl _src _tag md5; do
   [[ "$uci" != *", "* ]] || fail "uci name '$uci' holds ', ': FORFEIT-RATE-EXCEEDED could not be split"
   [[ -x "$bin" ]] || fail "$bin is not executable"
   [[ "$(md5_of "$bin")" == "$md5" ]] || fail "$bin is not md5 $md5"
-  got="$(ask_id "$bin")"
+  got="$(ask_id "$bin")" || fail "no scratch directory under ${TMPDIR:-/tmp} to ask $bin for its name"
   [[ "$got" == "$uci" ]] || fail "$bin says 'id name $got', the manifest '$uci'"
   note "anchor      $uci ($ccrl)  md5 $md5  answers its name"
   list_names+=("$ccrl")

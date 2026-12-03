@@ -7,7 +7,7 @@ decisions:  DEC-380, DEC-379, DEC-371, DEC-171
 closes:
 blocks:
 paused_by:
-author:
+author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185)
 done:
 
 ## Why

@@ -477,3 +477,190 @@ adocs/data/S375_reading.sh check ext 10+0.2                                     
 
 Smoke 4's R and h over the split are S152's nine read again, 3034.87 and 37.32 if the sweep is `rating.sh`'s; its
 `S375-CERTAIN-AT` line is a smoke's and is not a reading of anything.
+
+## Smoked, installed and smoked again, 2026-12-03 08:42 to 08:58 CET (the implementing agent; no probe played)
+
+Resumed in `plan_current/` at HEAD `77e5fe7`, no match playing, load 0.66 at 08:42. Since the hand-back:
+`f75e546` (S152's record; DEC-384 to DEC-386: **DEC-385 is the decision this step rests on**), `42378ca` (S370:
+`identify()` and the probe stage's `ask_id` send `quit` only after `uciok`), `7cd7560` (this step's scripts and
+tracked edits), `18013e3` (S376: the census is read against the run's `run pids`, its start and its end, or
+refused), `77e5fe7` (DEC-387, another step's).
+
+**DEC-385 (6) differs from this file's "Tomorrow" list on one point, and DEC-385 rules**: S371 lands *after*
+S375's last run, followed by a 1000-game A/A; until then every launch is preceded by the orphan check. The list
+below is read with that correction.
+
+**S376's patch to `S375_reading.sh`, re-read whole: it agrees with the design.** `read` takes the run's `run pids`
+from `preflight.txt` (written by the stage just before `launched`: the stage's own PID, which `rating.sh` keeps
+through the `exec`, and the forking `setsid` when there is one), the run's end from `games.pgn`'s last write, and
+passes `--run-start`, `--run-end` and each `--run-pid` to `S152_load_census.py read`; a run without the line, or
+without `games.pgn`, is refused before the census. S152's two run directories have no `run pids` line and are never
+re-censused: `S375_pooled.py combine` reaches them only through the `S152_LOAD.txt` each already holds
+(`S152-LOAD: STANDS`, read 2026-12-02 and 2026-12-03), checked by its last line. Both directories meet the stages'
+preconditions (`S152_VALID.txt` naming themselves, `S152_LOAD.txt` standing, the claim's page by sha256
+`3f10ed0a...`, the second's `claim` line naming the claim's OUT, its `tc 30+0.6`).
+
+**Three changes to this step's own files, uncommitted, for the coordinator to commit** (each a tracked file of
+this step, none pinned by another stage):
+
+- `adocs/data/S375_reading.sh` was committed without its execute bit (mode 100644): run as written it answers
+  `Permission denied`. `chmod 755`. The smoke below ran it as `bash adocs/data/S375_reading.sh`.
+- Its `ask_id` paused a fixed second before `quit`; it now asks exactly as S370 landed it in `rating.sh` and
+  `S152_reading.sh` (`uci_answer`, `quit` once `uciok` is in the answer), so the stage refuses what `rating.sh`
+  would, and both callers refuse when no scratch directory can be made.
+- `S375_pooled.py read` now prints DEC-385 (2)'s sentence beside its figure: "coverage: the anchors were extended
+  because the first interval missed 3000, so this interval covers less than its nominal 95 %; no correction is
+  applied (DEC-385 (2))". Its self-test still reads 29 cases, 0 failures, and the four mutants still fail as before.
+
+### The smoke, the five commands of "To smoke after the match"
+
+1. `ctest --test-dir build -R test_s375_pooled --output-on-failure`: 1 of 1 passed, 0.07 s.
+2. **Gate 4 on a real rebuild, shown for the first time.** `build/src/chesso` answered `Chesso 18013e3-dirty native`
+   (a dirty build of an earlier commit), so the main build was rebuilt at the clean HEAD first (`cmake --build build
+   -j12`, 5.6 s; log `.tuning/coord/S375/smoke_rebuild.log`): `Chesso 77e5fe7 native`, sha256 `35b0b937...`. Then
+   `python3 -I adocs/data/S375_pooled.py gates --ref .tuning/coord/S375/engine/chesso-0178dd8-native --new
+   build/src/chesso --old-sha 0178dd8 --new-sha 77e5fe7`: **27 bytes differ, all inside the one occurrence of the
+   stamp (7) and the build id (20); `S375-GATE4-OK`**, 0.07 CPU-s (`cmp -l` counts the same 27). A rehearsal: the
+   gates run again on the binary of the extension's own HEAD.
+3. `bash adocs/data/S375_reading.sh check ext 10+0.2` refused, `S375-CHECK-FAILED: S375 no pins file ...`; `bash
+   adocs/data/S375_reading.sh check ext 30+0.6 .tuning/coord/S375 .tuning/s152_second_20261202_175610` refused,
+   `S375-CHECK-FAILED: S375 30+0.6 refused: REFUSED: ... has no S375_VALID.txt: the 10+0.2 extension was not read
+   valid`. Both before anything else of the stage ran.
+4. **The pooled sweep end to end with ordo on the claim's own games**: `smoke-split` of
+   `.tuning/s152_gauntlet_20261202_133616` into a six-anchor claim side (4008 games) and a three-anchor extension
+   side (2004 games, Weiss 1.1, FabChess 1.16, Stash v30.0, renamed `chesso-abcdef0`), then `combine` (9 ordo solves,
+   5.8 s wall) and `read`: **R 3034.87 over 9 anchors, h 37.32, every one of the nine differences from S152's
+   recorded solves +0.00**, ordo tables and PGN agreeing, every pairing 668; last line `S375-CERTAIN-AT 10+0.2: no
+   R 3034.87 - h 37.32 = 2997.55 against 3000, n 9` -- a smoke's line, the claim's own games read again, not a
+   reading. Records under `.tuning/coord/S375/smoke/` (`4a_split.txt`, `4b_combine.txt`, `4c_read.txt`).
+5. The full check, rehearsed with temporary pins (`head=77e5fe7`, the rebuilt binary, today's `references.tsv`),
+   which were moved to `.tuning/coord/S375/smoke/pins.env.rehearsal` at once after: every gate passed in the stage
+   itself (gate 1 no source difference since `0178dd8`; gate 2 the cache lines, `/usr/bin/c++` g++ 13.3.0, `id name
+   Chesso 77e5fe7 native`; gate 3 bench 4586026; gate 4 as in 2), `S375-GATES-OK chesso-77e5fe7 35b0b937...`, and
+   then the refusal the manifest owes today, `0 admitted anchor(s): fewer than three, no run` (ruling 4); 1.5 CPU-s.
+   Nothing was refused that should not have been, and no figure differed.
+
+### The installs (08:44 to 08:46), by "Tomorrow", step 3
+
+The 21 downloads re-checked against `fetch_log.txt` first: 21 of 21 sha256 equal. `NO_COMPILE` absent; no target
+name taken under `/home/max/ws/engines/`. Log `.tuning/coord/S375/install.log`, each build's log beside its download.
+
+| # | candidate | list | kind | installed as, md5 | `id name` | threads / Hash / own book | smoke, 8 games | probing |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Altair 3.0.0 | 2999 | built, `make`, 8.2 s | `altair-3.0.0.bin`, `14f20a5e008fb1491c43bfb6e152f958` | `Altair` | Threads 1 (max 1024) / max 1024 / no book option | clean | yes |
+| 2 | Counter 3.7 | 3003 | author's binary | `counter-3.7.bin`, `964704c074e52bcb51298dcfee564dfc` | `Counter 3.7` | Threads 1 (max 12) / max 65536 / none | clean | yes |
+| 3 | Marvin 3.5.0 | 2996 | author's binary | `marvin-3.5.0.bin`, `ccca3bd706588954dd0484e3ee46b42b` | `Marvin 3.5.0` | Threads 1 (max 512) / max 131072 / `OwnBook` true, no `book.bin` installed | clean | yes |
+| 4 | Topple 0.7.5 | 3004 | built, CMake `Topple_0.7.5_skylake`, 3.7 s | `topple-0.7.5.bin`, `0979104b75f70dd98408bcb8e498df10` | `Topple 0.7.5` | Threads 1 (max 256) / max 131072 / none | clean | yes |
+| 5 | Drofa 3.1.0 | 2995 | author's binary | `drofa-3.1.0.bin`, `dbf7a9b07d20ad6698f81178d7ad971e` | `Drofa 3.1.0` | Threads 1 (max 172) / max 65536 / `OwnBook` false | clean | yes |
+| 6 | Pingu 4.0.0 | 2994 | built, `make`, 7.6 s | `pingu-4.0.0.bin`, `d8e2236d1a88378d54f81b9f282cc743` | `Pingu 4.0.0`, printed twice | no thread option / max 8192 / none | clean | yes |
+| 7 | Inanis 1.5.0 | 2994 | author's binary | `inanis-1.5.0.bin`, `6c09f3a6907e0b8993d8ef03d932c5b6` | `Inanis 1.5.0` | Threads 1 (max 1024) / max 1048576 / none | clean | yes |
+| 8 | Amoeba 3.1 | 2992 | author's binary | `amoeba-3.1.bin`, `94d633c84911a609587dcad8694ac786` | `Amoeba 3.1.l64p-l` | Threads 1 (max 256) / max 65536 / none; `Affinity` `0:0` (below) | clean | yes |
+| 9 | Bread 1.6.0 | 3008 | built, CMake `bread_engine`, 4.7 s | `bread-1.6.0.bin`, `f32547930988a53b0bdccc16b1dc1a48` | `Bread Engine 1.6.0` | Threads 1 (max 1) / max 4096 / none | clean | yes |
+| 10 | Halogen 8.1 | 3008 | build **failed** | -- | -- | -- | -- | **refused, R5.2** |
+| 11 | Mr Bob 1.0.0 | 2990 | build **failed** | -- | -- | -- | -- | **refused, R5.2** |
+| 12 | Monolith 2 | 3012 | author's binary | `monolith-2.bin`, `192e0049d7a83a9a0e9d3fdf8c36cb61` | `Monolith 2` | Threads 1 (max 256), `SMP` an algorithm / max 65536 / `OwnBook` true, no `Monolith.bin` exists |  clean | yes |
+
+**Two builds fail, R5.2, refused and not repaired**: Halogen 8.1 (`BitBoardDefine.h: 'uint64_t' was not declared`)
+and Mr Bob 1.0.0 (`main.cpp: 'strcmp' was not declared`), each a header gcc 13's library no longer pulls in, as
+Invictus r382's was for S152. Their unpacked trees stay under `/home/max/ws/engines/` (removal is the owner's,
+DEC-383 (7)). Build trees: Altair 904 KB, Topple 4.4 MB, Pingu 5.1 MB, Bread 63 MB, Halogen 916 KB, Mr Bob 404 KB:
+75 MB in all; free space 6.7 GB after.
+
+**Each installed binary asked as `rating.sh`'s `identify()` asks since S370** (a copy of its `uci_answer`, outside the
+tree), its whole option list read and saved as `.tuning/coord/S375/anchors/<name>/uci_answer.txt`; the orphan check
+printed nothing before and after. R5.4 read on every option that could set search threads: none defaults above 1;
+Monolith's `SMP` is a combo of algorithms (`SHT`, `ABDADA`), not a count; Pingu has no thread option. R5.5: every
+`Hash` maximum is 1024 or more. **Own books**: Marvin 3.5.0 and Monolith 2 default `OwnBook` to true; Marvin's
+`book.bin` and Monolith's `Monolith.bin` are nowhere under `/home/max/ws/engines/` (Monolith's release ships none), so
+neither has a book to play from; Drofa's `OwnBook` defaults to false. **Amoeba 3.1's `Affinity` option defaults to
+`0:0`**: started by hand on one 3- and one 4-second search, one of its threads is pinned to CPU 11 and accrued no
+CPU time, while the searching thread (all of the process's CPU time, 2 s of it at 2 s) is allowed every CPU 0-11
+(`.tuning/coord/S375/smoke/affinity/`). Recorded; A4 measures it in the probe.
+
+**The smoke games** (`.tuning/coord/S375/smoke_games.sh`, outside the tree): each installed candidate, one at a time,
+8 games against Leorik 2.4 and Weiss 1.1 with the probe stage's own fastchess arguments and 2 rounds in place of
+100, the orphan check before and after each; read for the harness only (fastchess's status, the PGN's games, the
+terminations, the log's broken-instrument lines, forfeits), never for a score. Summary
+`.tuning/coord/S375/smoke/games/summary.txt`:
+
+```
+# S375 install smoke, started 2026-12-03 08:47:57 CET
+altair-3.0.0   Altair                 fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  48s  orphans-after []
+counter-3.7    Counter 3.7            fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  62s  orphans-after []
+marvin-3.5.0   Marvin 3.5.0           fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  46s  orphans-after []
+topple-0.7.5   Topple 0.7.5           fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  87s  orphans-after []
+drofa-3.1.0    Drofa 3.1.0            fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  72s  orphans-after []
+pingu-4.0.0    Pingu 4.0.0            fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  55s  orphans-after []
+inanis-1.5.0   Inanis 1.5.0           fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  45s  orphans-after []
+amoeba-3.1     Amoeba 3.1.l64p-l      fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  67s  orphans-after []
+bread-1.6.0    Bread Engine 1.6.0     fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  63s  orphans-after []
+monolith-2     Monolith 2             fastchess 0  games 8  outside-three 0  broken-lines 0  forfeits 0  61s  orphans-after []
+S375-SMOKE-GAMES-DONE 2026-12-03 08:58:03 CET
+```
+
+Every candidate: fastchess exited 0, 8 games, every termination `adjudication` or `normal`, no log line for a
+disconnect, stall, illegal move or crash, no forfeit, the orphan check empty before and after. fastchess's console
+carries only its two PV warnings (`PV continues after threefold repetition` or `after fifty`) and a few `Bestmove does
+not match beginning of last PV` (Drofa, Pingu, Bread games), none `Illegal PV move`. 8 games hold no promotion count
+worth reading: Amoeba 3.1's promotions are A1's question in its probe. **Ten candidates go to the probes; two are
+refused at the install.**
+
+
+### What leaves the machine, stage by stage (read from the code at `77e5fe7`)
+
+- **The installs** (done): nothing. The downloads were on disk from 2026-12-02 and re-checked by sha256; no build
+  file fetches (Topple's, Bread's, Altair's and Pingu's logs name no download), and none needed the network.
+- **`S152_reading.sh check probe` and `probe`**: one GET of `https://computerchess.org.uk/ccrl/404/rating_list_all.html`
+  by `curl -sSL --fail --max-time 120`, curl's own client string (`curl/8.5.0`), which names nobody -- and only when
+  `.tuning/coord/S152/list/ccrl_<today>.html` is absent, so once a day. `tools/ccrl_rating.py --cache` then reads a
+  copy of that page that exists and is over 1 MB (the stage checks both before), and its `fetch()` sends nothing when
+  the cache exists and is not empty. `read probe` (`S152_probe.py`) only calls `find()` on the saved page's text. The
+  engines and fastchess make no request.
+- **`S375_reading.sh check ext` and `ext`**: nothing. The claim's page is copied into the OUT, its sha256 checked
+  against `3f10ed0a...`, before `rating.sh` starts; `rating.sh`'s `tools/ccrl_rating.py --cache
+  "$outdir/ccrl_list.html"` finds it and sends nothing. **No stage of S375 reaches `ccrl_rating.py`'s own request**
+  (its client string names the project, S355): the only path to it is an absent or empty cache, and each stage
+  refuses before that.
+- **`S375_reading.sh read`**: nothing (the census, `S375_pooled.py`, which only calls `find()` on the page's text,
+  and ordo).
+
+### The probes, for the coordinator to launch
+
+`S152_reading.sh`'s probe stage carries past `0178dd8` as it is (it pins no head; S370's ask is in it; S376's `run
+pids` line too). The command sheet, one block per installed candidate in the selection's order, is
+`.tuning/coord/S375/probe_commands.sh` (not a script to run whole: one block, one candidate, at a time): the orphan
+check; `check probe` (`S152-CHECK-OK probe`); the detached launch `nohup setsid -w nice -n 10
+adocs/data/S152_reading.sh probe "<id name>" <binary> "<list name>" > .tuning/s375_probe_<name>.console 2>&1 & echo
+$!`; S152's watcher at once (markers `S152-PROBE-RUN-(DONE|FAILED)`, ceiling 3600 s, the load log and the census
+`.tuning/s375_probe_<name>.census` each minute); the banner (`S152-BANNER-OK probe`); and after the marker, before
+anything of the run is opened, `read probe` into `adocs/data/S375_probe_<name>.txt`, its command at the head and its
+status at the foot. The OUT is `.tuning/s152_probe_<id name, non-alphanumerics as _>_<YYYYmmdd_HHMMSS>`. Each probe is
+400 games, 17.2 minutes at the claim's 1393.7 games an hour and 18.5 to 20.5 as S152's four full probes ran, about 21
+with the start; the stage waits up to ten minutes for a load under 3.00 first.
+
+**What `read probe` prints.** `S152-LOAD: STANDS` first, or the census's `VOID`/`REFUSED` line and `S152-READ-VOID
+probe <OUT>: abort clause (4) ...` (exit 1): the machine's fault, played again. Then, on `S152-PROBE-RUN-DONE OK`, the
+A0 to A5 clauses, `ok` or `FAIL` each, and **`S152-PROBE ADMIT <id name>`** (exit 0) or **`S152-PROBE REJECT <id
+name>`** (exit 1). On `S152-PROBE-RUN-DONE INVALID` or `-FAILED`: `S152-READ-VOID probe <OUT>: <the marker>` and up
+to five log lines naming the void's cause (exit 1) -- **a void the candidate caused is a rejection under A1 and is not
+replayed (DEC-383 (3), DEC-385 (3)); a void a bridge caused is played again once, and a bridge that voids twice is
+replaced by the next of Leorik 2.4, Weiss 1.1, Blunder 8.5.5, Leorik 2.1, Blunder 7.1.0**.
+
+**After the last probe**: `grep -h '^S152-PROBE ADMIT' adocs/data/S375_probe_*.txt` is the admitted list, and
+`python3 -I .tuning/coord/S375/make_manifest_diff.py` writes `.tuning/coord/S375/references_admitted.diff` from it
+(prints its sha256; `git apply --check` it). **The manifest commit contains**: that diff -- a header paragraph before
+`references.tsv`'s column line (the admitted with their list ratings, how each was built or fetched, the licences,
+and the own-book, name and thread notes that apply) and one row per admitted anchor in list-rating order, the rows
+the installs read (name answered, binary, list name, source, tag, md5); `DEV_MANUAL.md`'s set sentences; the probe
+records `adocs/data/S375_probe_*.txt` with their rows in `adocs/data/README.md`; this step file's record. With fewer than three admitted the diff is
+still written and the extension is not played (ruling 4). The pins after it: `cmake --build build -j12`, then
+`printf 'head=%s\nbench=4586026\ncand_sha256=%s\nmanifest_sha256=%s\n' "$(git rev-parse --short HEAD)" "$(sha256sum
+build/src/chesso | cut -d' ' -f1)" "$(sha256sum references.tsv | cut -d' ' -f1)" > .tuning/coord/S375/pins.env`.
+
+**S370's leftover check between two probes** (the coordinator's, for S370): `adocs/data/S152_reading.sh check probe
+delta /home/max/ws/chesso/.tuning/coord/S370/evidence/tmp/chesso-rating-smoke.XxoM3X/engine_delta "Asymptote 0.8"`.
+It disturbs nothing of S375's: it writes only `.tuning/coord/S152/check_probe_delta_<stamp>/`, reads the day's cached
+page (or fetches it, once, as the first `check probe` would), reads no pins, and touches nothing under
+`.tuning/coord/S375/`. It starts the stub, Leorik 2.4 and Weiss 1.1 for about a second each to ask their names, so
+it runs between two probes, never while one plays (a census would count them, and the orphan check before the next
+launch would see any left alive).
