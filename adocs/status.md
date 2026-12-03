@@ -7,6 +7,23 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-03, by hand.
 
+## 2026-12-03 16:48: the extension at 10+0.2 reads yes (R - h 3023.17 over sixteen anchors); S379 is started
+
+- **S375's extension at 10+0.2**, 12:58 to 16:46 at `955e1a3`: `S375-CERTAIN-AT 10+0.2: yes`, **R 3045.69, h 22.52,
+  R - h 3023.17 against 3000, n 16**; 4676 games, no forfeit, the load census stands, no process left. The nine's
+  pooled solves differ from S152's by 0.20 at most. Its record lands with the next commit
+  (`.tuning/coord/S375/read_ext_10.txt` until then). **The extension at 30+0.6 is played tonight** (4676 games, about
+  10 h 8 m), after S126's runs; it is the second half of the owner's bar (DEC-385).
+- **S379 is in `plan_current/`**, its method committed with this entry before any game of a frame was opened. Four
+  passes of an independent review (`.tuning/coord/S379/review_1.md` to `review_4.md`, outside the tree) changed the
+  method and the scripts before the commit; the rulings are in the step file. Its scripts land next
+  (`.tuning/coord/S379/S379_code_v6.diff`), then its census and its Stockfish timing; the oracle stages take the
+  slots S126 and S375 leave. Worktree `chesso-s379`.
+- **S380** is being written in the worktree `chesso-s380`, nothing of it committed: its method took 22 corrections
+  from its implementer and 16 from a first independent review. Its machine cost is now about 9.8 hours in five
+  stages (8.7 to 10.9), where the owner was told 6.4. It opens no game file before S375's last run is read.
+- **Next on the machine:** S126's guard games, T0 and T1 (DEC-387), then the extension at 30+0.6 overnight.
+
 ## 2026-12-03 12:45: seven anchors admitted for S375's extension; S370 closed; S379 and S380 filed
 
 - **S375's ten probes, 09:08 to 12:42, every load census stands, no process left after any:** admitted **Altair
