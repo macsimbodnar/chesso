@@ -48,15 +48,25 @@ as its foundation, the test framework and its tests, and the fastchess SPRT
 scripts. Those are what make every later change measurable. Everything else is
 built here.
 
-## The plan, in two phases
+## The plan, in three phases
 
-**Phase one, now.** Reach the level the published literature already describes.
-Read the documented state of the art — articles, the wiki, published results —
-understand the idea, and implement it here. `adocs/plan.md` is phase one and it
-is long.
+**Phase one, now: the engine without a network.** Reach the level the published
+literature already describes. Read the documented state of the art — articles,
+the wiki, published results — understand the idea, and implement it here.
+`adocs/plan.md` is phase one and it is long. It ends when three things hold
+together: the rating is certain (the whole 95 % interval at or above 3000 at
+both time controls, DEC-385), the open points are closed or moved to phase three
+by name with the code cleaned up, and the engine is versioned. DEC-384.
 
-**Phase two, later.** Experiment. Look for ways to be strong that are not in the
-literature.
+**Phase two: the network.** The engine's own NNUE, trained on its own data.
+Nothing of it starts before phase one is closed.
+
+**Phase three: what phase one carried over**, re-evaluated on the network
+engine.
+
+**Experiment** — looking for ways to be strong that are not in the literature —
+comes after the engine is strong. Where it sits among the three phases is the
+owner's to say and is not yet decided.
 
 The order is deliberate and it is not timidity. A novel idea measured against a
 weak engine produces a number that does not transfer. A strong engine is the

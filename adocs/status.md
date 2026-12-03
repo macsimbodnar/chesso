@@ -5,7 +5,100 @@ state. The filesystem beats this file: on disagreement, `plan_current/` wins.
 Nothing generates it since moltke v1 (DEC-109), so a stale line here is a
 missed edit and not a tool's opinion.
 
-Updated: 2026-12-02, by hand.
+Updated: 2026-12-03, by hand.
+
+## 2026-12-03 07:36: S152 is closed: the claim is met by its rule and not certain by the owner's bar; S375 decides
+
+- **The record.** The claim, 10+0.2, 2026-12-02: R 3034.87 over nine anchors, h 37.32, interval 2997.55 to 3072.19,
+  spread 140.9: **met by DEC-258 (1); not certain by DEC-385.** The second control, 30+0.6, read 2026-12-03 06:58:
+  R 3043.94, h 26.53, interval 3017.41 to 3070.48, spread 119.9, one anchor's single loss on time; paired second
+  minus claim +9.08 +/- 23.57. Both load censuses stand. `adocs/plan_done/S152_rating_checkpoint_after_search_block.md`,
+  `adocs/data/S152_gauntlet_*` and `S152_second_*`; the archive is `chesso_S152_claim_2026-12-03.tar.xz` in the
+  owner's folder (57 MB, sha256 `1e6b69eb...`). Nothing was deleted from `.tuning/`.
+- **Reviewed before it was recorded** (`adocs/audit/2026-12-03_claim.md`, the owner's request): the claim stands as
+  DEC-258 (1) defines it, every input re-derived. Five findings, none high: F01, F04 and F05 were faults of the
+  uncommitted draft and are closed by the record (DEC-386 (7)); F02, the census never checks it covers its run, is
+  S376; F03, the resign rule the scripts state is not the one fastchess implements (9 of 12024 games, results
+  unaffected), is S377.
+- **Decisions recorded:** DEC-384 (the owner: three phases; phase one is closed and versioned before the network),
+  DEC-385 (the owner: certain means the whole interval at or above 3000 at both controls; the extension, taken
+  once, and that an interval read after such a look covers less than its nominal 95 %), DEC-386 (the record's
+  rulings and the review's homes). `CLAUDE.md`'s section on the phases is rewritten to the three, shown to the owner.
+- **Next on the machine, in this order:** S370 (tested: red on the old script, green, the fastchess argument list
+  byte-identical, so no A/A is owed; diff `.tuning/coord/S370/S370.diff`, sha256 `eb13524d...`), S375's
+  preparation into the tree (its scripts under `adocs/data/` and `.tuning/coord/S375/tracked_edits.diff`), S376
+  on top of both (written and tested in the worktree `chesso-s370`: `.tuning/coord/S376/S376.diff`, sha256
+  `3d8175b3...`, and `S375_reading.diff`, sha256 `1df1ffec...`), S375's smoke, the installs (a compile), twelve
+  probes one at a time
+  (about 4 h 10 m), the manifest's commit, the pins, the extension at 10+0.2 (29 minutes a pairing), the pooled
+  reading, and 30+0.6 only on a pass (1.44 h a pairing). Before every launch the orphan check prints nothing.
+  **Nothing in `src/`, `cmake/` or `CMakeLists.txt` changes before S375's last run** (DEC-385 (4), (6)).
+- **Beside it, agents only:** S126 restarts with a fresh agent on `.tuning/coord/S126/resume_brief_2026-12-03.md`
+  (the filter branch; its rulings r1 to r6 are recorded before any fit; its machine runs go behind S375's). S371
+  (written, unrun: `.tuning/coord/S371/S371.diff` and `.tuning/coord/S371/files/RESTORE.txt`), S377 and S378
+  (`tools/spsa_driver.py` leaving engines behind, filed today) land after S375's last run, S371 with a 1000-game
+  A/A.
+- **With the owner, none blocking:** six questions on the close-out's scope, put on 2026-12-02 22:58 (strength work
+  in the release; what follows a reading that is not certain; the endings still drawn; the clean-up's scope; the
+  version's number and tag; the experiment phase and parallel search), from the triage of 77 open items in
+  `.tuning/coord/closeout/triage.md`; the trainer and its dependency (phase two); the wording of `AGENTS.md`'s DATA
+  rule for the trimmer's third block (`.tuning/coord/S152/record/agents_md_wording.txt`); `--no-tests=error` in
+  `AGENTS.md`; the weekly Debug list; the refused candidates' binaries under `/home/max/ws/engines/`.
+- **To file as steps when the plan is restructured for the close-out:** where the gauntlet's games are lost (tools
+  only); why the anchors disagree, the differing conditions of F05 included; the provenance audit (no decision
+  covers `tests/doctest`, `tests/third_party/nlohmann`, `UCI.txt`); the version stamp, the release's gauntlet, the clean-up pass, the release notes, the phase's record and the cut.
+  `MANUAL.md`'s known-bugs list says futility pruning, razoring and singular extensions are absent, which is false;
+  `specs.md` and `DEV_MANUAL.md` still say "S220 measures the trend"; both are the clean-up's.
+- **Worktrees:** `chesso-s152` is S152's own and is removed at this close (its trimmer change is in the main tree,
+  blobs verified); `chesso-s370` holds S370 staged and S376 unstaged; `chesso-s102p1` and `chesso-s102p1b` stay.
+- **Disk:** 7.5 GB free, 99 %. The owner frees space; archived and verified runs leave the working disk only after
+  S358's pass, the list shown first (DEC-386 (6)).
+
+## 2026-12-02 21:05: the owner's rulings after the claim's reading (recorded as DEC-384 and DEC-385)
+
+- **The network waits.** "We will start with the network once the elo is certain." Asked what certain means, the
+  owner answered: **"Interval above 3000 at both time controls"**: the whole 95 % interval (R - h, h as DEC-369 (1))
+  at or above 3000 at 10+0.2 and at 30+0.6. Today's reading at 10+0.2 is 2997.5 to 3072.2. This replaces DEC-258 (1)'s
+  point estimate as what closes the rating goal; the pre-registered claim stays recorded as read.
+- **More anchors.** "We need to download new engines in order to evaluate better the elo." A new step extends the
+  anchor set; the release is rated again on the whole set at both controls.
+- **The phases, redefined (DEC-014's transition, the owner's).** "Phase one is without network. Once we are done with
+  3000 Elo I think phase one is done, we will version the engine. Then we can start with phase two that include the
+  network, all the unfinished features or open points will be carried from phase 1 to phase 3 and reevaluated once
+  done with phase two." Phase one is closed "in a reasonable manner": "we don't blindly stop developing once at elo
+  3000 ... close all open points, complete all not completed features. Complete anything that is worth to complete
+  right now, clean up the code, move all other points that does not make sense to close now to phase 3."
+- **Disk.** The owner frees space themselves; and finished runs that are archived and verified may leave the working
+  disk ("be careful not deleting things that are useful"): S358 first, the list shown before anything goes.
+- **Three investigations, each answered YES:** an independent adversarial review of the claim before it is recorded;
+  a tool-driven study of where the gauntlet's games are lost; why the anchors disagree (after the second control).
+- **Not answered, still the owner's:** the trainer and its dependency (phase two's first question).
+- **The coordinator's readings, flagged for the owner:** the experiment phase of the original plan sits after the
+  carried-over points, inside or behind phase three; the new anchors are played against today's engine first at
+  10+0.2 and at 30+0.6 only if the first interval clears 3000 (both are needed for the bar); the versioned release
+  gets its own full gauntlet at both controls.
+
+## 2026-12-02 18:01: the claim read R 3034.87 over nine anchors at 10+0.2, the mark is met; the second control plays
+
+- **The reading (census first, `S152-LOAD: STANDS`):** R 3034.87, h 37.32, spread 140.9, 6012 games of `0178dd8`
+  (bench 4586026), 668 a pairing, launched 13:36:16, read 17:55. By DEC-258 (1) the mark is met; it is recorded as
+  met in the record's commit, after the second control. Solves: Blunder 7.1.0 2981.1, Leorik 2.1 2952.1, Blunder
+  8.5.5 3083.5, Nawito 22.07 3040.9, Leorik 2.4 3093.0, Puffin 5.0 3036.9, Weiss 1.1 3045.9, FabChess 1.16 3079.9,
+  Stash v30.0 3000.5. The read's output is `.tuning/coord/S152/read_gauntlet.txt` until the record lands.
+- **On the machine:** the second control at 30+0.6, launched 17:56:10 (wrapper PID 3805723, console
+  `.tuning/s152_second.console`, directory `.tuning/s152_second_20261202_175610`), 12.3 to 13.9 hours, expected end
+  06:15 to 07:50 on 2026-12-03. `.tuning/coord/NO_COMPILE` is up. **No build, no suite and no commit until it has
+  been read** (`adocs/data/S152_reading.sh read second <dir> .tuning/s152_second.console .tuning/s152_second.census`,
+  census first; the orphan `ps` check before it). Another load above the census limits voids it.
+- **If the machine stops before it ends:** the second control does not resume; it restarts from zero with
+  `adocs/data/S152_reading.sh second .tuning/s152_gauntlet_20261202_133616` after `check second` and the orphan
+  check. The claim's reading stands either way.
+- **Uncommitted in the tree, on purpose:** this entry, S152's step file findings and the claim's data files under
+  `adocs/data/S152_gauntlet_*` (an agent's draft of the record, written while the second control plays).
+- **The owner's, asked on 2026-12-02 at the reading and open until answered by name:** the phase transition
+  (DEC-014), un-parking the network (DEC-179), the trainer and its dependency (DEPS); the choices are in
+  `adocs/past_the_mark_proposal.md` section 7. **Nothing of the network starts before an answer that names it
+  (DEC-378).** S126 follows S152 whatever the answers are (DEC-382 (4)).
 
 ## 2026-12-02 13:10: S152's anchors are set at nine; the claim is launched after this commit
 

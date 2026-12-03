@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Drop fastchess's "PV continues after" blocks from a console stream.
+"""Drop fastchess's "PV continues after" and "Illegal PV move" blocks from a
+console stream.
 
     fastchess ... | tee console.txt | tools/trim_console.py [--summary] | tee report.txt
 
@@ -14,10 +15,16 @@ fastchess prints each time an engine's PV runs past a game-ending rule:
 
 The rule is "threefold repetition" or "fifty-move rule". The block is dropped
 whole and counted per rule and engine; with --summary the counts are printed
-once the input ends, so the report keeps the number and loses the bulk. Every
-other line passes, and so do the same three context lines when they follow any
-other warning: "Incomplete mating PV" carries them too, and S238's pairs
-reading counts that one per side.
+once the input ends, so the report keeps the number and loses the bulk. The
+block fastchess prints when a move in an engine's PV is illegal has the same
+three context lines and goes the same way, counted per engine under the label
+"Illegal PV move":
+
+    Warning; Illegal PV move - move <m> from <engine>
+
+Every other line passes, and so do the same three context lines when they
+follow any other warning: "Incomplete mating PV" carries them too, and S238's
+pairs reading counts that one per side.
 
 WHY. S240's two rating reports were 59 MB each, 3340 games apiece, and 98.9 %
 of the bytes were 55065 of these blocks -- 50827 after a threefold repetition,
@@ -25,7 +32,11 @@ of the bytes were 55065 of these blocks -- 50827 after a threefold repetition,
 They came from the anchors' PVs, not chesso's (Leorik 2.4 31790, Leorik 2.1
 23161, Blunder 8.5.5 113, chesso 1), and nothing read them. GitHub warned at
 50 MB and refuses at 100. The count is what a reader may want; the move lists
-are the PGN's, which stays with the run. DEC-235, S241.
+are the PGN's, which stays with the run. DEC-235, S241. S152's claim, 9
+anchors and 6012 games, drew 14787 "Illegal PV move" blocks, every one Nawito
+22.07's; they made the trimmed report 17 MB where S267's was 1 MB, and nothing
+read them either: `rating.sh`'s broken-instrument check reads fastchess's log,
+not the report.
 
 Bytes in, bytes out: the stream is not decoded, so an engine name in any
 encoding survives unchanged and the output is the input minus the blocks.
@@ -34,6 +45,8 @@ encoding survives unchanged and the output is the input minus the blocks.
 import sys
 
 PREFIX = b"Warning; PV continues after "
+ILLEGAL_PV = b"Warning; Illegal PV move"
+ILLEGAL_PV_LABEL = b"Illegal PV move"
 CONTEXT = (b"Info;", b"Position;", b"Moves;")
 MOVE = b" - move "
 FROM = b" from "
@@ -53,6 +66,14 @@ def rule_and_engine(warning):
     return rule or b"unknown", engine or b"unknown"
 
 
+def illegal_pv_engine(warning):
+    """The engine an "Illegal PV move" warning names, b'unknown' if none."""
+    rest = warning.rstrip(b"\r\n")
+    at = rest.rfind(FROM)
+    engine = rest[at + len(FROM):].strip() if at >= 0 else b""
+    return engine or b"unknown"
+
+
 def trim(lines, out, counts):
     """Copy `lines` to `out` minus the blocks; tally them in `counts`.
 
@@ -63,8 +84,11 @@ def trim(lines, out, counts):
     dropped = 0
     pending = 0
     for line in lines:
-        if line.startswith(PREFIX):
-            key = rule_and_engine(line)
+        if line.startswith(PREFIX) or line.startswith(ILLEGAL_PV):
+            if line.startswith(PREFIX):
+                key = rule_and_engine(line)
+            else:
+                key = (ILLEGAL_PV_LABEL, illegal_pv_engine(line))
             counts[key] = counts.get(key, 0) + 1
             pending = 3
             dropped += 1
@@ -81,8 +105,8 @@ def trim(lines, out, counts):
 
 def summary(counts, dropped):
     lines = [b"", b"=== fastchess console lines omitted from this report ==="]
-    lines.append(b'"PV continues after <rule>" blocks -- the warning and its Info, '
-                 b"Position and Moves lines -- per rule and engine:")
+    lines.append(b'"PV continues after <rule>" and "Illegal PV move" blocks -- the warning and '
+                 b"its Info, Position and Moves lines -- per rule or warning and engine:")
     if not counts:
         lines.append(b"  none")
     rule_width = max((len(rule) for rule, _ in counts), default=0)

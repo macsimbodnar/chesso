@@ -1,0 +1,67 @@
+$ adocs/data/S152_reading.sh read gauntlet /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616 .tuning/s152_gauntlet.console .tuning/s152_gauntlet.census
+S152-LOAD: STANDS
+S152 gauntlet reading
+report        /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616/report.txt
+control       10+0.2  (the claim)
+list fetched  2026-12-02
+list computed November 28, 2026
+candidate     chesso-0178dd8
+census        unexpected terminations 0, broken-instrument log lines 0
+checks        ordo tables agree, PGN agrees
+anchors       9: Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Nawito-22.07, Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess v1.16 BMI2, Stash v30.0
+
+=== as solved, with the ratings the run read ===
+anchor         list name        list   +/-  games    score  solve   ordo95    off R
+Blunder 7.1.0  Blunder 7.1.0    2388    17    668    96.7% 2981.1     58.2    -53.8
+Leorik 2.1     Leorik 2.1       2567    18    668    90.0% 2952.1     34.1    -82.8
+Blunder 8.5.5  Blunder 8.5.5    2662    11    668    91.7% 3083.5     37.0    +48.6
+Nawito-22.07   Nawito 22.07     2743    11    668    84.5% 3040.9     29.3     +6.0
+Leorik 2.4     Leorik 2.4       2829    11    668    81.8% 3093.0     27.7    +58.1
+Puffin 5.0     Puffin 5.0       2978    11    668    58.3% 3036.9     21.5     +2.0
+Weiss 1.1      Weiss 1.1        2987    18    668    58.3% 3045.9     21.7    +11.0
+FabChess v1.16 BMI2 FabChess 1.16    3053     9    668    53.8% 3079.9     22.0    +45.0
+Stash v30.0    Stash 30.0       3153    16    668    29.6% 3000.5     24.2    -34.4
+
+THE CLAIM: R 3034.87 over 9 anchors, met (DEC-258 (1): R against 3000 at 10+0.2)
+EVERY FIGURE BELOW QUALIFIES THE READING AND MOVES NO BAR (DEC-258 (1)).
+
+anchor mean R           3034.87 over 9 anchors
+spread (max - min)      140.9
+sd of the solves        48.55
+h_t                     37.32   t(0.975, 8) = 2.3060 x sd / sqrt(9)   h, DEC-369 (1)
+h_stat                  11.81   sqrt(sum ordo95^2 + sum list^2) / 9   beside, decides nothing
+specs.md floor          60   beside, decides nothing
+fitted line             solve = 2821.93 + 0.0756 x list   (OLS, unweighted)
+fitted value at 3000    3048.6 +/- 47.6 (95 %, t at 7)
+1 - slope               0.924   (DEC-077 compression, slope form)
+residual sd about line  47.82
+within 200 of 3000      3051.24 over Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess 1.16, Stash 30.0
+inverse-variance mean   3042.39 +/- 8.98 (1.96 se)   heterogeneity ignored; beside, decides nothing
+Cochran's Q             71.80 on 8 df   I-squared 89 %   tau 39.32 (DerSimonian-Laird)
+random-effects mean     3036.84 +/- 36.56 (Hartung-Knapp, t at 8)   beside, decides nothing
+
+=== the same games, ratings from S152_anchor_ratings_2026-11-28.tsv ===
+anchor         list name        list   +/-  games    score  solve   ordo95    off R
+Blunder 7.1.0  Blunder 7.1.0    2388    17    668    96.7% 2981.1     58.2    -53.8
+Leorik 2.1     Leorik 2.1       2567    18    668    90.0% 2952.1     34.1    -82.8
+Blunder 8.5.5  Blunder 8.5.5    2662    11    668    91.7% 3083.5     37.0    +48.6
+Nawito-22.07   Nawito 22.07     2743    11    668    84.5% 3040.9     29.3     +6.0
+Leorik 2.4     Leorik 2.4       2829    11    668    81.8% 3093.0     27.7    +58.1
+Puffin 5.0     Puffin 5.0       2978    11    668    58.3% 3036.9     21.5     +2.0
+Weiss 1.1      Weiss 1.1        2987    18    668    58.3% 3045.9     21.7    +11.0
+FabChess v1.16 BMI2 FabChess 1.16    3053     9    668    53.8% 3079.9     22.0    +45.0
+Stash v30.0    Stash 30.0       3153    16    668    29.6% 3000.5     24.2    -34.4
+
+anchor mean R           3034.87 over 9 anchors
+spread (max - min)      140.9
+sd of the solves        48.55
+h_t                     37.32   t(0.975, 8) = 2.3060 x sd / sqrt(9)   h, DEC-369 (1)
+h_stat                  11.81   sqrt(sum ordo95^2 + sum list^2) / 9   beside, decides nothing
+specs.md floor          60   beside, decides nothing
+fitted line             solve = 2821.93 + 0.0756 x list   (OLS, unweighted)
+fitted value at 3000    3048.6 +/- 47.6 (95 %, t at 7)
+1 - slope               0.924   (DEC-077 compression, slope form)
+residual sd about line  47.82
+within 200 of 3000      3051.24 over Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess 1.16, Stash 30.0
+R moves by +0.00
+rc=0

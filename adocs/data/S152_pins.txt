@@ -1,0 +1,5 @@
+# S152 pins
+head=0178dd8
+bench=4586026
+cand_sha256=e2841017c47c8fd7b9f35bfc3c09751e0bfbea4dc7df275a7ae0fc52bb9af4ca
+manifest_sha256=ef4fb25e8ff0953302829baf5e4e9b43f73aa3e8e4334542855ee465abe33e08

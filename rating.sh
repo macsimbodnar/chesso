@@ -393,7 +393,7 @@ done
   echo "output      $outdir"
   echo "console     console.txt beside this report, fastchess's output unfiltered; the report"
   echo "            drops the blocks it prints when a PV runs past a threefold repetition or the"
-  echo "            fifty-move rule, counted per rule and engine where its output ends (DEC-235)"
+  echo "            fifty-move rule or holds an illegal move, counted per kind and engine (DEC-235)"
   echo
 } | tee "$report"
 
@@ -404,13 +404,16 @@ done
 #
 # The console goes to console.txt whole and to the report through
 # tools/trim_console.py, which drops the four-line block fastchess prints each
-# time an engine's PV runs past a threefold repetition or the fifty-move rule
-# and counts it per rule and engine where the output ends. S240's two reports
-# were 59 MB each and 98.9 % that block -- 55065 of them, each repeating the
-# game's move list, from the anchors' PVs -- and nothing read them; the PGN
-# has the moves. Under `pipefail` fastchess's status still decides the
-# pipeline: the filter and both tees exit 0 whenever fastchess ran at all.
-# DEC-235.
+# time an engine's PV runs past a threefold repetition or the fifty-move rule,
+# and the block of the same shape it prints when a move in an engine's PV is
+# illegal, and counts each per rule or warning and engine where the output
+# ends. S240's two reports were 59 MB each and 98.9 % that block -- 55065 of
+# them, each repeating the game's move list, from the anchors' PVs -- and
+# nothing read them; the PGN has the moves. S152's claim kept 14787 of the
+# illegal-PV blocks, all Nawito 22.07's, 16 MB of its report (DEC-386). The
+# broken-instrument check below reads fastchess's log, not the report. Under
+# `pipefail` fastchess's status still decides the pipeline: the filter and
+# both tees exit 0 whenever fastchess ran at all. DEC-235.
 fastchess \
   "${engine_args[@]}" \
   -tournament gauntlet -seeds 1 \

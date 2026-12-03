@@ -2,10 +2,11 @@
 """The gate on tools/trim_console.py, the filter rating.sh writes its report
 through. S241, DEC-235.
 
-WHAT IS ASSERTED. The one block the tool exists to drop -- fastchess's
+WHAT IS ASSERTED. The blocks the tool exists to drop -- fastchess's
 "PV continues after <rule>" warning and its three context lines, for both
-rules it prints, threefold repetition and the fifty-move rule -- goes, whole,
-counted per rule and engine; and nothing else does. The second half is the one
+rules it prints, threefold repetition and the fifty-move rule, and since S152
+its "Illegal PV move" warning with the same three lines -- go, whole, counted
+per rule or warning and engine; and nothing else does. The second half is the one
 a filter on evidence has to prove: "Incomplete mating PV" prints the same
 Info, Position and Moves lines, S238's pairs reading counts it per side, and a
 filter that ate them would have silently changed a number in the ledger.
@@ -31,6 +32,11 @@ FIFTY = (b"Warning; PV continues after fifty-move rule - move d6b5 from Blunder 
          b"Info; info depth 9 score cp 12 nodes 5000 pv d6b5\n"
          b"Position; startpos\n"
          b"Moves; e2e4 e7e5 g1f3\n")
+# The shape of the 14787 blocks Nawito 22.07 drew in S152's claim, 2026-12-02.
+ILLEGAL = (b"Warning; Illegal PV move - move g3h4 from Nawito-22.07\n"
+           b"Info; info depth 11 time 77 nodes 160995 score cp -1 pv a3c3 d6f7 g3h4\n"
+           b"Position; startpos\n"
+           b"Moves; d2d4 g8f6 c2c4 g7g6\n")
 MATING = (b"Warning; Incomplete mating PV - from cand-257c8fe\n"
           b"Info; info score mate 6 time 0 depth 1 nodes 63 pv b4d4\n"
           b"Position; fen rnbqkbnr/2p1pppp/p7/1p1p4/8/PP3N2/2PPPPPP/RNBQKB1R w KQkq - 0 4\n"
@@ -55,6 +61,11 @@ class TrimConsole(unittest.TestCase):
 
     def test_fifty_move_block_goes_the_same_way(self):
         status, out, _ = run(GAME + FIFTY + DONE)
+        self.assertEqual(status, 0)
+        self.assertEqual(out, GAME + DONE)
+
+    def test_illegal_pv_block_goes_the_same_way(self):
+        status, out, _ = run(GAME + ILLEGAL + DONE)
         self.assertEqual(status, 0)
         self.assertEqual(out, GAME + DONE)
 
@@ -93,6 +104,15 @@ class TrimConsole(unittest.TestCase):
         self.assertRegex(rows[1], rb"^  fifty-move rule +Blunder 8\.5\.5 +1$")
         self.assertIn(b"  total: 3 blocks, 12 lines\n", tail)
 
+    def test_summary_counts_illegal_pv_blocks_per_engine(self):
+        status, out, _ = run(ILLEGAL + THREEFOLD + ILLEGAL + MATING, "--summary")
+        self.assertEqual(status, 0)
+        body, _, tail = out.partition(HEADING)
+        self.assertEqual(body, MATING + b"\n")
+        self.assertRegex(tail, rb"(?m)^  Illegal PV move +Nawito-22\.07 +2$")
+        self.assertRegex(tail, rb"(?m)^  threefold repetition +Leorik 2\.4 +1$")
+        self.assertIn(b"  total: 3 blocks, 12 lines\n", tail)
+
     def test_summary_with_nothing_dropped_says_none(self):
         status, out, _ = run(GAME, "--summary")
         self.assertEqual(status, 0)
@@ -111,6 +131,12 @@ class TrimConsole(unittest.TestCase):
         status, out, _ = run(bare, "--summary")
         self.assertEqual(status, 0)
         self.assertRegex(out, rb"(?m)^  unknown +Leorik 2\.1 +1$")
+
+    def test_an_illegal_pv_warning_naming_no_engine_counts_as_unknown(self):
+        nameless = b"Warning; Illegal PV move\nInfo; x\nPosition; y\nMoves; z\n"
+        status, out, _ = run(nameless, "--summary")
+        self.assertEqual(status, 0)
+        self.assertRegex(out, rb"(?m)^  Illegal PV move +unknown +1$")
 
     def test_bytes_pass_undecoded(self):
         raw = b"Started game 1 (chesso vs Caf\xe9)\n"

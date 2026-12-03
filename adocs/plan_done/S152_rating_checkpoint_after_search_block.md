@@ -21,12 +21,11 @@ excludes:   changing the reference manifest or the rating procedure, which S087 
             S088 fixed; any conclusion about an individual patch, which a gauntlet
             cannot attribute
 decisions:  DEC-019, DEC-020, DEC-072, DEC-074, DEC-077, DEC-108, DEC-258, DEC-366, DEC-369, DEC-370, DEC-371, DEC-372, DEC-374, DEC-377, DEC-378, DEC-382, DEC-383
-closes:     2026-08-21_adversarial-F04
+closes:     2026-08-21_adversarial-F04, 2026-12-03_claim-F01, 2026-12-03_claim-F04, 2026-12-03_claim-F05
 blocks:
 paused_by:
 author:     Opus 5.5 subagents, briefed by the coordinator (DEC-185); the coordinator holds the runs
-done:
-
+done:       2026-12-03 07:46 -- the claim read and recorded: met by DEC-258 (1) (R 3034.87 >= 3000 at 10+0.2); not certain by DEC-385 (R - h 2997.55 at 10+0.2, 3017.41 at 30+0.6), S375 decides. 6012 games of 0178dd8 at 10+0.2, Hash 128, against nine anchors from seven families on the list computed 2026-11-28: h 37.32 (t at 8), spread 140.9, sd 48.55; the second control at 30+0.6 R 3043.94, h 26.53, spread 119.9, paired second minus claim +9.08 +/- 23.57. Both censuses STANDS (259 and 781 blocks, gaps 60.1 s at most, every block the run's PID); time forfeits 0 and 1 (Puffin 5.0, 0.15 %); no termination outside the three and no broken-instrument line in either. Probes: FabChess 1.16, Nawito 22.07 and Puffin 5.0 admitted, Amoeba 3.4 and Supernova 2.4 rejected (A1); Stash v21.0 out. Compared with S088 2559 (spread 121.8), S240 2766 (94.1), S267 3043.08 (h 29.78, six anchors), none like for like. tools/trim_console.py drops and counts fastchess's Illegal PV move block (DEC-386; test red 3 of 15, then 15/15): record reports 1491255 and 1456966 bytes, the runs' own 17112295 and 16522723 archived. Review 2026-12-03_claim: F01, F04, F05 closed here, F02 -> S376, F03 -> S377. Records adocs/data/S152_*; archive chesso_S152_claim_2026-12-03.tar.xz (sha256 1e6b69eb...). Fast check: no wrong number and no code defect; three real and seven minor findings in the shared documents, fixed first (the phases' old numbering left in specs.md and plan.md, S376's landing order against S375's untracked script, DEC-385's owner label and its relation to DEC-382 (7), S378 filed for the tuner driver's engines). The fast suite green in both builds and the format clean under tools/gate.sh; no src/ change, bench 4586026 unmoved. DEV_MANUAL.md updated, MANUAL.md checked, no change. Implemented by Opus subagents; the runs held, the shared documents written and the record committed by the coordinator.
 ## Amended 2026-10-08, DEC-258
 
 The owner fixed the claim standard before any result exists: the mark is met
@@ -1065,3 +1064,356 @@ cost of a rated run and its Hash and Threads sentences follow; `second_tc` is 30
 1.1 (2987), FabChess 1.16 (3053), Stash v30.0 (3153) on the list computed 2026-11-28: nine anchors, seven families,
 five within 200 of 3000. The pre-launch check printed nothing after each probe from Nawito's on, and Puffin left no
 .NET file in `/tmp`.
+
+### The claim's gauntlet, played and read 2026-12-02 (an implementing agent, written while the second control plays)
+
+Written 2026-12-02 from 18:05 CET from the run's own files, the coordinator's reading and its notes. Nothing of the
+second control was opened; no engine, build, test or match was run. Nothing is committed until the second control
+has ended (DEC-369 (7)).
+
+**What was played.** The claim, launched by the coordinator from the clean main tree at HEAD `0178dd8` ("Set S152's
+anchors: Stash v21.0 out; Nawito, Puffin, FabChess in") at 13:36:16 CET by the launch line above, wrapper PID 3007043,
+after the left-over-engine check printed nothing. The stage's preflight (`S152_gauntlet_preflight.txt`): every pin as
+`.tuning/coord/S152/pins.env` holds it (`S152_pins.txt`, sha256 `26630d20...`); the candidate `build/src/chesso`, `id
+name Chesso 0178dd8 native`, bench 4586026, sha256 `e2841017...`; the nine anchors each answering its name, md5s as
+listed; `references.tsv` sha256 `ef4fb25e...`, 6012 games; the day's page, 2456305 bytes, md5 `0045f6aa...`, computed
+November 28, 2026; fastchess alpha 1.8.1 `daa3ea2`, ordo 1.2.6; 12 cores, load 1.06 at launch, no wait; `rating.sh`
+launched 13:36:23. `rating.sh` rated, 10+0.2, Hash 128, concurrency 12 of 12, 334 rounds, 668 games a pairing,
+`8moves_v3.pgn`. The banner check printed `S152-BANNER-OK gauntlet ... head 0178dd8` at 13:36:31 (the coordinator's).
+The watcher was the form above, markers `RATING-RUN-(DONE|FAILED)`, ceiling 33323 s (`check gauntlet` printed 33322
+s); its census logged 259 blocks, 13:36:21 to 17:54:42 (`.tuning/s152_gauntlet.load`).
+
+**When it ended.** fastchess's `Total Time: 04:18:49` for 6012 games, 1393.7 games an hour: inside the
+pre-registration's 4.1 to 4.6 hours and 1299 to 1470 games an hour. `games.pgn` was last written at 17:55:14, and
+`RATING-RUN-DONE rated OK /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616` is the console's last line,
+written at 17:55:25 (the file's modification time; the marker carries no clock), 4 h 19 m 09 s after the stage's
+launch. The watcher exited 0 on the marker, and the left-over-engine check after it printed nothing (the
+coordinator's).
+
+**Read, census first, at 17:55:50 to 17:55:51** (the modification times of `S152_LOAD.txt` and `S152_VALID.txt`), before
+anything of the run was opened, by
+
+```bash
+adocs/data/S152_reading.sh read gauntlet /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616 \
+  .tuning/s152_gauntlet.console .tuning/s152_gauntlet.census > .tuning/coord/S152/read_gauntlet.txt
+```
+
+exit 0: `S152-LOAD: STANDS`, then `S152_gauntlet_reading.py` over the run's directory with `--head 0178dd8` and
+`--ratings adocs/data/S152_anchor_ratings_2026-11-28.tsv`. `S152_VALID.txt` reads `S152-VALID rated-ok` and the
+directory. Every pairing held 668 games, 2 x 334, and the ordo tables and the PGN agree (the reader's checks). The
+record is `adocs/data/S152_gauntlet_reading.txt`.
+
+**The census: STANDS** (`adocs/data/S152_gauntlet_LOAD.txt`, the same read with `--detail` at 18:02). 259 blocks over
+15500 s. The largest foreign accrual over the run: ghostty[2835] 181.5 CPU-s against 1033 (240 an hour). In any ten
+minutes: ghostty[2835] 7.7 against 120. Over the run after it: btop 147.4, claude 66.9, synckeeper 4.1, rtkit-daemon
+0.1.
+
+**The harness's counts** (`S152_gauntlet_report.txt`, `S152_gauntlet_forfeits.txt`). Time forfeits: 0 of 668 for each
+of the nine anchors, 0 of 6012 for chesso, against DEC-075's 1.0 %. Terminations: 5053 adjudication and 959 normal,
+6012, none outside normal, adjudication and time forfeit. Log lines matching disconnect, stall, illegal move or crash:
+0. The report counts those two over the run, not per anchor; both are 0, so they are 0 for every anchor. No abort
+clause fired and no anchor was over the rate, so the void-anchor rule was not reached: the reading is over all nine.
+
+Beside the counts, deciding nothing: fastchess printed 14787 `Warning; Illegal PV move` blocks, every one naming
+`Nawito-22.07`, each with the `info` line, position and moves it was raised on (`fastchess.log` holds the same
+14787), and 223 `Bestmove does not match beginning of last PV` warnings: Nawito-22.07 101, FabChess v1.16 BMI2 96,
+Stash v30.0 24, Puffin 5.0 2. `rating.sh`'s pattern (`disconnect|stall|illegal move|crash`, case ignored) does not
+match "Illegal PV move", and no game ended outside normal and adjudication. Nawito's probe log holds 3136 of the
+same warning (`.tuning/s152_probe_Nawito_22.07_20261202_121912/fastchess.log`); its probe record,
+`S152_probe_nawito.txt`, does not say so. The 14787 blocks are why the run's own `report.txt` is 17112295 bytes
+against S267's 985867: the trimmer `rating.sh` ran drops only a PV run past a threefold repetition or the fifty-move
+rule, 51243 blocks here.
+
+**The record's report is not the run's `report.txt`** (the coordinator's ruling, 2026-12-02 evening: 17 MB twice
+into a history never rewritten cannot be undone, a trimmed copy can). `tools/trim_console.py` now drops fastchess's
+`Warning; Illegal PV move` block too -- the warning and its Info, Position and Moves lines, the shape all 14787 have
+here -- and counts it per engine, as it counts the other two per rule and engine. The change was prepared in
+`../chesso-s152` and exported as `.tuning/coord/S152/record/trim_illegal_pv.diff` (sha256 `809870b3...`), and applied
+in the main tree on 2026-12-03 after `read second` (`rating.sh` pipes a run's output through the main tree's
+trimmer, a file the launch pins; it was left alone while the second control played).
+`tests/test_trim_console.py` gained three cases (the block goes whole; its count per engine beside a threefold
+block's; a warning naming no engine counts as `unknown`); run directly, they failed against the unchanged trimmer
+(3 of 15) and pass after the change (15 of 15). `adocs/data/S152_gauntlet_report.txt` is the run's `report.txt` with
+its lines 13 to 76006 -- the trimmer's output, which the old trimmer reproduces byte for byte from the run's
+`console.txt` -- replaced by the new trimmer's output over that `console.txt`; the banner above and `rating.sh`'s
+sections below are the run's. It is 1491255 bytes and 16903 lines, sha256 `c3e94dee...`; the run's `report.txt` is
+17112295 bytes and 76050 lines, sha256 `584711d9...`, and goes to the archive with `console.txt`. Checked in one pass:
+the record's copy is the run's `report.txt` less exactly 14787 four-line blocks (59148 lines, every one Nawito-22.07's,
+none malformed), with three lines of the summary otherwise different -- its heading, which now names both kinds, the
+new row `Illegal PV move       Nawito-22.07    14787`, and `total: 66030 blocks, 264120 lines` for `total: 51243
+blocks, 204972 lines`. The banner's lines 9 to 11, written by `rating.sh` at launch, still name only the first two
+kinds; `rating.sh`'s banner names all three from this record's commit on. On 2026-12-03 the main tree's trimmer, with
+the diff applied, rebuilt this copy again byte for byte (sha256 `c3e94dee...`).
+
+**The reading** (`S152_gauntlet_reading.txt`, on the list as the run read it; the same table again on
+`S152_anchor_ratings_2026-11-28.tsv`, "R moves by +0.00"):
+
+| anchor | list | +/- | games | chesso's score | solve | ordo95 | off R |
+|---|---|---|---|---|---|---|---|
+| Blunder 7.1.0 | 2388 | 17 | 668 | 96.7 % | 2981.1 | 58.2 | -53.8 |
+| Leorik 2.1 | 2567 | 18 | 668 | 90.0 % | 2952.1 | 34.1 | -82.8 |
+| Blunder 8.5.5 | 2662 | 11 | 668 | 91.7 % | 3083.5 | 37.0 | +48.6 |
+| Nawito 22.07 | 2743 | 11 | 668 | 84.5 % | 3040.9 | 29.3 | +6.0 |
+| Leorik 2.4 | 2829 | 11 | 668 | 81.8 % | 3093.0 | 27.7 | +58.1 |
+| Puffin 5.0 | 2978 | 11 | 668 | 58.3 % | 3036.9 | 21.5 | +2.0 |
+| Weiss 1.1 | 2987 | 18 | 668 | 58.3 % | 3045.9 | 21.7 | +11.0 |
+| FabChess 1.16 | 3053 | 9 | 668 | 53.8 % | 3079.9 | 22.0 | +45.0 |
+| Stash v30.0 | 3153 | 16 | 668 | 29.6 % | 3000.5 | 24.2 | -34.4 |
+
+**R 3034.87 over n = 9 anchors; h 37.32; spread 140.9; sd 48.55.** h = t(0.975, 8) x sd / sqrt(9) = 2.3060 x 48.55 / 3
+(DEC-369 (1)); the spread is Leorik 2.4's 3093.0 less Leorik 2.1's 2952.1. The implementing agent re-derived all four
+from the nine solves with one line of Python (`statistics.mean` and `stdev`, t = 2.306004): 3034.87, 140.9, 48.55 and
+37.32, and the nine distances from R as the table has them. The 95 % interval, R - h to R + h, is 2997.55 to 3072.19.
+
+**The outcome, in the pre-registration's words: R >= 3000 at 10+0.2, the mark is met (DEC-258 (1)).** The reader's
+line: `THE CLAIM: R 3034.87 over 9 anchors, met (DEC-258 (1): R against 3000 at 10+0.2)`. What follows from it is the
+pre-registration's first outcome as written; this section adds nothing to it. **Stated whole since the owner's ruling
+of 2026-12-02 21:05 (DEC-385, `2026-12-03_claim-F01`): met by DEC-258 (1) (R 3034.87 >= 3000 at 10+0.2); not certain
+by DEC-385 (R - h 2997.55 at 10+0.2, 3017.41 at 30+0.6).** DEC-385 is the owner's bar for certainty: R - h at or above
+3000 at both controls. It was set after this reading and its interval had been seen, it does not rewrite the claim,
+and S375 extends the anchor set to decide it.
+
+**The conditions differ from the list's** (`2026-12-03_claim-F05`; S088's caveats 1 and 5 carried forward, with the
+anchors' own options). Beside h, deciding nothing:
+
+- The list: "Ponder off, General book up to 12 moves, up to 6 piece EGTB. Time control: Equivalent to 2'+1" on an
+  Intel i7-4770K" (the run's saved page, `ccrl_list.html`, computed November 28, 2026).
+- The gauntlet: `8moves_v3.pgn` (`rating.sh`'s `book=`); no tablebases for any engine (`rating.sh` sends one option,
+  `option.Hash=128`, on fastchess's `-each`); 10+0.2, and 30+0.6 in the second control; twelve games at once (`-concurrency 12`)
+  on the i7-8700K's six physical cores, twelve threads (`lscpu`).
+- Every engine at its own defaults but Hash. Their `uci` answers, read 2026-12-03: Stash v30.0 `Move Overhead`
+  default 100, half of 10+0.2's increment and a tenth of the list's; FabChess v1.16 BMI2 `MoveOverhead` default 25;
+  Weiss 1.1 `SyzygyPath` default empty, so it plays here without the tables the list's conditions give it. No other
+  anchor answers with a move-overhead or tablebase option.
+- What the review says of them, and no more: each weakens an anchor here against its list rating, which raises
+  chesso's solve against it; neither effect is measured; Stash v30.0's solve was higher at 30+0.6 (3011.2), where
+  the overhead weighs less, than at 10+0.2 (3000.5).
+
+**Printed beside R, every one deciding nothing** (the reader heads them "EVERY FIGURE BELOW QUALIFIES THE READING AND
+MOVES NO BAR"):
+
+- h_stat 11.81, sqrt(sum ordo95^2 + sum list^2) / 9; `specs.md`'s floor, 60.
+- The fitted line, solve = 2821.93 + 0.0756 x list (OLS, unweighted): 3048.6 +/- 47.6 at 3000 (95 %, t at 7); 1 - slope
+  0.924 (DEC-077's compression, slope form); residual sd 47.82.
+- The mean over the five anchors within 200 of 3000 (Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess 1.16, Stash v30.0):
+  3051.24.
+- Inverse-variance mean 3042.39 +/- 8.98, heterogeneity ignored; Cochran's Q 71.80 on 8 df, I-squared 89 %,
+  DerSimonian-Laird tau 39.32; random-effects mean 3036.84 +/- 36.56 (Hartung-Knapp, t at 8).
+- On the 2026-11-28 ratings file, the list the anchors were chosen on: every figure the same, R moves by +0.00. The
+  day's page was computed on that date too.
+
+**Compared, as the `accepts:` line requires. No two rows are like for like**: the commits, the anchor sets, the lists
+and the settings differ, as each row says. All four at 10+0.2.
+
+| reading | date | commit | anchors (families) | games read | settings | R | spread | h |
+|---|---|---|---|---|---|---|---|---|
+| S088 | 2026-08-18 | `c2f1c43` | 5 (3): Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Leorik 2.4, Stash v21.0 | 3340 | Hash 64, concurrency 6, resignation one-sided; list computed 2026-08-15 | 2559 +/- 25 (2558.5; the +/- 25 is one anchor's ordo interval) | 121.8 | none defined; `specs.md`: no narrower than about +/- 60 |
+| S240 | 2026-09-27 | `1680439` | the same 5 (3) | 3340 | Hash 128, concurrency 12, two-sided; list read 2026-09-27 | 2766 (2765.7) | 94.1 | h_t 47.38, by S267's reader on 2026-12-01 |
+| S267 | 2026-12-01 | `81db9a3` | 6 (4): S264's seven less Stash v21.0, removed under DEC-370 (2) | 4008 of 4676 | Hash 128, concurrency 12, two-sided; list computed 2026-11-28 | 3043.08 | 71.1 | 29.78 (t at 5) |
+| S152 | 2026-12-02 | `0178dd8` | 9 (7) | 6012 | Hash 128, concurrency 12, two-sided; list computed 2026-11-28 | 3034.87 | 140.9 | 37.32 (t at 8) |
+
+Sources: S088 from `adocs/specs.md`, `adocs/plan_done/S088_rating_fourth_family.md` and
+`adocs/data/rating_2026-08-18_S088_ccrl_blitz.md` (its commit row); S240 from
+`adocs/data/rating_2026-09-27_S240_ccrl_blitz.md`, its h_t from `adocs/data/README.md`'s row for
+`S267_gauntlet_reading.py`; S267 from `adocs/data/S267_gauntlet_reading.txt` and
+`adocs/plan_done/S267_evaluation_block_checkpoint.md`. Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5 and Leorik 2.4 are in
+all four sets; Weiss 1.1 and Stash v30.0 are in S267's and this one. This R is 8.21 below S267's, less than either
+reading's h (29.78, 37.32), so by the resolution rule the difference is not shown; the stopping rule reads each alone.
+The four spreads are over 5, 5, 6 and 9 solves.
+
+**What the sections above no longer say as written** (S344's form; no `accepts:` line rewritten):
+
+- **"Resolution, stated before it is read"** (the pre-registration): "at that sd h reads about ... 22 at nine" holds at
+  S267's sd of 28. This run's nine solves have sd 48.55, h 37.32 and tau 39.32 (S267's: 28.4, 29.78, 27.37). For this
+  reading the resolution is its h: a change of R under about 37 between it and another reading is not shown.
+
+**The stopping rule now applies, symmetric as pre-registered.** This reading stands for `0178dd8`. A pass is not
+re-measured to confirm it, and S267's games are never pooled with these.
+
+**The second control**: `check second` on the claim's directory printed `S152-CHECK-OK second` at 17:55:57
+(`.tuning/coord/S152/check_second_20261202_175557`: 30+0.6, 6012 games, 12.3 to 13.9 h, ceiling 99968 s); the
+left-over-engine check printed nothing; launched 17:56:10, wrapper PID 3805723; `S152-BANNER-OK second ... head
+0178dd8` at 17:56:25; watcher ceiling 99968 s. It is playing as this is written.
+
+**The record's files written tonight**, uncommitted, rows in `adocs/data/README.md`: `S152_gauntlet_reading.txt` (the
+command, `.tuning/coord/S152/read_gauntlet.txt` byte for byte, `rc=0`); `S152_gauntlet_report.txt` (the run's
+`report.txt` through the new trimmer, above); `S152_gauntlet_anchors.tsv`, `_forfeits.txt` and `_preflight.txt` (the
+run's `anchors.tsv`, `forfeits.txt` and `preflight.txt`, byte for byte); `S152_gauntlet_LOAD.txt` (the census read
+with `--detail`, its command at the head); `S152_pins.txt` (`.tuning/coord/S152/pins.env`, byte for byte, the same as
+the run's copy).
+
+**What remains, after the second control** (none of it done tonight; on 2026-12-03 items 1 to 5 were done, in the
+sections below, and item 6 is the coordinator's):
+
+1. Its marker, the left-over-engine check, then `read second`, census first; its output in its own file,
+   `S152_second_reading.txt` (written 2026-12-03 in that form at the coordinator's direction; "The record" above names
+   `S152_gauntlet_reading.txt` for both), the reader with `--beside`.
+2. The side by side the `accepts:` line requires: the two controls' anchor spreads, and the second control's R beside
+   this one, reported and entering no outcome.
+3. Its data files, `S152_second_report.txt`, `S152_second_anchors.tsv`, `_forfeits.txt`, `_preflight.txt` and
+   `_LOAD.txt`, and their rows in `adocs/data/README.md`. `trim_illegal_pv.diff` applied in the main tree first; the
+   second's report was written by the old trimmer, so its record copy is made as the claim's was, the new trimmer over
+   its `console.txt` between the run's banner and `rating.sh`'s sections.
+4. `adocs/specs.md`'s paragraph, met by DEC-258 (1) and not certain by DEC-385, with the second control's figures
+   (the coordinator's; drafted at
+   `.tuning/coord/S152/record/specs_draft.md`), and the manuals' sentences (`.tuning/coord/S152/record/doc_check.md`).
+5. The archive (DEC-235): `chesso_S152_claim_<date>.tar.xz` with its bare-name `.sha256`, holding every probe's and
+   gauntlet's directory, the consoles, load logs, censuses and pins, built under `.tuning/`, tested there, then moved in.
+6. The suite in both builds, the fast check, the commit, the `done:` stamp and the move to `plan_done/`.
+
+### The second control, played and read 2026-12-03 (an implementing agent)
+
+Written 2026-12-03 from 07:28 CET from the run's own files, the coordinator's reading and its notes, on an idle
+machine, nothing playing. It enters no outcome (the pre-registration's outcomes, DEC-258 (1)).
+
+**What was played.** Launched by the coordinator at 17:56:10 on 2026-12-02 by the launch line above, wrapper PID
+3805723, after `check second` (17:55:57) and the left-over-engine check, which printed nothing. The preflight
+(`S152_second_preflight.txt`): the same pins (`S152_pins.txt`; the run's `pins.env` is byte for byte that file), the
+same candidate sha256 `e2841017...` answering `Chesso 0178dd8 native`, bench 4586026, the same nine md5s and
+manifest sha256; the claim's own page, `ccrl_list.html` copied from the claim's directory (byte for byte the same,
+md5 `0045f6aa...`, computed November 28, 2026); load 2.52 at launch, no wait; `rating.sh` launched 17:56:18 with
+`TC=30+0.6`. `rating.sh` rated, 30+0.6, Hash 128, concurrency 12 of 12, 334 rounds, 6012 games, `8moves_v3.pgn`.
+`S152-BANNER-OK second ... head 0178dd8` at 17:56:25 and the watcher's ceiling 99968 s (the coordinator's).
+
+**When it ended.** fastchess's `Total Time: 13:01:19` for 6012 games, 461.7 games an hour, inside `check second`'s
+12.3 to 13.9 h. `games.pgn` was last written at 06:57:37 on 2026-12-03 and `RATING-RUN-DONE rated OK
+/home/max/ws/chesso/.tuning/s152_second_20261202_175610`, the console's last line, at 06:57:48 (the file's
+modification time), 13 h 01 m 38 s after the stage's launch. The watcher exited 0 on the marker and the
+left-over-engine check printed nothing (the coordinator's).
+
+**Read, census first, at 06:58:26 to 06:58:28** (the modification times of `S152_LOAD.txt` and `S152_VALID.txt`), by
+`adocs/data/S152_reading.sh read second /home/max/ws/chesso/.tuning/s152_second_20261202_175610
+.tuning/s152_second.console .tuning/s152_second.census > .tuning/coord/S152/read_second.txt` (the coordinator's notes
+give the form; the exit status is inferred from `S152_VALID.txt`, which the stage writes only when the reader
+succeeds): `S152-LOAD: STANDS`, then the reader over the claim's directory with `--beside` this one. `S152_VALID.txt`
+reads `S152-VALID rated-ok` and the directory. The record is `adocs/data/S152_second_reading.txt`, which prints the
+claim's reading again above the second's.
+
+**The census: STANDS** (`adocs/data/S152_second_LOAD.txt`, the same read with `--detail` on 2026-12-03 at 07:23).
+781 blocks over 46862 s, 17:56:15 to 06:57:17, the first 2.6 s before `launched`, the last 20 s before `games.pgn`'s
+last write; the largest gap between blocks 60.1 s, and every block's header names `run 3805723` (counted with `awk`
+over the headers; the review's "781 blocks ... gaps are 61 s or less" holds). The claim's census, counted the same
+way: 259 blocks, largest gap 60.1 s, every header `run 3007043`. The largest foreign accrual over the second run:
+ghostty[2835] 585.4 CPU-s against 3124 (240 an hour). In any ten minutes: claude[12449] 44.2 against 120. Over the run
+after them: btop 457.1, claude 433.6, bash[4036399] 33.8, synckeeper 11.8, every other process 1.3 or less.
+
+**The harness's counts** (`S152_second_report.txt`, `S152_second_forfeits.txt`). One time forfeit: Puffin 5.0 lost on
+time to chesso, overrun 38 ms, 1 of its 668 games, 0.15 %, against DEC-075's 1.0 %; the forfeit report adds
+"chesso-0178dd8 gained 1 point(s) from forfeits". Every other engine 0, chesso 0 of 6012. Terminations: 5012
+adjudication, 999 normal and 1 time forfeit, 6012, none outside the three. Log lines matching disconnect, stall,
+illegal move or crash: 0. No abort clause fired and no anchor was over the rate: the reading is over all nine.
+
+Beside the counts, deciding nothing: 14925 `Warning; Illegal PV move` blocks, every one naming `Nawito-22.07`
+(`fastchess.log` holds 14925 such lines), and 164 `Bestmove does not match beginning of last PV` warnings:
+Nawito-22.07 88, FabChess v1.16 BMI2 47, Stash v30.0 21, Puffin 5.0 8.
+
+**The record's report, made as the claim's was.** `adocs/data/S152_second_report.txt` is the run's `report.txt` with
+its lines 13 to 76328 -- the trimmer's output, which HEAD's trimmer reproduces byte for byte from the run's
+`console.txt` -- replaced by the main tree's trimmer (the diff applied) over that `console.txt`; the banner (lines 1
+to 12) and `rating.sh`'s sections after line 76328 are the run's. It is 1456966 bytes and 16678 lines, sha256
+`7da7e2b7e479a72171a2c1a732bc2ad37cede66de2a1411b35779e2d8e87bfdc`; the run's `report.txt` is 16522723 bytes and 76377
+lines, sha256 `f38a8b8fd390a7e550382adc8293559cc7299fb4c2269ea0586f4e793e875229`, and goes to the archive with the
+unfiltered `console.txt`. Checked in one pass: the record's copy is the run's `report.txt` less exactly 14925
+four-line blocks (59700 lines, every one Nawito-22.07's, none malformed), with three summary lines otherwise
+different -- its heading, the new row `Illegal PV move       Nawito-22.07    14925`, and `total: 88130 blocks, 352520
+lines` for `total: 73205 blocks, 292820 lines`. The blocks dropped, per rule or warning and engine as the copy prints
+them: threefold repetition Leorik 2.4 32441, Leorik 2.1 17772, Puffin 5.0 15653; Illegal PV move Nawito-22.07 14925;
+fifty-move rule Leorik 2.4 3762, Leorik 2.1 1721, Nawito-22.07 978; threefold repetition Nawito-22.07 829; fifty-move
+rule Blunder 8.5.5 44; threefold repetition chesso-0178dd8 4, Blunder 8.5.5 1. The claim's copy, for the same
+table: threefold repetition Leorik 2.4 23826; Illegal PV move Nawito-22.07 14787; threefold repetition Puffin 5.0
+11262, Leorik 2.1 10436; fifty-move rule Leorik 2.4 2478, Nawito-22.07 2051; threefold repetition Nawito-22.07 779;
+fifty-move rule Leorik 2.1 406; threefold repetition chesso-0178dd8 4, Blunder 8.5.5 1; 66030 blocks.
+
+**The reading at 30+0.6** (`S152_second_reading.txt`, "the other directory"):
+
+| anchor | list | +/- | games | chesso's score | solve | ordo95 | off R |
+|---|---|---|---|---|---|---|---|
+| Blunder 7.1.0 | 2388 | 17 | 668 | 97.8 % | 3057.5 | 68.3 | +13.6 |
+| Leorik 2.1 | 2567 | 18 | 668 | 91.3 % | 2981.2 | 35.3 | -62.7 |
+| Blunder 8.5.5 | 2662 | 11 | 668 | 90.9 % | 3066.5 | 35.0 | +22.6 |
+| Nawito 22.07 | 2743 | 11 | 668 | 84.3 % | 3038.8 | 28.8 | -5.1 |
+| Leorik 2.4 | 2829 | 11 | 668 | 82.4 % | 3101.1 | 27.2 | +57.2 |
+| Puffin 5.0 | 2978 | 11 | 668 | 57.1 % | 3028.5 | 20.9 | -15.4 |
+| Weiss 1.1 | 2987 | 18 | 668 | 60.2 % | 3059.8 | 21.9 | +15.9 |
+| FabChess 1.16 | 3053 | 9 | 668 | 49.7 % | 3050.9 | 21.0 | +7.0 |
+| Stash v30.0 | 3153 | 16 | 668 | 30.9 % | 3011.2 | 23.6 | -32.7 |
+
+**R 3043.94 over n = 9 anchors; h 26.53; spread 119.9; sd 34.52.** The reader's line: `SECOND CONTROL 30+0.6: R
+3043.94 over 9 anchors, not the claim; it qualifies it and decides nothing`. The spread is Leorik 2.4's 3101.1 less
+Leorik 2.1's 2981.2. The 95 % interval is 3017.41 to 3070.48 (from the unrounded R and h; the printed R 3043.94 plus
+the printed h 26.53 gives 3070.47). Re-derived from the nine solves with one line of Python, as the claim's were.
+Printed beside it and deciding nothing: h_stat 12.36; the fitted line, solve = 3053.59 - 0.0034 x list, 3043.3 +/-
+36.8 at 3000 (t at 7), 1 - slope 1.003, residual sd 36.89; the mean within 200 of 3000, 3050.30 over the same five;
+inverse-variance 3043.69 +/- 8.83; Cochran's Q 42.89 on 8 df, I-squared 81 %, tau 28.65; random-effects 3043.57 +/-
+26.51 (Hartung-Knapp, t at 8).
+
+**The two controls side by side, as the reader prints them** (S128's question, folded in by DEC-108; beside the
+claim, not the claim):
+
+```
+10+0.2     n  9  R 3034.87  spread 140.9  sd 48.55  h 37.32  slope 0.0756, 1 - slope 0.924
+30+0.6     n  9  R 3043.94  spread 119.9  sd 34.52  h 26.53  slope -0.0034, 1 - slope 1.003
+```
+
+Per anchor, second minus claim: Blunder 7.1.0 +76.4, Leorik 2.1 +29.1, Blunder 8.5.5 -17.0, Nawito 22.07 -2.1, Leorik
+2.4 +8.1, Puffin 5.0 -8.4, Weiss 1.1 +13.9, FabChess 1.16 -29.0, Stash v30.0 +10.7. **The paired difference, second
+minus claim: +9.08 +/- 23.57 (t at 8)**, -14.49 to +32.65, an interval that holds 0. The anchor spread is 140.9 at
+10+0.2 and 119.9 at 30+0.6; the fitted slope of solve on list rating is 0.0756 and -0.0034. These are the figures the
+`accepts:` line asks to be reported side by side; this record reads nothing further from them.
+
+**Against the owner's bar** (DEC-385, set 2026-12-02 21:05, after the claim was read and before the second control
+ended): R - h is 2997.55 at 10+0.2, 2.45 under 3000, and 3017.41 at 30+0.6. **The claim is met by DEC-258 (1) (R
+3034.87 >= 3000 at 10+0.2); not certain by DEC-385 (R - h 2997.55 at 10+0.2, 3017.41 at 30+0.6).** S375 extends the
+anchor set to decide it. The conditions that differ from the list's (the claim's reading section above) hold for this
+control too, at 30+0.6.
+
+**The record's files of the second control**, uncommitted, rows in `adocs/data/README.md`:
+`S152_second_reading.txt` (the command, `.tuning/coord/S152/read_second.txt` byte for byte, `rc=0`);
+`S152_second_report.txt` (above); `S152_second_anchors.tsv`, `_forfeits.txt` and `_preflight.txt` (the run's files,
+byte for byte; the anchors file equals the claim's); `S152_second_LOAD.txt` (the census read with `--detail`, its
+command at the head). The pins are `S152_pins.txt`, which both runs read.
+
+**`rating.sh` and the trimmer, landed with this record.** `.tuning/coord/S152/record/trim_illegal_pv.diff`, sha256
+`809870b3...` as exported, applied to the main tree with `git apply` on 2026-12-03. `tests/test_trim_console.py` run
+directly: the new test against HEAD's trimmer (copied to a scratch tree) failed its 3 new cases of 15, and passes 15
+of 15 in the main tree. `rating.sh`'s banner (its third `console` line) and its comment above the fastchess call now
+name the third block, the comment adding that the broken-instrument check reads `fastchess.log`; no argument line and
+nothing else changed. `tests/test_rating_script.sh`, run directly with the tree's `rating.sh` and
+`build_release.sh`, prints `ok` and exits 0.
+
+**The archive (DEC-235)**: `chesso_S152_claim_2026-12-03.tar.xz`, 57350420 bytes, sha256
+`1e6b69ebe85c41ed82fc018fbd2d335558dc7a3338aa89634bdaa71069f2badb`, with its bare-name `.sha256`, in the owner's
+archive folder (`.moltke.local.md`). It holds, from `.tuning/`, both gauntlets' directories whole, their wrapper
+consoles, censuses and load logs, the five probes' directories, consoles, censuses and load logs, and
+`.tuning/coord/S152/` as it stood at 07:33 on 2026-12-03 (the checks, the day's list page, the anchors' installs, the
+smokes, both reads, the record's drafts): 29 items, 754554248 bytes, 599 files and 5 symbolic links (the smokes' links
+to S267's run files, stored as links). Built under `.tuning/` with `tar | xz -6 -T0`; `xz -t` passed, `sha256sum -c`
+passed there, `tar -tJf` lists 718 members, and the second control's `report.txt` extracted to a scratch directory is
+byte for byte the original; then both files moved in with `mv` and `sha256sum -c` passed again from inside the folder.
+Nothing was deleted: every run directory stays where it is (S375 reads the claim's).
+
+### The review of the claim, 2026-12-03
+
+`adocs/audit/2026-12-03_claim.md`, a clean reviewer on the claim, the second control, the probes, the scripts, pins
+and data and this record, written after the second control was read. It re-derived the inputs and found them as
+recorded. Five findings, and where each went:
+
+- **`2026-12-03_claim-F01`** (medium), the record said "met" with no qualifier while the owner's bar is unmet at
+  10+0.2: closed by this record. The owner's bar is DEC-385 (the coordinator's, with this commit); every place the
+  claim is stated in the step file, `DEV_MANUAL.md`, `adocs/data/README.md` and the paragraph drafted for `specs.md`
+  says both halves.
+- **`2026-12-03_claim-F02`** (medium), the census never checks that it covers the run: step S376
+  (`adocs/plan_todo/S376_census_covers_the_run_or_refuses.md`). Neither run hit it; the review checked both by hand and
+  this record counted both censuses again (above).
+- **`2026-12-03_claim-F03`** (low), `rating.sh`'s comment states a two-sided resign property fastchess `daa3ea2` does
+  not implement, 9 of 12024 games touched: step S377 (`adocs/plan_todo/S377_resign_rule_stated_as_fastchess_implements_it.md`).
+  `rating.sh`'s adjudication comment is not changed here.
+- **`2026-12-03_claim-F04`** (low), the manual described a trimmer the tree did not have and a `specs.md` reading
+  that did not exist: closed by this record. The trimmer diff, its test and both remade reports land in one commit
+  with `DEV_MANUAL.md`'s sentences; the sentences naming `specs.md` are true once the coordinator places the
+  paragraph in the same commit.
+- **`2026-12-03_claim-F05`** (low), the conditions S088 named as caveats were dropped: closed by this record, carried
+  beside h in the claim's reading section above, in `DEV_MANUAL.md`'s "Last result" and in the drafted paragraph.
+
+Its verdicts on earlier findings: `2026-08-21_adversarial-F04` (no absolute-strength checkpoint) closes when this
+record commits, as `closes:` has held; the others it re-read hold.

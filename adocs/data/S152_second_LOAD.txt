@@ -1,0 +1,29 @@
+$ python3 -I adocs/data/S152_load_census.py read .tuning/s152_second.census --run-start 1796230578.159353799 --detail
+S152 load census: .tuning/s152_second.census, 781 blocks over 46862 s
+  largest foreign accrual over the census: ghostty[2835] 585.4 CPU-s (limit 3124, 240 an hour)
+  largest foreign accrual in ten minutes:  claude[12449] 44.2 CPU-s (limit 120)
+       585.4  ghostty[2835]
+       457.1  btop[3675437]
+       433.6  claude[12449]
+        33.8  bash[4036399]
+        11.8  synckeeper[2559]
+         1.3  cosmic-workspac[2742]
+         0.7  bash[3834442]
+         0.6  bash[3813100]
+         0.5  mandb[175509]
+         0.4  wireplumber[2560]
+         0.2  python3[4141648]
+         0.2  bash[4046704]
+         0.2  systemd-udevd[595]
+         0.1  rtkit-daemon[1584]
+         0.1  cosmic-toplevel[3116]
+         0.1  cosmic-applet-i[4002078]
+         0.1  cosmic-applet-a[4002035]
+         0.1  cosmic-panel-bu[4002253]
+         0.1  cosmic-panel-bu[4002225]
+         0.1  cosmic-applet-s[4002174]
+         0.1  cosmic-applet-p[4002155]
+         0.1  pipewire[2556]
+         0.1  cosmic-applet-s[3442]
+S152-LOAD: STANDS
+rc=0

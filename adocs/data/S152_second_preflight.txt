@@ -1,0 +1,34 @@
+S152 second, run, 2026-12-02 17:56:10 +0100
+pins        head=0178dd8 bench=4586026 cand_sha256=e2841017c47c8fd7b9f35bfc3c09751e0bfbea4dc7df275a7ae0fc52bb9af4ca manifest_sha256=ef4fb25e8ff0953302829baf5e4e9b43f73aa3e8e4334542855ee465abe33e08
+pins file   /home/max/ws/chesso/.tuning/coord/S152/pins.env, sha256 26630d20c2c7aadfe681da4d458ca5bfc012831202e6e97265dd62fc4d4d330d
+head        0178dd8 (2026-12-02 13:35:47 +0100)
+machine     kernel 7.2.15-76070215-generic, 12 cores, governor powersave (read, not set), load 2.65
+fastchess   fastchess alpha 1.8.1 20260720-daa3ea2; ordo 1.2.6
+candidate   /home/max/ws/chesso/build/src/chesso: id name Chesso 0178dd8 native, bench 4586026, sha256 e2841017c47c8fd7b9f35bfc3c09751e0bfbea4dc7df275a7ae0fc52bb9af4ca
+anchor      Blunder 7.1.0 (Blunder 7.1.0)  md5 294d3252a337c7b3814d169227de7082  answers its name
+anchor      Leorik 2.1 (Leorik 2.1)  md5 8300612936009ae7298aa1e59e6c3c7a  answers its name
+anchor      Blunder 8.5.5 (Blunder 8.5.5)  md5 e354234b0929cf9d8f2b42b149509065  answers its name
+anchor      Nawito-22.07 (Nawito 22.07)  md5 8592e7d5a0cdd28e923ba459d68bc0a2  answers its name
+anchor      Leorik 2.4 (Leorik 2.4)  md5 8e53f8903322383a831e1e0a8a8630bc  answers its name
+anchor      Puffin 5.0 (Puffin 5.0)  md5 1456f251e1ca8d0df7769e525c6aff78  answers its name
+anchor      Weiss 1.1 (Weiss 1.1)  md5 a7868b74724741e357ae6c3ea23f3ecf  answers its name
+anchor      FabChess v1.16 BMI2 (FabChess 1.16)  md5 10bc9c9528bdfab60c68788df1902e51  answers its name
+anchor      Stash v30.0 (Stash 30.0)  md5 36cc28332b5bad10c05589d474c165cb  answers its name
+manifest    references.tsv, 9 anchors, sha256 ef4fb25e8ff0953302829baf5e4e9b43f73aa3e8e4334542855ee465abe33e08: 6012 games
+claim       /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616
+list        the claim's own page, /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616/ccrl_list.html
+list        2456305 bytes, md5 0045f6aa8f9a5e0569efde1aa3a1eacf, Computed on November 28, 2026
+            Blunder 7.1.0	2388	+17	−17	2026-12-02
+            Leorik 2.1	2567	+18	−18	2026-12-02
+            Blunder 8.5.5	2662	+11	−11	2026-12-02
+            Nawito 22.07	2743	+11	−11	2026-12-02
+            Leorik 2.4	2829	+11	−11	2026-12-02
+            Puffin 5.0	2978	+11	−11	2026-12-02
+            Weiss 1.1	2987	+18	−18	2026-12-02
+            FabChess 1.16	3053	+9	−9	2026-12-02
+            Stash 30.0	3153	+16	−16	2026-12-02
+expect      6012 games at 30+0.6, k 3.000: 12.3 to 13.9 h; ceiling 99968 s
+cwd         /home/max/ws/chesso/.tuning/s152_second_20261202_175610 (fastchess's config.json lands here)
+command     env OUT=/home/max/ws/chesso/.tuning/s152_second_20261202_175610 TC=30+0.6 /home/max/ws/chesso/rating.sh
+load        2.52 9.31 11.85 at launch, after 0 s
+launched    1796230578.159353799 2026-12-02 17:56:18 +0100

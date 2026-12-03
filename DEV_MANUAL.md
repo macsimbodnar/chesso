@@ -4813,10 +4813,13 @@ The reference never changes, which is what makes the column a series.
 **What it is not.** Not a rating and not `rating.sh`: it is self-play against an
 older self, on the self-play scale every verdict here is taken on, where
 `rating.sh` plays external engines with published figures and answers an
-absolute number. Not the gauntlet either — DEC-108 stands, the engine is
-re-rated once near the goal and 2559 ±25 soft is still its rating until then.
-Not a verdict, and not an attribution: a fixed match gives a sum, and per-patch
-attribution is what it cannot give, so nothing in the engine changes on any
+absolute number. Not the gauntlet either — DEC-108 re-rates the engine near
+the goal and not at a block boundary, and its rating is the newest dated
+reading in `adocs/specs.md`: since 2026-12-02 S152's claim, over nine anchors,
+met by DEC-258 (1) (R 3034.87 >= 3000 at 10+0.2); not certain by DEC-385
+(R - h 2997.55 at 10+0.2, 3017.41 at 30+0.6). Not a verdict, and not an
+attribution: a fixed match gives a sum, and per-patch attribution is what it
+cannot give, so nothing in the engine changes on any
 outcome of it. At 1000 pairs a point carries about ±11.6 logistic Elo, so two
 points differ by ±16 or more before they differ at all. S199, R14, DEC-139.
 
@@ -5428,14 +5431,24 @@ line, which is the terminal marker a watcher exits on. DEC-061.
 `games.pgn`, `fastchess.log`, `console.txt` (fastchess's output, unfiltered),
 `report.txt` (the same through `tools/trim_console.py`, which drops the
 four-line block fastchess prints when an engine's PV runs past a threefold
-repetition or the fifty-move rule and counts them per rule and engine where
-the output ends), `forfeits.txt`, `anchors.tsv` and the `ordo` outputs.
+repetition or the fifty-move rule, and the block of the same shape it prints
+when a move in an engine's PV is illegal, `Warning; Illegal PV move`, and
+counts them per rule or warning and engine where the output ends),
+`forfeits.txt`, `anchors.tsv` and the `ordo` outputs.
 `adocs/data/` takes the reading and `report.txt`; the run directory goes to
 the owner's archive, a Synckeeper folder named in `.moltke.local.md` on this
 machine -- on another, ask the owner -- as a `tar.xz` with a `.sha256`
 sidecar. `tools/gate.sh` refuses a commit adding a file over 20 MB. S240's
 two reports were 59 MB each before this, 98.9 % that block, 55065 of them;
 trimmed they are 0.6 MB, and history was rewritten to carry the trimmed ones.
+S152's claim, trimmed of the first two kinds only, was 17 MB, 14787
+`Illegal PV move` blocks from Nawito 22.07 in 6012 games; with them dropped
+too it is 1.5 MB, and its second control's 16.5 MB, 14925 such blocks, is
+1.5 MB. Both record copies were remade from each run's `console.txt` by the
+trimmer with the third kind, between the run's banner and `rating.sh`'s own
+sections, and the runs' own reports went to the archive (S152, DEC-386).
+`rating.sh`'s broken-instrument check reads `fastchess.log`, not the report,
+and its pattern does not match that warning.
 
 **The interval is set by game count and the anchor spread is not.** 1336 games
 gave ±34; 2672 gave ±25. Run twice and concatenate the PGNs when one run is not
@@ -5443,15 +5456,39 @@ tight enough — `ordo` takes the combined file, and both runs must use the same
 binaries and the same time control. No number of games narrows a disagreement
 between the references themselves; that is what the anchor sweep reports.
 
-**Last result: chesso ≈ 2559 CCRL Blitz, ±25, soft** (2026-08-18, 3340 games at
-`10+0.2`, **`Hash=64`**, five engines, three families). S105 raised this
-script's hash to 128 to match the list's own 128-to-256 (DEC-089), so the next
-run is not comparable in absolute size with the 2559 — the instrument moved,
+**Last result: S152's claim, met by DEC-258 (1) (R 3034.87 >= 3000 at
+10+0.2); not certain by DEC-385 (R - h 2997.55 at 10+0.2, 3017.41 at
+30+0.6).** Nine anchors from seven families, 6012 games of `0178dd8` at each
+control, `Hash=128`, the list computed 2026-11-28: at 10+0.2 (2026-12-02) R
+3034.87, h ±37.32, 2997.55 to 3072.19, spread 140.9; at 30+0.6 (2026-12-03) R
+3043.94, h ±26.53, 3017.41 to 3070.48, spread 119.9. DEC-258 (1), the
+pre-registered rule, reads the point estimate at 10+0.2. DEC-385 is the
+owner's bar for certainty, R - h at or above 3000 at both controls, set after
+the claim had been read; S375 extends the anchor set to decide it.
+
+Beside h, and neither effect measured: the conditions differ from the list's.
+The list plays "Ponder off, General book up to 12 moves, up to 6 piece EGTB"
+at the equivalent of 2'+1" on an i7-4770K. The gauntlet plays
+`8moves_v3.pgn`, no tablebases for anybody, 10+0.2 (and 30+0.6), twelve games
+at once on six physical cores, every engine at its defaults but `Hash=128`.
+That leaves Stash v30.0 its 100 ms move overhead, half of 10+0.2's increment,
+and FabChess 1.16 its 25 ms, and Weiss 1.1 without the tables it has on the
+list. Each weakens an anchor here against its list rating; Stash's solve was
+higher at 30+0.6 (3011.2) than at 10+0.2 (3000.5) (`2026-12-03_claim-F05`).
+
+The records are `adocs/data/S152_gauntlet_reading.txt` and
+`S152_second_reading.txt`; `adocs/specs.md` keeps the reading with the second
+control beside it and the readings it follows: S267's 3043.1 over six anchors
+(2026-12-01), S240's 2766 over five (2026-09-27) and S088's 2559 ±25 soft
+(2026-08-18), none of them like for like with it. S088's was
+played at **`Hash=64`** against five engines from three families; S105 raised
+this script's hash to 128 to match the list's own 128-to-256 (DEC-089), so no
+later run is comparable in absolute size with the 2559 -- the instrument moved,
 the way it moved at DEC-049. Record and caveats in
 `adocs/data/rating_2026-08-18_S088_ccrl_blitz.md`; S087's four-engine 2570 is in
 `rating_2026-08-18_ccrl_blitz.md` and is not superseded as a record, only as the
-current figure. `src/` is byte-identical between the two, so the difference is
-the instrument and not the engine.
+current figure. `src/` is byte-identical between those two, so their difference
+is the instrument and not the engine.
 
 ### S152's claim: probing new anchors, and the two gauntlets
 

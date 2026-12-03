@@ -1,0 +1,11 @@
+$ python3 -I adocs/data/S152_load_census.py read .tuning/s152_gauntlet.census --run-start 1796214983.841682929 --detail
+S152 load census: .tuning/s152_gauntlet.census, 259 blocks over 15500 s
+  largest foreign accrual over the census: ghostty[2835] 181.5 CPU-s (limit 1033, 240 an hour)
+  largest foreign accrual in ten minutes:  ghostty[2835] 7.7 CPU-s (limit 120)
+       181.5  ghostty[2835]
+       147.4  btop[3675437]
+        66.9  claude[12449]
+         4.1  synckeeper[2559]
+         0.1  rtkit-daemon[1584]
+S152-LOAD: STANDS
+rc=0

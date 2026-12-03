@@ -18673,3 +18673,182 @@ Rejected:     Changing `identify()` and the Install loop to `TOOLCHAIN.md`'s saf
               other anchor has). A third reserve for any slot (the rule names two).
 Consequences: Nothing between 2850 and 2949 on the list is in the set. The claim's hours and ceiling are the
               step file's for nine anchors.
+
+## DEC-384  2026-12-02  The owner cuts the project into three phases: one without a network, closed and versioned; two adds the network; three re-evaluates what was carried
+Tags:         owner, phases, plan, network, version, close-out, s152, dec-014, dec-104, dec-179, dec-258, dec-366,
+              dec-378, dec-382
+Context:      S152's claim read R 3034.87 over nine anchors at 10+0.2 on 2026-12-02: met by DEC-258 (1), the
+              pre-registered rule, with an interval beside it that crosses the mark (DEC-385). DEC-366 (3) and DEC-382 (4) send the phase question to the owner when the claim
+              reads 3000 or more, and DEC-378 keeps every piece of network work closed until an answer names it.
+              The coordinator put the questions (the phase transition of DEC-014, un-parking the network of
+              DEC-179, the trainer and its dependency) to the owner at the reading.
+Decision:     By the owner, 2026-12-02, in these words (spelling as written): "We will start with the network once
+              the elo is certain"; "Phase one is without network. Once we are done with 3000K Elo i think phase one
+              is done, we will version the engine. Then we can stare with phase two that include thje netwrok, all
+              the unfinshed features or open points will becarried from pahse 1 to phase 3 and reevaluated once done
+              with phase two that which is adding network."; "I want the phase one to be closed in a resonable
+              manner. Which means we don't blindly stop developing once at elo 3000. But we will close all open
+              points, complete all not completed features. Complete anythiong that is workth to complete right
+              now, clean up the code, move all other points that does not make sense to close now to phase 3."
+              Read by the coordinator as:
+              (1) **Phase one is the engine without a network.** It ends when three things hold together: the Elo
+              is certain (DEC-385); the open points are closed, the unfinished features completed, what is worth
+              completing now completed, the code cleaned up, and every other point moved to phase three by name;
+              and the engine is versioned.
+              (2) **Phase two adds the network.** Nothing of a network starts before (1) holds. DEC-378 stands
+              with its condition replaced: not the claim being met, the close of phase one. The claim being met
+              did not un-park the network.
+              (3) **Phase three takes what phase one carried over and re-evaluates each point on the network
+              engine.**
+              (4) **What this amends.** DEC-014's two phases (the literature first, experiment second) keep their
+              order of ideas; the plan's phases are now these three, and `CLAUDE.md`'s section on the phases is
+              rewritten to them in this commit. Where the experiment phase of DEC-014 sits among the three is the
+              owner's and is asked; until answered nothing of it is scheduled.
+              (5) **Not answered and still the owner's:** the trainer and its dependency (DEPS), phase two's first
+              question.
+Why:          The owner's ruling. The owner's stated reason for the close-out: "we don't blindly stop developing
+              once at elo 3000".
+Rejected:     Opening the network on the claim's point estimate (DEC-258 (1) met; put by the coordinator as one
+              of the answers, not taken). Stopping phase one's work at the mark and carrying everything open into
+              the network phase (the owner: closed "in a reasonable manner").
+Consequences: `plan.md` is restructured around the close-out (the triage of the 77 open items, a step); the release
+              is cut as a version with its own record. Six questions on the close-out's scope are with the owner
+              (strength work in the release, what follows a reading that is not certain, the endings still drawn,
+              the clean-up's scope, the version's number and tag, the experiment phase and parallel search); none
+              blocks the work in front of them.
+
+## DEC-385  2026-12-02  The Elo is certain when the whole 95 % interval is at or above 3000 at both controls, over the nine anchors and newly installed ones; set after the claim was read
+Tags:         owner, rating, claim, certainty, anchors, interval, extension, s152, s375, s370, s371, dec-258,
+              dec-369, dec-382, dec-383, dec-384, dec-143, dec-108
+Context:      The claim's rule is DEC-258 (1): the anchor-mean point estimate against 3000 at 10+0.2. It read R
+              3034.87 and is met. Printed beside it and deciding nothing under that rule: h 37.32 (the t half-width
+              of the anchor mean, DEC-369 (1)), so the interval at 10+0.2 is 2997.55 to 3072.19; the nine solves
+              have sd 48.55 where the preparation assumed 28. The second control at 30+0.6 read R 3043.94, h 26.53,
+              interval 3017.41 to 3070.48, on 2026-12-03. The owner, after the claim's reading and before the
+              second control's: "we need to donwload new engines in order to evaluate better the elo" and "We will
+              start with the network once the elo is certain". Asked what certain means, with three answers put
+              (the point estimate as pre-registered; the interval at 10+0.2; the interval at both controls), the
+              owner answered: "Interval above 3000 at both time controls".
+Decision:     (1) **By the owner: the Elo is certain when the interval is above 3000 at both time controls, and new
+              engines are downloaded to evaluate it better.** Those are the owner's words above and nothing more
+              is. Everything from here to (7) is the coordinator's, on the owner's delegation, shown to the
+              owner: the bar is read as R - h at or above 3000 at 10+0.2 and at 30+0.6, h as DEC-369 (1), over the
+              claim's nine anchors and the new ones admitted.
+              (2) **This bar is not the claim's rule and does not rewrite the claim's record.** S152 is recorded as
+              read: met by DEC-258 (1). The bar was set after the claim's number and its interval had been seen,
+              when the interval's lower end stood 2.45 under the mark; it is stricter than the pre-registered rule
+              and can only delay the phase transition, never bring it forward. It is written here so that no later
+              reader takes it for a pre-registered one. For the same reason the pooled interval of (3) and (4)
+              covers less than its nominal 95 %: the anchor set is extended because the first interval missed (the
+              claim's review, `adocs/audit/2026-12-03_claim.md`, its closing note). No correction is applied; the
+              reading prints this beside its figure.
+              (3) **The extension is S375 and it is taken once.** Candidates come from the list page the claim was
+              rated on (computed 2026-11-28), by a rule fixed before any candidate was ranked or tried: rating
+              between 2850 and 3150, a stated licence, not in the manifest and not refused before, ordered by
+              distance from 3000; twelve are fetched. Each is admitted by DEC-382 (6)'s probe, unchanged, which
+              does not contain this engine. Fewer than three admitted: no run. A candidate's own void is a
+              rejection and is not replayed (DEC-383 (3)). No further anchor is added after the pooled reading
+              whatever it shows; a new reading needs an engine that differs by a change landed on an H1 (DEC-382
+              (7)).
+              (4) **The new pairings are pooled with the claim's games, which are not replayed.** The engine is
+              rebuilt at the HEAD of the day and shown to be the claim's engine by four gates (no difference in
+              `src/`, `cmake/` or `CMakeLists.txt` since `0178dd8`; the same build configuration; bench 4586026;
+              the binary differing from the preserved one in its sha and build id alone). One rating sweep over
+              old and new games on the same list page; the claim's own solves are printed beside and must come
+              back unchanged. **This is outside DEC-382 (7) and S152's stopping rule, and it is the one pooling
+              allowed.** Those say a re-measurement after a miss is read alone and never pooled, and a pass is not
+              re-measured to confirm it. The claim passed and is not re-measured: no game of it is replayed, and
+              the pooled reading answers the owner's bar, a question set after the claim. Pooling new pairings
+              into a reading already seen is what DEC-382 (7) exists to prevent, so it is allowed here once, on
+              the owner's ruling for more anchors, with the loss of coverage stated in (2); DEC-382 (7) binds
+              every reading after it.
+              (5) **10+0.2 first; 30+0.6 only if the pooled interval at 10+0.2 clears 3000.** Both are needed for
+              (1), so a miss at the first makes the second's hours worth nothing to the bar. The owner may overturn
+              this order.
+              (6) **The harness stays the claim's until S375's last game.** S370 (how an engine is asked its name,
+              over before fastchess starts) lands before the installs. S371 (a run ends its own engines on every
+              exit) changes the process tree the games run under: it lands after S375's last run, followed by a
+              1000-game A/A (DEC-143). Until then every launch is preceded by the orphan check of DEC-383 (4).
+              The load census S375's reading passes through is first made to refuse a census that does not cover
+              its run (S376, `2026-12-03_claim-F02`), before the first probe.
+              (7) **Two candidates ruled on by name before any probe:** Amoeba 3.1 stays in the twelve (Amoeba 3.4
+              voided its own probe on 2026-12-02; this is another version and the probe decides it); Altair 3.0.0
+              is accepted as built from source under its stated licence.
+Why:          The anchors disagree by more than their games allow (sd 48.55, spread 140.9), so the interval is set
+              by the number of anchors and only more anchors narrow it; the owner will not build the network's
+              phase on a mark the interval does not clear.
+Rejected:     Holding to the point estimate alone (the pre-registered rule; the owner asked for more). The
+              interval at 10+0.2 alone (the owner chose both controls). Replaying the nine with the new anchors
+              (the claim's games are valid and a replay would be a second draw of the same reading). Adding
+              anchors until the interval clears (taken once, by (3)).
+Consequences: If the pooled reading is not certain, what follows is the owner's and is asked (strength work first
+              and the release's own gauntlet as the next reading, with a stop; or the point estimate after all;
+              or the version cut now). The release gets its own full gauntlet at both controls either way (the
+              coordinator's assumption, flagged to the owner).
+
+## DEC-386  2026-12-03  S152's record: what the report drops and counts, what stays beside the reading, and the order of the work behind it
+Tags:         rating, claim, record, report, trimmer, harness, audit, review, s152, s126, s370, s371, s375,
+              s376, s377, dec-235, dec-143, dec-171, dec-258, dec-381, dec-382, dec-383, dec-385
+Context:      The claim's run wrote a `report.txt` of 17,112,295 bytes: 14787 blocks of fastchess's `Warning;
+              Illegal PV move`, every one against Nawito 22.07's lines (its probe log had held 3136, unrecorded).
+              `tools/trim_console.py` drops and counts two kinds of block (a PV past a threefold repetition or the
+              fifty-move rule) and not this one, and `tools/gate.sh` refuses a file over 20 MB. `rating.sh` pipes
+              fastchess's output through the main tree's trimmer for the whole run, and the trimmer is one of the
+              files a launch pins, so the tool was left alone while the second control played.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The trimmer drops and counts the `Illegal PV move` block per engine**, as it does the other
+              two; `console.txt` beside the report stays unfiltered and goes to the archive (DEC-235). A test, red
+              first. The change was prepared on 2026-12-02 in S152's worktree and applied to the main tree only
+              after the second control was read. The record's copies of both reports are rebuilt from each run's
+              own console by the new trimmer between the run's banner and its tail; the run's own `report.txt`
+              is archived as written, with both sha256 in the step file. No A/A is owed: the trimmer rewrites
+              text after the console is saved and touches no game. `AGENTS.md`'s DATA rule names two blocks; its
+              wording for a third is the owner's.
+              (2) **The warnings stay beside the reading.** They are an anchor's PV failing fastchess's check of
+              a line, not a move played; no game ended on one, and the abort rule's clause (1) is read as written:
+              it counts terminations outside the three ordinary kinds and broken-instrument lines, and both are 0
+              in both runs. The forfeit report reads 0 for the claim and 1 for the second control (Puffin 5.0
+              lost one game on time, 0.15 % of its games, under the void-anchor rule's rate).
+              (3) **`specs.md` takes the reading at one decimal**, with h, the interval, the spread and the second
+              control beside it, and the claim named as met by DEC-258 (1) and not as certain (DEC-385).
+              (4) **`rating.sh`'s banner and its comment** on what the report omits are corrected in the same
+              commit, and `DEV_MANUAL.md`'s sentences still quoting 2559 are replaced by the reading.
+              (5) **The order behind the record:** S370, then S375's installs, probes and runs (DEC-385), S371
+              after S375's last run. S126 restarts beside S375 on DEC-381 (4)'s filter branch (every game whose
+              result the conversion rule would change leaves every fit and reading), because regenerating the
+              corpus needs 12.5 GB and about 20 hours and the disk holds under 8 GB free; its rulings are recorded
+              before any fit. `tools/spsa_driver.py` leaves engines behind on the same path S371 closes in the
+              match scripts: S378, a filler (DEC-171), after S371.
+              (6) **Finished run directories leave the working disk only after the archive pass (S358)**, each one
+              archived and its checksum verified first, nothing an open step reads, the list shown to the owner
+              before anything goes (the owner, 2026-12-02: "be carfoul not deleting things that are usefull").
+              (7) **The claim was reviewed before it was recorded** (the owner's request of 2026-12-02;
+              `adocs/audit/2026-12-03_claim.md`, a clean reviewer told the commit, the report's path, the scope
+              and nothing else). Its verdict: the claim stands as DEC-258 (1) defines it, every input re-derived;
+              it is not established under DEC-385's bar at 10+0.2. Its five findings: **F01** (the draft record
+              said "the 3000 mark met" alone, and the owner's bar was in no decision), **F04** (the draft manual
+              described a trimmer and a `specs.md` reading the tree did not yet hold) and **F05** (the record had
+              dropped the conditions that differ from the list's: its book, its tablebases, its control, and the
+              anchors' default move overheads, Stash v30.0's 100 ms the largest) are faults of a draft that was
+              never committed and are closed by this record as committed: every statement of the claim says "met
+              by DEC-258 (1); not certain by DEC-385" with both lower ends, DEC-385 is recorded, the trimmer and
+              its test land in the same commit as the sentences that describe them, and the conditions stand
+              beside h in the step file, `specs.md` and `DEV_MANUAL.md`. Three findings in one step, against
+              the audit's one-to-one habit, because they are one record's wording and each has its own line in
+              the completion stamp. Measuring what the differing conditions are worth is not part of the claim;
+              it goes to the study of why the anchors disagree. **F02** (the census never checks that it covers
+              the run; neither run hit it, both censuses checked by hand) is S376, before S375's first probe.
+              **F03** (the scripts say a resign needs both engines to agree; fastchess checks magnitude, and 9 of
+              the 9334 decisive adjudications in the two runs' 12024 games fired without three moves of agreement,
+              each agreeing with both engines' final scores) is S377, after S375's last run. The review's verdicts on earlier findings
+              stand as it wrote them; `2026-08-21_adversarial-F04` (no absolute-strength checkpoint) closes with
+              this record.
+Why:          A report that is nine tenths one warning, and under the gate's limit by luck, is a poor record; a
+              warning counted per engine says more than
+              fourteen thousand copies of it.
+Rejected:     Committing the reports as written (17.1 and 16.5 MB, under the 20 MB limit by luck, nine tenths of
+              each the same warning). Dropping Nawito's games from the reading for the warnings (no rule written before the run
+              reads a PV warning as a fault of the game). Editing the trimmer while the second control played (the
+              running copy was already loaded, so the edit would have changed nothing of that run; it would have
+              left a pinned file differing from HEAD with a run in flight, for no gain).
+Consequences: The step file's record names both reports' sha256. The trimmer's third block is in `DEV_MANUAL.md`.

@@ -1,0 +1,10 @@
+  Blunder 7.1.0      668 games, 0 forfeits, 0.00 %
+  Blunder 8.5.5      668 games, 0 forfeits, 0.00 %
+  FabChess v1.16 BMI2   668 games, 0 forfeits, 0.00 %
+  Leorik 2.1         668 games, 0 forfeits, 0.00 %
+  Leorik 2.4         668 games, 0 forfeits, 0.00 %
+  Nawito-22.07       668 games, 0 forfeits, 0.00 %
+  Puffin 5.0         668 games, 0 forfeits, 0.00 %
+  Stash v30.0        668 games, 0 forfeits, 0.00 %
+  Weiss 1.1          668 games, 0 forfeits, 0.00 %
+  chesso-0178dd8    6012 games, 0 forfeits, 0.00 %

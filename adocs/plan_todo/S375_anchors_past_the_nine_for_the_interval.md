@@ -1,0 +1,479 @@
+id:         S375
+goal:       the anchor set grows past S152's nine by a rule written first, and one reading on S152's engine says whether the 95 % interval of the anchor mean lies above 3000 at 10+0.2 and at 30+0.6
+accepts:    (1) twelve candidates chosen by the selection rule below, written before the window was ranked,
+            and fetched, each with its URL, bytes, sha256 and licence as its own files state it (done
+            2026-12-02, below); (2) each installed by S152's Install loop and admitted or rejected by S152's
+            A0 to A5 unchanged, after S370 and S371 have landed; (3) the pre-registration below ruled by the
+            coordinator before the first game of a new pairing; (4) the reading of the owner's bar, **"Interval
+            above 3000 at both time controls"** (the owner, 2026-12-02): R the plain mean of the per-anchor
+            solves over the nine and the admitted new anchors, h = t(0.975, n-1) s / sqrt(n) (DEC-369 (1)),
+            **certain if and only if R - h >= 3000 at 10+0.2 and at 30+0.6**, read once and recorded either way,
+            "not certain on this engine" a valid outcome; (5) every run detached with a terminal marker, a
+            self-terminating watcher and S152's census; the record and the archive as S152's
+touches:    .tuning/coord/S375/ (the downloads, the preserved binary, the pins), adocs/data/ (S375_select.py, S375_reading.sh, S375_pooled.py, the window and the records), references.tsv and /home/max/ws/engines/ (the coordinator's installs and manifest commit), tests/CMakeLists.txt, DEV_MANUAL.md, adocs/data/README.md (through `.tuning/coord/S375/tracked_edits.diff`)
+excludes:   DEC-258 (1)'s claim, which S152 read and which this step does not re-read or move; S152's own record and
+            its stopping rule; anything of a network for this engine (DEC-378); the release's own gauntlet, which is
+            a later step; changing how a candidate is asked or admitted after its install or probe is seen
+            (DEC-382 (7)); chess judgement of any kind
+decisions:  DEC-016, DEC-143, DEC-155, DEC-235, DEC-258, DEC-265, DEC-369, DEC-370, DEC-382, DEC-383, DEC-385 (to be recorded before the first new game)
+closes:     <!-- none: the owner's rulings of 2026-12-02 on S152's reading -->
+blocks:
+paused_by:
+author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185); the coordinator holds the runs
+done:
+
+## Why
+
+S152's claim was read on 2026-12-02: R 3034.87 over nine anchors at 10+0.2, h 37.32, so the 95 % interval of the
+anchor mean is 2997.6 to 3072.2. The sd of the nine solves is 48.55, where S152's pre-registration assumed about 28
+(S267's six). The mark is met as DEC-258 (1) defines it, the point estimate; the interval's lower end is 2.4 under
+3000. The owner then ruled, on 2026-12-02, verbatim:
+
+- "we need to donwload new engines in order to evaluate better the elo."
+- "We will start with the network once the elo is certain", and, asked what certain means: **"Interval above 3000 at
+  both time controls"** -- 10+0.2 and 30+0.6.
+- Phase one (no network) is closed in a reasonable manner and the engine versioned; the release gets its own rating
+  later.
+
+The anchors' disagreement is what sets h: each solve's game noise is 11 to 30, root mean square near 17 (the nine
+ordo95 over 1.96), while the nine solves spread with sd 48.55. More games against the same nine do not shrink that;
+more anchors do, as t(0.975, n-1) / sqrt(n). This step extends the set and reads, on S152's engine, whether R - h >=
+3000 at both controls over the nine and the new anchors.
+
+## The selection rule (written 2026-12-02 at about 21:10 CET, before the window was ranked)
+
+Written into this file in one write before `S375_select.py` was run on the page and before any release page of
+this step was read. What was known when it was written: S152's whole record, including
+`adocs/data/S152_candidates.tsv`, which names the engines S152 checked in 2850 to 3150 and why each passed or was
+passed over; so the rule is fixed before the ranking, not in ignorance of the list. The coordinator's rulings of
+2026-12-02 for this step fix the window, the order, the count and the exclusions; the rest is S152's rule as
+written.
+
+**Source.** The CCRL Blitz list computed 2026-11-28, the page S152's claim saved,
+`.tuning/s152_gauntlet_20261202_133616/ccrl_list.html` (2456305 bytes, sha256 `3f10ed0a...7efacbba2`; S152's
+selection read S267's copy of the same list, sha256 `1711717d...`, whose rows are the same: only the CDN tokens
+differ, S152's install record). Read offline by `adocs/data/S375_select.py`, which parses each row with
+`S152_select.py`'s own `entries()`, so R1 and R2 are applied to the same cells S152's were. Nothing fetched.
+
+**R1, the entry**, as S152's: a 1CPU entry (no `<n>CPU` suffix), its name ending ` 64-bit`, and its name with
+` 64-bit` stripped unique on the list.
+
+**R2, a firm rating**, as S152's: the list's interval at +/-20 or tighter, both sides.
+
+**The window and the order** (the coordinator's ruling; it replaces S152's slots and R3): list rating **2850 to 3150**
+inclusive, one window; ranked by the distance of the list rating from 3000, nearer first; ties by the firmer
+interval (the larger of + and -, smaller first), then by the list name in byte order.
+
+**Out before R4 and R5** (the coordinator's ruling):
+
+- *By family*: every family already in the set -- Blunder, Leorik, Stash, Weiss, Nawito, Puffin, FabChess.
+- *By S152's own rejections, which stand and are not replayed*: Amoeba 3.4 and Supernova 2.4 (each voided its own
+  probe), Protector 1.9.0 and Invictus r382 (neither builds here), MinkoChess 1.3 (twelve search threads by default).
+  Supernova 2.4 lies outside the window; it is named for completeness.
+- *Back in*: **Asymptote 0.8 and Daydreamer 2.0.0-pre2 re-enter as candidates.** Each failed S152's install only
+  because the tool sends `quit` together with `uci`, which S370 fixes and which lands before any install of this
+  step. Daydreamer's one disconnect in 8 smoke games (S152's install record) is a fact its probe tests under A1; it
+  is not a rule of this selection.
+
+**R4, one entry per family**, as S152's: a family is an engine's name without its version; engines one author
+publishes under two names are one family where the release pages say so. Among the twelve, the first in the order
+takes its family.
+
+**R5, the practical conditions**, S152's 1 to 7 as written (licence published and permitting use; runs here --
+the author's Linux x86-64 binary at a level this CPU executes, AVX2 and BMI2 without AVX-512, against at most this
+machine's glibc 2.39, or a source release that builds with what is installed and fetches nothing while it builds;
+UCI; one search thread by default; `Hash` 128 accepted; no known habit that voids a run; fetchable without naming
+the project), checked in that order from the author's release page or repository, the licence from the release's
+own files. Two clarifications, neither a change: R5.2's "what is already installed" is read on this machine tonight
+by `command -v` (gcc 13.3, make, cmake, go, cargo and rustc are present), so a Rust source with no external crate
+builds offline and passes, and one with any crate does not; R5.4 is read on every option that sets search threads,
+whatever its name (`Threads`, `SMP`, `Cores`), S152's finding on MinkoChess. R5.4 and R5.5 are read from the
+documentation now and confirmed from the engine's own `uci` answer at the probe.
+
+**Carried, not re-fetched.** A row S152 checked on 2026-12-01 against R5 (`S152_candidates.tsv`) carries S152's
+finding, with its evidence, unless a ruling above says otherwise: the releases are the same, and two days do not
+change whether a 2016 binary exists. A row S152 passed as a candidate and the coordinator has not excluded (Sentinel
+2.0, the only one) is checked again here.
+
+**The count** (the coordinator's ruling): **twelve candidates are fetched**, in this order. A candidate that fails R4
+or R5 before its download is passed over for the next, the reason recorded. An archive fetched only to read its
+licence or its contents and found to fail R5 is recorded and is not one of the twelve. Stop at twelve or when the
+window is exhausted. The number is fixed now, before any probe; about half are expected to fail the install or the
+probe, and admission is S152's A0 to A5 unchanged.
+
+## The rule applied (2026-12-02, 21:10 to 21:25 CET; nothing compiled, no engine started)
+
+Written by the implementing agent (Opus 5.5, briefed by the coordinator) while S152's second control held every core.
+`adocs/data/S375_select.py` ran on the page at 21:10:08 (0.17 s of CPU) and wrote
+`adocs/data/S375_ccrl_window_2026-11-28.tsv`: 447 rows of the page inside 2850 to 3150, of which 65 fail R1 (57
+multi-CPU entries, 7 not 64-bit, Zahak 7.1 on two rows) and 48 fail R2; 334 are ranked, the same 334 S152's three
+upper slots held (102 + 126 + 106); 19 of them are out by the rulings, 315 candidates. R4 and R5 were then checked in
+that order from 21:11, from each engine's repository by `api.github.com` and `raw.githubusercontent.com` (release
+lists, licence files, build files, README option lists; no engine source read for how it plays), and from the
+authors' pages where there is no repository. Rank 24 filled the twelfth place.
+
+| rank | entry | list | +/- | games | verdict | rule and evidence |
+|---|---|---|---|---|---|---|
+| 1 | Gogobello 2.2 | 2999 | 8 | 4814 | passed | R5.2, carried: no Linux release, closed-source freeware (`S152_candidates.tsv`) |
+| 2 | Altair 3.0.0 | 2999 | 15 | 1147 | **1st** | github.com/Alex2262/AltairChessEngine, tag `v3.0.0`: release binaries for Windows and macOS only; built here from the tag (`makefile`, g++, fetches nothing); MIT, the repository's `LICENSE` on `master` -- **the tag itself holds no licence file** (below) |
+| 3 | Dirty Urusel | 2999 | 18 | 897 | passed | R5.2: the authors' page (sites.google.com/view/dirtychess) calls Dirty a Windows engine; its Google Drive zip, fetched to read (21:15), holds `Dirty.exe`, a book, a readme and a picture |
+| 4 | Bagatur 3.7d | 2999 | 19 | 696 | passed | R5.2: Java (github.com/bagaturchess/Bagatur, the release an 18.7 MB zip); no JVM here |
+| 5 | Nalwald 16 | 2998 | 14 | 1513 | passed | R5.1: no licence -- the tag `16` has no licence file and its README's "License" section reads "Copyright © Jost Triller" and nothing else (Linux binaries exist) |
+| 6 | Counter 3.7 | 3003 | 16 | 991 | **2nd** | github.com/ChizhovVadim/CounterGo, release "Counter 3.7", tag `v1.37.0`: the author's `counter-3.7-linux-amd64`; GPL-3.0 |
+| 7 | Godel 7.0 | 2996 | 8 | 5221 | passed | R5.7, carried: the author's page answers a Google sign-in |
+| 8 | Rengar 2.1.1 | 2996 | 12 | 2082 | passed | R5.1: github.com/teswayze/rengar has no licence file and its README states none (release `v2.1.1` is one Windows exe) |
+| 9 | Marvin 3.5.0 | 2996 | 16 | 1086 | **3rd** | github.com/bmdanielsson/marvin-chess, `v3.5.0`: the release zip's `linux/marvin_64bit_popcnt`; GPL-3.0 |
+| 10 | Topple 0.7.5 | 3004 | 16 | 1098 | **4th** | github.com/konsolas/ToppleChess, `v0.7.5`: release binaries Windows only; built here (CMake; Catch2 and the Syzygy code are in the tree, nothing fetched -- unlike 0.8.1, which S152 passed over for its FetchContent); MIT |
+| 11 | FabChess 1.15 | 2995 | 15 | 1288 | out | family in the set |
+| 12 | Drofa 3.1.0 | 2995 | 19 | 755 | **5th** | github.com/justNo4b/Drofa, `3.1.0`: the author's `Drofa_3.1.0_linux`; MIT (the tag's `LICENSE`; the README says the same; the repository reads GPL-3.0 today) |
+| 13 | Pingu 4.0.0 | 2994 | 13 | 1823 | **6th** | github.com/WillChing01/Pingu, `v4.0.0`: release is one Windows exe; built here (`Makefile`, g++ `-std=gnu++20 -mavx2 -static`, the network in `include/weights.h`); MIT |
+| 14 | Inanis 1.5.0 | 2994 | 17 | 998 | **7th** | github.com/Tearth/Inanis, `v1.5.0`: the author's `linux_64bit_x86-64_popcnt_bmi2` build; GPL-3.0 (`LICENSE.md` in the zip) |
+| 15 | Rodent IV 022 | 2992 | 13 | 1695 | passed | R5.2: no release of 0.22 -- github.com/nescitus/rodent-iv has no tag or release, and the author's download page (pkoziol.cal24.pl/rodent/download.htm) offers Rodent III and older only |
+| 16 | Amoeba 3.1 | 2992 | 14 | 1395 | **8th** | github.com/abulmo/amoeba, `v3.1`: the author's `amoeba-3.1-linux.tar.xz`; GPL-3.0. **The family of Amoeba 3.4**, whose probe S152 rejected on uppercase promotions (below) |
+| 17 | Calvin 4.0.2 | 3008 | 16 | 1111 | passed | R5.2: Java (github.com/kelseyde/calvin-chess-engine: a jar, a Windows exe and a 125 MB zip) |
+| 18 | Bread 1.6.0 | 3008 | 17 | 927 | **9th** | github.com/Nonlinear2/Bread-Engine, `v1.6.0`: release is one Windows exe; built here (CMake 3.20 or later, 3.28.3 installed; the network under `neural_networks/` embedded at build time; Fathom in the tree; nothing fetched); GPL-3.0 |
+| 19 | Halogen 8.1 | 3008 | 18 | 830 | **10th** | github.com/KierenP/Halogen, `v8.1`: release binaries Windows only; built here (`Halogen/src/Makefile`, g++ `-O3 -flto -march=native`; the network file is `#include`d); GPL-3.0 |
+| 20 | Lc0 0.24.0 w591226 | 3008 | 18 | 864 | passed | R5.2: `v0.24.0`'s release assets are Windows and Android builds only |
+| 21 | Mr Bob 1.0.0 | 2990 | 15 | 1184 | **11th** | github.com/bobsquared/Mr_Bob_Chess, `v1.0.0`: its binaries zip, fetched, holds two Windows exes; built here (`src/Makefile`, `make engine`, g++ static with popcnt); GPL-3.0 |
+| 22 | Francesca 0.34a | 2989 | 15 | 1290 | passed | R5.2, carried from S152's check of the same author's page for 0.32: Windows WinBoard builds only |
+| 23 | Vengeance 3.0.0 | 2988 | 10 | 3182 | passed | R5.2, carried: no release or tag |
+| 24 | Monolith 2 | 3012 | 14 | 1291 | **12th** | github.com/cimarronOST/Monolith, release "Monolith 2", tag `v2.01`: the author's `Monolith-x64-pext`; GPL-3.0 |
+
+**Not reached**: rank 25 on. By what was read while checking the ones above, the next would be Coco 1.5.1 (25, Linux
+binaries, GPL-3.0), Elixir 2.0 (27, a Linux binary, GPL-3.0) and Sentinel 2.0 (29); PeSTO 2.210 (26) is passed on
+R5.1, carried. None of them was fetched or checked in full.
+
+**Asymptote 0.8 and Daydreamer 2.0.0-pre2 are in the window and not reached**: ranks 123 (2941, 59 from 3000) and
+214 (2899, 101 from 3000). The ruling puts them back in the order and the order does not reach them; no reason
+against them was seen. Other versions of the twelve families later in the order (Marvin 3.6.0 at 70, Topple 0.8.1
+at 71, Amoeba 3.2 and 3.3 at 50 and 56, Counter 3.5 at 107) are R4's.
+
+**R4 among the twelve**: twelve families, none in the set, none sharing an author on the pages read.
+
+**R5.4 and R5.5 as read now**, to be confirmed from each engine's own `uci` answer at the install:
+
+- Stated: Inanis 1.5.0, `Threads` default 1 and `Hash` default 2 MB (README); Monolith 2, `Threads` default 1,
+  `Hash` default 128, and an `SMP` combo that picks the parallel algorithm, not a thread count (README); Drofa 3.1.0,
+  `Threads` 1 to 172 and `Hash` 16 to 65536, defaults not stated (README); Topple 0.7.5, `Hash`, `Threads`,
+  `SyzygyPath`, `SyzygyResolve`, `Ponder`, defaults not stated (README).
+- From option strings in the binaries (read with `strings`, nothing run): Marvin 3.5.0 prints its `Hash` and `Threads`
+  defaults at run time (the zip's `marvin.ini` sets `NUM_THREADS=1`, `HASH_SIZE=32`) and has **`OwnBook` default
+  true**; Amoeba 3.1 prints `Hash` and `Threads` at run time, as S152 found for 3.4.
+- Not documented: Altair 3.0.0 (its release notes add multi-threading), Counter 3.7 (Lazy SMP), Pingu 4.0.0, Bread
+  1.6.0, Halogen 8.1 (multi-threaded), Mr Bob 1.0.0.
+
+**R5.6, read now**: the twelve release notes state no crash, hang or time-loss defect for their own versions (Bread
+1.6.0's says it "should no longer crash during engames", a fix in that version). Marvin's `OwnBook` default true is
+not a need for a book; it is installed without its zip's `book.bin` and `marvin.ini`, as Nawito was without its
+`Nawito.ini`, and the install confirms no `book.bin` beside the binary or in the run's directory.
+
+**R5.2 for the six author binaries, read without running them**: Drofa and Marvin need glibc 2.14 at most, Amoeba
+2.17 (this machine has 2.39); Counter (Go), Inanis (static-pie) and Monolith (static) need none. `objdump -d`
+finds no AVX-512 register in Drofa, Marvin, Amoeba, Inanis or Counter; Monolith's 339 `zmm` instructions all lie in
+0x551c8b to 0x5b94d1, the top of its 0x400630 to 0x5c62db text, and are plain moves and broadcasts (`vmovups`,
+`vmovdqu64`, `vmovdqa64`, `vmovntdq`): the statically linked C library's string routines, which that library selects
+at run time only on a CPU that has AVX-512. The probe runs it all the same. The six builds use `-march=native` or a
+level below it (Pingu's `-mavx2`, Mr Bob's popcnt, Altair none).
+
+**Altair 3.0.0's licence.** R5.1 asks for a licence "published with the release". The tag `v3.0.0` holds none; the
+repository's `LICENSE` (MIT, "Copyright (c) 2023 Alex2262", the release's own year and author) was added after it
+and is fetched beside the source. Read here as the author's licence for the repository's releases, which is how S152
+read Amoeba's and Asymptote's ("the repository's `LICENSE`"); the coordinator may rule it out, and then the
+thirteenth in the order, Coco 1.5.1, takes the place.
+
+**Amoeba 3.1.** The ruling excludes Amoeba 3.4 by version, and the rule keeps 3.1: R4 is one entry per family among
+the twelve, and R5.6 asks for a defect "stated for that version in its own release notes or the list's notes",
+which 3.1's notes do not state. What is known beside the rule: 3.4, the same author's engine two years later, voided
+its probe with 13 promotions sent as `f2e1Q`, an uppercase piece letter (S152, ruling 7). If 3.1 writes promotions
+the same way, its probe voids under A1 in at most 21 minutes and nothing else is lost. It is kept as the rule reads;
+the coordinator may exclude it before the install, and then Coco 1.5.1 is the twelfth.
+
+## What was fetched (2026-12-02 21:15:13 to 21:17:53 CET, `curl -sS -L --fail -A 'Mozilla/5.0'`, nothing run)
+
+Under `/home/max/ws/chesso/.tuning/coord/S375/anchors/<name>/download/`, execute bits removed; every command, exit,
+size and sha256 in `.tuning/coord/S375/fetch_log.txt`. 21 files, 23742344 bytes: the twelve candidates' 20 files,
+22338283 bytes, and Dirty Urusel's zip, fetched to read. For each author binary the tagged source is fetched beside
+it for its licence file, as S152 did. `unpacked/` holds what was unpacked to be read (Inanis's and Marvin's zips,
+Amoeba's tar). Free space on `/home/max/ws`: 8.0 GB before, 7.9 GB after.
+
+| # | candidate | file | bytes | sha256 | licence, as its own files state it | kind |
+|---|---|---|---|---|---|---|
+| 1 | Altair 3.0.0 | `altair-v3.0.0-source.tar.gz` (github.com/Alex2262/AltairChessEngine/archive/refs/tags/v3.0.0.tar.gz) | 102615 | `0761d75b...6ffa3c` | none in the tag; `LICENSE-master` (raw `master/LICENSE`, 1065 bytes, `e7cae4cc...54b4c1`): MIT | build: `make` in the tree, binary `Altair` |
+| 2 | Counter 3.7 | `counter-3.7-linux-amd64` (releases/download/v1.37.0/) | 2615077 | `4e09e5c4...243327` | GPL-3.0, `LICENSE` in the tag | binary, Go, static; md5 `964704c074e52bcb51298dcfee564dfc` |
+| | | `counter-v1.37.0-source.tar.gz` | 54240 | `4819c6ba...86fb55c` | the same | source of the binary |
+| 3 | Marvin 3.5.0 | `marvin_3.5.0_binaries.zip` (releases/download/v3.5.0/) | 1670880 | `b2841f4f...a66210` | GPL-3.0, `LICENSE` in the tag (Fathom's MIT under `import/fathom/`) | binary `linux/marvin_64bit_popcnt`, md5 `ccca3bd706588954dd0484e3ee46b42b` |
+| | | `marvin-v3.5.0-source.tar.gz` | 1074343 | `094a57a1...cb79f0b` | the same | source |
+| 4 | Topple 0.7.5 | `topple-v0.7.5-source.tar.gz` | 158856 | `45b518f8...12b9c67` | MIT, `LICENSE` | build: CMake, target `Topple_0.7.5_skylake` |
+| 5 | Drofa 3.1.0 | `Drofa_3.1.0_linux` (releases/download/3.1.0/) | 174712 | `db4abc37...225441` | MIT, `LICENSE` in the tag | binary, md5 `dbf7a9b07d20ad6698f81178d7ad971e` |
+| | | `drofa-3.1.0-source.tar.gz` | 211360 | `5d4be1ee...6022f4c4` | the same | source |
+| 6 | Pingu 4.0.0 | `pingu-v4.0.0-source.tar.gz` | 695977 | `a53e4b74...26d371` | MIT, `LICENSE` | build: `make`, binary `Pingu` |
+| 7 | Inanis 1.5.0 | `inanis_1.5.0_linux_64bit_x86-64_popcnt_bmi2.zip` | 398333 | `80511f10...7660e545` | GPL-3.0, `LICENSE.md` in the zip | binary `inanis`, md5 `6c09f3a6907e0b8993d8ef03d932c5b6` |
+| | | `inanis-v1.5.0-source.tar.gz` | 219030 | `da23f8f3...c8c1da` | the same | source |
+| 8 | Amoeba 3.1 | `amoeba-3.1-linux.tar.xz` | 891740 | `0bbd3075...49b2d7` | GPL-3.0, `LICENSE` in the tag | binary `amoeba-3.1/amoeba`, md5 `94d633c84911a609587dcad8694ac786` |
+| | | `amoeba-v3.1-source.tar.gz` | 74827 | `57d9d40e...f309f9` | the same | source |
+| 9 | Bread 1.6.0 | `bread-v1.6.0-source.tar.gz` | 9738759 | `33e07b2f...270d70` | GPL-3.0, `LICENSE` (Fathom's under `src/extern/Fathom/`) | build: CMake, target `bread_engine`, binary `bread_engine_1.6.0` |
+| 10 | Halogen 8.1 | `halogen-v8.1-source.tar.gz` | 281764 | `ac9b8257...4cd3fa` | GPL-3.0, `LICENSE` | build: `make` in `Halogen/src`, binary `Halogen` |
+| 11 | Mr Bob 1.0.0 | `Mr_Bob_1.0.0_binaries.zip` | 1352249 | `5bd29385...210addd2` | -- (Windows exes only) | read, not installed |
+| | | `mrbob-v1.0.0-source.tar.gz` | 123831 | `d8299ca0...4c71a2` | GPL-3.0, `LICENSE` | build: `make engine` in `src`, binary `bob` |
+| 12 | Monolith 2 | `Monolith-x64-pext` (releases/download/v2.01/) | 2395336 | `cb70939f...c81f4575` | GPL-3.0, `LICENSE` in the tag | binary, static; md5 `192e0049d7a83a9a0e9d3fdf8c36cb61` |
+| | | `monolith-v2.01-source.tar.gz` | 103289 | `594cfeb5...d88ae8` | the same | source |
+| -- | Dirty Urusel, fetched to read | `Dirty_Urusel.zip` (drive.usercontent.google.com, id `1OEuRSRl...`) | 1404061 | `bf6cbd98...97cb7d5` | "Freeware" on the page | Windows only: passed on R5.2 |
+
+Toolchains the builds need, read without compiling (`command -v`, `dpkg-query -W`): gcc and g++ 13.3.0, make, cmake
+3.28.3, libc6-dev 2.39 and libstdc++-13-dev (for the static links of Pingu and Mr Bob). No submodule in any tag, no
+fetch in any build file read. Nothing to install.
+
+**Beside the downloads, kept for the pre-registration**: `.tuning/coord/S375/engine/chesso-0178dd8-native`, a `cp -p`
+of `build/src/chesso` at 21:20, sha256 `e2841017...9af4ca`, S152's `cand_sha256` pin byte for byte. The claim's own
+snapshot was removed by `rating.sh`'s exit trap, and the first rebuild after any commit overwrites `build/src/chesso`
+with another stamp; this copy is what "the same engine" is compared against below.
+
+## Ruled by the coordinator, 2026-12-02, on the draft's choices
+
+The draft's pre-registration (handed back at about 21:28) put six choices; the coordinator ruled them the same
+evening, before any install, probe or game:
+
+1. **Amoeba 3.1 stays**: the rule as written keeps it, and the cost of being wrong is one probe.
+2. **Altair 3.0.0 is accepted** on the repository's MIT licence by the same author.
+3. **Option 1**: rebuild at the HEAD of the day, a new `adocs/data/S375_reading.sh` in S152's form, "the same
+   engine" proven by the four gates, failing closed; the candidate renamed in the new PGN only after the gates
+   pass; one ordo sweep over the combined PGN on the claim's 2026-11-28 page. **S152's own recorded solves for
+   the nine are printed beside the combined sweep's, with each difference; they qualify the reading and decide
+   nothing.** Keeping the preserved binary under `.tuning/coord/S375/engine/` was right.
+4. **Fewer than three admitted**: no run, recorded as "not certain on this engine".
+5. **A void second control of S152** is ruled when it happens.
+6. **S370 and S371 land before the installs**; no A/A if each one's fastchess command-line diff is clean.
+7. **The stopping rule** is a decision, DEC-385, the owner's ruling quoted, recorded before the first new game.
+   The draft's words stand: taken once, never extended, never the better of two. It says plainly that the
+   extension was decided after the interval was seen to miss 3000 by 2.4, and that the bar it is read against is
+   stricter than the one the claim passed.
+8. **The far anchors stay in**: the bar is read over the nine and every admitted new anchor, as the owner was
+   asked. The mean over the anchors within 200 of the mark is printed beside and decides nothing.
+
+## Pre-registration, ruled by the coordinator 2026-12-02 (nothing played)
+
+Replaces the draft of the same evening; where it differs from the draft it says so. `adocs/data/S375_reading.sh`
+and `adocs/data/S375_pooled.py` carry it (next section).
+
+**(a) The reading.** At each control, R is the plain mean of the per-anchor solves over S152's nine and every
+admitted new anchor, n of them; h = t(0.975, n-1) s / sqrt(n) over the n solves (DEC-369 (1)). **Certain at a
+control if and only if R - h >= 3000**; **certain, the owner's bar, if and only if it is so at 10+0.2 and at
+30+0.6.** The reader's last line at each control is `S375-CERTAIN-AT <tc>: yes|no  R <R> - h <h> = <R - h>
+against 3000, n <n>`, and the verdict line is `S375-VERDICT: certain` or `S375-VERDICT: not certain on this
+engine`. Printed beside and deciding nothing: the per-anchor line, the spread, the sd, the fitted line's value at
+3000, the mean over the anchors within 200 of the mark (ruling 8), the random-effects interval, and S152's
+recorded solve beside each of its anchors' pooled solve with the difference (ruling 3). **Resolution, stated
+before it is read**: at the nine's sd of 48.55, h is 34.7 at n = 10, 30.9 at 12, 26.9 at 15, 24.1 at 18 and 22.1 at
+21; at S267's sd of 28, 20.0, 17.8, 15.5, 13.9 and 12.8. The new anchors sit within 150 of 3000, and the nine's
+near-mark mean was 3051.24 against R 3034.87: a set weighted toward the mark can move R if the solves depend on
+the anchor's list rating (S152's fitted slope 0.0756). Reported, not corrected.
+
+**(b) The order, in the script, not in the operator.** (1) `S375_reading.sh ext 10+0.2`; (2) its `read`, the pooled
+reading at 10+0.2; (3) only if that reading ended `S375-CERTAIN-AT 10+0.2: yes`, `S375_reading.sh ext 30+0.6
+<the 10+0.2 extension OUT> <S152's second-control OUT>`, which refuses otherwise before anything else
+(`S375_pooled.py ready30`: `S375_VALID.txt`, a standing census, a 10+0.2 report and the pass line); (4) its
+`read`. A 10+0.2 no writes `S375-VERDICT: not certain on this engine (10+0.2 no; 30+0.6 not played)` at once;
+the reading is then taken again on the release by its own gauntlet. A yes and then a no is "not certain on this
+engine" too. 30+0.6 pools with S152's second control as S152's own `read second` left it (its rated directory or
+its void-anchor solve's); a void second control is ruled when it happens (ruling 5).
+
+**(c) Pooling: the same engine, the same harness, the same list.** *The same engine*, the four gates of the draft,
+now in the stage and written to `<OUT>/S375_gates.txt`, all required, each refusing the launch: (1) `git diff
+--quiet 0178dd8 HEAD -- src cmake CMakeLists.txt` and nothing untracked there; (2) `build/CMakeCache.txt` holds
+`CMAKE_BUILD_TYPE` Release, `CHESSO_PGO` off, `CHESSO_TUNE` OFF, `CHESSO_ARCH` native, `/usr/bin/c++`, which
+resolves to g++ 13.3.0-6ubuntu2~24.04.1, the binary is newer than every source and answers `id name Chesso
+<HEAD> native`; (3) bench 4586026; (4) `S375_pooled.py gates` against `.tuning/coord/S375/engine/chesso-0178dd8-native`
+(sha256 checked, `e2841017...`): the same length, and every differing byte inside an occurrence of `0178dd8`
+(where the new binary must hold the new sha) or inside the NT_GNU_BUILD_ID descriptor read from the ELF section
+headers. The file's last line `S375-GATES-OK chesso-<sha> <sha256>` is the only licence the read accepts for the
+rename, and only for that candidate and the run's pinned binary. *The same harness*: the stage refuses a
+`rating.sh` whose fastchess call's argument lines, or whose `book=`, `tc=`, `hash_mb=`, `adjudication=` or ordo
+sweep line, differ in text from `0178dd8`'s, and pins the kernel, fastchess `daa3ea2`, twelve cores and the book's
+sha256 as S152 did. *The same list*: every anchor on the claim's own page (computed 2026-11-28, sha256
+`3f10ed0a...`), copied into the run's OUT before `rating.sh` starts, so neither `rating.sh` nor the sweep fetches.
+**Changed from the draft**: the day's list is not fetched and not read beside; the claim's page is the only list.
+*Independence*: as the draft -- `-W` and `-D` fit the white advantage and the draw rate over every game of the
+PGN, so a solve depends on the other pairings through those two numbers. **The draft's separate measurement is
+replaced**: S152's recorded solves were fitted over the claim's 6012 games alone, so their difference from the
+pooled sweep's (ruling 3's line) is exactly how far the added pairings move them through `-W` and `-D`.
+
+**(d) How it is played and read (ruling 3).** `rating.sh` is not changed. The stage writes the claim's manifest
+(`git show 0178dd8:references.tsv`, nine rows) and the extension's (the rows HEAD's `references.tsv` adds; each of
+the nine must still be there unchanged; three or more, ruling 4) into the OUT, asks each new anchor its name with
+`quit` only after a pause, copies the claim's page in, and runs `MANIFEST=<OUT>/manifest_ext.tsv TC=<tc>
+rating.sh` on `build/src/chesso`. `read` takes the census first (`S152_load_census.py`), then the marker
+(`RATING-RUN-DONE rated OK`, or `INVALID` with one or two extension anchors over the forfeit rate and nothing else,
+which are dropped), then `S375_pooled.py combine` (refusing, before any ordo, a census that does not stand on
+either side, a pairing of either run that does not hold 2 x rounds games, a PGN name that is neither that run's
+candidate nor a row of its manifest, a run whose opponents line is not its manifest, two manifests sharing a row,
+two runs at another control, rounds, Hash, concurrency or book, and the rename without the gates) and
+`S375_pooled.py read`, whose output is `<OUT>/S375_POOLED.txt`.
+
+**(e) The price**, from the claim's measured 1393.7 games an hour at 10+0.2 and, at 30+0.6, that rate over k = 3
+(S152's range 1470 to 1299 games an hour in brackets); the second control's own rate replaces the 30+0.6 figures
+once it is read:
+
+| admitted m | games | 10+0.2 | 30+0.6 |
+|---|---|---|---|
+| 3 | 2004 | 1.44 h | 4.31 h (4.09 to 4.63) |
+| 6 | 4008 | 2.88 h | 8.63 h (8.18 to 9.26) |
+| 9 | 6012 | 4.31 h | 12.94 h (12.27 to 13.88) |
+| 12 | 8016 | 5.75 h | 17.25 h (16.36 to 18.51) |
+
+The read adds n ordo solves over about 6012 + 668 m games, about ten seconds each (S152's smoke), a few minutes.
+The 10+0.2 run is in the day at m up to 8 (under four hours, DEC-155) and at night above; 30+0.6 is a night at m up
+to about 9, and at 10 or more needs the owner's word that the machine stays on.
+
+**(f) Abort, void, census and orphans: S152's rules by reference**, each run its own: "The abort rule, every run"
+((1) to (7)); "Abort clause (4) as a census" and "The census thresholds" (120 CPU-s in any ten minutes, 240 an
+hour), read before anything of the run is opened; "The rule for an anchor that voids a run" over the extension
+run alone (at most two extension anchors over the rate, nothing else breached: dropped from the pooled reading;
+three or more, or any other breach: void, restart from zero); "The cases the rules above did not cover"; "the
+count of every pairing" (now in `combine`, for both runs). **Added**: the stage itself refuses a launch while any
+engine under `/home/max/ws/engines/`, chesso snapshot or fastchess is alive (S152's pre-launch check made a
+refusal; a belt once S371 has landed). No commit lands between a run's launch and its read; the pins are written
+after the last commit.
+
+**(g) Once.** This reading is taken once at each control on the engine of `0178dd8`: not repeated, not extended by
+further anchors after it is read, never the better of two. "Not certain on this engine" is a valid, recorded
+outcome, and the release is rated by its own gauntlet, pre-registered then. S152's stopping rule said a
+re-measurement is "never pooled with this run's games" and "a pass is not re-measured to confirm it"; this step
+pools S152's nine with new pairings on the same engine, **decided after S152's interval was seen to miss 3000 by
+2.4**, and reads them against **a bar stricter than the one the claim passed** (the interval at two controls, not
+the point estimate at one). DEC-385, recorded before the first new game, is what allows it (ruling 7).
+
+## The scripts, written 2026-12-02 21:31 to 21:50 CET (no engine, no fastchess, no ordo run)
+
+- **`adocs/data/S375_pooled.py`**: the modes `gates`, `ready30`, `combine`, `read`, `verdict` and `smoke-split`
+  (a smoke, never a reading: one real run split into a claim side and an extension side, which `combine` and
+  `read` must give back with every difference from S152's recorded solve 0.0). It imports S152's reader and,
+  through it, S267's, unedited; S267's t table stops at 12 degrees of freedom, and the quantiles to 30 are added to
+  the imported module in memory, the tabled ones untouched. `--self-test`: 29 cases, synthetic runs in a
+  temporary directory, ordo replaced by a star solve computed in Python, gate 4 on synthetic ELF files; **0
+  failures, 0.10 CPU-s** (`/usr/bin/time`). **Each refusal the coordinator named was seen failing first**: the
+  self-test run on four copies, each with one check removed (a scratch driver outside the tree) -- the rename
+  without the gates: 4 cases FAIL; no count of each pairing: 2 FAIL (claim side and extension side); no check of
+  the names: 1 FAIL; 30+0.6 without the 10+0.2 pass line: 2 FAIL -- and all 29 pass on the file as written; 0.51
+  CPU-s for the four.
+- **`adocs/data/S375_reading.sh`**: `check ext`, `ext`, `banner ext`, `read ext`, in `S152_reading.sh`'s form
+  (pins, refusals with the watcher's marker, the census-first `read`). `bash -n` only.
+- **The tracked edits** are one diff, `.tuning/coord/S375/tracked_edits.diff`, against the files as they stood at
+  21:44 (sha256 in the hand-back): `tests/CMakeLists.txt` registers `test_s375_pooled` (fast label); `DEV_MANUAL.md` gains "S375: anchors past
+  the nine, and the interval at both controls" before "Watching a rating run"; `adocs/data/README.md` gains rows for
+  `S375_select.py`, `S375_ccrl_window_2026-11-28.tsv`, `S375_reading.sh` and `S375_pooled.py`. `git apply --check`
+  passed on it; nothing was applied. The coordinator applies it after S152's record commit.
+
+**What of `S152_reading.sh` carries past `0178dd8`.** The `probe` stage does, as it is: it reads no pins, compares
+the harness and the engine's sources with HEAD (not with `0178dd8`), pins the bridges' rows of `references.tsv`
+(which the manifest commit leaves alone), and needs only S370's ask in `ask_id` and the `options.txt` capture. Two
+things to know: it fetches the day's list for A5, which may be computed after November 28 (A5 is an admission gate,
+so that is S152's rule as written); and its OUT and checks are named `s152_probe_*` and `.tuning/coord/S152/`. The
+`gauntlet` and `second` stages do not carry: they pin `head` to `0178dd8` and `cand_sha256` to the claim's bytes,
+refuse `MANIFEST` in the environment and a `references.tsv` of more than ten rows, and require the six incumbents;
+S375's runs use `S375_reading.sh`.
+
+**For the coordinator, from writing the stage**: its harness gate compares the text of the argument lines of
+`rating.sh`'s fastchess call with `0178dd8`'s, not only the command line as issued. S371 may wrap the line that
+starts the call (the gate skips that line), but if it touches any argument line, even to an equivalent, S375's
+stage refuses until the gate is restated.
+
+## Tomorrow, in the order the machine takes it
+
+1. **S152's second control** ends, is read by `S152_reading.sh read second`, and its record is committed (the
+   coordinator); then `tracked_edits.diff` is applied and committed (`S375_reading.sh` refuses a tracked
+   change, as `rating.sh` does).
+2. **S370 and S371 land**, each by its own step, before any install (ruling 6): no A/A if each one's fastchess
+   command-line diff is clean.
+3. **The installs** (compile; `NO_COMPILE` gone), about 30 to 45 minutes for six author binaries and six builds:
+
+```bash
+E=/home/max/ws/engines; A=/home/max/ws/chesso/.tuning/coord/S375/anchors
+test -e /home/max/ws/chesso/.tuning/coord/NO_COMPILE && echo STOP
+# the authors' binaries
+install -m 755 $A/counter-3.7/download/counter-3.7-linux-amd64 $E/counter-3.7.bin
+install -m 755 $A/marvin-3.5.0/unpacked/marvin_3.5.0_binaries/linux/marvin_64bit_popcnt $E/marvin-3.5.0.bin   # no book.bin, no marvin.ini
+install -m 755 $A/drofa-3.1.0/download/Drofa_3.1.0_linux $E/drofa-3.1.0.bin
+install -m 755 $A/inanis-1.5.0/unpacked/inanis $E/inanis-1.5.0.bin
+install -m 755 $A/amoeba-3.1/unpacked/amoeba-3.1/amoeba $E/amoeba-3.1.bin
+install -m 755 $A/monolith-2/download/Monolith-x64-pext $E/monolith-2.bin
+# the builds, each in its own directory under $E, its log beside its download
+src() { mkdir -p $E/$1 && tar -xzf $A/$1/download/$2 -C $E/$1 --strip-components=1; }
+src altair-3.0.0 altair-v3.0.0-source.tar.gz && (cd $E/altair-3.0.0 && make) > $A/altair-3.0.0/build.log 2>&1 \
+  && install -m 755 $E/altair-3.0.0/Altair $E/altair-3.0.0.bin
+src topple-0.7.5 topple-v0.7.5-source.tar.gz && (cmake -S $E/topple-0.7.5 -B $E/topple-0.7.5/build -DCMAKE_BUILD_TYPE=Release \
+  && cmake --build $E/topple-0.7.5/build --target Topple_0.7.5_skylake -j12) > $A/topple-0.7.5/build.log 2>&1 \
+  && install -m 755 $E/topple-0.7.5/build/Topple_0.7.5_skylake $E/topple-0.7.5.bin
+src pingu-4.0.0 pingu-v4.0.0-source.tar.gz && (cd $E/pingu-4.0.0 && make) > $A/pingu-4.0.0/build.log 2>&1 \
+  && install -m 755 $E/pingu-4.0.0/Pingu $E/pingu-4.0.0.bin
+src bread-1.6.0 bread-v1.6.0-source.tar.gz && (cmake -S $E/bread-1.6.0 -B $E/bread-1.6.0/build -DCMAKE_BUILD_TYPE=Release \
+  && cmake --build $E/bread-1.6.0/build --target bread_engine -j12) > $A/bread-1.6.0/build.log 2>&1 \
+  && install -m 755 $E/bread-1.6.0/build/bread_engine_1.6.0 $E/bread-1.6.0.bin
+src halogen-8.1 halogen-v8.1-source.tar.gz && (cd $E/halogen-8.1/Halogen/src && make) > $A/halogen-8.1/build.log 2>&1 \
+  && install -m 755 $E/halogen-8.1/Halogen/src/Halogen $E/halogen-8.1.bin
+src mrbob-1.0.0 mrbob-v1.0.0-source.tar.gz && (cd $E/mrbob-1.0.0/src && make engine) > $A/mrbob-1.0.0/build.log 2>&1 \
+  && install -m 755 $E/mrbob-1.0.0/bob $E/mrbob-1.0.0.bin
+# each: md5 for the manifest, the name it answers and its whole option list, `quit` only after a pause
+# (TOOLCHAIN.md's second safe form; S370's own form once it has landed)
+for b in counter-3.7 marvin-3.5.0 drofa-3.1.0 inanis-1.5.0 amoeba-3.1 monolith-2 altair-3.0.0 topple-0.7.5 \
+         pingu-4.0.0 bread-1.6.0 halogen-8.1 mrbob-1.0.0; do
+  echo "== $b $(md5sum < $E/$b.bin | cut -d' ' -f1)"
+  { printf 'uci\n'; sleep 1; printf 'quit\n'; } | timeout -k 1 5 $E/$b.bin | grep -E '^(id name|option name|uciok)'
+done
+```
+
+   Topple's target is the author's own release target for this CPU's family (`-march=skylake -s`). A build that
+   fails, no `uciok` within 5 s, a search-thread option of any name defaulting above 1 (R5.4), or no `Hash` with a
+   maximum of 128 or more (R5.5) fails there, is recorded, and is not replaced (the count is fixed). No `book.bin`
+   anywhere under `/home/max/ws/engines/` for Marvin.
+4. **The smoke of the scripts** (next section), before any probe.
+5. **The twelve probes, one at a time**, `S152_reading.sh`'s stage and A0 to A5 unchanged (bridges Leorik 2.4 and
+   Weiss 1.1): for each installed candidate `adocs/data/S152_reading.sh check probe "<id name>" <binary> "<list
+   name>"`, then the launch line, the watcher (markers `S152-PROBE-RUN-(DONE|FAILED)`, ceiling 3600, the census),
+   the banner and `read probe`, the left-over-engine check before each. About 21 minutes each with the start, about
+   4 h 10 m for twelve; records `adocs/data/S375_probe_<name>.txt`. A3 reads only `Threads`; step 3 covers other
+   names.
+6. **The manifest commit for the admitted** (the coordinator's): each admitted anchor's row in `references.tsv` in
+   S152's form with its header paragraph, `DEV_MANUAL.md`'s set sentences; DEC-385 recorded before or in it. Then
+   `cmake --build build -j12`, and the pins: `printf 'head=%s\nbench=4586026\ncand_sha256=%s\nmanifest_sha256=%s\n'
+   "$(git rev-parse --short HEAD)" "$(sha256sum build/src/chesso | cut -d' ' -f1)" "$(sha256sum references.tsv |
+   cut -d' ' -f1)" > .tuning/coord/S375/pins.env`. With fewer than three admitted, nothing below is played (ruling 4).
+7. **The extension at 10+0.2**: `adocs/data/S375_reading.sh check ext 10+0.2` ends `S375-CHECK-OK`; then
+   `nohup setsid -w nice -n 10 adocs/data/S375_reading.sh ext 10+0.2 > .tuning/s375_ext_10.console 2>&1 & echo $!`,
+   the watcher at once (S152's form: markers `RATING-RUN-(DONE|FAILED)`, the ceiling the check printed, the census
+   `.tuning/s375_ext_10.census` logged each minute by `S152_load_census.py log`), then `adocs/data/S375_reading.sh
+   banner ext "$OUT" .tuning/s375_ext_10.console` ends `S375-BANNER-OK`.
+8. **Its pooled read**, after the marker and before anything of the run is opened: `adocs/data/S375_reading.sh read
+   ext "$OUT" .tuning/s375_ext_10.console .tuning/s375_ext_10.census`; its last line is `S375-CERTAIN-AT 10+0.2:
+   yes|no`, followed on a no by `S375-VERDICT: not certain on this engine`.
+9. **Only on a yes, the extension at 30+0.6**: `adocs/data/S375_reading.sh check ext 30+0.6 "$OUT10" <S152's
+   second-control OUT>`, then the same launch, watcher, banner and `read`, which ends with the verdict.
+
+## To smoke after the match (each refuses or passes without a game unless said)
+
+```bash
+cd /home/max/ws/chesso
+# 1. the suite's new test, after tracked_edits.diff is applied
+ctest --test-dir build -R test_s375_pooled --output-on-failure
+# 2. gate 4 on the real binaries, after the first commit and the rebuild: the first real proof that a rebuild
+#    differs only in its stamp and build id (expected, not yet shown)
+python3 -I adocs/data/S375_pooled.py gates --ref .tuning/coord/S375/engine/chesso-0178dd8-native \
+  --new build/src/chesso --old-sha 0178dd8 --new-sha "$(git rev-parse --short HEAD)"      # S375-GATE4-OK
+# 3. the stage's refusals, then its check: no pins file; 30+0.6 before any 10+0.2 pass
+adocs/data/S375_reading.sh check ext 10+0.2                                               # refused: no pins file
+adocs/data/S375_reading.sh check ext 30+0.6 .tuning/coord/S375 <S152's second-control OUT>   # refused: 30+0.6, no S375_VALID.txt
+# 4. the pooled sweep with ordo, end to end, on the claim's own games split in two (no game played; ~9 ordo
+#    solves of about ten seconds): every pooled solve must equal S152's recorded one, each difference +0.00
+git show 0178dd8:references.tsv > .tuning/coord/S375/smoke_claim_manifest.tsv
+python3 -I adocs/data/S375_pooled.py smoke-split --claim-dir .tuning/s152_gauntlet_20261202_133616 \
+  --claim-manifest .tuning/coord/S375/smoke_claim_manifest.tsv --n-ext 3 --out .tuning/coord/S375/smoke_split
+P=.tuning/coord/S375/smoke_split
+nice -n 19 python3 -I adocs/data/S375_pooled.py combine --claim-dir $P/claim --claim-manifest $P/claim_manifest.tsv \
+  --ext-dir $P/ext --ext-manifest $P/ext_manifest.tsv \
+  --page .tuning/s152_gauntlet_20261202_133616/ccrl_list.html --out $P/pooled
+python3 -I adocs/data/S375_pooled.py read --pooled $P/pooled --claim-dir .tuning/s152_gauntlet_20261202_133616 --tc 10+0.2
+# 5. after the pins: the full check, which builds nothing but benches chesso and asks every new anchor its name
+adocs/data/S375_reading.sh check ext 10+0.2                                               # S375-CHECK-OK
+```
+
+Smoke 4's R and h over the split are S152's nine read again, 3034.87 and 37.32 if the sweep is `rating.sh`'s; its
+`S375-CERTAIN-AT` line is a smoke's and is not a reading of anything.

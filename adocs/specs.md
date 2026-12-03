@@ -11,8 +11,9 @@ AI-driven development — open source under the MIT licence, and it stays MIT
 techniques are bleeding edge: taken from the literature and research, invented
 on the spot, or adapted — never copy-pasted — from other open-source engines
 where their licence consents. The evaluation end-state is an own NNUE, or
-whatever supersedes it, trained by this project on its own data — parked while
-the 3000 mark is pursued without a network (DEC-054, DEC-071). Every change is
+whatever supersedes it, trained by this project on its own data — parked until
+phase one, the engine without a network, is closed (DEC-054, DEC-071, DEC-384).
+Every change is
 decided by rigorous testing — SPRT and the other modern methods — with
 specialized tools taken where they exist and built ad hoc where they do not,
 for training, fine-tuning and testing. "CPU engine" names the arena: it plays
@@ -22,9 +23,38 @@ Built on the `achesso` branch — *agentic chesso* — to find out what AI-drive
 development can produce. It is founded on the owner's own bitboard engine, its
 test framework and its fastchess SPRT scripts, and on nothing else. DEC-013.
 
-Phase one is to reach the level the published literature describes, by reading
-documented technique and implementing it here. Phase two is to experiment.
-`adocs/plan.md` is phase one. DEC-014.
+Phase one is the engine without a network: it reaches the level the published
+literature describes, by reading documented technique and implementing it here
+(DEC-014), and it ends when the rating is certain (DEC-385), its open points
+are closed or moved to phase three by name, the code is cleaned up and the
+engine is versioned. Phase two adds the network. Phase three re-evaluates what
+phase one carried over. `adocs/plan.md` is phase one. DEC-384.
+
+**Measured strength, 2026-12-02: the 3000 claim is met by DEC-258 (1) (R 3034.87
+>= 3000 at 10+0.2); not certain by DEC-385 (R - h 2997.55 at 10+0.2, 3017.41 at
+30+0.6).** The anchor mean R over 9 anchors is 3034.9 on the CCRL Blitz scale at
+10+0.2, h +/- 37.3, the interval 2997.5 to 3072.2, spread 140.9 (S152, DEC-258
+(1), `adocs/data/S152_gauntlet_reading.txt`). 6012 games of `0178dd8` at 10+0.2,
+Hash 128, against 9 anchors from 7 families on the list computed 2026-11-28:
+Blunder 7.1.0 (2388) 2981.1, Leorik 2.1 (2567) 2952.1, Blunder 8.5.5 (2662)
+3083.5, Nawito 22.07 (2743) 3040.9, Leorik 2.4 (2829) 3093.0, Puffin 5.0 (2978)
+3036.9, Weiss 1.1 (2987) 3045.9, FabChess 1.16 (3053) 3079.9, Stash v30.0 (3153)
+3000.5. The claim's bar is the point estimate (DEC-258 (1)); h is t(0.975, 8) s
+/ sqrt(9) over the solves (DEC-369 (1)). Beside it and not moving it, the same
+gauntlet at 30+0.6 reads 3043.9 over 9 anchors, h +/- 26.5, the interval 3017.4
+to 3070.5, spread 119.9 (2026-12-03, `adocs/data/S152_second_reading.txt`).
+**The owner's bar for certainty is R - h at or above 3000 at both controls
+(DEC-385), set after the claim had been read: it holds at 30+0.6 and not at
+10+0.2, where R - h is 2997.5. S375 extends the anchor set to decide it.** The
+conditions differ from the list's, beside h and not measured: the list plays
+ponder off, a general book to 12 moves and up to 6-piece tablebases at the
+equivalent of 2'+1" on an i7-4770K; the gauntlet plays `8moves_v3.pgn`, no
+tablebases for anybody, twelve games at once on six physical cores, every engine
+at its defaults but Hash, which leaves Stash v30.0 its 100 ms move overhead,
+half of 10+0.2's increment, FabChess 1.16 its 25 ms, and Weiss 1.1 without the
+tables it has on the list. Each weakens an anchor here against its list rating;
+Stash v30.0's solve was higher at 30+0.6 (3011.2) than at 10+0.2 (3000.5). This
+is the claim; S267's reading of 2026-12-01 below is the history it follows.
 
 **Measured strength, 2026-12-01, a reading and not the claim: the anchor mean R
 over six anchors is 3043.1 on the CCRL Blitz scale, h +/- 29.8, spread 71.1**
@@ -40,8 +70,8 @@ t(0.975, 5) s / sqrt(6) over those six solves (DEC-369 (1)); a six-anchor mean
 is not the seven-anchor quantity DEC-366 names. The set is S264's, not S240's
 five, and the first run of the night is void and read nowhere. **This is not
 the 3000 claim**, which is S152's, with its second control (DEC-258 (1),
-DEC-366): it is the newest measurement, dated. The 2026-09-27 figure below is
-kept as the history it is compared against.
+DEC-366): it is a measurement, dated, and S152's reading above is newer. The
+2026-09-27 figure below is kept as the history it is compared against.
 
 **Measured strength, 2026-09-27: chesso is approximately 2766 on the CCRL Blitz
 scale, the five-anchor mean, spread 94.1 -- +207 over S088 on the same five
@@ -894,9 +924,10 @@ The order stands.
   speed (seconds a ply 0.1831 to 0.1791, plies a game 98.0 to 102.1). One nElo
   is 0.698 logistic Elo here, read off that run's own `Elo`/`nElo` pair.
   `adocs/data/S198_*` is the evidence.
-- Phase two has no steps and should not get any until the engine is strong
-  enough for an experiment to mean something. The transition gets a decision
-  entry when it happens.
+- The experiment phase of DEC-014 has no steps and should not get any until the
+  engine is strong enough for an experiment to mean something. Where it sits
+  among DEC-384's three phases is the owner's and is asked; a transition
+  between phases gets a decision entry when it happens.
 - ~~The "absent, machinery" row above has no plan steps behind it.~~
   **Discharged 2026-08-18 by DEC-071** and re-ordered 2026-08-19 by DEC-081 to
   DEC-086. **Check extensions have no step and are not owed one**: S096 was
@@ -946,9 +977,12 @@ The order stands.
   bars, refit there and passed at 0.138 % bound; at DEC-353's candidate the
   clamp binds on 0.153 % of S122's corpus against DEC-333 (6)'s 1.0 %.
 
-- **Parallel search is phase two, DEC-175.** Phase one's arena is the CCRL
+- **Parallel search is not phase one, DEC-175** ("phase two" there is DEC-014's
+  experiment phase, numbered before DEC-384 made phase two the network; where
+  parallel search sits among the three is the owner's and is asked). Phase
+  one's arena is the CCRL
   Blitz 1CPU list (DEC-089) and `Threads` is honestly `max 1`; no step, reserve
   entry or decision named SMP until 2026-09-10_adversarial-F15 asked. The form,
-  when phase two opens, is Lazy SMP adapted from the literature, and the one
+  when its phase opens, is Lazy SMP adapted from the literature, and the one
   constraint that binds now is that every table added to the search states
   whether it is per-thread or shared at its declaration.
