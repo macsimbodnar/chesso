@@ -7,6 +7,19 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-03, by hand.
 
+## 2026-12-03 08:34: S126's restart is ruled (DEC-387); mop-up left the evaluation 474 of 32767 to spare
+
+- **S126** restarted in the worktree `chesso-s126r` (branch `s126r`, at `f75e546`). Done there: the filter (4902
+  games, 3.58 % of rows, leave; the corpus is a new file under `.tuning/s126/l2/`), the audit (rank 1084, nullity
+  47, unchanged), K 1.3083. Found: mop-up's shipped weights take 2364 of stage one's 32767, HEAD reads 30293, and
+  the 2026-12-01 trial at `--lambda 0.5` reads 34634 with mop-up in: both planned trials are expected past the
+  room. DEC-387 fixes the order: fresh guard games (1 h 45 m), T0, T1, then S368's tightened proofs, then K per
+  phase, then a constraint. Its diff so far: `.tuning/coord/S126/S126_restart_1.diff` (sha256 `34026720...`).
+  The agent now writes the guard's seed change, the L2 guard reading, the `select` stage and the K-per-phase
+  option, no compile. **Machine runs: the first free slot after S375's pooled reading at 10+0.2.**
+- **S368** is now in front of S126's choice of a candidate; it changes `src/` (proofs only), so it is written in a
+  worktree and lands after S375's last run, like everything of S126 that touches `src/`.
+
 ## 2026-12-03 08:26: S376 is closed; S375 is no longer paused: its smoke, installs and probes are next
 
 - **S376** (`2026-12-03_claim-F02`): the load census is read only for the run it covers. Before every launch, as

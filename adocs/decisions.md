@@ -18852,3 +18852,65 @@ Rejected:     Committing the reports as written (17.1 and 16.5 MB, under the 20 
               running copy was already loaded, so the edit would have changed nothing of that run; it would have
               left a pinned file differing from HEAD with a run in flight, for no gain).
 Consequences: The step file's record names both reports' sha256. The trimmer's third block is in `DEV_MANUAL.md`.
+
+## DEC-387  2026-12-03  S126 restarts on filtered labels with mop-up frozen at its shipped weights: six rulings before any fit, and the room mop-up took
+Tags:         refit, tuner, labels, filter, mop-up, feasible, guard, holdout, order, s126, s368, s375, dec-371,
+              dec-373, dec-376, dec-379, dec-380, dec-381, dec-386, dec-143, dec-171
+Context:      S126's first candidate could not be built (DEC-380) and the refit was paused by the conversion defect
+              (DEC-381). Mop-up then shipped (`b5948dd`), and the claim was read (S152). The corpus and the guard
+              games prepared on 2026-12-01 are games of engines without mop-up. On 2026-12-03 the restart's
+              implementer applied DEC-381 (4)'s filter (every game whose result rule H would change leaves, whole:
+              4902 of 137618 games, 225439 of 6290136 rows, 3.58 %; the fixed set's qs view loses 452 games at read
+              time, its file untouched), re-ran the feature audit (1131 free, rank 1084, nullity 47, as before) and K
+              (1.3083, where the unfiltered corpus read 1.2240), and read the engine's proofs: **mop-up's shipped
+              weights take 2364 of stage one's 32767**, HEAD's own constants read 30293, 474 to spare, and the
+              2026-12-01 trial at `--lambda 0.5`, feasible then at 32270, reads 34634 with mop-up at its shipped
+              values. A header from a tuner older than `b5948dd` carries mop-up at zero and is no candidate.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The filter now; regeneration is not part of S126.** DEC-381 (4) said the corpus is regenerated
+              by the converting engine once the disk allows. It needs about 20 hours and 12.5 GB with under 8 GB
+              free, so S126 runs on the filter, and whether the corpus is regenerated afterwards is decided when
+              the disk and the release's scope are known. This amends DEC-381 (4) in its timing only.
+              (2) **Mop-up's columns are frozen at their shipped values in every trial** (`mopup_mg {96, 149, 0}`,
+              `mopup_eg {15, 13, 6}`): S124's conversion fit set them and S369's verdict shipped them, and the
+              corpus was played without them. This replaces DEC-371 (2)'s "mop-up stays at 0" and the accepts'
+              words to the same effect. Verified: the tuner starts them there, `--freeze mopup` holds them, the
+              header emits them, and `feasible` reads stage one with mop-up in the sum.
+              (3) **Early stopping reads the fixed set less H's games**, as a new file beside the fixed one, which
+              is not rewritten; the untouched file's figure is printed beside and decides nothing. A stop read on
+              the unfiltered file would reward fitting the rows the filter removed. This amends the accepts and
+              DEC-373 (3) for the stop alone: every held-out figure on record keeps its file.
+              (4) **The trials, fixed before any runs:** T0, the fit as designed on the filtered labels; T1,
+              `--lambda 0.5` on them. T0 differs from the 2026-12-01 fit in three things at once (labels, the
+              stop's file, mop-up in the start vector) and is a new baseline, not a comparison with it. No third
+              lambda is added after a reading. **Both are expected past the room, so the order of what follows is
+              fixed now too:** first S368, which tightens the compile-time proofs to what a legal board can
+              reach and moves no play-time code, and against whose room every candidate's `feasible` is re-read
+              without a new fit; then, if neither fits, DEC-379 (4)'s K held per phase, a tuner option behind
+              its three tests; then a constraint in the fit. A candidate is never scaled down by hand to fit.
+              (5) **Fresh guard games from today's HEAD**, by the guard's recipe, 12000 games at fresh seeds
+              ([2027140000, 2027152000), reserved as DEC-376 (4) asks and checked by the `seeds` stage), about
+              1 h 45 m and 0.42 GB, played before T0 so that DEC-371 (1)'s "before the fit" holds, and unread
+              until the chosen candidate's final guard. The sample of 2026-12-01 was played by a HEAD without
+              mop-up and was read for the first candidate; it stays bound to that candidate alone. The guard's
+              population is DEC-379 (1)'s less each set's own H games.
+              (6) **The SPRT's pre-registration names:** the scale by phase (DEC-379 (3)), which trial is played
+              and why the first candidate was not, mop-up present at both sides, the filtered labels, the fresh
+              guard, every open finding by id (DEC-171), and DEC-371 (10)'s A/A question answered against S370
+              and S371 as they stand that day.
+              (7) **Nothing of this lands before S375's last run.** S375 proves its engine the same as the
+              claim's by the absence of any difference in `src/` since `0178dd8` (DEC-385 (4)); S368 and the
+              paste both change `src/`. They are written and measured in their worktrees and land after. S126's
+              machine runs (the guard games, T0, T1) take the first free slot after S375's pooled reading at
+              10+0.2, before its 30+0.6 run if that is played.
+Why:          The room is a fact about the engine as shipped and not about the fit, so the fit cannot be judged
+              until the proofs say what the engine can really hold; and a guard that has been read, on games of an
+              engine that no longer exists, guards nothing.
+Rejected:     Regenerating the corpus first (20 hours and disk the machine does not have, for labels the filter
+              already repairs for 96 % of the rows). Fitting mop-up with the rest (the corpus holds no game played
+              with it). Re-using the 2026-12-01 guard games (read once, and not HEAD's). Skipping T0 and T1 because
+              they are expected to fail (their vectors are what S368's room and the fallbacks are read against).
+              Landing S368 now (it would break S375's same-engine gate for a reading the owner's bar waits on).
+Consequences: S368 moves in front of S126's choice of a candidate and is written beside S375's runs. The refit's
+              price in `plan.md` grows by the guard games and by whatever the fallbacks need; re-derived with the
+              plan's restructure.
