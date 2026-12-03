@@ -7,6 +7,17 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-03, by hand.
 
+## 2026-12-03 08:26: S376 is closed; S375 is no longer paused: its smoke, installs and probes are next
+
+- **S376** (`2026-12-03_claim-F02`): the load census is read only for the run it covers. Before every launch, as
+  before, the orphan check prints nothing; after `launched` is written, `grep '^run pids' "$OUT/preflight.txt"`
+  must list the process id given to the watcher, or the run is stopped then and not read hours later.
+- **S375** is in progress: the smoke (its step file's five commands), the installs (a compile), twelve probes one
+  at a time, the manifest's commit, the pins, the extension at 10+0.2, the pooled reading, 30+0.6 only on a pass.
+- **S370** closes when its probe-stage check has run to `S152-CHECK-OK` with the day's list cached.
+- The worktree `chesso-s370` has served S370, S371's writing and S376; it is removed after its blobs are checked
+  (S371's unrun change is saved under `.tuning/coord/S371/`).
+
 ## 2026-12-03 08:06: S375 is started and paused by S376; S370's code is in
 
 - **S370** (`42378ca`): `rating.sh` and the probe stage ask an engine its name only after it has answered `uci`.

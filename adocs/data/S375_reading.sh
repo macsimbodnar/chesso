@@ -55,8 +55,10 @@
 # disconnect, stall or illegal move; forfeits over 1.0 % except as the void-anchor rule reads them
 # over this run (at most two extension anchors over the rate, nothing else breached: they are
 # dropped from the pooled reading; anything else void); a banner that is not the pin; the census
-# (S152_load_census.py, 120 CPU-s in any ten minutes, 240 an hour); power, hang, reboot; the
-# watcher's ceiling; the owner's stop. No commit from a run's launch to its read.
+# (S152_load_census.py, 120 CPU-s in any ten minutes, 240 an hour, read for this run: from
+# `launched` to games.pgn's last write, every block logged against preflight.txt's `run pids`, or
+# refused, S376); power, hang, reboot; the watcher's ceiling; the owner's stop. No commit from a
+# run's launch to its read.
 
 set -uo pipefail
 
@@ -156,7 +158,17 @@ fi
 if [[ "$mode" == "read" ]]; then
   launched="$(sed -n 's/^launched    \([0-9.]*\) .*/\1/p' "$out/preflight.txt" 2> /dev/null | head -1)"
   [[ -n "$launched" ]] || fail "no 'launched' line in $out/preflight.txt: not a run this script started"
-  python3 -I adocs/data/S152_load_census.py read "$census" --run-start "$launched" > "$out/S375_LOAD.txt" 2>&1
+  # The census is read for this run (S376), as S152_reading.sh reads it: from its first game to
+  # games.pgn's last write, every block logged against the PIDs the stage recorded just before it
+  # started the run -- the run's own files, never an argument.
+  read -ra run_pids <<< "$(sed -n 's/^run pids    \([0-9][0-9 ]*\).*/\1/p' "$out/preflight.txt" | head -1)"
+  ((${#run_pids[@]} > 0)) || fail "no 'run pids' line in $out/preflight.txt: launched before S376, its census cannot be tied to it"
+  [[ -s "$out/games.pgn" ]] || fail "no games.pgn in $out: the run's end is unknown, and no game was played to read"
+  ended="$(stat -c %Y "$out/games.pgn")" || fail "cannot read games.pgn's last write in $out"
+  pid_args=()
+  for p in "${run_pids[@]}"; do pid_args+=(--run-pid "$p"); done
+  python3 -I adocs/data/S152_load_census.py read "$census" --run-start "$launched" --run-end "$ended" \
+    "${pid_args[@]}" > "$out/S375_LOAD.txt" 2>&1
   verdict="$(tail -1 "$out/S375_LOAD.txt")"
   echo "$verdict"
   if [[ "$verdict" != "S152-LOAD: STANDS" ]]; then
@@ -366,6 +378,13 @@ until awk -v l="$(cut -d' ' -f1 /proc/loadavg)" -v t="$load_max" 'BEGIN { exit !
   waited=$((waited + 15))
 done
 note "load        $(cut -d' ' -f1-3 /proc/loadavg) at launch, after ${waited} s"
+# THE RUN'S PROCESS, which `read` holds every census block to (S376): this stage's own PID, which
+# rating.sh keeps through the exec below, and the `setsid` that forked this stage, when one did --
+# `nohup setsid -w nice ...` forks when it leads its process group, and `$!` of the launch, the
+# watcher's `--run`, is then that `setsid`, which waits for the run.
+pids="$$"
+[[ "$(cat "/proc/$PPID/comm" 2> /dev/null)" == "setsid" ]] && pids+=" $PPID"
+note "run pids    $pids"
 note "launched    $(date +%s.%N) $(date '+%Y-%m-%d %H:%M:%S %z')"
 cd "$out" || fail "cd $out"
 shopt -s execfail

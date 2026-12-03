@@ -5525,6 +5525,7 @@ adocs/data/S152_reading.sh second <the claim's OUT>                          # t
 adocs/data/S152_reading.sh banner <probe|gauntlet|second> <OUT> <console>    # the banner against the pin
 adocs/data/S152_reading.sh read <probe|gauntlet|second> <OUT> <console> <census>   # the only way a run is read
 python3 -I adocs/data/S152_load_census.py log --out <census> --run <PID> --watcher $$    # the watcher, each minute
+python3 -I adocs/data/S152_load_census.py read <census> --run-start <t> --run-end <t> --run-pid <PID>...   # what read runs
 python3 -I adocs/data/S152_select.py --unique <page> "<list name>"...       # each name once on the list
 ```
 
@@ -5549,6 +5550,27 @@ then reads the run -- or, on a forfeit void, applies the void-anchor rule with
 `S152_gauntlet_solve.sh` itself. The reader and the solve refuse a directory
 whose `S152_LOAD.txt` does not stand. What counts as the run's own is ancestry
 from the run's and the watcher's PIDs, not names: a second fastchess is foreign.
+
+**The census is read for its own run, or refused** (S376, the claim audit's
+F02). `S152_load_census.py read` needs the run's first game, its end and the
+PIDs of its root, and `read` takes them from the run's own files, never from an
+argument: `launched` and `run pids` in `preflight.txt`, and `games.pgn`'s last
+write. Each stage writes `run pids` just before it starts the run: its own PID
+(a gauntlet stage `exec`s `rating.sh`, which keeps it; a probe stage does not
+exec, and its fastchess is its child), and the `setsid` that forked it, when one
+did. `nohup setsid -w nice ...` forks when it leads its process group, as both
+of S152's launches did, and `$!` of the launch, the watcher's `--run`, is then
+that `setsid`. Blocks up to the first game logged against another process are
+an earlier run's, on a census path a restart or a re-probe reused, and are
+dropped first. The census is then refused (`S152-LOAD: REFUSED`, exit 2, and
+`read` voids the run, `S152-READ-VOID`) when no block is left, when it starts
+more than two minutes after the first game, has a gap over three minutes, ends
+more than three minutes before `games.pgn`'s last write (a watcher that died
+while the run played on), or holds a block logged against any other process
+among those it reads -- the last one at or before the first game and every one
+after it (a wrong census path, another run's census). A run directory with no
+`run pids` line was launched before S376, S152's two among them: `read` refuses
+it before the census.
 
 **The two gauntlets** read their pins -- `head`, `bench`, `cand_sha256`,
 `manifest_sha256` -- from the untracked `.tuning/coord/S152/pins.env`, and refuse

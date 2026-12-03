@@ -14,6 +14,12 @@
 #   2. the same run, `S152_gauntlet_solve.sh` alone, given both names: the same
 #   3. three over the rate: void at the count, "3 engine(s) over the forfeit rate"
 #   4. a manifest row whose uci name holds ", " (the split's one assumption): refused by both
+# And since S376 (the claim audit's F02), `read`'s census is the run's own, from case 1's run with one
+# thing changed: 5. games.pgn written 1000 s after the census's last block: refused; 6. the census
+# logged against another process than preflight.txt's `run pids`, after the first game: refused;
+# 6b. the same block before the first game, the census's only one: refused, no block of the run's;
+# 7. no `run pids` line: refused; 8. the census logged against the second PID recorded (the
+# `setsid`): it stands.
 #
 # Needs python3 and ordo on PATH (the solve checks ordo before it reads anything); runs no engine.
 
@@ -72,9 +78,11 @@ make_run()
   printf 'opponents   %s\ntc 10+0.2  hash 128MB  concurrency 12 of 12 cores\nrounds 1  -> %d games\n' \
     "${names[*]}" $((2 * ${#names[@]})) > "$run/report.txt"
   "$t/tools/forfeit_report.py" "$run/games.pgn" --max-pct 1.0 > "$run/forfeits.txt" 2>&1
-  # A census of one block taken now, the run launched a second later: it stands.
+  # A census of one block taken now, after games.pgn's last write, logged against this shell, which
+  # the preflight records as the run's process; the run launched a second later: it stands.
   python3 -I "$t/adocs/data/S152_load_census.py" log --out "$run.census" --run $$ --watcher $$
-  printf 'launched    %s fabricated\npins        head=1a2b3c4 bench=1\n' "$(($(date +%s) + 1))" > "$run/preflight.txt"
+  printf 'run pids    %s\nlaunched    %s fabricated\npins        head=1a2b3c4 bench=1\n' $$ "$(($(date +%s) + 1))" \
+    > "$run/preflight.txt"
   echo "RATING-RUN-DONE rated INVALID $(cd "$run" && pwd)" > "$run.console"
 }
 
@@ -112,6 +120,41 @@ check "4. read refuses a manifest name holding ', '" "$tmp/case4.txt" "holds ', 
 echo "S152-LOAD: STANDS" > "$tmp/t4/run/S152_LOAD.txt"
 "$tmp/t4/adocs/data/S152_gauntlet_solve.sh" "$tmp/t4/run" "$tmp/t4/solve4" "Golf 7.0" > "$tmp/case4b.txt" 2>&1
 check "4. the solve refuses a manifest name holding ', '" "$tmp/case4b.txt" "holds ', '"
+
+# 5 to 8 (S376, 2026-12-03_claim-F02): `read` reads the census for this run only -- from `launched`
+# to games.pgn's last write, every block logged against a PID of preflight.txt's `run pids` -- and
+# takes both from the run's files. Case 1 is the census that stands; each case below changes one
+# thing of it.
+read_case()
+{ # case number, then what to do to the run's files before `read` (make_run's loop sets a global n)
+  local k="$1"
+  make_run "$tmp/t2" "$tmp/t2/run$k" $'Charlie 3.4.l64p-l\nGolf 7.0' "${anchors[@]}"
+  (cd "$tmp/t2/run$k" && eval "$2")
+  (cd "$tmp/t2" && adocs/data/S152_reading.sh read gauntlet "$tmp/t2/run$k" "$tmp/t2/run$k.console" \
+    "$tmp/t2/run$k.census") > "$tmp/case$k.txt" 2>&1
+}
+read_case 5 'touch -d "@$(($(date +%s) + 1000))" games.pgn'
+check "5. the census ends 1000 s before games.pgn's last write: refused" "$tmp/case5.txt" \
+  "s before the run's end, over 180: the clause cannot be tested"
+check "5. and nothing of the run is read" "$tmp/case5.txt" "an untestable census; nothing of the run is read"
+# 6 and 6b, another process: a block before the first game that names another process is an earlier
+# run's on a reused path and is dropped, so 6 also moves `launched` 10 s before the census's block,
+# which the check then reads; 6b keeps the block before it, which leaves no block of the run's.
+read_case 6 "sed -i -e 's/^run pids    .*/run pids    $(($$ + 1))/' \
+  -e \"s/^launched    [0-9]*/launched    \$((\$(date +%s) - 10))/\" preflight.txt"
+check "6. the census is logged against another process than the run's: refused" "$tmp/case6.txt" \
+  "is logged against process $$, not the run's ($(($$ + 1)))"
+check "6. and nothing of the run is read" "$tmp/case6.txt" "an untestable census; nothing of the run is read"
+read_case 6b "sed -i 's/^run pids    .*/run pids    $(($$ + 1))/' preflight.txt"
+check "6b. its only block, before the first game, names another process: refused" "$tmp/case6b.txt" \
+  "holds no block logged against the run's process ($(($$ + 1)))"
+check "6b. and nothing of the run is read" "$tmp/case6b.txt" "an untestable census; nothing of the run is read"
+read_case 7 "sed -i '/^run pids /d' preflight.txt"
+check "7. a run that recorded no PID (launched before S376): refused before the census" "$tmp/case7.txt" \
+  "S152-READ-REFUSED: S152 gauntlet: no 'run pids' line in"
+read_case 8 "sed -i 's/^run pids    .*/run pids    $(($$ + 1)) $$/' preflight.txt"
+check "8. logged against the second PID recorded (the setsid that forked the stage): it stands and is read" \
+  "$tmp/case8.txt" "S152-SOLVE-FAILED: 0 kept anchors within 200 of 3000, under the pre-registered 2: void"
 
 echo "$failures failure(s)"
 ((failures == 0))

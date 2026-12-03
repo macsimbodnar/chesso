@@ -760,8 +760,9 @@ set_tests_properties(test_s267_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT
 # list twice; the probe reader applies A0 to A5 to fabricated facts and
 # directories, ordo replaced by fixed tables; the census reads fabricated
 # censuses (a quiet run, a build, a second fastchess, the run reaped by systemd,
-# a load before the first game, a late or gapped census). ~0.3 s, stdlib only,
-# nothing built, no engine and no ordo run.
+# a load before the first game, a late or gapped census; since S376 one cut
+# early, another run's, and the three values `read` requires). ~0.3 s, stdlib
+# only, nothing built, no engine and no ordo run.
 add_test(NAME test_s152_gauntlet_reading
          COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_gauntlet_reading.py --self-test)
 set_tests_properties(test_s152_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT 60)
@@ -773,8 +774,9 @@ add_test(NAME test_s152_load_census
 set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # The void-anchor rule with two anchors over the forfeit rate: tools/forfeit_report.py prints them on
 # one line, `FORFEIT-RATE-EXCEEDED: A, B`, which `S152_reading.sh read` and `S152_gauntlet_solve.sh`
-# took as one engine until 2026-12-02 (DEC-383), voiding a run the rule reads. A fabricated run in a
-# sandbox tree, the scripts copied in; ordo is required on PATH and never run. ~1 s.
+# took as one engine until 2026-12-02 (DEC-383), voiding a run the rule reads; since S376, `read`'s
+# census is refused when it is cut early or logged against another process than the run's. A
+# fabricated run in a sandbox tree, the scripts copied in; ordo is required on PATH and never run. ~1 s.
 add_test(NAME test_s152_void_anchor
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_s152_void_anchor.sh)
 set_tests_properties(test_s152_void_anchor PROPERTIES LABELS "fast" TIMEOUT 60)

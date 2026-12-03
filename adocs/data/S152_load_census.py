@@ -2,7 +2,8 @@
 """S152's abort clause (4), "another load seen while it plays", as a test fixed before any game.
 
     python3 -I adocs/data/S152_load_census.py log --out FILE --run PID --watcher PID
-    python3 -I adocs/data/S152_load_census.py read FILE [--detail]
+    python3 -I adocs/data/S152_load_census.py read FILE --run-start T --run-end T --run-pid PID
+                                              [--run-pid PID] [--detail]
     python3 -I adocs/data/S152_load_census.py --self-test
 
 Written 2026-12-02 in S152's preparation, on the coordinator's ruling after the fast check (finding
@@ -36,10 +37,26 @@ inside any ten minutes of it; otherwise it STANDS. Both numbers and DAEMONS were
 starts more than two minutes after the run or has a gap of more than three minutes between blocks
 is REFUSED (exit 2), not read as standing: the clause cannot be tested on it.
 
+THE RUN IT IS READ FOR (S376, 2026-12-03_claim-F02). `read` takes the run's first game
+(`--run-start`), its end (`--run-end`) and the PIDs of its root (`--run-pid`, once each), and the
+reading stage takes all three from the run's own files: `launched` and `run pids` in preflight.txt,
+which the stage writes just before it starts the run -- its own PID (which `rating.sh` keeps
+through the exec; a probe stage does not exec, its fastchess is its child), and the `setsid` that
+forked it, when one did, since that is then `$!` of the launch and the watcher's `--run` -- and
+games.pgn's last write. Blocks up to the first game logged against another process are an earlier
+run's on a reused census path and are dropped first; the start trim and its two-minute allowance
+then apply to what is left. Also REFUSED: a census with no block of the run's, one whose last
+block is more than three minutes before the run's end (a watcher that died while the run played
+on), and one any kept block of which -- the last at or before the first game, and every one after
+it -- is logged against another process (a wrong census path, another run's census). Without the
+three there is no verdict.
+
 No chess judgement; it counts CPU ticks. Stdlib only.
 """
 
 import argparse
+import contextlib
+import io
 import os
 import sys
 import tempfile
@@ -180,7 +197,8 @@ def classify(block):
     return out
 
 
-def census(path, window_seconds=None, run_per_hour=None, daemons=None, run_start=None):
+def census(path, window_seconds=None, run_per_hour=None, daemons=None, run_start=None, run_end=None,
+           run_pids=None):
     window_seconds = WINDOW_SECONDS if window_seconds is None else window_seconds
     run_per_hour = RUN_PER_HOUR if run_per_hour is None else run_per_hour
     global DAEMONS
@@ -189,6 +207,16 @@ def census(path, window_seconds=None, run_per_hour=None, daemons=None, run_start
         DAEMONS = frozenset(daemons)
     try:
         bs = blocks(path)
+        if run_start is not None and run_pids is not None:
+            # A restart, or a re-probe under the same name, appends to the earlier run's census: its
+            # blocks up to the first game name the earlier process and are not this run's. Dropped
+            # before the trim, so a restart's watcher that logs first after the first game is held
+            # to the same 120 s as a first launch's (S376's fast check). Blocks after the first game
+            # are not dropped: one naming another process is refused below.
+            bs = [x for x in bs if x['t'] > run_start or x['run'] in run_pids]
+            if not bs:
+                raise Refused("%s holds no block logged against the run's process (%s): another run's census, "
+                              "the clause cannot be tested" % (path, ' '.join(str(p) for p in sorted(run_pids))))
         if run_start is not None:
             # The watcher is armed at launch, before the stage's checks and its wait for a quiet
             # machine: the run is the census from the last block at or before its first game.
@@ -197,6 +225,19 @@ def census(path, window_seconds=None, run_per_hour=None, daemons=None, run_start
                 raise Refused('%s starts %.0f s after the run, over %.0f: the clause cannot be tested'
                               % (path, bs[0]['t'] - run_start, MAX_LATE))
             bs = bs[before[-1]:] if before else bs
+        # S376 (2026-12-03_claim-F02): the census is this run's and reaches its end, or the clause
+        # cannot be tested on it -- a watcher that died while the run played on, or another run's
+        # census, read STANDS over what it saw. Every block kept: the last at or before the first
+        # game and all after it.
+        if run_pids is not None:
+            for x in bs:
+                if x['run'] not in run_pids:
+                    raise Refused("%s: its block at %.0f is logged against process %d, not the run's (%s): "
+                                  "another run's census, the clause cannot be tested"
+                                  % (path, x['t'], x['run'], ' '.join(str(p) for p in sorted(run_pids))))
+        if run_end is not None and run_end - bs[-1]['t'] > MAX_GAP:
+            raise Refused("%s ends %.0f s before the run's end, over %.0f: the clause cannot be tested"
+                          % (path, run_end - bs[-1]['t'], MAX_GAP))
         tick = bs[0]['tick']
         for a, b in zip(bs, bs[1:]):
             if b['t'] - a['t'] > MAX_GAP:
@@ -253,7 +294,8 @@ def census(path, window_seconds=None, run_per_hour=None, daemons=None, run_start
                 inc = (pts[i][1] - lo) / tick
                 if inc > worst_win[0]:
                     worst_win = (inc, key)
-        return {'blocks': len(bs), 'span': bs[-1]['t'] - bs[0]['t'], 'start': bs[0]['t'],
+        return {'blocks': len(bs), 'span': bs[-1]['t'] - bs[0]['t'], 'start': bs[0]['t'], 'end': bs[-1]['t'],
+                'runs': sorted({x['run'] for x in bs}),
                 'worst_run': (worst_run[0], names.get(worst_run[1])),
                 'worst_window': (worst_win[0], names.get(worst_win[1])),
                 'window_seconds': window_seconds,
@@ -274,8 +316,12 @@ def verdict(c):
     return 'S152-LOAD: STANDS'
 
 
+def _from(seconds, what):
+    return '%.0f s %s %s' % (abs(seconds), 'before' if round(seconds) >= 0 else 'after', what)
+
+
 def read(args):
-    c = census(args.file, run_start=args.run_start)
+    c = census(args.file, run_start=args.run_start, run_end=args.run_end, run_pids=set(args.run_pid))
     print('S152 load census: %s, %d blocks over %.0f s' % (args.file, c['blocks'], c['span']))
     print('  largest foreign accrual over the census: %s %.1f CPU-s (limit %.0f, %.0f an hour)'
           % (c['worst_run'][1], c['worst_run'][0], c['run_seconds'], RUN_PER_HOUR))
@@ -286,6 +332,9 @@ def read(args):
                       reverse=True)
         for total, name in [r for r in rows if r[0] >= 0.05][:25]:
             print('    %8.1f  %s' % (total, name))
+    print('  covers the run: first block %s, last block %s, every block logged against process %s'
+          % (_from(args.run_start - c['start'], 'its first game'), _from(args.run_end - c['end'], 'its end'),
+             ' '.join(str(p) for p in c['runs'])))
     v = verdict(c)
     print(v)
     return 0 if v.endswith('STANDS') else 1
@@ -319,9 +368,9 @@ def self_test():
         # The run's tree (100 -> 101 fastchess -> 102 engine), the watcher (200 -> 202 sleep), the
         # kernel (2 -> 3), a daemon (300), and foreign: an editor (400) and, from minute 3, a build
         # (500 ninja whose reaped compilers land in its cutime).
-        def procs(minute, build=False, second_match=False):
+        def procs(minute, build=False, second_match=False, setsid=False):
             p = [(1, 0, 1, 50, 50, 'systemd'), (2, 0, 1, 0, 0, 'kthreadd'), (3, 2, 1, 100 * minute, 100 * minute, 'kworker'),
-                 (100, 1, 10, 1, 1, 'bash'), (101, 100, 11, 6000 * minute, 6000 * minute, 'fastchess'),
+                 (100, 99 if setsid else 1, 10, 1, 1, 'bash'), (101, 100, 11, 6000 * minute, 6000 * minute, 'fastchess'),
                  (102, 101, 12, 3000 * minute, 3000 * minute, 'engine'), (200, 1, 20, 1, 1, 'bash'),
                  (202, 200, 21, 0, 0, 'sleep'), (300, 1, 5, 200 * minute, 200 * minute, 'cosmic-comp'),
                  (400, 1, 6, 1000 + 50 * minute, 1000 + 50 * minute, 'editor')]
@@ -329,6 +378,8 @@ def self_test():
                 p.append((500, 400, 1000, 10, 10 + 60000 * (minute - 2), 'ninja'))
             if second_match and minute >= 2:
                 p.append((600, 1, 2000, 60000 * (minute - 1), 60000 * (minute - 1), 'fastchess'))
+            if setsid:
+                p.append((99, 1, 9, 0, 0, 'setsid'))   # `nohup setsid -w ...` forked the stage, 100
             return p
         quiet = census_file('quiet', [block(60 * m, procs(m)) for m in range(12)])
         c = census(quiet, window_seconds=120, run_per_hour=600, daemons={'cosmic-comp'})
@@ -361,6 +412,66 @@ def self_test():
         gap = census_file('gap', [block(0, procs(0)), block(400, procs(6))])
         expect('a gap over three minutes is refused', _refuses(census, gap, 120, 600, set()), True)
         expect('no thresholds, no verdict', _refuses(verdict, dict(census(quiet, daemons=set()), window_seconds=None)), True)
+        # S376 (2026-12-03_claim-F02): the census is read for one run, from its first game (30) to its
+        # end (games.pgn's last write, 1150), every block logged against the PIDs its stage recorded
+        # at launch -- the stage, 100, and the `setsid` that forked it, 99, when one did.
+        span = [block(60 * m, procs(m)) for m in range(20)]
+        cover = census_file('cover', span)
+        c = census(cover, window_seconds=120, run_per_hour=600, daemons={'cosmic-comp'},
+                   run_start=30, run_end=1150, run_pids={100})
+        expect('a census covering the run, logged against its process, stands', verdict(c), 'S152-LOAD: STANDS')
+        expect('the same census cut after its first fifteen blocks is refused',
+               _refuses(census, census_file('cut', span[:15]), 120, 600, {'cosmic-comp'}, 30, 1150, {100}), True)
+        expect('another run\'s census that ended 35 minutes before the launch is refused',
+               _refuses(census, census_file('before', [block(-2100, procs(0), run=800)]), 120, 600, {'cosmic-comp'},
+                        30, 1150, {100}), True)
+        expect('a census covering the span, logged against another process, is refused',
+               _refuses(census, cover, 120, 600, {'cosmic-comp'}, 30, 1150, {800}), True)
+        forked = census_file('forked', [block(60 * m, procs(m, setsid=True), run=99) for m in range(20)])
+        c = census(forked, window_seconds=120, run_per_hour=600, daemons={'cosmic-comp'},
+                   run_start=30, run_end=1150, run_pids={100, 99})
+        expect('a census logged against the setsid that forked the stage, recorded beside it, stands',
+               verdict(c), 'S152-LOAD: STANDS')
+        # A void run's census path reused by its restart, whose watcher logged before the first game:
+        # the earlier run's blocks end before this run's first game and are not read, so they name
+        # another process unrefused.
+        reused = census_file('reused', [block(-3000 + 60 * m, procs(m), run=800) for m in range(5)] + span)
+        c = census(reused, window_seconds=120, run_per_hour=600, daemons={'cosmic-comp'},
+                   run_start=30, run_end=1150, run_pids={100})
+        expect('an earlier run\'s blocks before this run\'s first game are not read', verdict(c), 'S152-LOAD: STANDS')
+        # The same restart whose watcher logged its first block only after the first game (the fast
+        # check of S376, as its reviewer built it): the earlier run's blocks to -100 against 800, the
+        # restart's from 70, the first game at 30. The earlier run's are dropped before the trim, so
+        # the late-start allowance applies to a restart as to a first launch.
+        earlier = [block(-340 + 60 * m, procs(m), run=800) for m in range(5)]
+        late = census_file('restart_late', earlier + [block(70 + 60 * m, procs(m)) for m in range(19)])
+        expect('a restart whose watcher logs first after the first game stands',
+               _read_verdict(late, 30, 1160, {100}), 'S152-LOAD: STANDS')
+        expect('read: the same, exit 0',
+               _exit(['read', late, '--run-start', '30', '--run-end', '1160', '--run-pid', '100']), 0)
+        # What that must not open: the late start is still held to 120 s; another process's block after
+        # the first game is still refused, overlapping run or interleaved watcher; and a census with
+        # no block of the run's is still refused.
+        expect('a restart whose watcher logs first 170 s after the first game is refused',
+               _read_verdict(census_file('restart_later', earlier + [block(200 + 60 * m, procs(m)) for m in range(16)]),
+                             30, 1150, {100}).startswith('REFUSED'), True)
+        expect('another run\'s census overlapping this run, from before its first game to its end, is refused',
+               _read_verdict(census_file('overlap', [block(-340 + 60 * m, procs(m), run=800) for m in range(25)]),
+                             30, 1150, {100}).startswith('REFUSED'), True)
+        mixed = earlier + [block(70 + 60 * m, procs(m), run=800 if m == 9 else 100) for m in range(19)]
+        expect('a block of another process among the restart\'s, after the first game, is refused',
+               _read_verdict(census_file('interleaved', mixed), 30, 1160, {100}).startswith('REFUSED'), True)
+        expect('the earlier run\'s blocks alone, nothing of this run\'s, are refused',
+               _read_verdict(census_file('earlier_only', earlier), 30, 1160, {100}).startswith('REFUSED'), True)
+        # The command line: the three values are required, and a refusal is the Refused path's.
+        expect('read: a covering census of the run stands, exit 0',
+               _exit(['read', cover, '--run-start', '30', '--run-end', '1150', '--run-pid', '100']), 0)
+        expect('read: another run\'s census prints S152-LOAD: REFUSED, exit 2',
+               _exit(['read', cover, '--run-start', '30', '--run-end', '1150', '--run-pid', '800']), 2)
+        expect('read: no verdict without the run\'s end and process',
+               _exit(['read', cover, '--run-start', '30']), 2)
+        expect('read: no verdict without the run\'s first game',
+               _exit(['read', cover, '--run-end', '1150', '--run-pid', '100']), 2)
         # The fixed numbers are the ones the step file and S152_load_baseline.txt state.
         expect('the fixed thresholds', (WINDOW_SECONDS, RUN_PER_HOUR), (120.0, 240.0))
         expect('systemd is a daemon, an agent is not', ('systemd' in DAEMONS, 'claude' in DAEMONS), (True, False))
@@ -379,6 +490,26 @@ def _refuses(function, *arguments):
     return False
 
 
+def _read_verdict(path, run_start, run_end, run_pids):
+    """The verdict on path under the fixed thresholds and daemons, or 'REFUSED: <why>'."""
+    try:
+        return verdict(census(path, run_start=run_start, run_end=run_end, run_pids=run_pids))
+    except Refused as e:
+        print('      refused: %s' % e)
+        return 'REFUSED: %s' % e
+
+
+def _exit(argv):
+    """main's status over argv; argparse's refusal of a missing argument is its own exit 2."""
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            return main(argv)
+    except SystemExit as e:
+        print('      argparse: %s' % (err.getvalue().strip().splitlines() or [''])[-1])
+        return e.code
+
+
 def main(argv):
     if argv[:1] == ['--self-test']:
         return self_test()
@@ -390,7 +521,14 @@ def main(argv):
     lg.add_argument('--watcher', type=int, required=True)
     rd = sub.add_parser('read')
     rd.add_argument('file')
-    rd.add_argument('--run-start', type=float, help="the run's start, epoch seconds: a census starting later is refused")
+    # The three are required (S376): a census not tied to its run gives no verdict.
+    rd.add_argument('--run-start', type=float, required=True,
+                    help="the run's first game, epoch seconds (preflight.txt's `launched`): a census starting later is refused")
+    rd.add_argument('--run-end', type=float, required=True,
+                    help="the run's end, epoch seconds (games.pgn's last write): a census ending earlier is refused")
+    rd.add_argument('--run-pid', type=int, action='append', required=True,
+                    help="a PID of the run's root as its stage recorded it (preflight.txt's `run pids`), once for "
+                         "each: a block logged against another process is refused")
     rd.add_argument('--detail', action='store_true')
     args = p.parse_args(argv)
     try:

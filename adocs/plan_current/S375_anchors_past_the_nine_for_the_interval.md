@@ -18,7 +18,7 @@ excludes:   DEC-258 (1)'s claim, which S152 read and which this step does not re
 decisions:  DEC-016, DEC-143, DEC-155, DEC-235, DEC-258, DEC-265, DEC-369, DEC-370, DEC-382, DEC-383, DEC-385 (to be recorded before the first new game)
 closes:     <!-- none: the owner's rulings of 2026-12-02 on S152's reading -->
 blocks:
-paused_by:  S376
+paused_by:
 author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185); the coordinator holds the runs
 done:
 
