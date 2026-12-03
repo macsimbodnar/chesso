@@ -51,6 +51,20 @@
 #  17. a stamp under 7 characters is refused; HEAD's full sha plays
 #  18. a candidate that never answers is refused, under a probe limit of
 #      `-k 1 5`, in about a second
+#  19. an opponent that exits unanswered on a `quit` already in its input,
+#      and answers in full when `quit` comes later, is identified
+#  20. an opponent that never exits on `quit` is identified from what it
+#      printed before the probe's limit ended it
+#  21. given a reference rating.sh as the third argument, the fastchess
+#      command line is the reference's byte for byte, in both modes
+#
+# 2026-12-02, S370: case 19 is Asymptote 0.8's and Daydreamer 2.0.0-pre2's
+# habit, met at S152's install. It was red on 0178dd8's script, which sent
+# `uci` and `quit` in one write -- two failures, the run refused before a game
+# with "engine_delta printed no 'id name' line within 5s of 'uci'" -- and every
+# other case green there; case 20 is Blunder 8.5.5's habit, green before and
+# after; case 21 is the diff S370's accept (3) is read from, and runs only
+# when asked.
 #
 # 2026-12-01, S349: the sandbox's commit was set up under "The banner asks git
 # for the candidate's commit", which was the behaviour F02 found and no case
@@ -64,12 +78,13 @@
 # what the machine has installed: nproc, timeout, gtimeout, sysctl and ordo are
 # absent until a case adds a stub for one of them.
 #
-# Usage: test_rating_script.sh <rating.sh> <build_release.sh>
+# Usage: test_rating_script.sh <rating.sh> <build_release.sh> [<reference rating.sh>]
 
 set -uo pipefail
 
 rating_script="${1:?path to rating.sh}"
 release_script="${2:?path to build_release.sh}"
+reference_script="${3:-}"
 failures=0
 
 fail()
@@ -78,7 +93,7 @@ fail()
   failures=$((failures + 1))
 }
 
-for script in "$rating_script" "$release_script"; do
+for script in "$rating_script" "$release_script" ${reference_script:+"$reference_script"}; do
   if [[ ! -r "$script" ]]; then
     echo "FAIL: no script at $script" >&2
     exit 1
@@ -554,6 +569,139 @@ if [[ "$(grep -c -x -- '-k 1 5' "$tmp/timeout_args" 2> /dev/null)" -ne 4 ]] \
 fi
 printf '#!/bin/sh\nshift 3\nexec "$@"\n' > "$tmp/stub/gtimeout"
 plant_candidate "Chesso $head_sha smoke"
+
+# Cases 19 and 20 each add one opponent to the sandbox's manifest, and the
+# three-row manifest is put back after each.
+cp "$tmp/references.tsv" "$tmp/references_three.tsv"
+add_opponent()
+{
+  printf '%s\t%s\t%s\tsmoke\ttag\tmd5\n' "$1" "$tmp/engine_$1" "$1-ccrl" >> "$tmp/references.tsv"
+}
+
+# 19. An opponent that acts on a `quit` already in its input before it
+#     answers `uci`, as Asymptote 0.8 and Daydreamer 2.0.0-pre2 did at S152's
+#     install on 2026-12-02: a line waiting within a second of `uci` is read
+#     first, and if it is `quit` the stub exits unanswered; with nothing
+#     waiting it answers in full and then reads until `quit` or the end of its
+#     input, so no probe can hang the case. Until S370 identify() sent `uci`
+#     and `quit` in one write, which this stub answers with nothing, so the
+#     run is refused before a game: "printed no 'id name' line within 5s of
+#     'uci'". The wait is `read -t 1`, a whole second because the bash 3.2
+#     macOS ships takes no fraction, and the case costs about that second.
+#     The precondition first: the stub is the habit it names, silent to `uci`
+#     and `quit` in one write.
+cat > "$tmp/engine_delta" << 'STUB'
+#!/bin/bash
+IFS= read -r line
+if IFS= read -r -t 1 line && [ "$line" = quit ]; then
+  exit 0
+fi
+printf 'id name delta\nuciok\n'
+while IFS= read -r line; do
+  [ "$line" = quit ] && exit 0
+done
+STUB
+chmod +x "$tmp/engine_delta"
+if [[ -n "$(printf 'uci\nquit\n' | "$tmp/engine_delta")" ]]; then
+  fail "19: precondition: the stub should print nothing to 'uci' and 'quit' sent in one write"
+fi
+add_opponent delta
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if grep -q 'RATING-RUN-FAILED:.*id name' "$tmp/out.txt" \
+   || ! grep -q -x 'opponents   alpha bravo charlie delta' "$tmp/out.txt"; then
+  fail "19: an engine that exits on a 'quit' already in its input was not identified"; show
+fi
+if [[ ! -r "$tmp/fastchess_args" ]] || ! grep -q -x -- 'name=delta' "$tmp/fastchess_args"; then
+  fail "19: the engine identified late did not reach fastchess as 'name=delta'"; show
+fi
+if ls -d "$tmp/out"/chesso-identify.* > /dev/null 2>&1; then
+  fail "19: identify() left a scratch directory in TMPDIR"
+fi
+cp "$tmp/references_three.tsv" "$tmp/references.tsv"
+
+# 20. An opponent that answers at once and never exits on `quit`, Blunder
+#     8.5.5's habit: its probe is ended by the limit identify() asks for, and
+#     the name it printed first still identifies it. The gtimeout stub is
+#     case 18's, enforcing the limit in one second rather than five, and it
+#     records each probe's limit, engine and exit status, so the case reads
+#     that every probe asked `-k 1 5` and that this one was ended by the
+#     limit -- 143, TERM -- and did not exit on `quit`.
+cat > "$tmp/engine_echo" << 'STUB'
+#!/bin/sh
+printf 'id name echo\nuciok\n'
+exec sleep 30
+STUB
+chmod +x "$tmp/engine_echo"
+cat > "$tmp/stub/gtimeout" << 'STUB'
+#!/bin/sh
+limit="$1 $2 $3"
+shift 3
+exec 3<&0
+"$@" <&3 3<&- &
+pid=$!
+( sleep 1; kill -TERM "$pid" 2> /dev/null; sleep 1; kill -KILL "$pid" 2> /dev/null ) > /dev/null 2>&1 &
+watch=$!
+wait "$pid"
+status=$?
+kill "$watch" 2> /dev/null
+printf '%s %s %s\n' "$limit" "$(basename "$1")" "$status" >> "$(dirname "$0")/../timeout_args"
+exit "$status"
+STUB
+chmod +x "$tmp/stub/gtimeout"
+add_opponent echo
+rm -f "$tmp/fastchess_args" "$tmp/timeout_args"
+status="$(run_sandbox)"
+if grep -q 'RATING-RUN-FAILED:.*id name' "$tmp/out.txt" \
+   || ! grep -q -x 'opponents   alpha bravo charlie echo' "$tmp/out.txt"; then
+  fail "20: an engine that never exits on 'quit' was not identified"; show
+fi
+if ! grep -q -x -- '-k 1 5 engine_echo 143' "$tmp/timeout_args" 2> /dev/null \
+   || [[ "$(grep -c -- '^-k 1 5 ' "$tmp/timeout_args" 2> /dev/null)" -ne 5 ]] \
+   || [[ "$(grep -c '' "$tmp/timeout_args" 2> /dev/null)" -ne 5 ]]; then
+  fail "20: expected five probes, four opponents and the candidate, each under '-k 1 5', and the stub's ended by the limit (143)"
+  sed 's/^/    /' "$tmp/timeout_args" >&2 2> /dev/null
+fi
+printf '#!/bin/sh\nshift 3\nexec "$@"\n' > "$tmp/stub/gtimeout"
+cp "$tmp/references_three.tsv" "$tmp/references.tsv"
+
+# 21. The fastchess command line against a reference rating.sh given as the
+#     third argument, in both modes: S370's accept (3), the diff DEC-143's
+#     A/A question is read from when a change means to leave play alone. The
+#     suite passes two arguments and skips it, because what to compare with
+#     is a property of the change being made. Both scripts run in this
+#     sandbox as it stands here -- three opponents, a clean tree, the
+#     candidate at HEAD -- and the one argument in which two runs of the same
+#     script differ, the snapshot's mktemp name, is masked before the diff.
+if [[ -n "$reference_script" ]]; then
+  for mode_arg in --bracket ""; do
+    label="${mode_arg:-rated}"
+    label="${label#--}"
+    for side in reference tested; do
+      if [[ "$side" == reference ]]; then
+        cp "$reference_script" "$tmp/rating.sh"
+      else
+        cp "$rating_script" "$tmp/rating.sh"
+      fi
+      chmod +x "$tmp/rating.sh"
+      rm -f "$tmp/fastchess_args"
+      status="$(run_sandbox "$mode_arg")"
+      if [[ ! -r "$tmp/fastchess_args" ]]; then
+        fail "21 ($label): the $side script never invoked fastchess"; show
+        : > "$tmp/fastchess_args"
+      fi
+      sed 's|/chesso-rated\.[A-Za-z0-9]*$|/chesso-rated.XXXXXX|' "$tmp/fastchess_args" > "$tmp/argv_$side"
+    done
+    if diff "$tmp/argv_reference" "$tmp/argv_tested" >&2; then
+      echo "21 ($label): fastchess argv identical to the reference's," \
+        "$(grep -c '' "$tmp/argv_tested") arguments, cksum $(cksum < "$tmp/argv_tested")"
+    else
+      fail "21 ($label): the fastchess command line differs from the reference's, diff above"
+    fi
+  done
+  cp "$rating_script" "$tmp/rating.sh"
+  chmod +x "$tmp/rating.sh"
+fi
 
 # 5. Static: no bare nproc, and both scripts parse.
 for script in "$rating_script" "$release_script"; do

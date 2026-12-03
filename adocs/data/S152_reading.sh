@@ -137,7 +137,37 @@ cd "$repo" || fail "cd $repo"
 coord="$repo/.tuning/coord/S152"
 sha256_of() { sha256sum "$1" 2> /dev/null | cut -d' ' -f1; }
 md5_of() { md5sum "$1" 2> /dev/null | cut -d' ' -f1; }
-ask_id() { { printf 'uci\nquit\n' | timeout -k 1 5 "$1" 2> /dev/null | sed -n 's/^id name //p' | head -1 | tr -d '\r'; } || true; }
+# Asking an engine `uci` (S370): `uci_answer` prints its whole answer, CR stripped, and sends `quit`
+# only once `uciok` is in it, the engine has ended, or 100 polls of 0.05 s have passed, a backstop
+# the engine's own `timeout -k 1 5` reaches first. Until S370 `uci` and `quit` went in one write, and
+# Asymptote 0.8 and Daydreamer 2.0.0-pre2 exit unanswered on a `quit` already in their input (this
+# step's install, 2026-12-02): TOOLCHAIN.md's "The chess oracle, and the one way to ask it that
+# lies" race, reached through `uci`. rating.sh's identify() asks the same way, so a probe still
+# refuses what rating.sh would. Status 2, and nothing printed, when no scratch directory can be made.
+uci_answer()
+{
+  local dir
+  dir="$(mktemp -d "${TMPDIR:-/tmp}/s152-uci.XXXXXX")" || return 2
+  {
+    {
+      printf 'uci\n'
+      polls=0
+      until grep -q '^uciok' "$dir/answer" 2> /dev/null || [[ -e "$dir/ended" ]] || ((polls >= 100)); do
+        sleep 0.05
+        polls=$((polls + 1))
+      done
+      printf 'quit\n'
+    } 2> /dev/null | { timeout -k 1 5 "$1" > "$dir/answer" 2> /dev/null; : > "$dir/ended"; }
+  } || true
+  tr -d '\r' < "$dir/answer"
+  rm -rf "$dir" || true
+}
+ask_id()
+{
+  local answer
+  answer="$(uci_answer "$1")" || return 2
+  { sed -n 's/^id name //p' <<< "$answer" | head -1; } || true
+}
 
 # The arguments each stage takes.
 bridges=("${BRIDGE_ORDER[0]}" "${BRIDGE_ORDER[1]}")
@@ -402,7 +432,7 @@ if [[ "$run" != "probe" ]]; then
   [[ -x "$binary" ]] || fail "no $binary; cmake --build build -j12 at HEAD first"
   newer="$(find src cmake CMakeLists.txt -type f -newer "$binary" 2> /dev/null | head -3)"
   [[ -z "$newer" ]] || fail "sources newer than $binary: $newer"
-  id="$(ask_id "$binary")"
+  id="$(ask_id "$binary")" || fail "no scratch directory under ${TMPDIR:-/tmp} to ask $binary for its name"
   [[ "$id" =~ ^Chesso\ ([0-9a-f]+)\ native$ ]] || fail "$binary says 'id name $id', not 'Chesso <sha> native'"
   [[ "$head" == "${BASH_REMATCH[1]}"* || "${BASH_REMATCH[1]}" == "$head"* ]] || fail "$binary was built from ${BASH_REMATCH[1]}, not $head"
   got_bench="$("$binary" bench 2> /dev/null | tail -1 | awk '{ print $1 }')"
@@ -418,7 +448,7 @@ check_row()
   IFS='|' read -r uci bin ccrl md5 <<< "$1"
   [[ -x "$bin" ]] || fail "$bin is not executable"
   [[ "$(md5_of "$bin")" == "$md5" ]] || fail "$bin is not md5 $md5"
-  got="$(ask_id "$bin")"
+  got="$(ask_id "$bin")" || fail "no scratch directory under ${TMPDIR:-/tmp} to ask $bin for its name"
   [[ "$got" == "$uci" ]] || fail "$bin says 'id name $got', the manifest '$uci'"
   note "anchor      $uci ($ccrl)  md5 $md5  answers its name"
 }
@@ -426,12 +456,12 @@ list_names=()
 case "$run" in
   probe)
     [[ -x "$cand_bin" ]] || fail "$cand_bin is not executable"
-    got="$(ask_id "$cand_bin")"
+    got="$(ask_id "$cand_bin")" || fail "no scratch directory under ${TMPDIR:-/tmp} to ask $cand_bin for its name"
     [[ "$got" == "$cand_uci" ]] || fail "$cand_bin says 'id name $got', not '$cand_uci'"
     for b in "${bridges[@]}"; do [[ "$b" != "$cand_uci" ]] || fail "the candidate is a bridge"; done
     cand_md5="$(md5_of "$cand_bin")"
     note "probing     $cand_uci ($cand_list)  $cand_bin  md5 $cand_md5"
-    { printf 'uci\nquit\n' | timeout -k 1 5 "$cand_bin" 2> /dev/null | tr -d '\r'; } > "$out/options.txt" || true
+    uci_answer "$cand_bin" > "$out/options.txt" || fail "no scratch directory under ${TMPDIR:-/tmp} to ask $cand_bin for its options"
     grep -q '^uciok' "$out/options.txt" || fail "$cand_bin did not answer uciok within 5 s"
     while IFS= read -r line; do note "            $line"; done < <(grep -E '^option name (Threads|Hash) ' "$out/options.txt")
     printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$cand_uci" "$cand_bin" "$cand_list" "probe" "probe" "$cand_md5" > "$out/manifest.tsv"

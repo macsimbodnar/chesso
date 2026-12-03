@@ -160,16 +160,51 @@ fi
 # 3.99.36`, has no published rating, and would have been anchored at the tag
 # build's 1792. A gauntlet whose opponent is not the engine the anchor belongs
 # to produces a number that looks fine and means nothing.
-# `|| true` is not swallowing an error, it is the point. Not every engine exits
-# on `quit` -- Blunder 8.5.5 does not -- so `timeout` returns 124 for a probe
-# that in fact succeeded and printed the name. Under `set -euo pipefail` that
-# 124 propagates out of the command substitution and kills the script with no
-# message and a zero-byte log, which is exactly what it did before this line
-# read the way it does now. The probe's real result is the string, and an empty
-# string is checked for by the caller.
+#
+# `quit` GOES ONLY AFTER THE ENGINE HAS ANSWERED, S370. Until then `uci` and
+# `quit` went in one write, and on 2026-12-02 Asymptote 0.8 and Daydreamer
+# 2.0.0-pre2 printed nothing to it: each acts on a `quit` already in its input
+# before it answers, and answers in full when `quit` comes later -- the race
+# TOOLCHAIN.md's "The chess oracle, and the one way to ask it that lies" names
+# for `go`, reached through `uci`. So the engine's answer goes to a scratch
+# file the writer can read, and the writer sends `uci`, polls that file every
+# 0.05 s, and sends `quit` once `uciok` is in it, once the engine has ended
+# (`ended`, written when the limit returns), or after 100 polls, a backstop
+# the engine's own limit reaches first. A quick engine costs one poll, where
+# a fixed pause before `quit` would cost its whole length every time. Every
+# wait is bounded, nothing is left running in the background, and the scratch
+# directory is removed before identify() returns. Status 2, and no name, when
+# no scratch directory can be made, so the caller does not blame the engine.
+#
+# `|| true` is not swallowing an error, it is the point: no status the probe
+# ends on is a verdict. Not every engine exits on `quit` -- Blunder 8.5.5 does
+# not -- so `timeout` returns 124 for a probe that in fact succeeded and printed
+# the name, and under `set -euo pipefail` that 124 once propagated out of the
+# command substitution and killed the script with no message and a zero-byte
+# log. Since S370 the engine's side of the pipe ends on writing `ended`, which
+# keeps the 124 off it, and the writer's side ends on SIGPIPE, 141, whenever an
+# engine answers and exits without reading its input, as most stubs in
+# tests/test_rating_script.sh do. The probe's real result is the string, and
+# an empty string is checked for by the caller.
 identify() {
-  { printf 'uci\nquit\n' | "$timeout_cmd" -k 1 5 "$1" 2> /dev/null \
-    | sed -n 's/^id name //p' | head -1 | tr -d '\r'; } || true
+  local dir
+  dir="$(mktemp -d "${TMPDIR:-/tmp}/chesso-identify.XXXXXX")" || return 2
+  {
+    {
+      printf 'uci\n'
+      polls=0
+      until grep -q '^uciok' "$dir/answer" 2> /dev/null || [[ -e "$dir/ended" ]] \
+        || ((polls >= 100)); do
+        sleep 0.05
+        polls=$((polls + 1))
+      done
+      printf 'quit\n'
+    } 2> /dev/null \
+      | { "$timeout_cmd" -k 1 5 "$1" > "$dir/answer" 2> /dev/null; : > "$dir/ended"; }
+  } || true
+  { sed -n 's/^id name //p' "$dir/answer" | head -1 | tr -d '\r'; } || true
+  # rm prints its own error; a scratch directory left behind refuses nothing.
+  rm -rf "$dir" || true
 }
 
 names=()
@@ -179,7 +214,8 @@ ccrl_names=()
 while IFS=$'\t' read -r uci_name binary ccrl_name _source _tag _md5; do
   [[ -z "${uci_name:-}" || "${uci_name:0:1}" == "#" ]] && continue
   [[ -x "$binary" ]] || fail "manifest names $binary, which is not executable"
-  got="$(identify "$binary")"
+  got="$(identify "$binary")" \
+    || fail "no scratch directory under ${TMPDIR:-/tmp} to ask $binary for its name"
   [[ -n "$got" ]] || fail "$binary printed no 'id name' line within 5s of 'uci'"
   [[ "$got" == "$uci_name" ]] \
     || fail "$binary says 'id name $got', manifest says '$uci_name'"
@@ -270,7 +306,8 @@ head_tree="$(git -C "$repo" rev-parse 'HEAD^{tree}')" \
 tree_dirty=0
 [[ "$wt_tree" == "$head_tree" ]] || tree_dirty=1
 
-cand_id="$(identify "$snapshot")"
+cand_id="$(identify "$snapshot")" \
+  || fail "no scratch directory under ${TMPDIR:-/tmp} to ask the candidate $snapshot for its name"
 [[ -n "$cand_id" ]] \
   || fail "the candidate $candidate printed no 'id name' line within 5s of 'uci'"
 cand_engine="${cand_id%% *}"

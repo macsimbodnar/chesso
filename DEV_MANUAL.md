@@ -5289,6 +5289,23 @@ the first install of this set put the Rustic workspace development build
 (`id name engine 3.99.36`) at `/usr/games/rustic`, which has no published rating
 and would have been anchored at the tag build's.
 
+**`quit` is sent only after the engine has answered, since S370.** `identify()`
+sends `uci` alone, writes the engine's answer to a scratch directory under
+`$TMPDIR` (`/tmp` when unset), polls it every 0.05 s, and sends `quit` once
+`uciok` is in it, once the engine has ended, or after 100 polls, a backstop the
+engine's own limit reaches first: `timeout -k 1 5` (`gtimeout` on macOS), so
+`TERM` at 5 s and `KILL` a second later. `id name` is read from what the engine
+printed, and the scratch directory is removed before the next engine is asked;
+one that cannot be made is refused by that name, not blamed on the engine. A
+quick engine costs one poll. Until S370 `uci` and `quit` went in one write, and
+on 2026-12-02 Asymptote 0.8 and Daydreamer 2.0.0-pre2 printed nothing to it:
+each acts on a `quit` already in its input before answering, and answers in
+full when `quit` comes later -- `TOOLCHAIN.md`'s "The chess oracle, and the one
+way to ask it that lies" race, reached through `uci`. An engine that never exits
+on `quit`, as Blunder 8.5.5 does not, is ended by the limit and identified from
+what it printed first. `adocs/data/S152_reading.sh` asks the same way, for a
+probe's `id name` and its `options.txt`.
+
 **The candidate is asked too, since S349, and refused unless it is `HEAD`.**
 `rating.sh` plays a snapshot of `build/src/chesso` and does not build it, so
 build it first. Before a game it asks the snapshot for `id name` --
