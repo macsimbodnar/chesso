@@ -1,0 +1,11 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Drofa_3.1.0_20261203_103321 .tuning/s375_probe_drofa-3.1.0.console .tuning/s375_probe_drofa-3.1.0.census
+S152-LOAD: STANDS
+S152 probe reading: Drofa 3.1.0 (list Drofa 3.1.0), /home/max/ws/chesso/.tuning/s152_probe_Drofa_3.1.0_20261203_103321
+  A0 ok   census: S152-LOAD: STANDS
+  A1 ok   probe: S152-PROBE-RUN-DONE OK /home/max/ws/chesso/.tuning/s152_probe_Drofa_3.1.0_20261203_103321
+  A2 ok   0 time forfeit(s) in its games
+  A3 ok   400 games, 200 and 200 against the bridges; Threads default 1; Hash max 65536
+  A4 ok   max CPU over age 0.576 against 0.80
+  A5 ok   solved 3054.4 (3055.5 on Leorik 2.4, 3053.3 on Weiss 1.1), list 2995, off +59.4 against 100
+S152-PROBE ADMIT Drofa 3.1.0
+rc=0

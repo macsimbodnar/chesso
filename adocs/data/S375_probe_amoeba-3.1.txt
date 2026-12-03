@@ -1,0 +1,10 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Amoeba_3.1.l64p_l_20261203_113803 .tuning/s375_probe_amoeba-3.1.console .tuning/s375_probe_amoeba-3.1.census
+S152-LOAD: STANDS
+S152-READ-VOID probe /home/max/ws/chesso/.tuning/s152_probe_Amoeba_3.1.l64p_l_20261203_113803: S152-PROBE-RUN-DONE INVALID /home/max/ws/chesso/.tuning/s152_probe_Amoeba_3.1.l64p_l_20261203_113803
+  the void's cause, from the log and the PGN (no result read):
+  log: [WARN  ] [11:38:57.076173] <                    > fastchess --- Warning; Illegal move a2a1R played by Amoeba 3.1.l64p-l
+  log: [WARN  ] [11:39:10.627289] <                    > fastchess --- Warning; Illegal move g7g8B played by Amoeba 3.1.l64p-l
+  log: [WARN  ] [11:39:27.253466] <                    > fastchess --- Warning; Illegal move a7a8R played by Amoeba 3.1.l64p-l
+  log: [WARN  ] [11:39:30.585375] <                    > fastchess --- Warning; Illegal move c7c8Q played by Amoeba 3.1.l64p-l
+  log: [WARN  ] [11:39:57.300908] <                    > fastchess --- Warning; Illegal move b2b1R played by Amoeba 3.1.l64p-l
+rc=1

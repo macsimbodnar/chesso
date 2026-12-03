@@ -1,0 +1,11 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Counter_3.7_20261203_092903 .tuning/s375_probe_counter-3.7.console .tuning/s375_probe_counter-3.7.census
+S152-LOAD: STANDS
+S152 probe reading: Counter 3.7 (list Counter 3.7), /home/max/ws/chesso/.tuning/s152_probe_Counter_3.7_20261203_092903
+  A0 ok   census: S152-LOAD: STANDS
+  A1 ok   probe: S152-PROBE-RUN-DONE OK /home/max/ws/chesso/.tuning/s152_probe_Counter_3.7_20261203_092903
+  A2 ok   0 time forfeit(s) in its games
+  A3 ok   400 games, 200 and 200 against the bridges; Threads default 1; Hash max 65536
+  A4 ok   max CPU over age 0.558 against 0.80
+  A5 ok   solved 3009.6 (3005.8 on Leorik 2.4, 3013.4 on Weiss 1.1), list 3003, off +6.6 against 100
+S152-PROBE ADMIT Counter 3.7
+rc=0

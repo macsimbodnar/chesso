@@ -5245,17 +5245,19 @@ and no marker on the machine this project is developed on
 **Run it when substantial work has been done to the engine, and not on a
 threshold.** DEC-074 is the owner's decision and it replaced DEC-071's "any
 landed step an SPRT credits with 20 Elo or more". Per-change decisions belong to
-the SPRT; a rated run costs about 4 h 5 m to 4 h 40 m at 10+0.2 over the nine
-anchors S152 left -- S267's second gauntlet played 4676 games in 3 h 10 m 55 s
-at concurrency 12, 1470 games an hour, and S264's smoke run read 1299, so
-`668 x pairings / 1470` to `/ 1299` hours -- and "substantial" is the owner's
-judgement rather than something an agent totals up and books for itself.
+the SPRT; a rated run over the sixteen anchors in `references.tsv` since S375
+costs about 7 h 15 m to 8 h 15 m at 10+0.2 -- S152's claim played 6012 games in
+4 h 18 m 49 s, 1393.7 games an hour, S267's second gauntlet read 1470 and S264's
+smoke run 1299, so `668 x pairings / 1470` to `/ 1299` hours, and about three
+times that at 30+0.6 (S152's second control read 461.7) -- and "substantial" is
+the owner's judgement rather than something an agent totals up and books for
+itself.
 
 **The two numbers are never quoted against each other.** `ordo`'s intervals are
 trinomial; every SPRT verdict here runs `model=normalized` and reports nElo.
 
 **`ROUNDS` is rounds per pairing, and each round is two games.** The totals
-above are for the nine engines in `references.tsv` today -- `rounds x pairings x
+above are for the sixteen engines in `references.tsv` today -- `rounds x pairings x
 2` -- so they move when the manifest does, and the run prints the derived total
 before it plays. The rated default is 334 rounds = **668 games per pairing**,
 which is measured and not chosen: S087 got +/-34 at 334 games per pairing and
@@ -5357,10 +5359,16 @@ fastchess writes into the PGN, the console and ordo's tables:
 match on `chesso` reads both, and S240's PGN solved to the same table under
 either name (S349's step file).
 
-**The set is nine rungs from seven families, 2388 to 3153 on the list computed
-2026-11-28**: Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5 and Leorik 2.4 (S087,
-S088), Weiss 1.1 at 2987 and Stash v30.0 at 3153 (S264), then Nawito 22.07 at
-2743, Puffin 5.0 at 2978 and FabChess 1.16 at 3053 (S152). The two S264 rungs
+**The set is sixteen rungs from fourteen families, 2388 to 3153 on the list
+computed 2026-11-28**: Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5 and Leorik 2.4
+(S087, S088), Weiss 1.1 at 2987 and Stash v30.0 at 3153 (S264), Nawito 22.07 at
+2743, Puffin 5.0 at 2978 and FabChess 1.16 at 3053 (S152), then Inanis 1.5.0 at
+2994, Drofa 3.1.0 at 2995, Marvin 3.5.0 at 2996, Altair 3.0.0 at 2999, Counter
+3.7 at 3003, Topple 0.7.5 at 3004 and Bread 1.6.0 at 3008 (S375, DEC-385), seven
+families new to the set added for the owner's bar, the interval of the anchor
+mean above 3000 at both controls. S152's claim and its second control were read
+on the first nine; S375's extension plays the claim's engine against the seven
+alone and reads them with the nine in one sweep (its section below). The two S264 rungs
 exist because S240's top anchor, Leorik 2.4 at 2830, still outscored chesso, and
 S152's reading near 3000 would otherwise be solved past the top of the set;
 Weiss puts a rung at the mark. Stash v21.0, S088's fifth rung, left at S152
@@ -5370,9 +5378,13 @@ FabChess near the mark, three families new to the set, each chosen by a rule
 written before the list was ranked and admitted by a probe chesso does not play
 (DEC-382 (2), DEC-383; the slot below the mark stayed empty, and two first
 choices failed their probes: Amoeba 3.4 on illegal moves, Supernova 2.4 on
-disconnects). The choices, the
-candidates refused and why are in `adocs/data/S264_anchors.md` and
-`adocs/data/S152_candidates.tsv` with S152's step file; the binaries live in
+disconnects). S375's seven were chosen the same way, by a rule fixed before
+its window was ranked, from twelve candidates: two did not build, and three were
+rejected by their probes -- Pingu 4.0.0 on stalls and Amoeba 3.1 on uppercase
+promotions, each its own void, and Monolith 2 on two time forfeits. The choices,
+the candidates refused and why are in `adocs/data/S264_anchors.md`,
+`adocs/data/S152_candidates.tsv` and `adocs/data/S375_ccrl_window_2026-11-28.tsv`
+with S152's and S375's step files; the binaries live in
 `/home/max/ws/engines/` (DEC-069), each row's header note in `references.tsv`
 says how it was built or fetched.
 
@@ -5393,13 +5405,15 @@ comes first; no anchor in the set has a twin.
 
 `option.Threads` is deliberately not sent, and chesso's is `min 1 max 1`. The
 four S087 and S088 engines and Nawito 22.07 do not expose it; Weiss 1.1, Stash
-v30.0, Puffin 5.0 and FabChess 1.16 do, with a default of 1, so not sending it
-keeps every engine on one thread. `option.Hash=128` is inside every engine's
-maximum, and the binding one is Puffin 5.0's 512 MB, then Leorik's 2047 (2.1
-and 2.4 alike) and Nawito 22.07's 2048; the Blunders allow 32000, Weiss 1.1
-65536, FabChess 1.16 131072 and Stash v30.0 33554432. All
-read from each binary's own `uci` answer, on 2026-10-13 (S264) and on
-2026-12-02 for S152's three. The 256 MB once named here as the binding maximum
+v30.0, Puffin 5.0, FabChess 1.16 and S375's seven do, with a default of 1 (Bread
+1.6.0's maximum is 1), so not sending it keeps every engine on one thread.
+`option.Hash=128` is inside every engine's maximum, and the binding one is
+Puffin 5.0's 512 MB, then Altair 3.0.0's 1024, Leorik's 2047 (2.1 and 2.4
+alike), Nawito 22.07's 2048 and Bread 1.6.0's 4096; the Blunders allow 32000,
+Weiss 1.1, Counter 3.7 and Drofa 3.1.0 65536, FabChess 1.16, Marvin 3.5.0 and
+Topple 0.7.5 131072, Inanis 1.5.0 1048576 and Stash v30.0 33554432. All read
+from each binary's own `uci` answer, on 2026-10-13 (S264), on 2026-12-02 for
+S152's three and on 2026-12-03 for S375's seven. The 256 MB once named here as the binding maximum
 belonged to the first set's Blunder 5.0.0.
 
 **Weiss 1.1 crashes on a `go` sent before any `isready`**: its hash table is
@@ -5607,7 +5621,8 @@ bar for starting the network is the interval above 3000 at both controls, 10+0.2
 and 30+0.6 (S375's step file). S375 adds anchors chosen by a rule written before
 the list was ranked, admits each with `S152_reading.sh probe` unchanged, plays the
 claim's engine against the admitted only, and reads them with the nine in one
-sweep:
+sweep. Seven were admitted on 2026-12-03 (the set above), so the extension plays
+4676 games at each control and the pooled reading is over sixteen anchors:
 
 ```bash
 adocs/data/S375_reading.sh check ext 10+0.2 && adocs/data/S375_reading.sh ext 10+0.2    # the extension at 10+0.2

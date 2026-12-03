@@ -8,7 +8,7 @@ closes:     <!-- none: found by S152's install, 2026-12-02, not by an audit -->
 blocks:
 paused_by:
 author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185), 2026-12-02
-done:
+done:       2026-12-03 -- accepts (1)-(4) hold. (1) tests/test_rating_script.sh cases 19-21: red seen on 0178dd8's rating.sh, case 19 alone (2 failures, "engine_delta printed no 'id name' line within 5s of 'uci'"), green after; case 20 (never exits on quit) green before and after. (2) S152_reading.sh's uci_answer/ask_id ask the same way; check probe on case 19's stub printed "probing delta" with its options.txt and identified both bridges; at 42378ca it refused at the list step, the day's page not cached and nothing allowed to leave the machine (curl stand-in); at 8c3cd75, 09:07, the page cached, it ran through to S152-CHECK-OK (.tuning/coord/S152/check_probe_delta_20261203_090748/), and the same function then asked S375's ten candidates in their own check probe, ten of ten S152-CHECK-OK. (3) case 21: fastchess argv identical to 0178dd8's, 43 arguments, bracket and rated, and a one-token mutant reference fails it; the coordinator ruled on that evidence that DEC-143 owes no A/A; the real engine (chesso-0178dd8-native) answers "Chesso 0178dd8 native" through the old and the new form, its whole uci answer byte-identical. (4) references.tsv header and DEV_MANUAL.md updated; MANUAL.md checked, no change. Design: quit only after uciok, the end of the engine or 100 polls of 0.05 s, under timeout -k 1 5; the test's time 3.7 s -> about 12.5 s, a real run about a second. Fast check: no defect; its gap, the anchors never asked through the new function, closed after the commit -- all nine identified through identify() and ask_id; two trivial notes kept: a full disk is blamed on the engine, and an engine that never prints uciok is ended by TERM at the limit. Asymptote 0.8 and Daydreamer 2.0.0-pre2, empty through the old form, are identified through the new. Gate: tools/gate.sh green, fast suite 69/69 in both builds; no src/ change, no Bench.
 
 ## Why
 
@@ -207,3 +207,70 @@ run asks ten engines: about a second, the 0.06 s measured on chesso above being 
 
 **What remains.** The coordinator's gate in the main tree, both builds; then `check probe` by hand, accept (2), after
 the code commit (the earlier section's item 6); the fast check; the stamp.
+
+## Results after the commit, 2026-12-03, 08:03 to 08:05 CET (the implementer's, merged by the coordinator)
+
+Written 2026-12-03 08:05 CET by S370's implementer. Run 08:03 to 08:05 CET in the main tree at HEAD 42378ca (on
+f75e546), its harness files equal to HEAD; `identify()` in 42378ca's `rating.sh` byte-identical to the worktree's
+that the red and green ran on. Nothing tracked was edited; no build, suite or match.
+
+How the probes were run: a `timeout` stand-in first on PATH recorded each probe's PID and `exec`ed the real
+`/usr/bin/timeout` with the arguments unchanged (`-k 1 5` every time), so each probe's process group could be checked
+by its PID afterwards; scratch under the session's scratchpad (`TMPDIR` there). After every block, no process was
+left in any recorded PID's group, and no scratch directory was left.
+
+**Accept (2), `check probe` on case 19's stub, by hand.** `adocs/data/S152_reading.sh check probe delta <stub>
+"Asymptote 0.8"` from the main tree. The stub is case 19's with one `option name Hash` line added after `uciok`, so
+the options capture has a line to show; it was silent to `uci` and `quit` in one write (checked first). Nothing may
+leave the machine today and the day's list page was not cached (`ccrl_2026-12-03.html` absent; 12-02's present), so
+a `curl` stand-in on PATH refused offline (exit 7). The stage asks the stub and the bridges before the list step, so
+both ran unchanged; it then refused at the list, as written. Output (`.tuning/coord/S152/check_probe_delta_20261203_080349/`):
+
+```
+S152 probe, check, 2026-12-03 08:03:49 +0100
+head        42378ca (2026-12-03 08:02:01 +0100)
+machine     kernel 7.2.15-76070215-generic, 12 cores, governor powersave (read, not set), load 0.17
+fastchess   fastchess alpha 1.8.1 20260720-daa3ea2; ordo 1.2.6
+probing     delta (Asymptote 0.8)  .../s370post/stub_delta  md5 e6b920b94aa53997cfbad334596ae26b
+            option name Hash type spin default 16 min 1 max 1024
+anchor      Leorik 2.4 (Leorik 2.4)  md5 8e53f8903322383a831e1e0a8a8630bc  answers its name
+anchor      Weiss 1.1 (Weiss 1.1)  md5 a7868b74724741e357ae6c3ea23f3ecf  answers its name
+curl stand-in: not fetched: -sSL --fail --max-time 120 -o .../.tuning/coord/S152/list/ccrl_2026-12-03.html.part https://computerchess.org.uk/ccrl/404/rating_list_all.html
+S152-CHECK-FAILED: S152 probe: the list at https://computerchess.org.uk/ccrl/404/rating_list_all.html did not answer; nothing was played -- retry later
+```
+
+`ask_id` returned `delta` (the stage refuses any other answer before the `probing` line), and `options.txt` holds
+`id name delta`, `uciok`, `option name Hash ...`. `S152-CHECK-OK` was not reached, for the list alone; no `.part`
+file was left.
+
+**The fast check's gap: the nine anchors through the committed functions.** `identify()` and `uci_answer`/`ask_id`
+copied out of 42378ca into a script outside the repository, each of `references.tsv`'s nine rows (42378ca's) asked
+once through each, under `set -euo pipefail`, 08:04:12 to 08:04:18:
+
+| manifest name | binary | `identify()` | s | `ask_id` | s |
+|---|---|---|---|---|---|
+| Blunder 7.1.0 | blunder-7.1.0.bin | Blunder 7.1.0 | 0.07 | Blunder 7.1.0 | 0.10 |
+| Leorik 2.1 | Leorik-2.1.bin | Leorik 2.1 | 0.22 | Leorik 2.1 | 0.22 |
+| Blunder 8.5.5 | blunder-8.5.5.bin | Blunder 8.5.5 | 1.63 | Blunder 8.5.5 | 1.70 |
+| Nawito-22.07 | nawito-22.07.bin | Nawito-22.07 | 0.09 | Nawito-22.07 | 0.10 |
+| Leorik 2.4 | Leorik-2.4.bin | Leorik 2.4 | 0.29 | Leorik 2.4 | 0.28 |
+| Puffin 5.0 | puffin-5.0.bin | Puffin 5.0 | 0.27 | Puffin 5.0 | 0.22 |
+| Weiss 1.1 | weiss-1.1.bin | Weiss 1.1 | 0.07 | Weiss 1.1 | 0.10 |
+| FabChess v1.16 BMI2 | fabchess-1.16.bin | FabChess v1.16 BMI2 | 0.19 | FabChess v1.16 BMI2 | 0.13 |
+| Stash v30.0 | stash-30.0.bin | Stash v30.0 | 0.06 | Stash v30.0 | 0.06 |
+
+Nine of nine equal to the manifest through both, no refusal; 18 probes, none left running. Blunder 8.5.5 ended
+itself in about 1.6 s, under the 5-s limit, where `rating.sh`'s comment says it does not exit on `quit` (it may end on
+end of input; not looked into, and nothing depends on it).
+
+**The two engines that caused the step** (information only; neither is a candidate today), from
+`/home/max/ws/engines/`:
+
+| binary | old form, `uci` and `quit` in one write | `identify()` | `ask_id` |
+|---|---|---|---|
+| asymptote-0.8.bin | (empty) 0.01 s | Asymptote 0.8, 0.07 s | Asymptote 0.8, 0.09 s |
+| daydreamer-2.0.0-pre2.bin | (empty) 0.09 s | Daydreamer 2.0.0-pre2 (2.0.0-pre2-dirty-97e5c32), 0.06 s | the same, 0.06 s |
+
+The old form reproduces the defect on both; the new functions identify both.
+
+**Accept (2), reached at 09:07 CET at `8c3cd75` (the coordinator).** The same command, the day's page then cached (`.tuning/coord/S152/list/ccrl_2026-12-03.html`, fetched once that morning by the stage's plain `curl`): the preflight shows the stub asked (`id name delta`, `uciok` in `options.txt`), both bridges answering their names, the list read and the stage at `command probe`; it ended `S152-CHECK-OK` (`.tuning/coord/S152/check_probe_delta_20261203_090748/`). S375's ten candidates were then each asked by the same function in their own `check probe` between 09:08 and 12:22, ten of ten `S152-CHECK-OK` (`.tuning/coord/S375/probe_chain.log`).

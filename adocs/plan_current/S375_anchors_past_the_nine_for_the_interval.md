@@ -15,7 +15,7 @@ excludes:   DEC-258 (1)'s claim, which S152 read and which this step does not re
             its stopping rule; anything of a network for this engine (DEC-378); the release's own gauntlet, which is
             a later step; changing how a candidate is asked or admitted after its install or probe is seen
             (DEC-382 (7)); chess judgement of any kind
-decisions:  DEC-016, DEC-143, DEC-155, DEC-235, DEC-258, DEC-265, DEC-369, DEC-370, DEC-382, DEC-383, DEC-385 (to be recorded before the first new game)
+decisions:  DEC-016, DEC-143, DEC-155, DEC-235, DEC-258, DEC-265, DEC-369, DEC-370, DEC-382, DEC-383, DEC-384, DEC-385
 closes:     <!-- none: the owner's rulings of 2026-12-02 on S152's reading -->
 blocks:
 paused_by:
@@ -664,3 +664,69 @@ page (or fetches it, once, as the first `check probe` would), reads no pins, and
 `.tuning/coord/S375/`. It starts the stub, Leorik 2.4 and Weiss 1.1 for about a second each to ask their names, so
 it runs between two probes, never while one plays (a census would count them, and the orphan check before the next
 launch would see any left alive).
+
+## The probes, 2026-12-03 09:08 to 12:42 (launched, watched and read by the coordinator)
+
+Recorded by the implementing agent at 12:44 to 13:05 from the ten records `adocs/data/S375_probe_<slug>.txt` and the
+probes' run directories `.tuning/s152_probe_*_20261203_*` (launched: `preflight.txt`'s `launched` line; end:
+`games.pgn`'s last write), every figure re-read from them; the chain's own log is
+`.tuning/coord/S375/probe_chain.log`. Each probe: `S152_reading.sh probe` unchanged at HEAD `8c3cd75`, bridges
+Leorik 2.4 and Weiss 1.1, chesso absent, 400 games at 10+0.2, Hash 128, concurrency 12, one at a time from
+`.tuning/coord/S375/probe_commands.sh`, its watcher and census armed at launch, `run pids` and the banner checked
+(`S152-BANNER-OK ... head 8c3cd75` each). **Every census read `S152-LOAD: STANDS`**, and the orphan check printed
+nothing before each launch and after each marker (the coordinator's).
+
+| # | candidate (list) | OUT `.tuning/s152_probe_..._20261203_` | launched | last game | verdict | A4 CPU | A5 solve (Leorik 2.4 / Weiss 1.1), off the list |
+|---|---|---|---|---|---|---|---|
+| 1 | Altair 3.0.0 (2999) | `Altair_..._090857` | 09:08:58 | 09:28:21 | **ADMIT** | 0.533 | 2931.4 (2927.9 / 2934.8), -67.6 |
+| 2 | Counter 3.7 (3003) | `Counter_3.7_..._092903` | 09:29:34, 30 s load wait | 09:49:00 | **ADMIT** | 0.558 | 3009.6 (3005.8 / 3013.4), +6.6 |
+| 3 | Marvin 3.5.0 (2996) | `Marvin_3.5.0_..._095009` | 09:50:10 | 10:10:33 | **ADMIT** | 0.586 | 3004.6 (3039.8 / 2969.3), +8.6 |
+| 4 | Topple 0.7.5 (3004) | `Topple_0.7.5_..._101115` | 10:12:01, 45 s | 10:32:12 | **ADMIT** | 0.548 | 2983.3 (2967.3 / 2999.3), -20.7 |
+| 5 | Drofa 3.1.0 (2995) | `Drofa_3.1.0_..._103321` | 10:33:22 | 10:53:32 | **ADMIT** | 0.576 | 3054.4 (3055.5 / 3053.3), +59.4 |
+| 6 | Pingu 4.0.0 (2994) | `Pingu_4.0.0_..._105427` | 10:54:43, 15 s | 11:15:54 | **REJECT, A1** (its own void) | -- | not read |
+| 7 | Inanis 1.5.0 (2994) | `Inanis_1.5.0_..._111658` | 11:16:59 | 11:36:37 | **ADMIT** | 0.515 | 3005.2 (3016.3 / 2994.1), +11.2 |
+| 8 | Amoeba 3.1 (2992) | `Amoeba_3.1.l64p_l_..._113803` | 11:38:04 | 11:58:58 | **REJECT, A1** (its own void) | -- | not read |
+| 9 | Bread 1.6.0 (3008) | `Bread_Engine_1.6.0_..._120028` | 12:00:29 | 12:21:21 | **ADMIT** | 0.549 | 2943.4 (2903.3 / 2983.4), -64.6 |
+| 10 | Monolith 2 (3012) | `Monolith_2_..._122234` | 12:22:35 | 12:41:37 | **REJECT, A2** | 0.544 | 3068.4 (3080.5 / 3056.3), +56.4 |
+
+Each of the seven admitted: A2 0 time forfeits, A3 400 games, 200 against each bridge, Threads default 1 and the
+Hash maximum the install read. Each probe took 19.0 to 21.2 minutes from launch to its last game.
+
+**The three rejections**, each by the rule as written:
+
+- **Pingu 4.0.0**: `S152-PROBE-RUN-DONE INVALID`. 54 of its 400 games ended `[Termination "abandoned"]`; the log's
+  108 lines matching the void pattern are 54 `Engine Pingu 4.0.0 stalls` and 54 `Game <n> between ... stalled /
+  disconnected`, every one a game of Pingu's (34 against Leorik 2.4, 20 against Weiss 1.1); no bridge stalled.
+  **The coordinator's ruling: the candidate's own void, rejected under A1, not replayed** (DEC-383 (3), DEC-385
+  (3)). Its 8 smoke games at the install were clean.
+- **Amoeba 3.1**: `S152-PROBE-RUN-DONE INVALID`. 27 of its 400 games ended `[Termination "illegal move"]`, and the
+  log's 27 matching lines are each `Warning; Illegal move <move> played by Amoeba 3.1.l64p-l`, a promotion with an
+  uppercase piece letter (21 to Q, 4 to R, 1 to B, 1 to N; `a2a1R`, `c7c8Q`, ...): Amoeba 3.4's habit, which
+  voided its probe for S152. **The coordinator's ruling: its own void, rejected under A1, not replayed.** Ruling 1
+  of 2026-12-02 kept it at the price of one probe, and that is what it cost.
+- **Monolith 2**: the run clean and read whole; **A2 FAIL**, 2 time forfeits in its 400 games, both against Weiss
+  1.1, overruns 121 and 135 ms (`forfeits.txt`): 0.50 % of its games, under DEC-075's 1.0 % and over A2's none.
+  Every other clause held. `S152-PROBE REJECT Monolith 2`.
+
+The chain stopped after each of the two voids for the coordinator's ruling and was resumed at the next block; no
+block was launched twice (`probe_chain.log`).
+
+**What the records say beside the verdicts**, for the manifest and the extension:
+
+- Two admitted anchors answer names other than their list names: Altair 3.0.0 answers `Altair`, Bread 1.6.0
+  `Bread Engine 1.6.0`. The rows carry both, as Nawito's and FabChess's do.
+- Warnings fastchess logged naming the candidates, none ending a game and none matching the void pattern: Bread
+  1.6.0 791 and Drofa 3.1.0 71 `Bestmove does not match beginning of last PV`; Counter 3.7, Inanis 1.5.0 and Topple
+  0.7.5 PV-past-a-rule warnings, which the trimmer counts. No `Illegal PV move` from any (Nawito's 14787 in S152's
+  claim were that kind). Bread's will be the largest such count in the extension's report.
+- CPU over age: at most 0.586 (Marvin 3.5.0), against A4's 0.80.
+- Off the list by A5: Altair 3.0.0 -67.6, Bread 1.6.0 -64.6 and Drofa 3.1.0 +59.4 are the furthest, all inside
+  the gate's 100, which admits a defect of 100 about half the time and is no calibration (S152).
+
+**What the extension now is.** Seven new anchors, 2994 to 3008: Inanis 1.5.0, Drofa 3.1.0, Marvin 3.5.0, Altair
+3.0.0, Counter 3.7, Topple 0.7.5, Bread 1.6.0; three or more, so ruling 4 does not stop it. The pooled reading is
+over n = 16. **4676 games a control**: at 10+0.2 3 h 21 m at the claim's 1393.7 games an hour (3.18 to 3.60 h at
+1470 to 1299), under DEC-155's four hours, the stage's ceiling 25917 s; at 30+0.6, only on a 10+0.2 pass, 10 h 8 m
+at S152's second control's measured 461.7 games an hour (`Total Time: 13:01:19` for 6012), the stage's printed
+range 9.5 to 10.8 h, ceiling 77753 s. Resolution, stated before it is read: at n = 16, h is 25.87 at the nine's sd
+of 48.55 and 14.92 at S267's 28. The commands, in order, are `.tuning/coord/S375/ext_commands.sh`.

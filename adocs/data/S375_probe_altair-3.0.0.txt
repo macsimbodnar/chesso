@@ -1,0 +1,11 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Altair_20261203_090857 .tuning/s375_probe_altair-3.0.0.console .tuning/s375_probe_altair-3.0.0.census
+S152-LOAD: STANDS
+S152 probe reading: Altair (list Altair 3.0.0), /home/max/ws/chesso/.tuning/s152_probe_Altair_20261203_090857
+  A0 ok   census: S152-LOAD: STANDS
+  A1 ok   probe: S152-PROBE-RUN-DONE OK /home/max/ws/chesso/.tuning/s152_probe_Altair_20261203_090857
+  A2 ok   0 time forfeit(s) in its games
+  A3 ok   400 games, 200 and 200 against the bridges; Threads default 1; Hash max 1024
+  A4 ok   max CPU over age 0.533 against 0.80
+  A5 ok   solved 2931.4 (2927.9 on Leorik 2.4, 2934.8 on Weiss 1.1), list 2999, off -67.6 against 100
+S152-PROBE ADMIT Altair
+rc=0

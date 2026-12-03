@@ -1,0 +1,11 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Bread_Engine_1.6.0_20261203_120028 .tuning/s375_probe_bread-1.6.0.console .tuning/s375_probe_bread-1.6.0.census
+S152-LOAD: STANDS
+S152 probe reading: Bread Engine 1.6.0 (list Bread 1.6.0), /home/max/ws/chesso/.tuning/s152_probe_Bread_Engine_1.6.0_20261203_120028
+  A0 ok   census: S152-LOAD: STANDS
+  A1 ok   probe: S152-PROBE-RUN-DONE OK /home/max/ws/chesso/.tuning/s152_probe_Bread_Engine_1.6.0_20261203_120028
+  A2 ok   0 time forfeit(s) in its games
+  A3 ok   400 games, 200 and 200 against the bridges; Threads default 1; Hash max 4096
+  A4 ok   max CPU over age 0.549 against 0.80
+  A5 ok   solved 2943.4 (2903.3 on Leorik 2.4, 2983.4 on Weiss 1.1), list 3008, off -64.6 against 100
+S152-PROBE ADMIT Bread Engine 1.6.0
+rc=0

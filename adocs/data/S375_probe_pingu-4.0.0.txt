@@ -1,0 +1,10 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Pingu_4.0.0_20261203_105427 .tuning/s375_probe_pingu-4.0.0.console .tuning/s375_probe_pingu-4.0.0.census
+S152-LOAD: STANDS
+S152-READ-VOID probe /home/max/ws/chesso/.tuning/s152_probe_Pingu_4.0.0_20261203_105427: S152-PROBE-RUN-DONE INVALID /home/max/ws/chesso/.tuning/s152_probe_Pingu_4.0.0_20261203_105427
+  the void's cause, from the log and the PGN (no result read):
+  log: [WARN  ] [10:55:44.020263] <     136251831195328> fastchess --- Engine Pingu 4.0.0 stalls
+  log: [WARN  ] [10:55:44.020292] <     136251831195328> fastchess --- Game 3 between Pingu 4.0.0 and Weiss 1.1 stalled / disconnected
+  log: [WARN  ] [10:55:44.438258] <     136251814414016> fastchess --- Engine Pingu 4.0.0 stalls
+  log: [WARN  ] [10:55:44.438288] <     136251814414016> fastchess --- Game 12 between Weiss 1.1 and Pingu 4.0.0 stalled / disconnected
+  log: [WARN  ] [10:56:07.987263] <     136251780851392> fastchess --- Engine Pingu 4.0.0 stalls
+rc=1

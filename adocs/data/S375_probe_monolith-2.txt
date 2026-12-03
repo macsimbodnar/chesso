@@ -1,0 +1,11 @@
+$ adocs/data/S152_reading.sh read probe /home/max/ws/chesso/.tuning/s152_probe_Monolith_2_20261203_122234 .tuning/s375_probe_monolith-2.console .tuning/s375_probe_monolith-2.census
+S152-LOAD: STANDS
+S152 probe reading: Monolith 2 (list Monolith 2), /home/max/ws/chesso/.tuning/s152_probe_Monolith_2_20261203_122234
+  A0 ok   census: S152-LOAD: STANDS
+  A1 ok   probe: S152-PROBE-RUN-DONE OK /home/max/ws/chesso/.tuning/s152_probe_Monolith_2_20261203_122234
+  A2 FAIL 2 time forfeit(s) in its games
+  A3 ok   400 games, 200 and 200 against the bridges; Threads default 1; Hash max 65536
+  A4 ok   max CPU over age 0.544 against 0.80
+  A5 ok   solved 3068.4 (3080.5 on Leorik 2.4, 3056.3 on Weiss 1.1), list 3012, off +56.4 against 100
+S152-PROBE REJECT Monolith 2
+rc=1

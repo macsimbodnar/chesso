@@ -7,6 +7,30 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-03, by hand.
 
+## 2026-12-03 12:45: seven anchors admitted for S375's extension; S370 closed; S379 and S380 filed
+
+- **S375's ten probes, 09:08 to 12:42, every load census stands, no process left after any:** admitted **Altair
+  3.0.0, Counter 3.7, Marvin 3.5.0, Topple 0.7.5, Drofa 3.1.0, Inanis 1.5.0, Bread 1.6.0**; rejected Pingu 4.0.0
+  (A1: it stalled in 54 of its 400 games, the bridges in none), Amoeba 3.1 (A1: 27 games ended on an uppercase
+  promotion letter it sent) and Monolith 2 (A2: two time forfeits). The two A1 rejections are the coordinator's
+  rulings on voids the candidate caused, not replayed, as S152 ruled for Amoeba 3.4. Records:
+  `adocs/data/S375_probe_<slug>.txt`. The manifest gains the seven rows with this commit.
+- **Next on the machine:** the rebuild at this commit and its identity check, the pins, then the extension at
+  10+0.2, seven pairings at 29 minutes, about 3.4 hours; the pooled reading over sixteen anchors says whether the
+  interval clears 3000 at 10+0.2 (DEC-385). Then S126's guard games, T0 and T1 (DEC-387), and the extension at
+  30+0.6, about ten hours, only on a pass.
+- **S370 is closed:** its probe-stage check ran through to `S152-CHECK-OK` at 09:07, and the ten candidates were
+  asked by the same function.
+- **S379 and S380 are filed** (`plan_todo/`), the two studies the owner asked for on 2026-12-02: where the
+  gauntlet's games are lost (about 12 machine-hours for both controls, every stage under four) and why the
+  anchors disagree (about 6.4 machine-hours, nothing before S375's last run is read). Open entries 5 and 6.
+- **S368's compile window** ran in the pause between the probes and the extension, 12:43 to 12:47, in its
+  worktree: the compiler agrees with both readers in four configurations (HEAD's stage one 18913 of 32767,
+  S126's first candidate 31046, where it read 41756), bench 4586026 as the parent's, node counts and best moves
+  identical at depths 9 and 12, both mutants killed. Unrun and the coordinator's at its landing, after S375's
+  last run: the fast suite in both builds, the gate, the sanitizer stage, the fast check.
+- **`specs.md`**: a rated run now costs 7.3 to 8.2 hours at 10+0.2 over sixteen anchors.
+
 ## 2026-12-03 09:00: S375's smoke passed and ten candidates are at their probes; S368 is started
 
 - **S375's smoke:** the pooled reader on S152's own nine returns R 3034.87, h 37.32 with every difference +0.00; a
@@ -23,8 +47,7 @@ Updated: 2026-12-03, by hand.
 - **S126**'s second hand-back: the guard's seed change, the guard and selection stages on the filtered labels
   and the K-per-phase option are written (`.tuning/coord/S126/S126_restart_2.diff`, `k_per_phase/`), unbuilt.
   DEC-388 corrects four statements of DEC-387 and reserves the second guard sample's seeds.
-- **S370's leftover check** runs between two probes, once the day's list is cached:
-  `adocs/data/S152_reading.sh check probe delta .tuning/coord/S370/evidence/tmp/chesso-rating-smoke.XxoM3X/engine_delta "Asymptote 0.8"`.
+- **S370's leftover check** ran at 09:07 and passed (the entry above).
 
 ## 2026-12-03 08:34: S126's restart is ruled (DEC-387); mop-up left the evaluation 474 of 32767 to spare
 
