@@ -160,6 +160,16 @@ def parse_engine_eval(comment):
 
 #-##############################  ENGINE  ################################-#
 
+class EngineError(RuntimeError):
+    """The engine did not answer what was asked. Never a score.
+
+    S379, ruling 1: the refusals S214 gave tools/analyse_game.py
+    (2026-09-10_adversarial-F28). Until S379 `evaluate()` returned 0 for a
+    position answered with no score line and read a bound line, or a score with
+    no pv, as a value; S018's figures (DEC-032, DEC-033) were taken that way.
+    """
+
+
 class Engine:
     def __init__(self, path):
         self.p = subprocess.Popen(
@@ -197,42 +207,56 @@ class Engine:
                 break
 
     def evaluate(self, fen, limit):
-        """`limit` is a UCI go argument, "nodes 1000000" or "depth 20"."""
+        """`limit` is a UCI go argument, "nodes 1000000" or "depth 20".
+
+        The value is the last `info` line carrying a score and a pv that is not
+        a `lowerbound` or `upperbound`: a bound is a window edge, not a value.
+        Raises EngineError when no such line arrived before `bestmove`, with
+        one exception. A position with no legal move prints "info depth 0
+        score mate 0" (or "score cp 0") and "bestmove (none)", with no pv at
+        all; requiring a pv there charged every delivered checkmate as a 1000
+        cp blunder, 20 moves and 20106 cp in S018's first full run. So a score
+        with no pv is a value beside `bestmove (none)` and nowhere else.
+        """
         self._send("position fen " + fen)
         self._send("go " + limit)
 
-        # Only the last scoring line is ever used, so keep the string and parse
-        # it once rather than splitting every line on the way past. A search
-        # prints about 30 lines, so this is tidiness rather than a measured
-        # speed-up; it was not the cause of anything.
-        #
-        # A terminal position prints "info depth 0 score mate 0" and then
-        # "bestmove (none)", with no pv at all. Requiring a pv missed those and
-        # returned 0, which charged every delivered checkmate as a 1000 cp
-        # blunder: 20 moves and 20106 cp in the first full run. A pv line still
-        # wins when there is one, so a normal search is unaffected.
-        last_pv, last_any, best = "", "", "-"
+        exact, terminal, best = None, None, None
         while True:
             line = self.p.stdout.readline()
             if not line:
-                raise RuntimeError("engine closed its output before bestmove")
-            if line[0] == "i":
-                if " score " in line:
-                    last_any = line
-                    if " pv " in line:
-                        last_pv = line
+                raise EngineError(
+                    f"engine closed its output before bestmove on {fen}")
+            if line.startswith("info") and " score " in line:
+                parts = line.split()
+                at = parts.index("score")
+                if len(parts) < at + 3 or parts[at + 1] not in ("cp", "mate"):
+                    continue
+                # UCI puts the qualifier directly after the value.
+                bound = parts[at + 3] if len(parts) > at + 3 else ""
+                if bound in ("lowerbound", "upperbound"):
+                    continue
+                scored = (parts[at + 1], int(parts[at + 2]))
+                if " pv " in line:
+                    exact = scored
+                else:
+                    terminal = scored
             elif line.startswith("bestmove"):
-                best = line.split()[1]
+                parts = line.split()
+                if len(parts) < 2:
+                    raise EngineError(f"a bare `bestmove` on {fen}")
+                best = parts[1]
                 break
 
-        last = last_pv or last_any
+        if exact is None and best == "(none)":
+            exact = terminal
+        if exact is None:
+            raise EngineError(
+                f"`bestmove {best}` on {fen} without one `info` line carrying "
+                "both a score and a pv, and not a position without a move; "
+                "there is no evaluation of this position to report")
 
-        if not last:
-            return 0, best, False
-
-        parts = last.split()
-        kind = parts[parts.index("score") + 1]
-        value = int(parts[parts.index("score") + 2])
+        kind, value = exact
         mate = kind == "mate"
         score = value if kind == "cp" else (
             MATE - abs(value) if value > 0 else -(MATE - abs(value)))
@@ -296,7 +320,12 @@ def analyse_game(engine, game_index, headers, moves, rows, target, limit):
 
     scores, mates = {}, {}
     for index in range(first, len(rows)):
-        score, _, mate = engine.evaluate(rows[index][3], limit)
+        try:
+            score, _, mate = engine.evaluate(rows[index][3], limit)
+        except EngineError as exc:
+            # Not a soft error like the two above: the run stops, so no table
+            # is printed from a game with a position nobody scored.
+            raise EngineError(f"game {game_index}, ply {index}: {exc}") from None
         scores[index] = score
         mates[index] = mate
 
@@ -596,15 +625,24 @@ def main():
             initargs=(args.engine,)) as pool:
         work = [(item, args.player, search_limit) for item in prepared]
 
-        for records, error in pool.map(_worker, work):
-            done += 1
-            print(f"\ranalysed {done}/{len(prepared)} games",
-                  end="", file=sys.stderr, flush=True)
-            all_records.extend(records)
+        try:
+            for records, error in pool.map(_worker, work):
+                done += 1
+                print(f"\ranalysed {done}/{len(prepared)} games",
+                      end="", file=sys.stderr, flush=True)
+                all_records.extend(records)
+                if writer:
+                    writer.add(records)
+                if error:
+                    errors.append(error)
+        except EngineError as exc:
+            # The games already flushed stay in --raw-out for --resume; the
+            # queued ones are cancelled rather than run to no end.
+            pool.shutdown(wait=True, cancel_futures=True)
             if writer:
-                writer.add(records)
-            if error:
-                errors.append(error)
+                writer.close()
+            print(f"\nERROR: {exc}", file=sys.stderr)
+            return 1
 
     if writer:
         writer.close()

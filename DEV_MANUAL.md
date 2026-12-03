@@ -6060,6 +6060,19 @@ Records are flushed per game, so an interrupted run keeps what it had and
 with no engine at all, which is how a finished run is asked a different question
 without repeating it.
 
+**It refuses rather than defaulting, since S379** (ruling 1 of its step), as
+`analyse_game.py` has since S214. A position answered with no score line, with
+`lowerbound` or `upperbound` lines only, or with a score that has no pv beside a
+real move stops the run: exit 1, `ERROR: game <n>, ply <p>: ...` naming the FEN,
+the games already flushed kept for `--resume`, the queued ones cancelled. The
+one answer with no pv that is a value is a position with no legal move, which
+Stockfish answers `score mate 0` or `score cp 0` beside `bestmove (none)`.
+`tools/depth_vs_eval.py` imports the same `Engine`, so its reference refuses too:
+exit 1 with the `EngineError` naming the position and the move, no `--out` file
+(it does not know the game and ply; S379's own driver adds them). Before S379 the first shape read as 0 and the bound and pv-less lines
+as values; S018's profile (DEC-032, DEC-033) was taken with that code.
+`tests/test_error_profile.py` is the gate.
+
 **Matches played for profiling are adjudicated differently from matches played
 for strength.** The `fastchess.sh` settings stop games as soon as the result is
 known, which produced zero endgame moves out of 115 and would have made the run

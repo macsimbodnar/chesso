@@ -635,6 +635,17 @@ add_test(NAME test_analyse_game
          COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_analyse_game.py)
 set_tests_properties(test_analyse_game PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S379, ruling 1: tools/error_profile.py's `Engine`, which tools/depth_vs_eval.py
+# imports and S379 scores every position through, given analyse_game.py's
+# refusals. A position answered with no score line, bound lines only, or a score
+# with no pv beside a real move stops the run naming the game and the ply; a
+# score with no pv beside `bestmove (none)`, the answer to a position with no
+# legal move, is still a value. Stub engine and stub converter, 0.8 s, stdlib
+# only, nothing built.
+add_test(NAME test_error_profile
+         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_error_profile.py)
+set_tests_properties(test_error_profile PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S214, and the Tier-1 fast check over S214's own diff: the reachability probe
 # in tools/spsa_driver.py `check`, which is what stands between an SPSA run and
 # an axis wired to a variable nothing reads. It had no test at all, and three
@@ -792,6 +803,16 @@ add_test(NAME test_s375_pooled
          COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S375_pooled.py --self-test)
 set_tests_properties(test_s375_pooled PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S379: adocs/data/S379_census.py, the no-engine census of a gauntlet frame, which reproduces S152's
+# records before it prints anything new. Planted fastchess-shaped games -- every termination and draw
+# kind, a forfeit 38 ms over, the screen, pairs, a book line lost with both colours -- the records
+# reproduced and refused when any one is off, six refusals; and the clock reconstruction against the
+# three overruns fastchess printed in the committed adocs/data/S088_rated_c12_INVALID.pgn, to the
+# millisecond. ~0.3 s, stdlib only, nothing built.
+add_test(NAME test_s379_census
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S379_census.py --self-test)
+set_tests_properties(test_s379_census PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one
 # engine, recorded, and two games sent a position at every ply are replayed
@@ -817,6 +838,28 @@ add_test(NAME test_bare_fen_relay
                  ${CMAKE_CURRENT_SOURCE_DIR}/assets/bare_fen_relay_session.txt)
 set_tests_properties(test_bare_fen_relay PROPERTIES LABELS "fast" TIMEOUT 60
                      SKIP_RETURN_CODE 77)
+
+# S379: adocs/data/S379_oracle.py and S379_classify.py, the study's driver and its no-engine classifier,
+# both needing python-chess through CHESSO_CHESS_PYTHON as test_bare_fen_relay does (skipped, 77, where no
+# python has it). The driver: the sample's seeds re-derived in the test from pools larger than the sample,
+# U3's three bands through the value function with the flag, the two replays refusing a game that differs
+# (dropped under 5 % of the frame, the stage FAILED over it), positions with no legal move valued by
+# python-chess and never sent, a refusal naming game and ply, resume, a split stage, the confirmation, the
+# re-ask costed by the step's own value function, the calibration's prices and ceilings, the method gate --
+# planted legal games, stub engines and a table-lookup converter; the real tablebase against TOOLCHAIN.md's
+# recorded answer when ~/syzygy is there; resume, split and calibration refusals (N2, N4, N5, N6). ~7 s, ~6
+# CPU-s. The classifier: one planted game per class, the flag matrix, routing to (ii) and to (iii) by
+# Newcombe's lower end, the header and confirmation-list checks, rule (f) from planted commits (f-none and an
+# addition, its 10-event threshold on every read, the dry run, its fixed destination, one (f) commit a frame,
+# frame B refused before it) and the side-by-side
+# refusal across (f) states, Wilson and Newcombe against their published values, the audit.
+# ~0.6 s. Nothing built, no real engine.
+add_test(NAME test_s379_oracle
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S379_oracle.py --self-test ${CHESSO_CHESS_PYTHON})
+set_tests_properties(test_s379_oracle PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_RETURN_CODE 77)
+add_test(NAME test_s379_classify
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S379_classify.py --self-test ${CHESSO_CHESS_PYTHON})
+set_tests_properties(test_s379_classify PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_RETURN_CODE 77)
 
 # S141: `--touches`, the one mode of tools/plan_prose_check.py that is in the
 # suite. The other two are not, and DEV_MANUAL.md says why: any source commit
