@@ -7,6 +7,21 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-03, by hand.
 
+## 2026-12-03 08:06: S375 is started and paused by S376; S370's code is in
+
+- **S370** (`42378ca`): `rating.sh` and the probe stage ask an engine its name only after it has answered `uci`.
+  Red on the old script, green, the fastchess argument list byte-identical in both modes (no A/A owed); the nine
+  anchors answer the new form with their manifest names; Asymptote 0.8 and Daydreamer 2.0.0-pre2 now answer. It
+  stays in `plan_current/` until its probe-stage check has run to `S152-CHECK-OK` with the day's list cached (the
+  check ran to the list step and stopped there: the implementer fetched nothing). Draft stamp:
+  `.tuning/coord/S370/post_commit.md`.
+- **S375** is in `plan_current/`, `paused_by: S376`: its scripts (`adocs/data/S375_*`) and its test's registration
+  are in the tree. No game of it before S376 lands.
+- **S376** is in `plan_current/`: written and tested in the worktree `chesso-s370` (`.tuning/coord/S376/`), it
+  lands next, on S375's reading script.
+- **S126** restarted with a fresh agent in the worktree `chesso-s126r`; its first hand-back is the verification
+  of the rulings before any fit.
+
 ## 2026-12-03 07:36: S152 is closed: the claim is met by its rule and not certain by the owner's bar; S375 decides
 
 - **The record.** The claim, 10+0.2, 2026-12-02: R 3034.87 over nine anchors, h 37.32, interval 2997.55 to 3072.19,

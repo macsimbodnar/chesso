@@ -779,6 +779,17 @@ add_test(NAME test_s152_void_anchor
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_s152_void_anchor.sh)
 set_tests_properties(test_s152_void_anchor PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S375: adocs/data/S375_pooled.py, the extension's pooled reader -- S152's nine and the admitted
+# new anchors in one sweep at each control, read against the owner's bar, R - h >= 3000. A
+# synthetic claim run and extension run in a temporary directory, ordo replaced by a star solve
+# computed in Python; the fourth sameness gate on synthetic ELF files; refusals of the rename
+# before the gates pass, a pairing short of its games on either side, a PGN name in neither
+# manifest, and 30+0.6 without the 10+0.2 pass line. ~0.1 s, stdlib only, nothing built, no
+# engine and no ordo run.
+add_test(NAME test_s375_pooled
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S375_pooled.py --self-test)
+set_tests_properties(test_s375_pooled PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one
 # engine, recorded, and two games sent a position at every ply are replayed

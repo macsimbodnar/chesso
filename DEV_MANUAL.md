@@ -5578,6 +5578,53 @@ over the forfeit rate: `tools/forfeit_report.py` prints them on one line,
 `FORFEIT-RATE-EXCEEDED: A, B`, and `read` and `S152_gauntlet_solve.sh` split it
 on ", " (a manifest name holding ", " is refused), since 2026-12-02 (DEC-383).
 
+### S375: anchors past the nine, and the interval at both controls
+
+S152's claim read R 3034.87 with h 37.32 over nine anchors at 10+0.2; the owner's
+bar for starting the network is the interval above 3000 at both controls, 10+0.2
+and 30+0.6 (S375's step file). S375 adds anchors chosen by a rule written before
+the list was ranked, admits each with `S152_reading.sh probe` unchanged, plays the
+claim's engine against the admitted only, and reads them with the nine in one
+sweep:
+
+```bash
+adocs/data/S375_reading.sh check ext 10+0.2 && adocs/data/S375_reading.sh ext 10+0.2    # the extension at 10+0.2
+adocs/data/S375_reading.sh ext 30+0.6 <the 10+0.2 extension OUT> <S152's second-control OUT>   # only after its pass
+adocs/data/S375_reading.sh banner ext <OUT> <console>          # the banner against the pin
+adocs/data/S375_reading.sh read ext <OUT> <console> <census>   # census first, then the pooled sweep and reading
+python3 -I adocs/data/S375_pooled.py verdict --r10 <reading> [--r30 <reading>]   # the verdict line
+```
+
+**The same engine without the same bytes.** `rating.sh` rates `build/src/chesso`
+only under HEAD's stamp, so after any commit the binary differs from the claim's
+in its `id name` sha and its GNU build id. The stage proves the rest equal before
+the first game, from the untracked `.tuning/coord/S375/pins.env`: nothing changed
+since `0178dd8` under `src/`, `cmake/` or `CMakeLists.txt`; `build/`'s
+configuration the claim's; bench 4586026; and `S375_pooled.py gates`, every byte
+that differs from the preserved copy of the claim's binary
+(`.tuning/coord/S375/engine/chesso-0178dd8-native`) inside the stamp or the build
+id. Only the run's `S375_gates.txt` ending `S375-GATES-OK` lets the read rename
+the new run's candidate to `chesso-0178dd8`. The stage also refuses a `rating.sh`
+whose fastchess arguments, book, control, Hash, adjudication or ordo line differ
+from `0178dd8`'s, and any engine, snapshot or fastchess still alive.
+
+**The manifests and the list.** The claim's is `git show 0178dd8:references.tsv`;
+the extension's is the rows HEAD's `references.tsv` adds, at least three, given
+to `rating.sh` through `MANIFEST`. Every anchor is solved on the claim's own page
+(computed 2026-11-28), copied into the OUT before `rating.sh` starts, so nothing
+is fetched.
+
+**The read** runs the census first (`S152_load_census.py`), then
+`S375_pooled.py combine` -- one PGN of both runs and the sweep `rating.sh` issues
+over all n anchors, refused on a pairing of either run short of `2 x rounds`
+games, a PGN name in neither manifest, or two runs under different settings --
+then `S375_pooled.py read`, on S267's and S152's readers imported: R, h, n, the
+spread and sd, S152's recorded solves beside the pooled ones, and a last line a
+watcher can grep, `S375-CERTAIN-AT <tc>: yes|no`. `ext 30+0.6` refuses unless the
+10+0.2 reading ended `yes`; a 10+0.2 `no` writes `S375-VERDICT: not certain on
+this engine` and nothing more is played. `S375_pooled.py --self-test` is
+`test_s375_pooled` in the fast label.
+
 ### Watching a rating run
 
 Use a watcher that **exits on the marker**, not one that merely reports it:

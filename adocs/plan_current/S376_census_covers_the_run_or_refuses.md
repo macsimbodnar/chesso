@@ -5,9 +5,9 @@ touches:    adocs/data/S152_load_census.py, adocs/data/S152_reading.sh, adocs/da
 excludes:   the census's thresholds (120 CPU-s in ten minutes, 240 an hour) and what counts as a foreign process; anything that reaches fastchess or a game; the watcher's four exits; re-reading S152's claim, which stands as read
 decisions:  DEC-382, DEC-383, DEC-385, DEC-171
 closes:     2026-12-03_claim-F02
-blocks:
+blocks:     S375
 paused_by:
-author:
+author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185)
 done:
 
 ## Why

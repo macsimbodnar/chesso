@@ -1,0 +1,450 @@
+# S375 window 2850 to 3150, R1 and R2, ranked by distance from 3000, the CCRL Blitz list computed November 28, 2026
+# 334 rows ranked (315 candidates, 19 out), 113 rows failing R1 or R2
+rank	list_name	elo	err	games	class	distance	status
+1	Gogobello 2.2	2999	8	4814	free	1	candidate
+2	Altair 3.0.0	2999	15	1147	oss	1	candidate
+3	Dirty Urusel	2999	18	897	free	1	candidate
+4	Bagatur 3.7d	2999	19	696	oss	1	candidate
+5	Nalwald 16	2998	14	1513	oss	2	candidate
+6	Counter 3.7	3003	16	991	oss	3	candidate
+7	Godel 7.0	2996	8	5221	free	4	candidate
+8	Rengar 2.1.1	2996	12	2082	oss	4	candidate
+9	Marvin 3.5.0	2996	16	1086	oss	4	candidate
+10	Topple 0.7.5	3004	16	1098	oss	4	candidate
+11	FabChess 1.15	2995	15	1288	oss	5	out: family in the set
+12	Drofa 3.1.0	2995	19	755	oss	5	candidate
+13	Pingu 4.0.0	2994	13	1823	oss	6	candidate
+14	Inanis 1.5.0	2994	17	998	oss	6	candidate
+15	Rodent IV 022	2992	13	1695	oss	8	candidate
+16	Amoeba 3.1	2992	14	1395	oss	8	candidate
+17	Calvin 4.0.2	3008	16	1111	oss	8	candidate
+18	Bread 1.6.0	3008	17	927	oss	8	candidate
+19	Halogen 8.1	3008	18	830	oss	8	candidate
+20	Lc0 0.24.0 w591226	3008	18	864	oss	8	candidate
+21	Mr Bob 1.0.0	2990	15	1184	oss	10	candidate
+22	Francesca 0.34a	2989	15	1290	free	11	candidate
+23	Vengeance 3.0.0	2988	10	3182	oss	12	candidate
+24	Monolith 2	3012	14	1291	oss	12	candidate
+25	Coco 1.5.1	2988	16	1101	oss	12	candidate
+26	PeSTO 2.210	2987	8	5232	free	13	candidate
+27	Elixir 2.0	3013	16	1009	oss	13	candidate
+28	Weiss 1.1	2987	18	893	oss	13	out: family in the set
+29	Sentinel 2.0	2986	11	2269	oss	14	candidate
+30	Revolver 2.0	2985	15	1336	oss	15	candidate
+31	Cheng 4.40	3015	17	945	oss	15	candidate
+32	Mantissa 3.0.0	3015	17	893	oss	15	candidate
+33	Sturddle 0.99	3016	11	2294	oss	16	candidate
+34	Avalanche 1.2.0	3016	16	1059	oss	16	candidate
+35	Qapla 0.4.0	3016	16	1171	oss	16	candidate
+36	PZChessBot 2.0	2984	17	985	oss	16	candidate
+37	Fructosita 3.0.0	3017	19	700	oss	17	candidate
+38	Minic 1.51	3017	20	672	oss	17	candidate
+39	Ember 1.1.2	3020	16	1056	oss	20	candidate
+40	Koivisto 3.0	3020	16	1096	oss	20	candidate
+41	Willow 2.9	2980	16	1030	oss	20	candidate
+42	Bagatur 3.7a	3020	17	919	oss	20	candidate
+43	Frozenight 4.0.0	3021	17	986	oss	21	candidate
+44	Puffin 5.0	2978	11	2340	oss	22	out: family in the set
+45	Seawall 20250322	2977	12	1971	oss	23	candidate
+46	FunComp 1.0	3023	17	1012	oss	23	candidate
+47	Pluto 1.0.1	2976	13	1836	oss	24	candidate
+48	Smallbrain 4.0	3024	16	1148	oss	24	candidate
+49	Viridithas 4.0.0	3025	17	928	oss	25	candidate
+50	Amoeba 3.2	3026	16	1098	oss	26	candidate
+51	Crafty 25.3	2973	11	2394	oss	27	candidate
+52	Combusken 1.0.0	2972	16	1000	oss	28	candidate
+53	Pedantic 0.5.0	2971	17	944	oss	29	candidate
+54	Ceibo 1.0	2970	11	2406	free	30	candidate
+55	Dirty Duna	2970	14	1495	free	30	candidate
+56	Amoeba 3.3	3030	15	1254	oss	30	candidate
+57	Turbulence 0.0.5	2970	15	1234	oss	30	candidate
+58	Casanchess 1.1	2970	16	1069	oss	30	candidate
+59	Simbelmyne 1.8.0	3030	18	819	oss	30	candidate
+60	Cheers 1.0.0	3032	11	2348	oss	32	candidate
+61	Crafty 25.6	2968	11	2413	oss	32	candidate
+62	Combusken 1.1.0	3032	17	927	oss	32	candidate
+63	Devre 1.0	2968	19	821	oss	32	candidate
+64	Bobcat 8.0	2967	9	4246	oss	33	candidate
+65	Rudim 3.0.4	3033	14	1634	oss	33	candidate
+66	tomitankChess 6.0	3033	15	1180	oss	33	candidate
+67	Zangdar 2.24	2967	18	859	free	33	candidate
+68	Chessnix 1.2	3034	16	1099	oss	34	candidate
+69	Amoeba 3.4	3035	10	3279	oss	35	out: S152: voided its own probe (A1, uppercase promotions)
+70	Marvin 3.6.0	3035	17	892	oss	35	candidate
+71	Topple 0.8.1	3036	9	4282	oss	36	candidate
+72	Tucano 9.00	3036	12	1877	oss	36	candidate
+73	4ku 4.0	3036	13	1772	oss	36	candidate
+74	FoxChess 1.2	3036	16	1109	oss	36	candidate
+75	Midnight 6	3036	16	1087	oss	36	candidate
+76	Bagatur 2.0	3037	13	1597	oss	37	candidate
+77	Tcheran 6.0	2962	17	935	oss	38	candidate
+78	Dirty Catpaw	3039	13	1628	free	39	candidate
+79	Cadie 1.7	3039	15	1124	oss	39	candidate
+80	Bagatur 3.3	3039	16	1059	oss	39	candidate
+81	Peacekeeper 1.60	3039	16	1063	oss	39	candidate
+82	Bagatur 2.3	3039	18	831	oss	39	candidate
+83	Deuterium 2019.2.37.73	3041	8	4959	free	41	candidate
+84	Cheese 3.3.0	2959	13	1639	oss	41	candidate
+85	Minic 2.07	3041	15	1180	oss	41	candidate
+86	Chessatron 1.0	2959	18	893	oss	41	candidate
+87	Godel 6.0	2959	19	755	free	41	candidate
+88	monty 1.0.0	3044	11	2526	oss	44	candidate
+89	Facon 1.7 Filo	2956	16	1024	oss	44	candidate
+90	Inanis 1.4.0	2956	16	1114	oss	44	candidate
+91	Francesca 0.31	2956	17	989	free	44	candidate
+92	Hakkapeliitta TCEC v2	3045	8	5539	oss	45	candidate
+93	tomitankChess 7.0	3045	15	1267	oss	45	candidate
+94	Bagatur 2.2a	3045	19	765	oss	45	candidate
+95	Francesca 0.32	2954	10	3025	free	46	candidate
+96	Patricia 1.0	3046	17	944	oss	46	candidate
+97	Viridithas 3.0.0	2954	17	959	oss	46	candidate
+98	Invictus r340	3047	17	893	oss	47	candidate
+99	Myrddin 0.91	2953	17	968	free	47	candidate
+100	Naum 4.6	3048	8	4762	free	48	candidate
+101	Stash 27.0	3049	16	989	oss	49	out: family in the set
+102	Polaris 1.8.1	3050	9	3824	oss	50	candidate
+103	Cadie 1.5	2950	13	1613	oss	50	candidate
+104	akimbo 0.5.0	3050	17	1192	oss	50	candidate
+105	Dirty CUCUMBER	2949	11	2254	free	51	candidate
+106	Jackal 1.0.0	2949	14	1762	oss	51	candidate
+107	Counter 3.5	2949	17	966	oss	51	candidate
+108	Cheese 3.2.0	2948	12	1975	oss	52	candidate
+109	Seawall 20240926	2948	15	1291	oss	52	candidate
+110	FabChess 1.16	3053	9	4349	oss	53	out: family in the set
+111	Dorky 5.2	2947	16	1086	free	53	candidate
+112	Gyatso 1.3.0	3053	16	1056	oss	53	candidate
+113	Weiss 1.2	3055	15	1195	oss	55	out: family in the set
+114	Radiance 5.0	3055	17	1019	oss	55	candidate
+115	Francesca 0.30a	2944	16	1140	free	56	candidate
+116	Spark 1.0	2943	9	3699	free	57	candidate
+117	tomitankChess 5.1	2943	12	2004	oss	57	candidate
+118	Pirarucu 3.3.5	3058	8	4743	oss	58	candidate
+119	4ku 5.1	3058	13	1641	oss	58	candidate
+120	Cheng 4.39	2942	17	911	oss	58	candidate
+121	Grail 1.0.4	3058	17	919	oss	58	candidate
+122	Thrawn 3	2942	17	958	oss	58	candidate
+123	Asymptote 0.8	2941	8	4773	oss	59	candidate
+124	Spike 1.4.1	2941	14	1479	free	59	candidate
+125	Ynode 0130	2941	14	1567	free	59	candidate
+126	Invictus r305	2941	18	805	oss	59	candidate
+127	GOOB 1.8.9	3060	11	2596	oss	60	candidate
+128	Monolith 2.01	3061	9	4215	oss	61	candidate
+129	Meltdown 1.10	3062	16	1172	oss	62	candidate
+130	Bread 1.5.0	2938	17	911	oss	62	candidate
+131	Potential 3.0.0	3064	14	1445	oss	64	candidate
+132	Renegade 0.12.0	2935	15	1206	oss	65	candidate
+133	Altair 4.0.0	3065	16	1075	oss	65	candidate
+134	FabChess 1.14	2935	16	1022	oss	65	out: family in the set
+135	Polaris 1.7.0	2935	17	925	oss	65	candidate
+136	Black Marlin 2.0	2935	18	799	oss	65	candidate
+137	Cheng 4.41	3067	11	2251	oss	67	candidate
+138	Jacky Chess 25.12	2933	15	1290	oss	67	candidate
+139	Lozza 5.0	3067	17	965	oss	67	candidate
+140	Princhess 0.15.1	3067	17	1056	oss	67	candidate
+141	Sable 1.1.0	2933	18	924	oss	67	candidate
+142	Stash 25.0	2933	18	874	oss	67	out: family in the set
+143	Smallbrain 3.0	2932	18	891	oss	68	candidate
+144	Aku 2025.7.9	3069	14	1234	oss	69	candidate
+145	Reckless 0.4.0	2931	17	943	oss	69	candidate
+146	DiscoCheck 5.2.1	2930	9	4227	oss	70	candidate
+147	Winter 0.8	3070	15	1179	oss	70	candidate
+148	CuckooChess 1.13	3071	12	2186	oss	71	candidate
+149	Protej 0.6.5	3071	16	1120	free	71	candidate
+150	EXchess 7.97b	2928	10	2876	oss	72	candidate
+151	SmarThink 1.98	3073	8	5194	free	73	candidate
+152	Potential 2.0.0	2927	16	1041	oss	73	candidate
+153	Zangdar 2.27.08	3073	17	924	oss	73	candidate
+154	Fructosita 2.0.0	2926	19	783	oss	74	candidate
+155	The Baron 3.45	2925	10	2880	free	75	candidate
+156	Pedantic 0.6.0	3075	16	1087	oss	75	candidate
+157	Yukari 2025.2.4	3075	17	1000	oss	75	candidate
+158	Atlas 3.91	2924	13	1890	free	76	candidate
+159	MagicTree 3.5	2924	16	1022	oss	76	candidate
+160	Arcanum 2.2	2924	17	958	oss	76	candidate
+161	Shallow Guess 1.1.0	2923	15	1327	oss	77	candidate
+162	Simbelmyne 1.7.0	2923	18	892	oss	77	candidate
+163	Francesca 0.29	2922	16	1183	free	78	candidate
+164	Zurichess Neuchatel	2921	9	3998	oss	79	candidate
+165	Avalanche 1.3.0	3079	16	1019	oss	79	candidate
+166	Catalyst 1.0	3079	17	970	oss	79	candidate
+167	MIDA 2.2	3079	17	928	oss	79	candidate
+168	Cheese 3.1.1	2920	14	1354	oss	80	candidate
+169	EveAnn 3.0	3080	16	1019	free	80	candidate
+170	Yakka 1.3	3080	16	1017	oss	80	candidate
+171	Tunguska 2.0	3080	17	958	oss	80	candidate
+172	StockNemo 5.1.0.0	2918	14	1457	oss	82	candidate
+173	Leorik 2.5	2918	16	1116	oss	82	out: family in the set
+174	Velvet 3.0.0	3082	17	900	oss	82	candidate
+175	Velvet 2.0.0	2917	17	950	oss	83	candidate
+176	Stash 28.0	3083	18	793	oss	83	out: family in the set
+177	Quazar 0.4	2916	9	4174	free	84	candidate
+178	Simbelmyne 1.9.0	3084	14	1320	oss	84	candidate
+179	Orion 1.0	3084	16	1086	free	84	candidate
+180	4kc 9.0	3085	12	2562	oss	85	candidate
+181	tomitankChess 5.0	2915	15	1237	oss	85	candidate
+182	Aurora 1.28.1	3085	16	1088	oss	85	candidate
+183	Vault 0.4.0	3086	9	3683	oss	86	candidate
+184	Fruit Reloaded 15th ann.	2914	18	821	free	86	candidate
+185	Marvin 4.0.0	3087	16	1085	oss	87	candidate
+186	Myrddin 0.92	3087	16	1121	free	87	candidate
+187	Priessnitz 1.0	3087	16	968	oss	87	candidate
+188	BlackCore 3.0	3087	17	926	oss	87	candidate
+189	Bit-Genie 9	3088	9	4033	oss	88	candidate
+190	Seawall 20231015	2911	15	1226	oss	89	candidate
+191	Nalwald 15	2911	16	1119	oss	89	candidate
+192	Caligula 3.0	3089	17	892	oss	89	candidate
+193	Igel 2.3.1	3089	20	667	oss	89	candidate
+194	Lambergar 0.6.0	3090	16	1098	oss	90	candidate
+195	Berserk 3.2.0	2910	17	943	oss	90	candidate
+196	Peacekeeper 1.71	3090	17	896	oss	90	candidate
+197	Inanis 1.6.0	3091	11	2625	oss	91	candidate
+198	Drofa 3.2.0	3091	14	1322	oss	91	candidate
+199	Lozza 5.1	3091	16	1112	oss	91	candidate
+200	Lambergar 0.5.0	2908	17	990	oss	92	candidate
+201	Atlas 4.25	3093	15	1179	free	93	candidate
+202	OliThink 5.11.9	2906	13	1668	oss	94	candidate
+203	bitbit 1.2	3094	14	1316	oss	94	candidate
+204	Combusken 1.2.0	3094	17	927	oss	94	candidate
+205	Wahoo 4.0.0	3095	10	3454	oss	95	candidate
+206	OliThink 5.10.5	2904	14	1517	oss	96	candidate
+207	Prune 2.1.0	2904	17	989	oss	96	candidate
+208	Francesca 0.28	2903	16	1136	free	97	candidate
+209	Midnight 7	3098	16	1059	oss	98	candidate
+210	Avalanche 1.1.0	2902	17	991	oss	98	candidate
+211	Frozenight 3.0.0	2902	17	942	oss	98	candidate
+212	Myrddin 0.93	3099	14	1456	free	99	candidate
+213	Admete 1.8.0	3100	14	1519	oss	100	candidate
+214	Daydreamer 2.0.0-pre2	2899	9	4316	oss	101	candidate
+215	Murka 3	2899	9	4218	oss	101	candidate
+216	VeryChess 0.11.0	2899	16	1072	free	101	candidate
+217	Counter 3.4	2899	17	945	oss	101	candidate
+218	GreKo 2026.11	2899	17	962	oss	101	candidate
+219	Lozza 4	2899	17	951	oss	101	candidate
+220	chess22k 1.13	3102	11	2347	oss	102	candidate
+221	Drofa 3.0.0	2898	17	949	oss	102	candidate
+222	Frozenight 5.0.0	3102	17	952	oss	102	candidate
+223	Vault 0.4.1	3102	20	783	oss	102	candidate
+224	Seer 1.2.1	3103	15	1309	oss	103	candidate
+225	Minic 2.33	3103	17	927	oss	103	candidate
+226	Caligula 2.0	2896	16	1023	oss	104	candidate
+227	Weiss 1.0	2896	17	895	oss	104	out: family in the set
+228	Colossus 2026a	2895	16	1089	free	105	candidate
+229	Qapla 0.3.2	2894	13	1794	oss	106	candidate
+230	MIDA 2.3	3107	11	2593	oss	107	candidate
+231	The Baron 3.44	2893	13	1556	free	107	candidate
+232	4ku 3.0	2893	14	1377	oss	107	candidate
+233	Igel 2.4.0	3108	18	770	oss	108	candidate
+234	Senpai 2.0	3109	8	4518	oss	109	candidate
+235	Thinker 5.4d Inert	2891	10	2896	free	109	candidate
+236	Fructosita 3.3.0	3109	19	872	oss	109	candidate
+237	Illumina 2.0	3110	15	1163	oss	110	candidate
+238	Ratsu 2.1.0	2890	16	1169	oss	110	candidate
+239	PasKnight 2.0.0	3110	17	862	oss	110	candidate
+240	ECE 26.10	3111	17	993	free	111	candidate
+241	Protej 0.6.4	2887	16	1220	free	113	candidate
+242	Puffin 4.0	2887	17	981	oss	113	out: family in the set
+243	Deep Junior Yokohama	2886	9	3751	comm	114	candidate
+244	chess22k 1.14	3114	9	3561	oss	114	candidate
+245	KnightX 4.91	2885	13	1955	free	115	candidate
+246	Frozenight 5.1.0	3115	16	958	oss	115	candidate
+247	Saturn 1.1	3115	17	895	oss	115	candidate
+248	DisasterArea 1.65	2882	9	3728	free	118	candidate
+249	Combusken 1.3.0	3118	16	1025	oss	118	candidate
+250	Zangdar 2.19.03	2882	16	1150	free	118	candidate
+251	Protector 1.9.0	3119	8	4783	oss	119	out: S152: does not build here (R5.2)
+252	Euwe 2.1.0	2881	12	2145	oss	119	candidate
+253	GOOB 2.0.0	3119	13	1778	oss	119	candidate
+254	Devre 2.0	3120	16	1095	oss	120	candidate
+255	Lynx 1.7.0	3120	16	1067	oss	120	candidate
+256	Gecko 0.40	3121	15	1696	oss	121	candidate
+257	Arcanum 2.3	3122	16	1024	oss	122	candidate
+258	Alexandria 2.3	3123	16	1046	oss	123	candidate
+259	Meltdown 1.8	2876	16	1112	oss	124	candidate
+260	Hannibal 1.7	3125	8	5011	free	125	candidate
+261	Isa 3.9	3125	14	1435	free	125	candidate
+262	Minic 2.53	3125	18	820	oss	125	candidate
+263	FabChess 1.13	2875	20	717	oss	125	out: family in the set
+264	Nemo 1.0.1	2874	9	4106	free	126	candidate
+265	Celeris 0.0.1	3126	17	957	oss	126	candidate
+266	Patricia 2.0	3126	17	943	oss	126	candidate
+267	MinkoChess 1.3	2873	10	3450	oss	127	out: S152: twelve search threads by default (R5.4)
+268	Pounce 2.1.3	3127	16	980	oss	127	candidate
+269	OliThink 5.9.7	2873	17	951	oss	127	candidate
+270	Koivisto 1.0	2873	18	860	oss	127	candidate
+271	Deep iCE 4.0	3128	8	5177	free	128	candidate
+272	Weiawaga 5.0	2872	10	2845	oss	128	candidate
+273	Prune 2.2.0	3128	16	1115	oss	128	candidate
+274	SlowChess Blitz Classic 1.8	3128	17	862	free	128	candidate
+275	Nemorino 5.00	3128	18	831	oss	128	candidate
+276	Stash 29.0	3128	18	827	oss	128	out: family in the set
+277	Koivisto 4.0	3129	15	1215	oss	129	candidate
+278	Svart 4	3129	15	1286	oss	129	candidate
+279	Gaviota 1.0	2870	9	3763	free	130	candidate
+280	Zappa Mexico II	2870	9	3712	comm	130	candidate
+281	Texel 1.07	3130	10	2697	oss	130	candidate
+282	OliThink 5.10.1	2870	16	1088	oss	130	candidate
+283	Invictus r382	3131	8	4543	oss	131	out: S152: does not build here (R5.2)
+284	Minic 2.43	3131	17	946	oss	131	candidate
+285	Ceibo 0.9	2868	13	1658	free	132	candidate
+286	Mr Bob 1.1.0	3132	13	1649	oss	132	candidate
+287	Mantissa 3.3.0	3132	15	1157	oss	132	candidate
+288	Clarity 3.0.0	3132	17	959	oss	132	candidate
+289	Svart 3	2868	17	1060	oss	132	candidate
+290	Wahoo 3.0.0	2868	17	959	oss	132	candidate
+291	Chal 2.0.0	3133	14	1266	oss	133	candidate
+292	Yakka 1.2	2867	15	1278	oss	133	candidate
+293	KnightX 4.8	2867	16	1420	free	133	candidate
+294	Expositor 2WQ23	3134	14	1518	oss	134	candidate
+295	Demolito 2020-02-08	3134	16	991	oss	134	candidate
+296	EveAnn 3.1	3134	16	1022	free	134	candidate
+297	Berserk 4.1.0	3134	17	913	oss	134	candidate
+298	Atlas 4.35	3135	9	3525	free	135	candidate
+299	Meltdown 1.11	3135	11	2251	oss	135	candidate
+300	Aurora 1.26.0	2865	13	1865	oss	135	candidate
+301	Bitfox 1.1.0	3136	10	4078	oss	136	candidate
+302	Sturddle 2.01	3136	13	1496	oss	136	candidate
+303	Noggin 2.1	3137	15	1271	oss	137	candidate
+304	byte-knight 4.0.0	2863	15	1248	oss	137	candidate
+305	Rybka 4.1	3138	8	5157	comm	138	candidate
+306	Weiss 1.3	3138	15	1217	oss	138	out: family in the set
+307	Gilipol 1.00	3138	16	987	oss	138	candidate
+308	KnightX 4.7	2862	17	952	free	138	candidate
+309	Polaris 1.6.1	2862	17	956	oss	138	candidate
+310	Protej 0.6.6	3139	12	1928	free	139	candidate
+311	Lynx 1.8.0	3140	15	1100	oss	140	candidate
+312	Pedantic 0.4.1	2860	16	1054	oss	140	candidate
+313	KnightX 4.6	2860	17	958	free	140	candidate
+314	Seer 1.1	2860	20	715	oss	140	candidate
+315	Admete 1.9.0	3141	15	1255	oss	141	candidate
+316	Texel 1.08	3141	16	967	oss	141	candidate
+317	Vajolet2 2.8	3142	9	4116	oss	142	candidate
+318	Jacky Chess 25.04	2858	15	1286	oss	142	candidate
+319	Igel 2.5.0	3142	16	996	oss	142	candidate
+320	Solo 2.1.0	3142	16	993	oss	142	candidate
+321	Lozza 7	3142	17	834	oss	142	candidate
+322	Twisted Logic 20100815	2857	11	2359	free	143	candidate
+323	tomitankChess 4.2	2857	18	824	oss	143	candidate
+324	Orion 0.8	3145	11	2583	free	145	candidate
+325	Altair 2.0.0	2855	16	1114	oss	145	candidate
+326	Orion 0.9	3146	9	3257	free	146	candidate
+327	Demolito 2020-05-14	3147	16	1007	oss	147	candidate
+328	NirvanaChess 2.4	3147	16	1045	free	147	candidate
+329	Seawall 20230629	2853	16	1053	oss	147	candidate
+330	Princhess 0.16.0	3147	17	946	oss	147	candidate
+331	Mr Bob 0.9.0	2852	16	1135	oss	148	candidate
+332	Inanis 1.3.0	2851	17	989	oss	149	candidate
+333	Colossus 2025b	2850	14	1475	free	150	candidate
+334	Calvin 4.1.0	3150	17	893	oss	150	candidate
+-	Pluto 1.0.0	3000	69	50	oss	0	R2: +/-69
+-	Invictus r305 64-bit 4CPU	2999	24	507	oss	1	R1: a multi-CPU entry
+-	Gogobello 2.0 64-bit 4CPU	3001	30	324	free	1	R1: a multi-CPU entry
+-	Topple 0.7.3 64-bit 4CPU	2996	41	156	oss	4	R1: a multi-CPU entry
+-	Combusken 1.1.1	3005	29	302	oss	5	R2: +/-29
+-	Thinker 5.4c Inert 64-bit 4CPU	2994	39	175	free	6	R1: a multi-CPU entry
+-	Obsidian 1.0	3007	21	650	oss	7	R2: +/-21
+-	Counter 3.4 64-bit 4CPU	2993	22	600	oss	7	R1: a multi-CPU entry
+-	Zappa Mexico II 64-bit 4CPU	3007	25	470	comm	7	R1: a multi-CPU entry
+-	The Baron 3.44 64-bit 4CPU	2991	23	572	free	9	R1: a multi-CPU entry
+-	DisasterArea 1.65 64-bit 4CPU	2991	29	337	free	9	R1: a multi-CPU entry
+-	Eidolon 1.0.0	2991	41	159	oss	9	R2: +/-41
+-	Topple 0.8.0	3010	24	487	oss	10	R2: +/-24
+-	Weiss 1.0 64-bit 4CPU	2990	28	353	oss	10	R1: a multi-CPU entry
+-	Chessatron 1.3.14c	2989	22	603	oss	11	R2: +/-22
+-	Minic 1.44	3011	23	478	oss	11	R2: +/-23
+-	Kobra 1.2	3013	57	80	oss	13	R2: +/-57
+-	Gaviota 1.0 64-bit 4CPU	2986	27	416	free	14	R1: a multi-CPU entry
+-	Scorpio 2.8 64-bit 4CPU	3015	47	124	oss	15	R1: a multi-CPU entry
+-	monty 0.1.0	3017	59	70	oss	17	R2: +/-59
+-	Asymptote 0.8 64-bit 4CPU	3018	20	1005	oss	18	R1: a multi-CPU entry
+-	Hunyadi 4.0	3018	24	512	oss	18	R2: +/-24
+-	Igel 2.2.2	2982	24	469	oss	18	R2: +/-24
+-	Bagatur 2.0 64-bit 4CPU	2981	17	1261	oss	19	R1: a multi-CPU entry
+-	4kc 5.0	2981	27	383	oss	19	R2: +/-27
+-	ChessBrainVB 3.74	3020	14	1487	oss	20	R1: not a 64-bit entry
+-	Winter 0.7	2977	22	566	oss	23	R2: +/-22
+-	HIARCS 14	2976	14	1406	comm	24	R1: not a 64-bit entry
+-	Tucano 7.00 64-bit 4CPU	2973	38	191	oss	27	R1: a multi-CPU entry
+-	Zahak 7.1	2972	18	996	oss	28	R1: 2 rows of this name
+-	Asymptote 0.7 64-bit 4CPU	2972	33	252	oss	28	R1: a multi-CPU entry
+-	Spark 1.0 64-bit 4CPU	3030	20	764	free	30	R1: a multi-CPU entry
+-	Phoenix 9	3032	24	510	oss	32	R2: +/-24
+-	FabChess 1.14 64-bit 4CPU	3033	17	1086	oss	33	R1: a multi-CPU entry
+-	Maharajah 1.3.2	3033	24	478	oss	33	R2: +/-24
+-	Invictus r323	2962	22	552	oss	38	R2: +/-22
+-	Rodent IV 022 64-bit 4CPU	3039	15	1953	oss	39	R1: a multi-CPU entry
+-	Cheese 2.2 64-bit 4CPU	2961	20	732	free	39	R1: a multi-CPU entry
+-	EXchess 7.97b 64-bit 4CPU	3040	25	477	oss	40	R1: a multi-CPU entry
+-	Bagatur 2.1 64-bit 4CPU	3043	24	475	oss	43	R1: a multi-CPU entry
+-	Gogobello 2.1 64-bit 4CPU	3044	23	539	free	44	R1: a multi-CPU entry
+-	Combusken 1.0.0 64-bit 4CPU	3045	17	1177	oss	45	R1: a multi-CPU entry
+-	Marvin 3.4.0 64-bit 4CPU	3047	27	379	oss	47	R1: a multi-CPU entry
+-	Minic 1.35 64-bit 4CPU	3048	29	320	oss	48	R1: a multi-CPU entry
+-	Toga II 4.0	2951	25	415	oss	49	R2: +/-25
+-	Spike 1.4 Leiden 4CPU	3051	18	1014	free	51	R1: a multi-CPU entry
+-	Schoenemann 0.3.0	3051	41	160	oss	51	R2: +/-41
+-	ChessBrainVB 3.72	3053	15	1345	oss	53	R1: not a 64-bit entry
+-	Topple 0.7.4 64-bit 4CPU	3053	16	1458	oss	53	R1: a multi-CPU entry
+-	Pirarucu 3.2.4	3057	24	456	oss	57	R2: +/-24
+-	Topple 0.7.5 64-bit 4CPU	3059	20	822	oss	59	R1: a multi-CPU entry
+-	Francesca 0.30	2941	24	448	free	59	R2: +/-24
+-	Glaurung 2.2 64-bit 4CPU	2936	29	348	oss	64	R1: a multi-CPU entry
+-	Perseus 0.9-alpha	3067	59	80	oss	67	R2: +/-59
+-	Bobcat 8.0 64-bit 4CPU	3068	17	1253	oss	68	R1: a multi-CPU entry
+-	MinkoChess 1.3 64-bit 4CPU	2932	27	399	oss	68	R1: a multi-CPU entry
+-	Bagatur 1.9	2931	21	623	oss	69	R2: +/-21
+-	Halogen 8.1 64-bit 4CPU	3071	17	1102	oss	71	R1: a multi-CPU entry
+-	Cheng 4.39 64-bit 4CPU	3071	19	947	oss	71	R1: a multi-CPU entry
+-	Scorpio 2.8	2929	37	200	oss	71	R2: +/-37
+-	Spike 1.4 Leiden	2928	10	2999	free	72	R1: not a 64-bit entry
+-	Winter 0.7 64-bit 4CPU	3072	18	1057	oss	72	R1: a multi-CPU entry
+-	Lynx 1.6.0	2925	41	160	oss	75	R2: +/-41
+-	Nu-chess 2021.10.15	2924	21	608	free	76	R2: +/-21
+-	Leaf 1.0.1	3077	66	60	oss	77	R2: +/-66
+-	Marvin 3.5.0 64-bit 4CPU	3078	19	906	oss	78	R1: a multi-CPU entry
+-	EveAnn 2.2	2918	16	1142	free	82	R1: not a 64-bit entry
+-	Tucano 8.00	2917	26	411	oss	83	R2: +/-26
+-	tomitankChess 5.3	2917	57	81	oss	83	R2: +/-57
+-	Gogobello 2.2 64-bit 4CPU	3084	17	1133	free	84	R1: a multi-CPU entry
+-	Cheese 2.1 64-bit 4CPU	2914	16	1383	free	86	R1: a multi-CPU entry
+-	Gogobello 2.1	2910	27	392	free	90	R2: +/-27
+-	STRO4K 5.0	2910	41	161	oss	90	R2: +/-41
+-	Rodent III 0.273 64-bit 4CPU	3091	36	216	oss	91	R1: a multi-CPU entry
+-	Tornado 8.0 64-bit 4CPU	2908	50	125	free	92	R1: a multi-CPU entry
+-	Koivisto 2.0	2905	24	448	oss	95	R2: +/-24
+-	Protej 0.6.7	3095	55	80	free	95	R2: +/-55
+-	Cepimetheus 18.0.0	2904	22	580	oss	96	R2: +/-22
+-	Shallow Guess 0.4.0	2902	69	50	oss	98	R2: +/-69
+-	Asymptote 0.7	2901	22	595	oss	99	R2: +/-22
+-	Zahak 7.1	2900	22	600	oss	100	R1: not a 64-bit entry
+-	Bright 0.5c 4CPU	2899	39	195	free	101	R1: a multi-CPU entry
+-	MIDA 2.3.1	3104	45	127	oss	104	R2: +/-45
+-	FabChess 1.15 64-bit 4CPU	3106	21	700	oss	106	R1: a multi-CPU entry
+-	ChessBrainVB 3.70 4CPU	3108	26	449	oss	108	R1: a multi-CPU entry
+-	Raphael 2.3	3110	65	78	oss	110	R2: +/-65
+-	Amoeba 3.1 64-bit 4CPU	3111	15	1909	oss	111	R1: a multi-CPU entry
+-	Bread 1.5.5	2888	42	160	oss	112	R2: +/-42
+-	PeSTO 2.210 64-bit 4CPU	3114	16	1624	free	114	R1: a multi-CPU entry
+-	Combusken 1.1.0 64-bit 4CPU	3119	16	1423	oss	119	R1: a multi-CPU entry
+-	Monolith 1.0 64-bit 4CPU	2880	38	184	oss	120	R1: a multi-CPU entry
+-	Francesca 0.27	2879	25	429	free	121	R2: +/-25
+-	Pirarucu 2.9.5 64-bit 4CPU	3121	28	350	oss	121	R1: a multi-CPU entry
+-	Cheese 3.1.0	2874	57	77	oss	126	R2: +/-57
+-	Rebel 14.1.02-TAL	2873	25	521	oss	127	R2: +/-25
+-	ChessBrainVB 4.00	3128	10	2876	oss	128	R1: not a 64-bit entry
+-	Monolith 2 64-bit 4CPU	3130	16	1322	oss	130	R1: a multi-CPU entry
+-	Pirarucu 3.2.4 64-bit 4CPU	3137	17	1280	oss	137	R1: a multi-CPU entry
+-	Marvin 3.6.0 64-bit 4CPU	3137	22	668	oss	137	R1: a multi-CPU entry
+-	Marvin 5.0.0 64-bit 4CPU	3138	19	894	oss	138	R1: a multi-CPU entry
+-	Demolito 2018-10-29 64-bit 4CPU	3138	43	141	oss	138	R1: a multi-CPU entry
+-	Minic 2.0 64-bit 4CPU	3139	15	2099	oss	139	R1: a multi-CPU entry
+-	Bit-Genie 8	2861	25	440	oss	139	R2: +/-25
+-	BlackMamba 2.0	3139	38	181	free	139	R2: +/-38
+-	ice4 6.0	3139	55	86	oss	139	R2: +/-55
+-	Winter 0.8 64-bit 4CPU	3140	21	812	oss	140	R1: a multi-CPU entry
+-	Pirarucu 3.3.5 64-bit 4CPU	3141	18	1086	oss	141	R1: a multi-CPU entry
+-	Jackknife 2.0.0	3143	24	446	oss	143	R2: +/-24
+-	OliThink 5.9.6	2855	23	524	oss	145	R2: +/-23
+-	Protector 1.9.0 64-bit 4CPU	3146	17	1286	oss	146	R1: a multi-CPU entry
+-	Naum 4.6 64-bit 4CPU	3146	18	1132	free	146	R1: a multi-CPU entry
+-	Ynode 0102	2854	23	529	free	146	R2: +/-23
+-	STRO4K 4.0	2854	75	49	oss	146	R2: +/-75
