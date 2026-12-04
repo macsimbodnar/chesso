@@ -44,11 +44,14 @@ S135_screen.sh runs this on a zero-epoch probe of each frozen tuner before
 it fits, and on every fit's header after.
 
 HEADROOM computes src/evaluation.cpp's stage_one_bound for the weights HEADER
-emits -- the same arithmetic, per half: the tables' king spread plus fifteen
-times the other tables' spread, thirty passers, fifteen per structure feature
-and each placement weight times its reach, read from TREE's
+emits, over the arrays S135 knew -- the same arithmetic, per half, in S368's
+form: the tables' kings' spread plus the fifteen largest per-square highest
+entries of the other five and the fifteen largest per-square lowest negated
+(psqt_reach()), fifteen times the passed buckets' spread, fifteen times each
+structure flat and each placement weight times its reach, read from TREE's
 piece_placement_reach -- and refuses when a half passes 32767, which is the
-static_assert the paste's build would fail on.
+static_assert the paste's build would fail on. S123_screen.py and
+S125_screen.py add their families to it.
 
 ONLY-PLACEMENT reads every weight array and define a fit pastes from TREE's
 working copy and from TREE's HEAD and refuses unless piece_placement_mg and
@@ -498,18 +501,28 @@ def reach_of(tree):
     return reach
 
 
+def psqt_reach(table):
+    """src/eval_tables.hpp psqt_reach(): the kings' spread, and the fifteen largest
+    per-square highest entries of the five other tables, each read as 0 where
+    negative, and the fifteen largest per-square lowest negated, each read as 0
+    where negative -- every square, the pawn's on ranks 1 and 8 among them."""
+    kings = table[5 * 64:]
+    high = [max(max(table[t * 64 + sq] for t in range(5)), 0) for sq in range(64)]
+    low = [max(-min(table[t * 64 + sq] for t in range(5)), 0) for sq in range(64)]
+    return (max(max(kings), 0) - min(min(kings), 0)) + sum(sorted(high)[-15:]) + \
+        sum(sorted(low)[-15:])
+
+
 def half_bound(weights, half, reach):
-    """src/evaluation.cpp stage_one_half(), for one half."""
+    """src/evaluation.cpp stage_one_half(), for one half, over S135's arrays."""
     table = weights[f"psqt_{half}"]
     if len(table) != 384:
         raise Refused(f"psqt_{half} holds {len(table)} values")
-    kings = table[5 * 64:]
-    pieces = table[:5 * 64]
-    bound = (max(max(kings), 0) - min(min(kings), 0)) + \
-        15 * (max(max(pieces), 0) - min(min(pieces), 0))
-    bound += 2 * 15 * max(abs(w) for w in weights[f"passed_pawn_{half}"])
+    bound = psqt_reach(table)
+    passed = weights[f"passed_pawn_{half}"]
+    bound += 15 * (max(max(passed), 0) - min(min(passed), 0))
     structure = weights[f"pawn_structure_{half}"]
-    bound += len(structure) * 15 * max(abs(w) for w in structure)
+    bound += 15 * sum(abs(w) for w in structure)
     placement = weights[f"piece_placement_{half}"]
     if len(placement) != PLACEMENT_WIDTH:
         raise Refused(f"piece_placement_{half} is {len(placement)} wide")

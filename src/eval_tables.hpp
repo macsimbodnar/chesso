@@ -222,23 +222,81 @@ static constexpr std::array<std::array<score_t, 64>, 6> psqt_score = [] {
   return packed;
 }();
 
-// The packed sum is exact only while each half of it fits 16 bits. A position
-// has at most 32 pieces, so 32 times the largest entry bounds either half of
-// the board's sum whatever the position -- crude, and still 26912 at the
-// shipped fit. A refit that breaks it fails here, at compile time, instead of
-// wrapping one half into the other at run time.
-static constexpr bool psqt_fits_packed = [] {
-  int largest = 0;
-  for (int type = 0; type < 6; ++type) {
+// The sum of the fifteen largest of 64 values, none of them negative.
+static constexpr int fifteen_largest(const int (&values)[64])
+{
+  bool taken[64] = {};
+  int sum = 0;
+
+  for (int k = 0; k < 15; ++k) {
+    int best = -1;
+
     for (int square = 0; square < 64; ++square) {
-      const int mg = psqt_mg[type][square];
-      const int eg = psqt_eg[type][square];
-      largest = std::max({largest, (mg < 0) ? -mg : mg, (eg < 0) ? -eg : eg});
+      if (!taken[square] && (best < 0 || values[square] > values[best])) {
+        best = square;
+      }
+    }
+
+    taken[best] = true;
+    sum += values[best];
+  }
+
+  return sum;
+}
+
+
+// How far board->psqt reaches in one half, over every state make_move and
+// unmake_move pass it through and not only the positions evaluate() reads.
+//
+// load_FEN accepts one king and at most fifteen other men a colour
+// (src/bitboard.cpp, its checks 6a and 6b), and no legal move adds a man. The
+// hooks change the sum one man at a time: make_move_impl() takes a captured
+// man off before the mover lands, every move -- the mover's and a castling
+// rook's -- is the man off one square and then on another (move_piece()), and
+// a promotion is the pawn off and the new piece on; unmake_move_impl()
+// reverses them in the same shape. So every state holds at most one king and
+// fifteen other men a colour, each colour's men on distinct squares: among
+// them a pawn on its eighth rank while a promotion is made or undone, which is
+// why the pawn's cells on ranks 1 and 8 are read with every other cell.
+//
+// White's men add their entries and Black's subtract theirs at the mirrored
+// square (eval_add_piece()). For each square take the highest entry of the
+// five tables, or 0, and the lowest negated, or 0. White's fifteen men at
+// most, on distinct squares, add no more than the fifteen largest of the
+// first and no less than minus the fifteen largest of the second; Black's, on
+// distinct mirrored squares, lie in the same range and are subtracted. Each
+// king adds at most its table's highest entry or 0 and at least its lowest or
+// 0. Every subset of the men stays in those ranges, so the bound holds for
+// every state of the sum. Until S368 it was 15 times the five tables' spread,
+// every man on the one widest entry.
+static constexpr int psqt_reach(const int (&table)[6][64])
+{
+  int king_high = 0;
+  int king_low = 0;
+  int highest[64] = {};
+  int lowest[64] = {};
+
+  for (int square = 0; square < 64; ++square) {
+    king_high = std::max(king_high, table[5][square]);
+    king_low = std::min(king_low, table[5][square]);
+
+    for (int type = 0; type < 5; ++type) {
+      highest[square] = std::max(highest[square], table[type][square]);
+      lowest[square] = std::max(lowest[square], -table[type][square]);
     }
   }
-  return 32 * largest <= 32767;
-}();
-static_assert(psqt_fits_packed,
+
+  return (king_high - king_low) + fifteen_largest(highest) +
+         fifteen_largest(lowest);
+}
+
+// The packed sum is exact only while each half of it fits 16 bits. A refit
+// that breaks it fails here, at compile time, instead of wrapping one half
+// into the other at run time. Until S368 the bound was 32 times the largest
+// entry of either half, 21152 at its parent, where this reads 8781.
+static constexpr int psqt_bound =
+    std::max(psqt_reach(psqt_mg), psqt_reach(psqt_eg));
+static_assert(psqt_bound <= 32767,
               "a piece-square sum can overflow a packed score's 16-bit half");
 
 

@@ -2258,6 +2258,84 @@ TEST_SUITE("evaluation: packed score")
     CHECK(eg_value(packed) == eg);
   }
 
+  TEST_CASE("psqt_reach is what fifteen men a side on distinct squares reach")
+  {
+    // S368: psqt_reach() (src/eval_tables.hpp) bounds board->psqt by the
+    // kings' spread and the fifteen largest per-square highest entries and
+    // lowest negated. The same quantity found another way: a dynamic programme
+    // over the squares, each holding one man of any of the five types or
+    // none, at most fifteen men, the largest and the smallest sum. The two
+    // must agree on the shipped tables and on random ones whose signs and
+    // sizes vary; a square read twice, a negative read as positive, fourteen
+    // or sixteen men moves one and not the other.
+    const auto by_squares = [](const int (&table)[6][64]) {
+      std::array<bool, 16> placed{};
+      std::array<int, 16> best{};
+      std::array<int, 16> worst{};
+      placed[0] = true;
+
+      for (int square = 0; square < 64; ++square) {
+        int high = table[0][square];
+        int low = table[0][square];
+        for (int type = 1; type < 5; ++type) {
+          high = std::max(high, table[type][square]);
+          low = std::min(low, table[type][square]);
+        }
+
+        // Downward, so a square takes one man at most.
+        for (int k = 15; k >= 1; --k) {
+          if (!placed[k - 1]) { continue; }
+          const int with_high = best[k - 1] + high;
+          const int with_low = worst[k - 1] + low;
+          best[k] = placed[k] ? std::max(best[k], with_high) : with_high;
+          worst[k] = placed[k] ? std::min(worst[k], with_low) : with_low;
+          placed[k] = true;
+        }
+      }
+
+      int most = 0;
+      int least = 0;
+      for (int k = 0; k <= 15; ++k) {
+        if (placed[k]) {
+          most = std::max(most, best[k]);
+          least = std::min(least, worst[k]);
+        }
+      }
+
+      int king_high = 0;
+      int king_low = 0;
+      for (int square = 0; square < 64; ++square) {
+        king_high = std::max(king_high, table[5][square]);
+        king_low = std::min(king_low, table[5][square]);
+      }
+
+      return (king_high - king_low) + (most - least);
+    };
+
+    CHECK(psqt_reach(psqt_mg) == by_squares(psqt_mg));
+    CHECK(psqt_reach(psqt_eg) == by_squares(psqt_eg));
+    CHECK(psqt_bound == std::max(by_squares(psqt_mg), by_squares(psqt_eg)));
+
+    std::mt19937 rng(368);
+    static int table[6][64];
+    const int tops[4] = {0, 3, 40, 900};
+
+    for (int i = 0; i < 600; ++i) {
+      const int top = tops[i % 4];
+      const int shape = (i / 4) % 3;  // mixed, none negative, none positive
+      std::uniform_int_distribution<int> entry((shape == 1) ? 0 : -top,
+                                               (shape == 2) ? 0 : top);
+      for (auto& row : table) {
+        for (int& value : row) {
+          value = entry(rng);
+        }
+      }
+
+      CAPTURE(i);
+      REQUIRE(psqt_reach(table) == by_squares(table));
+    }
+  }
+
   TEST_CASE(
       "addition and multiplication by a signed integer act on both halves")
   {

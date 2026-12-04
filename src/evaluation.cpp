@@ -593,56 +593,15 @@ static constexpr int largest_entry(const int (&weights)[N])
 }
 
 
-// How far the piece-square sum can reach in one half. White's pieces add their
-// entries and Black's subtract theirs (eval_add_piece()), and load_FEN accepts
-// at most one king and fifteen other pieces a colour. So White's king and
-// Black's together lie within the king table's highest entry, or 0, less its
-// lowest, or 0; and the fifteen others a side within fifteen times the same
-// spread over the other five tables. The 0s are what keep the bound true for a
-// side with fewer pieces -- every subset make_move passes through on its way
-// from one position to the next included -- and the unreachable pawn squares
-// on ranks 1 and 8 are read as well, which only widens it.
-static constexpr int table_reach(const int (&table)[6][64])
-{
-  int king_high = 0;
-  int king_low = 0;
-  int piece_high = 0;
-  int piece_low = 0;
-
-  for (int square = 0; square < 64; ++square) {
-    king_high = std::max(king_high, table[5][square]);
-    king_low = std::min(king_low, table[5][square]);
-
-    for (int type = 0; type < 5; ++type) {
-      piece_high = std::max(piece_high, table[type][square]);
-      piece_low = std::min(piece_low, table[type][square]);
-    }
-  }
-
-  return (king_high - king_low) + 15 * (piece_high - piece_low);
-}
-
-
-// S123's family in one half, bounded the same way: a side has at most 15
-// pawns, each in one rank cell of A's two arrays, of B's two with a distance
-// of at most 7, and of C's, so each array's White-minus-Black sum is within
-// 2 x 15 (x 7 for a distance) of its largest entry.
-static constexpr int passer_family_half(const int (&free)[6],
-                                        const int (&safe)[6],
-                                        const int (&king_own)[6],
-                                        const int (&king_enemy)[6],
-                                        const int (&candidate)[5])
-{
-  return 2 * 15 * (largest_entry(free) + largest_entry(safe)) +
-         2 * 15 * 7 * (largest_entry(king_own) + largest_entry(king_enemy)) +
-         2 * 15 * largest_entry(candidate);
-}
-
-
-// How far one of S125's arrays reaches in one half. Each puts a side's pawns
-// in one cell each, at most 15 of them, so White's sum lies between 15 times
-// the array's lowest entry, or 0, and 15 times its highest, or 0, and Black's
-// is subtracted from it: the difference is within 15 times the spread.
+// How far an array reaches in one half when a side's men each add one of its
+// cells: a side has at most fifteen men beside its king (load_FEN, 6a and 6b;
+// no legal move adds one), so at most fifteen pawns, passers or pieces. White's
+// adds, whichever of them have been added so far, lie between 15 times the
+// array's lowest cell, or 0, and 15 times its highest, or 0; Black's lie in
+// the same range and are subtracted, so White's less Black's is within 15
+// times the spread of zero at every partial sum. Until S368 the passed buckets
+// and S123's family took 2 x 15 x the largest magnitude instead, which is
+// this only where the highest and the lowest cell are opposite and equal.
 template <size_t N>
 static constexpr int pawn_cells_reach(const int (&weights)[N])
 {
@@ -653,6 +612,25 @@ static constexpr int pawn_cells_reach(const int (&weights)[N])
     low = std::min(low, weights[i]);
   }
   return 15 * (high - low);
+}
+
+
+// S123's family in one half. A and C add one cell a passer or a candidate,
+// each a pawn (pawn_cells_reach()); B adds a cell times a king's distance to
+// the push square, 0 to 7 (chebyshev()), so a passer's add lies between 7
+// times the lowest cell, or 0, and 7 times the highest, or 0: seven times
+// pawn_cells_reach(). passer_family_side() adds free, safe and the two
+// distances passer by passer, White's then Black's, so a partial sum is some
+// of each array's adds and the four reaches bound it together.
+static constexpr int passer_family_half(const int (&free)[6],
+                                        const int (&safe)[6],
+                                        const int (&king_own)[6],
+                                        const int (&king_enemy)[6],
+                                        const int (&candidate)[5])
+{
+  return pawn_cells_reach(free) + pawn_cells_reach(safe) +
+         7 * (pawn_cells_reach(king_own) + pawn_cells_reach(king_enemy)) +
+         pawn_cells_reach(candidate);
 }
 
 
@@ -672,24 +650,16 @@ static constexpr int structure_family_half(const int (&isolated_backward)[1],
 }
 
 
-// One half of stage one's packed sum, bounded. Passers add for White and
-// subtract for Black, at most 15 a side, so all 30 can push the half the same
-// way. Structure and placement enter as White's count minus Black's: two
-// counts of 0 to 15 for each structure feature, and each placement feature's
-// reach above. S123's family is `family`, passer_family_half() above, and
-// S125's `structure_family`, structure_family_half(); S102's outposts and
-// space are `outpost_space`, outpost_space_half() above.
-static constexpr int stage_one_half(const int (&table)[6][64],
-                                    const int (&passed)[5],
-                                    const int (&structure)[PS_FEATURE_COUNT],
-                                    const int (&placement)[PL_FEATURE_COUNT],
-                                    int family,
-                                    int structure_family,
-                                    int outpost_space)
+// The part of stage one's half that is not a cell or a count a pawn:
+// board->psqt (psqt_reach(), src/eval_tables.hpp), piece placement and S102's
+// outposts and space. Each placement feature enters as White's count less
+// Black's, two counts from 0 to its reach above, and S102's are bounded the
+// same way, outpost_space_half() above.
+static constexpr int pieces_half(const int (&table)[6][64],
+                                 const int (&placement)[PL_FEATURE_COUNT],
+                                 int outpost_space)
 {
-  int bound = table_reach(table) + 2 * 15 * largest_entry(passed) +
-              PS_FEATURE_COUNT * 15 * largest_entry(structure) + family +
-              structure_family + outpost_space;
+  int bound = psqt_reach(table) + outpost_space;
 
   for (int f = 0; f < PL_FEATURE_COUNT; ++f) {
     const int weight = (placement[f] < 0) ? -placement[f] : placement[f];
@@ -700,34 +670,61 @@ static constexpr int stage_one_half(const int (&table)[6][64],
 }
 
 
+// One half of stage one's packed sum, bounded: pieces_half() and every term
+// that is a cell or a count a pawn. The passed buckets add one cell a passer
+// (pawn_cells_reach()). Each structure flat enters as White's count less
+// Black's, two counts of 0 to 15 pawns, times its weight. S123's family is
+// `family`, passer_family_half() above, and S125's `structure_family`,
+// structure_family_half(); S102's outposts and space are `outpost_space`,
+// outpost_space_half() above.
+static constexpr int stage_one_half(const int (&table)[6][64],
+                                    const int (&passed)[5],
+                                    const int (&structure)[PS_FEATURE_COUNT],
+                                    const int (&placement)[PL_FEATURE_COUNT],
+                                    int family,
+                                    int structure_family,
+                                    int outpost_space)
+{
+  int bound = pieces_half(table, placement, outpost_space) +
+              pawn_cells_reach(passed) + family + structure_family;
+
+  for (int f = 0; f < PS_FEATURE_COUNT; ++f) {
+    const int weight = (structure[f] < 0) ? -structure[f] : structure[f];
+    bound += 15 * weight;
+  }
+
+  return bound;
+}
+
+
 // Stage one sums the board's packed piece-square score and the pawn terms
 // before it takes the halves apart, so that sum is what has to fit 16 bits,
-// each half on its own. Bounded by what load_FEN accepts, not by what a game
-// reaches. A refit that breaks it fails to compile rather than wrapping one
-// half into the other.
+// each half on its own, and so does every partial sum on the way. Bounded by
+// what load_FEN accepts, not by what a game reaches; a refit that breaks it
+// fails to compile rather than wrapping one half into the other.
 //
-// S135 tightened it, and only this check reads it. Until S135 the tables
-// were bounded by 32 times the largest entry of either half -- every piece
-// on the king table's top square, 26912 at S134's weights -- which left about
-// 1535 of the 32767 for every placement weight times its reach. Read one half
-// at a time and by the spread a king and fifteen pieces a side can actually
-// sum to, S134's tables bound at 17085 in the middlegame and 6394 in the
-// endgame, and S083's, which ship, at 10930 and 7785: with the pawn terms
-// 12565 and 12165, 20202 and 20602 of room, so a fit of the seven placement
-// weights has it. The bound is still a worst case over boards no game
-// reaches -- fifteen queens against fifteen bishops -- and still a proof.
-// adocs/data/S135_screen.py's `headroom` repeats this arithmetic for a fitted
-// header, so a fit that would fail the assert is refused before it is pasted.
-// With S123's family shipping fitted the whole bound reads 19982 and 25799,
-// 12785 and 6968 of room (adocs/data/S123_goldens.txt, by S123_screen.py's
-// `headroom`, which adds passer_family_half()). S125's family adds
-// structure_family_half(); adocs/data/S125_screen.py's `headroom` adds it to
-// S123's arithmetic for every fit before a paste: with the family shipping
-// fitted, and isolated_backward's weight from S125's close, the whole bound
-// reads 24317 and 27929, 8450 and 4838 of room
-// (adocs/data/S125_close_inv6.txt). S102's outposts and space add
-// outpost_space_half(), zero at their identity, so the bound reads as before
-// until a fit gives them weights.
+// The order cheap_score() adds in, which the bound relies on: pawn_pass()
+// sums the pawn terms into a sum of its own, which the entry stores -- the
+// flats, the passed buckets White's then Black's, the candidate passers, then
+// S125's family -- and outside_pawn_terms() adds placement, S123's A and B
+// passer by passer, White's then Black's, and S102's outposts and space's
+// piece part to it; board->psqt, kept by make_move's hooks (psqt_reach()), is
+// added to that, and mop-up last (stage_one_with_mopup below). Each addition
+// is one man's cell, or one feature's White count less Black count times its
+// weight, so every partial sum is the sum of some of each term's adds, and
+// every term above is bounded for any subset of its adds: their sum bounds
+// every partial sum, not only the last. A worst case no board reaches -- it
+// prices fifteen men a side on the tables' best squares and fifteen pawns a
+// side in every pawn array at once -- and a proof.
+//
+// S135 read the tables one half at a time and by their spread (32 times the
+// largest entry before it, 26912 at S134's weights). S368 reads them square by
+// square, one man a square, and every array a side's men add one cell of by
+// its spread and not by twice its largest magnitude: at S368's parent this
+// reads 18913 and 17411, where the form before it proved 24317 and 27929.
+// adocs/data/S135_screen.py's, S123_screen.py's and S125_screen.py's
+// `headroom` and adocs/data/S126_refit.py's `bounds` repeat the arithmetic for
+// a fitted header, and adocs/data/S368_bounds.py enumerates it apart.
 static constexpr int stage_one_bound =
     std::max(stage_one_half(psqt_mg,
                             passed_pawn_mg,
@@ -2343,21 +2340,45 @@ static_assert(
     "a scale factor outside [0, F]: f < 0 would flip E1's sign, f > F is "
     "no factor toward a draw (DEC-350 (1))");
 
-// Mop-up's counts are added to stage one's packed pair, so its reach joins
-// the bound stage_one_bound proves for that pair: one side's counts at most,
-// 6, 12 and 7.
+// Mop-up's share of stage one's pair in one half. mopup_terms() adds the
+// counts of one side, the side with men, one after another, each from 0 to
+// its reach -- the lone king's centre distance 6, 14 less the kings' distance
+// 12 (two kings never stand adjacent), the corner 7 -- times its weight and
+// signed for that side. So every partial add lies between the reaches times
+// the negative weights and the reaches times the positive ones, or their
+// negations: within the larger of the two sums of zero. Until S368 it was
+// both sums together.
 static constexpr int mopup_half(const int (&weights)[MOPUP_FEATURE_COUNT])
 {
   constexpr int reach[MOPUP_FEATURE_COUNT] = {6, 12, 7};
-  int bound = 0;
+  int above = 0;
+  int below = 0;
   for (int i = 0; i < MOPUP_FEATURE_COUNT; ++i) {
-    bound += reach[i] * ((weights[i] < 0) ? -weights[i] : weights[i]);
+    above += reach[i] * std::max(weights[i], 0);
+    below += reach[i] * std::max(-weights[i], 0);
   }
-  return bound;
+  return std::max(above, below);
 }
 
+// mopup_counts() reads a board with no pawn on it -- one side a lone king,
+// the other without pawns -- and leaves every other board's pair as
+// stage_one_bound covers it. On the boards it reads, every term that is a
+// cell or a count a pawn -- the passed buckets, the flats, S123's and S125's
+// families -- adds nothing, so the pair is pieces_half()'s terms, whatever
+// order cheap_score() adds them in, and mop-up's, added last: the larger of
+// the two bounds every partial sum of the pair on any board. Until S368 this
+// was stage_one_bound plus mop-up's reach, 30293 at its parent, where it
+// reads 18913.
 static constexpr int stage_one_with_mopup =
-    stage_one_bound + std::max(mopup_half(mopup_mg), mopup_half(mopup_eg));
+    std::max(stage_one_bound,
+             std::max(pieces_half(psqt_mg,
+                                  piece_placement_mg,
+                                  outpost_space_half(outpost_mg, space_mg)) +
+                          mopup_half(mopup_mg),
+                      pieces_half(psqt_eg,
+                                  piece_placement_eg,
+                                  outpost_space_half(outpost_eg, space_eg)) +
+                          mopup_half(mopup_eg)));
 static_assert(stage_one_with_mopup <= 32767,
               "stage one's packed sum with mop-up can overflow a 16-bit half");
 
@@ -3114,34 +3135,89 @@ static constexpr int threat_family_half(const int (&pawn)[4],
          pawn_cells_reach(push);
 }
 
-// Stage two's two packed sums, bounded the way stage one's is: for mobility,
-// 32 pieces each adding one cell (S121; 32 x 27 x its weight while it was
-// linear), and S101's family, which is summed into that pair; for king safety,
-// 16 attackers a side each adding one attacker count and at most nine zone
-// incidences, plus four shelter features a side that count files and pawns
-// around the king and stay under 8.
-static_assert(
-    32 * std::max({largest_weight(mobility_knight_mg, mobility_knight_eg),
-                   largest_weight(mobility_bishop_mg, mobility_bishop_eg),
-                   largest_weight(mobility_rook_mg, mobility_rook_eg),
-                   largest_weight(mobility_queen_mg, mobility_queen_eg)}) +
-            std::max(threat_family_half(threat_pawn_mg,
-                                        threat_piece_mg,
-                                        threat_minor_mg,
-                                        hanging_piece_mg,
-                                        hanging_pawn_mg,
-                                        threat_king_mg,
-                                        threat_push_mg),
-                     threat_family_half(threat_pawn_eg,
-                                        threat_piece_eg,
-                                        threat_minor_eg,
-                                        hanging_piece_eg,
-                                        hanging_pawn_eg,
-                                        threat_king_eg,
-                                        threat_push_eg)) <=
-        32767,
-    "mobility's packed sum, with the threats in it, can overflow a 16-bit "
-    "half");
+// An array's highest cell or 0, and its lowest or 0.
+template <size_t N>
+static constexpr int highest_or_zero(const int (&cells)[N])
+{
+  int high = 0;
+  for (size_t i = 0; i < N; ++i) {
+    high = std::max(high, cells[i]);
+  }
+  return high;
+}
+
+template <size_t N>
+static constexpr int lowest_or_zero(const int (&cells)[N])
+{
+  int low = 0;
+  for (size_t i = 0; i < N; ++i) {
+    low = std::min(low, cells[i]);
+  }
+  return low;
+}
+
+// Mobility's own sum in one half. The stage-two loop adds one cell of its
+// type's table for each knight, bishop, rook and queen, White's men adding and
+// then Black's subtracting (evaluate_mobility_and_king_safety()); no pawn and
+// no king is in it, so a side adds at most fifteen cells. White's adds lie
+// between 15 times the lowest cell of the four tables, or 0, and 15 times the
+// highest, or 0, Black's in the same range subtracted: every partial sum of
+// mobility_sum is within 15 times that spread of zero. Until S368 the bound
+// was 32 times the largest cell of either half (S121; 32 x 27 x its weight
+// while it was linear).
+static constexpr int mobility_half(const int (&knight)[9],
+                                   const int (&bishop)[14],
+                                   const int (&rook)[15],
+                                   const int (&queen)[28])
+{
+  const int high = std::max({highest_or_zero(knight), highest_or_zero(bishop),
+                             highest_or_zero(rook), highest_or_zero(queen)});
+  const int low = std::min({lowest_or_zero(knight), lowest_or_zero(bishop),
+                            lowest_or_zero(rook), lowest_or_zero(queen)});
+  return 15 * (high - low);
+}
+
+// Mobility's packed pair with S101's threats in it, one half at a time:
+// threat_terms() sums the family into its own accumulator, threat_sum, a
+// count of the other side's men times a cell, colour by colour, so each
+// partial sum of it is within threat_family_half() of zero; taper() reads
+// mobility_sum + threat_sum, the two whole. Each half's two bounds together
+// bound every partial sum of that half. At S368's parent this reads 4456 and
+// 6353, where the form before it proved 7521.
+// adocs/data/S101_screen.py's `headroom` and adocs/data/S126_refit.py's
+// `bounds` repeat it for a fitted header.
+static constexpr int mobility_bound =
+    std::max(mobility_half(mobility_knight_mg,
+                           mobility_bishop_mg,
+                           mobility_rook_mg,
+                           mobility_queen_mg) +
+                 threat_family_half(threat_pawn_mg,
+                                    threat_piece_mg,
+                                    threat_minor_mg,
+                                    hanging_piece_mg,
+                                    hanging_pawn_mg,
+                                    threat_king_mg,
+                                    threat_push_mg),
+             mobility_half(mobility_knight_eg,
+                           mobility_bishop_eg,
+                           mobility_rook_eg,
+                           mobility_queen_eg) +
+                 threat_family_half(threat_pawn_eg,
+                                    threat_piece_eg,
+                                    threat_minor_eg,
+                                    hanging_piece_eg,
+                                    hanging_pawn_eg,
+                                    threat_king_eg,
+                                    threat_push_eg));
+static_assert(mobility_bound <= 32767,
+              "mobility's packed sum, with the threats in it, can overflow a "
+              "16-bit half");
+
+// King safety's packed sum, bounded the way stage one's is: 16 attackers a
+// side each adding one attacker count and at most nine zone incidences, plus
+// four shelter features a side that count files and pawns around the king and
+// stay under 8.
+//
 // S122's linear groups in one half, one king's: a type's safe checks stand on
 // squares that type reaches from the king's square, at most 8, 13, 14 and 27;
 // weak and defended squares are zone squares, at most 9; the storm puts one

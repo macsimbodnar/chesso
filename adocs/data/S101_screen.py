@@ -29,7 +29,7 @@ writes OUT/read/PART.txt, whose last line is PART-OUTCOME kept, dropped or
 unreadable; P7's reading also names the candidate and the bisection. START-CHECK
 compares a fit's header with TREE's HEAD sources, the free groups' arrays excepted.
 HEADROOM is src/evaluation.cpp's assert on mobility's packed sum for a header's
-weights, threat_family_half() included. ONLY-FAMILY refuses a paste that moved any
+weights, threat_family_half() included, a half at a time (S368's form). ONLY-FAMILY refuses a paste that moved any
 weight but the family's arrays. LANDING-CHECK refuses a TREE whose HEAD is not the
 landing, S101's fourteen arrays all zero, because `screen` and `all` read every gain
 against that evaluation; `part`, which fits over landed parts, does not run it.
@@ -462,8 +462,10 @@ def threat_half(weights, half):
 
 
 def headroom_of(header, tree):
-    """The left side of the static_assert on mobility's packed sum, per half: 32 x
-    the largest mobility cell of either half, and that half's threats."""
+    """src/evaluation.cpp mobility_bound, per half, in S368's form: 15 x the
+    spread of that half's four mobility tables' cells (highest or 0 - lowest or
+    0), and that half's threats. Before S368 it was 32 x the largest cell of
+    either half with each half's threats."""
     weights = head_weights(tree)
     weights.update(weights_of(open(header).read()))
     for a in FAMILY:
@@ -471,10 +473,11 @@ def headroom_of(header, tree):
             if len(weights.get(f"{a}_{half}", [])) != WIDTH[a]:
                 raise Refused(f"{a}_{half} is not {WIDTH[a]} wide in "
                               f"{header} over {tree}'s HEAD")
-    largest = max(abs(v) for t in MOBILITY_TABLES for half in ("mg", "eg")
-                  for v in weights[f"mobility_{t}_{half}"])
-    return {half: 32 * largest + threat_half(weights, half)
-            for half in ("mg", "eg")}
+    bounds = {}
+    for half in ("mg", "eg"):
+        cells = [v for t in MOBILITY_TABLES for v in weights[f"mobility_{t}_{half}"]]
+        bounds[half] = spread_of(cells) + threat_half(weights, half)
+    return bounds
 
 
 def headroom(args):

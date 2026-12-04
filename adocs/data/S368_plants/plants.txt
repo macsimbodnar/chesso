@@ -1,0 +1,12 @@
+# S368's accept (3) plants, from the tree's constants, each one array changed, the
+# smallest value that lands it, read by S126_refit.py's closed forms (S368's and before).
+# tree at 77e5fe7, its working sources
+# name                          array                value  S368 form  before S368  expected
+psqt_fits_packed_between        psqt_mg                1024       9398        32768  fails under the form before S368 by name, compiles under S368's; sha256 d9777b4884ee2d558fdb165ff309d8582b0599a9d603bb25402b7a9846e94a73
+psqt_fits_packed_past           psqt_mg                2019      32781        64608  fails under S368's form by name; sha256 5e28256f8c72af6fc9eabd4893beadf182fd0a5c011d0cc38545104f90e4a440
+stage_one_bound_between         passed_king_own_mg       48      22903        32927  fails under the form before S368 by name, compiles under S368's; sha256 5708abd8bb0330b38a851b3af5ce909cb05f8ec40f2e5a569b478d710682bedf
+stage_one_bound_past            passed_king_own_mg      142      32773        52667  fails under S368's form by name; sha256 454b2c3a6989a5ee54171e03a358737c4c3301bb2bd2c41a013bb4fab35ae482
+stage_one_with_mopup_between    mopup_mg                356      18913        32777  fails under the form before S368 by name, compiles under S368's; sha256 0491fe708b7ab9652027fb61aaa8917e320ea4134159a45bac783b35fa829fef
+stage_one_with_mopup_past       mopup_mg               1891      32776        51197  fails under S368's form by name; sha256 7b066a6e84efd419d9fb78df7c43d3621ae8fd9887d89dd8cde977b39bc32a17
+mobility_threats_between        mobility_queen_mg       908      16531        32769  fails under the form before S368 by name, compiles under S368's; sha256 8b18b95c1dd1f790356a11f27d8ee640eca1356190bdaeee2a419c996371ec0d
+mobility_threats_past           mobility_queen_mg      1991      32776        67425  fails under S368's form by name; sha256 ccbbea0a67b8acdbced1491fa1c1a494dff5b275f78eb37764e14a780d9b1aab

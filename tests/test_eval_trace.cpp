@@ -795,6 +795,112 @@ TEST_CASE_FIXTURE(trace_fixture_t, "tracing changes nothing evaluate() returns")
 }
 
 
+// FEN with one more man on `square`, index 0 a8, or "" where one stands.
+static std::string with_man(const std::string& fen, int square, char man)
+{
+  const size_t space = fen.find(' ');
+  std::string board;
+
+  for (size_t i = 0; i < space; ++i) {
+    const char c = fen[i];
+    if (c == '/') { continue; }
+    if (c >= '1' && c <= '8') {
+      board.append(static_cast<size_t>(c - '0'), '.');
+    } else {
+      board += c;
+    }
+  }
+
+  if (board[static_cast<size_t>(square)] != '.') { return ""; }
+  board[static_cast<size_t>(square)] = man;
+
+  std::string placement;
+  for (int row = 0; row < 8; ++row) {
+    int empty = 0;
+    for (int file = 0; file < 8; ++file) {
+      const char c = board[static_cast<size_t>(row * 8 + file)];
+      if (c == '.') {
+        ++empty;
+        continue;
+      }
+      if (empty > 0) { placement += static_cast<char>('0' + empty); }
+      empty = 0;
+      placement += c;
+    }
+    if (empty > 0) { placement += static_cast<char>('0' + empty); }
+    if (row < 7) { placement += '/'; }
+  }
+
+  return placement + fen.substr(space);
+}
+
+
+// S368. stage_one_with_mopup (src/evaluation.cpp) bounds mop-up beside
+// pieces_half() alone, the stage-one terms that are not a cell or a count a
+// pawn, because mop-up adds only to a board with no pawn on it: mopup_counts()
+// fires only when one side is a lone king and the other has no pawn. That is
+// a run-time condition the static_assert cannot see, so this case is what
+// guards it. It reads the term itself: mopup_terms() records TERM_MOPUP
+// exactly where it adds into stage one's pair. Each start is in mop-up's
+// domain, seen first; then every pawn of either colour load_FEN accepts on it,
+// one at a time, and mop-up records nothing. A mop-up that fired with a pawn
+// on the board would make the proof's pawn-free branch unsound, and is red
+// here.
+TEST_CASE_FIXTURE(trace_fixture_t,
+                  "mop-up adds nothing to a board that holds a pawn")
+{
+  static eval_trace::record_t record;
+
+  const auto mopup_entries = [&]() {
+    record.clear();
+    eval_trace::sink = &record;
+    evaluate(&game.board);
+    eval_trace::sink = nullptr;
+    REQUIRE_FALSE(record.overflow);
+
+    int entries = 0;
+    for (size_t i = 0; i < record.count; ++i) {
+      if (record.entries[i].term == eval_trace::TERM_MOPUP) { entries++; }
+    }
+    return entries;
+  };
+
+  // Mop-up's domain with each side strong and each to move: a rook, a queen,
+  // two bishops, and bishop and knight, the corner count's case.
+  const char* const starts[] = {
+      "8/8/8/3k4/8/8/8/R3K3 w - - 0 1",   "8/8/8/3k4/8/8/8/Q3K3 b - - 0 1",
+      "4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1", "4k3/8/8/8/8/8/8/1N2KB2 b - - 0 1",
+      "r3k3/8/8/8/3K4/8/8/8 b - - 0 1",   "q3k3/8/8/8/3K4/8/8/8 w - - 0 1",
+      "2b1kb2/8/8/8/8/8/8/4K3 b - - 0 1", "1n2kb2/8/8/8/8/8/8/4K3 w - - 0 1"};
+
+  for (const char* start : starts) {
+    CAPTURE(start);
+    REQUIRE(load_FEN(start, &game));
+
+    // The precondition: the same men without a pawn are mop-up's.
+    REQUIRE(mopup_entries() > 0);
+
+    int boards[2] = {0, 0};
+
+    // Ranks 7 to 2, the squares a pawn can stand on.
+    for (int square = 8; square < 56; ++square) {
+      for (const char pawn : {'P', 'p'}) {
+        const std::string fen = with_man(start, square, pawn);
+        if (fen.empty() || !load_FEN(fen, &game)) { continue; }
+
+        CAPTURE(fen);
+        CHECK(mopup_entries() == 0);
+        boards[(pawn == 'P') ? WHITE : BLACK]++;
+      }
+    }
+
+    // Not vacuous: each colour's pawn was read on some board.
+    REQUIRE(boards[WHITE] > 0);
+    REQUIRE(boards[BLACK] > 0);
+  }
+}
+
+
 TEST_CASE_FIXTURE(trace_fixture_t,
                   "every coefficient is the count its index names")
 {

@@ -1,0 +1,1413 @@
+# S368's compile window, 2026-12-03 12:43 to 12:47 CET, run by S368's implementer in the S368 worktree (77e5fe7 plus
+# S368's working changes) under .tuning/coord/S368/compile_window.md, steps 0 to 9, every command and its output.
+# The coordinator's own gate shared the machine for part of it: no timing here is read. Paths shortened:
+#   W = the S368 worktree, M = the main checkout's .tuning/s126, S = the session scratchpad's s368 directory,
+#   V = M/l2/pre/k/k.hpp M/fit/r2_m325/e20000/fit.hpp M/fit/r1_m275/e20000/fit.hpp M/trial_lambda_half/r1_m325/e20000/fit.hpp
+# Compiler: c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0. Builds: Release, ccache, -j10, targets chesso test_evaluation test_eval_trace only.
+
+################ step0
+Thu Dec  3 12:43:51 PM CET 2026
+Cloning into 'W/tests/doctest'...
+done.
+Submodule path 'tests/doctest': checked out 'ae7a13539fb71f270b87eb2e874fbac80bc8dda2'
+rc=0
+CHANGELOG.md
+CMakeLists.txt
+CONTRIBUTING.md
+
+################ step1a
+Thu Dec  3 12:44:01 PM CET 2026
+$ S368_bounds.py compiler HEAD $V --tree .
+== the tree's own constants under .'s working src
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/l2/pre/k/k.hpp, sha256 c1d4e4ce52ada0f9edfc4a9cae68ab9bc1ec449c60728affd30507acc9ffe38c under .'s working src
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9 under .'s working src
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9817        9817         9817  32767 holds
+   stage_one_bound              31046       31046        31046  32767 holds
+   stage_one_with_mopup         31046       31046        31046  32767 holds
+   mobility_threats             26505       26505        26505  32767 holds
+   failed static_asserts: (none)
+== M/fit/r1_m275/e20000/fit.hpp, sha256 b0cd73d882a6bc4d68cf8765e6fc407e7d41bb751796a95608a6643ab42ed4e6 under .'s working src
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9756        9756         9756  32767 holds
+   stage_one_bound              31120       31120        31120  32767 holds
+   stage_one_with_mopup         31120       31120        31120  32767 holds
+   mobility_threats             25005       25005        25005  32767 holds
+   failed static_asserts: (none)
+== M/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7 under .'s working src
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8096        8096         8096  32767 holds
+   stage_one_bound              24458       24458        24458  32767 holds
+   stage_one_with_mopup         24458       24458        24458  32767 holds
+   mobility_threats             11456       11456        11456  32767 holds
+   failed static_asserts: (none)
+compiler: agree
+rc=0
+
+################ step1b
+Thu Dec  3 12:44:12 PM CET 2026
+$ S368_bounds.py compiler HEAD $V --tree . -D CHESSO_TUNE
+== the tree's own constants under .'s working src, -DCHESSO_TUNE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/l2/pre/k/k.hpp, sha256 c1d4e4ce52ada0f9edfc4a9cae68ab9bc1ec449c60728affd30507acc9ffe38c under .'s working src, -DCHESSO_TUNE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9 under .'s working src, -DCHESSO_TUNE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9817        9817         9817  32767 holds
+   stage_one_bound              31046       31046        31046  32767 holds
+   stage_one_with_mopup         31046       31046        31046  32767 holds
+   mobility_threats             26505       26505        26505  32767 holds
+   failed static_asserts: (none)
+== M/fit/r1_m275/e20000/fit.hpp, sha256 b0cd73d882a6bc4d68cf8765e6fc407e7d41bb751796a95608a6643ab42ed4e6 under .'s working src, -DCHESSO_TUNE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9756        9756         9756  32767 holds
+   stage_one_bound              31120       31120        31120  32767 holds
+   stage_one_with_mopup         31120       31120        31120  32767 holds
+   mobility_threats             25005       25005        25005  32767 holds
+   failed static_asserts: (none)
+== M/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7 under .'s working src, -DCHESSO_TUNE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8096        8096         8096  32767 holds
+   stage_one_bound              24458       24458        24458  32767 holds
+   stage_one_with_mopup         24458       24458        24458  32767 holds
+   mobility_threats             11456       11456        11456  32767 holds
+   failed static_asserts: (none)
+compiler: agree
+rc=0
+Thu Dec  3 12:44:16 PM CET 2026
+$ S368_bounds.py compiler HEAD $V --tree . -D CHESSO_TRACE
+== the tree's own constants under .'s working src, -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/l2/pre/k/k.hpp, sha256 c1d4e4ce52ada0f9edfc4a9cae68ab9bc1ec449c60728affd30507acc9ffe38c under .'s working src, -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9 under .'s working src, -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9817        9817         9817  32767 holds
+   stage_one_bound              31046       31046        31046  32767 holds
+   stage_one_with_mopup         31046       31046        31046  32767 holds
+   mobility_threats             26505       26505        26505  32767 holds
+   failed static_asserts: (none)
+== M/fit/r1_m275/e20000/fit.hpp, sha256 b0cd73d882a6bc4d68cf8765e6fc407e7d41bb751796a95608a6643ab42ed4e6 under .'s working src, -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9756        9756         9756  32767 holds
+   stage_one_bound              31120       31120        31120  32767 holds
+   stage_one_with_mopup         31120       31120        31120  32767 holds
+   mobility_threats             25005       25005        25005  32767 holds
+   failed static_asserts: (none)
+== M/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7 under .'s working src, -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8096        8096         8096  32767 holds
+   stage_one_bound              24458       24458        24458  32767 holds
+   stage_one_with_mopup         24458       24458        24458  32767 holds
+   mobility_threats             11456       11456        11456  32767 holds
+   failed static_asserts: (none)
+compiler: agree
+rc=0
+Thu Dec  3 12:44:20 PM CET 2026
+$ S368_bounds.py compiler HEAD $V --tree . -D CHESSO_TUNE -D CHESSO_TRACE
+== the tree's own constants under .'s working src, -DCHESSO_TUNE -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/l2/pre/k/k.hpp, sha256 c1d4e4ce52ada0f9edfc4a9cae68ab9bc1ec449c60728affd30507acc9ffe38c under .'s working src, -DCHESSO_TUNE -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9 under .'s working src, -DCHESSO_TUNE -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9817        9817         9817  32767 holds
+   stage_one_bound              31046       31046        31046  32767 holds
+   stage_one_with_mopup         31046       31046        31046  32767 holds
+   mobility_threats             26505       26505        26505  32767 holds
+   failed static_asserts: (none)
+== M/fit/r1_m275/e20000/fit.hpp, sha256 b0cd73d882a6bc4d68cf8765e6fc407e7d41bb751796a95608a6643ab42ed4e6 under .'s working src, -DCHESSO_TUNE -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9756        9756         9756  32767 holds
+   stage_one_bound              31120       31120        31120  32767 holds
+   stage_one_with_mopup         31120       31120        31120  32767 holds
+   mobility_threats             25005       25005        25005  32767 holds
+   failed static_asserts: (none)
+== M/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7 under .'s working src, -DCHESSO_TUNE -DCHESSO_TRACE
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8096        8096         8096  32767 holds
+   stage_one_bound              24458       24458        24458  32767 holds
+   stage_one_with_mopup         24458       24458        24458  32767 holds
+   mobility_threats             11456       11456        11456  32767 holds
+   failed static_asserts: (none)
+compiler: agree
+rc=0
+Thu Dec  3 12:44:24 PM CET 2026
+$ S368_bounds.py compiler $V --tree . --mopup-from-tree
+== M/l2/pre/k/k.hpp, sha256 c1d4e4ce52ada0f9edfc4a9cae68ab9bc1ec449c60728affd30507acc9ffe38c under .'s working src (mop-up the tree's)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8781        8781         8781  32767 holds
+   stage_one_bound              18913       18913        18913  32767 holds
+   stage_one_with_mopup         18913       18913        18913  32767 holds
+   mobility_threats              6353        6353         6353  32767 holds
+   failed static_asserts: (none)
+== M/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9 under .'s working src (mop-up the tree's)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9817        9817         9817  32767 holds
+   stage_one_bound              31046       31046        31046  32767 holds
+   stage_one_with_mopup         31046       31046        31046  32767 holds
+   mobility_threats             26505       26505        26505  32767 holds
+   failed static_asserts: (none)
+== M/fit/r1_m275/e20000/fit.hpp, sha256 b0cd73d882a6bc4d68cf8765e6fc407e7d41bb751796a95608a6643ab42ed4e6 under .'s working src (mop-up the tree's)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              9756        9756         9756  32767 holds
+   stage_one_bound              31120       31120        31120  32767 holds
+   stage_one_with_mopup         31120       31120        31120  32767 holds
+   mobility_threats             25005       25005        25005  32767 holds
+   failed static_asserts: (none)
+== M/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7 under .'s working src (mop-up the tree's)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed              8096        8096         8096  32767 holds
+   stage_one_bound              24458       24458        24458  32767 holds
+   stage_one_with_mopup         24458       24458        24458  32767 holds
+   mobility_threats             11456       11456        11456  32767 holds
+   failed static_asserts: (none)
+compiler: agree
+rc=0
+Thu Dec  3 12:44:27 PM CET 2026
+$ S368_bounds.py compiler HEAD $V --tree . --ref 77e5fe7
+== the tree's own constants under 77e5fe7's src (before S368)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed         (no constant)                    21152  32767
+   stage_one_bound              27929                    27929  32767 holds
+   stage_one_with_mopup         30293                    30293  32767 holds
+   mobility_threats         (no constant)                     7521  32767
+   failed static_asserts: (none)
+== M/l2/pre/k/k.hpp, sha256 c1d4e4ce52ada0f9edfc4a9cae68ab9bc1ec449c60728affd30507acc9ffe38c under 77e5fe7's src (before S368)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed         (no constant)                    21152  32767
+   stage_one_bound              27929                    27929  32767 holds
+   stage_one_with_mopup         30293                    30293  32767 holds
+   mobility_threats         (no constant)                     7521  32767
+   failed static_asserts: (none)
+== M/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9 under 77e5fe7's src (before S368)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed         (no constant)                    18464  32767
+   stage_one_bound              41756                    41756  32767 over
+   stage_one_with_mopup         41756                    41756  32767 over
+   mobility_threats         (no constant)                    52039  32767
+   failed static_asserts: mobility_threats, stage_one_bound, stage_one_with_mopup
+== M/fit/r1_m275/e20000/fit.hpp, sha256 b0cd73d882a6bc4d68cf8765e6fc407e7d41bb751796a95608a6643ab42ed4e6 under 77e5fe7's src (before S368)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed         (no constant)                    18304  32767
+   stage_one_bound              41926                    41926  32767 over
+   stage_one_with_mopup         41926                    41926  32767 over
+   mobility_threats         (no constant)                    48822  32767
+   failed static_asserts: mobility_threats, stage_one_bound, stage_one_with_mopup
+== M/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7 under 77e5fe7's src (before S368)
+   bound                     compiler  enumerated  closed form  limit
+   psqt_fits_packed         (no constant)                    14528  32767
+   stage_one_bound              32270                    32270  32767 holds
+   stage_one_with_mopup         32270                    32270  32767 holds
+   mobility_threats         (no constant)                    20323  32767
+   failed static_asserts: (none)
+compiler: agree
+rc=0
+
+################ step2
+Thu Dec  3 12:44:40 PM CET 2026
+$ S368_bounds.py accept3 --tree . --ref 77e5fe7 --plants adocs/data/S368_plants
+accept (3): REF 77e5fe7 (before S368) and .'s working src (S368), plain, -fsyntax-only
+HEAD                            before S368: compiles                                     S368: compiles                                     as expected (both forms compile)
+psqt_fits_packed_between        before S368: psqt_fits_packed, stage_one_bound, stage_one_with_mopup S368: compiles                                     as expected (before S368 fails psqt_fits_packed; S368's compiles)
+psqt_fits_packed_past           before S368: psqt_fits_packed, stage_one_bound, stage_one_with_mopup S368: psqt_fits_packed, stage_one_bound, stage_one_with_mopup as expected (S368's fails psqt_fits_packed)
+stage_one_bound_between         before S368: stage_one_bound, stage_one_with_mopup        S368: compiles                                     as expected (before S368 fails stage_one_bound; S368's compiles)
+stage_one_bound_past            before S368: stage_one_bound, stage_one_with_mopup        S368: stage_one_bound, stage_one_with_mopup        as expected (S368's fails stage_one_bound)
+stage_one_with_mopup_between    before S368: stage_one_with_mopup                         S368: compiles                                     as expected (before S368 fails stage_one_with_mopup; S368's compiles)
+stage_one_with_mopup_past       before S368: stage_one_with_mopup                         S368: stage_one_with_mopup                         as expected (S368's fails stage_one_with_mopup)
+mobility_threats_between        before S368: mobility_threats                             S368: compiles                                     as expected (before S368 fails mobility_threats; S368's compiles)
+mobility_threats_past           before S368: mobility_threats                             S368: mobility_threats                             as expected (S368's fails mobility_threats)
+accept3: seen, every case as expected
+rc=0
+Thu Dec  3 12:44:50 PM CET 2026
+
+################ step3
+Thu Dec  3 12:45:12 PM CET 2026
+$ S126_refit.sh feasible M/l2/pre/k/k.hpp
+candidate M/l2/pre/k/k.hpp, sha256 c1d4e4ce52ada0f9edfc4a9cae68ab9bc1ec449c60728affd30507acc9ffe38c
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+mobility's packed sum, mg: 4456 of 32767, headroom 28311
+mobility's packed sum, eg: 6353 of 32767, headroom 26414
+== S123_screen.py headroom
+stage-one bound, mg: 14398 of 32767, headroom 18369
+stage-one bound, eg: 15371 of 32767, headroom 17396
+== S125_screen.py headroom
+stage-one bound, mg: 18913 of 32767, headroom 13854
+stage-one bound, eg: 17411 of 32767, headroom 15356
+== S122_screen.py headroom
+king safety's packed sum: 24576 of 32767
+the curve's x: mg 11829, eg 9171 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 8781 32767 pass  (src/eval_tables.hpp psqt_bound, the mg half (mg 8781, eg 5607))
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 18913 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 18913, eg 17411))
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+          1050  =   105 x 10     passed_king_own_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound stage_one_with_mopup 18913 32767 pass  (src/evaluation.cpp stage_one_with_mopup, stage_one_bound's mg half; the pieces' part with mop-up reads mg 11872, eg 6659)
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+          1050  =   105 x 10     passed_king_own_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 161498112 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     116201472  =  6144 x 18913  stage_one_with_mopup, twice
+      45296640  = 46080 x 983    the dearest piece
+bound mobility_threats 6353 32767 pass  (src/evaluation.cpp mobility_bound, the eg half (mg 4456, eg 6353))
+          2640  =    15 x 176    mobility_eg the four tables' spread (-57 to 119)
+          1845  =    15 x 123    threat_piece_eg reach (high - low)
+           495  =    15 x 33     threat_pawn_eg spread
+           390  =    15 x 26     hanging_piece_eg spread
+           300  =    15 x 20     threat_minor_eg spread
+           248  =     8 x 31     threat_king_eg spread
+           225  =    15 x 15     hanging_pawn_eg spread
+           210  =    15 x 14     threat_push_eg spread
+bound king_safety_packed 24576 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          2352  =    28 x 84     ks_checks_mg[2]
+           896  =    16 x 56     ks_checks_mg[0]
+           756  =    54 x 14     ks_checks_mg[3]
+           286  =    26 x 11     ks_checks_mg[1]
+           264  =     6 x 44     ks_storm_mg largest
+            54  =    18 x 3      ks_weak_mg
+bound ks_curve_reach 11829 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 11829, eg 9171))
+          2295  =   135 x 17     ks_curve_mg[zone attacks]
+          1971  =    27 x 73     ks_curve_mg[queen checks]
+          1575  =     9 x 175    ks_curve_mg[queen attackers]
+          1320  =    10 x 132    ks_curve_mg[knight attackers]
+          1230  =    10 x 123    ks_curve_mg[rook attackers]
+          1110  =    10 x 111    ks_curve_mg[bishop attackers]
+           715  =    13 x 55     ks_curve_mg[bishop checks]
+           657  =     9 x 73     ks_curve_mg[weak]
+           440  =     8 x 55     ks_curve_mg[knight checks]
+           420  =    14 x 30     ks_curve_mg[rook checks]
+            96  =     1 x 96     ks_curve_mg[constant]
+bounds: pass
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   5 defines, 2 tables, 71 arrays, 2 scalars
+compile   plain: exit 0
+compile   CHESSO_TUNE: exit 0
+compile   CHESSO_TRACE: exit 0
+compile   CHESSO_TUNE CHESSO_TRACE: exit 0
+feasible  pass: every proof holds at the candidate's weights
+S126-FEASIBLE-DONE pass
+rc=0
+Thu Dec  3 12:45:14 PM CET 2026
+$ S126_refit.sh feasible M/fit/r2_m325/e20000/fit.hpp
+candidate M/fit/r2_m325/e20000/fit.hpp, sha256 418c9103066e1479e659c77628d5ae5c25f91a0b57008fc4e761763e839388e9
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+mobility's packed sum, mg: 26505 of 32767, headroom 6262
+mobility's packed sum, eg: 18092 of 32767, headroom 14675
+== S123_screen.py headroom
+stage-one bound, mg: 25931 of 32767, headroom 6836
+stage-one bound, eg: 15425 of 32767, headroom 17342
+== S125_screen.py headroom
+stage-one bound, mg: 31046 of 32767, headroom 1721
+stage-one bound, eg: 17465 of 32767, headroom 15302
+== S122_screen.py headroom
+king safety's packed sum: 24670 of 32767
+the curve's x: mg 19374, eg 10220 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 9817 32767 pass  (src/eval_tables.hpp psqt_bound, the mg half (mg 9817, eg 6439))
+          8366  =     1 x 8366   psqt_mg the 15 largest per-square highest entries
+          1039  =     1 x 1039   psqt_mg the 15 largest per-square lowest entries, negated
+           412  =     1 x 412    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 31046 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 31046, eg 17465))
+          8366  =     1 x 8366   psqt_mg the 15 largest per-square highest entries
+          5670  =   105 x 54     passed_king_own_mg spread
+          4155  =    15 x 277    passed_pawn_mg spread
+          3270  =    15 x 218    supported_mg spread
+          1590  =    15 x 106    passed_free_mg spread
+          1575  =   105 x 15     passed_king_enemy_mg spread
+          1380  =    15 x 92     phalanx_mg spread
+          1039  =     1 x 1039   psqt_mg the 15 largest per-square lowest entries, negated
+           705  =    15 x 47     piece_placement_mg[1]
+           630  =    15 x 42     candidate_passer_mg spread
+           576  =     6 x 96     piece_placement_mg[5]
+           412  =     1 x 412    psqt_mg kings, highest or 0 less lowest or 0
+           292  =     4 x 73     piece_placement_mg[6]
+           285  =    15 x 19     piece_placement_mg[2]
+           255  =    15 x 17     isolated_file_mg spread
+           240  =    15 x 16     passed_safe_mg spread
+           210  =    15 x 14     pawn_structure_mg[1]
+           180  =    15 x 12     weak_unopposed_mg spread
+           120  =    15 x 8      pawn_structure_mg[2]
+            45  =    15 x 3      pawn_structure_mg[0]
+            30  =    15 x 2      isolated_backward_mg spread
+            21  =     1 x 21     piece_placement_mg[0]
+bound stage_one_with_mopup 31046 32767 pass  (src/evaluation.cpp stage_one_with_mopup, stage_one_bound's mg half; the pieces' part with mop-up reads mg 11696, eg 7115)
+          8366  =     1 x 8366   psqt_mg the 15 largest per-square highest entries
+          5670  =   105 x 54     passed_king_own_mg spread
+          4155  =    15 x 277    passed_pawn_mg spread
+          3270  =    15 x 218    supported_mg spread
+          1590  =    15 x 106    passed_free_mg spread
+          1575  =   105 x 15     passed_king_enemy_mg spread
+          1380  =    15 x 92     phalanx_mg spread
+          1039  =     1 x 1039   psqt_mg the 15 largest per-square lowest entries, negated
+           705  =    15 x 47     piece_placement_mg[1]
+           630  =    15 x 42     candidate_passer_mg spread
+           576  =     6 x 96     piece_placement_mg[5]
+           412  =     1 x 412    psqt_mg kings, highest or 0 less lowest or 0
+           292  =     4 x 73     piece_placement_mg[6]
+           285  =    15 x 19     piece_placement_mg[2]
+           255  =    15 x 17     isolated_file_mg spread
+           240  =    15 x 16     passed_safe_mg spread
+           210  =    15 x 14     pawn_structure_mg[1]
+           180  =    15 x 12     weak_unopposed_mg spread
+           120  =    15 x 8      pawn_structure_mg[2]
+            45  =    15 x 3      pawn_structure_mg[0]
+            30  =    15 x 2      isolated_backward_mg spread
+            21  =     1 x 21     piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 237978624 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     190746624  =  6144 x 31046  stage_one_with_mopup, twice
+      47232000  = 46080 x 1025   the dearest piece
+bound mobility_threats 26505 32767 pass  (src/evaluation.cpp mobility_bound, the mg half (mg 26505, eg 18092))
+         22530  =    15 x 1502   mobility_mg the four tables' spread (67 to 1502)
+          1275  =    15 x 85     threat_piece_mg reach (high - low)
+           825  =    15 x 55     threat_pawn_mg spread
+           720  =     8 x 90     threat_king_mg spread
+           420  =    15 x 28     threat_minor_mg spread
+           405  =    15 x 27     threat_push_mg spread
+           270  =    15 x 18     hanging_piece_mg spread
+            60  =    15 x 4      hanging_pawn_mg spread
+bound king_safety_packed 24670 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          2212  =    28 x 79     ks_checks_mg[2]
+           976  =    16 x 61     ks_checks_mg[0]
+           918  =    54 x 17     ks_checks_mg[3]
+           338  =    26 x 13     ks_checks_mg[1]
+           186  =     6 x 31     ks_storm_mg largest
+            72  =    18 x 4      ks_weak_mg
+bound ks_curve_reach 19374 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 19374, eg 10220))
+          5922  =     9 x 658    ks_curve_mg[queen attackers]
+          3510  =   135 x 26     ks_curve_mg[zone attacks]
+          2241  =    27 x 83     ks_curve_mg[queen checks]
+          1512  =    14 x 108    ks_curve_mg[rook checks]
+          1260  =    10 x 126    ks_curve_mg[knight attackers]
+          1014  =    13 x 78     ks_curve_mg[bishop checks]
+           950  =    10 x 95     ks_curve_mg[bishop attackers]
+           904  =     8 x 113    ks_curve_mg[knight checks]
+           860  =    10 x 86     ks_curve_mg[rook attackers]
+           670  =     1 x 670    ks_curve_mg[constant]
+           531  =     9 x 59     ks_curve_mg[weak]
+bounds: pass
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   5 defines, 2 tables, 71 arrays, 2 scalars
+compile   plain: exit 0
+compile   CHESSO_TUNE: exit 0
+compile   CHESSO_TRACE: exit 0
+compile   CHESSO_TUNE CHESSO_TRACE: exit 0
+feasible  pass: every proof holds at the candidate's weights
+S126-FEASIBLE-DONE pass
+rc=0
+Thu Dec  3 12:45:17 PM CET 2026
+$ S126_refit.sh feasible M/fit/r1_m275/e20000/fit.hpp
+candidate M/fit/r1_m275/e20000/fit.hpp, sha256 b0cd73d882a6bc4d68cf8765e6fc407e7d41bb751796a95608a6643ab42ed4e6
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+mobility's packed sum, mg: 25005 of 32767, headroom 7762
+mobility's packed sum, eg: 16982 of 32767, headroom 15785
+== S123_screen.py headroom
+stage-one bound, mg: 25990 of 32767, headroom 6777
+stage-one bound, eg: 15356 of 32767, headroom 17411
+== S125_screen.py headroom
+stage-one bound, mg: 31120 of 32767, headroom 1647
+stage-one bound, eg: 17381 of 32767, headroom 15386
+== S122_screen.py headroom
+king safety's packed sum: 24670 of 32767
+the curve's x: mg 19684, eg 10296 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 9756 32767 pass  (src/eval_tables.hpp psqt_bound, the mg half (mg 9756, eg 6370))
+          8300  =     1 x 8300   psqt_mg the 15 largest per-square highest entries
+          1039  =     1 x 1039   psqt_mg the 15 largest per-square lowest entries, negated
+           417  =     1 x 417    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 31120 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 31120, eg 17381))
+          8300  =     1 x 8300   psqt_mg the 15 largest per-square highest entries
+          5670  =   105 x 54     passed_king_own_mg spread
+          4155  =    15 x 277    passed_pawn_mg spread
+          3270  =    15 x 218    supported_mg spread
+          1680  =   105 x 16     passed_king_enemy_mg spread
+          1590  =    15 x 106    passed_free_mg spread
+          1380  =    15 x 92     phalanx_mg spread
+          1039  =     1 x 1039   psqt_mg the 15 largest per-square lowest entries, negated
+           705  =    15 x 47     piece_placement_mg[1]
+           630  =    15 x 42     candidate_passer_mg spread
+           576  =     6 x 96     piece_placement_mg[5]
+           417  =     1 x 417    psqt_mg kings, highest or 0 less lowest or 0
+           300  =    15 x 20     piece_placement_mg[2]
+           292  =     4 x 73     piece_placement_mg[6]
+           255  =    15 x 17     isolated_file_mg spread
+           240  =    15 x 16     passed_safe_mg spread
+           210  =    15 x 14     pawn_structure_mg[1]
+           180  =    15 x 12     weak_unopposed_mg spread
+           120  =    15 x 8      pawn_structure_mg[2]
+            45  =    15 x 3      pawn_structure_mg[0]
+            45  =    15 x 3      isolated_backward_mg spread
+            21  =     1 x 21     piece_placement_mg[0]
+bound stage_one_with_mopup 31120 32767 pass  (src/evaluation.cpp stage_one_with_mopup, stage_one_bound's mg half; the pieces' part with mop-up reads mg 11650, eg 7046)
+          8300  =     1 x 8300   psqt_mg the 15 largest per-square highest entries
+          5670  =   105 x 54     passed_king_own_mg spread
+          4155  =    15 x 277    passed_pawn_mg spread
+          3270  =    15 x 218    supported_mg spread
+          1680  =   105 x 16     passed_king_enemy_mg spread
+          1590  =    15 x 106    passed_free_mg spread
+          1380  =    15 x 92     phalanx_mg spread
+          1039  =     1 x 1039   psqt_mg the 15 largest per-square lowest entries, negated
+           705  =    15 x 47     piece_placement_mg[1]
+           630  =    15 x 42     candidate_passer_mg spread
+           576  =     6 x 96     piece_placement_mg[5]
+           417  =     1 x 417    psqt_mg kings, highest or 0 less lowest or 0
+           300  =    15 x 20     piece_placement_mg[2]
+           292  =     4 x 73     piece_placement_mg[6]
+           255  =    15 x 17     isolated_file_mg spread
+           240  =    15 x 16     passed_safe_mg spread
+           210  =    15 x 14     pawn_structure_mg[1]
+           180  =    15 x 12     weak_unopposed_mg spread
+           120  =    15 x 8      pawn_structure_mg[2]
+            45  =    15 x 3      pawn_structure_mg[0]
+            45  =    15 x 3      isolated_backward_mg spread
+            21  =     1 x 21     piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 238202880 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     191201280  =  6144 x 31120  stage_one_with_mopup, twice
+      47001600  = 46080 x 1020   the dearest piece
+bound mobility_threats 25005 32767 pass  (src/evaluation.cpp mobility_bound, the mg half (mg 25005, eg 16982))
+         21015  =    15 x 1401   mobility_mg the four tables' spread (67 to 1401)
+          1275  =    15 x 85     threat_piece_mg reach (high - low)
+           840  =    15 x 56     threat_pawn_mg spread
+           720  =     8 x 90     threat_king_mg spread
+           420  =    15 x 28     threat_minor_mg spread
+           405  =    15 x 27     threat_push_mg spread
+           270  =    15 x 18     hanging_piece_mg spread
+            60  =    15 x 4      hanging_pawn_mg spread
+bound king_safety_packed 24670 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          2212  =    28 x 79     ks_checks_mg[2]
+           976  =    16 x 61     ks_checks_mg[0]
+           918  =    54 x 17     ks_checks_mg[3]
+           338  =    26 x 13     ks_checks_mg[1]
+           186  =     6 x 31     ks_storm_mg largest
+            72  =    18 x 4      ks_weak_mg
+bound ks_curve_reach 19684 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 19684, eg 10296))
+          6066  =     9 x 674    ks_curve_mg[queen attackers]
+          3510  =   135 x 26     ks_curve_mg[zone attacks]
+          2268  =    27 x 84     ks_curve_mg[queen checks]
+          1610  =    14 x 115    ks_curve_mg[rook checks]
+          1250  =    10 x 125    ks_curve_mg[knight attackers]
+          1027  =    13 x 79     ks_curve_mg[bishop checks]
+           944  =     8 x 118    ks_curve_mg[knight checks]
+           940  =    10 x 94     ks_curve_mg[bishop attackers]
+           860  =    10 x 86     ks_curve_mg[rook attackers]
+           687  =     1 x 687    ks_curve_mg[constant]
+           522  =     9 x 58     ks_curve_mg[weak]
+bounds: pass
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   5 defines, 2 tables, 71 arrays, 2 scalars
+compile   plain: exit 0
+compile   CHESSO_TUNE: exit 0
+compile   CHESSO_TRACE: exit 0
+compile   CHESSO_TUNE CHESSO_TRACE: exit 0
+feasible  pass: every proof holds at the candidate's weights
+S126-FEASIBLE-DONE pass
+rc=0
+Thu Dec  3 12:45:19 PM CET 2026
+$ S126_refit.sh feasible M/trial_lambda_half/r1_m325/e20000/fit.hpp
+candidate M/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+mobility's packed sum, mg: 11456 of 32767, headroom 21311
+mobility's packed sum, eg: 8796 of 32767, headroom 23971
+== S123_screen.py headroom
+stage-one bound, mg: 19913 of 32767, headroom 12854
+stage-one bound, eg: 13796 of 32767, headroom 18971
+== S125_screen.py headroom
+stage-one bound, mg: 24458 of 32767, headroom 8309
+stage-one bound, eg: 15701 of 32767, headroom 17066
+== S122_screen.py headroom
+king safety's packed sum: 23668 of 32767
+the curve's x: mg 9821, eg 8266 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 8096 32767 pass  (src/eval_tables.hpp psqt_bound, the mg half (mg 8096, eg 4912))
+          6569  =     1 x 6569   psqt_mg the 15 largest per-square highest entries
+          1159  =     1 x 1159   psqt_mg the 15 largest per-square lowest entries, negated
+           368  =     1 x 368    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 24458 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 24458, eg 15701))
+          6569  =     1 x 6569   psqt_mg the 15 largest per-square highest entries
+          3990  =   105 x 38     passed_king_own_mg spread
+          2820  =    15 x 188    supported_mg spread
+          2565  =    15 x 171    passed_pawn_mg spread
+          1365  =   105 x 13     passed_king_enemy_mg spread
+          1335  =    15 x 89     passed_free_mg spread
+          1305  =    15 x 87     phalanx_mg spread
+          1159  =     1 x 1159   psqt_mg the 15 largest per-square lowest entries, negated
+           600  =    15 x 40     piece_placement_mg[1]
+           435  =    15 x 29     candidate_passer_mg spread
+           432  =     6 x 72     piece_placement_mg[5]
+           368  =     1 x 368    psqt_mg kings, highest or 0 less lowest or 0
+           300  =    15 x 20     passed_safe_mg spread
+           228  =     4 x 57     piece_placement_mg[6]
+           225  =    15 x 15     piece_placement_mg[2]
+           210  =    15 x 14     pawn_structure_mg[1]
+           210  =    15 x 14     isolated_file_mg spread
+           165  =    15 x 11     weak_unopposed_mg spread
+            90  =    15 x 6      pawn_structure_mg[2]
+            45  =    15 x 3      isolated_backward_mg spread
+            30  =    15 x 2      pawn_structure_mg[0]
+            12  =     1 x 12     piece_placement_mg[0]
+bound stage_one_with_mopup 24458 32767 pass  (src/evaluation.cpp stage_one_with_mopup, stage_one_bound's mg half; the pieces' part with mop-up reads mg 9593, eg 5741)
+          6569  =     1 x 6569   psqt_mg the 15 largest per-square highest entries
+          3990  =   105 x 38     passed_king_own_mg spread
+          2820  =    15 x 188    supported_mg spread
+          2565  =    15 x 171    passed_pawn_mg spread
+          1365  =   105 x 13     passed_king_enemy_mg spread
+          1335  =    15 x 89     passed_free_mg spread
+          1305  =    15 x 87     phalanx_mg spread
+          1159  =     1 x 1159   psqt_mg the 15 largest per-square lowest entries, negated
+           600  =    15 x 40     piece_placement_mg[1]
+           435  =    15 x 29     candidate_passer_mg spread
+           432  =     6 x 72     piece_placement_mg[5]
+           368  =     1 x 368    psqt_mg kings, highest or 0 less lowest or 0
+           300  =    15 x 20     passed_safe_mg spread
+           228  =     4 x 57     piece_placement_mg[6]
+           225  =    15 x 15     piece_placement_mg[2]
+           210  =    15 x 14     pawn_structure_mg[1]
+           210  =    15 x 14     isolated_file_mg spread
+           165  =    15 x 11     weak_unopposed_mg spread
+            90  =    15 x 6      pawn_structure_mg[2]
+            45  =    15 x 3      isolated_backward_mg spread
+            30  =    15 x 2      pawn_structure_mg[0]
+            12  =     1 x 12     piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 194875392 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     150269952  =  6144 x 24458  stage_one_with_mopup, twice
+      44605440  = 46080 x 968    the dearest piece
+bound mobility_threats 11456 32767 pass  (src/evaluation.cpp mobility_bound, the mg half (mg 11456, eg 8796))
+          7965  =    15 x 531    mobility_mg the four tables' spread (-5 to 526)
+          1170  =    15 x 78     threat_piece_mg reach (high - low)
+           690  =    15 x 46     threat_pawn_mg spread
+           656  =     8 x 82     threat_king_mg spread
+           360  =    15 x 24     threat_minor_mg spread
+           345  =    15 x 23     threat_push_mg spread
+           240  =    15 x 16     hanging_piece_mg spread
+            30  =    15 x 2      hanging_pawn_mg spread
+bound king_safety_packed 23668 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          1708  =    28 x 61     ks_checks_mg[2]
+           816  =    16 x 51     ks_checks_mg[0]
+           756  =    54 x 14     ks_checks_mg[3]
+           234  =    26 x 9      ks_checks_mg[1]
+           132  =     6 x 22     ks_storm_mg largest
+            54  =    18 x 3      ks_weak_mg
+bound ks_curve_reach 9821 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 9821, eg 8266))
+          1962  =     9 x 218    ks_curve_mg[queen attackers]
+          1863  =    27 x 69     ks_curve_mg[queen checks]
+          1250  =    10 x 125    ks_curve_mg[knight attackers]
+           975  =    13 x 75     ks_curve_mg[bishop checks]
+           970  =    10 x 97     ks_curve_mg[bishop attackers]
+           920  =    10 x 92     ks_curve_mg[rook attackers]
+           742  =    14 x 53     ks_curve_mg[rook checks]
+           531  =     9 x 59     ks_curve_mg[weak]
+           432  =     8 x 54     ks_curve_mg[knight checks]
+           176  =     1 x 176    ks_curve_mg[constant]
+bounds: pass
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   5 defines, 2 tables, 71 arrays, 2 scalars
+compile   plain: exit 0
+compile   CHESSO_TUNE: exit 0
+compile   CHESSO_TRACE: exit 0
+compile   CHESSO_TUNE CHESSO_TRACE: exit 0
+feasible  pass: every proof holds at the candidate's weights
+S126-FEASIBLE-DONE pass
+rc=0
+Thu Dec  3 12:45:22 PM CET 2026
+$ S126_refit.sh feasible W/adocs/data/S368_plants/mobility_threats_past.hpp
+candidate W/adocs/data/S368_plants/mobility_threats_past.hpp, sha256 ccbbea0a67b8acdbced1491fa1c1a494dff5b275f78eb37764e14a780d9b1aab
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+S101_screen: refused: W/adocs/data/S368_plants/mobility_threats_past.hpp would fail the packed sum's static_assert; the pre-registered branch applies, the weights are not clipped
+mobility's packed sum, mg: 32776 of 32767, headroom -9
+mobility's packed sum, eg: 6353 of 32767, headroom 26414
+== S123_screen.py headroom
+stage-one bound, mg: 14398 of 32767, headroom 18369
+stage-one bound, eg: 15371 of 32767, headroom 17396
+== S125_screen.py headroom
+stage-one bound, mg: 18913 of 32767, headroom 13854
+stage-one bound, eg: 17411 of 32767, headroom 15356
+== S122_screen.py headroom
+king safety's packed sum: 24576 of 32767
+the curve's x: mg 11829, eg 9171 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 8781 32767 pass  (src/eval_tables.hpp psqt_bound, the mg half (mg 8781, eg 5607))
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 18913 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 18913, eg 17411))
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+          1050  =   105 x 10     passed_king_own_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound stage_one_with_mopup 18913 32767 pass  (src/evaluation.cpp stage_one_with_mopup, stage_one_bound's mg half; the pieces' part with mop-up reads mg 11872, eg 6659)
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+          1050  =   105 x 10     passed_king_own_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 161498112 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     116201472  =  6144 x 18913  stage_one_with_mopup, twice
+      45296640  = 46080 x 983    the dearest piece
+bound mobility_threats 32776 32767 over  (src/evaluation.cpp mobility_bound, the mg half (mg 32776, eg 6353))
+         30000  =    15 x 2000   mobility_mg the four tables' spread (-9 to 1991)
+          1080  =    15 x 72     threat_piece_mg reach (high - low)
+           510  =    15 x 34     threat_pawn_mg spread
+           496  =     8 x 62     threat_king_mg spread
+           240  =    15 x 16     hanging_piece_mg spread
+           225  =    15 x 15     threat_push_mg spread
+           210  =    15 x 14     threat_minor_mg spread
+            15  =    15 x 1      hanging_pawn_mg spread
+bound king_safety_packed 24576 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          2352  =    28 x 84     ks_checks_mg[2]
+           896  =    16 x 56     ks_checks_mg[0]
+           756  =    54 x 14     ks_checks_mg[3]
+           286  =    26 x 11     ks_checks_mg[1]
+           264  =     6 x 44     ks_storm_mg largest
+            54  =    18 x 3      ks_weak_mg
+bound ks_curve_reach 11829 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 11829, eg 9171))
+          2295  =   135 x 17     ks_curve_mg[zone attacks]
+          1971  =    27 x 73     ks_curve_mg[queen checks]
+          1575  =     9 x 175    ks_curve_mg[queen attackers]
+          1320  =    10 x 132    ks_curve_mg[knight attackers]
+          1230  =    10 x 123    ks_curve_mg[rook attackers]
+          1110  =    10 x 111    ks_curve_mg[bishop attackers]
+           715  =    13 x 55     ks_curve_mg[bishop checks]
+           657  =     9 x 73     ks_curve_mg[weak]
+           440  =     8 x 55     ks_curve_mg[knight checks]
+           420  =    14 x 30     ks_curve_mg[rook checks]
+            96  =     1 x 96     ks_curve_mg[constant]
+bounds: mobility_threats 32776 over 32767
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   0 defines, 0 tables, 1 arrays, 0 scalars
+compile   plain: exit 1
+compile   CHESSO_TUNE: exit 1
+compile   CHESSO_TRACE: exit 1
+compile   CHESSO_TUNE CHESSO_TRACE: exit 1
+  src/evaluation.cpp:3210:30: error: static assertion failed: mobility's packed sum, with the threats in it, can overflow a 16-bit half
+  src/evaluation.cpp:3210:30: note: the comparison reduces to ‘(32776 <= 32767)’
+feasible  over: mobility_threats 32776 over 32767
+STOP: mobility_threats 32776 over 32767
+S126-FEASIBLE-STOPPED mobility_threats 32776 over 32767
+rc=2
+Thu Dec  3 12:45:24 PM CET 2026
+$ S126_refit.sh feasible W/adocs/data/S368_plants/psqt_fits_packed_past.hpp
+candidate W/adocs/data/S368_plants/psqt_fits_packed_past.hpp, sha256 5e28256f8c72af6fc9eabd4893beadf182fd0a5c011d0cc38545104f90e4a440
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+mobility's packed sum, mg: 4456 of 32767, headroom 28311
+mobility's packed sum, eg: 6353 of 32767, headroom 26414
+== S123_screen.py headroom
+S123_screen: refused: W/adocs/data/S368_plants/psqt_fits_packed_past.hpp would fail stage_one_bound's static_assert; the pre-registered branch applies, the weights are not clipped
+stage-one bound, mg: 38398 of 32767, headroom -5631
+stage-one bound, eg: 15371 of 32767, headroom 17396
+== S125_screen.py headroom
+S125_screen: refused: W/adocs/data/S368_plants/psqt_fits_packed_past.hpp would fail stage_one_bound's static_assert; the pre-registered branch applies, the weights are not clipped
+stage-one bound, mg: 42913 of 32767, headroom -10146
+stage-one bound, eg: 17411 of 32767, headroom 15356
+== S122_screen.py headroom
+king safety's packed sum: 24576 of 32767
+the curve's x: mg 11829, eg 9171 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 32781 32767 over  (src/eval_tables.hpp psqt_bound, the mg half (mg 32781, eg 5607))
+         30285  =     1 x 30285  psqt_mg the 15 largest per-square highest entries
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 42913 32767 over  (src/evaluation.cpp stage_one_bound, the mg half (mg 42913, eg 17411))
+         30285  =     1 x 30285  psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+          1050  =   105 x 10     passed_king_own_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound stage_one_with_mopup 42913 32767 over  (src/evaluation.cpp stage_one_with_mopup, stage_one_bound's mg half; the pieces' part with mop-up reads mg 35872, eg 6659)
+         30285  =     1 x 30285  psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+          1050  =   105 x 10     passed_king_own_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 308954112 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     263657472  =  6144 x 42913  stage_one_with_mopup, twice
+      45296640  = 46080 x 983    the dearest piece
+bound mobility_threats 6353 32767 pass  (src/evaluation.cpp mobility_bound, the eg half (mg 4456, eg 6353))
+          2640  =    15 x 176    mobility_eg the four tables' spread (-57 to 119)
+          1845  =    15 x 123    threat_piece_eg reach (high - low)
+           495  =    15 x 33     threat_pawn_eg spread
+           390  =    15 x 26     hanging_piece_eg spread
+           300  =    15 x 20     threat_minor_eg spread
+           248  =     8 x 31     threat_king_eg spread
+           225  =    15 x 15     hanging_pawn_eg spread
+           210  =    15 x 14     threat_push_eg spread
+bound king_safety_packed 24576 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          2352  =    28 x 84     ks_checks_mg[2]
+           896  =    16 x 56     ks_checks_mg[0]
+           756  =    54 x 14     ks_checks_mg[3]
+           286  =    26 x 11     ks_checks_mg[1]
+           264  =     6 x 44     ks_storm_mg largest
+            54  =    18 x 3      ks_weak_mg
+bound ks_curve_reach 11829 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 11829, eg 9171))
+          2295  =   135 x 17     ks_curve_mg[zone attacks]
+          1971  =    27 x 73     ks_curve_mg[queen checks]
+          1575  =     9 x 175    ks_curve_mg[queen attackers]
+          1320  =    10 x 132    ks_curve_mg[knight attackers]
+          1230  =    10 x 123    ks_curve_mg[rook attackers]
+          1110  =    10 x 111    ks_curve_mg[bishop attackers]
+           715  =    13 x 55     ks_curve_mg[bishop checks]
+           657  =     9 x 73     ks_curve_mg[weak]
+           440  =     8 x 55     ks_curve_mg[knight checks]
+           420  =    14 x 30     ks_curve_mg[rook checks]
+            96  =     1 x 96     ks_curve_mg[constant]
+bounds: psqt_fits_packed 32781 over 32767; stage_one_bound 42913 over 32767; stage_one_with_mopup 42913 over 32767
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   0 defines, 1 tables, 0 arrays, 0 scalars
+compile   plain: exit 1
+compile   CHESSO_TUNE: exit 1
+compile   CHESSO_TRACE: exit 1
+compile   CHESSO_TUNE CHESSO_TRACE: exit 1
+  src/eval_tables.hpp:245:26: error: static assertion failed: a piece-square sum can overflow a packed score's 16-bit half
+  src/eval_tables.hpp:245:26: note: the comparison reduces to ‘(32781 <= 32767)’
+  src/evaluation.cpp:763:31: error: static assertion failed: stage one's packed sum can overflow a 16-bit half
+  src/evaluation.cpp:763:31: note: the comparison reduces to ‘(42913 <= 32767)’
+  src/evaluation.cpp:2382:36: error: static assertion failed: stage one's packed sum with mop-up can overflow a 16-bit half
+  src/evaluation.cpp:2382:36: note: the comparison reduces to ‘(42913 <= 32767)’
+feasible  over: psqt_fits_packed 32781 over 32767; stage_one_bound 42913 over 32767; stage_one_with_mopup 42913 over 32767
+STOP: psqt_fits_packed 32781 over 32767; stage_one_bound 42913 over 32767; stage_one_with_mopup 42913 over 32767
+S126-FEASIBLE-STOPPED psqt_fits_packed 32781 over 32767; stage_one_bound 42913 over 32767; stage_one_with_mopup 42913 over 32767
+rc=2
+Thu Dec  3 12:45:27 PM CET 2026
+$ S126_refit.sh feasible W/adocs/data/S368_plants/stage_one_bound_past.hpp
+candidate W/adocs/data/S368_plants/stage_one_bound_past.hpp, sha256 454b2c3a6989a5ee54171e03a358737c4c3301bb2bd2c41a013bb4fab35ae482
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+mobility's packed sum, mg: 4456 of 32767, headroom 28311
+mobility's packed sum, eg: 6353 of 32767, headroom 26414
+== S123_screen.py headroom
+stage-one bound, mg: 28258 of 32767, headroom 4509
+stage-one bound, eg: 15371 of 32767, headroom 17396
+== S125_screen.py headroom
+S125_screen: refused: W/adocs/data/S368_plants/stage_one_bound_past.hpp would fail stage_one_bound's static_assert; the pre-registered branch applies, the weights are not clipped
+stage-one bound, mg: 32773 of 32767, headroom -6
+stage-one bound, eg: 17411 of 32767, headroom 15356
+== S122_screen.py headroom
+king safety's packed sum: 24576 of 32767
+the curve's x: mg 11829, eg 9171 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 8781 32767 pass  (src/eval_tables.hpp psqt_bound, the mg half (mg 8781, eg 5607))
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 32773 32767 over  (src/evaluation.cpp stage_one_bound, the mg half (mg 32773, eg 17411))
+         14910  =   105 x 142    passed_king_own_mg spread
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound stage_one_with_mopup 32773 32767 over  (src/evaluation.cpp stage_one_with_mopup, stage_one_bound's mg half; the pieces' part with mop-up reads mg 11872, eg 6659)
+         14910  =   105 x 142    passed_king_own_mg spread
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 246653952 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     201357312  =  6144 x 32773  stage_one_with_mopup, twice
+      45296640  = 46080 x 983    the dearest piece
+bound mobility_threats 6353 32767 pass  (src/evaluation.cpp mobility_bound, the eg half (mg 4456, eg 6353))
+          2640  =    15 x 176    mobility_eg the four tables' spread (-57 to 119)
+          1845  =    15 x 123    threat_piece_eg reach (high - low)
+           495  =    15 x 33     threat_pawn_eg spread
+           390  =    15 x 26     hanging_piece_eg spread
+           300  =    15 x 20     threat_minor_eg spread
+           248  =     8 x 31     threat_king_eg spread
+           225  =    15 x 15     hanging_pawn_eg spread
+           210  =    15 x 14     threat_push_eg spread
+bound king_safety_packed 24576 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          2352  =    28 x 84     ks_checks_mg[2]
+           896  =    16 x 56     ks_checks_mg[0]
+           756  =    54 x 14     ks_checks_mg[3]
+           286  =    26 x 11     ks_checks_mg[1]
+           264  =     6 x 44     ks_storm_mg largest
+            54  =    18 x 3      ks_weak_mg
+bound ks_curve_reach 11829 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 11829, eg 9171))
+          2295  =   135 x 17     ks_curve_mg[zone attacks]
+          1971  =    27 x 73     ks_curve_mg[queen checks]
+          1575  =     9 x 175    ks_curve_mg[queen attackers]
+          1320  =    10 x 132    ks_curve_mg[knight attackers]
+          1230  =    10 x 123    ks_curve_mg[rook attackers]
+          1110  =    10 x 111    ks_curve_mg[bishop attackers]
+           715  =    13 x 55     ks_curve_mg[bishop checks]
+           657  =     9 x 73     ks_curve_mg[weak]
+           440  =     8 x 55     ks_curve_mg[knight checks]
+           420  =    14 x 30     ks_curve_mg[rook checks]
+            96  =     1 x 96     ks_curve_mg[constant]
+bounds: stage_one_bound 32773 over 32767; stage_one_with_mopup 32773 over 32767
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   0 defines, 0 tables, 1 arrays, 0 scalars
+compile   plain: exit 1
+compile   CHESSO_TUNE: exit 1
+compile   CHESSO_TRACE: exit 1
+compile   CHESSO_TUNE CHESSO_TRACE: exit 1
+  src/evaluation.cpp:763:31: error: static assertion failed: stage one's packed sum can overflow a 16-bit half
+  src/evaluation.cpp:763:31: note: the comparison reduces to ‘(32773 <= 32767)’
+  src/evaluation.cpp:2382:36: error: static assertion failed: stage one's packed sum with mop-up can overflow a 16-bit half
+  src/evaluation.cpp:2382:36: note: the comparison reduces to ‘(32773 <= 32767)’
+feasible  over: stage_one_bound 32773 over 32767; stage_one_with_mopup 32773 over 32767
+STOP: stage_one_bound 32773 over 32767; stage_one_with_mopup 32773 over 32767
+S126-FEASIBLE-STOPPED stage_one_bound 32773 over 32767; stage_one_with_mopup 32773 over 32767
+rc=2
+Thu Dec  3 12:45:29 PM CET 2026
+$ S126_refit.sh feasible W/adocs/data/S368_plants/stage_one_with_mopup_past.hpp
+candidate W/adocs/data/S368_plants/stage_one_with_mopup_past.hpp, sha256 7b066a6e84efd419d9fb78df7c43d3621ae8fd9887d89dd8cde977b39bc32a17
+tree      S/feasible at 43bd7b8, its HEAD's src/
+== S101_screen.py headroom
+mobility's packed sum, mg: 4456 of 32767, headroom 28311
+mobility's packed sum, eg: 6353 of 32767, headroom 26414
+== S123_screen.py headroom
+stage-one bound, mg: 14398 of 32767, headroom 18369
+stage-one bound, eg: 15371 of 32767, headroom 17396
+== S125_screen.py headroom
+stage-one bound, mg: 18913 of 32767, headroom 13854
+stage-one bound, eg: 17411 of 32767, headroom 15356
+== S122_screen.py headroom
+king safety's packed sum: 24576 of 32767
+the curve's x: mg 11829, eg 9171 of 46340
+== S126_refit.py bounds --terms
+bound psqt_fits_packed 8781 32767 pass  (src/eval_tables.hpp psqt_bound, the mg half (mg 8781, eg 5607))
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+bound stage_one_bound 18913 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 18913, eg 17411))
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          2805  =    15 x 187    supported_mg spread
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+          1290  =    15 x 86     phalanx_mg spread
+          1140  =    15 x 76     passed_free_mg spread
+          1050  =   105 x 10     passed_king_own_mg spread
+           945  =   105 x 9      passed_king_enemy_mg spread
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           645  =    15 x 43     passed_pawn_mg spread
+           510  =    15 x 34     passed_safe_mg spread
+           390  =    15 x 26     candidate_passer_mg spread
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+           180  =    15 x 12     isolated_file_mg spread
+           150  =    15 x 10     weak_unopposed_mg spread
+           105  =    15 x 7      pawn_structure_mg[1]
+            92  =     4 x 23     piece_placement_mg[6]
+            90  =    15 x 6      pawn_structure_mg[2]
+            90  =    15 x 6      isolated_backward_mg spread
+            45  =    15 x 3      piece_placement_mg[2]
+            15  =    15 x 1      pawn_structure_mg[0]
+             5  =     1 x 5      piece_placement_mg[0]
+bound stage_one_with_mopup 32776 32767 over  (src/evaluation.cpp stage_one_with_mopup, the pieces' part with mop-up, the mg half (mg 32776, eg 6659); stage_one_bound 18913)
+         23268  =     1 x 23268  mopup_mg: 6, 12, 7 x its positive weights
+          6285  =     1 x 6285   psqt_mg the 15 largest per-square highest entries
+          1616  =     1 x 1616   psqt_mg the 15 largest per-square lowest entries, negated
+           880  =     1 x 880    psqt_mg kings, highest or 0 less lowest or 0
+           345  =    15 x 23     piece_placement_mg[1]
+           240  =     6 x 40     piece_placement_mg[5]
+            92  =     4 x 23     piece_placement_mg[6]
+            45  =    15 x 3      piece_placement_mg[2]
+             5  =     1 x 5      piece_placement_mg[0]
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 246672384 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+     201375744  =  6144 x 32776  stage_one_with_mopup, twice
+      45296640  = 46080 x 983    the dearest piece
+bound mobility_threats 6353 32767 pass  (src/evaluation.cpp mobility_bound, the eg half (mg 4456, eg 6353))
+          2640  =    15 x 176    mobility_eg the four tables' spread (-57 to 119)
+          1845  =    15 x 123    threat_piece_eg reach (high - low)
+           495  =    15 x 33     threat_pawn_eg spread
+           390  =    15 x 26     hanging_piece_eg spread
+           300  =    15 x 20     threat_minor_eg spread
+           248  =     8 x 31     threat_king_eg spread
+           225  =    15 x 15     hanging_pawn_eg spread
+           210  =    15 x 14     threat_push_eg spread
+bound king_safety_packed 24576 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+         19968  =   384 x 52     king_safety largest, either half
+          2352  =    28 x 84     ks_checks_mg[2]
+           896  =    16 x 56     ks_checks_mg[0]
+           756  =    54 x 14     ks_checks_mg[3]
+           286  =    26 x 11     ks_checks_mg[1]
+           264  =     6 x 44     ks_storm_mg largest
+            54  =    18 x 3      ks_weak_mg
+bound ks_curve_reach 11829 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 11829, eg 9171))
+          2295  =   135 x 17     ks_curve_mg[zone attacks]
+          1971  =    27 x 73     ks_curve_mg[queen checks]
+          1575  =     9 x 175    ks_curve_mg[queen attackers]
+          1320  =    10 x 132    ks_curve_mg[knight attackers]
+          1230  =    10 x 123    ks_curve_mg[rook attackers]
+          1110  =    10 x 111    ks_curve_mg[bishop attackers]
+           715  =    13 x 55     ks_curve_mg[bishop checks]
+           657  =     9 x 73     ks_curve_mg[weak]
+           440  =     8 x 55     ks_curve_mg[knight checks]
+           420  =    14 x 30     ks_curve_mg[rook checks]
+            96  =     1 x 96     ks_curve_mg[constant]
+bounds: stage_one_with_mopup 32776 over 32767
+== the compiler: src/evaluation.cpp at HEAD with the candidate applied, -fsyntax-only
+applied   0 defines, 0 tables, 1 arrays, 0 scalars
+compile   plain: exit 1
+compile   CHESSO_TUNE: exit 1
+compile   CHESSO_TRACE: exit 1
+compile   CHESSO_TUNE CHESSO_TRACE: exit 1
+  src/evaluation.cpp:2382:36: error: static assertion failed: stage one's packed sum with mop-up can overflow a 16-bit half
+  src/evaluation.cpp:2382:36: note: the comparison reduces to ‘(32776 <= 32767)’
+feasible  over: stage_one_with_mopup 32776 over 32767
+STOP: stage_one_with_mopup 32776 over 32767
+S126-FEASIBLE-STOPPED stage_one_with_mopup 32776 over 32767
+rc=2
+
+################ step4
+Thu Dec  3 12:43:57 PM CET 2026
+-- Arch native (-march=native) -- THIS MACHINE ONLY, never distributed
+-- Branch padding on (-Wa,-mbranches-within-32B-boundaries)
+-- Sanitizer OFF
+-- Tune build OFF
+-- PGO off
+-- Test timeout 60s (build type Release)
+-- Arch native (-march=native) -- THIS MACHINE ONLY, never distributed
+-- Branch padding on (-Wa,-mbranches-within-32B-boundaries)
+-- Sanitizer OFF
+-- Tune build ON: the search parameters are UCI options. NOT the release binary
+-- PGO off
+-- Test timeout 60s (build type Release)
+configured
+[  9%] Stamping the build's commit, arch and configuration
+[  9%] Built target chesso_build_info
+[ 18%] Building CXX object src/CMakeFiles/chesso_engine.dir/evaluation.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/chesso_engine.dir/bitboard.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/chesso_engine.dir/chesso.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/chesso_engine.dir/leaf_walk.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/chesso_engine.dir/openings.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/chesso_engine.dir/search_params.cpp.o
+[ 63%] Building CXX object src/CMakeFiles/chesso_engine.dir/search.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/chesso_engine.dir/transposition_table.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/chesso_engine.dir/utils.cpp.o
+[ 81%] Building ASM object src/CMakeFiles/chesso_engine.dir/openings_embedded.S.o
+[ 90%] Linking CXX static library libchesso_engine.a
+[ 90%] Built target chesso_engine
+[100%] Building CXX object src/CMakeFiles/chesso.dir/main.cpp.o
+[100%] Linking CXX executable chesso
+[100%] Built target chesso
+[  8%] Stamping the build's commit, arch and configuration
+[  8%] Built target chesso_build_info
+[ 83%] Built target chesso_engine
+[ 91%] Building CXX object tests/CMakeFiles/test_evaluation.dir/test_evaluation.cpp.o
+[100%] Linking CXX executable test_evaluation
+[100%] Built target test_evaluation
+[  9%] Stamping the build's commit, arch and configuration
+[  9%] Built target chesso_build_info
+[ 27%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/chesso.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/bitboard.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/evaluation.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/leaf_walk.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/search.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/openings.cpp.o
+[ 63%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/search_params.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/transposition_table.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/chesso_engine_trace.dir/utils.cpp.o
+[ 81%] Building ASM object src/CMakeFiles/chesso_engine_trace.dir/openings_embedded.S.o
+[ 90%] Linking CXX static library libchesso_engine_trace.a
+[ 90%] Built target chesso_engine_trace
+[ 90%] Building CXX object tests/CMakeFiles/test_eval_trace.dir/test_eval_trace.cpp.o
+[100%] Linking CXX executable test_eval_trace
+[100%] Built target test_eval_trace
+STEP4-RC=0
+Thu Dec  3 12:44:35 PM CET 2026
+
+################ step5
+Thu Dec  3 12:44:54 PM CET 2026
+-- Arch native (-march=native) -- THIS MACHINE ONLY, never distributed
+-- Branch padding on (-Wa,-mbranches-within-32B-boundaries)
+-- Sanitizer OFF
+-- Tune build OFF
+-- PGO off
+-- Test timeout 60s (build type Release)
+[  9%] Stamping the build's commit, arch and configuration
+[  9%] Built target chesso_build_info
+[ 18%] Building CXX object src/CMakeFiles/chesso_engine.dir/transposition_table.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/chesso_engine.dir/search.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/chesso_engine.dir/bitboard.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/chesso_engine.dir/chesso.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/chesso_engine.dir/evaluation.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/chesso_engine.dir/leaf_walk.cpp.o
+[ 63%] Building CXX object src/CMakeFiles/chesso_engine.dir/openings.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/chesso_engine.dir/search_params.cpp.o
+[ 81%] Building ASM object src/CMakeFiles/chesso_engine.dir/openings_embedded.S.o
+[ 81%] Building CXX object src/CMakeFiles/chesso_engine.dir/utils.cpp.o
+[ 90%] Linking CXX static library libchesso_engine.a
+[ 90%] Built target chesso_engine
+[100%] Building CXX object src/CMakeFiles/chesso.dir/main.cpp.o
+[100%] Linking CXX executable chesso
+[100%] Built target chesso
+STEP5-RC=0
+Thu Dec  3 12:45:00 PM CET 2026
+
+################ step6
+Thu Dec  3 12:45:38 PM CET 2026
+1.00 6.28 10.45 1/1016 2680906
+$ build/src/chesso bench | tail -1
+4586026 nodes 3895835 nps
+$ parent chesso bench | tail -1
+4586026 nodes 3929591 nps
+$ search_bench.py S/parent/build/src/chesso 9 (name, nodes, best)
+midgame 25473 c3d5
+kiwipete 127664 e2a6
+tactical 34197 d7c8q
+total  0.057s
+$ search_bench.py build/src/chesso 9 (name, nodes, best)
+midgame 25473 c3d5
+kiwipete 127664 e2a6
+tactical 34197 d7c8q
+total  0.058s
+$ search_bench.py S/parent/build/src/chesso 12 (name, nodes, best)
+midgame 94541 c3d5
+kiwipete 353715 e2a6
+tactical 409231 d7c8r
+total  0.263s
+$ search_bench.py build/src/chesso 12 (name, nodes, best)
+midgame 94541 c3d5
+kiwipete 353715 e2a6
+tactical 409231 d7c8r
+total  0.265s
+$ objdump compare S/parent/build/src/CMakeFiles/chesso_engine.dir/evaluation.cpp.o build/src/CMakeFiles/chesso_engine.dir/evaluation.cpp.o
+evaluation.cpp.o same
+$ objdump compare S/parent/build/src/CMakeFiles/chesso_engine.dir/bitboard.cpp.o build/src/CMakeFiles/chesso_engine.dir/bitboard.cpp.o
+bitboard.cpp.o same
+Thu Dec  3 12:45:41 PM CET 2026
+
+################ step7
+Thu Dec  3 12:45:46 PM CET 2026
+$ ctest --test-dir build -R '^(test_s368_bounds|test_evaluation|test_eval_trace)$' --output-on-failure
+Internal ctest changing into directory: W/build
+Test project W/build
+    Start  4: test_evaluation
+1/3 Test  #4: test_evaluation ..................   Passed    3.21 sec
+    Start 26: test_eval_trace
+2/3 Test #26: test_eval_trace ..................   Passed    0.26 sec
+    Start 66: test_s368_bounds
+3/3 Test #66: test_s368_bounds .................   Passed    1.86 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Label Time Summary:
+fast    =   5.32 sec*proc (3 tests)
+
+Total Test time (real) =   5.33 sec
+rc=0
+[doctest] test cases:   1 |   1 passed | 0 failed | 61 skipped
+[doctest] assertions: 603 | 603 passed | 0 failed |
+[doctest] Status: SUCCESS!
+[doctest] test cases:    1 |    1 passed | 0 failed | 13 skipped
+[doctest] assertions: 1528 | 1528 passed | 0 failed |
+[doctest] Status: SUCCESS!
+Thu Dec  3 12:45:52 PM CET 2026
+
+################ step8
+Thu Dec  3 12:46:00 PM CET 2026
+evaluation.cpp sha256 before: f01f0d9c89c64750f7d224af663cf5cc65619d52b89893d73d1c58cbc5a3b556
+== M1
+M1 planted in src/evaluation.cpp
+ 1 file changed, 198 insertions(+), 123 deletions(-)
+build-rc=0
+test-rc=1
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+[doctest] test cases:    1 |    0 passed |   1 failed | 13 skipped
+[doctest] assertions: 1528 | 1156 passed | 372 failed |
+[doctest] Status: FAILURE!
+restored
+== M2
+M2 planted in src/evaluation.cpp
+ 1 file changed, 200 insertions(+), 124 deletions(-)
+build-rc=0
+test-rc=1
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+[doctest] test cases:    1 |    0 passed |   1 failed | 13 skipped
+[doctest] assertions: 1528 | 1156 passed | 372 failed |
+[doctest] Status: FAILURE!
+restored
+== restored, rebuilt
+build-rc=0
+[doctest] test cases:    1 |    1 passed | 0 failed | 13 skipped
+[doctest] assertions: 1528 | 1528 passed | 0 failed |
+[doctest] Status: SUCCESS!
+Thu Dec  3 12:46:06 PM CET 2026
+
+################ step8, M1's run of the case, its first failures and its summary
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+...
+===============================================================================
+[doctest] test cases:    1 |    0 passed |   1 failed | 13 skipped
+[doctest] assertions: 1528 | 1156 passed | 372 failed |
+[doctest] Status: FAILURE!
+
+################ step8, M2's run of the case, its first failures and its summary
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+--
+W/tests/test_eval_trace.cpp:892: ERROR: CHECK( mopup_entries() == 0 ) is NOT correct!
+  values: CHECK( 3 == 0 )
+...
+===============================================================================
+[doctest] test cases:    1 |    0 passed |   1 failed | 13 skipped
+[doctest] assertions: 1528 | 1156 passed | 372 failed |
+[doctest] Status: FAILURE!
+
+################ step9
+Thu Dec  3 12:46:15 PM CET 2026
+0.68 5.54 10.03 2/1024 2681373
+$ cmake --build build-tune -j10 --target chesso test_evaluation test_eval_trace
+build-rc=0
+[100%] Linking CXX executable test_eval_trace
+[100%] Built target test_eval_trace
+$ ctest --test-dir build-tune -R '^(test_s368_bounds|test_evaluation|test_eval_trace)$' --output-on-failure
+Internal ctest changing into directory: W/build-tune
+Test project W/build-tune
+    Start  4: test_evaluation
+1/3 Test  #4: test_evaluation ..................   Passed    3.22 sec
+    Start 26: test_eval_trace
+2/3 Test #26: test_eval_trace ..................   Passed    0.26 sec
+    Start 66: test_s368_bounds
+3/3 Test #66: test_s368_bounds .................   Passed    1.85 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Label Time Summary:
+fast    =   5.33 sec*proc (3 tests)
+
+Total Test time (real) =   5.34 sec
+rc=0
+[doctest] assertions: 1528 | 1528 passed | 0 failed |
+[doctest] Status: SUCCESS!
+[doctest] assertions: 603 | 603 passed | 0 failed |
+[doctest] Status: SUCCESS!
+id name Chesso 77e5fe7-dirty native tune
+Thu Dec  3 12:46:54 PM CET 2026

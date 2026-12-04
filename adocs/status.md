@@ -7,6 +7,25 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 10:27: S368 lands; the refit's room is read under the tight proofs
+
+- **S368, landed** (the commit that carries this entry, `No functional change`): the four compile-time proofs
+  that the packed evaluation cannot overflow read what a board `load_FEN` accepts can reach. At HEAD's constants `psqt_bound` 8781,
+  `stage_one_bound` 18913, `stage_one_with_mopup` 18913 (13854 of 32767 spare; 2474 before), `mobility_bound`
+  6353; the compiler, `S126_refit.py bounds` and `adocs/data/S368_bounds.py`'s enumeration agree. INV-6 by bench
+  4586026, `search_bench.py` at 9 and 12 and the object code. `tools/gate_extra.sh` on the landing tree:
+  `GATE-EXTRA-DONE 6 stages 2541 s`, the sanitizer's bench 4586026 (this is the week's `gate_extra` run).
+  Found beside it, not fixed, filed as S381: `gate_extra.sh` documents `OUT=<dir>` and passes it into every stage's
+  environment, where `S152_reading.sh` refuses it, so `test_s152_void_anchor` is red under any run that sets
+  `OUT`.
+- **For S126:** every 2026-12-01 vector holds every bound, mop-up shipped or not (main candidate 31046 and
+  26505, round 1 31120 and 25005, the `--lambda 0.5` trial 24458 and 11456); T0 and T1 are read against these
+  forms. King safety's packed sum (`king_safety_packed`, 24576 of 32767, untouched) is now the first bound a
+  uniform growth from HEAD meets, at 1.333: a lead in S368's step file, not a step.
+- **Leads S368 records and does not take:** a ninth pawn refused (stage one with mop-up 14524, a UCI-surface
+  change); kings sharing the men's squares; fifteen men shared between the tables and the pawn arrays; a pawn's
+  cells bounded jointly across arrays.
+
 ## 2026-12-04 08:20: S375 reads certain at both controls, and is closed
 
 - **S375's extension at 30+0.6**, 2026-12-03 20:40 to 2026-12-04 08:11 at `43bf0c5`: `S375-CERTAIN-AT 30+0.6:

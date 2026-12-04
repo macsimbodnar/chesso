@@ -813,6 +813,20 @@ add_test(NAME test_s379_census
          COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S379_census.py --self-test)
 set_tests_properties(test_s379_census PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S368: adocs/data/S368_bounds.py, the reader that computes the compile-time overflow
+# proofs (psqt_bound, stage_one_bound, stage_one_with_mopup, mobility_bound) another way --
+# a dynamic programme over the men and the squares -- than S126_refit.py's closed forms,
+# which the S126 refit's `feasible` stage and the screens' `headroom` repeat. On the tree's
+# own constants and 300 seeded random vectors the two agree and S368's form is never above
+# the one before it; every snippet S126_refit.py holds is in the working sources; the eight
+# accept (3) plants land where they say; the applier writes the constants back unchanged.
+# Registered so a source change that moves a proof's text without its readers is red here
+# and not at a refit's paste; the compiler's own values are `S368_bounds.py compiler`'s, which
+# needs a compiler and is run by hand. ~2 s, stdlib only, nothing built, no compiler, no git.
+add_test(NAME test_s368_bounds
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S368_bounds.py --self-test)
+set_tests_properties(test_s368_bounds PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one
 # engine, recorded, and two games sent a position at every ply are replayed

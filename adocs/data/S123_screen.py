@@ -385,13 +385,15 @@ def candidate_lines(out, say, last_kept):
 
 def half_bound(weights, half, reach):
     """src/evaluation.cpp stage_one_half() with passer_family_half(), for one
-    half: S135_screen.py's arithmetic and S123's family term."""
+    half: S135_screen.py's arithmetic and S123's family term, each array's
+    15 x (highest or 0 - lowest or 0), seven times that for a king's
+    distance (S368's form; 2 x 15 x the largest magnitude before it)."""
     bound = S135_screen.half_bound(weights, half, reach)
-    largest = {a: max(abs(w) for w in weights[f"{a}_{half}"]) for a in FAMILY}
-    bound += 2 * 15 * (largest["passed_free"] + largest["passed_safe"])
-    bound += 2 * 15 * 7 * (largest["passed_king_own"] +
-                           largest["passed_king_enemy"])
-    bound += 2 * 15 * largest["candidate_passer"]
+    spread = {a: max(max(weights[f"{a}_{half}"]), 0) -
+              min(min(weights[f"{a}_{half}"]), 0) for a in FAMILY}
+    bound += 15 * (spread["passed_free"] + spread["passed_safe"])
+    bound += 15 * 7 * (spread["passed_king_own"] + spread["passed_king_enemy"])
+    bound += 15 * spread["candidate_passer"]
     return bound
 
 

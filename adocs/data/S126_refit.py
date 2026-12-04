@@ -9,9 +9,9 @@ files are parsed exactly as the screens before it parsed them.
     S126_refit.py gain NAME START_GAMES CANDIDATE_GAMES
     S126_refit.py guard-read FIXED GUARD SIDE
     S126_refit.py paste-check TREE --ref REF --candidate CANDIDATE.hpp
-    S126_refit.py bounds HEADER --tree TREE [--terms]
-    S126_refit.py shares HEAD.hpp CANDIDATE.hpp --tree TREE
-    S126_refit.py tight HEAD.hpp CANDIDATE.hpp --tree TREE [--terms]
+    S126_refit.py bounds HEADER --tree TREE [--worktree] [--terms]
+    S126_refit.py shares HEAD.hpp CANDIDATE.hpp --tree TREE [--worktree]
+    S126_refit.py tight HEAD.hpp CANDIDATE.hpp --tree TREE [--worktree] [--terms]
     S126_refit.py params-check TREE --ref REF [--ref-file FILE]
     S126_refit.py src-check TREE --ref REF --candidate CANDIDATE.hpp
 
@@ -54,15 +54,19 @@ a code edit, or a constant the tuner does not emit, passes it. SRC-CHECK (phase
 applied by REF's own apply_fit.py, compared token for token and word for word in
 the comments, layout aside. Exit 1 on any difference.
 
-BOUNDS, SHARES and TIGHT (S126's phase 4, DEC-380) read what the engine can hold:
-BOUNDS each weight-reading static_assert of src/evaluation.cpp and
-src/eval_tables.hpp for a header over TREE's HEAD sources, by array, with --terms
+BOUNDS, SHARES and TIGHT (S126's phase 4, DEC-380; S368's forms since S368) read what
+the engine can hold: BOUNDS each weight-reading static_assert of src/evaluation.cpp
+and src/eval_tables.hpp for a header over TREE's HEAD sources, by array, with --terms
 (the `feasible` stage of S126_refit.sh prints it beside the compiler, which
-decides); SHARES the three bounds tonight's candidate broke, every term's share at
-HEAD and at a candidate and the largest uniform growth from HEAD's
-(adocs/data/S126_paste_headroom_shares.txt); TIGHT a tighter sound bound on stage
-one and mobility, the sign and one-man-a-square slack taken out, a lead and no
-proof (adocs/data/S126_paste_proofs.txt). PARAMS-CHECK holds a paste's
+decides); SHARES the three bounds a refit presses, every term's share at HEAD and at
+a candidate and the largest uniform growth from HEAD's (its first reading, in the
+forms before S368, adocs/data/S126_paste_headroom_shares.txt); TIGHT those bounds
+as the source proves them beside the forms before S368 (phase 4's lead,
+adocs/data/S126_paste_proofs.txt, which S368 built) and stage one were load_FEN to
+refuse a ninth pawn, still a lead. HEADER, HEAD.hpp or CANDIDATE.hpp may be `HEAD`,
+the sources' own constants; --worktree reads TREE's files as they stand rather than
+its HEAD. adocs/data/S368_bounds.py enumerates the same bounds another way and asks
+the compiler for its own values. PARAMS-CHECK holds a paste's
 src/search_params.hpp to what S126_sprt.sh may play: the code REF's but
 LazyEvalMargin's default and CorrHistMax's top at PAWN, a changed comment only a
 block comment of the X-macro whose changed sentences name the pawn.
@@ -363,21 +367,41 @@ def paste_check(args):
 # read from it; those written inside a function body or an assert are held to their
 # source text by SNIPPETS, and a snippet the source no longer holds refuses the reading
 # rather than repeat stale arithmetic.
+#
+# The forms are S368's: a side's men each add one cell of an array, at most fifteen a
+# side, so an array reaches 15 x (its highest cell or 0 - its lowest or 0), seven times
+# that for a king's distance; the piece-square tables read square by square, one man a
+# square (psqt_reach() in src/eval_tables.hpp); the structure flats 15 x each weight;
+# mop-up beside the part of stage one that counts no pawn, since its boards have none;
+# mobility a half at a time, 15 x the four tables' spread with that half's threats.
+# adocs/data/S368_bounds.py enumerates every one of them another way and must agree; the
+# forms before S368 stay below as `before_s368_of()`, which `tight` prints beside them.
 HALF = 32767
 CURVE_LIMIT = 46340
 INT32 = 2 ** 31 - 1
 SNIPPETS = (
-    ("src/eval_tables.hpp", "return 32 * largest <= 32767;"),
-    ("src/evaluation.cpp", "return (king_high - king_low) + 15 * (piece_high - piece_low);"),
-    ("src/evaluation.cpp", "int bound = table_reach(table) + 2 * 15 * largest_entry(passed) +\n"
-                           "              PS_FEATURE_COUNT * 15 * largest_entry(structure) + family +\n"
-                           "              structure_family + outpost_space;"),
-    ("src/evaluation.cpp", "return 2 * 15 * (largest_entry(free) + largest_entry(safe)) +\n"
-                           "         2 * 15 * 7 * (largest_entry(king_own) + largest_entry(king_enemy)) +\n"
-                           "         2 * 15 * largest_entry(candidate);"),
+    ("src/eval_tables.hpp", "for (int k = 0; k < 15; ++k) {"),
+    ("src/eval_tables.hpp", "lowest[square] = std::max(lowest[square], -table[type][square]);"),
+    ("src/eval_tables.hpp", "return (king_high - king_low) + fifteen_largest(highest) +\n"
+                            "         fifteen_largest(lowest);"),
+    ("src/eval_tables.hpp", "std::max(psqt_reach(psqt_mg), psqt_reach(psqt_eg));\n"
+                            "static_assert(psqt_bound <= 32767,"),
     ("src/evaluation.cpp", "return 15 * (high - low);"),
+    ("src/evaluation.cpp", "return pawn_cells_reach(free) + pawn_cells_reach(safe) +\n"
+                           "         7 * (pawn_cells_reach(king_own) + pawn_cells_reach(king_enemy)) +\n"
+                           "         pawn_cells_reach(candidate);"),
+    ("src/evaluation.cpp", "int bound = psqt_reach(table) + outpost_space;"),
+    ("src/evaluation.cpp", "int bound = pieces_half(table, placement, outpost_space) +\n"
+                           "              pawn_cells_reach(passed) + family + structure_family;"),
+    ("src/evaluation.cpp", "bound += 15 * weight;"),
     ("src/evaluation.cpp", "constexpr int reach[MOPUP_FEATURE_COUNT] = {6, 12, 7};"),
-    ("src/evaluation.cpp", "stage_one_bound + std::max(mopup_half(mopup_mg), mopup_half(mopup_eg));"),
+    ("src/evaluation.cpp", "above += reach[i] * std::max(weights[i], 0);\n"
+                           "    below += reach[i] * std::max(-weights[i], 0);\n"
+                           "  }\n"
+                           "  return std::max(above, below);"),
+    ("src/evaluation.cpp", "static constexpr int stage_one_with_mopup =\n"
+                           "    std::max(stage_one_bound,\n"
+                           "             std::max(pieces_half(psqt_mg,"),
     ("src/evaluation.cpp", "if (f < 0 || f > ENDGAME_SCALE_ONE) { return false; }"),
     ("src/evaluation.cpp", "int64_t{ENDGAME_SCALE_ONE} * GAME_PHASE_MAX *\n"
                            "            (int64_t{stage_one_with_mopup} +\n"
@@ -388,7 +412,11 @@ SNIPPETS = (
                            "         pawn_cells_reach(minor) + pawn_cells_reach(hanging) +\n"
                            "         pawn_cells_reach(hanging_pawn) + pawn_cells_reach(king) * 8 / 15 +\n"
                            "         pawn_cells_reach(push);"),
-    ("src/evaluation.cpp", "32 * std::max({largest_weight(mobility_knight_mg, mobility_knight_eg),"),
+    ("src/evaluation.cpp", "const int high = std::max({highest_or_zero(knight), highest_or_zero(bishop),\n"
+                           "                             highest_or_zero(rook), highest_or_zero(queen)});"),
+    ("src/evaluation.cpp", "static constexpr int mobility_bound =\n"
+                           "    std::max(mobility_half(mobility_knight_mg,"),
+    ("src/evaluation.cpp", "static_assert(mobility_bound <= 32767,"),
     ("src/evaluation.cpp", "return 8 * magnitude(checks[0]) + 13 * magnitude(checks[1]) +\n"
                            "         14 * magnitude(checks[2]) + 27 * magnitude(checks[3]) +\n"
                            "         9 * magnitude(weak[0]) + 9 * magnitude(defenders[0]) +\n"
@@ -406,42 +434,74 @@ CURVE_MOST = (1, 10, 10, 10, 9, 135, 8, 13, 14, 27, 9, 9)
 SCALE_ONE = 128
 PHASE_MAX = 24
 KS_PACKED = 2 * (16 * (1 + 9) + 4 * 8)
-PASSER_FAMILY = (("passed_free", 30), ("passed_safe", 30), ("passed_king_own", 210),
-                 ("passed_king_enemy", 210), ("candidate_passer", 30))
+MEN = 15          # a side's men beside its king: load_FEN's 16 a colour, one a king
+DISTANCE = 7      # chebyshev()'s largest, a king's distance to a push square
+PASSER_FAMILY = ("passed_free", "passed_safe", "passed_king_own", "passed_king_enemy", "candidate_passer")
+PASSER_KINGS = ("passed_king_own", "passed_king_enemy")
 STRUCTURE_FAMILY = ("isolated_backward", "isolated_file", "doubled_file", "backward_rank",
                     "phalanx", "supported", "weak_unopposed")
 THREAT_FAMILY = ("threat_pawn", "threat_piece", "threat_minor", "hanging_piece",
                  "hanging_pawn", "threat_king", "threat_push")
 MOBILITY_TYPES = ("knight", "bishop", "rook", "queen")
+HALVES = ("mg", "eg")
 
 
-def source_of(tree):
-    """{path: text} of TREE's HEAD sources the bounds read, held to SNIPPETS."""
+def source_of(tree, worktree=False):
+    """{path: text} of TREE's sources the bounds read, held to SNIPPETS: its HEAD's, or with
+    WORKTREE the files as they stand (a change read before it is committed)."""
     out = {}
     for path in ("src/eval_tables.hpp", "src/evaluation.cpp", "src/evaluation.hpp"):
-        out[path] = subprocess.run(["git", "-C", tree, "show", f"HEAD:{path}"],
-                                   check=True, capture_output=True, text=True).stdout
+        if worktree:
+            with open(os.path.join(tree, path)) as handle:
+                out[path] = handle.read()
+        else:
+            out[path] = subprocess.run(["git", "-C", tree, "show", f"HEAD:{path}"],
+                                       check=True, capture_output=True, text=True).stdout
+    where = "working" if worktree else "HEAD"
     for path, snippet in SNIPPETS:
         if snippet not in out[path]:
-            raise Refused(f"{tree}'s HEAD {path} no longer holds the arithmetic this reading "
+            raise Refused(f"{tree}'s {where} {path} no longer holds the arithmetic this reading "
                           f"repeats ({snippet.splitlines()[0]!r}): bring `bounds` to the source first")
     return out
 
 
+REACHES = ("piece_placement_reach", "outpost_reach", "space_reach")
+
+
+def reach_values(text, name):
+    """A reach array of the source, each element evaluated: space_reach is written
+    {24, 24 * 8, 24 * 15}, whose digits weights_of() reads apart (24, 24, 8, 24, 15), and
+    the bounds read three reaches of 24, 24 and 8 from it until S368."""
+    m = re.search(rf"\b{name}\[\w+\] = \{{([^}}]*)\}};", text)
+    if not m:
+        raise Refused(f"the sources declare no {name}")
+    values = []
+    for element in m.group(1).split(","):
+        factors = [f.strip() for f in element.split("*")]
+        if not all(re.fullmatch(r"-?\d+", f) for f in factors):
+            raise Refused(f"{name} holds {element.strip()!r}, not a product of integers")
+        value = 1
+        for f in factors:
+            value *= int(f)
+        values.append(value)
+    return values
+
+
 def weights_over(header, source):
-    """The header's weights over the HEAD sources', every array the bounds read."""
+    """The header's weights over the sources', every array the bounds read; HEADER `HEAD`
+    reads the sources' own constants."""
     weights = {}
     for path in ("src/eval_tables.hpp", "src/evaluation.cpp"):
         weights.update(weights_of(source[path]))
-    weights.update(weights_of(open(header).read()))
-    for name in ("piece_placement_reach", "outpost_reach", "space_reach"):
-        if name not in weights:
-            raise Refused(f"the HEAD sources declare no {name}")
+    for name in REACHES:
+        weights[name] = reach_values(source["src/evaluation.cpp"], name)
+    if header != "HEAD":
+        weights.update(weights_of(open(header).read()))
     return weights
 
 
 def spread(values):
-    """max(highest, 0) - min(lowest, 0): pawn_cells_reach()'s and table_reach()'s form."""
+    """max(highest, 0) - min(lowest, 0): pawn_cells_reach()'s form, over 15."""
     return max(max(values), 0) - min(min(values), 0)
 
 
@@ -450,28 +510,56 @@ def largest(values):
     return max(abs(v) for v in values)
 
 
-def stage_one_terms(w, half):
-    """stage_one_half() for one half as (term, multiplicity, magnitude); the bound is the
-    sum of multiplicity x magnitude."""
-    table = w[f"psqt_{half}"]
+def psqt_terms(table, half):
+    """psqt_reach() (src/eval_tables.hpp) as (term, multiplicity, magnitude): the kings'
+    spread, and the fifteen largest per-square highest entries of the five tables, each
+    read as 0 where negative, and the fifteen largest per-square lowest negated, each read
+    as 0 where negative; every square read, the pawn's on ranks 1 and 8 among them."""
     if len(table) != 384:
         raise Refused(f"psqt_{half} holds {len(table)} values")
-    structure = w[f"pawn_structure_{half}"]
-    terms = [(f"psqt_{half} kings' spread", 1, spread(table[320:])),
-             (f"psqt_{half} pieces' spread", 15, spread(table[:320])),
-             (f"passed_pawn_{half} largest", 30, largest(w[f"passed_pawn_{half}"])),
-             (f"pawn_structure_{half} largest", 15 * len(structure), largest(structure))]
+    high = [max(max(table[t * 64 + sq] for t in range(5)), 0) for sq in range(64)]
+    low = [max(-min(table[t * 64 + sq] for t in range(5)), 0) for sq in range(64)]
+    return [(f"psqt_{half} kings, highest or 0 less lowest or 0", 1, spread(table[320:])),
+            (f"psqt_{half} the 15 largest per-square highest entries", 1, sum(sorted(high)[-MEN:])),
+            (f"psqt_{half} the 15 largest per-square lowest entries, negated", 1, sum(sorted(low)[-MEN:]))]
+
+
+def pieces_terms(w, half):
+    """pieces_half(): board->psqt, piece placement, S102's outposts and space."""
+    terms = psqt_terms(w[f"psqt_{half}"], half)
     for f, (r, v) in enumerate(zip(w["piece_placement_reach"], w[f"piece_placement_{half}"])):
         terms.append((f"piece_placement_{half}[{f}]", r, abs(v)))
-    for name, mult in PASSER_FAMILY:
-        terms.append((f"{name}_{half} largest", mult, largest(w[f"{name}_{half}"])))
-    for name in STRUCTURE_FAMILY:
-        terms.append((f"{name}_{half} spread", 15, spread(w[f"{name}_{half}"])))
     for f, (r, v) in enumerate(zip(w["outpost_reach"], w[f"outpost_{half}"])):
         terms.append((f"outpost_{half}[{f}]", r, abs(v)))
     for f, (r, v) in enumerate(zip(w["space_reach"], w[f"space_{half}"])):
         terms.append((f"space_{half}[{f}]", r, abs(v)))
     return terms
+
+
+def stage_one_terms(w, half):
+    """stage_one_half() for one half as (term, multiplicity, magnitude); the bound is the
+    sum of multiplicity x magnitude."""
+    terms = pieces_terms(w, half)
+    terms.append((f"passed_pawn_{half} spread", MEN, spread(w[f"passed_pawn_{half}"])))
+    for f, v in enumerate(w[f"pawn_structure_{half}"]):
+        terms.append((f"pawn_structure_{half}[{f}]", MEN, abs(v)))
+    for name in PASSER_FAMILY:
+        mult = MEN * DISTANCE if name in PASSER_KINGS else MEN
+        terms.append((f"{name}_{half} spread", mult, spread(w[f"{name}_{half}"])))
+    for name in STRUCTURE_FAMILY:
+        terms.append((f"{name}_{half} spread", MEN, spread(w[f"{name}_{half}"])))
+    return terms
+
+
+def mopup_terms(w, half):
+    """mopup_half(): one side's counts, signed for it, so the larger of the reaches times
+    the positive weights and the reaches times the negative ones negated; one term, its
+    magnitude that larger sum, the side it comes from in the name."""
+    v = w[f"mopup_{half}"]
+    above = sum(r * max(x, 0) for r, x in zip(MOPUP_REACH, v))
+    below = sum(r * max(-x, 0) for r, x in zip(MOPUP_REACH, v))
+    which = "positive" if above >= below else "negative"
+    return [(f"mopup_{half}: 6, 12, 7 x its {which} weights", 1, max(above, below))]
 
 
 def threat_terms(w, half):
@@ -495,6 +583,14 @@ def threat_terms(w, half):
     return terms
 
 
+def mobility_terms(w, half):
+    """mobility_half() and threat_family_half() for one half: 15 x the four tables' cells'
+    spread, that half's, and the threats."""
+    cells = [v for t in MOBILITY_TYPES for v in w[f"mobility_{t}_{half}"]]
+    return ([(f"mobility_{half} the four tables' spread ({min(cells)} to {max(cells)})", MEN,
+              spread(cells))] + threat_terms(w, half))
+
+
 def ks_family_terms(w, half):
     """ks_family_half() for one half as (term, multiplicity, magnitude)."""
     c = w[f"ks_checks_{half}"]
@@ -509,29 +605,44 @@ def total(terms):
     return sum(m * v for _t, m, v in terms)
 
 
+def with_mopup_of(w):
+    """stage_one_with_mopup: the larger of stage_one_bound and, a half at a time, the
+    pieces' part with mop-up. Returns (value, terms of the side that sets it, note)."""
+    one = {h: stage_one_terms(w, h) for h in HALVES}
+    beside = {h: pieces_terms(w, h) + mopup_terms(w, h) for h in HALVES}
+    worst = max(HALVES, key=lambda h: total(one[h]))
+    bworst = max(HALVES, key=lambda h: total(beside[h]))
+    if total(one[worst]) >= total(beside[bworst]):
+        return (total(one[worst]), one[worst],
+                f"stage_one_bound's {worst} half; the pieces' part with mop-up reads "
+                f"mg {total(beside['mg'])}, eg {total(beside['eg'])}")
+    return (total(beside[bworst]), beside[bworst],
+            f"the pieces' part with mop-up, the {bworst} half (mg {total(beside['mg'])}, "
+            f"eg {total(beside['eg'])}); stage_one_bound {max(total(one[h]) for h in HALVES)}")
+
+
 def bounds_of(w):
     """One entry for each weight-reading static_assert, in source order:
     (name, value, limit, holds, [(term, multiplicity, magnitude)], note). The value is
-    formed as the source forms it; a `max` over halves or over the four mobility tables
-    keeps the larger side's terms, the note giving the other."""
+    formed as the source forms it; a `max` over halves keeps the larger side's terms, the
+    note giving the other. `psqt_fits_packed` is the name S126_refit.sh's `feasible` keys
+    on; the source's constant is psqt_bound since S368."""
     out = []
-    psqt = max(largest(w["psqt_mg"]), largest(w["psqt_eg"]))
-    out.append(("psqt_fits_packed", 32 * psqt, HALF, 32 * psqt <= HALF,
-                [("psqt_mg and psqt_eg largest", 32, psqt)],
-                "src/eval_tables.hpp psqt_fits_packed"))
-    one = {h: stage_one_terms(w, h) for h in ("mg", "eg")}
-    worst = max(one, key=lambda h: total(one[h]))
+    ps = {h: psqt_terms(w[f"psqt_{h}"], h) for h in HALVES}
+    pworst = max(HALVES, key=lambda h: total(ps[h]))
+    psqt = total(ps[pworst])
+    out.append(("psqt_fits_packed", psqt, HALF, psqt <= HALF, ps[pworst],
+                f"src/eval_tables.hpp psqt_bound, the {pworst} half (mg {total(ps['mg'])}, "
+                f"eg {total(ps['eg'])})"))
+    one = {h: stage_one_terms(w, h) for h in HALVES}
+    worst = max(HALVES, key=lambda h: total(one[h]))
     stage = total(one[worst])
     out.append(("stage_one_bound", stage, HALF, stage <= HALF, one[worst],
                 f"src/evaluation.cpp stage_one_bound, the {worst} half (mg {total(one['mg'])}, "
                 f"eg {total(one['eg'])})"))
-    mop = {h: sum(r * abs(v) for r, v in zip(MOPUP_REACH, w[f"mopup_{h}"])) for h in ("mg", "eg")}
-    mopup = stage + max(mop.values())
-    out.append(("stage_one_with_mopup", mopup, HALF, mopup <= HALF,
-                one[worst] + [(f"mopup_{h}[{i}]", r, abs(v))
-                              for h in [max(mop, key=mop.get)]
-                              for i, (r, v) in enumerate(zip(MOPUP_REACH, w[f"mopup_{h}"]))],
-                "src/evaluation.cpp stage_one_with_mopup"))
+    mopup, mterms, mnote = with_mopup_of(w)
+    out.append(("stage_one_with_mopup", mopup, HALF, mopup <= HALF, mterms,
+                f"src/evaluation.cpp stage_one_with_mopup, {mnote}"))
     scale = w["endgame_scale"]
     outside = sum(1 for f in scale if f < 0 or f > SCALE_ONE)
     out.append(("endgame_scale_range", outside, 0, outside == 0,
@@ -543,19 +654,14 @@ def bounds_of(w):
                 [("stage_one_with_mopup, twice", 2 * SCALE_ONE * PHASE_MAX, mopup),
                  ("the dearest piece", 15 * SCALE_ONE * PHASE_MAX, dearest)],
                 "src/evaluation.cpp: the endgame factor's numerator in int32, strictly under"))
-    cells = {t: max(largest(w[f"mobility_{t}_mg"]), largest(w[f"mobility_{t}_eg"]))
-             for t in MOBILITY_TYPES}
-    top = max(cells, key=cells.get)
-    threats = {h: threat_terms(w, h) for h in ("mg", "eg")}
-    tworst = max(threats, key=lambda h: total(threats[h]))
-    mobility = 32 * cells[top] + total(threats[tworst])
-    out.append(("mobility_threats", mobility, HALF, mobility <= HALF,
-                [(f"mobility_{top} largest, either half", 32, cells[top])] + threats[tworst],
-                f"src/evaluation.cpp mobility's packed sum with the threats: 32 x the largest of the "
-                f"four tables' cells ({', '.join(f'{t} {cells[t]}' for t in MOBILITY_TYPES)}); the threats' "
-                f"{tworst} half (mg {total(threats['mg'])}, eg {total(threats['eg'])})"))
+    mob = {h: mobility_terms(w, h) for h in HALVES}
+    mworst = max(HALVES, key=lambda h: total(mob[h]))
+    mobility = total(mob[mworst])
+    out.append(("mobility_threats", mobility, HALF, mobility <= HALF, mob[mworst],
+                f"src/evaluation.cpp mobility_bound, the {mworst} half (mg {total(mob['mg'])}, "
+                f"eg {total(mob['eg'])})"))
     ks = largest(w["king_safety_mg"] + w["king_safety_eg"])
-    fam = {h: ks_family_terms(w, h) for h in ("mg", "eg")}
+    fam = {h: ks_family_terms(w, h) for h in HALVES}
     fworst = max(fam, key=lambda h: total(fam[h]))
     safety = KS_PACKED * ks + 2 * total(fam[fworst])
     out.append(("king_safety_packed", safety, HALF, safety <= HALF,
@@ -563,7 +669,7 @@ def bounds_of(w):
                 [(t, 2 * m, v) for t, m, v in fam[fworst]],
                 f"src/evaluation.cpp king safety's packed sum, the family's {fworst} half"))
     curve = {h: [(f"ks_curve_{h}[{CURVE_INPUTS[i]}]", m, abs(v))
-                 for i, (m, v) in enumerate(zip(CURVE_MOST, w[f"ks_curve_{h}"]))] for h in ("mg", "eg")}
+                 for i, (m, v) in enumerate(zip(CURVE_MOST, w[f"ks_curve_{h}"]))] for h in HALVES}
     cworst = max(curve, key=lambda h: total(curve[h]))
     reach = total(curve[cworst])
     out.append(("ks_curve_reach", reach, CURVE_LIMIT, reach <= CURVE_LIMIT, curve[cworst],
@@ -572,11 +678,56 @@ def bounds_of(w):
     return out
 
 
+def before_s368_of(w):
+    """The three bounds S368 tightened, as the source proved them before it (77e5fe7):
+    {psqt_fits_packed, stage_one_bound, stage_one_with_mopup, mobility_threats: value}.
+    32 x the largest psqt entry; stage one with the tables' 15 x spread, 2 x 15 x the
+    largest magnitude of the passed buckets and S123's arrays (x 7 for a distance), 3 x
+    15 x the largest flat; mop-up's every |weight| x its reach added on; mobility 32 x the
+    largest cell of either half with the larger threat half."""
+    out = {"psqt_fits_packed": 32 * max(largest(w["psqt_mg"]), largest(w["psqt_eg"]))}
+    halves = {}
+    for h in HALVES:
+        table = w[f"psqt_{h}"]
+        b = spread(table[320:]) + MEN * spread(table[:320])
+        b += 2 * MEN * largest(w[f"passed_pawn_{h}"])
+        b += len(w[f"pawn_structure_{h}"]) * MEN * largest(w[f"pawn_structure_{h}"])
+        b += sum(r * abs(v) for r, v in zip(w["piece_placement_reach"], w[f"piece_placement_{h}"]))
+        for name in PASSER_FAMILY:
+            b += 2 * MEN * (DISTANCE if name in PASSER_KINGS else 1) * largest(w[f"{name}_{h}"])
+        b += sum(MEN * spread(w[f"{name}_{h}"]) for name in STRUCTURE_FAMILY)
+        b += sum(r * abs(v) for r, v in zip(w["outpost_reach"], w[f"outpost_{h}"]))
+        b += sum(r * abs(v) for r, v in zip(w["space_reach"], w[f"space_{h}"]))
+        halves[h] = b
+    out["stage_one_bound"] = max(halves.values())
+    out["stage_one_with_mopup"] = out["stage_one_bound"] + max(
+        sum(r * abs(v) for r, v in zip(MOPUP_REACH, w[f"mopup_{h}"])) for h in HALVES)
+    cells = max(largest(w[f"mobility_{t}_{h}"]) for t in MOBILITY_TYPES for h in HALVES)
+    out["mobility_threats"] = 32 * cells + max(total(threat_terms(w, h)) for h in HALVES)
+    return out
+
+
+def eight_pawns_of(w):
+    """Stage one with mop-up were load_FEN to refuse a ninth pawn a side, a UCI-surface
+    change S368 excludes and reports: every pawn array's 15 men read as 8, the tables' 15
+    unchanged (a side keeps fifteen men). A lead, proving nothing."""
+    def scaled(terms):
+        out = 0
+        for t, m, v in terms:
+            pawn = any(t.startswith(n) for n in ("passed_pawn", "pawn_structure") + PASSER_FAMILY
+                       + STRUCTURE_FAMILY)
+            out += (m * 8 // MEN if pawn else m) * v
+        return out
+    stage = max(scaled(stage_one_terms(w, h)) for h in HALVES)
+    beside = max(total(pieces_terms(w, h) + mopup_terms(w, h)) for h in HALVES)
+    return max(stage, beside)
+
+
 def bounds(args):
-    """Each weight-reading static_assert for HEADER over TREE's HEAD: `bound NAME VALUE
+    """Each weight-reading static_assert for HEADER over TREE's sources: `bound NAME VALUE
     LIMIT pass|over`, with --terms every non-zero term largest first, then `bounds: pass`
     or `bounds: NAME VALUE over LIMIT; ...`. Exit 0 whatever it reads."""
-    w = weights_over(args.header, source_of(args.tree))
+    w = weights_over(args.header, source_of(args.tree, args.worktree))
     over = []
     for name, value, limit, holds, terms, note in bounds_of(w):
         print(f"bound {name} {value} {limit} {'pass' if holds else 'over'}  ({note})")
@@ -591,62 +742,58 @@ def bounds(args):
 
 
 def shares(args):
-    """DEC-380's table for the coordinator: for the three bounds the candidate breaks --
-    stage_one_bound, stage_one_with_mopup (stage one plus mop-up's term, zero while mop-up
-    is frozen at 0) and mobility_threats -- every array term each reads, per half, with
-    HEAD's magnitude, the candidate's, the multiplicity, the contribution and its share of
-    that half's total at each; the largest magnitude the term alone could take with every
-    other term at HEAD's; and the largest uniform factor every magnitude could grow by from
-    HEAD's with each bound, and all three, still holding. Every bound is a sum or a max of
-    sums of multiplicity x magnitude, so it is homogeneous of degree one in the magnitudes
-    and the uniform factor is limit / HEAD's value. All eight bounds' factors are printed
+    """DEC-380's table for the coordinator, in S368's forms: for the three bounds a refit
+    presses -- stage_one_bound, stage_one_with_mopup and mobility_threats -- every term
+    each reads, per half, with HEAD's magnitude, the candidate's, the multiplicity, the
+    contribution and its share of that half's total at each; the largest magnitude the
+    term alone could take with every other term at HEAD's; and the largest uniform factor
+    every magnitude could grow by from HEAD's with each bound, and all three, still
+    holding. Every bound is a sum or a max of sums of multiplicity x magnitude, the
+    fifteen-largest sums included, so it is homogeneous of degree one in the weights and
+    the uniform factor is limit / HEAD's value. All eight bounds' factors are printed
     after the three."""
-    source = source_of(args.tree)
+    source = source_of(args.tree, args.worktree)
     head = weights_over(args.head, source)
     cand = weights_over(args.candidate, source)
-    print(f"HEAD      {args.head}, sha256 {sha256_of(args.head)}")
-    print(f"candidate {args.candidate}, sha256 {sha256_of(args.candidate)}")
-    print(f"tree      {args.tree}'s HEAD sources (src/evaluation.cpp, src/eval_tables.hpp, src/evaluation.hpp)")
+    for label, path in (("HEAD", args.head), ("candidate", args.candidate)):
+        if path == "HEAD":
+            print(f"{label:<9} the sources' own constants")
+        else:
+            print(f"{label:<9} {path}, sha256 {sha256_of(path)}")
+    print(f"tree      {args.tree}'s {'working' if args.worktree else 'HEAD'} sources "
+          "(src/evaluation.cpp, src/eval_tables.hpp, src/evaluation.hpp)")
     print()
 
     def table(title, rows_h, rows_c, limit, note=""):
         th, tc = total(rows_h), total(rows_c)
         print(f"== {title}: HEAD {th}, candidate {tc}, limit {limit}{note}")
-        print(f"   {'term':<44} {'mult':>5} {'HEAD':>6} {'cand':>6} {'HEAD x m':>9} {'share':>6} "
+        print(f"   {'term':<52} {'mult':>5} {'HEAD':>6} {'cand':>6} {'HEAD x m':>9} {'share':>6} "
               f"{'cand x m':>9} {'share':>6} {'alone':>7}")
         for (term, m, vh), (_t, _m, vc) in sorted(zip(rows_h, rows_c), key=lambda r: -r[1][1] * r[1][2]):
             alone = (limit - (th - m * vh)) // m if m else 0
-            print(f"   {term:<44} {m:>5} {vh:>6} {vc:>6} {m * vh:>9} {100 * m * vh / th if th else 0:>5.1f}% "
+            print(f"   {term:<52} {m:>5} {vh:>6} {vc:>6} {m * vh:>9} {100 * m * vh / th if th else 0:>5.1f}% "
                   f"{m * vc:>9} {100 * m * vc / tc if tc else 0:>5.1f}% {alone:>7}")
         print()
         return th, tc
 
     print("`alone` is the largest magnitude that term could take with every other term at HEAD's and the")
     print("bound still holding: (limit - (HEAD's total - the term's HEAD contribution)) / multiplicity.")
+    print("A psqt row's magnitude is a sum of fifteen squares' entries, not one entry.")
     print()
-    results = {}
-    for half in ("mg", "eg"):
-        results[f"stage one {half}"] = table(f"stage_one_bound, the {half} half", stage_one_terms(head, half),
-                                             stage_one_terms(cand, half), HALF)
-    mop_h = max(sum(r * abs(v) for r, v in zip(MOPUP_REACH, head[f"mopup_{h}"])) for h in ("mg", "eg"))
-    mop_c = max(sum(r * abs(v) for r, v in zip(MOPUP_REACH, cand[f"mopup_{h}"])) for h in ("mg", "eg"))
-    print(f"== stage_one_with_mopup: stage_one_bound plus mop-up's larger half, {mop_h} at HEAD and {mop_c} at "
-          f"the candidate (mop-up frozen at 0), so its table is stage_one_bound's.")
+    for half in HALVES:
+        table(f"stage_one_bound, the {half} half", stage_one_terms(head, half), stage_one_terms(cand, half), HALF)
+    print("== stage_one_with_mopup: the larger of stage_one_bound and, on mop-up's boards (no pawn on them),")
+    print("   the pieces' part with mop-up's term, which read:")
+    for half in HALVES:
+        table(f"the pieces' part with mop-up, the {half} half", pieces_terms(head, half) + mopup_terms(head, half),
+              pieces_terms(cand, half) + mopup_terms(cand, half), HALF)
+    for label, w in (("HEAD", head), ("candidate", cand)):
+        value, _terms, note = with_mopup_of(w)
+        print(f"   {label}: stage_one_with_mopup {value}, set by {note}; mop-up's weights mg {w['mopup_mg']}, "
+              f"eg {w['mopup_eg']}")
     print()
-    cells_h = {t: max(largest(head[f"mobility_{t}_mg"]), largest(head[f"mobility_{t}_eg"])) for t in MOBILITY_TYPES}
-    cells_c = {t: max(largest(cand[f"mobility_{t}_mg"]), largest(cand[f"mobility_{t}_eg"])) for t in MOBILITY_TYPES}
-    top_h = max(cells_h, key=cells_h.get)
-    top_c = max(cells_c, key=cells_c.get)
-    thr = {h: (threat_terms(head, h), threat_terms(cand, h)) for h in ("mg", "eg")}
-    for half in ("mg", "eg"):
-        rows_h = [(f"mobility largest cell ({top_h}; {top_c})", 32, cells_h[top_h])]
-        rows_c = [(rows_h[0][0], 32, cells_c[top_c])]
-        results[f"mobility {half}"] = table(f"mobility_threats with the threats' {half} half", rows_h + thr[half][0],
-                                            rows_c + thr[half][1], HALF)
-    print("   the four tables' largest cell, either half: " +
-          ", ".join(f"{t} {cells_h[t]} -> {cells_c[t]} (32 x: {32 * cells_h[t]} -> {32 * cells_c[t]})"
-                    for t in MOBILITY_TYPES))
-    print()
+    for half in HALVES:
+        table(f"mobility_threats, the {half} half", mobility_terms(head, half), mobility_terms(cand, half), HALF)
     print("== the largest uniform factor from HEAD's magnitudes, every bound holding (limit / HEAD's value)")
     factors = []
     for name, value, limit, _holds, _terms, _note in bounds_of(head):
@@ -663,94 +810,42 @@ def shares(args):
     return 0
 
 
-def tight_stage_one(w, half, pawns):
-    """A tighter sound bound on stage one's packed half, over the boards load_FEN accepts
-    (pawns=15) or, were it to refuse more than eight pawns a side, over those (pawns=8):
-    the same terms as stage_one_half(), each bounded as a sum of at most N cells, one a
-    man, each side's sum within N x [lowest or 0, highest or 0] and Black's subtracted
-    (pawn_cells_reach()'s form), where stage_one_half() takes 2 x N x the largest
-    magnitude; and the table by distinct squares, at most fifteen men a side each on its
-    own square, so White's sum is at most the fifteen largest positive per-square maxima
-    over the five tables and Black's pushes the half no further than the fifteen largest
-    negative per-square minima. The pawn's cells on ranks 1 and 8 are read with the rest:
-    load_FEN refuses a pawn there, but board->psqt passes through one during a promotion
-    (make_move_impl moves the pawn before it removes it, and the undo puts it back on the
-    promotion square), so a proof that drops them must assert them zero, as they read at
-    HEAD and at S126's candidates (phase 4's fast check; the first reading of this lead
-    dropped them, and its figures did not move). Returns [(term, value)]; the bound is
-    their sum. Deciding nothing: a lead."""
-    table = w[f"psqt_{half}"]
-    best, worst = [], []
-    for sq in range(64):
-        best.append(max(max(table[t * 64 + sq] for t in range(5)), 0))
-        worst.append(max(-min(table[t * 64 + sq] for t in range(5)), 0))
-    kings = table[320:]
-    terms = [(f"psqt_{half} kings, highest or 0 less lowest or 0", spread(kings)),
-             (f"psqt_{half} the 15 largest per-square maxima, positive", sum(sorted(best)[-15:])),
-             (f"psqt_{half} the 15 largest per-square minima, negated", sum(sorted(worst)[-15:]))]
-    terms.append((f"passed_pawn_{half}: {pawns} x spread", pawns * spread(w[f"passed_pawn_{half}"])))
-    terms.append((f"pawn_structure_{half}: {pawns} x each feature's own weight",
-                  pawns * sum(abs(v) for v in w[f"pawn_structure_{half}"])))
-    terms.append((f"piece_placement_{half}: reach x |w| (unchanged)",
-                  sum(r * abs(v) for r, v in zip(w["piece_placement_reach"], w[f"piece_placement_{half}"]))))
-    for name in ("passed_free", "passed_safe", "candidate_passer"):
-        terms.append((f"{name}_{half}: {pawns} x spread", pawns * spread(w[f"{name}_{half}"])))
-    for name in ("passed_king_own", "passed_king_enemy"):
-        terms.append((f"{name}_{half}: {pawns} x 7 x spread", pawns * 7 * spread(w[f"{name}_{half}"])))
-    for name in STRUCTURE_FAMILY:
-        terms.append((f"{name}_{half}: {pawns} x spread", pawns * spread(w[f"{name}_{half}"])))
-    terms.append((f"outpost and space_{half}: reach x |w| (unchanged)",
-                  sum(r * abs(v) for r, v in zip(w["outpost_reach"], w[f"outpost_{half}"])) +
-                  sum(r * abs(v) for r, v in zip(w["space_reach"], w[f"space_{half}"]))))
-    return terms
-
-
-def tight_mobility(w, half):
-    """Mobility's packed half over the boards load_FEN accepts, as evaluate() builds it:
-    White's knights to queens add one cell each, then Black's subtract one each, at most
-    fifteen men a side beside the king and no pawn or king in the loop, so every partial
-    sum lies within 15 x (the highest cell of the four tables, or 0, less the lowest, or
-    0) of zero; the threats are their own accumulator, added at the end. The assert takes
-    32 x the largest magnitude of either half plus the larger threat half."""
-    cells = [v for t in MOBILITY_TYPES for v in w[f"mobility_{t}_{half}"]]
-    return [(f"mobility_{half}: 15 x spread of the four tables' cells ({min(cells)} to {max(cells)})",
-             15 * spread(cells)),
-            (f"threats_{half}: threat_family_half() (unchanged)", total(threat_terms(w, half)))]
-
-
 def tight(args):
-    source = source_of(args.tree)
+    """The three bounds S368 tightened, for each vector: as the source proves them now, as
+    it proved them before S368, and stage one with mop-up were load_FEN to refuse a ninth
+    pawn a side (a UCI-surface change S368 excludes; a lead). Mop-up reads each header's
+    own weights, which a header older than b5948dd carries at 0."""
+    source = source_of(args.tree, args.worktree)
     rows = []
     for label, path in (("HEAD", args.head), ("candidate", args.candidate)):
         w = weights_over(path, source)
-        shipped = {n: v for n, v, *_ in bounds_of(w)}
-        print(f"== {label}: {path}, sha256 {sha256_of(path)}")
-        edge = [w[f"psqt_{h}"][sq] for h in ("mg", "eg") for sq in list(range(8)) + list(range(56, 64))]
-        print(f"   the pawn's cells on ranks 1 and 8, read in the per-square maxima and minima: "
+        now = {n: v for n, v, *_ in bounds_of(w)}
+        before = before_s368_of(w)
+        if path == "HEAD":
+            print(f"== {label}: the sources' own constants")
+        else:
+            print(f"== {label}: {path}, sha256 {sha256_of(path)}")
+        edge = [w[f"psqt_{h}"][sq] for h in HALVES for sq in list(range(8)) + list(range(56, 64))]
+        print(f"   the pawn's cells on ranks 1 and 8, read in the per-square highest and lowest: "
               f"{sum(1 for v in edge if v)} of {len(edge)} nonzero")
-        for pawns in (15, 8):
-            halves = {h: tight_stage_one(w, h, pawns) for h in ("mg", "eg")}
-            for h in ("mg", "eg"):
-                print(f"   stage one {h}, pawns a side {pawns}: {sum(v for _t, v in halves[h])}")
-                if args.terms:
-                    for term, v in sorted(halves[h], key=lambda r: -r[1]):
-                        if v:
-                            print(f"      {v:>8}  {term}")
-            value = max(sum(v for _t, v in halves[h]) for h in halves)
-            rows.append((label, f"stage_one_bound, {pawns} pawns a side", shipped["stage_one_bound"], value))
-        mob = {h: tight_mobility(w, h) for h in ("mg", "eg")}
-        for h in ("mg", "eg"):
-            print(f"   mobility {h}: {sum(v for _t, v in mob[h])}")
+        print(f"   mop-up's weights: mg {w['mopup_mg']}, eg {w['mopup_eg']}")
+        for h in HALVES:
+            print(f"   stage one {h}: {total(stage_one_terms(w, h))}; the pieces' part with mop-up "
+                  f"{total(pieces_terms(w, h) + mopup_terms(w, h))}; mobility {total(mobility_terms(w, h))}")
             if args.terms:
-                for term, v in mob[h]:
-                    print(f"      {v:>8}  {term}")
-        value = max(sum(v for _t, v in mob[h]) for h in mob)
-        rows.append((label, "mobility_threats, 15 men a side", shipped["mobility_threats"], value))
+                for term, m, v in sorted(stage_one_terms(w, h) + mopup_terms(w, h) + mobility_terms(w, h),
+                                         key=lambda r: -r[1] * r[2]):
+                    if m * v:
+                        print(f"      {m * v:>8}  = {m:>4} x {v:<6} {term}")
+        for name in ("psqt_fits_packed", "stage_one_bound", "stage_one_with_mopup", "mobility_threats"):
+            rows.append((label, name, before[name], now[name]))
+        rows.append((label, "stage_one_with_mopup, 8 pawns a side", before["stage_one_with_mopup"],
+                     eight_pawns_of(w)))
         print()
-    print(f"{'vector':<10} {'bound':<38} {'as the source proves it':>24} {'tighter, sound':>15} {'limit':>6}")
-    for label, name, now, better in rows:
-        print(f"{label:<10} {name:<38} {now:>24} {better:>15} {HALF:>6} {'holds' if better <= HALF else 'over'}")
-    print("stage_one_with_mopup is stage_one_bound plus mop-up's term, 0 at both vectors, so it reads the same.")
+    print(f"{'vector':<10} {'bound':<38} {'before S368':>12} {'S368, the source':>17} {'limit':>6}")
+    for label, name, then, now in rows:
+        print(f"{label:<10} {name:<38} {then:>12} {now:>17} {HALF:>6} {'holds' if now <= HALF else 'over'}")
+    print("The 8-pawn row is a lead: it needs load_FEN to refuse a ninth pawn, which S368 excludes.")
     return 0
 
 
@@ -1010,17 +1105,20 @@ def main(argv):
     c.add_argument("--ref", required=True)
     c.add_argument("--candidate", required=True)
     c = sub.add_parser("bounds")
-    c.add_argument("header")
+    c.add_argument("header", help="a tuner-emitted header, or HEAD for the sources' own constants")
     c.add_argument("--tree", required=True)
+    c.add_argument("--worktree", action="store_true", help="read TREE's files as they stand, not its HEAD")
     c.add_argument("--terms", action="store_true")
     c = sub.add_parser("shares")
     c.add_argument("head")
     c.add_argument("candidate")
     c.add_argument("--tree", required=True)
+    c.add_argument("--worktree", action="store_true")
     c = sub.add_parser("tight")
     c.add_argument("head")
     c.add_argument("candidate")
     c.add_argument("--tree", required=True)
+    c.add_argument("--worktree", action="store_true")
     c.add_argument("--terms", action="store_true")
     c = sub.add_parser("src-check")
     c.add_argument("tree")

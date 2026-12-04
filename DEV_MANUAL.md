@@ -6575,7 +6575,9 @@ as it is on a compile error that is no `static_assert`. It ends `S126-FEASIBLE-D
 pass` or `S126-FEASIBLE-STOPPED <bound> <value> over <limit>; ...`, writes nothing
 but `FEASIBLE_OUT` when given (never over a file), and `FEASIBLE_CXX` names the
 compiler. `bounds` holds the constants written inside the source's functions to
-their text and refuses when the source's arithmetic has moved.
+their text and refuses when the source's arithmetic has moved. The forms every
+reader repeats are S368's, "What the four packed-sum proofs read, since S368"
+below.
 
 **The guard reading** lives with the fit or trial it reads, `FIT_OUT/guard`
 (`FIT_OUT=<a trial's directory> adocs/data/S126_refit.sh guard` for a trial;
@@ -7407,6 +7409,49 @@ on the packed copies -- change the keyword. The same build checks headroom:
 a fit whose weights could overflow a packed score's 16-bit half fails a
 `static_assert` in `src/eval_tables.hpp` or `src/evaluation.cpp` rather than
 wrapping at run time.
+
+**What the four packed-sum proofs read, since S368.** Each bounds every partial
+sum of its packed pair, a half at a time, over the boards `load_FEN` accepts --
+one king and at most fifteen other men a colour, no pawn on rank 1 or 8 -- and
+every state `make_move` and `unmake_move` pass the accumulator through. Each
+assert's comment states its argument and the order it relies on.
+
+| constant | its bound, per half |
+|---|---|
+| `psqt_bound` (`src/eval_tables.hpp`, `psqt_reach()`) | the kings' table's highest entry or 0 less its lowest or 0, plus the fifteen largest per-square highest entries of the five other tables, each read as 0 where negative, plus the fifteen largest per-square lowest entries negated, likewise: one man a square, each colour's men on distinct squares in every state, the pawn's cells on ranks 1 and 8 read because a promotion puts the pawn there first |
+| `stage_one_bound` | `psqt_reach()`, placement and S102's outposts and space at reach x \|weight\| (`pieces_half()`), the passed buckets, S123's free, safe and candidate arrays and S125's seven at 15 x (highest cell or 0 - lowest or 0) (`pawn_cells_reach()`), S123's two king distances at 7 x that, each structure flat at 15 x \|weight\| |
+| `stage_one_with_mopup` | the larger of `stage_one_bound` and `pieces_half()` plus mop-up's term -- mop-up adds only on a board with no pawn, where every pawn term adds nothing -- mop-up's term the larger of its reaches (6, 12, 7) times its positive weights and times its negative weights negated |
+| `mobility_bound` | 15 x the half's four mobility tables' spread (highest cell or 0 - lowest or 0) plus that half's `threat_family_half()` |
+
+Before S368 the tables took 15 x their spread (32 x the largest entry for
+`psqt_fits_packed`), every pawn array 2 x 15 x its largest magnitude, mop-up its
+every \|weight\| added to stage one, and mobility 32 x the largest cell of either
+half: at S368's parent 21152, 27929, 30293 and 7521, where the forms above read
+8781, 18913, 18913 and 6353. A ninth pawn a side is accepted, so every pawn term
+reads fifteen pawns; refusing it would be a UCI-surface change, not made.
+
+`adocs/data/S126_refit.py bounds HEADER --tree TREE [--worktree] --terms`
+repeats each form term by term and `S126_refit.sh feasible` prints it beside the
+compiler. `adocs/data/S368_bounds.py` reads the same four another way, a dynamic
+programme over the men and the squares, and asks the compiler for its own:
+
+```bash
+python3 adocs/data/S368_bounds.py enumerate HEAD <header>... --tree . --worktree
+python3 adocs/data/S368_bounds.py compiler HEAD <header>... --tree .   # -fsyntax-only, ~1 s a header
+python3 adocs/data/S368_bounds.py compiler HEAD --tree . --ref <sha>   # the form <sha> proves
+python3 adocs/data/S368_bounds.py accept3 --tree . --ref <sha> --plants adocs/data/S368_plants
+```
+
+`enumerate` and `compiler` take `--mopup-from-tree` for a header from a tuner
+older than `b5948dd`, which carries mop-up at 0 (DEC-387). `--self-test` is
+`test_s368_bounds` in the fast label, and `tests/test_evaluation.cpp` holds
+`psqt_reach()` to the same programme over the squares in C++.
+`stage_one_with_mopup`'s pawn-free branch rests on a run-time condition no
+`static_assert` sees -- `mopup_counts()` fires only when one side is a lone king
+and the other has no pawn -- so its guard is a test: `tests/test_eval_trace.cpp`,
+"mop-up adds nothing to a board that holds a pawn", which reads `TERM_MOPUP` off
+the trace on every pawn of either colour added to eight boards of mop-up's
+domain. A change that lets mop-up fire with a pawn on the board is red there.
 
 The emitted header names both files too. Everything below the two tables is the
 300 parameters that do not live in `eval_tables.hpp` (58 at S135, 182 since
