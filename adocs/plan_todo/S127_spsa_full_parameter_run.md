@@ -104,3 +104,12 @@ dual-control sessions did (review F07). This step is unchanged in content --
 the full set, after the search block -- and becomes the last run of that
 cadence rather than the only one.
 
+
+## Carried out of phase one, 2026-12-04, DEC-392 (1) and DEC-394
+
+Not played in phase one. The owner took S126 alone as the release's strength work, and this lane goes behind the
+first shipped net, where DEC-372 (3) already placed it once the network opened and DEC-392 (1) keeps it: a lane
+fitted now is fitted to the evaluation the network replaces. Which phase it then belongs to, two or three, is not
+ruled, and no work hangs on it now. `tools/spsa_driver.py`'s two fixes, S364 and S378, still close in phase one
+(DEC-171), so the driver is sound when the lane returns; DEC-139's `NodesTime` clock, DEC-200's `TmHardPercent`, the
+methods study's proposal 7 and DEC-368's trigger ride with this step.

@@ -15,3 +15,9 @@ done:
 `2026-12-01_tools_methods-F12`, low. The profile-guided binaries are the only ones meant to leave this machine,
 the script checks one CPU flag and nothing about what it built, and it has not been run since before `bench`
 existed. It owns a run of three compile passes on every core, so it waits for a night the machine is free.
+
+## Placed 2026-12-04, DEC-394: one of the release's own steps
+
+Moved out of the fillers into `plan.md`'s part III: its one night's run (accept (2)) is taken on the tree S388
+freezes, after the version stamp (S387), so the binaries it proves carry `id name Chesso 1.0.0 ...` and are the ones
+S392 archives. Its accepts and `excludes:` stand; the tag is S392's.

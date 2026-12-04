@@ -19175,3 +19175,172 @@ Rejected:     Keeping the dropped fixture pair by hand to keep the 1e-6 green (D
               the case asserts).
 Consequences: No commit touches `src/` between this one and S126's close. S384 is an open step in front of an H1's
               landing. The owner is asked one question, and only on H1.
+
+## DEC-394  2026-12-04  The plan is restructured for the close of phase one: every open item finished now, carried out of phase one by name, or dropped, and the release's own steps filed
+Tags:         phases, close-out, plan, triage, release, version, carried, dropped, fillers, harness, a-a, build,
+              s126, s127, s129, s345, s365, s366, s374, s379, s380, s384, s385, s386, s387, s388, s389, s390, s391,
+              s392, s393, s394, s395, dec-014, dec-138, dec-143, dec-171, dec-372, dec-381, dec-384, dec-385,
+              dec-387, dec-389, dec-390, dec-392
+Amends:       DEC-385 (6) and DEC-389's consequences, on when S371's A/A is taken (clause (2)); DEC-387 (1), on the
+              corpus regeneration it left to be decided (clause (4))
+Context:      DEC-384 (1) ends phase one when the rating is certain, the open points are closed or moved to phase
+              three by name with the code cleaned up, and the engine is versioned. DEC-389 met the first. The
+              triage of 2026-12-02 (`.tuning/coord/closeout/triage.md`, 77 items) classed every open item and ended
+              in six questions; the owner took every recommended answer on 2026-12-04 (DEC-392). Since the triage
+              S152, S368, S370, S375 and S376 closed, S379 and S380 started, and S374, S377, S378 and S381 to S384
+              were filed. `plan.md`'s header, "Where chesso stands" and "What this costs" predated the rulings. A
+              first draft of this restructure went through an independent fast check; the coordinator's rulings
+              on it are applied below.
+Decision:     By the coordinator on the owner's rulings of 2026-12-04 (DEC-392), shown to the owner.
+              (1) **The Open list is in five parts**, numbered through: I in progress (S126 with what it owes
+              before an H1 lands, S384, S374, S379, S380); II the fillers and defects finished in phase one; III
+              the release's own steps in the order they run; IV carried out of phase one by name; V phase two,
+              listed and not planned further. Every pending step file has one entry. There is no reserve.
+              **S374 and DEC-258 (3)'s drift point are played on an H1 of S126 only**, at its close: on H0 or no
+              verdict they would measure S369 alone, already read at +0.78 +/- 3.30, so both are carried by name to
+              the next block boundary (S374's own clause; the triage's "on an H1 only").
+              (2) **Every DEC-171 filler closes in phase one** (part II, 26 entries): DEC-171 does not carry a
+              filler past the block boundary it sits in, and the close of phase one is the phase's last. Ordered
+              by reach: what the engine reads and its proofs (S351, S354, S393, S353, S383, S382), the SAN parser
+              the chess tools read positions through (S348); the harness batch (S371, S377, S361, S356, S363,
+              S355, S372); the gate (S381, S350, S359), the SPSA driver (S364, S378), the tuner and its fixture
+              (S365, S394), the corpus tools (S395, S357), the stopping-rule study (S373); the documents and the
+              archive (S345, now by DEC-392 (2); S358, with the refused binaries kept by DEC-392 (6)). **No `src/`
+              change lands between S126's REF commit and its close**, so that an H1 lands its paste byte for byte
+              (DEC-371 (10)). **The harness batch** lands after S380's games, S126's SPRT and S374's points where
+              they are taken; nothing is played between its first change and its **one** 1000-game A/A, read
+              before the next verdict or rated run (DEC-143 binds when the A/A is read, not how many are taken);
+              if the A/A fails, the batch is bisected by change. *Amends DEC-385 (6) and DEC-389's consequences*,
+              which had S371 followed by its own A/A: the A/A is S371's, taken after the batch's last change.
+              S371, S377, S361, S355 and S372 also edit `rating.sh`, through which S389 plays: each shows the
+              `fastchess` argument list byte-identical in both modes as S370 did, or a rated smoke through
+              `rating.sh` in S264's form is read before S389 (S389 (3), which also holds S387's).
+              (3) **The release's own steps**, filed as S385 to S392, with S366 moved in from the fillers so that
+              its one night proves the binaries of the frozen tree: S385 the provenance audit; S386 the code
+              clean-up (DEC-392 (3); INV-6); S387 the version stamp, 1.0.0, the last `src/` change (DEC-392 (4),
+              SURFACE); S388 the TESTS gate, `gate_extra.sh`, the Debug self-play and a full mutation pass on the
+              frozen tree, restarted from its freeze if a survivor's fix needs `src/`; S366; S389 the release
+              gauntlet, **conditional on an H1 of S126** (DEC-392 (1)), on the anchors the owner rules on S380's
+              recommendation (DEC-390 (4)), with each anchor's harness warnings and their counts from the recorded
+              runs put to him beside it, Nawito 22.07's `Illegal PV move` blocks among them (S380's method, fixed
+              at `f243861`, does not read them); S390 the notes at the top of `MANUAL.md`; S391 the phase's record;
+              S392 the cut (the local annotated tag `v1.0.0`, the archive, the transition's decision, DEC-014).
+              **Which build is rated:** DEC-389 was read on `rating.sh`'s plain Release build, and S389 plays the
+              same build for the same comparison; what ships is `build_release.sh`'s profile-guided binaries, so
+              S390 says which build each rating was read on and quotes S366's measured speed ratio, and claims no
+              rating for a binary that was not rated. On H0 the release states DEC-389's reading for an engine
+              node-identical to `0178dd8`, shown by bench and `tools/search_bench.py`.
+              (4) **Carried out of phase one, by name**, each with why it does not make sense to close now and
+              where it goes. *S127*: behind the first shipped net (DEC-372 (3), DEC-392 (1)), whose phase, two or
+              three, is not ruled and holds no work now; a lane fitted now is fitted to the evaluation the network
+              replaces; DEC-139's `NodesTime`, DEC-200's `TmHardPercent`, the methods study's proposal 7 and
+              DEC-368's trigger ride with it. The rest go to phase three. *S129*: the costliest item left with the
+              least-known gain, independent of the evaluation (DEC-392 (2)); a hand-written bishop-and-knight term
+              (the triage's Q3 (d)) rides with it, not ruled. *S032*: about 1 %, under DEC-266's 2 % floor, in a
+              profile the network moves. *S030*: 1 to 3 % across six areas, timed by its own file for when the
+              code stops moving, and the network moves `make_move`'s hook. For both, S345's ranked list goes into
+              their files and **no speed change lands in phase one**: a speed change alters timed play and is
+              decided by SPRT (MEASUREMENT), and on an H0 of S126 it alone would force the release gauntlet.
+              *S102*: dormant, its terms kept at zero weight and documented (DEC-392 (3)); forecast about zero
+              (F06) and superseded under a network (DEC-138). *S266*: the same; waits on S102's screen (DEC-374
+              (2)). *S133*: the cheap end of a network's king buckets. *S025* and *S265*: their premise, capture
+              history, is not in the tree (S023 v1 H0; DEC-022, DEC-273). *S311*, *S312*, *S313*: parked by the
+              owner (DEC-342), carried by DEC-392 (3). With no step file: threat-indexed, pawn-structure and
+              low-ply quiet histories, double and negative singular extensions, DEC-222 (1)'s two consumers of the
+              correction (read against the hand-crafted scale); fifty-move damping (DEC-258), fortress detection
+              and a castling-ability term (S217, DEC-192), an evaluation cache kept across moves (DEC-257);
+              parallel search and the experiments (DEC-392 (5)); DEC-138's interface items, pondering, MultiPV,
+              Chess960 and contempt; **`go mate N`, a missing feature and not a defect**: the engine accepts it,
+              logs it and searches as the rest of the line asks or for its 1000 ms fallback, answering `bestmove`,
+              as `MANUAL.md` documents and UCI allows -- no earlier decision defers it (DEC-138 does not name it),
+              and this entry does, by DEC-138's reason; the methods study's proposal 5, its screen half; S126's and
+              S368's leads (each binds only a later fit's room); `MANUAL.md`'s shorter-than-true mate by another
+              route (a search question the network and its lane change); **the reported score's reliability in
+              S028's form**, re-measured on the network engine whose score it then describes, the notes printing
+              S028's figures with their date; what S379 sends to phase three by its record (frame A: S and L); and,
+              on H0 or no verdict only, DEC-258 (3)'s drift point and S374, to the next block boundary.
+              **DEC-381 (4)'s corpus regenerated by the converting engine is carried to phase three**: S126 runs on
+              the filter, and the next fit of the hand-crafted evaluation is phase three's. *Amends DEC-387 (1)*,
+              which left the regeneration "decided when the disk and the release's scope are known": both are now
+              known, and it is not done in phase one.
+              (5) **Dropped, each for the reason given.** S013's late move reduction SPRT that never concluded:
+              superseded by the reduction verdicts since (S098 v2, S236, S261's lane). S015's quiescence SEE
+              re-measure: folded into S022 (v1 H0, v2 no verdict). The enrichment pass: it ends with phase one. The
+              methods study's proposal 1: DEC-379 found its premise contradicted. Its proposal 4: done, by S152
+              (DEC-382 (2)) and S375. S369's trade, `test_mate_pv` announcing KRvK's mate later: accepted with
+              mop-up (DEC-381 (2)). Mate distance pruning and quiescence checks: refused by DEC-087, and they stay
+              so unless a phase-three decision reopens them.
+              (6) **Closed inside phase one by a named step**, from the triage's admitted gaps and the fast check:
+              `Hash`'s refused allocation, unreported over UCI, a defect on the UCI surface (DEC-171 (b)) and not a
+              DEC-138 item (S393); `MANUAL.md`'s false entry on futility pruning, razoring and singular
+              extensions, the "S220 measures the trend" sentences, `specs.md`'s stale Open items, the four TODOs
+              and the dormant terms' documentation (S386); S202's owed short-mate-line count, read from the
+              `Incomplete mating PV` warnings `-check-mate-pvs` prints in S126's SPRT log, the release engine's
+              side named (S390); the tuner fixture's thin margins and `tests/test_tuner_box.sh`'s `tail -n 37`,
+              re-derived by script and never relaxed (S394); what S365's `excludes:` leaves "read and reported",
+              the numeric parsing of `datagen`, `feature_audit` and `margin_census` (S395); the anchors' harness
+              warnings, Nawito 22.07's among them (S389 (1)); DEC-383 (3)'s void label (S389 (1)); the third-party
+              material (S385); the full mutation pass (S388); the corpora's exposure as gitignored evidence (S392
+              lists them, DEC-372 (4) keeps them in place). Closed by DEC-392 (6): the refused candidates'
+              binaries stay; `chesso-s102p1` and `chesso-s102p1b` keep their trees, their builds removed.
+              (7) **The triage's `?` items, resolved:** S127 by DEC-392 (1); S129 by DEC-392 (2); S311, S312 and
+              S313 by DEC-392 (3); its Q2 (what follows a reading that is not certain) moot by DEC-389, as
+              DEC-392's context records; its Q5 and Q6 by DEC-392 (4) and (5). `--no-tests=error` and the weekly
+              Debug list were not among the six and stay the owner's, (9) below.
+              (8) **Step files amended, nothing in `plan_done/` touched:** S127 (behind the first shipped net, no
+              phase assigned), S129 (carried, and why), S345 (what its answers now decide, and why no speed change
+              lands), S365 (its report goes to S395) and S366 (moved into part III) carry a dated section; no
+              header changes. The other carried files already say what their entries say and are unchanged.
+              (9) **Still the owner's, decided by neither the coordinator nor this entry**, each in DEC-265's form.
+              *(a) AGENTS.md's DATA rule names two blocks the trimmer drops.* Why: since DEC-386 (1) it drops a
+              third, `Illegal PV move`, and DEC-386 (1) left the rule's wording to the owner. Implies: (i) the
+              wording drafted on 2026-12-02 (`.tuning/coord/S152/record/agents_md_wording.txt`) -- the rule
+              states what the code does, one sentence, no risk to any run; (ii) as is -- the rule understates
+              the trimmer and `DEV_MANUAL.md` alone says it. Recommended: (i).
+              *(b) `--no-tests=error` in AGENTS.md's TESTS command.* Why: `tools/gate.sh` passes it to both
+              `ctest` calls since S362, the typed command does not, so a label matching no test reads green when
+              typed; `test_plan_gate` holds AGENTS.md's copy and `DEV_MANUAL.md`'s byte-equal, so both change in
+              one commit. Implies: (i) add it -- the typed gate fails on zero tests as the scripted one does, two
+              lines; (ii) leave it -- the two gates stay different on that one case. Recommended: (i).
+              *(c) The weekly Debug list, DEC-167 (2).* Why: `gate_extra.sh`'s stage 3 is the only place `src/`'s
+              asserts run and it runs six binaries; S362 found eight more fast binaries and two script tests that
+              make moves. Implies (S362's readings, upper sizes under load): A keep the six, nothing added, a
+              later move-making test runs asserts-off; B add all ten, about +385 s a week, `test_leaf_walk`'s 297 s
+              half the Debug limit; C add the seven cheap binaries and the two script tests by a ctest label,
+              about +88 s a week, `test_leaf_walk` left out on cost; D select by exclusion, unpriced. Recommended:
+              C with the label, S362's recommendation.
+              *(d) Asked later, at their own time, each with its form where it is written:* the trainer and its
+              dependency, phase two's first question (DEC-384 (5)), not prepared here (DEC-378) and asked when
+              S392 has recorded the transition; on an H1 of S126 only, DEC-371 (9)'s ruling on the 1e-6
+              recurrence (S126's step file, recommended (a)); S389's anchors, on S380's recommendation and the
+              anchors' warnings (DEC-390 (4)); moving the drift pin, only if S374's first near point passes its
+              check (S374's file); a stopping rule, only if S373 finds one that wins; the bishop-and-knight term,
+              with S129 in phase three; a third party's terms S385 finds doubtful, by S385; and the transition
+              decision itself, at S392, recorded with his word (DEC-014). S127's phase is not ruled and is not
+              asked now, since no work hangs on it.
+Why:          The owner's test for the close, "complete anything that is worth to complete right now ... move all
+              other points that does not make sense to close now to phase 3", applied item by item with the
+              reason written beside each, so that what leaves phase one leaves as a list and not a drift.
+Rejected:     Carrying the fillers to phase three (DEC-171 forbids it at a block boundary, and every one is agent
+              work in a compile window). Landing `src/` fillers during S126's SPRT (an H1 must land the paste byte
+              for byte). A release gauntlet on H0 (DEC-392 (1); the engine would be the one DEC-389 read). The
+              drift points at S126's close on H0 (they would measure S369 alone). Landing a speed change from S345
+              in phase one (it is decided by SPRT and would force the release gauntlet on H0). One A/A per
+              harness change (DEC-143 binds when the A/A is read; nothing is played between). The harness batch
+              after the release gauntlet (S371's orphaned engines and S355's list fetched after the games would
+              stay live through thirty hours of rated games). Rating the shipped profile-guided binary in S389
+              (its reading would not compare with DEC-389's, read on the plain build; S390 quotes the speed ratio
+              instead). Treating `Hash`'s unreported refusal as a DEC-138 interface item (DEC-138 does not name
+              it, and a GUI drives it). S385's report under `adocs/audit/` (audits run on demand only, AUDIT; its
+              findings stay in its step file). Keeping a reserve section (each reserve item already needed a
+              decision to return; the owner asked for points carried by name). Assigning S127 a phase (not ruled,
+              and nothing hangs on it).
+Consequences: `plan.md` rewritten: its header, "Where chesso stands" and "What this costs" re-derived to 2026-12-04
+              from the ledger at 68 rows, the last S369 (`b5948dd`). S385 to S395 in `plan_todo/`; the next free
+              step id is S396. The path to the version costs 64.9 / 81.5 / 102.0 machine-hours on an H1 of S126,
+              36.6 / 52.7 / 77.2 on H0 or no verdict, and 77.5 / 94.1 / 114.6 on H0 followed by an H1 at 32+0.32;
+              the release gauntlet is 30.4 / 30.8 / 35.0 hours on sixteen anchors at the measured rates, as
+              DEC-392 (1)'s text now says beside its "about 29 hours". Fifty-four Open entries: 5, 26, 9, 12 and 2
+              by part; carried by name, 12 step files, 32 named items without one (in the eleven bullets of part
+              IV) and 5 riding with S127 and S129; dropped, 7 entries. `specs.md`'s Open items are S386's to bring
+              to this entry.

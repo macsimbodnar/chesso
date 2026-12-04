@@ -5,105 +5,85 @@ copy-pasted, every change proved by SPRT — in C++20, bitboard based, built on
 the `achesso` branch to find out what AI-driven development can produce
 (DEC-013, DEC-104). See `specs.md` for what it must do and what it is today.
 
-**This whole list is phase one: the engine without a network (the owner, DEC-384).** It reaches the level the
-published literature already describes, by reading documented technique and implementing it here -- never by
-copying it (DEC-016, DEC-014). Phase one ends when three things hold together: the Elo is certain (DEC-385: the
-whole 95 % interval at or above 3000 at 10+0.2 and at 30+0.6), the open points are closed, or moved to phase three
-by name, with the code cleaned up, and the engine is versioned. **Phase two adds the network.** S029 stays parked
-until phase one is closed (DEC-378 with DEC-384 (2)): the claim read as met on 2026-12-02 and that did not un-park
-it. When it opens, the agent builds the trainer and the data and the owner runs the training (DEC-015 as amended by
-DEC-041). **Phase three re-evaluates what phase one carried over**, on the network engine. Where DEC-014's
-experiment phase sits among the three is the owner's and is asked.
+**This list closes phase one: the engine without a network (the owner, DEC-384).** Phase one ends when three things
+hold together (DEC-384 (1)). The rating is certain: **met on 2026-12-04** (DEC-389), the whole 95 % interval at or
+above 3000 at 10+0.2 and at 30+0.6 over sixteen anchors -- in the reading's words, "the anchors were extended because
+the first interval missed 3000, so this interval covers less than its nominal 95 %; no correction is applied
+(DEC-385 (2))". The open points are closed, or carried out of phase one by name -- to phase three, or, for S127 and
+what rides with it, behind the first shipped net -- with the code cleaned up: parts I to IV of the Open list, applied
+from the owner's rulings of 2026-12-04 (DEC-392) by DEC-394. And the engine is versioned: 1.0.0, part III. **Phase
+two adds the network**, and nothing of it starts before phase one is closed (DEC-378 with DEC-384 (2)): S029 and
+S360 sit in part V and are not planned further; when it opens the agent builds the trainer and the data and the
+owner runs the training (DEC-015 as amended by DEC-041), and its first question, the trainer and its dependency, is
+the owner's. **Phase three re-evaluates what phase one carried to it**, by name in part IV, on the network engine,
+and then holds the experiments DEC-014 called its second phase and the parallel search DEC-175 deferred (DEC-392
+(5)). A transition between phases is a decision recorded when it happens (DEC-014); S392 records this one.
 
-## The goal, and how it is read
+## The goal, and how it was read
 
-**At least 3000 on the CCRL Blitz scale, 1CPU entry, without a network**
-(DEC-071, DEC-089, DEC-179). The owner fixed how the claim is read on
-2026-10-08, before any result exists (DEC-258): the mark is met when S152's
-gauntlet reads an **anchor-mean point estimate of 3000 or more at `rating.sh`'s
-standing control, 10+0.2**. The interval -- no narrower than about +/-60 --
-the anchor spread and the second control are reported beside it and qualify
-the claim; they do not move the bar. A shortfall at any point leads to more
-hand-crafted work, never to the network early (DEC-179).
+**At least 3000 on the CCRL Blitz scale, 1CPU entry, without a network** (DEC-071, DEC-089, DEC-179). The owner fixed
+the claim's rule on 2026-10-08, before any result existed (DEC-258 (1)): an anchor-mean point estimate of 3000 or
+more at `rating.sh`'s standing control, 10+0.2. S152's claim met it on 2026-12-02. After that reading the owner set
+the bar phase one closes on (DEC-385): the whole interval at or above 3000 at both controls. S375 extended the
+anchors once and read it certain (DEC-389). The bar was set after the claim's number had been seen, so it could only
+delay the transition, never bring it forward, and every statement of the verdict carries its coverage sentence
+(DEC-390 (5)).
 
-## Where chesso stands, 2026-12-01
+## Where chesso stands, 2026-12-04
 
-**2026-12-03, ahead of this section's next re-derivation: the claim is read.** R 3034.87 over nine anchors at 10+0.2
-on `0178dd8` (bench 4586026): met by DEC-258 (1), the pre-registered point estimate; not certain by DEC-385 on those nine (R - h
-2997.55 at 10+0.2; 3017.41 at 30+0.6, where R read 3043.94). **2026-12-04: certain on sixteen anchors** (S375,
-DEC-389: R - h 3023.17 at 10+0.2 and 3029.91 at 30+0.6, an interval that covers less than its nominal 95 %,
-DEC-385 (2)). The record is
-`adocs/plan_done/S152_rating_checkpoint_after_search_block.md`. The text below is the 2026-12-01 derivation and
-is re-derived when this file is restructured for the close of phase one (DEC-384).
+**Re-derived on 2026-12-04 for the close, from the ledger at 68 rows, the last S369 (`b5948dd`), and from DEC-389's
+reading.** The 2026-12-01 derivation it replaces, with S267's per-anchor lines and its arithmetic against S240, is in
+`git show 19bc864:adocs/plan.md`.
 
-**Re-derived on 2026-12-01 by S346 from S267's reading and from the ledger at 67 rows, the last S124's F1
-(`012e2f1`).** The 2026-10-08 text this replaces is in `git`.
+- **The rating, certain (DEC-389).** Over sixteen anchors, S152's nine and the seven S375 admitted, on `0178dd8`
+  (bench 4586026): at 10+0.2 **R 3045.69, h 22.52, R - h 3023.17**; at 30+0.6 **R 3044.32, h 14.41, R - h
+  3029.91**; h is DEC-369 (1)'s t half-width of the anchor mean. In the reading's words: "the anchors were extended
+  because the first interval missed 3000, so this interval covers less than its nominal 95 %; no correction is
+  applied (DEC-385 (2))" (`adocs/data/S375_ext_10_reading.txt`, `adocs/data/S375_ext_30_reading.txt`).
+- **The claim, S152: met by DEC-258 (1), not certain by DEC-385.** R 3034.87 over nine anchors at 10+0.2, h 37.32,
+  interval 2997.55 to 3072.19; at 30+0.6 R 3043.94, h 26.53, interval 3017.41 to 3070.48
+  (`adocs/plan_done/S152_rating_checkpoint_after_search_block.md`).
+- **HEAD plays as that engine.** `19bc864`'s bench is 4586026, `0178dd8`'s: S368 changed proofs and comments only,
+  `No functional change`. S126's candidate, staged in its worktree, reads 4299093 and is played by its one SPRT; on
+  an H1 the release is another engine and is rated alone (S389, DEC-382 (7)).
+- **Why the anchors disagree** (Cochran's Q 71.80 on 8 df at 10+0.2, 42.89 at 30+0.6, over the claim's nine) is
+  S380's question, and **where the games are lost** is S379's. Neither re-reads a recorded reading.
+- **The drift series** against `1680439`, the build S240 rated, at 8+0.08, 2000 games a point: +147.40 +/- 12.91
+  (2026-10-14), +293.62 +/- 17.15 (2026-11-01), **+334.88 +/- 18.89** (2026-12-01, `81db9a3`;
+  `adocs/data/S267_drift.tsv`); the same pair at 32+0.32 read nElo 498.45 +/- 15.23, 1.055 +/- 0.047 of the 8+0.08
+  nElo (`adocs/data/S267_ltc.log`). Estimates, never verdicts and never a rating (DEC-108). On an H1 of S126 its
+  close takes the series' next point and S374's near point beside it; on H0 or no verdict both wait for the next
+  boundary, since they would measure S369 alone, already read at +0.78 +/- 3.30.
+- **The last list reading before the search and evaluation blocks**: about 2766 on 2026-09-27, S240's five-anchor
+  mean for `1680439` (`adocs/data/rating_2026-09-27_S240_ccrl_blitz.md`). Another anchor set, so the difference to
+  the readings above is not a gain read on one scale.
 
-**S267 read the engine on 2026-12-01, and it is a reading, not the claim.** Three runs on `81db9a3` (bench 4707943),
-recorded in `adocs/plan_done/S267_evaluation_block_checkpoint.md`, "The reading, 2026-12-01". The claim stays S152's,
-at the standing control with the second control beside it (DEC-258 (1), DEC-366, DEC-369 (6)); nothing here says
-the mark is met or claimed.
-
-- **The drift point**, against `1680439`, the build S240 rated, at the harness's 8+0.08, Hash 16, 2000 games:
-  **Elo +334.88 +/- 18.89**, nElo 472.45 +/- 15.23, where the gate needed 232 (`adocs/data/S267_drift.log`; the
-  third row of `adocs/data/S267_drift.tsv`, +41.26 over 2026-11-01's +293.62, with S101 and S122 landed between).
-- **The 32+0.32 run on the same pair**, Hash 64, 2000 games, an estimate and never a verdict: Elo +342.04 +/- 18.69,
-  **nElo 498.45 +/- 15.23, 1.055 +/- 0.047 of the 8+0.08 nElo** (`adocs/data/S267_ltc.log`; the ratio is S267's
-  record's, by the delta method).
-- **The gauntlet at 10+0.2**, Hash 128, on S264's anchors, read over **six** of them: **R 3043.08, h 29.78**
-  (t(0.975, 5) s / sqrt(6), DEC-369 (1) as DEC-370 (2) applies it), spread 71.1
-  (`adocs/data/S267_gauntlet_reading.txt`, which `adocs/specs.md`'s "Measured strength, 2026-12-01" quotes).
-  `rating.sh` voided the run on Stash v21.0's time forfeits, 10 of its 668 games (1.50 %; every other engine 0), and
-  DEC-370 (2), fixed before that run's first game, removed Stash v21.0's 668 games and solved the other six by hand.
-  The night's first gauntlet was void on the same anchor, 9 of 668, and is read nowhere. **No seven-anchor mean
-  exists.** Per anchor -- list rating, chesso's score, solve: Blunder 7.1.0 2388, 97.9 %, 3062.5; Leorik 2.1 2567,
-  92.8 %, 3016.1; Blunder 8.5.5 2662, 90.2 %, 3051.6; Leorik 2.4 2829, 79.9 %, 3071.0; Weiss 1.1 2987, 59.9 %, 3057.4;
-  Stash v30.0 3153, 29.5 %, 2999.9. **DEC-366 (2)'s two qualifiers, beside R and moving nothing**: the fitted line of
-  solve against list rating reads **3034.4 +/- 45.4 at 3000**, and the mean over the three anchors within 200 of the
-  mark, Leorik 2.4, Weiss 1.1 and Stash v30.0, reads **3042.77** (the same file).
-
-**Against S240, the engine's last list reading before it**: about 2766 on 2026-09-27, the five-anchor mean for
-`1680439` (2765.7, spread 94.1; `adocs/data/rating_2026-09-27_S240_ccrl_blitz.md`). **The two are different anchor
-sets** -- S240's five held Stash v21.0 and neither Weiss 1.1 nor Stash v30.0 -- so 3043.08 less 2765.7 is not a gain
-read on one scale. On the four anchors both runs solved, Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5 and Leorik 2.4,
-the solves' mean moved from 2763.9 to 3050.3, **+286.4**: arithmetic on the two files' per-anchor lines, not a
-rating, with each run's `ordo` fit taken over a different pool and the lists read two months apart (they differ by
-at most 1 on these four).
-
-**The ledger since `1680439`: 35 verdicts**, the rows from S238 on and S055's in `adocs/data/ledger_seed.tsv`
-(`python3 tools/ledger.py`). Each figure is a verdict's point estimate in Elo, which early stopping biases upward
-(DEC-063); the drift point, a fixed match, carries no stopping bias (S267's "The threshold").
+**The ledger since `1680439`: 36 verdicts**, the rows from S238 on, S055's in `adocs/data/ledger_seed.tsv`, and
+S369's (`python3 tools/ledger.py`). Each figure is a verdict's point estimate in Elo, which early stopping biases
+upward (DEC-063); a drift point, a fixed match, carries no stopping bias.
 
 - **Thirteen H1s landed a gain at the harness, +369.76 summed.** The search: S113 ProbCut +7.70, S131 quiet queen
   promotions in quiescence +17.84, S115 the fail-low pull +4.24, S116 razoring at depth one +8.36, S119 the cluster
   table +5.24, S261 the search block's fitted vector +59.78. The evaluation: S083's refit +116.07, and six families,
   +150.53 between them -- S135 piece placement +5.88, S121 mobility +19.26, S123 passed pawns +49.19, S125 pawn
   structure +22.89, S101 threats +33.87, S122 king safety +19.44.
-- **Five more H1s, on other terms.** S099's pawn correction read H0 at 8+0.08 (-3.47) and relanded on S283's H1 at
-  32+0.32, +8.51 at `{0, 10}`; S292 +0.35, S293 +2.85 and S296 +0.96 are non-regression guards at `{-5, 0}`, whose H1
-  says no loss of 5 nElo and claims no gain; S272's +75.91 measured S271's table for a client that sends the board
-  as a bare FEN, not the harness.
-- **Fourteen read H0, each candidate reverted or never landed:** S238, S055, S022 v1 (the exchange gate stays),
+- **Six more H1s, on other terms.** S099's pawn correction read H0 at 8+0.08 (-3.47) and relanded on S283's H1 at
+  32+0.32, +8.51 at `{0, 10}`; S292 +0.35, S293 +2.85, S296 +0.96 and S369 +0.78 are non-regression guards at
+  `{-5, 0}`, whose H1 says no loss of 5 nElo and claims no gain -- S369 shipped mop-up for the won endings it
+  converts where nobody adjudicates (DEC-381 (2)); S272's +75.91 measured S271's table for a client that sends the
+  board as a bare FEN, not the harness.
+- **Fourteen read H0**, each candidate reverted or never landed: S238, S055, S022 v1 (the exchange gate stays),
   S114 v1, S099 at 8+0.08, S023 v1, S039 (the lazy shortcut and the clamp stay), S110, S111, S289, S136, and S124's
-  three -- the endgame family, mop-up alone, F1's cells alone. **Three ran to the cap with no verdict and are read
-  as zero:** S112, S022 v2 and S114 v2.
+  three -- the endgame family, mop-up alone, F1's cells alone. **Three ran to the cap with no verdict** and are read
+  as zero: S112, S022 v2 and S114 v2.
 - Behaviour-neutral steps landed beside them with a timing and no match (S020, S117, S268, S269, S273, S118); the
   drift point holds them with everything else, and no ledger row does.
 
-**DEC-366 (3)'s outcome fell as (a)**, by S267's "The outcome, arithmetic only": G 334.88 >= 232, so the order
-continued, and R 3043.08 >= 3000. DEC-372 applied it: S102's screen, S266 and S133 left the order for the reserve,
-each returning only by a decision (DEC-372 (1)); the machine's order became S126's refit, then S152's claim on the
-refit engine at both controls, then S127 while the network is parked (DEC-372 (3)); and three choices are the
-owner's, with nothing done on them until ruled -- the phase transition, when S029 un-parks, and the trainer with
-its dependency (DEC-372 (2)). Whether Stash v21.0 stays an anchor is asked as well, and DEC-370's rule holds for any
-gauntlet until it is ruled (DEC-372 (6)).
-
-**The 2026-10-08 forecast table, "What the gap needs: arithmetic, not a forecast", is retired by DEC-375**, which
-records what this reading made of it; the next number is S152's measurement.
-
-**What is open** is the Open list at the foot of this file: on the machine S152 (DEC-382), S126 (DEC-371) and S127; beside them
-the documents and the fillers; S345, on whose reading S129, S032 and S030 are kept, retired or replaced; the
-reserve and the parked entries under "Reserve and parked". What each costs is "What this costs".
+**What is open** is the Open list at the foot of this file, in five parts: what is in progress (S126's one SPRT, the
+drift points at its close on an H1, S379 and S380); the fillers and defects that close in phase one; the release's
+own steps; what is carried out of phase one by name, with what was dropped and by which decision; and phase two, not
+started.
+What each costs is "What this costs".
 
 ## How this plan was made
 
@@ -128,70 +108,60 @@ the corpus before the fits it feeds; the seed rule (DEC-084 as made
 provenance-based by DEC-105 and DEC-134); every step's tests, mate guards and
 second tier (DEC-141, DEC-142); one verdict per search change.
 
-## The order, in five parts
+**On 2026-12-04 the list was restructured for the close of phase one**, on the owner's rulings of that day (DEC-392),
+from the triage of every open item written on 2026-12-02 (`.tuning/coord/closeout/triage.md`, outside the tracked
+tree), brought up to date with what had closed and been filed since. DEC-394 records it as applied: every item
+finished now, carried out of phase one by name with its reason, or dropped by a decision. The 2026-10-08 order -- the
+performance audit, parts A to D and the gate S267 closed -- is done or carried, and its text is in `git show
+19bc864:adocs/plan.md`, "The order, in five parts".
 
-**First, the 2026-10-08 performance audit (S268 to S272).** Its three
-behaviour-neutral speed-ups go before S119 on the owner's ruling (DEC-263):
-the pre-make gives-check test, the dead rule tests after late move pruning,
-and link-time optimization. Each owes an interleaved timing on the workstation
-and no match, and every verdict after them is played by the faster engine.
-Then the table survives a new base FEN (S271, DEC-264), which leaves harness
-play unchanged and removes a cold table for a client that sends the board,
-and the match that validates it through a bare-FEN relay if it is still
-needed when the workstation is free (S272).
+## The order for the close, in five parts
 
-**A. Finish the search, on the workstation (S119 to S265).** The table's
-cache-line clusters, aged replacement, prefetch and huge pages (S119; its
-verdict also prices a third more entries at the harness's Hash=16, since
-24-byte entries left a quarter of the allocation unused). Then the search
-block's own SPSA lane, owed by DEC-222 (8) and never scheduled (S261), so
-every later verdict, and the corpus, are played by a tuned search. Then pawn
-correction history in a fixed slot (S099) -- its idle-night probe never ran --
-with S110 and S111 (both H0 at 32+0.32, neither kept) and the two consumers
-DEC-222 named only on its H1. Then
-the capture-history family: capture history (S023), losing captures after the
-quiets (S025) and late captures reduced by it (S265), the last two only if
-S023 is kept.
+**I. In progress.** S126's one `{0, 5}` SPRT of the refit is the release's only strength work (DEC-392 (1)); what
+it owes before an H1 lands is listed in its entry and stays S126's, S384 being the one debt with a step file of its
+own. **On an H1 of S126** its close, the block boundary, takes DEC-258 (3)'s drift point against `1680439` and
+S374's against `81db9a3`, the last pair of phase one's series, on the engine the release plays; on H0 or no verdict
+both are carried by name to the next boundary (S374's own clause; the triage's "on an H1 only"), since they would
+measure S369 alone, read already at +0.78 +/- 3.30. S379 and S380,
+the owner's two studies of 2026-12-02, finish beside them: a class S379 sends to phase one becomes a step at the head
+of part II (BUGS, DEC-171), and S380's recommendation decides, through the owner, which anchors S389 plays.
 
-**B. Foundations (S260 to S039, S082, S083).** Mostly the agent lane, written
-while part A's matches play (DEC-260): the Apple clang build (S260), the
-mutant rows (S259), the bit-exact fold of the two degenerate columns (S134),
-the trace-based tuner (S262), the attack-set sharing (S263) and anchors above
-2850 (S264). Then on the machine: retiring the lazy shortcut and the clamp
-together was measured by one non-regression verdict (S039), which read H0 and
-kept both (record `ca578de`), so the corpus and the fits still see the clamped
-evaluation; the leaf-resolved corpus whose recipe is chosen offline on a fixed
-validation set (S082); and its size and node budget, with the one corpus SPRT
-(S083).
+**II. Finished in phase one.** Every filler closes before the version: DEC-171 schedules a filler behind the next
+strength step and does not carry it past the block boundary it sits in, and the close of phase one is the phase's
+last boundary. The order is by reach: first the defects in what the engine reads and in its proofs -- UCI and FEN
+input, `Hash`'s unreported refusal (S393) among them, then the two compile-time proofs S126's pre-registration
+names, then the SAN parser the chess tools read positions through; then the harness and the tools -- the match
+scripts as one batch followed by one 1000-game A/A (DEC-143), the gate scripts, the SPSA driver, the tuner, its
+fixture and the corpus tools, the stopping-rule study; then the documents and the archive. **No `src/` change lands between S126's REF commit and its close**, so that an H1 lands the paste
+byte for byte (DEC-371 (10)); the `src/` fillers are written in worktrees meanwhile (DEC-260) and land after it,
+each `No functional change`. **The harness batch** (S371, S377, S361, S356, S363, S355, S372) lands only while no run it serves is in flight:
+after S380's games, which play on the claim's harness (DEC-389's consequences), after S126's SPRT, and after S374's
+points where they are taken. Nothing is played between the batch's first change and its one A/A, which is read
+before the next verdict or rated run (DEC-143 binds when the A/A is read, not how many are taken); if it fails, the
+batch is bisected by change. The batch's steps that edit `rating.sh` -- S371, S377, S361, S355 and S372 -- each show
+the `fastchess` argument list it builds byte-identical in both modes, as S370 did, or a rated smoke through
+`rating.sh` in S264's form is read before S389 (S389 (3) holds which step owes which).
 
-**C. The evaluation families (S135 to S133).** Each family screened offline
-and measured by one SPRT, bisected on H0 (DEC-259). The zero-weight placement
-group with bad bishop and trapped pieces added (S135) and tempo (S136) first,
-because S134 unblocks them and they are cheap; then the families the Stash
-record prices highest -- mobility with its area and pins (S121, v27 +19.95),
-passed pawns (S123, v32 +22.27), pawn structure (S125, v31 +25.38); the pawn
-cache once the pawn terms are worth caching (S118, DEC-087); threats with
-hanging pieces and pawn-push threats (S101) before king safety, which reads
-the cache and must not double-count attacks (S122); endgame scaling with
-mop-up and specialised endgames (S124); outposts and space (S102);
-complexity (S266); and the king-relative tables last, the largest parameter
-count (S133).
+**III. The release's own steps, in the order they run**: the provenance audit (S385); the code clean-up (S386); the
+version stamp, the last `src/` change (S387); the final second tier and mutation pass on the frozen tree (S388);
+`build_release.sh`'s one night on it (S366, moved here from the fillers); the release gauntlet, played only on an H1
+of S126 (S389); the release notes at the top of `MANUAL.md` (S390); the phase's record (S391); and the cut (S392):
+the local annotated tag `v1.0.0` for the owner to push, the archive, and the decision that records the transition.
 
-**The gate (S267).** A fixed drift match against `1680439`, the build S240
-rated, read against 232 self-play Elo, a threshold derived in S267 before any
-family lands. Below it the order stops and the owner re-plans before S126.
+**IV. Carried out of phase one, by name.** Each entry says where it goes -- phase three, unless it says otherwise:
+S127 and what rides with it go behind the first shipped net, a place whose phase is not ruled -- why it does not make
+sense to close now (the owner's test of 2026-12-02), and what it waits for; then the items with no step file, as
+bullets; then what was dropped and by which decision. Carrying moves nothing in the tree: a carried step file stays
+in `plan_todo/` with its entry here.
 
-**D. Close (S126 to S152).** The full refit on the trace tuner (S126); the
-two speed steps, which owe timings rather than matches (S032, S030); the last
-SPSA lane over the whole search set (S127); tablebase probing from a format
-description, if an independent description exists (S129); and the rating,
-both controls, on the new anchors (S152).
+**V. Phase two**, the network: listed, parked, not planned further (DEC-378, DEC-384 (2)).
 
-**At each block boundary** -- after S261, after the capture-history family,
-and at S267 -- the coordinator takes one drift point against `1680439` in
-S267's series and, where the block moved pruning or reduction parameters, one
-DEC-202 reading at 32+0.32 and Hash=64. Both are estimates, never verdicts,
-and neither is a rating (DEC-108).
+**At each block boundary** -- in phase one only S126's close, and only on its H1 -- the coordinator takes DEC-258
+(3)'s drift point against `1680439` in S267's series and, where the block moved pruning or reduction parameters, one
+DEC-202 reading at 32+0.32 and Hash 64; S374 adds the near point against `81db9a3` at the same HEAD. All are estimates,
+never verdicts, and none is a rating (DEC-108). S126's staged paste moves comments and one option's range top in
+`src/search_params.hpp` and no pruning or reduction parameter's value; the coordinator confirms that at the landing
+before the DEC-202 reading is ruled out.
 
 ## How a change is measured
 
@@ -205,11 +175,13 @@ and neither is a rating (DEC-108).
   partition. DEC-082's block rule for pruning is the precedent.
 - **A behaviour-neutral change**: identical node counts and best moves from
   `tools/search_bench.py` (INV-6) and an interleaved timing (DEC-083); no
-  match.
+  match. The clean-up and the version stamp are proved this way.
 - **A retirement that must not lose**: `{-5, 0}` non-regression (S039).
+- **A release reading** (S389): a gauntlet at both controls, pre-registered, read alone and never pooled (DEC-382
+  (7)), reported beside DEC-389's and not re-gating phase two (DEC-392 (1)).
 - **Every run**: on mains power, detached, with a terminal marker and a
   watcher with four exits; its pre-registration names the open DEC-171
-  findings (S259 until it closes).
+  findings by id.
 
 ## How to read the list with one machine
 
@@ -226,91 +198,67 @@ A run that ends while the owner is away is completed and the next run-owning
 entry taken without waiting; the list is the authority. Between the verdicts
 of a multi-verdict step, a src/ entry that is behaviour-neutral on node counts
 may land, since it cannot contaminate the next verdict's attribution, and a
-play-altering one may not (DEC-172).
+play-altering one may not (DEC-172). S126's SPRT is the exception part II
+states: nothing lands in `src/` until it closes.
 
-An entry marked conditional runs only on the outcome it names; otherwise it
-returns to the reserve, and the list moves on.
+An entry marked conditional runs only on the outcome it names. S389 otherwise
+closes unplayed, with a stamp saying so; S374 otherwise moves to part IV with
+DEC-258 (3)'s point, carried to the next boundary. The list then moves on.
 
 ## Reserve and parked
 
-**Conditional in the Open list:** none.
-
-**Reserve with a step file:** S025 and S265, returned on S023 verdict 1's
-H0 (2026-10-15, DEC-258 (8), DEC-273). S102's screen, S266 and S133, moved here on 2026-12-01
-by DEC-366 (3)'s outcome (a) as DEC-372 (1) applies it: S102's terms stay in the tree at zero weight, and each of
-the three returns only by a decision. The two correction consumers DEC-222 named --
-the correction in quiescence and its magnitude as a reduction and margin
-input -- have no step file (DEC-222 (1)).
-
-**Reserve candidates without a step**, first in line at S267's re-plan:
-threat-indexed, pawn-structure and low-ply quiet histories; double and
-negative singular extensions; fifty-move damping of the static evaluation
-(DEC-258); fortress detection and a castling-ability term (S217, DEC-192); an
-evaluation cache kept across moves (DEC-257). Mate distance pruning and
-quiescence checks stay refused (DEC-087).
-
-**Parked:** S029, the network, and S360, the planning of its lane (DEC-054, DEC-179, DEC-378, DEC-384 (2): nothing of it
-before phase one is closed); S311 to S313, the comment steps (DEC-342).
+Since 2026-12-04 there is no reserve. What sat there, and what was parked, is part IV of the Open list, carried out of
+phase one by name with its reason, or part V, phase two (DEC-394). The candidates that had no step file are part
+IV's bullets; mate distance pruning and quiescence checks stay refused (DEC-087) and are under "Dropped by decision".
 
 ## What this costs
 
-On the workstation, at the 2110 games an hour DEC-190 measured on
-`noob_3moves.epd`.
+**Re-derived on 2026-12-04 for the close, from the ledger at 68 rows, the last S369 (`b5948dd`), from the throughputs
+`.moltke.local.md` and `adocs/specs.md` record, and from the step files.** Machine-hours on the workstation, low /
+middle / high; the middle is one path, not an expectation. A figure no measurement gives is marked an estimate with
+what it rests on. Agent work is not priced: it runs beside the machine (DEC-260). The throughputs: 2110 games an hour
+at 8+0.08 on `noob_3moves.epd` (DEC-190's A/A, `.moltke.local.md`); 534 at 32+0.32 and Hash 64 (the same file's
+second measurement); for a rated run, 1470, 1393.7 and 1231 games an hour at 10+0.2 and 461.7 and 406.4 at 30+0.6
+(`adocs/specs.md`, `DEV_MANUAL.md`).
 
-**2026-12-03, ahead of this section's next re-derivation.** S152's row below is spent: the claim's gauntlet took
-4 h 19 m and the second control at 30+0.6 took 13 h 01 m, 17 h 20 m of runs where the row's middle said 13.6. S375
-is not in the table: its ten probes took 3 h 34 m (2026-12-03 09:08 to 12:42), its extension 3 h 48 m at 10+0.2 and
-11 h 30 m at 30+0.6 (seven pairings, 1231.0 and 406.4 games an hour, against the 29 minutes and 1.44 h a pairing
-its step file priced). The table is re-derived when this file is restructured for the close of phase one
-(DEC-384).
+| entry | what holds the machine | hours, low / middle / high | priced from |
+|---|---|---|---|
+| S380 | its Stockfish stage and three timed stages, the night of 2026-12-04 | 9.0 / 10.2 / 11.5 | its step file's admitted stages, 9.04 / 10.22 / 11.47 (round 7 of its method) |
+| S379 | frame B's last stages from 2026-12-04 15:30, and frame C | 4.8 / 5.9 / 6.9 | frame B's stage prices as S379's pricing printed them at 2026-12-04 12:40 (draws, wins, confirmation and re-ask, about 2.1 h left) and S379's table for frame C, 2.66 / 3.77 / 4.84 |
+| S126 | its one `{0, 5}` SPRT at 8+0.08 | 1.9 / 12.1 / 19.9 | DEC-143's formula at 2110 games an hour, S126's section 7; the cap at 20950 rounds |
+| S126 on H0 or no verdict | the 1000-pair estimate at 32+0.32; an SPRT there only if its interval clears zero | 3.75 / 3.75 / 12.55 | 2000 games at 534 an hour; S283's row, 8 h 48 m, for the SPRT |
+| S374, with DEC-258 (3)'s point, on an H1 of S126 only | two 2000-game drift points at S126's close | 1.7 / 1.8 / 1.9 | S267's point, 52 m 14 s; 57 minutes at 2110 an hour (S374's file) |
+| part II's harness batch | one 1000-game A/A after it (DEC-143) | 0.5 | 1000 games in 28 m 26 s (`.moltke.local.md`) |
+| the rated smoke of S389 (3), on an H1 only and only if a step of the batch cannot show `rating.sh`'s argument list byte-identical | 600 games through `rating.sh`, S264's form | 0 / 0 / 0.5 | S264's smoke, 600 games at 1299 games an hour |
+| S345 | a profile in a quiet compile window | 0.5 | its step file, an estimate |
+| S358 | the archive pass's compression | 0.5 / 1 / 2 | an estimate, the triage of 2026-12-02; it frees disk, not cores |
+| part II's `src/` fillers | `gate_extra.sh` once over them and the Debug self-play for S351 and S354 (DEC-141) | 0.8 | `GATE-EXTRA-DONE 6 stages 2541 s` at S368's landing |
+| S386 | bench and `tools/search_bench.py`; a timing only if a speed effect is claimed | 0.1 / 0.2 / 1.0 | minutes in a compile window; DEC-266's 30 to 60 minutes for a timing |
+| S388 | `gate_extra.sh`, the Debug self-play, the full mutation pass over 265 mutants | 13.7 / 15.7 / 18.5 | 2541 s; S118's 175 and 203 s a row (`adocs/data/S118_mutants.txt`); 240 s a row, the 2026-09-22 estimate |
+| S366 | `build_release.sh`'s three profile-guided passes, bench and an interleaved timing | 1 / 2 / 3 | an estimate, the triage of 2026-12-02; its accept (2) measures it |
+| S389, on an H1 only | the release gauntlet at both controls, sixteen anchors, 10688 games a control | 30.4 / 30.8 / 35.0 | 7.27 / 7.67 / 8.68 h at 10+0.2 and 23.15 / 23.15 / 26.30 h at 30+0.6, the rates above |
+| S384, S385, S387, S390, S391, S392, S393, S394, S395 and the other fillers | gates in compile windows; S395's short `datagen` run | not priced | tooling is outside these tables, as in S347's section (4) |
 
-**Re-derived on 2026-12-01 by S346 for the entries open after S267, from the ledger at 67 rows, the last S124's F1
-(`012e2f1`).** A verdict is priced at the class means `python3 tools/ledger.py` prints in its figures paragraph
-below -- fast class 1 h 39 m, slow class 8 h 23 m, all 67 rows 5 h 46 m -- unless its row names another source; a
-figure no script or ledger row re-derives is marked an estimate. Only the open entries are priced: the done steps
-are in the ledger and in `git`.
+**The path to the version, machine-hours, low / middle / high:**
 
-| entry | verdicts | other machine work | hours, low / middle / high | priced from |
-|---|---|---|---|---|
-| S126, the refit | one `{0, 5}` SPRT (DEC-371 (10)); before it, up to three guard verdicts if a mate-safety property goes red, as S083's paste needed (DEC-371 (9), DEC-305's form); after an H0, one SPRT at 32+0.32 only if the estimate there clears zero | HEAD's 12000 games, 1.7 h; the fit, 1.0 / 3.5 / 31 h; the goldens, `gate_extra`, the Debug self-play and the cost, 2.5 / 3 / 11 h; an A/A if the harness moved; the 32+0.32 estimate on H0, 3.75 h | **7.4 / 21 / 89** | DEC-371, as S126's section 7 tables it and DEC-374 (5) rules; that section marks which inputs are measured and which inferred. Its SPRT, 1.9 / 12.1 / 19.9 h, is DEC-143's formula, not the class means. Its worst case holds S083's record, the ledger's rows: S083's own SPRT 0 h 16 m, after S289 4 h 3 m (H0), S292 11 h 7 m and S293 5 h 7 m, the 20 h 17 m of guard verdicts its paste needed (DEC-305). The 32+0.32 SPRT is not in it: 8 h 48 m on S283's row |
-| S152, the claim | none: two gauntlets | S152's two gauntlets with the larger manifest, 3.2 h at 10+0.2 as S267 measured it and 6.9 to 28.4 h at the second control (S152's estimate) | **10.1 / 13.6 / 31.6** | S347's section (4): 10+0.2 at the 3 h 10 m 55 s `adocs/data/S267_gauntlet_report.txt` prints as its total time; the second control is unchosen, so S152's "Cost with S264's manifest", unmeasured -- 20+0.4 6.9 h, 30+0.6 10.4 h, 120+1 28.4 h |
-| S127, the last lane | two (DEC-368): a `{0, 5}` SPRT at the harness and one at 32+0.32 | the lane, about 9 h | **16.8 / 22.7 / 27.6** | S347's section (4): the lane at S261's 8 h 54 m (`adocs/data/S347_machine_hours.txt`, its lane row); the harness SPRT at the fast, all-rows and slow means; the 32+0.32 SPRT at the ledger's S132 v2 row, 6 h 8 m, the mean of its four 32+0.32 rows (S132 v2, S283, S110, S111), 7.96 h, and S111's row, 10 h 11 m. S347 rounds the middle to 22.8 |
-| **the machine's order, S126, S152, S127 (DEC-372 (3))** | **3; up to 7 with S126's** | | **34.3 / 57.3 / 148.2** | the three rows summed |
-| S345 | none | a profile in a quiet compile window, about half an hour | 0.5 | its step file, an estimate |
-| S032, S030 | none: INV-6 by node counts; S030 an SPRT only where its tree changes | interleaved timings, 30 to 60 minutes each with perturbations (DEC-266) | 1 to 2 | S347's section (4), an estimate; each is kept, retired or replaced on S345's reading |
-| S129 | 0 or 1, if S345 keeps it: its SPRT with adjudication off | | 1 h 39 m to 8 h 23 m | the class means, an underestimate: with adjudication off its games run to their end, longer than any ledger row's, by an amount unmeasured |
-| the fillers S348, S350, S351, S354, S353, S355, S356, S357, S358 and the documents | none | gates in compile windows; S354's Debug self-play (DEC-141); S358's archive pass, disk and not cores | not priced | tooling is outside these tables, as in S347's section (4) |
-| *reserve, each back only by a decision:* S102's screen, S266 and S133 (DEC-372 (1)); S025 and S265 (DEC-258 (8), DEC-273) | up to five, before bisections; S133's only on a passed screen (DEC-374 (4)) | a screen and a cost run each for the first three; S025's timing first | the three 18.5 to 38.7; S025 and S265 1 h 39 m to 8 h 23 m each | S347's section (4) for the three; the class means for the two |
-| *parked:* S029, S311 to S313 | not priced | | | |
+- **Shared by every path** (S380, S379, S126's SPRT, the A/A, S345, S358, the fillers' second tier, S386, S388,
+  S366): **32.8 / 48.9 / 64.6.**
+- **On an H1 of S126 at 8+0.08**, with the two drift points, S389 and, at the high end, the rated smoke: **64.9 /
+  81.5 / 102.0.**
+- **On H0 or no verdict**, with the 32+0.32 estimate and, at the high end, its SPRT reading H0; no drift point, no
+  S389: **36.6 / 52.7 / 77.2.**
+- **On H0 at 8+0.08 and then an H1 at 32+0.32**, the refit landing in S283's form, the drift points, S389 and, at the
+  high end, the smoke: **77.5 / 94.1 / 114.6.**
 
-**3 verdicts on the machine's order, up to 7 with S126's conditional ones, and up to 9 with S129's and S030's**,
-before bisections -- where this section counted 19 to 27 on 2026-10-08, when it priced the whole plan. **The machine's
-order is 34.3 / 57.3 / 148.2 machine-hours** (low, middle, high) with S126 at DEC-371's price, whose middle is one
-path and not an expectation (S126's section 7); S347's paragraph below states the same order at 30.6 / 61.8 / 94.9
-with S126 at its own earlier row, 3.7 / 25.4 / 35.7, which DEC-374 (5) replaces with DEC-371's. Outside the order's
-figure: S126's 32+0.32 SPRT, S129's and S030's, up to 25.6 h together at S283's row and the slow mean; 1.5 to 2.5 h of
-profile and timings; the reserve. An estimate from the ledger and the step files, re-derived at every verdict
-(DEC-136), never a schedule.
+At the 5.90 machine-hours a day the record showed from 2026-10-08 to 11-13 (S347's windows,
+`adocs/data/S347_machine_hours.txt`), the H1 path is 11.0 / 13.8 / 17.3 days and the H0 path 6.2 / 8.9 / 13.1; at
+18 hours a day, 3.6 / 4.5 / 5.7 and 2.0 / 2.9 / 4.3. The largest item every path shares is S388's mutation pass,
+whose rows are measured on a fast label two thirds the size of today's. An estimate from the ledger and the step
+files, re-derived at every verdict (DEC-136), never a schedule.
 
-**On 2026-10-08 this section priced the whole plan, parts A to D: 19 verdicts on the main path, up to 27 with the
-conditional ones**, before bisections. At the ledger's slow-class mean as it then stood, 8 h 52 m over 43 rows
-(`git show 629d0b3:adocs/plan.md`) -- where single-digit effects run -- that was 168 to 239 hours; the flat mean, 6 h
-19 m, gave 120 to 171 as the floor. With about 80 hours of lanes, datagen, readings and gauntlets: **roughly 250 to
-320 machine-hours.** An estimate from the ledger of that day, never a schedule; it was not re-derived as the verdicts
-after it landed (`2026-12-01_plan_adversarial-F10`). Until 2026-12-01 this paragraph read "14 to 18 days at 18 hours a
-day"; the record does not show that rate. The same hours are 42 to 54 calendar days at the 5.90 hours of runs a day
-the workstation gave from 2026-10-08 to 11-13, and 62 to 79 at the 4.05 it gave from 2026-10-08 to 11-30 with the dark
-stretch (`adocs/data/S347_machine_hours.txt`, its windows section; S347).
-
-**The gate, S267, closed on 2026-12-01**, its row moved here from the 2026-10-08 table as S347 wrote it: a drift
-point, about 1 h, and a 32+0.32 reading, about 3 h 40 m; S267 ran them in 52 m and 3 h 29 m with two 10+0.2
-gauntlets of 3 h 12 m, one void: 10 h 45 m of runs, 2026-12-01 02:52 to 13:44 (S347's section (4)).
-
-**The machine order after S267 (DEC-372 (3)) -- S126, S152, S127 -- is 30.6 / 61.8 / 94.9 machine-hours
-(low, middle, high; S347's section (4)): 5.2 / 10.5 / 16.1 calendar days at the record's 5.90 hours a day,
-7.6 / 15.3 / 23.4 at 4.05, and 1.7 / 3.4 / 5.3 at 18.** S126's own price, 7.4 / 21 / 89 h (DEC-371), puts the
-high end at 148 h, 25 days at 5.90. The rate is the owner's to change (S347's section (3)); until it changes,
-these are the days.
+The earlier prices are history: on 2026-10-08 the whole plan was priced at roughly 250 to 320 machine-hours, and on
+2026-12-01 S346 priced the order S126, S152, S127 at 34.3 / 57.3 / 148.2 (`git show 19bc864:adocs/plan.md`, "What
+this costs"). S391's record sets them against what was spent.
 
 ### What the formula says before a run, DEC-143
 
@@ -426,38 +374,20 @@ comparison and `adocs/data/ledger_seed.tsv`'s header records it.
 the ledger in its completing commit: the table grows by one row and the
 figures paragraph moves with it. A verdict that lands without moving them is a
 missed edit. The cost estimate above and "Where chesso stands" are re-derived with it, as DEC-136 rules; the
-2026-10-08 text said "at each block boundary", which no decision amended.
+2026-10-08 text said "at each block boundary", which no decision amended. Both carry their stamp, "from the ledger
+at <n> rows, the last <run> (`<sha>`)", in the form S359 gates.
 
 **A recurrence, named (S346, `2026-12-01_plan_adversarial-F10`).** `2026-09-04_plan_review-F03` found the cost line
 pricing a verdict at 45 to 75 minutes where the runs since S105 had averaged 4 h 40 m, and `-F04` found the Elo
 arithmetic's inputs recorded nowhere; DEC-136 answered both with a rule -- derive both from recorded inputs and
 re-derive them at every verdict -- and S182, S183 and S233 built what it reads. F10 found the class again, the two not
 re-derived for 23 verdicts: the generated table moved at every verdict and the hand-derived sections beside it did
-not, so the cost line still priced the whole plan's 19 to 27 verdicts and the arithmetic beside the standing, which
-DEC-375 retires, still landed "near 2900". **The class is a figure derived by hand from a generated one, with nothing
-that fails when the generated one moves**; a rule in prose has not stopped it twice.
-
-**Proposed, not built, and filed as S359, whose goal is: "`tools/gate.sh` refuses the commit after a verdict until
-`plan.md`'s standing and cost sections are stamped at the ledger that verdict moved."** It builds four things the
-tools do not do today. (a) **A ledger at a revision.** `tools/ledger.py` takes none: it reads `git log` from HEAD and
-the seed and the overrides from the working tree, so "the ledger at the parent" exists only in `--message` mode, and
-under `tools/gate.sh <ref>` the gate would hold `<ref>`'s stamps against HEAD's ledger, S350's class of bug. The step
-adds `tools/ledger.py --rev <commit>`, reading the log, `adocs/data/ledger_seed.tsv` and `tools/ledger_overrides.tsv`
-as they stand at that commit; the gate passes it `HEAD` in `--message` mode and `<ref>^` otherwise. (b) **A start.**
-No commit before the rule carries a stamp, so each would fail `tools/gate.sh <old ref>`; the rule binds from a fixed
-commit on, in DEC-140's form, with a case for a commit before it. (c) **The stamp and the rule.** One stamp line per
-section in the form both carry now, "from the ledger at <n> rows, the last <run> (`<sha>`)"; a fourth rule beside
-DEC-140's, DEC-220's and DEC-235's refuses when either stamp names fewer rows than the parent's ledger prints, or when
-the table and the figures paragraph under "The ledger" differ from its output. The commit that records a verdict still
-passes, its own row not yet in its parent's log; the commit after it re-stamps or is refused. (d) **Its cases in
-`tests/test_gate_script.sh`**, whose sandbox `PATH` holds its stub directory only: `python3` linked in and copies of
-`tools/ledger.py`, the seed and the overrides placed in the throwaway repository; a stamp one row behind refused, the
-message naming the section; the recording commit passing; a matching stamp passing; a hand-edited ledger row refused;
-a commit before the start passing -- each seen red on the gate as it stands. **What it does not cover, plainly: the
-rule covers the figures the ledger moves, and nothing else.** A gauntlet, a drift point or a 32+0.32 reading adds no
-ledger row, S152's gauntlet among them; nor does a decision that reorders the Open list, or a price that moves in a
-step file; and a stamp bumped without a re-derivation passes. Those stay with the step that takes the reading (S152's
-`touches:` names `plan.md`) and with the fast check over each step, which reads whether the sections were re-derived.
+not. **The class is a figure derived by hand from a generated one, with nothing that fails when the generated one
+moves**; a rule in prose has not stopped it twice. S359 builds the check (`tools/gate.sh` refuses the commit after a
+verdict until both sections are stamped at the ledger that verdict moved), and its file holds the design. What it
+cannot cover, plainly: a gauntlet, a drift point, a 32+0.32 reading, a decision that reorders the Open list or a
+price that moves in a step file adds no ledger row, and a stamp bumped without a re-derivation passes; those stay
+with the step that takes the reading and with the fast check over each step.
 
 ## How this file works
 
@@ -472,7 +402,11 @@ adopted from them got S260 to S267 (DEC-258).
 Order is read from the numbered entries under `## Open`, and the next step is
 the first of them. An id named in a sentence anywhere else in this file is
 prose: it does not change the order. Every pending step file appears as an
-Open entry and every Open entry names an existing step file.
+Open entry and every Open entry names an existing step file. **Since 2026-12-04
+the Open list is in five parts** (DEC-394): a part's heading and paragraphs are
+prose, its numbered entries are the order, numbered through all five parts, and
+a bullet in part IV names an item with no step file and orders nothing. A step
+carried out of phase one keeps its file in `plan_todo/` and its entry in part IV.
 
 **A citation names a file and a symbol, and repeats the path for each one.**
 `src/search.cpp` `negamax`, `src/evaluation.hpp` `LAZY_EVAL_MARGIN`,
@@ -502,52 +436,132 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 ## Open
 
-**2026-12-04: S375 read certain at both controls (DEC-389), R - h 3023.17 at 10+0.2 and 3029.91 at 30+0.6 over sixteen anchors, and is closed.** The interval covers less than its nominal 95 %, the set having been extended after the first interval missed (DEC-385 (2)). That is the first of DEC-384's three conditions for the end of phase one; the other two, the open points closed or moved to phase three by name with the code cleaned up, and the engine versioned, are what this list now serves, and nothing of a network starts before them. The machine: S379's oracle stages (frame A since 2026-12-04, then B and C); S368 lands, and S126's selection and guard follow it; S380's method and scripts are committed and its timed stages take a night, on the claim's harness; S371 lands after S380's games with its 1000-game A/A, S377 with it and S378 behind it. The two paragraphs after this one are the order's history up to 2026-12-03.
+**Restructured 2026-12-04 for the close of phase one, on the owner's rulings of that day (DEC-392), as DEC-394
+applies them.** S375 read the rating certain at both controls (DEC-389), the first of DEC-384's three conditions; the
+other two -- the open points closed or carried out of phase one by name with the code cleaned up, and the engine
+versioned -- are what this list serves. The order's history before today is in `git show 19bc864:adocs/plan.md`.
 
-**Reordered 2026-12-03 on S152's reading and the owner's rulings of 2026-12-02 (DEC-384, DEC-385, DEC-386).** The claim read R 3034.87 at 10+0.2 and is met by DEC-258 (1). The owner's bar for the end of phase one is the whole interval at both controls, which 10+0.2 misses by 2.45, so the machine goes to S375: S370 before its installs (closed 2026-12-03), then the probes (S375's preparation and the census fix its reading passes through, S376, from the claim's review, `adocs/audit/2026-12-03_claim.md`, landed on 2026-12-03), the pooled reading at 10+0.2 and, on a pass, at 30+0.6. S126's refit goes beside and behind it on the filtered labels. S371, S377 and S378 wait for S375's last run, because the first two change scripts its runs pin and the third builds on the first. Phase one is then closed, not stopped (DEC-384): the triage of every entry below into finish now, move to phase three by name, or drop; the two studies the owner asked for, filed on 2026-12-03 as S379 (where the gauntlet's games are lost) and S380 (why the anchors disagree); and the release's own steps, which get their step files and their entries when this list is restructured on the owner's answers about the close-out's scope. The paragraph after this one is the order's history up to 2026-12-02.
+### I. In progress
 
-**Reordered 2026-12-01 on S267's reading (DEC-372), after the two adversarial reviews of the same day (`adocs/audit/2026-12-01_plan_adversarial.md`, `adocs/audit/2026-12-01_adversarial.md`, DEC-364 to DEC-368).** The machine, as DEC-382 reordered it on 2026-12-02 after S369's H1: S152's claim on the engine as it stands, at both controls and on the extended anchor set, then S126's refit (DEC-371, DEC-381 (4)), then S127 while the network is parked (behind the first shipped net once the owner opens it) -- earlier whenever the machine would otherwise idle. Beside it, needing no machine: the documents and the fillers in compile windows. S102's screen, S266 and S133 are reserve since DEC-372 (1); S025 and S265, reserve files since S023's verdict 1 read H0 (DEC-258 (8), DEC-273), carry Open entries marked reserve, as S102's screen, S266 and S133 do. **The network stays parked until the 3000 mark (the owner, DEC-378, which voids DEC-377's reading):** the phase, the un-parking and the trainer were the owner's, were raised at S152's reading on 2026-12-02, and the first two were answered by DEC-384; the trainer is still open. **The audit of the tools and methods (`adocs/audit/2026-12-01_tools_methods.md`, twelve findings, four medium) is planned as S361 and S363 to S366**. S362 landed on 2026-12-01 and the methods study, S367, was written the same day (`adocs/methods_study.md`).
-
-1. S126  **restarted 2026-12-03 on the filtered labels with mop-up frozen at its shipped weights (DEC-387): both fits, T0 and T1 at `--lambda 0.5`, hold every proof since S368 landed (stage one 29612 and 24079 of 32767) and gain on the held-out set; `select` chose T0 on 2026-12-04 (+0.00096203 +/- 0.00009033 at its own K per phase bucket, T1 +0.00091147) and the guard on the fresh sample passed for it (+0.00157327 +/- 0.00009970, 15.8 errors, within the fixed set's reading); the paste with its goldens and the one `{0, 5}` SPRT at 8+0.08 follow, its script amended by DEC-391** -- every shipped constant in the evaluation is refitted (DEC-371, DEC-376); phases 1 to 5 landed; the first candidate cannot be built into the engine and is not pasted (DEC-380), and two fifths of its gain was the echo of games the engine failed to win (DEC-381); it resumes on labels less every game whose result the conversion rule would change, its candidates read by `feasible` first
+1. S126  **in progress; the release's only strength work (DEC-392 (1))** -- every shipped constant in the evaluation refitted, on the filtered labels with mop-up frozen at its shipped weights (DEC-387); T0 chosen and its guard passed on 2026-12-04, pasted in `chesso-s126r` (bench 4586026 -> 4299093); its one `{0, 5}` SPRT at 8+0.08 plays from the morning of 2026-12-05, 12 to 20 hours, the machine alone (DEC-391, DEC-393); **owed before an H1 lands, all S126's:** S384 (the next entry), `S126_coverage_rows.cpp` for parameter 1163 in S121's rule, M06a's ply-2 direct guard re-picked by its script, the mutation pass's phase 2, the threats plant's entry (a `slow` family or a raised TIMEOUT, the coordinator's at the landing), the owner's ruling on `test_tuner_gradient`'s 1e-6 recurrence (DEC-371 (9)), and the fast check over the paste's diff; on H0 or no verdict nothing lands, the 1000-pair estimate at 32+0.32 is taken, and an interval clear of zero on the positive side opens an SPRT there in S283's form
 2. S384  filler (DEC-171), closed before an H1 of S126 lands (DEC-393 (4)) -- `adocs/data/S368_bounds.py --self-test` plants its `between` headers on fixed constants and not on the tree's: T0's paste puts the tree's past the forms before S368, so `test_s368_bounds` is red on the pasted tree (found by S126's paste chain, 2026-12-04)
-3. S374  directly after S126 -- a 52-minute point at S126's boundary, beside DEC-258 (3)'s: the drift series gains a point against `81db9a3`, S267's HEAD, beside the one against `1680439`, the increment read at about +/-11 Elo instead of +/-25; moving the pin stays the owner's (methods study, proposal 6)
-4. S379  **in progress since 2026-12-03, the owner's request of 2026-12-02: its method was committed before any game was opened, after four passes of an independent review; its oracle stages take the slots S126 and S375 leave (DEC-387's order kept)** -- where the gauntlet's games are lost, every chess statement from Stockfish or the tablebase: a stratified sample of S152's losses at both controls, its draws from positions the oracle calls won and a control of its wins; the decisive move found by rules fixed first, counted in categories fixed before any game is opened, each class sent to phase one (a defect reachable in play, DEC-171, with a reproducing position), to phase three by name, or to noise; fixes nothing (DEC-384)
-5. S380  **in progress since 2026-12-04, the owner's request of 2026-12-02: its method was committed before any game file was opened, after 22 points of its implementer and four passes of an independent review; its Stockfish stage and its three timed stages cost about 10.2 hours (9.0 to 11.5), each under four** -- why the anchors disagree (Q 71.80 on 8 df at 10+0.2, 42.89 at 30+0.6): the list's ratings under this project's conditions (F05's overheads and tables), non-transitivity, the scale, adjudication and draw rate, the book and sampling, each tested on games that exist first and on new games (anchor against anchor, F05's conditions) only where the coordinator admits them; no reading re-read, no anchor added (DEC-385 (3)); a recommendation for the release's rating run goes to the owner in DEC-265's form
-6. S364  filler (DEC-171), before S127's lane -- `tools/spsa_driver.py run` refuses a used directory and always ends on a marker (`2026-12-01_tools_methods-F05`, `-F06`)
-7. S381  filler (DEC-171) -- `tools/gate_extra.sh` takes `OUT` out of the environment once it has read it: its documented `OUT=<dir>` run passes the variable to the stages' `fast` label, where `S152_reading.sh` refuses it and `test_s152_void_anchor` goes red in the sanitize and clang stages (found at S368's landing, 2026-12-04)
-8. S382  filler (DEC-171), named in S126's pre-registration -- `ks_curve_reach` counts fifteen attackers of a type: the king-safety curve's overflow proof assumes at most ten knights, bishops or rooks and nine queens where `load_FEN` accepts fifteen of one type, so a weight vector can pass the assert and overflow (planted and seen under the sanitizer); not binding at HEAD (14709 of 46340 at fifteen a type) nor at S126's two fits (found by the review of S368's proofs, 2026-12-04)
-9. S383  filler (DEC-171), named in S126's pre-registration -- `evaluate()`'s own width is proved or clamped: no compile-time proof holds its result inside the transposition table's 16-bit field or under the mate band (the asserts imply 33933 at HEAD; the release build clamps on store, a Debug build asserts); the largest value reached on 1.8 million aimed boards is 24693 (found by the same review)
-10. S127  **behind S375 and S126 while the network is parked, behind the first shipped net once it is opened (DEC-372 (3)); whether it is played in phase one at all is with the owner** -- the last SPSA lane, over the whole search parameter set, and an independent SPRT of what it returns; verified at the harness and at 32+0.32 (DEC-368)
-11. S373  filler, no machine, its CPU in compile windows -- the stopping rule is priced on the committed logs' printed LLR and a simulation of the latest A/A, and a rule that wins goes to the owner with its numbers; nothing changes before the owner rules (methods study, proposal 3; DEC-143, DEC-259)
-12. S361  agent work, with S356 -- `fastchess.sh` decides an A/A from what reaches the binary and refuses a candidate that is not a Release build; `rating.sh` the same (`2026-12-01_tools_methods-F01`, `-F02`)
-13. S356  filler (DEC-171) -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
-14. S363  agent work -- the harness resumes a match stopped under DEC-362 itself, with the binaries it started with and the same void checks (`2026-12-01_tools_methods-F04`)
-15. S345  filler -- the tablebase format's feasibility check and a second profile audit; S129, S032 and S030 are kept, retired or replaced on it (`2026-12-01_plan_adversarial-F12`)
-16. S348  filler (DEC-171) -- the SAN parser refuses illegal castling and keeps a full disambiguation (`2026-12-01_adversarial-F01`, `-F03`)
-17. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
-18. S351  filler (DEC-171) -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
-19. S354  filler (DEC-171) -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
-20. S353  filler (DEC-171) -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
-21. S355  filler (DEC-171) -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
-22. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap (found by S352)
-23. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4))
-24. S359  filler (DEC-171), after S350 -- `tools/gate.sh` refuses the commit after a verdict until `plan.md`'s standing and cost sections are stamped at the ledger that verdict moved (S346's accept (4), DEC-375)
+3. S374  **conditional: on an H1 of S126 only**, directly after S126 at its close, after DEC-258 (3)'s point against `1680439` on the same HEAD -- the drift series gains a 1000-pair point against `81db9a3`, S267's HEAD, the increment read at about +/-11 Elo instead of +/-25; the last pair of phase one's series, on the engine the release plays; on H0 or no verdict both points are carried by name to the next block boundary, since they would measure S369 alone, read at +0.78 +/- 3.30 (S374's own clause); moving the pin stays the owner's (methods study, proposal 6)
+4. S379  **in progress since 2026-12-03, the owner's request of 2026-12-02; frame A read and rule (f) decided `f-none`, frame B being scored, frame C after it** -- where the gauntlet's games are lost, every chess statement from Stockfish or the tablebase; each class sent to phase one (a defect reachable in play, DEC-171, with a reproducing position, filed at the head of part II), to phase three by name (frame A sends S and L), or to noise; fixes nothing (DEC-384)
+5. S380  **in progress since 2026-12-04, the owner's request of 2026-12-02; method `f243861`, scripts `169fdec`, the zero-cost reading taken; its Stockfish stage and three timed stages take the night of 2026-12-04, about 10.2 hours (9.0 to 11.5), each under four** -- why the anchors disagree (Q 71.80 on 8 df at 10+0.2, 42.89 at 30+0.6), each candidate cause tested on games that exist first; no reading re-read, no anchor added (DEC-385 (3)); its recommendation for S389's anchors goes to the owner in DEC-265's form
+
+### II. Finished in phase one: the fillers and defects
+
+DEC-171 closes every filler inside the block boundary it sits in, and the close of phase one is the last. By reach:
+what the engine reads and its proofs first, in `src/` and after S126 closes; then the harness, as one batch after
+S380's games, S126's SPRT and S374's points where they are taken, with one A/A and nothing played between the
+batch's first change and it; then the gate, the SPSA driver, the tuner, its fixture and the corpus tools, and the
+stopping-rule study; then the documents and the archive.
+
+6. S351  filler (DEC-171), what the engine reads over UCI -- a `position` with an unknown base changes nothing (`2026-12-01_adversarial-F05`)
+7. S354  filler (DEC-171), what the engine reads over UCI -- the UCI reader splits on tabs (`2026-12-01_adversarial-F08`)
+8. S393  filler (DEC-171 (b)), what the engine does with `setoption name Hash` -- a value inside the advertised range that the machine cannot allocate in full is reported over UCI, the table halved or dropped said in one `info string`, where today only the log knows (`MANUAL.md`'s known bugs; the coordinator's ruling of 2026-12-04)
+9. S353  filler (DEC-171), what the engine reads in a FEN -- a FEN fullmove number is read whole or refused (`2026-12-01_adversarial-F07`)
+10. S383  filler (DEC-171), named in S126's pre-registration -- `evaluate()`'s own width is proved or clamped: no compile-time proof holds its result inside the transposition table's 16-bit field or under the mate band (the asserts imply 33933 at HEAD; the release build clamps on store, a Debug build asserts); the largest value reached on 1.8 million aimed boards is 24693 (found by the review of S368's proofs, 2026-12-04)
+11. S382  filler (DEC-171), named in S126's pre-registration -- `ks_curve_reach` counts fifteen attackers of a type: the king-safety curve's overflow proof assumes at most ten knights, bishops or rooks and nine queens where `load_FEN` accepts fifteen of one type; not binding at HEAD (14709 of 46340 at fifteen a type) nor at S126's two fits (found by the same review)
+12. S348  filler (DEC-171), the parser the chess tools read positions through -- the SAN parser refuses illegal castling and keeps a full disambiguation, so `pgn_to_positions` and the book builder never apply another move (`2026-12-01_adversarial-F01`, `-F03`)
+13. S371  filler (DEC-171), the harness batch's first, after S380's games, S126's SPRT and S374's points where they are taken; its 1000-game A/A (DEC-143) is taken once, after S372, the batch's last, with nothing played between the batch's first change and it, and on a failure the batch is bisected by change -- `rating.sh`, `fastchess.sh` and the probe stage end their engines on every exit path; a fastchess killed by a signal left ten engines at full speed on 2026-12-02 (DEC-383 (4))
+14. S377  filler (DEC-171), with S371 -- `rating.sh` and `fastchess.sh` state the resign adjudication fastchess implements, and a run's record counts the decisive adjudications that fired without both engines agreeing on the loser (`2026-12-03_claim-F03`)
+15. S361  agent work, with S356, in the harness batch -- `fastchess.sh` decides an A/A from what reaches the binary and refuses a candidate that is not a Release build; `rating.sh` the same (`2026-12-01_tools_methods-F01`, `-F02`)
+16. S356  filler (DEC-171), with S361 -- `fastchess.sh`'s identity check holds the stamp to its own test, as S349 made `rating.sh` (found by S349)
+17. S363  agent work, in the harness batch after S361 -- the harness resumes a match stopped under DEC-362 itself, with the binaries it started with and the same void checks (`2026-12-01_tools_methods-F04`)
+18. S355  filler (DEC-171), in the harness batch, before S389 -- the rating tool's request names nobody and the list is fetched before the first game (found by S267's prep)
+19. S372  filler, the harness batch's last, after S371 -- every machine run leaves a row of its hours, and a runner starts a list's pre-registered stages one after another, so a night is used to its end and the record shows it (methods study, proposal 2; S347 (2); DEC-377 (4)); **the batch's one 1000-game A/A follows it**, read with `adocs/data/S105_pairs.py` before the next verdict or rated run (DEC-143); each of S371, S377, S361, S355 and this step, which edit `rating.sh`, shows the `fastchess` argument list byte-identical in both modes as S370 did, or a rated smoke is owed before S389 (S389 (3))
+20. S381  filler (DEC-171) -- `tools/gate_extra.sh` takes `OUT` out of the environment once it has read it: its documented `OUT=<dir>` run passes the variable to the stages' `fast` label, where `S152_reading.sh` refuses it and `test_s152_void_anchor` goes red in the sanitize and clang stages (found at S368's landing, 2026-12-04)
+21. S350  filler (DEC-171) -- `tools/gate.sh <ref>` and `--build-parent` bench the tree they name (`2026-12-01_adversarial-F04`)
+22. S359  filler (DEC-171), after S350 -- `tools/gate.sh` refuses the commit after a verdict until `plan.md`'s standing and cost sections are stamped at the ledger that verdict moved (S346's accept (4), DEC-375)
+23. S364  filler (DEC-171) -- `tools/spsa_driver.py run` refuses a used directory and always ends on a marker, so the driver S127 returns to behind the first shipped net is sound (`2026-12-01_tools_methods-F05`, `-F06`)
+24. S378  filler (DEC-171), after S371 and S364 -- `tools/spsa_driver.py` ends the engines of an iteration's match on every exit path, by S371's mechanism (found while S371 was written, DEC-386 (5))
 25. S365  filler (DEC-171), after S126 closes -- the tuner refuses a number it cannot read whole (`2026-12-01_tools_methods-F09`)
-26. S366  filler (DEC-171), a night's run -- `build_release.sh` proves the binaries it ships are the commit it was run at (`2026-12-01_tools_methods-F12`)
-27. S371  filler (DEC-171), **after S375's last run (DEC-385 (6)), followed by a 1000-game A/A (DEC-143)**; written on 2026-12-02, not yet run -- `rating.sh`, `fastchess.sh` and the probe stage end their engines on every exit path; a fastchess killed by a signal left ten engines at full speed on 2026-12-02 (DEC-383 (4))
-28. S377  filler (DEC-171), with S371 after S375's last run -- `rating.sh` and `fastchess.sh` state the resign adjudication fastchess implements, and a run's record counts the decisive adjudications that fired without both engines agreeing on the loser (`2026-12-03_claim-F03`)
-29. S378  filler (DEC-171), after S371 and S364 and before S127's lane -- `tools/spsa_driver.py` ends the engines of an iteration's match on every exit path, by S371's mechanism (found while S371 was written, DEC-386 (5))
-30. S372  filler, after S371 and never landing while a run `fastchess.sh` or `rating.sh` serves is in flight -- every machine run leaves a row of its hours, and a runner starts a list's pre-registered stages one after another, so a night is used to its end and the record shows it (methods study, proposal 2; S347 (2); DEC-377 (4))
-31. S032  use _pext_u64 for sliding attacks where BMI2 exists, keeping magics as fallback; competes with S345's findings
-32. S030  move_t drops the moving piece and becomes 16 bits; competes with S345's findings
-33. S129  three, four and five man tablebase probing, written from the format description, if an independent description exists; kept or retired on S345's answer
-34. S102  **reserve, DEC-372 (1); phase 1 landed 2026-12-01** -- outpost and space terms in the evaluation, one family: the terms are in the tree at zero weight, 24 tuner columns, frozen in S126's fit (DEC-371); the screen and its SPRT return only by a decision; no screen script exists yet
-35. S266  **reserve, DEC-372 (1)** -- a complexity term moves the endgame score toward or away from zero, never past it, by how likely the stronger side is to convert, never flipping its sign
-36. S133  **reserve, DEC-372 (1)** -- the piece-square tables become king-relative
-37. S025  **reserve, DEC-258 (8) and DEC-273: S023's verdict 1 read H0 and verdict 2 never ran** -- retry searching losing captures after the quiets; it waits on a capture history the tree does not hold, and no decision returns it
-38. S265  **reserve, DEC-258 (8) and DEC-273: S023's verdict 1 read H0** -- a late capture or promotion that SEE does not call losing reduced on its own schedule by capture history, which the tree does not hold; no decision returns it
-39. S029  **parked, DEC-054, DEC-179, DEC-378 and DEC-384 (2): nothing before phase one is closed; the claim read as met did not un-park it** — a perspective network evaluation trained on chesso's own self-play
-40. S360  **parked with S029, DEC-378 and DEC-384 (2)** -- the network lane's step files written from the proposal's section 6, the owner's open choices restated whole
-41. S311  **parked, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`, which reports what breaks it and proves a comment edit left the code identical
-42. S312  **parked, DEC-342** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
-43. S313  **parked, DEC-342** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included
+26. S394  filler (DEC-171), after S126 closes -- the tuner fixture's thin-margin goldens, `ADAGRAD_HOLD_STEP` and `CLAMP_PUSH`, re-derived by their own scripts with each margin recorded, never relaxed, and `tests/test_tuner_box.sh` reads the endgame-scale factors by the layout's offsets instead of `tail -n 37` (S102's fast check)
+27. S395  filler (DEC-171), after S365, whose parser it reuses -- `datagen`, `feature_audit` and `margin_census` refuse a number they cannot read whole; what S365's `excludes:` leaves read and reported closes here (the methods study's section 18)
+28. S357  filler (DEC-171) -- `datagen` reads the last position of a game stopped at its ply cap; phase two's first corpus is `datagen`'s (found by S352)
+29. S373  filler, no machine, its CPU in compile windows -- the stopping rule is priced on the committed logs' printed LLR and a simulation of the latest A/A, and a rule that wins goes to the owner with its numbers; nothing changes before the owner rules (methods study, proposal 3; DEC-143, DEC-259)
+30. S345  filler, now (DEC-392 (2)) -- the tablebase format's feasibility check and a second profile audit; its answers are written into S129's, S032's and S030's files for phase three, and no speed change lands in phase one on them (`2026-12-01_plan_adversarial-F12`)
+31. S358  filler, documents and one archive pass -- finished runs under `.tuning/` go to the owner's archive, and the owner is shown what may leave the working disk (DEC-372 (4), DEC-386 (6)); the refused candidates' binaries under `/home/max/ws/engines/` stay (DEC-392 (6))
+
+### III. The release's own steps, in the order they run
+
+32. S385  agent work only -- the provenance audit: every tracked file traced to this project or to a named third party with its licence; `tests/doctest`, `tests/third_party/nlohmann`, `UCI.txt`, the book and the list extracts read by hand; each gap a step or a decision before the cut (COPYING, DEC-016, DEC-104)
+33. S386  after part II's `src/` entries and S126's close -- the code clean-up, code only (DEC-392 (3)): dead code, stale TODOs and false statements, `MANUAL.md`'s entry on futility pruning, razoring and singular extensions and the "S220 measures the trend" sentences among them; the dormant terms documented as dormant; INV-6 at every commit
+34. S387  the last `src/` change -- version 1.0.0 from CMake's project version into `id name Chesso 1.0.0 <sha> <arch>`, every identity check reading both forms; `specs.md` and `MANUAL.md` before `test_uci_surface` (SURFACE)
+35. S388  on the tree S387 leaves, frozen from here -- the TESTS gate in both builds, `gate_extra.sh`, the Debug self-play and the full mutation pass over `tools/mutants/`, at night (13.7 to 18.5 h)
+36. S366  **moved here from the fillers (DEC-394)**, one night on the frozen tree -- `build_release.sh` proves the binaries it ships are the commit it was run at, and is known to still work (`2026-12-01_tools_methods-F12`)
+37. S389  **conditional: played only on an H1 of S126 (DEC-392 (1)), otherwise closed unplayed** -- the release gauntlet at 10+0.2 and 30+0.6 on the anchors the owner rules on S380's recommendation, pre-registered and read alone, on `rating.sh`'s plain Release build as DEC-389 was; the anchors' harness warnings with their counts, Nawito 22.07's among them, put to the owner beside S380's recommendation; the batch's argument-list proofs or a rated smoke first; 30.4 / 30.8 / 35.0 h on sixteen anchors
+38. S390  after S389 on an H1, after S366 otherwise -- the release notes at the top of `MANUAL.md`: version, commit, bench, the rating with its coverage sentence as DEC-389 states it and the build it was read on beside S366's speed ratio for the shipped binaries, the short-mate-line count from S126's SPRT log, the known limitations with the endings still drawn, what is carried out of phase one; `README.md` untouched
+39. S391  after S390 -- the phase's record: what phase one cost and bought, every figure printed from the ledger, `git log` and the step files by a script
+40. S392  last -- the cut: the local annotated tag `v1.0.0` for the owner to push, the archive under DEC-235, `status.md`, and the decision that records the transition (DEC-014, DEC-384)
+
+### IV. Carried out of phase one, by name (DEC-394)
+
+Each goes to phase three, after the network, unless its entry says otherwise, for the reason the entry gives. None
+holds the machine in phase one.
+
+41. S127  **carried out of phase one, DEC-392 (1): behind the first shipped net; its phase, two or three, not ruled** -- the last SPSA lane over the whole search parameter set and an independent SPRT of what it returns: a lane fitted now is fitted to the evaluation the network replaces (DEC-372 (3)); DEC-139's `NodesTime`, DEC-200's `TmHardPercent`, the methods study's proposal 7 and DEC-368's trigger ride with it
+42. S129  **carried, DEC-392 (2)** -- three, four and five man tablebase probing, written from the format description: the costliest item left with the least-known gain, and independent of the evaluation, so it loses nothing by waiting; waits for S345's answer on an independent description; a hand-written bishop-and-knight term rides with it, not ruled
+43. S032  **carried, DEC-394** -- PEXT sliding attacks where BMI2 exists, keeping magics as fallback: about 1 %, under DEC-266's 2 % floor, and a network moves the evaluation's share of the profile it competes in; waits for the network engine's profile, with S345's ranked list
+44. S030  **carried, DEC-394** -- move_t drops the moving piece and becomes 16 bits: 1 to 3 % for a change across six areas, which its own file times for when the code stops moving, and the network moves `make_move`'s hook; waits for the network's accumulator code
+45. S102  **carried, DEC-394; its terms stay in the tree at zero weight, documented as dormant (DEC-392 (3))** -- outpost and space terms, 24 tuner columns frozen in S126's fit: its own file forecasts about zero (F06) and a network supersedes hand-crafted terms (DEC-138); waits for a ruling that the hand-crafted evaluation stays the player beside a network; no screen script exists yet
+46. S266  **carried, DEC-394** -- a complexity term moves the endgame score toward or away from zero, never past it: forecast about zero and superseded under a network (DEC-138); waits on S102's screen (DEC-374 (2)) and the same ruling
+47. S133  **carried, DEC-394** -- the piece-square tables become king-relative: the cheap end of a network's king buckets; waits for the network's input design, and drops by a decision if a network with buckets ships
+48. S025  **carried, DEC-394** -- retry searching losing captures after the quiets: its premise, capture history, is not in the tree (S023 v1 read H0) and the ordering measured slower three ways (DEC-022); waits for a capture history returned by a decision
+49. S265  **carried, DEC-394** -- a late capture or promotion that SEE does not call losing reduced on its own schedule by capture history: the same absent premise (DEC-258 (8), DEC-273); waits with S025
+50. S311  **carried, DEC-392 (3); parked by the owner, DEC-342** — a comment rule in `AGENTS.md` and `tools/comment_budget.py`: the owner parked the comment work as inconclusive and ruled "clean up the code" to be the code; waits for the owner's word, as parking it was
+51. S312  **carried with S311, DEC-392 (3)** — the log-shaped comment blocks become what the code cannot say, with current values, read old against new
+52. S313  **carried with S312, DEC-392 (3)** — five steps after S312, comment tokens per step are measured again and the cleanup's verdict recorded, zero included
+
+**Carried with no step file**, each to phase three unless it says otherwise:
+
+- **Search heuristics without a step**: threat-indexed, pawn-structure and low-ply quiet histories; double and negative
+  singular extensions (DEC-138); DEC-222 (1)'s two consumers of the correction, in quiescence and as a reduction and
+  margin input. Each is read against the hand-crafted evaluation's scale, and none has a measured band here.
+- **Evaluation terms without a step**: fifty-move damping of the static evaluation (DEC-258); fortress detection and a
+  castling-ability term (S217, DEC-192); an evaluation cache kept across moves (DEC-257), whose value is the
+  evaluation's cost, which a network changes.
+- **Parallel search** (DEC-175) and **the experiments DEC-014 named** sit in phase three after the carried points
+  (DEC-392 (5)); parallel search is worth nothing to the 1CPU entry (`adocs/past_the_mark_proposal.md`, section 4).
+- **Interface items** DEC-138 defers: pondering (the bare TODO in `command_ponderhit` goes in S386, the feature stays
+  absent), MultiPV, Chess960 and contempt. **And `go mate N`**: a missing feature, not a defect -- the engine accepts
+  it, logs it and searches as the rest of the line asks, or for its 1000 ms fallback when nothing else bounds the
+  search, and answers `bestmove`, as `MANUAL.md` documents and UCI allows for what is not implemented. No earlier
+  decision defers it (DEC-138 does not name it); DEC-394 does, by DEC-138's reason. S390 states them as limitations.
+- **The methods study's proposal 5**, its screen half (fresh games decide and report), with the screens of S102, S266
+  and S133; its refit half is DEC-381 (4)'s and was taken.
+- **DEC-381 (4)'s corpus regenerated by the converting engine**: S126 runs on the filter (DEC-387 (1)), and the next
+  fit of the hand-crafted evaluation is phase three's.
+- **The refit's and the proofs' leads**: S126's, the king-safety curve's endgame half switched off under a queen attack
+  by a weight at -512 that 1694 rows see, and parameter 1163's coverage if S126 does not land; S368's, a ninth pawn
+  refused, kings sharing the men's squares, fifteen men shared between tables and pawn arrays, a pawn's cells bounded
+  jointly, and `king_safety_packed` the first bound a uniform growth meets, at 1.333. Each binds only a later fit's
+  room.
+- **The reported score's reliability, in S028's form** (5582 moves of 98 games against Stockfish at 3000000 nodes,
+  2026-08-11): re-measured on the network engine, since the score it measures is the evaluation the network replaces
+  as the player; the release notes print S028's figures with their date and the refits they predate (S390).
+- **On H0 or no verdict of S126: DEC-258 (3)'s drift point and S374**, to the next block boundary, with S374's entry
+  moved here then.
+- **A shorter-than-true mate by another route**, which `MANUAL.md` records as not excluded and unmeasured: a search
+  question the network and its lane change.
+- **What S379 sends to phase three**, by its record (frame A: S and L).
+
+**Dropped by decision**, each recorded by DEC-394:
+
+- S013's late move reduction SPRT that never concluded: superseded by the reduction verdicts since (S098 v2, S236,
+  S261's lane), and nothing depends on it.
+- S015's quiescence SEE, never re-measured: folded into S022, which read H0 (v1) and no verdict (v2).
+- The enrichment pass, research sections written as steps near the top: it ends with phase one; a carried step gets
+  its research pass when it returns.
+- The methods study's proposal 1, a ridge toward the shipped vector: DEC-379 found its premise contradicted by the
+  readings.
+- The methods study's proposal 4, more anchors near the mark: done, by S152 (DEC-382 (2)) and S375.
+- S369's trade, `test_mate_pv` announcing KRvK's mate later: a measured trade accepted with mop-up (DEC-381 (2)).
+- Mate distance pruning and quiescence checks: refused by DEC-087, and they stay refused unless a phase-three
+  decision reopens them.
+
+### V. Phase two, not started
+
+53. S029  **phase two; parked, not started (DEC-054, DEC-179, DEC-378, DEC-384 (2)): nothing before phase one is closed** — a perspective network evaluation trained on chesso's own self-play
+54. S360  **phase two; parked with S029, not started (DEC-378, DEC-384 (2))** -- the network lane's step files written from the proposal's section 6, the owner's open choices restated whole

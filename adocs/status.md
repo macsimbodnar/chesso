@@ -7,6 +7,49 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 16:04: the plan is restructured for the close of phase one (DEC-394); the release's steps S385 to S392 and three fillers filed
+
+- **`plan.md` is rewritten for the close** on the owner's rulings of today (DEC-392), as DEC-394 records the triage
+  applied after an independent fast check of the first draft. The Open list is in five parts, 54 entries numbered
+  through: **I in progress** (S126, S384, S374 on an H1 of S126 only, S379, S380), **II finished in phase one** (26
+  fillers and defects: every DEC-171 filler closes inside the phase, S393, S394 and S395 among them), **III the
+  release's own steps** (S385 provenance audit, S386 code clean-up, S387 version stamp 1.0.0, S388 final second tier
+  and mutation pass, S366 moved in, S389 release gauntlet **on an H1 of S126 only**, S390 notes at the top of
+  `MANUAL.md`, S391 the phase's record, S392 the cut), **IV carried out of phase one by name** (12 step files: S127
+  behind the first shipped net with its phase not ruled, and S129, S032, S030, S102, S266, S133, S025, S265, S311 to
+  S313 to phase three; 32 named items without a step file in eleven bullets), with seven entries under "Dropped by
+  decision", and **V phase two, not started** (S029, S360). No reserve section is left. The header, "Where chesso
+  stands" and "What this costs" are re-derived to today, from the ledger at 68 rows, the last S369 (`b5948dd`).
+- **Filed with it:** S393 (`setoption name Hash` that cannot be allocated in full is reported over UCI, a DEC-171 (b)
+  defect), S394 (the tuner fixture's thin-margin goldens re-derived by script and `test_tuner_box.sh`'s `tail -n 37`
+  replaced by the layout's offsets), S395 (`datagen`, `feature_audit` and `margin_census` refuse a number they cannot
+  read whole). `go mate N` is classed a missing feature, deferred by DEC-394 with DEC-138's interface items.
+- **Rules of the close the list carries:** no `src/` change lands between S126's REF commit and its close; the
+  harness batch (S371, S377, S361, S356, S363, S355, S372) lands after S380's games, S126's SPRT and S374's points
+  where taken, nothing is played between its first change and its **one** 1000-game A/A (bisected by change if it
+  fails), and each step editing `rating.sh` shows its argument list byte-identical or a rated smoke is read before
+  S389 (amends DEC-385 (6) and DEC-389's consequences); the drift points are taken on an H1 of S126 only; no speed
+  change lands in phase one (it is decided by SPRT and on H0 would force the release gauntlet); S389 plays the plain
+  Release build DEC-389 was read on, and S390 says so beside S366's speed ratio for the shipped binaries; the corpus
+  regeneration is carried to phase three (amends DEC-387 (1)).
+- **The path to the version, machine-hours low / middle / high:** on an H1 of S126 **64.9 / 81.5 / 102.0**; on H0 or
+  no verdict **36.6 / 52.7 / 77.2**; on H0 then an H1 at 32+0.32 **77.5 / 94.1 / 114.6**. Shared by every path 32.8 /
+  48.9 / 64.6, of which S388's mutation pass (265 mutants) is 12.9 to 17.7 h. The release gauntlet is 30.4 / 30.8 /
+  35.0 h on sixteen anchors.
+- **Step files amended** (dated sections, headers unchanged): S127 (behind the first shipped net, no phase), S129
+  (carried, and why), S345 (what its answers now decide), S365 (its report goes to S395), S366 (moved into part III).
+  **Next free step id: S396.** Next free decision id after DEC-394: DEC-395.
+- **Still the owner's** (DEC-394 (9), each in DEC-265's form there): the wording of `AGENTS.md`'s DATA rule for the
+  trimmer's third block; `--no-tests=error` in `AGENTS.md`'s TESTS command; the weekly Debug list (DEC-167 (2));
+  and, each at its own time, the trainer and its dependency (phase two), DEC-371 (9)'s ruling on an H1 of S126,
+  S389's anchors on S380's recommendation and the anchors' harness warnings, the drift pin if S374's near point
+  passes, a stopping rule if S373 finds one, the bishop-and-knight term with S129, a third party's terms S385 finds
+  doubtful, and the transition at S392.
+- **Next for the plan:** S380's stages tonight and S126's SPRT from the morning of 2026-12-05, each with the
+  machine alone and no agent working (their load readings void a run otherwise); after them, in list order, the
+  entries that own no run, part II's `src/` fillers written in worktrees and landed only after S126 closes
+  (DEC-260).
+
 ## 2026-12-04 15:50: S126's SPRT is pre-registered (DEC-393); this commit is its reference
 
 - **S126:** the reference of the one `{0, 5}` SPRT at 8+0.08 is the commit that carries this entry; the candidate

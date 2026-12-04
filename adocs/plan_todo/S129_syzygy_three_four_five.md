@@ -83,3 +83,13 @@ is why it sits at the end and is marked optional rather than dropped: it is
 real Elo, it is allowed, and it is the last thing to reach for. If the
 three-to-five figure ever comes back near Minic's zero, dropping the step is
 the honest outcome and it is a decision, not a tidy-up.
+
+## Carried to phase three, 2026-12-04, DEC-392 (2) and DEC-394
+
+The owner's ruling: S345, the documents-only feasibility check, runs now; this step is carried to phase three
+whatever S345 reads, and S345 writes its answer ("retire", "keep" or "keep as a different step") into this file for
+then. The release notes state the conversion rates the engine still has in the endings this step answers -- bishop
+and knight, queen against rook, rook and pawn against rook (DEC-381 (3)) -- as a known limitation (S390). Carried
+with it and not ruled: a hand-written bishop-and-knight term from a published description, with a direct guard test
+and a non-regression SPRT in S369's form (the triage's option (d) of 2026-12-02). It was not put to the owner on
+2026-12-04 (DEC-392 (2)) and is asked beside this step when phase three takes it up.

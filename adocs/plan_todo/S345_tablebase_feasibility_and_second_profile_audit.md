@@ -22,3 +22,13 @@ about 1 % and 1 to 3 %, at or under what DEC-266 says this machine resolves, whi
 
 One Opus subagent. Part (1) needs no machine. Part (2) needs a quiet compile window of about half an hour and is
 taken when the coordinator opens one.
+
+## Amended 2026-12-04, DEC-392 (2) and DEC-394: what its answers now decide
+
+Still phase one's, now (DEC-392 (2)). The goal's "kept, retired or replaced" is read for phase three: S129 is carried
+there by the owner's ruling whatever (1) reads, and (1)'s answer is written into S129's file for then; S032 and S030
+are carried there by DEC-394, and (3)'s ranked list is written into each of their files. No speed change lands in
+phase one on this reading: a speed change alters timed play and is decided by SPRT (MEASUREMENT), and on an H0 of
+S126 it alone would force the release gauntlet (S389), which DEC-392 (1) plays only on an H1. (2)'s profile is also the hand-crafted
+evaluation's cost at the release, the figure a network's cost is later compared against. `touches:` keeps
+`adocs/plan.md`, for the coordinator to carry (1)'s answer into the Open list's part IV entry for S129.

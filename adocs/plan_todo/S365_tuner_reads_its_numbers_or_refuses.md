@@ -15,3 +15,10 @@ done:
 `2026-12-01_tools_methods-F09`, low. A fit launched with a mistyped lambda runs for tens of minutes as a different
 experiment and exits 0. S126's fit was launched by a script with literal numbers and is not affected. Lands after
 S126 closes, so the tuner a fit froze is not edited under it.
+
+## Amended 2026-12-04, DEC-394: what its `excludes:` reports goes to S395
+
+`feature_audit`, `datagen` and `margin_census` keep their place in `excludes:`: their option parsing is S395's, filed
+for it, and S395 reuses this step's end-pointer check. This step's report on them, the `excludes:` clause's "read and
+reported in the step file", is S395's input; a fix that is the same one-line change may still land here, and S395
+then records it as done.
