@@ -1,0 +1,13 @@
+# S380: the ten admitted probes, a fixed list (review 1, F13). The PGN sha256 is filled when the games may be read
+# (after S375's last run is read), by sha256sum of each directory's games.pgn, in the commit that carries the code.
+directory	record	pgn_sha256
+s152_probe_FabChess_v1.16_BMI2_20261202_115334	S152_probe_fabchess.txt	0aa3cb19d2a41812db43f98a68538050df31fff8bc793b64c4817539bc1f6a26
+s152_probe_Nawito_22.07_20261202_121912	S152_probe_nawito.txt	179d22275c1b6c39755315c7af2ad901c5b4a8db987c87678b19e7598d8441f2
+s152_probe_Puffin_5.0_20261202_124146	S152_probe_puffin.txt	fc6796d63fa29bad4209f8e8a0ab09bbdf6e91b1cb69d45e74843a231b79061a
+s152_probe_Altair_20261203_090857	S375_probe_altair-3.0.0.txt	56a0840bcb0ac9843e974f0c1a744512c3ab8b2e17afa6f07bb93f075ac5d6c7
+s152_probe_Counter_3.7_20261203_092903	S375_probe_counter-3.7.txt	4c070b86a1cec6351682a9f0dccf364072431809bab2b35dde3e1177f72a9849
+s152_probe_Marvin_3.5.0_20261203_095009	S375_probe_marvin-3.5.0.txt	dc707d319a9651dc5bcf4ec5ca314d93e9d99526c725658c90918fbfa2026005
+s152_probe_Topple_0.7.5_20261203_101115	S375_probe_topple-0.7.5.txt	3242caaec6c4e9f26c829d255ef704530f6bf8e52356976b06fd2c89a1c2f2d6
+s152_probe_Drofa_3.1.0_20261203_103321	S375_probe_drofa-3.1.0.txt	650deb8988184313c6c88eb832db472b7a2e4ea93f65472410087cdbdcc13626
+s152_probe_Inanis_1.5.0_20261203_111658	S375_probe_inanis-1.5.0.txt	4e0bb6f56afec847e6fb1730c753bab17a9a2b31d30508b0cd45e66c243562be
+s152_probe_Bread_Engine_1.6.0_20261203_120028	S375_probe_bread-1.6.0.txt	19f867a67c854f70fcfe40e0916b563c366a7498a14c2472a4fe55b1f9e68268

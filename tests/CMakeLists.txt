@@ -827,6 +827,37 @@ add_test(NAME test_s368_bounds
          COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S368_bounds.py --self-test)
 set_tests_properties(test_s368_bounds PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S380: adocs/data/S380_causes.py, why the anchors disagree. The method's gate on a planted git repository (its
+# own commit, a moved step file with records after the marker, an edited method, a commit off HEAD's line); the
+# line structure of planted fastchess-shaped runs (one group of shared lines, a probe's two halves, six arms at
+# a round count that splits them and one that does not, a partial overlap flagged); the fit against exact
+# scores and against ordo on planted games when ordo is on PATH; the zero, e1, e2, e3, o-read and count modes
+# end to end on planted runs and records, S375's two pooled sets among them, with ordo replaced by the fit;
+# both sides of every decision rule. ~15 s beside a six-worker Stockfish run, stdlib only, nothing built, no
+# engine.
+add_test(NAME test_s380_causes
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S380_causes.py --self-test)
+set_tests_properties(test_s380_causes PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S380: adocs/data/S380_stage.sh's check paths with stub engines and a stub fastchess in a planted repository:
+# E4 refused, E2's three option lines matched by name, type and default whatever follows (a changed default
+# refused), E3 refused without its trigger, a live fastchess refused before anything. Skipped (77) off this
+# machine (the book, /proc, md5sum, 12 cores, the pinned kernel) or while anything the stage's orphan check
+# matches is alive, Stockfish included. Nothing is played. Each stage run starts in a new second: the stage
+# names its directory by the second and refuses one that exists. ~5 s, 2 CPU-s.
+add_test(NAME test_s380_stage
+         COMMAND python3 -I ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py checks)
+set_tests_properties(test_s380_stage PROPERTIES LABELS "fast" TIMEOUT 120 SKIP_RETURN_CODE 77)
+# The stage's run path (review 2, N1): a stub fastchess writing planted games, censuses planted by hand -- a
+# killed launch closed by `abandon`, every hub played then valid on a standing census, an error and no event on
+# a census the reader gives no verdict on, void on an empty census, a row cut short, a census never taken and a
+# foreign load (one more launch allowed), a unit void twice not launched again, a process left alive stopping
+# the next hub, the ruled stop (TERM to the stage's group) recorded void by the trap, a short PGN void before
+# played. ~40 s, ~33 CPU-s beside a six-worker Stockfish run.
+add_test(NAME test_s380_stage_run
+         COMMAND python3 -I ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py run)
+set_tests_properties(test_s380_stage_run PROPERTIES LABELS "fast" TIMEOUT 300 SKIP_RETURN_CODE 77)
+
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one
 # engine, recorded, and two games sent a position at every ply are replayed
