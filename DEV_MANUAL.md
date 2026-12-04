@@ -4815,9 +4815,11 @@ older self, on the self-play scale every verdict here is taken on, where
 `rating.sh` plays external engines with published figures and answers an
 absolute number. Not the gauntlet either — DEC-108 re-rates the engine near
 the goal and not at a block boundary, and its rating is the newest dated
-reading in `adocs/specs.md`: since 2026-12-02 S152's claim, over nine anchors,
-met by DEC-258 (1) (R 3034.87 >= 3000 at 10+0.2); not certain by DEC-385
-(R - h 2997.55 at 10+0.2, 3017.41 at 30+0.6). Not a verdict, and not an
+reading in `adocs/specs.md`: since 2026-12-04 S375's, certain by DEC-385 over
+sixteen anchors (R - h 3023.17 at 10+0.2, 3029.91 at 30+0.6, DEC-389; the
+interval covers less than its nominal 95 %, DEC-385 (2)), beside S152's claim of
+2026-12-02 over nine anchors, met by DEC-258 (1) (R 3034.87 >= 3000 at 10+0.2).
+Not a verdict, and not an
 attribution: a fixed match gives a sum, and per-patch attribution is what it
 cannot give, so nothing in the engine changes on any
 outcome of it. At 1000 pairs a point carries about ±11.6 logistic Elo, so two
@@ -5249,9 +5251,11 @@ the SPRT; a rated run over the sixteen anchors in `references.tsv` since S375
 costs about 7 h 15 m to 8 h 40 m at 10+0.2 -- S152's claim played 6012 games in
 4 h 18 m 49 s, 1393.7 games an hour, S267's second gauntlet read 1470, S264's
 smoke run 1299 and S375's extension, every pairing near the mark, 1231 (4676
-games in 3 h 47 m 55 s), so `668 x pairings / 1470` to `/ 1231` hours, and three to
-three and a half times that at 30+0.6 (S152's second control read 461.7 games an
-hour, S375's extension 406.4, 4676 games in 11 h 30 m 21 s) -- and "substantial" is
+games in 3 h 47 m 55 s), so `668 x pairings / 1470` to `/ 1231` hours; and about
+23 h 10 m to 26 h 20 m at 30+0.6, `668 x pairings / 461.7` to `/ 406.4` hours,
+three times the 10+0.2 hours as each run set measured it (S152's two controls
+1393.7 and 461.7 games an hour, 3.02; S375's extension 1231.0 and 406.4, 3.03,
+4676 games in 11 h 30 m 21 s) -- and "substantial" is
 the owner's judgement rather than something an agent totals up and books for
 itself.
 
@@ -5489,15 +5493,22 @@ tight enough — `ordo` takes the combined file, and both runs must use the same
 binaries and the same time control. No number of games narrows a disagreement
 between the references themselves; that is what the anchor sweep reports.
 
-**Last result: S152's claim, met by DEC-258 (1) (R 3034.87 >= 3000 at
-10+0.2); not certain by DEC-385 (R - h 2997.55 at 10+0.2, 3017.41 at
-30+0.6).** Nine anchors from seven families, 6012 games of `0178dd8` at each
-control, `Hash=128`, the list computed 2026-11-28: at 10+0.2 (2026-12-02) R
-3034.87, h ±37.32, 2997.55 to 3072.19, spread 140.9; at 30+0.6 (2026-12-03) R
-3043.94, h ±26.53, 3017.41 to 3070.48, spread 119.9. DEC-258 (1), the
-pre-registered rule, reads the point estimate at 10+0.2. DEC-385 is the
-owner's bar for certainty, R - h at or above 3000 at both controls, set after
-the claim had been read; S375 extends the anchor set to decide it.
+**Last result: certain by DEC-385 (DEC-389), R - h 3023.17 at 10+0.2 and
+3029.91 at 30+0.6 over sixteen anchors (S375); S152's claim, met by DEC-258 (1)
+(R 3034.87 >= 3000 at 10+0.2).** S152 read nine anchors from seven families,
+6012 games of `0178dd8` at each control, `Hash=128`, the list computed
+2026-11-28: at 10+0.2 (2026-12-02) R 3034.87, h ±37.32, 2997.55 to 3072.19,
+spread 140.9; at 30+0.6 (2026-12-03) R 3043.94, h ±26.53, 3017.41 to 3070.48,
+spread 119.9. DEC-258 (1), the pre-registered rule, reads the point estimate at
+10+0.2. DEC-385 is the owner's bar for certainty, R - h at or above 3000 at both
+controls, set after the claim had been read. S375 added seven anchors and played
+the claim's engine, shown to be `0178dd8`'s by four gates, 4676 games against
+them at each control, read in one sweep with the claim's games: over sixteen
+anchors, at 10+0.2 (2026-12-03) R 3045.69, h ±22.52, 3023.17 to 3068.21, spread
+153.0; at 30+0.6 (2026-12-04) R 3044.32, h ±14.41, 3029.91 to 3058.73, spread
+120.1 (`adocs/data/S375_ext_10_reading.txt`, `adocs/data/S375_ext_30_reading.txt`).
+The interval covers less than its nominal 95 %, the set having been extended after
+the first interval missed; no correction is applied (DEC-385 (2)).
 
 Beside h, and neither effect measured: the conditions differ from the list's.
 The list plays "Ponder off, General book up to 12 moves, up to 6 piece EGTB"

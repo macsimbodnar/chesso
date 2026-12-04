@@ -30,9 +30,11 @@ are closed or moved to phase three by name, the code is cleaned up and the
 engine is versioned. Phase two adds the network. Phase three re-evaluates what
 phase one carried over. `adocs/plan.md` is phase one. DEC-384.
 
-**Measured strength, 2026-12-02: the 3000 claim is met by DEC-258 (1) (R 3034.87
->= 3000 at 10+0.2); not certain by DEC-385 (R - h 2997.55 at 10+0.2, 3017.41 at
-30+0.6).** The anchor mean R over 9 anchors is 3034.9 on the CCRL Blitz scale at
+**Measured strength, 2026-12-04: the 3000 claim is met by DEC-258 (1) (R 3034.87
+>= 3000 at 10+0.2 over nine anchors, 2026-12-02), and the rating is certain by
+DEC-385 over sixteen anchors (R - h 3023.17 at 10+0.2 and 3029.91 at 30+0.6,
+S375, DEC-389; the interval covers less than its nominal 95 %).** The anchor
+mean R over 9 anchors is 3034.9 on the CCRL Blitz scale at
 10+0.2, h +/- 37.3, the interval 2997.5 to 3072.2, spread 140.9 (S152, DEC-258
 (1), `adocs/data/S152_gauntlet_reading.txt`). 6012 games of `0178dd8` at 10+0.2,
 Hash 128, against 9 anchors from 7 families on the list computed 2026-11-28:

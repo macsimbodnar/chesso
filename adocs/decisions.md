@@ -18988,3 +18988,41 @@ Consequences: `specs.md`'s measured strength states the rating as certain with b
               on the claim's harness, and then takes its 1000-game A/A (DEC-385 (6) held the harness until
               S375's last game). A rated run over the sixteen anchors now costs about 7.3 to 8.7 hours at 10+0.2 and 23
               to 26 hours at 30+0.6 (1231 to 1470 and 406.4 to 461.7 games an hour measured).
+
+## DEC-390  2026-12-04  S375's record corrected in five statements after the fast check of its closing commit
+Tags:         rating, certainty, record, correction, fast-check, archive, orphans, release, manifest, s375, s380,
+              dec-389, dec-385, dec-384, dec-235
+Context:      The fast check over `19379d5` (a clean reviewer, read-only) reproduced every figure of the reading
+              from the sixteen solves at each control and found statements of the record that are wrong, stale
+              or unsupported by a committed file. S375's step file is in `plan_done/` and is not edited; the
+              corrections are recorded here.
+Decision:     By the coordinator. DEC-389's verdict stands unchanged; these statements are corrected.
+              (1) **The archive.** The step file's reading of accept (5) says "The archive is not yet built ...
+              run after this commit". It was written before the archive and committed after it: the archive
+              was built at 08:19 on 2026-12-04, moved to the owner's folder and verified there by its sidecar
+              before the commit at 08:33. The `done:` stamp and the step file's closing section state the fact
+              (66884100 bytes, sha256 `778c2a52...`); accept (5) holds.
+              (2) **The orphan checks at 30+0.6** are in no committed file. From the coordinator's session:
+              before the launch, 2026-12-03 20:40:08, the check printed nothing (its pattern widened by the
+              tuner, datagen and Stockfish, S126's fit having ended at 20:39); the watcher ended 0 on the
+              run's marker; after the marker, 2026-12-04 08:11:25, before the read, the check printed nothing.
+              (3) **Accept (2), as it was met.** Twelve candidates were fetched. Ten were installed by the
+              step's Install procedure and admitted or rejected by S152's A0 to A5 unchanged. Halogen 8.1 and
+              Mr Bob 1.0.0 failed to build, were refused under the step's own rule R5.2 and were never probed.
+              "Each installed by S152's Install loop" in the accept's header reads so; S371's clause is
+              DEC-385 (6)'s.
+              (4) **DEC-389 (5) said more than was decided.** "On the sixteen-anchor manifest" is not in
+              DEC-385, whose Consequences say only that the release gets "its own full gauntlet at both
+              controls either way (the coordinator's assumption, flagged to the owner)". Which anchors the
+              release's gauntlet plays is not decided: S380 ends with a recommendation for that run, put to
+              the owner in DEC-265's form.
+              (5) **The coverage sentence binds wherever the verdict is stated** (DEC-385 (2)): the interval
+              covers less than its nominal 95 %. The `done:` stamp states the verdict without it; DEC-389 (2)
+              carries it for the stamp. `specs.md`'s headline, `plan.md`'s "Where chesso stands" and
+              `DEV_MANUAL.md`'s two statements of the newest reading still said "not certain" after `19379d5`
+              and are brought to the reading in this decision's commit, as is `DEV_MANUAL.md`'s cost of a
+              run at 30+0.6, which disagreed with `specs.md`'s hours.
+Why:          A record that contradicts itself is read later at its weaker statement.
+Rejected:     Editing the step file in `plan_done/` (history is not edited). Leaving the stale lines to the
+              plan's restructure (`specs.md` holds current state and wins over plan and status).
+Consequences: None for the verdict or the order of work.

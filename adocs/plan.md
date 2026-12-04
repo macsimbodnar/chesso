@@ -29,8 +29,10 @@ hand-crafted work, never to the network early (DEC-179).
 ## Where chesso stands, 2026-12-01
 
 **2026-12-03, ahead of this section's next re-derivation: the claim is read.** R 3034.87 over nine anchors at 10+0.2
-on `0178dd8` (bench 4586026): met by DEC-258 (1), the pre-registered point estimate; not certain by DEC-385 (R - h
-2997.55 at 10+0.2; 3017.41 at 30+0.6, where R read 3043.94). The record is
+on `0178dd8` (bench 4586026): met by DEC-258 (1), the pre-registered point estimate; not certain by DEC-385 on those nine (R - h
+2997.55 at 10+0.2; 3017.41 at 30+0.6, where R read 3043.94). **2026-12-04: certain on sixteen anchors** (S375,
+DEC-389: R - h 3023.17 at 10+0.2 and 3029.91 at 30+0.6, an interval that covers less than its nominal 95 %,
+DEC-385 (2)). The record is
 `adocs/plan_done/S152_rating_checkpoint_after_search_block.md`. The text below is the 2026-12-01 derivation and
 is re-derived when this file is restructured for the close of phase one (DEC-384).
 
@@ -500,7 +502,7 @@ and rewriting `status.md` -- deliberately, in the completing commit.
 
 ## Open
 
-**2026-12-04: S375 read certain at both controls (DEC-389), R - h 3023.17 at 10+0.2 and 3029.91 at 30+0.6 over sixteen anchors, and is closed.** That is the first of DEC-384's three conditions for the end of phase one; the other two, the open points closed or moved to phase three by name with the code cleaned up, and the engine versioned, are what this list now serves, and nothing of a network starts before them. The machine: S379's oracle stages (frame A since 2026-12-04, then B and C); S368 lands, and S126's selection and guard follow it; S380's method and scripts are committed and its timed stages take a night, on the claim's harness; S371 lands after S380's games with its 1000-game A/A, S377 with it and S378 behind it. The two paragraphs after this one are the order's history up to 2026-12-03.
+**2026-12-04: S375 read certain at both controls (DEC-389), R - h 3023.17 at 10+0.2 and 3029.91 at 30+0.6 over sixteen anchors, and is closed.** The interval covers less than its nominal 95 %, the set having been extended after the first interval missed (DEC-385 (2)). That is the first of DEC-384's three conditions for the end of phase one; the other two, the open points closed or moved to phase three by name with the code cleaned up, and the engine versioned, are what this list now serves, and nothing of a network starts before them. The machine: S379's oracle stages (frame A since 2026-12-04, then B and C); S368 lands, and S126's selection and guard follow it; S380's method and scripts are committed and its timed stages take a night, on the claim's harness; S371 lands after S380's games with its 1000-game A/A, S377 with it and S378 behind it. The two paragraphs after this one are the order's history up to 2026-12-03.
 
 **Reordered 2026-12-03 on S152's reading and the owner's rulings of 2026-12-02 (DEC-384, DEC-385, DEC-386).** The claim read R 3034.87 at 10+0.2 and is met by DEC-258 (1). The owner's bar for the end of phase one is the whole interval at both controls, which 10+0.2 misses by 2.45, so the machine goes to S375: S370 before its installs (closed 2026-12-03), then the probes (S375's preparation and the census fix its reading passes through, S376, from the claim's review, `adocs/audit/2026-12-03_claim.md`, landed on 2026-12-03), the pooled reading at 10+0.2 and, on a pass, at 30+0.6. S126's refit goes beside and behind it on the filtered labels. S371, S377 and S378 wait for S375's last run, because the first two change scripts its runs pin and the third builds on the first. Phase one is then closed, not stopped (DEC-384): the triage of every entry below into finish now, move to phase three by name, or drop; the two studies the owner asked for, filed on 2026-12-03 as S379 (where the gauntlet's games are lost) and S380 (why the anchors disagree); and the release's own steps, which get their step files and their entries when this list is restructured on the owner's answers about the close-out's scope. The paragraph after this one is the order's history up to 2026-12-02.
 
