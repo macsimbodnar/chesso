@@ -2012,3 +2012,61 @@ for a fit a selection made elsewhere chose, and for two fits one after the other
 3. The fixtures are in the session scratchpad, outside every accepted tree, each header marked; the morning's clones
    under `.tuning/coord/` are removed. The real T0, read DRY, passes every check of the fit and the guard and stops at
    the margin (no paste yet).
+
+**2026-12-04, the paste chain for T0** (the coordinator's go of that day; the worktree on `20a120a`, `git apply -R
+--check` of S126_bind's diff clean). T0's decided round pasted, `verify_fit.py` 1214 of 1214, `params-check`,
+`paste-check` and `src-check` passing; bench 4586026 -> 4299093. Every golden the paste moves re-derived by its own script,
+each run's output under `.tuning/coord/S126/restart/goldens/`, the readings in `adocs/data/S126_goldens.txt`; the S170
+grid is `adocs/data/S126_sweep_s170.txt`. The owner's mate stops hold: `EXACT_FLOOR` 162 shipping against 157 (156
+weakened), `MATE_IN_THREE_FLOOR` 12 against 11, no mate-carry ceiling rising. Read DRY with its bracketed lines filled
+(`.tuning/coord/S126/restart/S126_sprt_fill.diff`), `S126_sprt.sh` passes every check and stops at the exec. Held for
+rulings, each red and none a golden its script answers (`S126_goldens.txt` section 12): the gradient case's 1e-6 at
+1132, 1.00456e-5, and the planted case's at 74, 1.293e-6 -- DEC-344 (9)'s owner's stop under DEC-361, the 1132 reading
+following from S102's coverage program dropping its first pair; parameter 1163, the curve's endgame queen-attacker
+weight, flat on the fixture; the threat_king plant's 32000 epochs, recovered at 96000 and 128000; and `test_s368_bounds`'
+self-test, whose `between` plants need the tree's constants to pass the form before S368. M06a, the ply-2 clause's
+mutant, survives that case on the paste and is still killed by the fast suite ("a root mated in two reports the mate
+even where its node could pass", and `test_mate_carry`).
+
+**2026-12-04, the coordinator's rulings on the paste chain (DEC-393).** (1) `test_tuner_gradient`'s 1e-6 recurrence
+rides red in DEC-334's form, DEC-371 (9)'s own words: the SPRT plays the staged tree and the owner rules only on H1; the
+fixture stays as its scripts re-derive it, the dropped pair not kept by hand. (2) Parameter 1163's flat gradient rides
+with (1); on H1, before the landing, `S126_coverage_rows.cpp` in S121's rule, its block appended last. (3) The
+threat_king plant runs 96000 epochs, the smallest measured green; the tolerance and the planted values do not move.
+Read after it: under ctest's 60 s Release ceiling the threats entry then times out (60.06 s with S379's oracle on the
+machine; 63 s standalone, 34 s at 32000), so it stays red in the Release build; moving threat_king into a family of its
+own under the `slow` label, as S122 did for king_curve, or the entry's ctest TIMEOUT raised with the case kept under
+`fast`, is the coordinator's at the landing, neither taken now; the measured times and each one's gate cost are in
+`adocs/data/S126_goldens.txt` section 12 (381 s under gate_extra's sanitizer, where it passes).
+(4) `test_s368_bounds` rides for the run and becomes S384, closed before an H1 lands. (5) M06a is a finding and not a
+blocker: the fast suite still kills it; the ply-2 case must kill it again before an H1 lands, re-picked by its script.
+
+**The owner's question on H1, DEC-265's form: the 1e-6 recurrence.**
+*Why it is asked.* DEC-344 (9)'s stop (DEC-371 (9)): a recurrence on `test_tuner_gradient`'s 1e-6 under DEC-361's
+per-column step is the owner's. On the re-derived fixture "gradient() is the derivative of the error it descends" reads
+its worst relative error **1.00456e-5 at parameter 1132**, `ks_defenders_eg` (shipped 0, the screen's dropped
+defenders), and "a planted error in the gradient reads red under the scaled step" reads its clean case **1.293e-6 at
+74**, its smallest non-zero gradient (|g| 1.64e-9). On 20a120a's fixture with the paste the first read 1.37608e-7 at
+877. Variants, each the case rebuilt on an export of the paste: with S102's first pair kept (`3KN2r/2PP4/8/2k5/8/8/8/8
+b` and its mirror, which S102's program drops because the rows re-picked above it close outpost[3] and outpost[4]),
+**8.39744e-7 at 74**; with S122's DEC-316 pair in place of S101's, **1.20731e-5 at 1132**. So the 1132 reading follows
+from the fixture losing that pair, the class DEC-316 and DEC-361 name (a weight near stationary on the fixture), and no
+script now picks rows for 1132. Nothing here reaches play: the cases test the tuner's gradient.
+*What each answer implies.* (a) **A pair for 1132 by DEC-316's rule** (S101's `S101_gradient_rows.cpp` with TARGET
+1132, written as a new script before it runs), appended after the coverage blocks: the fixture's goldens (`CLAMP_PUSH`,
+the walk, `ADAGRAD_HOLD_STEP`, DEC-316's pair) re-run; about an hour of agent work and minutes of machine; risk, the
+next refit moves another weight past the bound, the class returning as DEC-361 foresaw. (b) **DEC-361's B2**, the root
+mean square scale, or another step: unbuilt, unmeasured here. (c) **Accept the reading** as the truncation term of a
+near-stationary weight: a test left red, which the gate forbids; it would need the bound or the case changed, which is
+relaxing a test. Recommended: (a), the answer DEC-316 and DEC-356 already gave the class, with 1163's coverage
+(ruling 2) built in the same pass so the fixture moves once.
+
+**2026-12-04, after `gate_extra`: M06a's direct guard and the mutation pass's second phase** (DEC-393 (5)). The ply-2
+case re-picked by `adocs/data/S126_rfp_ply2.py`, S252's scratch profile tracked, over the 186 defender nodes of
+`adocs/data/S145_mate_set.tsv`: 30 separate on the paste against M06a, one with S252's shape (the shipped build reporting
+`mate -2` at every depth from 4 to 12, M06a at none), row 79's third defender node, `7K/5r2/5k2/8/8/p2p1p1p/P2P1P1P/4BRBR
+w`, its row's next node the ply-2 node. `first_exact` 4 shipped, 0 under M06a; the case green shipped and red under M06a
+at its `first_exact` clause, its two drives' preconditions holding; Stockfish reads the root `Mate(-2)` and the ply-2 node
+`Mate(-1)`. The six mutants the re-mined rows were picked for -- B04, C02, C05, C07, R02, MW02 -- each die in the fast
+suite on an export of the candidate, each in its row's own case (`adocs/data/S126_goldens.txt` sections 8 and 13). So
+nothing of (5) is owed before an H1 beyond the record.

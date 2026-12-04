@@ -19115,3 +19115,63 @@ Consequences: `plan.md` is restructured for the close on these answers: every op
               and the cut). Still the owner's and open: the trainer and its dependency (phase two), the wording of
               `AGENTS.md`'s DATA rule and of `--no-tests=error`, the weekly Debug list, and, only on an H1 of
               S126's SPRT, the ruling DEC-371 (9) reserves to him.
+
+## DEC-393  2026-12-04  S126's SPRT plays T0's staged paste over three red tests, none of play; what rides to an H1 and what is owed before a landing
+Tags:         refit, sprt, pre-registration, paste, goldens, tuner, gradient, mate-guards, mutation, timeout, s126,
+              s384, s382, s383, s381, s374, dec-371, dec-334, dec-361, dec-316, dec-305, dec-142, dec-143, dec-391,
+              dec-392
+Context:      `select` chose T0 (+0.00096203 +/- 0.00009033 over HEAD on the side sample at its own K per phase
+              bucket; T1 +0.00091147) and the guard on the fresh sample passed for it (+0.00157327 +/- 0.00009970,
+              read once, recorded). T0 was pasted in S126's worktree: bench 4586026 -> 4299093, `verify_fit.py`
+              1214 of 1214, the paste, source and parameter checks passing, `LazyEvalMargin` 275 -> 300,
+              `CorrHistMax`'s top 84 -> 99. Every golden was re-derived by its script
+              (`adocs/data/S126_goldens.txt` in the candidate). The mate guards hold: `EXACT_FLOOR` 162 shipping
+              and 156 weakened against 157, `MATE_IN_THREE_FLOOR` 12 and 12 against 11, no mate-carry ceiling
+              rising. The Debug self-play is clean. `tools/gate_extra.sh` on the staged tree reads its Debug and
+              perft stages green and its sanitizer and clang stages red on the tests named below alone, with no
+              sanitizer report. Both gated builds read 75 of 78.
+Decision:     By the coordinator on the owner's delegation (few questions, correctness first), in DEC-334's form.
+              (1) **The 1e-6 recurrence rides, and is the owner's on an H1.** On the fixture its scripts
+              re-derived, `test_tuner_gradient` reads 1.00456e-5 at parameter 1132 (the king-safety defenders'
+              endgame weight, shipped 0) and 1.293e-6 at 74. DEC-371 (9) decided this case before it happened:
+              the SPRT plays the staged tree and the owner rules only on H1. The fixture stays as its scripts
+              derive it (DEC-142): S102's coverage program now drops its first pair, and with that pair kept by
+              hand the case would read 8.40e-7; it is not kept.
+              (2) **One fitted column is flat on the fixture** (parameter 1163, the curve's endgame
+              queen-attacker weight). A coverage gap, not the owner's: on an H1, before the landing, a
+              coverage-rows program in S121's rule, its rows appended last.
+              (3) **The threats plant's budget is 96000 epochs**, the smallest measured green (32000 reads 10.73
+              against a plant of 3, 64000 reads 3.598, 96000 and 128000 recover), on S125's precedent that a
+              budget is not a golden; the tolerance and the plant do not move. At 96000 the case takes 63
+              seconds against ctest's 60 for it, so it reads Timeout in the gated builds and rides red. Before an
+              H1 lands it is made green one of two ways, the coordinator's at the landing: the entry's timeout
+              raised with the case kept under `fast`, or the family under `slow` as S122 did for the curve.
+              (4) **`test_s368_bounds`' self-test rides red and is step S384**: its plants assume the tree's
+              constants pass the forms before S368, and T0's read 40759 and 43123 there. Closed before an H1
+              lands.
+              (5) **The mutants.** The ply-2 clause's mutant had lost its direct guard's kill on the pasted tree
+              while still dying elsewhere in the suite; the case was re-picked by a script the candidate adds
+              (`adocs/data/S126_rfp_ply2.py`) and kills it again. The mutation pass's second phase killed all six
+              of its mutants, each by its re-mined row's own case. DEC-305's form applies to nothing here: no
+              mate-safety property is red.
+              (6) **The run.** The reference is the commit that carries this entry, pinned in
+              `adocs/data/S126_sprt.sh` by its parent `00433ae` and by its `src/` tree, `5c695bf`'s (DEC-391
+              (2)). The candidate is that commit plus the staged paste, played uncommitted in `fastchess.sh`'s
+              dirty-tree mode: `{0, 5}` nElo at 8+0.08, 41861 games at the midpoint (19.84 h), 25591 on a bound
+              (12.13 h), cap 20950 rounds, ceiling 40 h, the abort rule and the three outcomes as the script
+              states them (DEC-143, DEC-371 (10)). It starts after S380's stages, on the morning of 2026-12-05,
+              the machine alone.
+              (7) **On an H1, before any commit:** the owner's ruling of (1); (2), (3) and (4) closed; the fast
+              check over the paste's diff, which waits for the verdict as in DEC-334 (5); every commit green;
+              then S374's point and the release's gauntlet (DEC-392 (1)). **On an H0 or no verdict** nothing
+              lands and no question is asked; the refit is recorded as zero at this control with its diff kept,
+              and the fixed estimate at 32+0.32 follows as the script states (DEC-368).
+Why:          The verdict is read on what plays. The three reds are a tuner test, a tuner test's time and a
+              reader's self-test; `src/` is what the scripts checked and the guards passed.
+Rejected:     Keeping the dropped fixture pair by hand to keep the 1e-6 green (DEC-142: a golden is never re-read
+              from a run or held by hand). Writing a new row rule for parameter 1132 before the run (the owner's
+              ruling comes first, and only on H1). Waiting for S384 before the run (it does not touch play).
+              128000 epochs for margin (a budget above the smallest green buys time in every gate and nothing
+              the case asserts).
+Consequences: No commit touches `src/` between this one and S126's close. S384 is an open step in front of an H1's
+              landing. The owner is asked one question, and only on H1.

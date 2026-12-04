@@ -71,15 +71,22 @@
 #     +0.00131649 +/- 0.00007785, beside +0.00142604; pieces 84 90, 371 363, 352 333, 519 502,
 #     983 963). Both were stopped by the proofs of their day (T0's stage one 40759, T1's
 #     stage_one_with_mopup 34243) and both hold under S368's (29612 and 24079 of 32767). No
-#     third lambda (DEC-387 (4)). Played: [COORDINATOR: T0 or T1, the fit select.txt chose,
-#     and its per-bucket gain over HEAD on the side sample.]
+#     third lambda (DEC-387 (4)). Played: **T0**, the fit select.txt chose
+#     (/home/max/ws/chesso/.tuning/s126/l2/select/select.txt, sha256 420a8d78...): its gain
+#     over HEAD on the side sample, each vector at its own K per phase bucket, jackknifed by
+#     game, +0.00096203 +/- 0.00009033 over 11568 games (T1 +0.00091147 +/- 0.00006824; T1
+#     over T0 -0.00005056 +/- 0.00003594, deciding nothing).
 #   Why the first candidate was not played. The 2026-12-01 fit's vector (418c9103...) could
 #     not be built under the proofs of its day, stage one 41756 of 32767 (DEC-380), and was
 #     fitted on labels the conversion defect bent (DEC-381) by an engine without mop-up; the
 #     restart replaced it (DEC-387).
 #   The fresh guard. 12000 games of f75e546's datagen (REF's engine), seeds [2027140000,
 #     2027152000), played 2026-12-03 17:21 to 19:07 and read once, for the chosen fit, at its
-#     final guard (DEC-387 (5)): [COORDINATOR: the guard reading's path and its verdict line.]
+#     final guard (DEC-387 (5)): /home/max/ws/chesso/.tuning/s126/l2/fit/guard/reading.txt
+#     (sha256 57e90da5...), `guard: pass` -- d_guard +0.00157327 +/- 0.00009970 by game at
+#     the guard games' own K 1.1431 over 11690 games, condition 1 against 0.00016401,
+#     condition 2 |+0.00157327 - +0.00169046| = 0.00011719 against 0.00037094; the sample's
+#     read record /home/max/ws/chesso/.tuning/s126/l2/sample/reads.txt names this fit alone.
 #   The scale by phase (DEC-379 (3)), the risk this run carries. A fit against one K tilts
 #     the evaluation's scale by phase, the endgame's scores falling and the middlegame's
 #     rising against search margins set on the old scale; the filtered labels leave the tilt
@@ -175,7 +182,12 @@
 # with T0 pasted). 2026-12-01_adversarial-F06 is closed
 # for the corpus by DEC-373's filter; 2026-09-10_adversarial-F24 and
 # 2026-12-01_plan_adversarial-F04 close with this step.
-# [COORDINATOR: the open findings at the run's HEAD, by id.]
+# And S384, filed 2026-12-04 by S126's paste chain (DEC-393 (4)): `S368_bounds.py --self-test`
+# plants its `between` headers on the tree's own constants, which T0's paste puts past the
+# form before S368 (stage one 40759, with mop-up 43123, of 32767), so `test_s368_bounds` is
+# red on the staged tree; closed before an H1 lands. At the run's HEAD, the REF commit on
+# 00433ae: plan.md's Open list is f243861's with S382, S383 and S384 added, all three named
+# here; the coordinator re-reads it on the day.
 #
 # PRE-REGISTERED INTERPRETATION, written before a game is played (DEC-063, DEC-371 (10)).
 #
@@ -210,6 +222,32 @@
 # ON ANY OUTCOME, before any commit, the owner's stops of DEC-344 (9) (DEC-371 (9)), each in
 # DEC-334's form: EXACT_FLOOR under 157, MATE_IN_THREE_FLOOR under 11, a mate-carry ceiling
 # rising by more than 2, a recurrence on test_tuner_gradient's 1e-6 under DEC-361.
+# READ ON THE STAGED TREE BEFORE THE RUN (adocs/data/S126_goldens.txt, every golden by its
+# script): EXACT_FLOOR 162 shipping and 156 weakened against 157, held; MATE_IN_THREE_FLOOR
+# 12 and 12 against 11, held, the gate at RfpMinPly 1 red on mate-in-two exactness; the
+# ceilings 2 13 4 1 3 3 with S126's grid added, none rising; the 1e-6 **recurred**.
+# THE REDS THIS RUN PLAYS OVER, exactly three, both builds (DEC-393):
+#   test_tuner_gradient -- "gradient() is the derivative of the error it descends" reads
+#     1.00456e-5 at 1132 (ks_defenders_eg) on the fixture its scripts re-derived, and "a
+#     planted error in the gradient reads red under the scaled step" 1.293e-6 at 74; its
+#     non-vacuity reads parameter 1163 (the curve's endgame queen-attacker weight) flat. The
+#     owner's, on H1 (DEC-371 (9), DEC-393 (1), (2)); S126's step file states the question.
+#   test_tuner_gradient_plants_threats -- ruling 3 (DEC-393 (3)) sets threat_king's budget to
+#     96000 epochs, which recovers every cell (63 s standalone); under ctest's 60 s Release
+#     ceiling it reads Timeout (60.06 s, the machine loaded), so the ruling does not turn it
+#     green in either gated build, both Release; the 32000 before it read 10.73 against 3.
+#     Green before an H1 lands by the coordinator's choice at the landing: the entry's ctest
+#     TIMEOUT raised with the case kept under `fast`, or threat_king a family of its own
+#     under `slow`, S122's king_curve form (adocs/data/S126_goldens.txt section 12 has both,
+#     with their times: 63 s standalone, 381 s under gate_extra's sanitizer, where it passes).
+#   test_s368_bounds -- S384, above.
+# OWED BEFORE AN H1 LANDS, none a red mate-safety property (DEC-305's form does not apply):
+# S384; S126_coverage_rows.cpp for parameter 1163 (DEC-393 (2)); the threats plant made green
+# one of the two ways above (DEC-393 (3)); the owner's ruling on the 1e-6 (DEC-371 (9),
+# DEC-393 (1)). Done before the run, in the record: the ply-2 case re-picked by
+# adocs/data/S126_rfp_ply2.py, so that it kills M06a again (green shipped, red under M06a);
+# the mutation pass's second phase, B04, C02, C05, C07, R02 and MW02 each killed in the fast
+# suite by its re-mined row's own case (adocs/data/S126_goldens.txt sections 8 and 13).
 #
 # THE COMMIT THAT CLOSES THE VERDICT -- the record commit on H0 or no verdict, on H1 the one
 # that lands the tree, green -- carries DEC-220's block, `SPRT | cand <REF>+<hex> vs ref
@@ -233,11 +271,14 @@ fail()
 mode="${1:-sprt}"
 
 # THE BOOKED SETTINGS, AND NOTHING ELSE FROM THE CALLER'S ENVIRONMENT.
-ref="[COORDINATOR: REF, the short sha]"
-worktree="[COORDINATOR: the worktree holding the paste]"
-candidate="[COORDINATOR: the chosen fit's header: <its decided.txt's decided directory>/fit.hpp]"
-candidate_sha="[COORDINATOR: its sha256]"
-fit_tuner_sha="[COORDINATOR: the chosen fit's bin/tuner.sha256's value]"
+worktree="/home/max/ws/chesso-s126r"
+# REF is the commit that carries this script, so it cannot name its own sha: it is read from
+# the worktree's HEAD and pinned by its parent, 00433ae, and by every check of REF below.
+ref="$(git -C "$worktree" rev-parse --short HEAD)"
+ref_parent="00433ae"
+candidate="/home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp"
+candidate_sha="858d3a6527b9607faf931e39f94ac9342dcbe4c455c9366e0ac2b83cb856dcf4"
+fit_tuner_sha="1b42bef6c7367da47d6160787b1f86198111d50c0766ff59f0511436e77ef3e2"
 # The commit the fits' frozen tuner was built at (fit.txt's build line, T0's and T1's both),
 # and S368's, whose src/ REF must hold (the coordinator's ruling 2 of 2026-12-04).
 fit_built="f75e546"
@@ -285,6 +326,9 @@ cd "$worktree" || fail "cd $worktree"
 
 if [[ "$(git rev-parse HEAD)" != "$(git rev-parse "$ref")" ]]; then
   fail "$worktree's HEAD is $(git rev-parse --short HEAD), not REF $(git rev-parse --short "$ref")"
+fi
+if [[ "$(git rev-parse "$ref^")" != "$(git rev-parse "$ref_parent")" ]]; then
+  fail "REF $ref's parent is $(git rev-parse --short "$ref^"), not $ref_parent: the REF commit is the one on $ref_parent"
 fi
 
 # REF IS THE ENGINE THE FIT STARTED FROM: its src/ and build files are those of the commit

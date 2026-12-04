@@ -7,6 +7,20 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 15:50: S126's SPRT is pre-registered (DEC-393); this commit is its reference
+
+- **S126:** the reference of the one `{0, 5}` SPRT at 8+0.08 is the commit that carries this entry; the candidate
+  is T0's paste, staged and uncommitted in `chesso-s126r` (bench 4299093). `adocs/data/S126_sprt.sh` holds the
+  pre-registration with nothing left to fill. Three tests are red on the pasted tree and ride (DEC-393): the 1e-6
+  recurrence of `test_tuner_gradient`, the owner's on an H1 alone (DEC-371 (9)); the threats plant's time at its
+  new budget; `test_s368_bounds`' self-test, now step S384. The ply-2 guard was re-picked and kills its mutant
+  again; the mutation pass's second phase killed all six. **The run starts on the morning of 2026-12-05, after
+  S380's stages, the machine alone, 12 to 20 hours.**
+- **Owed before an H1 lands:** S384, a coverage-rows program for one flat column, the threats plant made green,
+  the owner's ruling on the 1e-6, the fast check over the paste's diff.
+- **Tonight:** S380's Stockfish stage and three timed stages, about 10 hours, nothing else on the machine.
+- **The plan's restructure for the close** (DEC-392) is drafted and reviewed once; it lands as the next plan change.
+
 ## 2026-12-04 14:51: the owner rules the close-out's scope (DEC-392); S126's candidate is pasted in its worktree
 
 - **The owner took every recommended answer** to the close-out's questions: S126 alone for strength, S127 behind
