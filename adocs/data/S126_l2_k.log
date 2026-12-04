@@ -1,0 +1,121 @@
+# S126 restart, DEC-371 (4) on DEC-381 (4)'s corpus: `adocs/data/S126_refit.sh k` from ../chesso-s126r, clean tune build at
+# f75e546, 2026-12-03 08:19, 12 threads, the held-out file the fixed set's qs view less H's games (ruling r3, proposed):
+# its console, then the refusal's log and the K run's log whole. Then the ties stage's and the R^2 stage's consoles.
+
+corpus    /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv, sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387
+fixed     the three views' sha256 are /home/max/ws/chesso/.tuning/s122/prepared/prepared.txt's; held out: /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv, the qs view less H's games (/home/max/ws/chesso/.tuning/s126/l2/corpus/filter.txt); read beside, deciding nothing: /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+build     /home/max/ws/chesso-s126r/build-tune: id 'Chesso f75e546 native tune', built at f75e546 (sources HEAD f75e546's), bench 4586026
+refusal   without --hold-levels: exit 1, --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety...
+engine f75e546, corpus sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387, 6064697 rows, 467490238 bytes
+trace: 6064697 rows, 251382184 entries (41.45 a row), 7.7 s; 0 differ from evaluate(), the clamp binds on 9518
+held out: /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv, sha256 bc41d9ae308489440deec6f1f9451aecde0102f3e0bc465f8b09ac11d7e19296, 1283495 rows; 0 corpus rows stand on one of its positions
+6064697 positions, 132713 games, 6064697 train, 1283495 validation (17.4668%), 1214 parameters, group all, freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers, 1131 free
+gauges held: 7 of 7: material/table pawn, material/table knight, material/table bishop, material/table rook, material/table queen, psqt_mg[king] sum, psqt_eg[king] sum
+levels held by projection: 8 of 8: knight middlegame, knight endgame, bishop middlegame, bishop endgame, rook middlegame, rook endgame, queen middlegame, queen endgame
+fitted K = 1.3083
+start: train 0.081926  validation 0.081219
+S126-K-DONE K 1.3083, /home/max/ws/chesso/.tuning/s126/l2/pre/k
+
+== refused.log
+--only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers: the free set walks the mobility level of the knight middlegame half: its row's cells and its piece-square table are both free and nothing holds the level; freeze one side, or hold it with --hold-levels, which needs every cell and square of the level free, every tie on its row at scale 1 and, for an endgame level, every endgame_scale factor frozen at F
+
+== k.log
+S126 K, DEC-371 (4), DEC-373 (4), 2026-12-03T08:19:03+01:00
+corpus    /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv, sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387
+build     /home/max/ws/chesso-s126r/build-tune: id 'Chesso f75e546 native tune', built at f75e546 (sources HEAD f75e546's), bench 4586026
+tuner     sha256 1b42bef6c7367da47d6160787b1f86198111d50c0766ff59f0511436e77ef3e2  /home/max/ws/chesso-s126r/build-tune/tools/tuner
+command   tuner --data /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv --holdout /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers --hold-levels --margin 275 --epochs 0 --threads 12 --out /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.hpp --vector /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.vector
+engine f75e546, corpus sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387, 6064697 rows, 467490238 bytes
+trace: 6064697 rows, 251382184 entries (41.45 a row), 7.7 s; 0 differ from evaluate(), the clamp binds on 9518
+held out: /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv, sha256 bc41d9ae308489440deec6f1f9451aecde0102f3e0bc465f8b09ac11d7e19296, 1283495 rows; 0 corpus rows stand on one of its positions
+6064697 positions, 132713 games, 6064697 train, 1283495 validation (17.4668%), 1214 parameters, group all, freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers, 1131 free
+gauges held: 7 of 7: material/table pawn, material/table knight, material/table bishop, material/table rook, material/table queen, psqt_mg[king] sum, psqt_eg[king] sum
+levels held by projection: 8 of 8: knight middlegame, knight endgame, bishop middlegame, bishop endgame, rook middlegame, rook endgame, queen middlegame, queen endgame
+fitted K = 1.3083
+start: train 0.081926  validation 0.081219
+best: train 0.081926  validation 0.081219  (start 0.081926 / 0.081219)
+WARNING: held-out error did not improve on the hand-written constants. Do not ship this.
+constants written to /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.hpp
+vector written to /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.vector
+
+== ties (adocs/data/S126_refit.sh ties)
+records: 7 ties named in the landed records, each one this list carries:
+  mobility_queen_mg 26 25  (S121, adocs/data/S121_screen_reading.txt)
+  mobility_queen_mg 27 25  (S121, adocs/data/S121_screen_reading.txt)
+  mobility_queen_eg 26 25  (S121, adocs/data/S121_screen_reading.txt)
+  mobility_queen_eg 27 25  (S121, adocs/data/S121_screen_reading.txt)
+  phalanx_mg 5 4  (S125, adocs/plan_done/S125_pawn_structure_completion.md)
+  phalanx_eg 5 4  (S125, adocs/plan_done/S125_pawn_structure_completion.md)
+  endgame_scale 11 10  (S124, adocs/plan_done/S124_endgame_scaling_factors.md)
+rules: S121's and S125's, 1000 games a half, over /home/max/ws/chesso/.tuning/s126/l2/pre/audit/report.txt
+ties: threshold 1000 games a half
+  tie phalanx_mg[5] -> [4]: rows 263, games 187
+  tie phalanx_eg[5] -> [4]: rows 266, games 187
+ties: 2 of 60 cell halves tied, written to /tmp/tmpl7nbaxh2/ties_P{0..7}.txt
+  S121 names mobility_queen_eg 26 -> 25: rows 747, games 536
+  S121 names mobility_queen_eg 27 -> 25: rows 595, games 438
+  S121 names mobility_queen_mg 26 -> 25: rows 747, games 536
+  S121 names mobility_queen_mg 27 -> 25: rows 595, games 438
+  S125 names phalanx_eg 5 -> 4: rows 266, games 187
+  S125 names phalanx_mg 5 -> 4: rows 263, games 187
+under 1000 games in the report: 8 support lines
+  support mobility_mg[queen][26] rows 747 games 536  (free)
+  support mobility_mg[queen][27] rows 595 games 438  (free)
+  support mobility_eg[queen][26] rows 747 games 536  (free)
+  support mobility_eg[queen][27] rows 595 games 438  (free)
+  support phalanx_mg[5] rows 263 games 187  (free)
+  support phalanx_eg[5] rows 266 games 187  (free)
+  support mopup_mg[2] rows 487 games 65  (frozen, DEC-371 (2))
+  support mopup_eg[2] rows 487 games 65  (frozen, DEC-371 (2))
+ties-check: /home/max/ws/chesso/.tuning/s126/l2/pre/ties/ties.txt holds exactly the 6 shipped ties
+ties: 6 cells tied, every shipped tie and nothing else, written to /home/max/ws/chesso/.tuning/s126/l2/pre/ties/ties.txt
+ties: done
+list      sha256 27eead627761c9f3a12f2ed54cdd3c942468ac38bd5cf84d27c21e0b06e81b87  /home/max/ws/chesso/.tuning/s126/l2/pre/ties/ties.txt
+S126-TIES-DONE /home/max/ws/chesso/.tuning/s126/l2/pre/ties/ties.txt
+
+== R^2 (adocs/data/S126_refit.sh ksr2)
+corpus    /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv, sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387
+build     /home/max/ws/chesso-s126r/build: id 'Chesso f75e546 native', built at f75e546 (sources HEAD f75e546's), bench 4586026
+# S126 ks R^2, 2026-12-03T08:19:45+01:00; build /home/max/ws/chesso-s126r/build: id 'Chesso f75e546 native', built at f75e546 (sources HEAD f75e546's), bench 4586026; binary sha256 3fdf99f816c826d473451eb1c5c1edefd74c1a7f0a4c76d929c0cfb2325b7d3e, adocs/data/S126_ks_r2.cpp sha256 08c94c88bb32581c44b4d2798e5ac5089bb4c17155a1a4795529e32031c6a42c
+# corpus sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387
+# freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers
+S126 ks R^2, DEC-371 (14): the linear five on the curve's 22 free columns
+corpus    /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv, 6064697 rows
+trace     6064697 rows, 0 differ from evaluate(), the clamp binds on 9518
+design    feature_audit's, at HEAD's weights, the curve linearised each side at its own x (the local form)
+column    ks_curve_mg[constant]                non-zero on 4143752 rows
+column    ks_curve_mg[knight attackers]        non-zero on 1415163 rows
+column    ks_curve_mg[bishop attackers]        non-zero on 1408705 rows
+column    ks_curve_mg[rook attackers]          non-zero on 1816688 rows
+column    ks_curve_mg[queen attackers]         non-zero on 1189194 rows
+column    ks_curve_mg[zone attacks]            non-zero on 4008074 rows
+column    ks_curve_mg[knight checks]           non-zero on 313511 rows
+column    ks_curve_mg[bishop checks]           non-zero on 282486 rows
+column    ks_curve_mg[rook checks]             non-zero on 949797 rows
+column    ks_curve_mg[queen checks]            non-zero on 561649 rows
+column    ks_curve_mg[weak]                    non-zero on 3344413 rows
+column    ks_curve_eg[constant]                non-zero on 4024250 rows
+column    ks_curve_eg[knight attackers]        non-zero on 1156920 rows
+column    ks_curve_eg[bishop attackers]        non-zero on 1429450 rows
+column    ks_curve_eg[rook attackers]          non-zero on 1709795 rows
+column    ks_curve_eg[queen attackers]         non-zero on 1305 rows
+column    ks_curve_eg[zone attacks]            non-zero on 3098434 rows
+column    ks_curve_eg[knight checks]           non-zero on 327617 rows
+column    ks_curve_eg[bishop checks]           non-zero on 298496 rows
+column    ks_curve_eg[rook checks]             non-zero on 1148191 rows
+column    ks_curve_eg[queen checks]            non-zero on 299612 rows
+column    ks_curve_eg[weak]                    non-zero on 2704821 rows
+R^2       king_safety_mg[knight attackers]     0.598230  on 22 columns, non-zero on 1287273 rows; alone, ks_curve_mg[knight attackers] r^2 0.510405
+R^2       king_safety_mg[bishop attackers]     0.510783  on 22 columns, non-zero on 1512162 rows; alone, ks_curve_mg[bishop attackers] r^2 0.434832
+R^2       king_safety_mg[rook attackers]       0.678670  on 22 columns, non-zero on 1468321 rows; alone, ks_curve_mg[rook attackers] r^2 0.560293
+R^2       king_safety_mg[queen attackers]      0.775174  on 22 columns, non-zero on 953858 rows; alone, ks_curve_mg[queen attackers] r^2 0.613339
+R^2       king_safety_mg[zone attacks]         0.817880  on 22 columns, non-zero on 3750229 rows; alone, ks_curve_mg[zone attacks] r^2 0.616540
+R^2       king_safety_eg[knight attackers]     0.965916  on 22 columns, non-zero on 1149071 rows; alone, ks_curve_eg[knight attackers] r^2 0.939395
+R^2       king_safety_eg[bishop attackers]     0.970049  on 22 columns, non-zero on 1383275 rows; alone, ks_curve_eg[bishop attackers] r^2 0.953946
+R^2       king_safety_eg[rook attackers]       0.979589  on 22 columns, non-zero on 1450138 rows; alone, ks_curve_eg[rook attackers] r^2 0.964898
+R^2       king_safety_eg[queen attackers]      0.991582  on 22 columns, non-zero on 840492 rows; alone, ks_curve_eg[constant] r^2 0.805793
+R^2       king_safety_eg[zone attacks]         0.959553  on 22 columns, non-zero on 3429529 rows; alone, ks_curve_eg[zone attacks] r^2 0.828211
+largest   king_safety_eg[queen attackers] 0.991582
+rule      STOP: an R^2 of 0.99 or more, DEC-371 (14); the fit stops for a ruling
+rule      pass: the five are frozen (--freeze king_safety.attackers, DEC-376 (1)); their R^2 above is recorded and decides nothing
+S126-KSR2-DONE /home/max/ws/chesso/.tuning/s126/l2/pre/ksr2/ks_r2.txt

@@ -1,0 +1,43 @@
+# S126's amended adocs/data/S126_sprt.sh, its refusals read DRY (the coordinator's rulings of 2026-12-04), 2026-12-04
+# 11:08 to 11:15 from ../chesso-s126r at 5c695bf, the S126 diff staged, the amendment unstaged; no engine built, no
+# game. Pinned scratch copies (REF 5c695bf, this worktree, every other bracketed line replaced), DRY=1; T0 itself
+# (.tuning/s126/l2/fit, read only) and scratch copies of it under .tuning/coord/S126/restart/sprt_smoke/fixtures/
+# (cN, their decided.txt naming the copy's own round; guard readings and selections written by hand in the stages'
+# formats). Driver: .tuning/coord/S126/restart/sprt_smoke/run_cases.sh. Each changed refusal red first on the script
+# as it was (cases 0 and 0b); case 10 passes every check of the fit and the guard and stops at the margin, because
+# this tree holds no paste.
+
+== 0 the script before the amendment, pinned for T0
+SPRT-RUN-FAILED: REF's src/, tools/ or build files differ from f75e546's, the tree the fit ran from
+== 0b the same with its REF line planted out, to reach the fit's own check
+SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/s126/l2/fit holds no fit.done and candidate.txt: the fit has not finished, or stopped or failed
+
+== 1 T0 as it stands, no guard reading yet
+feasible  /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
+SPRT-RUN-FAILED: no guard reading of this fit's own, /home/max/ws/chesso/.tuning/s126/l2/fit/guard/reading.txt: run S126_refit.sh guard on /home/max/ws/chesso/.tuning/s126/l2/fit first
+== 2 s368_commit planted f75e546: REF's src/ is not its
+SPRT-RUN-FAILED: REF's src/ tree is not f75e546's (S368's), the fits' engine with S368's proofs
+== 3 feasible.txt says REF's own proofs stopped it
+SPRT-RUN-FAILED: c3 was stopped by REF's own proofs (5c695bf): the engine cannot hold it
+== 4 no fit.done and no decided.txt
+SPRT-RUN-FAILED: c4 holds neither a finished fit (fit.done, candidate.txt) nor one the feasibility check alone stopped (decided.txt): the fit has not finished, or stopped or failed
+constexpr int passed_pawn_mg[5] = {2000, 18, -33, 61, 230};  // second rank .. sixth
+== 5 a header REF's proofs do not hold
+SPRT-RUN-FAILED: REF's proofs do not hold c5/r2_m300/e20000/fit.hpp: S126-FEASIBLE-STOPPED stage_one_bound 56162 over 32767; stage_one_with_mopup 56162 over 32767
+== 6 a reading without 'guard: pass'
+feasible  c6/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
+SPRT-RUN-FAILED: the guard did not pass on c6/r2_m300/e20000/fit.hpp (c6/guard/reading.txt); a fit stopped by the old proofs plays only on a passed guard
+== 7 select.txt chose another fit
+feasible  c7/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
+SPRT-RUN-FAILED: sel7.txt chooses '/home/max/ws/chesso/.tuning/s126/l2/trial_lambda_half', not c7
+== 8 the reading's proofs at f75e546
+feasible  c8/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
+SPRT-RUN-FAILED: c8/guard/reading.txt was not taken under REF's proofs (its proofs line names 'f75e546')
+== 9 the selection's proofs at f75e546
+feasible  c9/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
+SPRT-RUN-FAILED: sel9.txt was not read under REF's proofs (its proofs line names 'f75e546')
+== 10 a passed guard for the chosen fit under REF's proofs: on to the margin
+feasible  c10/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
+guard     passed (c10/guard/reading.txt), for the fit sel10.txt chose, under REF's proofs
+SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 300
+CASES-DONE

@@ -8,6 +8,9 @@
 #   DATAGEN=<build>/tools/datagen adocs/data/S126_refit.sh sample
 #                                     # DEC-371 (1)'s guard games, 12000 of HEAD's
 #   adocs/data/S126_refit.sh filter   # DEC-373's training corpus, S122's less 406 games
+#   POOL_GAMES=<file> SIDE_GAMES=<file> adocs/data/S126_refit.sh l2
+#                                     # DEC-381 (4)'s labels: DEC-373's corpus, the fixed set's
+#                                     # qs view and S122's side sample, each less rule H's games
 #   adocs/data/S126_refit.sh audit    # feature_audit's identity reading on it (DEC-373 (4))
 #   adocs/data/S126_refit.sh k        # K at HEAD's constants on it, held (DEC-371 (4))
 #   adocs/data/S126_refit.sh ties     # DEC-371 (13)'s tie list
@@ -31,6 +34,17 @@
 # form). The step file's section 8, step 0: "S122's `sample` stage with a frozen HEAD
 # `datagen` and fresh seeds through `S122_corpus.sh seeds`' check". The guard reading
 # that reads these games is a later stage; this one plays and records them.
+#
+# THE SECOND SAMPLE -- DEC-387 (5), written 2026-12-03 at S126's restart, before any of it
+# ran. The 2026-12-01 sample (seed 2027126000, .tuning/s126/sample) was played by a HEAD
+# without mop-up and read for the first candidate; it stays bound to that candidate alone.
+# The guard games are played again, by the same recipe, from today's HEAD (f75e546's
+# engine, mop-up shipped, bench 4586026), before the first fit on the filtered labels
+# (DEC-371 (1)'s "before the fit"), and are read by no stage before the chosen candidate's
+# final guard: seed 2027140000, games [2027140000, 2027152000), workers [2027140000,
+# 2027140012), into SAMPLE_OUT, default .tuning/s126/l2/sample. The first sample's range
+# stays reserved beside its own log (FIRST_SAMPLE_SEED, below), and this one's is reserved
+# as DEC-376 (4) asks.
 # ============================================================================
 #
 # THE SETTINGS, each with its source. "The corpus's" is the `command` line of
@@ -45,7 +59,7 @@
 #   --nodes 100000        the corpus's
 #   --threads 12          the corpus's; it is also every hardware thread this machine has
 #                         (the MACHINE rule; `nproc` printed beside it), so the two agree
-#   --seed 2027126000     fresh, below. The corpus's 2026500349
+#   --seed 2027140000     fresh, below (the first sample's 2027126000). The corpus's 2026500349
 #   --quiet-limit 30000   the corpus's
 #   --games-out games.tsv the corpus's, recording only
 #   everything else       datagen's defaults, as the corpus's: --random-plies 8,
@@ -58,12 +72,13 @@
 #                         moved, S352's order of mate before the fifty-move clock
 #                         (a49c562), which is HEAD's datagen being HEAD's.
 #
-# THE SEED, 2027126000: S126's number in a block no run has used. The ranges a run
-# takes are [seed, seed + games) games-wide and [seed, seed + threads) per worker:
-# datagen seeds worker w from seed + w (tools/datagen.cpp, play_games()). This one's,
-# [2027126000, 2027138000) and workers [2027126000, 2027126012), sit below the nearest
-# recorded run, S352's compare at 2027352000 (adocs/data/S352_compare.sh), and above
-# every 2026 range. `seeds`, and `sample` before it writes anything, check it as
+# THE SEED, 2027140000 (DEC-387 (5); the first sample's was 2027126000): S126's numbers in a
+# block no other run has used. The ranges a run takes are [seed, seed + games) games-wide
+# and [seed, seed + threads) per worker: datagen seeds worker w from seed + w
+# (tools/datagen.cpp, play_games()). This one's, [2027140000, 2027152000) and workers
+# [2027140000, 2027140012), sit above the first sample's [2027126000, 2027138000), below
+# the nearest other recorded run, S352's compare at 2027352000 (adocs/data/S352_compare.sh),
+# and above every 2026 range. `seeds`, and `sample` before it writes anything, check it as
 # S122_corpus.sh seeds does: every datagen settings line, `datagen: G games, N nodes per
 # move, T threads, seed S, ...`, in any text file under 20 MB and not a *.tsv* under
 # SEED_LOGS (default the main checkout's .tuning and adocs/data, and this checkout's
@@ -72,8 +87,10 @@
 # CORPUS_SEED, TOPUP_SEED and SAMPLE_SEED with GAMES and SAMPLE_GAMES (the top-up never
 # ran), and S331_measure.sh's premise (24 games, 2 threads, its log not on disk), each
 # read from that script's own assignment line; since DEC-376 (4) also S352's compare seeds
-# from adocs/data/S352_compare.txt's command lines, and this script's own guard games,
-# which a run other than themselves must not meet. Refused when no settings line is read,
+# from adocs/data/S352_compare.txt's command lines, and this script's own guard games --
+# both samples, the first (FIRST_SAMPLE_SEED) and this one (SAMPLE_SEED) -- which a run
+# other than themselves must not meet; the first sample's range is also named by its own
+# log under .tuning/s126/sample, read as every other. Refused when no settings line is read,
 # when S122's corpus's own line is not among them (SEED_LOGS then misses the main
 # checkout's .tuning), when a reservation cannot be read, and when the sample's ranges
 # meet any of them. SEED and GAMES are overridable for a smoke and for nothing else;
@@ -98,12 +115,13 @@
 #     alone from edited tracked sources regenerates the stamp as -dirty, recompiles
 #     chesso.o into the library and leaves chesso older than it; refused;
 #   - `chesso bench` prints HEAD's bench total: the first `Bench: <n>` line at or below
-#     HEAD in `git log`, tools/gate.sh's rule for a parent (DEC-140), 4707943 at
-#     f7c703f (the Bench: of 1ffc96e, every src/ commit since `No functional change`).
+#     HEAD in `git log`, tools/gate.sh's rule for a parent (DEC-140): 4707943 at
+#     f7c703f for the first sample, 4586026 since b5948dd (mop-up) for the second.
 # Then it copies DATAGEN into the output directory, frozen, its sha256 recorded and
 # checked before the run, and runs the copy.
 #
-# THE OUTPUT, SAMPLE_OUT, default .tuning/s126/sample: refused if it exists and is not
+# THE OUTPUT, SAMPLE_OUT, default .tuning/s126/l2/sample (the first sample's was
+# .tuning/s126/sample): refused if it exists and is not
 # empty; never written over, never resumed. It holds datagen (the frozen copy) and
 # datagen.sha256, run.sh (this script as it ran), generate.log (the frame: the start
 # time, HEAD, the engine's stamp and bench, both sha256, the invocation, the seed
@@ -114,12 +132,14 @@
 # run would read as a range; so the console must not be inside SAMPLE_OUT, which would
 # then not be empty.
 #
-# MACHINE TIME: S122's side sample, 12000 games at these settings by 7fe9f89's datagen,
-# took 5646 s (.tuning/s122/sample/generate.log, 20:43:27 to 22:17:33), 7652 games an
-# hour; HEAD's search is 4.80 % slower in nodes a second (adocs/data/S122_cost_reading.txt,
-# line 95, S122's landing), and the nodes a move are fixed, so about 5646 / 0.952 s,
-# 1 h 39 m, for 12000 games (inferred). Printed before the run for its GAMES. Ceiling for
-# a watcher: 3 h 20 m. Fixed nodes: contention slows the run and moves no row.
+# MACHINE TIME: the first sample, 12000 games at these settings by f7c703f's datagen,
+# took 6280 s (.tuning/s126/sample/generate.log, 2026-12-01 15:22:19 to 17:06:59), 6879
+# games an hour; HEAD's search since mop-up is 2.18 % slower in nodes a second (S369's
+# interleaved bench, adocs/plan_done/S369_engine_wins_the_elementary_won_endings.md, "The
+# cost"), and the nodes a move are fixed, so about 6280 / 0.978 s, 1 h 47 m, for 12000
+# games (inferred). Printed before the run for its GAMES. Ceiling for a watcher: 3 h 30 m.
+# Fixed nodes: contention slows the run and moves no row. (Written 2026-12-01 from S122's
+# side sample, 5646 s at 7fe9f89, and S122's 4.80 %: 1 h 39 m; the first sample took 1 h 45 m.)
 #
 # DISK: S122's side sample wrote pool.tsv 108.9 MB and games.tsv 0.2 MB; about 115 MB
 # with the frozen datagen. `sample` refuses under FREE_GB_FLOOR, 1 GB, free.
@@ -244,6 +264,32 @@
 # "Phase 3" has the trials proposed and the rule that selects among them
 # (adocs/data/S126_phase3.py scale on the side sample, the candidate as A).
 #
+# THE LABELS ON DEC-381 (4)'s FILTER BRANCH (S126's restart, 2026-12-03, written before the
+# stage ran). Mop-up shipped (S369's H1, b5948dd) and the corpus is not regenerated now
+# (DEC-386 (5)), so every game whose result rule H would change leaves every fit and every
+# reading, whole: phase 5's option L2, the rule written in the step file before it was
+# applied (adocs/data/S126_l2_filter.py has it, its inputs and the counts it must
+# reproduce). `l2` reads DEC-373's corpus (DEC373_OUT, the `filter` stage's output) and
+# writes into CORPUS_OUT, default .tuning/s126/l2/corpus, three new files: the training
+# corpus, the fixed set's qs view and S122's side sample's band rows, each less H's games;
+# S122's, S083's and DEC-373's files are read and never written. H's results are read from
+# two adocs/data/S126_phase5.py `games` files the caller names, POOL_GAMES (S122's root
+# view, `--view root --order s331`) and SIDE_GAMES (S122's side sample, `--view qs --order
+# s331`); the record copies both and names their sha256. Every stage after it reads
+# CORPUS_OUT, and PRE_OUT, MAIN_FIT and FIT_OUT default under .tuning/s126/l2/, so no L2
+# reading is ever written beside DEC-373's.
+#
+# EARLY STOPPING ON THE FIXED SET LESS H's GAMES (the coordinator's ruling r3): where
+# CORPUS_OUT's record names a `holdout`, the fit's --holdout is that file, the fixed set's
+# qs view less H's games, and the fixed file S122's prepared.txt records is read beside it
+# at the decided round, its gain at the training K printed and written to
+# gain_fixed_whole.txt, deciding nothing.
+#
+# A TRIAL FROM A FIT THE ENGINE CANNOT HOLD. The fit writes decided.txt (its decided round's
+# margin and directory) before the feasibility check; a trial may start from a MAIN_FIT that
+# finished (fit.done) or that was stopped by that check and by nothing else (decided.txt,
+# and feasible.txt ending on `feasible  over: ...`), at that fit's decided margin.
+#
 # AFTER LANDING (DEC-376 (6)): the four readings again on the landed tree's clean builds,
 # the dirty ones moved aside first, then the fit and the guard, each from the main checkout:
 #
@@ -273,9 +319,12 @@ self="$root/adocs/data/S126_refit.sh"
 main="$(dirname "$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)")"
 TUNING="${TUNING:-$main/.tuning}"
 S122_POOL="$TUNING/s122/corpus"
-SAMPLE_OUT="${SAMPLE_OUT:-$TUNING/s126/sample}"
+SAMPLE_OUT="${SAMPLE_OUT:-$TUNING/s126/l2/sample}"
 
-SAMPLE_SEED=2027126000
+# DEC-387 (5): the second sample's seed; the first sample's, played 2026-12-01 and bound to the
+# first candidate alone, stays reserved.
+SAMPLE_SEED=2027140000
+FIRST_SAMPLE_SEED=2027126000
 SAMPLE_GAMES=12000
 SEED="${SEED:-$SAMPLE_SEED}"     # overridable for a smoke and nothing else
 GAMES="${GAMES:-$SAMPLE_GAMES}"  # overridable for a smoke and nothing else
@@ -285,27 +334,29 @@ QUIET=30000
 LEAF=qs
 CORPUS_COMMAND="datagen --out pool.tsv --leaf root,qs,pv --games 150000 --nodes 100000 --threads 12 --seed 2026500349 --quiet-limit 30000 --games-out games.tsv"
 FREE_GB_FLOOR=1
-# S122's side sample: seconds for its games, and HEAD's nps against its engine's.
-RATE_SECONDS=5646
+# The first sample's seconds for its games (f7c703f), and HEAD's nps against that engine's (S369).
+RATE_SECONDS=6280
 RATE_GAMES=12000
-NPS_RATIO=0.952
+NPS_RATIO=0.978
 SETTINGS_RE='datagen: [0-9]+ games, [0-9]+ nodes per move, [0-9]+ threads, seed [0-9]+.*'
 BENCH_RE='^[0-9]+ nodes [0-9]+ nps$'
 
 # Part B's stages (phase 2): their files, all under the main checkout's .tuning.
 S122_PREPARED="$TUNING/s122/prepared/prepared.txt"
-CORPUS_OUT="${CORPUS_OUT:-$TUNING/s126/corpus}"
-PRE_OUT="${PRE_OUT:-$TUNING/s126/pre}"
+DEC373_OUT="${DEC373_OUT:-$TUNING/s126/corpus}"
+# DEC-381 (4)'s labels (S126's restart): every stage after `l2` reads and writes under s126/l2.
+CORPUS_OUT="${CORPUS_OUT:-$TUNING/s126/l2/corpus}"
+PRE_OUT="${PRE_OUT:-$TUNING/s126/l2/pre}"
 # S126's phase 3: TRIAL=<name> runs the fit stage as one trial fit, TRIAL_ARGS (one tuner
 # option and its value) added to the fit's command, into its own FIT_OUT, starting at the
 # margin MAIN_FIT's finished fit decided; see "TRIAL FITS" above.
 TRIAL="${TRIAL:-}"
 TRIAL_ARGS="${TRIAL_ARGS:-}"
-MAIN_FIT="${MAIN_FIT:-$TUNING/s126/fit}"
+MAIN_FIT="${MAIN_FIT:-$TUNING/s126/l2/fit}"
 if [[ -n "$TRIAL" ]]; then
-  FIT_OUT="${FIT_OUT:-$TUNING/s126/trial_$TRIAL}"
+  FIT_OUT="${FIT_OUT:-$TUNING/s126/l2/trial_$TRIAL}"
 else
-  FIT_OUT="${FIT_OUT:-$TUNING/s126/fit}"
+  FIT_OUT="${FIT_OUT:-$TUNING/s126/l2/fit}"
 fi
 # A fit's or a trial's guard reading lives with it, in FIT_OUT/guard, so no reading is ever
 # read for another candidate (S126's phase 4, from phase 3's fast check); `guard` refuses a
@@ -383,7 +434,8 @@ reserved() {
   done <<< "$lines"
   # And this script's own guard games, from their log once they exist; checked against
   # any run but themselves (seeds_check).
-  echo "$SAMPLE_SEED $SAMPLE_GAMES $THREADS S126_refit.sh sample (.tuning/s126/sample/generate.log)"
+  echo "$FIRST_SAMPLE_SEED $SAMPLE_GAMES $THREADS S126_refit.sh first sample (.tuning/s126/sample/generate.log, DEC-371 (1))"
+  echo "$SAMPLE_SEED $SAMPLE_GAMES $THREADS S126_refit.sh sample (.tuning/s126/l2/sample/generate.log, DEC-387 (5))"
 }
 
 # The sample's [SEED, SEED + GAMES) and workers [SEED, SEED + THREADS) against every
@@ -551,7 +603,7 @@ sample() {
     fail "$frozen is not the datagen frozen"
 
   secs=$(awk -v g="$GAMES" -v s="$RATE_SECONDS" -v n="$RATE_GAMES" -v r="$NPS_RATIO" 'BEGIN { printf "%d", g * s / n / r + 30 }')
-  say "expected  about $(( secs / 3600 )) h $(( secs % 3600 / 60 )) m for $GAMES games: S122's side sample, $RATE_GAMES games in $RATE_SECONDS s at 7fe9f89, HEAD's nps x $NPS_RATIO (inferred)"
+  say "expected  about $(( secs / 3600 )) h $(( secs % 3600 / 60 )) m for $GAMES games: the first sample, $RATE_GAMES games in $RATE_SECONDS s at f7c703f, HEAD's nps x $NPS_RATIO since mop-up (inferred)"
 
   log="$out/generate.log"
   started=$(date -Is)
@@ -608,7 +660,7 @@ enough_disk_for() {
 # S122's prepared corpus less the rows of the 406 games, a new file in CORPUS_OUT;
 # adocs/data/S126_filter.py says how, and refuses a CORPUS_OUT holding its outputs.
 filter() {
-  local out="$CORPUS_OUT"
+  local out="$DEC373_OUT"
   [[ -f "$S122_PREPARED" && -f "$S122_POOL/games.tsv" ]] ||
     fail "refused: no $S122_PREPARED or $S122_POOL/games.tsv"
   mkdir -p "$out" || fail "cannot make $out"
@@ -616,6 +668,26 @@ filter() {
   nice -n "$NICE" python3 "$root/adocs/data/S126_filter.py" --prepared "$S122_PREPARED" \
       --games "$S122_POOL/games.tsv" --bound "$root/adocs/data/S352_count.txt" --out "$out" ||
     fail "adocs/data/S126_filter.py refused or failed"
+  done_note="$out"
+}
+
+# DEC-381 (4)'s labels: DEC-373's corpus, the fixed set's qs view and S122's side sample,
+# each less the games rule H scores differently, three new files in CORPUS_OUT;
+# adocs/data/S126_l2_filter.py says how, checks every input's digest and the counts phase 5
+# recorded, and refuses a CORPUS_OUT holding its outputs.
+l2() {
+  local out="$CORPUS_OUT" pool_games="${POOL_GAMES:-}" side_games="${SIDE_GAMES:-}"
+  [[ -n "$pool_games" && -f "$pool_games" && -n "$side_games" && -f "$side_games" ]] ||
+    fail "refused: POOL_GAMES and SIDE_GAMES name no adocs/data/S126_phase5.py games files"
+  [[ -f "$DEC373_OUT/filter.txt" && -f "$S122_PREPARED" && -f "$S122_POOL/games.tsv" && -f "$S122_SIDE/games.tsv" ]] ||
+    fail "refused: no $DEC373_OUT/filter.txt, $S122_PREPARED, $S122_POOL/games.tsv or $S122_SIDE/games.tsv"
+  [[ "$(real_of "$out")" != "$(real_of "$DEC373_OUT")" ]] || fail "refused: CORPUS_OUT is DEC-373's directory"
+  mkdir -p "$out" || fail "cannot make $out"
+  enough_disk_for "$out" 1 "the three filtered sets need about 660 MB, the two games files 30 MB" || fail "refused: the disk"
+  nice -n "$NICE" python3 "$root/adocs/data/S126_l2_filter.py" --base "$DEC373_OUT/filter.txt" \
+      --prepared "$S122_PREPARED" --games "$S122_POOL/games.tsv" --pool-games "$pool_games" \
+      --side "$S122_SIDE/qs_inside.tsv" --side-games-tsv "$S122_SIDE/games.tsv" --side-games "$side_games" \
+      --out "$out" || fail "adocs/data/S126_l2_filter.py refused or failed"
   done_note="$out"
 }
 
@@ -636,7 +708,8 @@ TUNE_BUILD="${TUNE_BUILD:-$root/build-tune}" # the tuner's, margin_census's and 
 TASKSET_CPUS="${TASKSET_CPUS:-}"             # feature_audit takes every thread; this pins it
 SMOKE="${SMOKE:-0}"
 S122_SIDE="${S122_SIDE:-$TUNING/s122/sample}"
-CORPUS="" CORPUS_SHA="" HOLDOUT=""
+CHESS_PYTHON="${CHESS_PYTHON:-$HOME/.venv/chess/bin/python}"  # python-chess, rule H's pass (S126_phase5.py)
+CORPUS="" CORPUS_SHA="" HOLDOUT="" FIXED_WHOLE=""
 VIEWS=()
 build_line=""
 build_commit=""
@@ -676,6 +749,18 @@ corpus_of() {
   say "corpus    $CORPUS, sha256 $want"
 }
 
+# The file a record names on its KEY line, `KEY <path>: <rows> rows, <games> games, sha256 <hex>`,
+# as "<path><TAB><hex>": exactly one line of the record has that form, or nothing is printed
+# and it returns 1. The L2 record also holds `side games <path>, <n> games, sha256 <hex>` and
+# `side_in ...`, so a key alone does not name one line (S126's restart, found by the first
+# real `select`: a sha256 read from every line starting `side ` was two digests).
+record_file() {
+  local lines
+  lines=$(grep -E "^$2 +[^ ].*: [0-9]+ rows, [0-9]+ games, sha256 [0-9a-f]{64}\$" "$1" 2> /dev/null)
+  [[ -n "$lines" && "$(grep -c . <<< "$lines")" == 1 ]] || return 1
+  sed -E "s/^$2 +(.*): [0-9]+ rows, [0-9]+ games, sha256 ([0-9a-f]{64})\$/\1\t\2/" <<< "$lines"
+}
+
 # The fixed set's three views as S122's prepared.txt records them; it is not touched
 # (DEC-373 (3)), and the qs view is the fit's --holdout.
 fixed_views() {
@@ -689,6 +774,20 @@ fixed_views() {
     VIEWS+=("$path")
   done
   HOLDOUT="${VIEWS[0]}"
+  FIXED_WHOLE=""
+  # The coordinator's ruling r3: where CORPUS_OUT's record names the fixed set's qs view less
+  # H's games, early stopping reads that file, and the fixed file is read beside it.
+  local record="$CORPUS_OUT/filter.txt"
+  path=$(sed -n 's/^holdout  *\(.*\): [0-9]* rows, [0-9]* games, sha256 [0-9a-f]\{64\}$/\1/p' "$record" 2> /dev/null)
+  sha=$(sed -n 's/^holdout  *.*, sha256 \([0-9a-f]\{64\}\)$/\1/p' "$record" 2> /dev/null)
+  if [[ -n "$path$sha" ]]; then
+    [[ -n "$path" && -f "$path" && "$(sha_of "$path")" == "$sha" ]] ||
+      { say "refused: $record names a holdout that is not the file it records"; return 1; }
+    FIXED_WHOLE="$HOLDOUT"
+    HOLDOUT="$path"
+    say "fixed     the three views' sha256 are $S122_PREPARED's; held out: $HOLDOUT, the qs view less H's games ($record); read beside, deciding nothing: $FIXED_WHOLE"
+    return 0
+  fi
   say "fixed     the three views' sha256 are $S122_PREPARED's; held out: $HOLDOUT"
 }
 
@@ -960,12 +1059,23 @@ trial_check() {
     { say "refused: the frozen tuner's usage names no $opt"; return 1; }
   [[ "$value" != --* && -n "$value" ]] || { say "refused: $opt has no value"; return 1; }
   [[ "$(real_of "$FIT_OUT")" != "$(real_of "$MAIN_FIT")" ]] || { say "refused: a trial's FIT_OUT is MAIN_FIT, $MAIN_FIT"; return 1; }
-  [[ -f "$MAIN_FIT/fit.done" && -f "$MAIN_FIT/candidate.txt" ]] &&
-    grep -q "candidate.txt sha256 $(sha_of "$MAIN_FIT/candidate.txt")$" "$MAIN_FIT/fit.done" ||
-    { say "refused: $MAIN_FIT holds no finished fit (fit.done naming its candidate.txt)"; return 1; }
-  trial_margin=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$MAIN_FIT/candidate.txt")
+  local from
+  if [[ -f "$MAIN_FIT/fit.done" && -f "$MAIN_FIT/candidate.txt" ]] &&
+     grep -q "candidate.txt sha256 $(sha_of "$MAIN_FIT/candidate.txt")$" "$MAIN_FIT/fit.done"; then
+    from="$MAIN_FIT/candidate.txt"
+  elif [[ -f "$MAIN_FIT/decided.txt" && ! -e "$MAIN_FIT/fit.done" ]] &&
+       [[ "$(tail -n 1 "$MAIN_FIT/feasible.txt" 2> /dev/null)" == "feasible  over: "* ]]; then
+    # S126's restart: the fit that ran was stopped by the feasibility check and by nothing
+    # else, so its decided margin is the margin a trial one change from it starts at.
+    from="$MAIN_FIT/decided.txt"
+    say "trial     $MAIN_FIT was stopped by the engine's proofs alone ($(tail -n 1 "$MAIN_FIT/feasible.txt")); its decided margin is read from $from"
+  else
+    say "refused: $MAIN_FIT holds no finished fit (fit.done naming its candidate.txt) and no fit stopped by the feasibility check alone (decided.txt, feasible.txt over)"
+    return 1
+  fi
+  trial_margin=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$from")
   [[ "$trial_margin" =~ ^[0-9]+$ ]] && (( trial_margin >= SHIPPED_MARGIN )) ||
-    { say "refused: $MAIN_FIT/candidate.txt names no margin of $SHIPPED_MARGIN or more"; return 1; }
+    { say "refused: $from names no margin of $SHIPPED_MARGIN or more"; return 1; }
   say "trial     $TRIAL: $opt $value, from $MAIN_FIT's margin $trial_margin, into $FIT_OUT"
 }
 
@@ -1040,6 +1150,7 @@ fit() {
     echo "test      sha256 $(cat "$bin/test_tuner_gradient.sha256"), frozen from $tb/tests/test_tuner_gradient"
     echo "corpus    $CORPUS, sha256 $CORPUS_SHA"
     echo "held out  $HOLDOUT, sha256 $(sha_of "$HOLDOUT")"
+    [[ -z "$FIXED_WHOLE" ]] || echo "beside    $FIXED_WHOLE, sha256 $(sha_of "$FIXED_WHOLE"): the fixed file, read at the decided round, deciding nothing (r3)"
     echo "K         $k0, fitted once at HEAD's constants at $SHIPPED_MARGIN ($PRE_OUT/k), held (DEC-371 (4))"
     echo "ties      $TIES, sha256 $(sha_of "$TIES")"
     echo "expected  per fit about 40 s to load and fit K, 0.30 s an epoch: patience stops like S083's and S122's (4400 and 5300 epochs) 22 to 27 min; the cap $FIT_EPOCHS about $(( secs / 3600 )) h $(( secs % 3600 / 60 )) m; $ESCALATE_EPOCHS about $(( (40 + ESCALATE_EPOCHS * 30 / 100) / 3600 )) h; each margin round the same again (inferred)"
@@ -1099,9 +1210,29 @@ fit() {
   python3 "$root/adocs/data/S126_refit.py" gain fixed "$out/fixed_start.txt" "$out/fixed_candidate.txt" > "$out/gain_fixed.txt" ||
     fail "the fixed set's gain is unreadable"
   echo "fixed     at the training K $k: $(cat "$out/gain_fixed.txt")"
+  # r3: the fixed file whole, beside the view early stopping read; it decides nothing.
+  if [[ -n "$FIXED_WHOLE" ]]; then
+    pin "$bin/margin_census" --data "$FIXED_WHOLE" --vector "$PRE_OUT/k/k.vector" --k "$k" --loss-margin "$m" \
+        --games "$out/fixed_whole_start.txt" --threads "$FIT_THREADS" > "$out/fixed_whole_start.log" 2>&1 ||
+      fail "the whole fixed file's start census failed"
+    pin "$bin/margin_census" --data "$FIXED_WHOLE" --vector "$decided/fit.vector" --k "$k" --loss-margin "$m" \
+        --games "$out/fixed_whole_candidate.txt" --threads "$FIT_THREADS" > "$out/fixed_whole_candidate.log" 2>&1 ||
+      fail "the whole fixed file's candidate census failed"
+    python3 "$root/adocs/data/S126_refit.py" gain fixed_whole "$out/fixed_whole_start.txt" "$out/fixed_whole_candidate.txt" \
+        > "$out/gain_fixed_whole.txt" || fail "the whole fixed file's gain is unreadable"
+    echo "beside    the whole fixed file at the training K $k, deciding nothing: $(cat "$out/gain_fixed_whole.txt")"
+  fi
   grep -q '^STOP zeroed ' "$out/movement.txt" && stop "a zeroed group (DEC-371 (7)): $(grep '^STOP zeroed ' "$out/movement.txt" | paste -sd ';')"
   grep -q '^STOP frozen moved ' "$out/movement.txt" && fail "a frozen group moved: $(grep '^STOP frozen' "$out/movement.txt" | paste -sd ';')"
   grep -q '^STOP' "$out/clamp.txt" && stop "the clamp share past 1.0 % at margin $m (DEC-333 (6))"
+  # The decided round, written before the feasibility check, so a trial one change from this
+  # fit can start at its margin even when the engine cannot hold its candidate.
+  {
+    echo "margin    $m"
+    echo "round     $round"
+    echo "decided   $decided"
+    echo "K         $k"
+  } > "$out/decided.txt"
   # DEC-380: what the engine can hold is part of the fit. A candidate past one of the
   # engine's overflow proofs stops here, with no candidate.txt and no fit.done.
   feasible_check "$decided/fit.hpp" > "$out/feasible.txt" 2>&1
@@ -1179,24 +1310,45 @@ read_sample() {
 }
 
 guard() {
-  local out="$GUARD_OUT" m cand want header rc
+  local out="$GUARD_OUT" m cand want header rc from k_train l2=0 guard_set side_set h_line="" chosen
   smoke_rules || fail "refused: SMOKE"
   if [[ -n "$GUARD_ENV" && "$(real_of "$GUARD_ENV")" != "$(real_of "$GUARD_OUT")" ]]; then
     fail "refused: GUARD_OUT is $GUARD_ENV; a reading lives with its fit, in $GUARD_OUT"
   fi
-  [[ -f "$FIT_OUT/candidate.txt" && -f "$FIT_OUT/gain_fixed.txt" && -f "$FIT_OUT/fit.done" ]] ||
-    fail "refused: $FIT_OUT holds no fit.done: the fit has not finished, or stopped or failed"
-  grep -q "candidate.txt sha256 $(sha_of "$FIT_OUT/candidate.txt")$" "$FIT_OUT/fit.done" ||
-    fail "refused: $FIT_OUT/candidate.txt is not the one fit.done records"
   [[ -x "$FIT_OUT/bin/tuner" && "$(sha_of "$FIT_OUT/bin/tuner")" == "$(cat "$FIT_OUT/bin/tuner.sha256")" ]] ||
     fail "refused: $FIT_OUT/bin/tuner is not the fit's frozen tuner"
-  m=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$FIT_OUT/candidate.txt")
-  cand=$(sed -n 's/^vector  *\(.*\), sha256 .*/\1/p' "$FIT_OUT/candidate.txt")
-  want=$(sed -n 's/^vector  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$FIT_OUT/candidate.txt")
-  [[ "$m" =~ ^[0-9]+$ && -f "$cand" && "$(sha_of "$cand")" == "$want" ]] || fail "refused: $FIT_OUT/candidate.txt names no margin and vector as they are"
-  header=$(feasible_header "$FIT_OUT") || fail "refused: $header"
-  # DEC-380: no guard for a candidate the engine cannot be built with.
-  feasible_check "$header" > "${TMPDIR:-/tmp}/s126_guard_feasible.$$" 2>&1
+  corpus_of || fail "refused: the corpus"
+  fixed_views || fail "refused: the fixed set"
+  # DEC-381 (4)'s labels: the corpus's record names the fixed set less H's games.
+  [[ -n "$FIXED_WHOLE" ]] && l2=1
+  [[ -f "$FIT_OUT/gain_fixed.txt" ]] || fail "refused: $FIT_OUT holds no gain_fixed.txt: the fit did not reach its readings"
+  if [[ -f "$FIT_OUT/candidate.txt" && -f "$FIT_OUT/fit.done" ]]; then
+    grep -q "candidate.txt sha256 $(sha_of "$FIT_OUT/candidate.txt")$" "$FIT_OUT/fit.done" ||
+      fail "refused: $FIT_OUT/candidate.txt is not the one fit.done records"
+    from="$FIT_OUT/candidate.txt"
+    m=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$from")
+    cand=$(sed -n 's/^vector  *\(.*\), sha256 .*/\1/p' "$from")
+    want=$(sed -n 's/^vector  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$from")
+    [[ "$m" =~ ^[0-9]+$ && -f "$cand" && "$(sha_of "$cand")" == "$want" ]] || fail "refused: $from names no margin and vector as they are"
+    header=$(feasible_header "$FIT_OUT") || fail "refused: $header"
+  elif (( l2 )) && [[ -f "$FIT_OUT/decided.txt" && ! -e "$FIT_OUT/fit.done" ]] &&
+       [[ "$(tail -n 1 "$FIT_OUT/feasible.txt" 2> /dev/null)" == "feasible  over: "* ]]; then
+    # DEC-387 (4): a fit the engine's proofs stopped is re-read against the room a later
+    # proof (S368) gives, without a new fit; the feasibility check below decides.
+    from="$FIT_OUT/decided.txt"
+    m=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$from")
+    cand="$(sed -n 's/^decided  *//p' "$from")/fit.vector"
+    header="$(sed -n 's/^decided  *//p' "$from")/fit.hpp"
+    [[ "$m" =~ ^[0-9]+$ && -f "$cand" && -f "$header" ]] || fail "refused: $from names no margin, vector and header"
+    say "guard     $FIT_OUT was stopped by the engine's proofs as they stood ($(tail -n 1 "$FIT_OUT/feasible.txt")); read from $from"
+  else
+    fail "refused: $FIT_OUT holds no fit.done, and no fit the feasibility check alone stopped on DEC-381 (4)'s labels"
+  fi
+  k_train=$(sed -n 's/^K  *//p' "$from")
+  [[ "$k_train" =~ ^[0-9]+\.[0-9]+$ ]] || fail "refused: $from names no K"
+  # DEC-380: no guard for a candidate the engine cannot be built with, by FEASIBLE_TREE's
+  # proofs (DEC-387 (4)).
+  feasible_in_tree "$header" > "${TMPDIR:-/tmp}/s126_guard_feasible.$$" 2>&1
   rc=$?
   grep -E '^(bounds:|feasible )' "${TMPDIR:-/tmp}/s126_guard_feasible.$$"
   rm -f "${TMPDIR:-/tmp}/s126_guard_feasible.$$"
@@ -1205,22 +1357,57 @@ guard() {
     fail "refused: $SAMPLE_OUT holds no finished sample"
   want=$(sed -n 's/^pool .*, sha256 \([0-9a-f]\{64\}\)$/\1/p' "$SAMPLE_OUT/sample.txt")
   [[ "$(sha_of "$SAMPLE_OUT/pool.tsv")" == "$want" ]] || fail "refused: $SAMPLE_OUT/pool.tsv is not the pool sample.txt records"
-  [[ "$(sha_of "$S122_SIDE/qs_inside.tsv")" == "$(cat "$S122_SIDE/qs_inside.tsv.done")" ]] ||
-    fail "refused: $S122_SIDE/qs_inside.tsv is not the file its stage wrote"
+  if (( l2 )); then
+    # DEC-387 (5): the guard games of the filtered labels are the second sample's; the first
+    # sample stays bound to the first candidate alone.
+    grep -qE "^S126 sample .*: [0-9]+ games, seed $SAMPLE_SEED, " "$SAMPLE_OUT/sample.txt" ||
+      fail "refused: $SAMPLE_OUT/sample.txt is not the sample of seed $SAMPLE_SEED (DEC-387 (5))"
+    want=$(sed -n 's/^games .*, sha256 \([0-9a-f]\{64\}\)$/\1/p' "$SAMPLE_OUT/sample.txt")
+    [[ -f "$SAMPLE_OUT/games.tsv" && -n "$want" && "$(sha_of "$SAMPLE_OUT/games.tsv")" == "$want" ]] ||
+      fail "refused: $SAMPLE_OUT/games.tsv, which rule H's pass reads, is not the games file sample.txt records"
+    # DEC-380 (4), DEC-387 (5): the second sample is read for the chosen candidate alone, so
+    # the selection's own record must name this fit as its choice.
+    chosen=$(sed -n 's/^chosen  *[^ ]* (\(.*\)), gain .*/\1/p' "$SELECT_OUT/select.txt" 2> /dev/null)
+    [[ -n "$chosen" && "$(real_of "$chosen")" == "$(real_of "$FIT_OUT")" ]] ||
+      fail "refused: $SELECT_OUT/select.txt chooses '${chosen:-nothing}', not $FIT_OUT: the second sample is read for the chosen candidate alone (DEC-380 (4), DEC-387 (5))"
+    IFS=$'\t' read -r side_set want < <(record_file "$CORPUS_OUT/filter.txt" side)
+    [[ -n "$side_set" && -f "$side_set" && "$(sha_of "$side_set")" == "$want" ]] ||
+      fail "refused: $CORPUS_OUT/filter.txt names no side sample less H's games as it is"
+    "$CHESS_PYTHON" -c 'import chess' 2> /dev/null || fail "refused: $CHESS_PYTHON has no python-chess, which rule H's pass needs"
+  else
+    side_set="$S122_SIDE/qs_inside.tsv"
+    [[ "$(sha_of "$side_set")" == "$(cat "$S122_SIDE/qs_inside.tsv.done")" ]] ||
+      fail "refused: $side_set is not the file its stage wrote"
+  fi
   if [[ -e "$out" ]]; then
     [[ -d "$out" && -z "$(ls -A "$out")" ]] || fail "refused: $out exists and is not empty; a reading is never written over"
   fi
-  corpus_of || fail "refused: the corpus"
-  fixed_views || fail "refused: the fixed set"
   mkdir -p "$out/guard" || fail "cannot make $out/guard"
   # S122_screen.sh sample_run's split of a pool into the recipe's band and the rest.
   awk -F'\t' -v d="$out/guard" '{ v = $3; if (v < 0) v = -v; print > (d "/qs_" ((v < 1000) ? "inside" : "past") ".tsv") }' \
       "$SAMPLE_OUT/pool.tsv" || fail "the split failed"
   say "guard     $(wc -l < "$out/guard/qs_inside.tsv") rows under |column 3| 1000 of $(wc -l < "$SAMPLE_OUT/pool.tsv")"
+  guard_set="$out/guard/qs_inside.tsv"
+  if (( l2 )); then
+    # DEC-381 (4), DEC-387 (5): the guard games drop their own H games. Rule H read from the
+    # games' own qs rows in HEAD's datagen's order (adocs/data/S126_phase5.py, `games --view qs
+    # --order s352`); the tables are not read for it, so the pass gets an empty cache.
+    : > "$out/guard/no_tables.tsv"
+    pin "$CHESS_PYTHON" "$root/adocs/data/S126_phase5.py" games --view qs --data "$SAMPLE_OUT/pool.tsv" \
+        --games "$SAMPLE_OUT/games.tsv" --order s352 --cache "$out/guard/no_tables.tsv" --out "$out/guard/h.games" \
+        > "$out/guard/h.log" 2>&1 || fail "rule H's pass on the guard games failed; $out/guard/h.log"
+    pin python3 "$root/adocs/data/S126_l2_sample.py" --data "$out/guard/qs_inside.tsv" --games "$SAMPLE_OUT/games.tsv" \
+        --h-games "$out/guard/h.games" --out "$out/guard/qs_inside_l2.tsv" > "$out/guard/l2.txt" 2>&1 ||
+      { cat "$out/guard/l2.txt"; fail "the guard games' H filter refused or failed"; }
+    cat "$out/guard/l2.txt"
+    guard_set="$out/guard/qs_inside_l2.tsv"
+    h_line="less each set's own H games (DEC-381 (4), DEC-387 (5)): guard $(sed -n 's/^l2-sample: H scores \([0-9]* of [0-9]*\) games.*/\1/p' "$out/guard/l2.txt") games ($out/guard/l2.txt), side and fixed as $CORPUS_OUT/filter.txt records"
+  fi
   # DEC-379 (1)'s population, fixed before any set is read: rows not on a training
-  # position, in every set, the fixed set included.
-  prepare_sample "$out/guard" "$out/guard/qs_inside.tsv"
-  prepare_sample "$out/side" "$S122_SIDE/qs_inside.tsv"
+  # position, in every set, the fixed set included; on DEC-381 (4)'s labels each set
+  # less its own H games first.
+  prepare_sample "$out/guard" "$guard_set"
+  prepare_sample "$out/side" "$side_set"
   prepare_sample "$out/fixed" "$HOLDOUT"
   read_sample "$out/guard" guard "$m" "$cand"
   read_sample "$out/side" side "$m" "$cand"
@@ -1228,32 +1415,192 @@ guard() {
   # same probe; the gain at the training K stays the fit's (DEC-371 (7)) and is printed beside.
   read_sample "$out/fixed" fixed "$m" "$cand"
   # Every row of each set, deciding nothing.
-  read_sample "$out/every_row/guard" guard "$m" "$cand" "$out/guard/qs_inside.tsv"
-  read_sample "$out/every_row/side" side "$m" "$cand" "$S122_SIDE/qs_inside.tsv"
+  read_sample "$out/every_row/guard" guard "$m" "$cand" "$guard_set"
+  read_sample "$out/every_row/side" side "$m" "$cand" "$side_set"
   read_sample "$out/every_row/fixed" fixed "$m" "$cand" "$HOLDOUT"
   python3 "$root/adocs/data/S126_refit.py" guard-read "$out/fixed/gain.txt" "$out/guard/gain.txt" \
       "$out/side/gain.txt" --k-fixed "$(cat "$out/fixed/k.txt")" --k-guard "$(cat "$out/guard/k.txt")" \
       --k-side "$(cat "$out/side/k.txt")" --fixed-train "$FIT_OUT/gain_fixed.txt" \
-      --k-train "$(sed -n 's/^K  *//p' "$FIT_OUT/candidate.txt")" > "$out/decided.txt" || fail "the guard reading failed"
+      --k-train "$k_train" > "$out/decided.txt" || fail "the guard reading failed"
   python3 "$root/adocs/data/S126_refit.py" guard-read "$out/every_row/fixed/gain.txt" "$out/every_row/guard/gain.txt" \
       "$out/every_row/side/gain.txt" --k-fixed "$(cat "$out/every_row/fixed/k.txt")" \
       --k-guard "$(cat "$out/every_row/guard/k.txt")" --k-side "$(cat "$out/every_row/side/k.txt")" \
       > "$out/every_row.txt" || fail "the every-row reading failed"
   {
-    echo "S126 guard reading, DEC-371 (1) as DEC-376 (5) and DEC-379 (1) read it, $(date -Is)"
+    echo "S126 guard reading, DEC-371 (1) as DEC-376 (5) and DEC-379 (1) read it$( (( l2 )) && echo ", on DEC-381 (4)'s labels (DEC-387)"), $(date -Is)"
     echo "candidate $header, sha256 $(sha_of "$header")"
-    echo "candidate.txt $FIT_OUT/candidate.txt, sha256 $(sha_of "$FIT_OUT/candidate.txt")"
+    echo "$(basename "$from") $from, sha256 $(sha_of "$from")"
+    echo "sample    $SAMPLE_OUT, $(head -n 1 "$SAMPLE_OUT/sample.txt")"
+    (( l2 )) && echo "selection $SELECT_OUT/select.txt, sha256 $(sha_of "$SELECT_OUT/select.txt"): this fit is its choice"
+    echo "proofs    $FEASIBLE_TREE at $(git -C "$FEASIBLE_TREE" rev-parse --short HEAD)"
     echo "population rows not on a training position, in every set, the fixed set included (DEC-379 (1)), fixed"
     echo "           before any set was read: every row whose position the training corpus holds dropped"
     echo "           ($CORPUS, sha256 $CORPUS_SHA)"
-    echo "kept       guard $(kept_of "$out/guard/prep.txt" "$out/guard/qs_inside.tsv"), side $(kept_of "$out/side/prep.txt" "$S122_SIDE/qs_inside.tsv"), fixed $(kept_of "$out/fixed/prep.txt" "$HOLDOUT")"
+    [[ -z "$h_line" ]] || echo "           $h_line"
+    echo "kept       guard $(kept_of "$out/guard/prep.txt" "$guard_set"), side $(kept_of "$out/side/prep.txt" "$side_set"), fixed $(kept_of "$out/fixed/prep.txt" "$HOLDOUT")"
     cat "$out/decided.txt"
-    echo "deciding nothing -- every row of each set, each at its own K:"
+    echo "deciding nothing -- every row of each set$( (( l2 )) && echo " less its H games"), each at its own K:"
     sed 's/^/  /' "$out/every_row.txt"
   } > "$out/reading.txt"
   cat "$out/reading.txt"
   grep -qx 'guard: pass' "$out/reading.txt" || stop "the side reading (DEC-371 (1)): $out/reading.txt"
   done_note="$out"
+}
+
+# --- the selection, DEC-380 (4) under DEC-381 (4) and DEC-387 ---------------------------
+#
+# Written 2026-12-03 at S126's restart, before any candidate on the filtered labels existed.
+# DEC-380 (4): only candidates that pass `feasible` are read; among them the one with the
+# largest gain against the game result on S122's side sample, rows not on a training
+# position, each vector at its own K, paired by game; HEAD's guard games stay unread until
+# the chosen candidate's final guard. DEC-381 (4): the side sample less H's games, each
+# vector at its own K per phase. So: CANDIDATES, fit or trial directories, each a finished
+# fit (fit.done) or one the feasibility check alone stopped (decided.txt, DEC-387 (4): re-read
+# against the room the proofs give now, without a new fit); each header through
+# feasible_check at this tree's HEAD, and one that fails is recorded and not read; the
+# population is CORPUS_OUT's record's `side` file through S122_screen.py sample-prep
+# against the training corpus; per candidate adocs/data/S126_phase3_rows (built here against
+# TUNE_BUILD's trace library) scores HEAD's start vector (PRE_OUT/k/k.vector) and the
+# candidate at the candidate's margin, and adocs/data/S126_phase3.py scale reads the gain
+# with each vector at its own K per phase bucket, jackknifed by game: the rule's figure. The
+# gain at each vector's own single K is printed beside. The candidate with the largest gain
+# per bucket is chosen; every pair of read candidates is also read against each other at
+# the larger of their margins, deciding nothing. No candidate read is a stop for the
+# coordinator: DEC-387 (4)'s order is next. Into SELECT_OUT, default .tuning/s126/l2/select,
+# refused if it is not empty.
+SELECT_OUT="${SELECT_OUT:-$TUNING/s126/l2/select}"
+# The proofs guard and select read a candidate against: this checkout's by default; before
+# S368 lands, a tree that holds S368's (DEC-387 (4)): a git repository whose HEAD's src/ and
+# adocs/data readers are S368's, with .tuning/apply_fit.py, as S368's compile window built one.
+# The fit's own check, before candidate.txt, reads this checkout and nothing else.
+FEASIBLE_TREE="${FEASIBLE_TREE:-$root}"
+
+feasible_in_tree() {
+  local saved="$root" rc
+  root="$FEASIBLE_TREE"
+  feasible_check "$1"
+  rc=$?
+  root="$saved"
+  return "$rc"
+}
+
+# "d se games rows" of the gain line `scale` prints for TAG (own_K_per_phase_bucket or
+# own_single_K).
+scale_gain() {
+  sed -n "s/^ *gain .*each vector at its $2 \([-+][0-9.]*\) \([0-9.]*\) \([0-9]*\) \([0-9]*\)\$/\1 \2 \3 \4/p" "$1"
+}
+
+# One rows file of vectors A and B on the population at margin M, and its scale reading.
+select_read() {
+  local dir="$1" name="$2" a="$3" b="$4" m="$5" k="$6"
+  mkdir -p "$dir" || fail "cannot make $dir"
+  pin "$SELECT_BIN" --data "$out/side/sample.tsv" --a "$a" --b "$b" --k "$k" --margin "$m" \
+      --threads "$FIT_THREADS" --rows "$dir/rows.tsv" > "$dir/rows.log" 2>&1 || fail "the rows reading of $name failed; $dir/rows.log"
+  # A rows file holds one line a row of the population or it is not read (a write cut short).
+  [[ "$(wc -l < "$dir/rows.tsv")" == "$(grep -c . "$out/side/sample.tsv")" ]] ||
+    fail "$dir/rows.tsv holds $(wc -l < "$dir/rows.tsv") lines, the population $(grep -c . "$out/side/sample.tsv") rows"
+  pin python3 "$root/adocs/data/S126_phase3.py" scale "$dir/rows.tsv" --name "$name" > "$dir/scale.txt" 2>&1 ||
+    fail "the scale reading of $name failed; $dir/scale.txt"
+  [[ -n "$(scale_gain "$dir/scale.txt" own_K_per_phase_bucket)" ]] || fail "$dir/scale.txt holds no per-bucket gain"
+}
+
+select_stage() {
+  local out="$SELECT_OUT" side_set want k dir name from m vector header rc d se n best="" bestd="" i j line broken=""
+  local names=() vectors=() headers=() margins=() dirs=() gains=()
+  if (( SMOKE )); then
+    [[ "$(real_of "$out")" == "$(real_of "$TUNING/coord")/"* ]] || fail "refused: SMOKE=1 writes only under $TUNING/coord/, not $out"
+  fi
+  [[ -n "${CANDIDATES:-}" ]] || fail "refused: CANDIDATES names no fit or trial directory"
+  if [[ -e "$out" ]]; then
+    [[ -d "$out" && -z "$(ls -A "$out")" ]] || fail "refused: $out exists and is not empty; a reading is never written over"
+  fi
+  corpus_of || fail "refused: the corpus"
+  fixed_views || fail "refused: the fixed set"
+  [[ -n "$FIXED_WHOLE" ]] || fail "refused: select reads DEC-381 (4)'s labels, and $CORPUS_OUT/filter.txt names no holdout"
+  IFS=$'\t' read -r side_set want < <(record_file "$CORPUS_OUT/filter.txt" side)
+  [[ -n "$side_set" && -f "$side_set" && "$(sha_of "$side_set")" == "$want" ]] ||
+    fail "refused: $CORPUS_OUT/filter.txt names no side sample less H's games as it is"
+  k=$(cat "$PRE_OUT/k/k.txt" 2> /dev/null)
+  [[ "$k" =~ ^[0-9]+\.[0-9]+$ && -f "$PRE_OUT/k/k.vector" ]] || fail "refused: no K and start vector in $PRE_OUT/k"
+  check_build "$TUNE_BUILD" 1 || fail "refused: the build"
+  for dir in $CANDIDATES; do
+    [[ -d "$dir" ]] || fail "refused: $dir is no directory"
+    name=$(basename "$dir")
+    [[ " ${names[*]} " != *" $name "* ]] || fail "refused: two candidates named $name"
+    if [[ -f "$dir/fit.done" && -f "$dir/candidate.txt" ]] &&
+       grep -q "candidate.txt sha256 $(sha_of "$dir/candidate.txt")$" "$dir/fit.done"; then
+      from="$dir/candidate.txt"
+      vector=$(sed -n 's/^vector  *\(.*\), sha256 .*/\1/p' "$from")
+      header=$(sed -n 's/^candidate  *\(.*\), sha256 .*/\1/p' "$from")
+      [[ -f "$vector" && -f "$header" &&
+         "$(sha_of "$vector")" == "$(sed -n 's/^vector  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$from")" &&
+         "$(sha_of "$header")" == "$(sed -n 's/^candidate  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$from")" ]] ||
+        fail "refused: $from names a header or vector that is not the file it records"
+    elif [[ -f "$dir/decided.txt" && ! -e "$dir/fit.done" ]] &&
+         [[ "$(tail -n 1 "$dir/feasible.txt" 2> /dev/null)" == "feasible  over: "* ]]; then
+      from="$dir/decided.txt"
+      vector="$(sed -n 's/^decided  *//p' "$from")/fit.vector"
+      header="$(sed -n 's/^decided  *//p' "$from")/fit.hpp"
+    else
+      fail "refused: $dir is neither a finished fit nor one the feasibility check alone stopped"
+    fi
+    m=$(sed -n 's/^margin  *\([0-9]*\)$/\1/p' "$from")
+    [[ "$m" =~ ^[0-9]+$ && -f "$vector" && -f "$header" ]] || fail "refused: $from names no margin, vector and header as they are"
+    names+=("$name"); dirs+=("$dir"); vectors+=("$vector"); headers+=("$header"); margins+=("$m")
+  done
+  mkdir -p "$out/bin" || fail "cannot make $out/bin"
+  SELECT_BIN="$out/bin/S126_phase3_rows"
+  nice -n "$NICE" g++ -O2 -DNDEBUG -std=gnu++20 -march=native -DCHESSO_TRACE -DCHESSO_TUNE -I "$root/src" -I "$root/tools" \
+      -I "$TUNE_BUILD/generated" "$root/adocs/data/S126_phase3_rows.cpp" "$TUNE_BUILD/src/libchesso_engine_trace.a" -lpthread \
+      -o "$SELECT_BIN" > "$out/bin/build.log" 2>&1 || fail "adocs/data/S126_phase3_rows.cpp did not build; $out/bin/build.log"
+  {
+    echo "S126 selection, DEC-380 (4) under DEC-381 (4) and DEC-387, $(date -Is)"
+    echo "build     $build_line"
+    echo "rows      sha256 $(sha_of "$SELECT_BIN"), adocs/data/S126_phase3_rows.cpp sha256 $(sha_of "$root/adocs/data/S126_phase3_rows.cpp")"
+    echo "corpus    $CORPUS, sha256 $CORPUS_SHA"
+    echo "side      $side_set, sha256 $want: S122's side sample's band rows less H's games ($CORPUS_OUT/filter.txt)"
+    echo "start     $PRE_OUT/k/k.vector, sha256 $(sha_of "$PRE_OUT/k/k.vector"): HEAD's constants; K $k is passed and not read by --rows"
+    echo "proofs    $FEASIBLE_TREE at $(git -C "$FEASIBLE_TREE" rev-parse --short HEAD), what the engine can hold is read against"
+    echo "rule      among the candidates the engine holds now, the largest gain with each vector at its own K per phase"
+    echo "          bucket, jackknifed by game, on rows not on a training position; HEAD's guard games unread"
+  } > "$out/select.txt"
+  prepare_sample "$out/side" "$side_set"
+  echo "population $(kept_of "$out/side/prep.txt" "$side_set") rows kept, $out/side/sample.tsv" >> "$out/select.txt"
+  for i in "${!names[@]}"; do
+    name="${names[$i]}"
+    mkdir -p "$out/$name" || fail "cannot make $out/$name"
+    echo "files     $name: header ${headers[$i]}, sha256 $(sha_of "${headers[$i]}"); vector ${vectors[$i]}, sha256 $(sha_of "${vectors[$i]}")" >> "$out/select.txt"
+    feasible_in_tree "${headers[$i]}" > "$out/$name/feasible.txt" 2>&1
+    rc=$?
+    case "$rc" in
+      0)
+        select_read "$out/$name" "$name" "$PRE_OUT/k/k.vector" "${vectors[$i]}" "${margins[$i]}" "$k"
+        read -r d se n _ < <(scale_gain "$out/$name/scale.txt" own_K_per_phase_bucket)
+        gains[$i]="$d"
+        line="candidate $name (${dirs[$i]}, margin ${margins[$i]}): feasible; gain over HEAD, own K per phase bucket $d +/- $se over $n games; own single K $(scale_gain "$out/$name/scale.txt" own_single_K | cut -d' ' -f1,2 | sed 's/ / +\/- /')"
+        if [[ -z "$best" ]] || awk -v a="$d" -v b="$bestd" 'BEGIN { exit !(a > b) }'; then best="$i"; bestd="$d"; fi ;;
+      2) line="candidate $name (${dirs[$i]}): not read, the engine cannot hold it at HEAD $(git -C "$root" rev-parse --short HEAD): $(sed -n 's/^feasible  over: //p' "$out/$name/feasible.txt")" ;;
+      *) line="candidate $name (${dirs[$i]}): not read, the feasibility check broke on it ($out/$name/feasible.txt)"
+         broken+=" $name" ;;
+    esac
+    echo "$line" | tee -a "$out/select.txt"
+  done
+  # A broken check on one candidate leaves the others read and chooses nothing: the choice
+  # among the rest could be another than the one the whole set gives.
+  [[ -z "$broken" ]] || stop "the feasibility check broke on${broken}: every other candidate is read, none is chosen: $out/select.txt"
+  [[ -n "$best" ]] || stop "no candidate the engine can hold (DEC-380 (4)); DEC-387 (4)'s order is next: $out/select.txt"
+  for i in "${!names[@]}"; do
+    [[ -n "${gains[$i]:-}" ]] || continue
+    for j in "${!names[@]}"; do
+      (( j > i )) && [[ -n "${gains[$j]:-}" ]] || continue
+      m=$(( margins[i] > margins[j] ? margins[i] : margins[j] ))
+      select_read "$out/pair_${names[$i]}_${names[$j]}" "${names[$j]} over ${names[$i]}" "${vectors[$i]}" "${vectors[$j]}" "$m" "$k"
+      echo "pair      ${names[$j]} over ${names[$i]} at margin $m, own K per phase bucket, deciding nothing: $(scale_gain "$out/pair_${names[$i]}_${names[$j]}/scale.txt" own_K_per_phase_bucket)" |
+        tee -a "$out/select.txt"
+    done
+  done
+  echo "chosen    ${names[$best]} (${dirs[$best]}), gain $bestd" | tee -a "$out/select.txt"
+  done_note="chosen ${dirs[$best]}, $out/select.txt"
 }
 
 # --- what the engine can hold (DEC-380) ---------------------------------------------
@@ -1473,6 +1820,7 @@ case "$stage" in
   seeds) seeds ;;
   sample) sample ;;
   filter) filter ;;
+  l2) l2 ;;
   audit) audit ;;
   k) k_stage ;;
   ties) ties ;;
@@ -1481,8 +1829,9 @@ case "$stage" in
   precheck) precheck ;;
   guard) guard ;;
   feasible) feasible ;;
+  select) select_stage ;;
   *)
-    reason="usage: $0 seeds | sample | filter | audit | k | ties | ksr2 | precheck | fit | guard | feasible <candidate>"
+    reason="usage: $0 seeds | sample | filter | l2 | audit | k | ties | ksr2 | precheck | fit | guard | select | feasible <candidate>"
     echo "$reason" >&2
     exit 2 ;;
 esac

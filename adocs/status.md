@@ -7,6 +7,24 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 11:16: S380's scripts landed; S126's restart scripts land with DEC-391; S382 and S383 filed
+
+- **S380's scripts are in** (`169fdec`; method commit `f243861`): 78 tests a build, none skipped, the gate run in a
+  process namespace beside S379's oracle so that the stage tests ran. Its zero-cost reading and its Stockfish stage
+  come next; its three timed stages take the night.
+- **S126:** `select` refused in three seconds on 2026-12-04 10:39 (a parser defect of `S126_refit.sh`, two lines of
+  the corpus record starting alike; fixed, red first; nothing was read). T0 and T1 pass `feasible` on the landed
+  tree (stage one 29612 and 24079). Its restart scripts and records land with this entry, with the SPRT script
+  amended by DEC-391 (the candidate `select` names; the reference's `src/` is S368's tree; the pre-registration's
+  list). Next: clean builds, `select`, the guard on the fresh sample, then the paste with its goldens (2 to 3
+  machine-hours) and the one `{0, 5}` SPRT at 8+0.08 (12 to 20 hours, the machine alone).
+- **A second review pass over the proofs S368 did not touch** found two older defects, neither binding at HEAD or at
+  either fit: S382 (the king-safety curve's proof counts ten attackers of a type, a loaded board can hold fifteen)
+  and S383 (nothing proves `evaluate()`'s own width against the table's 16-bit field). Both fits were run through
+  1.8 million aimed boards with every packed sum instrumented: no assert fired, every half far inside 32767.
+- **Disk:** 1.6 GB free at 11:05; S368's worktree was removed after its blobs were checked against `5c695bf`
+  (3.8 GB free). The paste's `gate_extra` needs about 2 GB of build trees in S126's worktree.
+
 ## 2026-12-04 10:40: S380 is started, its method committed; S381 filed; S368's proofs reviewed
 
 - **S380 is in `plan_current/`**, its method committed with this entry before any game file was opened (round 7:

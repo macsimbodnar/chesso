@@ -1,0 +1,28 @@
+# S126 restart, DEC-381 (4): `POOL_GAMES=... SIDE_GAMES=... adocs/data/S126_refit.sh l2` from ../chesso-s126r at f75e546,
+# 2026-12-03 08:17, one thread, about 10 s; its console. POOL_GAMES is adocs/data/S126_phase5.py games over S122's root
+# view (--view root --order s331), run at f75e546 in six lanes split by game id modulo 6 and joined sorted by game
+# (2026-12-03 08:10 to 08:13): line for line phase 5's pool.games (sha256 dc50299b..., its outputs.sha256) once that is
+# sorted by game. SIDE_GAMES is the same script over S122's side sample's qs view (--view qs --order s331), one lane,
+# 2 m 15 s: byte for byte phase 5's side.games (449c5656...). ids.tsv (207 KB) stays beside the corpus, named by sha256.
+
+disk      8 GB free under /home/max/ws/chesso/.tuning/s126/l2/corpus; the three filtered sets need about 660 MB, the two games files 30 MB
+S126 L2 filter, DEC-381 (4), phase 5's option L2 in DEC-373's form, adocs/data/S126_l2_filter.py
+rule      a game leaves when rule H's result (S126_phase5.py, policy hold) differs from its recorded result; every row of it leaves; no row of a kept game is touched
+base      /home/max/ws/chesso/.tuning/s126/corpus/filter.txt
+prepared  /home/max/ws/chesso/.tuning/s122/prepared/prepared.txt
+games     /home/max/ws/chesso/.tuning/s122/corpus/games.tsv, 150000 games, sha256 53470ee1fb21c471048e035d6d500872d16e825df50de1cadfd19d5f8443d985
+h pool    /home/max/ws/chesso/.tuning/coord/S126/restart/games_pass/pool.games, sha256 01d2152b81fad2b89bb7a1f9a9f7ccfe646c097ba35efa8868e12154feaf0c65, copied to /home/max/ws/chesso/.tuning/s126/l2/corpus/pool.games: 5523 of 150000 games scored differently (0.0->0.5 34, 0.0->1.0 70, 0.5->0.0 2175, 0.5->1.0 3182, 1.0->0.0 19, 1.0->0.5 43)
+side games /home/max/ws/chesso/.tuning/s122/sample/games.tsv, 12000 games, sha256 32d6254c635fb71abde7955a43b859d6c325140731dd531f63d8b24f2cd1a0de
+h side    /home/max/ws/chesso/.tuning/coord/S126/restart/games_pass/side.games, sha256 449c56568867a6be8dca8f8d472a5d09cbe3635524f9e1c3b1f62a8d044d5516, copied to /home/max/ws/chesso/.tuning/s126/l2/corpus/side.games: 432 of 12000 games scored differently (0.0->0.5 1, 0.0->1.0 2, 0.5->0.0 171, 0.5->1.0 253, 1.0->0.0 2, 1.0->0.5 3)
+corpus_in /home/max/ws/chesso/.tuning/s126/corpus/corpus.tsv: 6290136 rows, 137618 games, sha256 fd6b2a4cb0b3b73c60886d95a244cddd550dbb45b6609598e74fb88b755b9a5e, not touched
+after     /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv: 6064697 rows, 132716 games, sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387
+  removed 225439 rows (3.58 %) of 4902 games
+fixed_in  /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation: 1384182 rows, 12000 games, sha256 faef5cd415abfb999c77f9754d0d1fbcd81fa572d04680b2b73e1bb9508936eb, not touched
+holdout   /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv: 1283495 rows, 11548 games, sha256 bc41d9ae308489440deec6f1f9451aecde0102f3e0bc465f8b09ac11d7e19296
+  removed 100687 rows (7.27 %) of 452 games
+side_in   /home/max/ws/chesso/.tuning/s122/sample/qs_inside.tsv: 1375360 rows, 12000 games, sha256 5c0944ba6c6d979b14dba54d36608979604257e33297733710edb8450f2f43ce, not touched
+side      /home/max/ws/chesso/.tuning/s126/l2/corpus/side_qs_inside.tsv: 1278000 rows, 11568 games, sha256 0da9de4700bcbce8de059e773aa0b55c5487319573bdfb65a6f94c4779272b46
+  removed 97360 rows (7.08 %) of 432 games
+ids       /home/max/ws/chesso/.tuning/s126/l2/corpus/ids.tsv, sha256 121cea5289398cd855a1e31025f7d28dad50622b5b2df35af8e996bfee258ac9
+counts    every one phase 5 recorded, reproduced
+S126-L2-DONE /home/max/ws/chesso/.tuning/s126/l2/corpus

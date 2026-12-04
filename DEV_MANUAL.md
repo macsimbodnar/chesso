@@ -6422,22 +6422,29 @@ on one marker line as its last action: `S126-<STAGE>-DONE [what]`,
 `S126-<STAGE>-FAILED <reason>`, or `S126-<STAGE>-STOPPED <which stop>` for a
 pre-registered stop, the coordinator's. It runs from any checkout: its files are
 under the main checkout's `.tuning/` (found through git's common directory;
-`TUNING` overrides), under `s126/` -- `SAMPLE_OUT`, `CORPUS_OUT`, `PRE_OUT`,
-`FIT_OUT` and `GUARD_OUT` override each directory -- and no stage writes over an
-output it finds. The header is the pre-registration.
+`TUNING` overrides), under `s126/` -- `SAMPLE_OUT`, `DEC373_OUT`, `CORPUS_OUT`,
+`PRE_OUT`, `MAIN_FIT`, `FIT_OUT`, `GUARD_OUT` and `SELECT_OUT` override each
+directory -- and no stage writes over an output it finds. Since S126's restart
+(2026-12-03, DEC-381 (4), DEC-387) every stage after `l2` reads and writes under
+`s126/l2/`: `CORPUS_OUT` `s126/l2/corpus`, `PRE_OUT` `s126/l2/pre`, `FIT_OUT` and
+`MAIN_FIT` `s126/l2/fit`, a trial `s126/l2/trial_<name>`, `SAMPLE_OUT`
+`s126/l2/sample`, `SELECT_OUT` `s126/l2/select`. The header is the
+pre-registration.
 
 | stage | what it does | needs |
 |---|---|---|
 | `seeds` | the sample's seed range against every datagen settings line under `.tuning/` and `adocs/data/`, and the ranges reserved by `S122_corpus.sh`, `S331_measure.sh`, S352's compare (from `adocs/data/S352_compare.txt`'s command lines) and the guard games themselves; writes nothing | |
-| `sample` | 12000 games of HEAD's `datagen` at S122's corpus's settings, `--leaf qs`, seed 2027126000, into `s126/sample/` | `DATAGEN=<build>/tools/datagen` |
-| `filter` | `adocs/data/S126_filter.py`: S122's `corpus.tsv` less the rows of DEC-373's 406 games, into `s126/corpus/` | |
+| `sample` | 12000 games of HEAD's `datagen` at S122's corpus's settings, `--leaf qs`, seed 2027140000, into `s126/l2/sample/` (DEC-387 (5); the first sample, seed 2027126000 in `s126/sample/`, stays reserved and bound to the first candidate) | `DATAGEN=<build>/tools/datagen` |
+| `filter` | `adocs/data/S126_filter.py`: S122's `corpus.tsv` less the rows of DEC-373's 406 games, into `s126/corpus/` (`DEC373_OUT`) | |
+| `l2` | `adocs/data/S126_l2_filter.py` (DEC-381 (4)): DEC-373's corpus, the fixed set's qs view and S122's side sample's band rows, each less the games rule H scores differently, three new files into `s126/l2/corpus/`; the corpus's record names the second as the `holdout` | `POOL_GAMES`, `SIDE_GAMES`: two `adocs/data/S126_phase5.py games` files |
 | `audit` | `feature_audit --free` the refit's free names (DEC-371 (2) with `king_safety.attackers` frozen, DEC-376 (1)), judged by `adocs/data/S126_audit_check.py`: 1131 columns, rank 1084, nullity 47 | `BUILD` |
 | `k` | K at HEAD's constants on the filtered corpus, the refit's mask, `--hold-levels --margin 275 --epochs 0`; first the same without `--hold-levels`, which must be refused | `TUNE_BUILD` |
 | `ties` | `adocs/data/S126_ties.py` over the audit's support lines | `audit` |
 | `ksr2` | `adocs/data/S126_ks_r2.cpp` built against `BUILD`'s trace library: the linear five's R^2 on the curve's columns | `BUILD` |
 | `precheck` | the four readings held to their inputs as `fit` holds them, and nothing else; strict even under `SMOKE=1` | the four above, `TUNE_BUILD` |
 | `fit` | the refit, its margin's fixed point and its readings | all four above, `TUNE_BUILD` |
-| `guard` | DEC-371 (1)'s side reading on the guard games, S122's side sample beside it, into `FIT_OUT/guard` | `sample`, `fit` |
+| `guard` | DEC-371 (1)'s side reading on the guard games, S122's side sample beside it, into `FIT_OUT/guard`; on `l2`'s corpus every set less its own H games (the guard games' by `S126_phase5.py games --view qs --order s352` and `adocs/data/S126_l2_sample.py`), only the second sample read, and a fit the feasibility check alone stopped read when the check passes it now (DEC-387) | `sample`, `fit`, python-chess (`CHESS_PYTHON`) |
+| `select` | DEC-380 (4) under DEC-381 (4): `CANDIDATES` (fit or trial directories, finished or stopped by the feasibility check alone), each through `feasible` at HEAD, the ones it passes read on S122's side sample less H's games and rows on a training position, `S126_phase3_rows` and `S126_phase3.py scale`: the largest gain with each vector at its own K per phase bucket is chosen; into `s126/l2/select/` | `l2`, `k`, `TUNE_BUILD` |
 | `feasible <candidate>` | DEC-380: whether the engine can be built with a candidate, every weight-reading `static_assert` checked without building the engine; `fit` runs it before `candidate.txt` | a C++ compiler (`FEASIBLE_CXX`, default `c++`) |
 
 **The engine every stage reads is HEAD's, checked, never built.** `sample` takes
@@ -6453,7 +6460,7 @@ corpus's build's byte for byte, so every option and default is the corpus's;
 it freezes the datagen into its output with its sha256, records HEAD, the
 stamp, the bench, the invocation, the command and the start time, and its log
 ends `S126-SAMPLE-RUN-DONE`. `fit` freezes the tuner, `margin_census` and the
-test binary into `s126/fit/bin/`, and runs the two cases "the fit copies the
+test binary into `FIT_OUT/bin/`, and runs the two cases "the fit copies the
 ties before it holds the levels" and "the fit holds the eight mobility levels
 still under --hold-levels" from that test binary, built from the tuner's own
 tree, before any fit.
@@ -6508,7 +6515,10 @@ the audit's report itself, not a stored `check.txt`. It fits
 `--only all --freeze <the 73 and king_safety.attackers>
 --hold-levels --tie <the list> --k <K> --margin <m> --optimiser adam --lr 1
 --lambda 0 --epochs 20000 --report 100 --patience 20 --threads 12` against the
-fixed set's qs view. A stop on the cap is run again at 80000 (`ESCALATE_EPOCHS`)
+fixed set's qs view, or the file the corpus's record names as its `holdout` (the
+fixed set's qs view less rule H's games, `l2`), the fixed file then read beside it
+at the decided round into `gain_fixed_whole.txt`, deciding nothing. A stop on the
+cap is run again at 80000 (`ESCALATE_EPOCHS`)
 from the same start; a stop there is `STOPPED`. `margin_census` at the fit's
 vector and `adocs/data/S122_screen.py margin-read` give DEC-344 (4)'s next
 margin, never below 275 (DEC-371 (6)), every round at the one K the `k` stage
@@ -6521,7 +6531,8 @@ and candidate. At the decided round
 columns moved by 1 or more against the start and the five piece values; a free
 group zeroed, or the clamp share past 1.0 % (`S122_screen.py clamp`), is
 `STOPPED`; the fixed set's gain at the rounded vector is read by game
-(`margin_census --games`, `S126_refit.py gain`). Then `feasible`'s check
+(`margin_census --games`, `S126_refit.py gain`). `decided.txt` names the decided
+round's margin and directory. Then `feasible`'s check
 (below) on the decided header, into `FIT_OUT/feasible.txt`: a candidate past
 one of the engine's overflow proofs is `S126-FIT-STOPPED the engine cannot hold
 the candidate: <bound> <value> over <limit>; ...` (DEC-380); the stage also
@@ -6534,15 +6545,18 @@ written only once every stop and failure check has passed. `FIT_EPOCHS`, `ESCALA
 adocs/data/S126_refit.sh fit` runs this stage as the fit ran, every reading before
 it held the same way, with one tuner option and its value added after the fit's
 own -- the tuner takes the last of a repeated option, so `--lambda 0.5` replaces
-`--lambda 0` -- into `FIT_OUT`, by default `s126/trial_<name>`, starting at the
-margin `MAIN_FIT`'s finished fit decided (default `s126/fit`), never below 275;
+`--lambda 0` -- into `FIT_OUT`, by default `s126/l2/trial_<name>`, starting at the
+margin `MAIN_FIT`'s fit decided (default `s126/l2/fit`), never below 275 -- a fit
+that finished (`fit.done`) or that the feasibility check alone stopped
+(`decided.txt`, and `feasible.txt` ending `feasible  over: ...`);
 its margin rounds, escalation, stops and readings are the fit's. Refused before
 anything is written: `TRIAL_ARGS` without `TRIAL`, a name outside `[a-z0-9_]`,
 anything but one option and its value, an option the frozen tuner's usage does
 not name, one that sets the fit's frame (`--data`, `--holdout`, `--only`,
 `--freeze`, `--tie`, `--hold-levels`, `--k`, `--margin`, `--epochs`, `--report`,
 `--patience`, `--threads`, `--out`, `--vector`, `--validation`, `--seed`), a
-`FIT_OUT` equal to `MAIN_FIT`, and a `MAIN_FIT` without `fit.done`. Under
+`FIT_OUT` equal to `MAIN_FIT`, and a `MAIN_FIT` neither finished nor stopped by
+the feasibility check alone. Under
 `--lambda` above 0 the tuner's `validation` column is the blended target's and the
 checkpoint and the stop read its `wdl` column, the held-out error against the
 result; `S126_refit.py fit-read` prints that pair too. A trial is read against the

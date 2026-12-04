@@ -1,0 +1,79 @@
+# S126 restart, the coordinator's ruling r2 verified (2026-12-03 08:08 to 08:10, ../chesso-s126r at f75e546, builds clean
+# at f75e546, bench 4586026). Mop-up ships since b5948dd at mopup_mg {96, 149, 0}, mopup_eg {15, 13, 6}.
+#
+# 1. How the tuner sees mop-up. tools/tuner_trace.hpp term_layout(): TERM_MOPUP is summed into stage one's pair (the
+#    positional site, one taper); tools/tuner_layout.hpp's start vector reads the compiled mopup_mg and mopup_eg
+#    (block(MOP_MG_BASE, MOP_EG_BASE, MOPUP_COUNT, mopup_mg, mopup_eg)), so a tuner built at f75e546 starts them at
+#    the shipped values; --freeze mopup holds them (1131 free); the emitted header carries them. Below, a zero-epoch
+#    and a 3-epoch run over the first 60000 rows of DEC-373's corpus at the refit's mask (load identity: no row refused):
+#   r2_head.hpp: constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {96, 149, 0};  constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {15, 13, 6};
+#   r2_e3.hpp: constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {96, 149, 0};  constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {15, 13, 6};
+#    and the k stage's start on the L2 corpus, .tuning/s126/l2/pre/k/k.hpp:
+#   constexpr int mopup_mg[MOPUP_FEATURE_COUNT] = {96, 149, 0};  constexpr int mopup_eg[MOPUP_FEATURE_COUNT] = {15, 13, 6};
+#
+# 2. feasible reads the engine's proofs with mop-up in the sum. src/evaluation.cpp: stage_one_with_mopup =
+#    stage_one_bound + max(mopup_half(mopup_mg), mopup_half(mopup_eg)), reach {6, 12, 7}: mg 6 x 96 + 12 x 149 = 2364,
+#    eg 6 x 15 + 12 x 13 + 7 x 6 = 288, so 2364 is added to the larger half of stage one, whichever half that is.
+#    `S126_refit.sh feasible` applies the candidate's header over HEAD's src/ (apply_fit.py) and S126_refit.py bounds
+#    reads the header's own weights over HEAD's, so the check reads the candidate's mop-up, which a tuner built at
+#    f75e546 emits at the shipped values. Three readings, `FEASIBLE_OUT=... adocs/data/S126_refit.sh feasible <header>`:
+#    (a) HEAD's own constants (r2_head.hpp): stage one 27929, with mop-up 30293 of 32767: pass, 474 to spare.
+#    (b) the 2026-12-01 trial --lambda 0.5 as fitted by a 97d86ff tuner, whose header carries mop-up {0, 0, 0}: pass at
+#        32270, because the header puts mop-up back to 0 in the scratch tree. A header from a tuner older than b5948dd
+#        is not a candidate for today's engine.
+#    (c) the same header with mop-up set to the shipped values, nothing else changed: stage_one_with_mopup 34634 over
+#        32767; the compiler and the reading agree. The room stage one has under that assert is now 32767 - 2364 = 30403.
+
+== feas_head.txt
+candidate /home/max/ws/chesso/.tuning/coord/S126/restart/r2_head.hpp, sha256 cc302f6642587a010331bf11c083a577e4afd39b055b606119e86c5f1ba0dd69
+bound psqt_fits_packed 21152 32767 pass  (src/eval_tables.hpp psqt_fits_packed)
+bound stage_one_bound 27929 32767 pass  (src/evaluation.cpp stage_one_bound, the eg half (mg 24317, eg 27929))
+bound stage_one_with_mopup 30293 32767 pass  (src/evaluation.cpp stage_one_with_mopup)
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 231416832 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+bound mobility_threats 7521 32767 pass  (src/evaluation.cpp mobility's packed sum with the threats: 32 x the largest of the four tables' cells (knight 46, bishop 91, rook 99, queen 119); the threats' eg half (mg 2776, eg 3713))
+bound king_safety_packed 24576 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+bound ks_curve_reach 11829 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 11829, eg 9171))
+bounds: pass
+applied   5 defines, 2 tables, 71 arrays, 2 scalars
+compile   plain: exit 0
+compile   CHESSO_TUNE: exit 0
+compile   CHESSO_TRACE: exit 0
+compile   CHESSO_TUNE CHESSO_TRACE: exit 0
+feasible  pass: every proof holds at the candidate's weights
+
+== feas_lambda_half_asis.txt
+candidate /home/max/ws/chesso/.tuning/s126/trial_lambda_half/r1_m325/e20000/fit.hpp, sha256 ba3e8eada9be565819a597b9ae0b8ccfc8ec237711e147926ac3f08d857a8af7
+bound psqt_fits_packed 14528 32767 pass  (src/eval_tables.hpp psqt_fits_packed)
+bound stage_one_bound 32270 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 32270, eg 24233))
+bound stage_one_with_mopup 32270 32767 pass  (src/evaluation.cpp stage_one_with_mopup)
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 242872320 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+bound mobility_threats 20323 32767 pass  (src/evaluation.cpp mobility's packed sum with the threats: 32 x the largest of the four tables' cells (knight 73, bishop 102, rook 153, queen 526); the threats' mg half (mg 3491, eg 2841))
+bound king_safety_packed 23668 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+bound ks_curve_reach 9821 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 9821, eg 8266))
+bounds: pass
+applied   5 defines, 2 tables, 71 arrays, 2 scalars
+compile   plain: exit 0
+compile   CHESSO_TUNE: exit 0
+compile   CHESSO_TRACE: exit 0
+compile   CHESSO_TUNE CHESSO_TRACE: exit 0
+feasible  pass: every proof holds at the candidate's weights
+
+== feas_lambda_half_mopup.txt
+candidate /home/max/ws/chesso/.tuning/coord/S126/restart/lambda_half_mopup_shipped.hpp, sha256 724d668c301e4c36377e3c9cbb5ed435841345ded4671f379f7748596a8216bb
+bound psqt_fits_packed 14528 32767 pass  (src/eval_tables.hpp psqt_fits_packed)
+bound stage_one_bound 32270 32767 pass  (src/evaluation.cpp stage_one_bound, the mg half (mg 32270, eg 24233))
+bound stage_one_with_mopup 34634 32767 over  (src/evaluation.cpp stage_one_with_mopup)
+bound endgame_scale_range 0 0 pass  (src/evaluation.cpp: every factor in [0, 128]; they read 128 to 128)
+bound endgame_factor_numerator 257396736 2147483647 pass  (src/evaluation.cpp: the endgame factor's numerator in int32, strictly under)
+bound mobility_threats 20323 32767 pass  (src/evaluation.cpp mobility's packed sum with the threats: 32 x the largest of the four tables' cells (knight 73, bishop 102, rook 153, queen 526); the threats' mg half (mg 3491, eg 2841))
+bound king_safety_packed 23668 32767 pass  (src/evaluation.cpp king safety's packed sum, the family's mg half)
+bound ks_curve_reach 9821 46340 pass  (src/evaluation.cpp ks_curve_reach, the mg half (mg 9821, eg 8266))
+bounds: stage_one_with_mopup 34634 over 32767
+applied   5 defines, 2 tables, 71 arrays, 2 scalars
+compile   plain: exit 1
+compile   CHESSO_TUNE: exit 1
+compile   CHESSO_TRACE: exit 1
+compile   CHESSO_TUNE CHESSO_TRACE: exit 1
+feasible  over: stage_one_with_mopup 34634 over 32767

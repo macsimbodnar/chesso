@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 #
 # S126: THE REFIT -- every shipped constant of the hand-crafted evaluation, 1131 columns,
-# refitted by the project's tuner on S122's law-correct corpus less DEC-373's 406 games
-# (adocs/data/S126_refit.sh's fit), pasted into the working tree, against the HEAD it was
-# fitted from: one SPRT at the harness's 8+0.08, Hash 16, {0, 5} nElo (DEC-371 (10), DEC-259
-# (b)), no bisection on H0, and on H0 or no verdict the fixed 1000-pair estimate at 32+0.32,
-# Hash 64 before the step closes (DEC-368, DEC-371 (10)).
+# refitted by the project's tuner on S122's law-correct corpus less DEC-373's 406 games and
+# less every game the harness's adjudication would score differently (DEC-381 (4), DEC-387
+# (1)), mop-up frozen at its shipped weights (DEC-387 (2)), the vector `S126_refit.sh select`
+# chose (DEC-380 (4)), pasted into the working tree, against HEAD: one SPRT at the harness's
+# 8+0.08, Hash 16, {0, 5} nElo (DEC-371 (10), DEC-259 (b)), no bisection on H0, and on H0 or
+# no verdict the fixed 1000-pair estimate at 32+0.32, Hash 64 before the step closes
+# (DEC-368, DEC-371 (10)).
 #
 #   cd <WORKTREE> && nohup setsid -w adocs/data/S126_sprt.sh > /home/max/ws/chesso/.tuning/s126_sprt.console 2>&1 & echo $!
 #   cd <WORKTREE> && nohup setsid -w adocs/data/S126_sprt.sh estimate > /home/max/ws/chesso/.tuning/s126_estimate.console 2>&1 & echo $!
@@ -17,10 +19,19 @@
 # The coordinator pins REF, WORKTREE and the candidate and fills the bracketed lines below;
 # until then the script refuses to start (the self-check at the bottom).
 #
+# AMENDED 2026-12-04, S126's restart, to the coordinator's three rulings of that day,
+# recorded with this pre-registration (DEC-387's sequel): (1) the candidate is the vector
+# `select` names, the chosen fit's decided round (its decided.txt), which the feasibility
+# check stopped under the proofs of its day and REF's proofs (S368) hold, the guard passed and
+# select.txt names; (2) REF's src/ is S368's, 5c695bf's src/ tree, the fits' engine with
+# tighter compile-time proofs; (3) this header names what DEC-387 (6) lists. Nothing here
+# was run but its refusals, DRY (adocs/data/S126_sprt_amend_smoke.txt).
+#
 # THE PAIR.
 #
-#   CAND  the working tree of WORKTREE, uncommitted: REF plus the staged paste of the fit
-#         S126_refit.sh's `fit` stage named in its candidate.txt -- every array and define
+#   CAND  the working tree of WORKTREE, uncommitted: REF plus the staged paste of the vector
+#         S126_refit.sh's `select` chose -- the chosen fit's decided round, named by its
+#         decided.txt (or, for a fit that finished, its candidate.txt) -- every array and define
 #         that fit emits, in src/eval_tables.hpp and src/evaluation.cpp, as it emits them;
 #         LAZY_EVAL_MARGIN's row in src/search_params.hpp at the fit's margin if the
 #         margin's fixed point moved it (DEC-371 (6)), and CorrHistMax's row if PAWN moved
@@ -32,8 +43,50 @@
 #         applied and nothing beside it (S126_refit.py src-check, phase 4), src/search_params.hpp
 #         changes as S126_refit.py params-check admits, and the tree's LazyEvalMargin is the
 #         margin the candidate was fitted at.
-#   REF   WORKTREE's HEAD, the engine the fit started from: its src/ and build files are
-#         those of the commit the fit's frozen tuner was built at (checked, below).
+#   REF   WORKTREE's HEAD, the engine the fit started from: its src/ is S368's (5c695bf's src/
+#         tree, by tree id), and between the fits' tuner commit (f75e546) and 5c695bf only S368
+#         touches src/: constexpr helpers, static_asserts and comments, No functional change,
+#         bench 4586026 at both, `evaluation.cpp.o` and `bitboard.cpp.o` disassembling the same
+#         (S368's record). So REF builds the engine the tuner's trace modelled, and
+#         .tuning/verify_fit.py's 1214 of 1214 is the proof that the paste is the tuner's
+#         evaluation. Any other difference from f75e546's src/ is refused. REF's CMakeLists.txt
+#         and cmake/ are f75e546's; tools/ is not compared, the tuner being held by its sha256
+#         and tools/ having moved since without touching the engine (S379's error_profile.py).
+#
+# WHAT IS PLAYED, AND WHY (DEC-387 (6)).
+#
+#   The labels. S122's corpus less DEC-373's 406 games and less every game rule H -- the
+#     harness's resign and draw adjudication applied to the game's own scores -- would score
+#     differently (DEC-381 (4), DEC-387 (1)): 4902 of 137618 games and 225439 of 6290136 rows
+#     (3.58 %) out, 6064697 rows of 132716 games left (sha256 8edc7167...,
+#     adocs/data/S126_l2_filter.txt); the fixed set's qs view less 452 of its games (100687
+#     rows) as the early stop's file, the fixed file itself untouched (DEC-387 (3)). K 1.3083,
+#     fitted once at HEAD's constants and held (adocs/data/S126_l2_k.log).
+#   Mop-up on both sides. mopup_mg {96, 149, 0} and mopup_eg {15, 13, 6}, shipped since
+#     b5948dd: in REF, and in the candidate frozen at those values (DEC-387 (2)).
+#   The trials and the one played. T0, the fit as designed on these labels (lambda 0,
+#     margins 275 then 300, best epoch 3800; fixed set less H's games +0.00182498 +/-
+#     0.00011482, the whole file beside +0.00203970; pieces 84 99, 371 376, 352 345, 519 525,
+#     983 1011); T1, `--lambda 0.5` from T0's margin (margin 300, best epoch 2600;
+#     +0.00131649 +/- 0.00007785, beside +0.00142604; pieces 84 90, 371 363, 352 333, 519 502,
+#     983 963). Both were stopped by the proofs of their day (T0's stage one 40759, T1's
+#     stage_one_with_mopup 34243) and both hold under S368's (29612 and 24079 of 32767). No
+#     third lambda (DEC-387 (4)). Played: [COORDINATOR: T0 or T1, the fit select.txt chose,
+#     and its per-bucket gain over HEAD on the side sample.]
+#   Why the first candidate was not played. The 2026-12-01 fit's vector (418c9103...) could
+#     not be built under the proofs of its day, stage one 41756 of 32767 (DEC-380), and was
+#     fitted on labels the conversion defect bent (DEC-381) by an engine without mop-up; the
+#     restart replaced it (DEC-387).
+#   The fresh guard. 12000 games of f75e546's datagen (REF's engine), seeds [2027140000,
+#     2027152000), played 2026-12-03 17:21 to 19:07 and read once, for the chosen fit, at its
+#     final guard (DEC-387 (5)): [COORDINATOR: the guard reading's path and its verdict line.]
+#   The scale by phase (DEC-379 (3)), the risk this run carries. A fit against one K tilts
+#     the evaluation's scale by phase, the endgame's scores falling and the middlegame's
+#     rising against search margins set on the old scale; the filtered labels leave the tilt
+#     smaller and not gone (phase 5, item 4). Read before the run, deciding nothing: the
+#     selection's `scale` reading of the chosen vector (K per phase bucket at HEAD and at
+#     the candidate, the slope of the candidate's score on HEAD's by bucket), select's
+#     `<candidate>/scale.txt`.
 #
 # WHAT THE VERDICT PRICES. The refit's constants and, if the fixed point moved it, the
 # margin: one change, the shipped evaluation refitted (DEC-371's Why). No term is added or
@@ -59,7 +112,16 @@
 # harness change, owing an A/A), the governor recorded and not set (DEC-195). If fastchess,
 # the book, the adjudication or the machine has moved since the last fixed-rounds A/A
 # (2026-11-12's), that A/A of 1000 games comes first (DEC-143); the coordinator checks on
-# the day.
+# the day. AS IT STANDS ON 2026-12-04: the last A/A is S124's of 2026-11-12
+# (adocs/data/S124_aa_20261112.txt: 1000 games in 29 m 05 s, 2063 an hour, pair-score
+# variance 0.2559 +/- 0.0162, z -1.41 against S219's, every clause held). Since it:
+# fastchess.sh unchanged (its last commit 2026-11-02), fastchess alpha 1.8.1 20260720-daa3ea2,
+# noob_3moves.epd sha256 2011193b..., kernel 7.2.15, tools/forfeit_report.py unchanged; S370
+# (2026-12-03) changed rating.sh's identify() alone, the fastchess argument list byte for
+# byte the same, and the coordinator ruled that DEC-143 owes no A/A for it; S371, which
+# changes the process tree the games run under, has not landed and lands after S380's
+# games, after this run. No harness change stands between that A/A and this run: none is
+# owed.
 #
 # THE ABORT RULE, in S267's form (adocs/plan_done/S267_evaluation_block_checkpoint.md, "The
 # abort rule, every run") as S124's part B ran it: void, and nothing read, on (1) a crash,
@@ -93,10 +155,21 @@
 # N = 2000, out `.tuning/est_s126_<stamp>`.
 #
 # OPEN FINDINGS THIS RUN IS TAKEN WHILE OPEN (BUGS as scoped by DEC-171), named by id on the
-# day from plan.md's Open list and the audits' open findings; at this writing: S357 (the
-# ply cap's unread last position, which datagen corpora after this one carry and this
-# corpus does not, its 397 capped games filtered out by DEC-373) and whatever the list says
-# on the day. 2026-12-01_adversarial-F06 is closed for the corpus by DEC-373's filter.
+# day from plan.md's Open list and the audits' open findings. At 2026-12-04 (plan.md's Open
+# list at f243861; no audit report holds a finding still `open`, each open one is planned in
+# a step): S364 (2026-12-01_tools_methods-F05, -F06), S381 (gate_extra.sh passes OUT to its
+# stages), S361 (2026-12-01_tools_methods-F01, -F02), S356 (fastchess.sh's identity check),
+# S363 (2026-12-01_tools_methods-F04), S345 (2026-12-01_plan_adversarial-F12), S348
+# (2026-12-01_adversarial-F01, -F03), S350 (2026-12-01_adversarial-F04), S351
+# (2026-12-01_adversarial-F05), S354 (2026-12-01_adversarial-F08), S353
+# (2026-12-01_adversarial-F07), S355 (the rating tool's request), S357 (the ply cap's unread
+# last position, which this corpus does not carry, its 397 capped games filtered out by
+# DEC-373), S358 (the archive pass), S359 (gate.sh after a verdict), S365
+# (2026-12-01_tools_methods-F09), S366 (2026-12-01_tools_methods-F12), S371 (runs reap their
+# engines), S377 (2026-12-03_claim-F03), S378 (spsa_driver.py's engines), S372 (every run
+# leaves its hours), S373 (the stopping rule priced). 2026-12-01_adversarial-F06 is closed
+# for the corpus by DEC-373's filter; 2026-09-10_adversarial-F24 and
+# 2026-12-01_plan_adversarial-F04 close with this step.
 # [COORDINATOR: the open findings at the run's HEAD, by id.]
 #
 # PRE-REGISTERED INTERPRETATION, written before a game is played (DEC-063, DEC-371 (10)).
@@ -157,10 +230,13 @@ mode="${1:-sprt}"
 # THE BOOKED SETTINGS, AND NOTHING ELSE FROM THE CALLER'S ENVIRONMENT.
 ref="[COORDINATOR: REF, the short sha]"
 worktree="[COORDINATOR: the worktree holding the paste]"
-candidate="[COORDINATOR: the fit's candidate header, from .tuning/s126/fit/candidate.txt]"
+candidate="[COORDINATOR: the chosen fit's header: <its decided.txt's decided directory>/fit.hpp]"
 candidate_sha="[COORDINATOR: its sha256]"
-fit_tuner_sha="[COORDINATOR: .tuning/s126/fit/bin/tuner.sha256's value]"
-fit_built="[COORDINATOR: the commit the fit's frozen tuner was built at, fit.txt's build line]"
+fit_tuner_sha="[COORDINATOR: the chosen fit's bin/tuner.sha256's value]"
+# The commit the fits' frozen tuner was built at (fit.txt's build line, T0's and T1's both),
+# and S368's, whose src/ REF must hold (the coordinator's ruling 2 of 2026-12-04).
+fit_built="f75e546"
+s368_commit="5c695bf"
 case "$mode" in
   sprt)
     tc="8+0.08"; hash="16"; sprt_bounds="elo0=0 elo1=5 alpha=0.05 beta=0.05"; sprt_rounds="20950"
@@ -210,8 +286,17 @@ fi
 fit_dir="$(cd "$(dirname "$candidate")/../.." && pwd)"
 [[ "$(sha256sum "$fit_dir/bin/tuner" 2> /dev/null | cut -d' ' -f1)" == "$fit_tuner_sha" ]] ||
   fail "$fit_dir/bin/tuner is not the fit's frozen tuner, sha256 $fit_tuner_sha"
-git diff --quiet "$fit_built" "$ref" -- src tools CMakeLists.txt cmake ||
-  fail "REF's src/, tools/ or build files differ from $fit_built's, the tree the fit ran from"
+# Ruling 2: REF's src/ is S368's src/ tree, by tree id; S368 is the one commit that touches
+# src/ between the tuner's commit and S368's; the build files are the tuner's commit's.
+git merge-base --is-ancestor "$fit_built" "$s368_commit" ||
+  fail "$fit_built, the fits' tuner commit, is not an ancestor of S368's $s368_commit"
+[[ "$(git rev-parse "$ref:src")" == "$(git rev-parse "$s368_commit:src")" ]] ||
+  fail "REF's src/ tree is not $s368_commit's (S368's), the fits' engine with S368's proofs"
+src_commits="$(git rev-list "$fit_built..$s368_commit" -- src | paste -sd ' ')"
+[[ "$src_commits" == "$(git rev-parse "$s368_commit")" ]] ||
+  fail "between $fit_built and $s368_commit src/ is touched by '$src_commits', not by S368 alone"
+git diff --quiet "$fit_built" "$ref" -- CMakeLists.txt cmake ||
+  fail "REF's CMakeLists.txt or cmake/ differ from $fit_built's, the tree the fit ran from"
 
 # THE FIT FINISHED AND ITS OWN GUARD PASSED, OR WAS RULED (S126's phase 3, from phase 2's
 # second fast check; bound to the candidate in phase 4, from phase 3's). The pinned
@@ -229,19 +314,62 @@ git diff --quiet "$fit_built" "$ref" -- src tools CMakeLists.txt cmake ||
 # that read it for whatever .tuning/s126/fit held would let a later fit there play on it
 # (phase 4's fast check). It stays a file and a record.
 guard_dir="$fit_dir/guard"
-[[ -f "$fit_dir/fit.done" && -f "$fit_dir/candidate.txt" ]] ||
-  fail "$fit_dir holds no fit.done and candidate.txt: the fit has not finished, or stopped or failed"
-grep -q "candidate.txt sha256 $(sha256sum "$fit_dir/candidate.txt" | cut -d' ' -f1)$" "$fit_dir/fit.done" ||
-  fail "$fit_dir/candidate.txt is not the one $fit_dir/fit.done records"
-grep -qxF "candidate $candidate, sha256 $candidate_sha" "$fit_dir/candidate.txt" ||
-  fail "$fit_dir/candidate.txt names another candidate than $candidate, sha256 $candidate_sha"
 reading="$guard_dir/reading.txt"
+if [[ -f "$fit_dir/fit.done" && -f "$fit_dir/candidate.txt" ]]; then
+  from="$fit_dir/candidate.txt"
+  grep -q "candidate.txt sha256 $(sha256sum "$from" | cut -d' ' -f1)$" "$fit_dir/fit.done" ||
+    fail "$from is not the one $fit_dir/fit.done records"
+  grep -qxF "candidate $candidate, sha256 $candidate_sha" "$from" ||
+    fail "$from names another candidate than $candidate, sha256 $candidate_sha"
+elif [[ -f "$fit_dir/decided.txt" && ! -e "$fit_dir/fit.done" ]]; then
+  # Ruling 1: the vector `select` names. A fit the feasibility check stopped when it ran,
+  # under proofs that are not REF's, whose decided round is the pinned candidate, and which
+  # REF's proofs hold; a fit stopped by REF's own proofs stays refused.
+  from="$fit_dir/decided.txt"
+  decided="$(sed -n 's/^decided  *//p' "$from")"
+  [[ -n "$decided" && -f "$decided/fit.hpp" && "$(realpath "$decided/fit.hpp")" == "$(realpath "$candidate")" ]] ||
+    fail "$from names another decided round than the pinned candidate's ($candidate)"
+  [[ "$(tail -n 1 "$fit_dir/feasible.txt" 2> /dev/null)" == "feasible  over: "* ]] ||
+    fail "$fit_dir has no fit.done and its feasible.txt does not end on the check's stop: it did not stop on the engine's proofs alone"
+  stopped_at="$(sed -nE 's/^tree +.* at ([0-9a-f]{7,40}), its HEAD.s src\/$/\1/p' "$fit_dir/feasible.txt" | head -n 1)"
+  [[ -n "$stopped_at" ]] && git rev-parse --verify --quiet "$stopped_at^{commit}" > /dev/null ||
+    fail "$fit_dir/feasible.txt names no commit of this repository its proofs were read at"
+  [[ "$(git rev-parse "$stopped_at:src")" != "$(git rev-parse "$ref:src")" ]] ||
+    fail "$fit_dir was stopped by REF's own proofs ($stopped_at): the engine cannot hold it"
+  feasible_out="$(adocs/data/S126_refit.sh feasible "$candidate" 2>&1)"
+  [[ "$(tail -n 1 <<< "$feasible_out")" == "S126-FEASIBLE-DONE pass" ]] ||
+    fail "REF's proofs do not hold $candidate: $(tail -n 1 <<< "$feasible_out")"
+  echo "feasible  $candidate: stopped at $stopped_at's proofs, held by REF's ($(grep -E '^bound stage_one_bound ' <<< "$feasible_out" | cut -d' ' -f3,4))"
+else
+  fail "$fit_dir holds neither a finished fit (fit.done, candidate.txt) nor one the feasibility check alone stopped (decided.txt): the fit has not finished, or stopped or failed"
+fi
 [[ -f "$reading" ]] || fail "no guard reading of this fit's own, $reading: run S126_refit.sh guard on $fit_dir first"
 grep -qxF "candidate $candidate, sha256 $candidate_sha" "$reading" ||
   fail "$reading is not a reading of the pinned candidate (no line 'candidate $candidate, sha256 $candidate_sha')"
-grep -qE "^candidate\.txt .*, sha256 $(sha256sum "$fit_dir/candidate.txt" | cut -d' ' -f1)$" "$reading" ||
-  fail "$reading names another candidate.txt than $fit_dir/candidate.txt as it is"
-if ! grep -qx 'guard: pass' "$reading"; then
+grep -qE "^$(basename "$from" | sed 's/\./\\./g') .*, sha256 $(sha256sum "$from" | cut -d' ' -f1)$" "$reading" ||
+  fail "$reading names another $(basename "$from") than $from as it is"
+if [[ "$from" == */decided.txt ]]; then
+  # Ruling 1: the guard passed (S126-GUARD-DONE; no ruling stands in for it), under REF's
+  # proofs, on the second sample (DEC-387 (5)), and for the fit the selection chose.
+  grep -qx 'guard: pass' "$reading" ||
+    fail "the guard did not pass on $candidate ($reading); a fit stopped by the old proofs plays only on a passed guard"
+  proofs="$(sed -nE 's/^proofs +.* at ([0-9a-f]{7,40})$/\1/p' "$reading" | head -n 1)"
+  [[ -n "$proofs" && "$(git rev-parse --quiet --verify "$proofs:src" 2> /dev/null)" == "$(git rev-parse "$ref:src")" ]] ||
+    fail "$reading was not taken under REF's proofs (its proofs line names '${proofs:-nothing}')"
+  grep -qE '^sample +.*: [0-9]+ games, seed 2027140000, ' "$reading" ||
+    fail "$reading did not read the second guard sample, seed 2027140000 (DEC-387 (5))"
+  selection="$(sed -nE 's/^selection +(.*), sha256 [0-9a-f]{64}: this fit is its choice$/\1/p' "$reading")"
+  selection_sha="$(sed -nE 's/^selection +.*, sha256 ([0-9a-f]{64}): this fit is its choice$/\1/p' "$reading")"
+  [[ -n "$selection" && -f "$selection" && "$(sha256sum "$selection" | cut -d' ' -f1)" == "$selection_sha" ]] ||
+    fail "$reading names no selection as it is"
+  chosen="$(sed -nE 's/^chosen +[^ ]+ \((.*)\), gain .*/\1/p' "$selection")"
+  [[ -n "$chosen" && "$(realpath "$chosen")" == "$(realpath "$fit_dir")" ]] ||
+    fail "$selection chooses '${chosen:-nothing}', not $fit_dir"
+  selected_at="$(sed -nE 's/^proofs +.* at ([0-9a-f]{7,40}), what the engine can hold is read against$/\1/p' "$selection")"
+  [[ -n "$selected_at" && "$(git rev-parse --quiet --verify "$selected_at:src" 2> /dev/null)" == "$(git rev-parse "$ref:src")" ]] ||
+    fail "$selection was not read under REF's proofs (its proofs line names '${selected_at:-nothing}')"
+  echo "guard     passed ($reading), for the fit $selection chose, under REF's proofs"
+elif ! grep -qx 'guard: pass' "$reading"; then
   ruling="$guard_dir/ruling.txt"
   [[ -f "$ruling" ]] || fail "the guard did not pass ($reading) and there is no ruling file $ruling"
   dec="$(sed -nE '1s/^S126-GUARD-RULED (DEC-[0-9]+)$/\1/p' "$ruling")"

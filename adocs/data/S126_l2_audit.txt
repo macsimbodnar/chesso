@@ -1,0 +1,638 @@
+# S126 restart, DEC-373 (4) on DEC-381 (4)'s corpus: `adocs/data/S126_refit.sh audit` from ../chesso-s126r, clean build
+# at f75e546 (bench 4586026), 2026-12-03 08:17 to 08:19, 12 threads, under the rule DEC-376 (1) restates
+# (adocs/data/S126_audit_check.py, unchanged): 1131 free, rank 1084, nullity 47 = 32 dead + 7 gauges + 8 levels. The
+# record (audit.log), the rule's reading (check.txt), then the report whole.
+
+== audit.log
+S126 audit, DEC-371 (5), DEC-373 (4), 2026-12-03T08:17:34+01:00
+corpus    /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv, sha256 8edc7167d34657c0741cee23d50b646b5123720a2662a45acb03bf33e3549387
+build     /home/max/ws/chesso-s126r/build: id 'Chesso f75e546 native', built at f75e546 (sources HEAD f75e546's), bench 4586026
+audit     sha256 b2cc0da580909d1b8b91f06433d8087b8725e5556378ad1b35394cbc90d28964  /home/max/ws/chesso-s126r/build/tools/feature_audit
+command   feature_audit --data /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak --no-columns
+freeze    mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers
+
+== check.txt
+audit-check /home/max/ws/chesso/.tuning/s126/l2/pre/audit/report.txt: the rule's whole design 1166 of 1214, the free set 1084 of 1131, nullity 47: 32 dead, 7 gauges, 8 levels
+audit-check: free set read 1131 columns, rank 1084, nullity 47, span 47
+audit-check: 24 collinearity lines, the highest space count at 0.960435
+audit-check: pass
+
+== report.txt
+corpus /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv, 6064697 rows
+trace: 6064697 rows, 251382184 entries; 0 differ from evaluate(), the clamp binds on 9518
+identities: S124's factor columns at F: each cell's the integer E1 (24 - phase) on the rows whose E1 picks it, the 1/F a common factor
+identities: the curve's columns linearised at the weights read, each side at its own x: sign (max(x_W, 0) n_W - max(x_B, 0) n_B) a half times the half's taper weight, integers, the divisor / 2 a common factor; the design's local rank at these weights
+identities: the design the tuner descends, 1214 parameters over 6064697 rows
+identities: method: each row is evaluate()'s trace, each coefficient times its taper weight times 24 (24 for a piece value, the phase and 24 minus it for a tapered pair's halves), which is 24 x d(score)/d(param) with the stage-two clamp left out; X'X summed exactly over every row, modulo 2^64 with every diagonal held under 2^63 in 128 bits; rank by Gauss-Jordan modulo 2^61-1, which cannot exceed the rank over the rationals; each dependency checked exactly as v'X'Xv == 0, the sum over every row of (x.v)^2
+identities: design check: x.params/24 against the trace's smooth score on 201844 rows where the clamp does not bind, worst |difference| 1.02e-12; the curve's columns in it at 1/divisor, its degree 2
+identities: X'X's largest diagonal 2.522e+14, under 2^63 - 1 = 9.223e+18, at ks_curve_mg[5]
+identities: linearisation check: 201836 rows (every 30th; 321 skipped within a centipawn of the clamp or with a side's x at 0), 18341415 columns, each over its scale against the smooth score's central difference at h 0.001: worst |difference| 1.66e-10 in d(score)/d(param), at space_eg[2]
+identities: 32 columns zero on every row: psqt_mg[pawn][a8] psqt_mg[pawn][b8] psqt_mg[pawn][c8] psqt_mg[pawn][d8] psqt_mg[pawn][e8] psqt_mg[pawn][f8] psqt_mg[pawn][g8] psqt_mg[pawn][h8] psqt_mg[pawn][a1] psqt_mg[pawn][b1] psqt_mg[pawn][c1] psqt_mg[pawn][d1] psqt_mg[pawn][e1] psqt_mg[pawn][f1] psqt_mg[pawn][g1] psqt_mg[pawn][h1] psqt_eg[pawn][a8] psqt_eg[pawn][b8] psqt_eg[pawn][c8] psqt_eg[pawn][d8] psqt_eg[pawn][e8] psqt_eg[pawn][f8] psqt_eg[pawn][g8] psqt_eg[pawn][h8] psqt_eg[pawn][a1] psqt_eg[pawn][b1] psqt_eg[pawn][c1] psqt_eg[pawn][d1] psqt_eg[pawn][e1] psqt_eg[pawn][f1] psqt_eg[pawn][g1] psqt_eg[pawn][h1]
+identities: by construction, material[pawn] = the sum of every psqt_mg[pawn] and psqt_eg[pawn] column: holds on every row
+identities: by construction, material[knight] = the sum of every psqt_mg[knight] and psqt_eg[knight] column: holds on every row
+identities: by construction, material[bishop] = the sum of every psqt_mg[bishop] and psqt_eg[bishop] column: holds on every row
+identities: by construction, material[rook] = the sum of every psqt_mg[rook] and psqt_eg[rook] column: holds on every row
+identities: by construction, material[queen] = the sum of every psqt_mg[queen] and psqt_eg[queen] column: holds on every row
+identities: by construction, sum of psqt_mg[king] = 0: holds on every row
+identities: by construction, sum of psqt_eg[king] = 0: holds on every row
+identities: by construction, the sum of every mobility_mg[knight] cell = the sum of every psqt_mg[knight] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[knight] cell = the sum of every psqt_eg[knight] column (S121): holds on every row
+identities: by construction, the sum of every mobility_mg[bishop] cell = the sum of every psqt_mg[bishop] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[bishop] cell = the sum of every psqt_eg[bishop] column (S121): holds on every row
+identities: by construction, the sum of every mobility_mg[rook] cell = the sum of every psqt_mg[rook] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[rook] cell = the sum of every psqt_eg[rook] column (S121): holds on every row
+identities: by construction, the sum of every mobility_mg[queen] cell = the sum of every psqt_mg[queen] column (S121): holds on every row
+identities: by construction, the sum of every mobility_eg[queen] cell = the sum of every psqt_eg[queen] column (S121): holds on every row
+identities: by construction, 11 mopup_mg[2] - mopup_eg[2] = 0, king, bishop and knight alone always at phase 2 (S124): holds on every row
+identities: rank modulo 2^61-1: 1166 of 1214, nullity 48; 32 zero columns and 16 dependencies by construction account for 48 of it
+identities: the 1166 columns left once each of those drops one: rank 1166, 0 further exact dependencies
+identities: no exact dependency beyond the ones listed above
+identities: upper bound: 48 null vectors hold exactly on every row (32 zero columns, 16 by construction, 0 found); their supports are not disjoint and 48 of them are linearly independent, so the rank over the rationals is at most 1214 - 48 = 1166
+identities: lower bound: the rank modulo 2^61-1 is 1166, and reducing an integer matrix modulo a prime cannot raise its rank, so the rank over the rationals is at least 1166
+identities: rank over the rationals exactly 1166 of 1214, nullity 48, every null direction listed above
+identities: the tuner holds material/table pawn: null on every row
+identities: the tuner holds material/table knight: null on every row
+identities: the tuner holds material/table bishop: null on every row
+identities: the tuner holds material/table rook: null on every row
+identities: the tuner holds material/table queen: null on every row
+identities: the tuner holds psqt_mg[king] sum: null on every row
+identities: the tuner holds psqt_eg[king] sum: null on every row
+identities: mobility level, the sum of every mobility_mg[knight] cell = the sum of every psqt_mg[knight] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mobility level, the sum of every mobility_eg[knight] cell = the sum of every psqt_eg[knight] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mobility level, the sum of every mobility_mg[bishop] cell = the sum of every psqt_mg[bishop] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mobility level, the sum of every mobility_eg[bishop] cell = the sum of every psqt_eg[bishop] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mobility level, the sum of every mobility_mg[rook] cell = the sum of every psqt_mg[rook] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mobility level, the sum of every mobility_eg[rook] cell = the sum of every psqt_eg[rook] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mobility level, the sum of every mobility_mg[queen] cell = the sum of every psqt_mg[queen] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mobility level, the sum of every mobility_eg[queen] cell = the sum of every psqt_eg[queen] column (S121): held by the tuner's projection under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak (tuner --hold-levels, which refuses this free set without it)
+identities: mop-up corner, 11 mopup_mg[2] - mopup_eg[2] = 0, king, bishop and knight alone always at phase 2 (S124): held by the freeze under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak
+identities: 32 zero columns, 7 held gauges, 0 frozen mobility levels, 8 mobility levels held by projection, 0 curve duplicates (0 held by the freeze, 0 null at the seed only) and 1 frozen mop-up corner pair span 48 of at most 48 null dimensions: every null direction is one Adam never moves, one the tuner holds, a mobility level the run's frozen columns hold, a curve duplicate the freeze or the curve's curvature holds, or the mop-up corner pair the freeze holds
+identities: the free set under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak: 1131 columns, rank modulo 2^61-1 1084, nullity 47; 32 zero columns, 7 gauges the tuner holds and 8 mobility levels its projection holds span 47 of it: every null direction of the free set is a dead column or one the tuner holds
+
+occurrence: percent of rows with a non-zero differential
+column                      all        0      1-4      5-8     9-12    13-16    17-20    21-24
+rows (millions)            6.06     0.02     0.92     1.18     0.75     0.57     0.84     1.78
+passer bucket 0           11.98    11.07    11.52    18.17    18.23    15.77    12.06     4.21
+passer bucket 1           13.13    16.11    17.34    22.13    19.37    15.54    10.77     2.66
+passer bucket 2           18.11    25.66    29.31    30.41    23.89    18.73    13.58     3.58
+passer bucket 3           16.37    22.83    27.39    25.68    19.97    16.44    13.46     4.27
+passer bucket 4            9.35    12.65    18.27    15.77    10.96     8.67     6.22     1.48
+bishop pair               16.48     0.00     3.41     7.65    17.12    22.58    27.22    21.95
+rook open                 31.94     0.00    31.44    48.28    46.57    43.41    34.84    10.50
+rook half-open            31.33     0.00    13.51    30.22    39.39    37.67    45.61    29.43
+bad bishop                56.93     0.00    30.79    52.83    68.47    70.51    78.65    54.30
+bishop rammed             17.37     0.00    10.75    18.07    24.32    22.88    29.54    10.05
+trapped minor              0.15     0.00     0.02     0.09     0.24     0.18     0.25     0.16
+trapped rook               2.45     0.00     0.08     0.62     2.86     3.75     5.17     3.04
+passed_free[0]            10.29     9.81     9.99    15.75    15.78    13.57    10.15     3.53
+passed_free[1]            10.95    13.69    14.24    18.58    16.44    13.13     8.80     2.15
+passed_free[2]            14.65    22.53    23.98    25.32    19.47    14.82    10.41     2.58
+passed_free[3]            12.93    20.38    21.86    20.78    15.69    12.86    10.04     3.25
+passed_free[4]             6.73    10.99    14.07    12.04     7.61     5.75     3.59     0.79
+passed_free[5]             1.85     2.74     4.93     3.68     1.64     0.99     0.45     0.06
+passed_safe[0]             7.30     8.95     8.27    12.43    11.40     9.01     6.12     1.67
+passed_safe[1]             7.09    11.65    10.24    13.32    10.73     7.62     4.34     0.88
+passed_safe[2]             8.38    17.14    15.30    16.82    11.21     6.99     3.67     0.57
+passed_safe[3]             6.15    14.43    12.56    12.03     7.49     4.82     2.49     0.42
+passed_safe[4]             2.93     7.98     7.23     6.05     2.93     1.67     0.68     0.07
+passed_safe[5]             0.62     2.50     1.90     1.35     0.34     0.11     0.03     0.00
+passed_king_own[0]        12.07    10.71    11.21    18.04    18.64    16.25    12.39     4.28
+passed_king_own[1]        13.35    15.11    16.95    22.45    20.18    16.15    11.07     2.70
+passed_king_own[2]        18.73    25.52    29.65    31.74    25.11    19.56    14.05     3.64
+passed_king_own[3]        16.97    24.45    28.03    26.80    20.99    17.20    13.89     4.32
+passed_king_own[4]         9.54    13.53    18.57    16.16    11.23     8.83     6.28     1.49
+passed_king_own[5]         3.38     3.25     7.47     6.40     3.84     2.55     1.47     0.24
+passed_king_enemy[0]      12.26    11.26    11.67    18.69    18.84    16.21    12.30     4.24
+passed_king_enemy[1]      13.56    16.26    17.57    22.99    20.31    16.14    11.05     2.69
+passed_king_enemy[2]      18.75    25.67    29.40    31.88    25.17    19.66    14.12     3.65
+passed_king_enemy[3]      16.61    22.77    26.29    26.08    20.77    17.45    14.19     4.39
+passed_king_enemy[4]       8.97    12.28    16.81    15.29    10.65     8.54     6.13     1.46
+passed_king_enemy[5]       3.16     3.26     7.05     6.14     3.56     2.27     1.23     0.19
+candidate_passer[0]        4.59     1.89     1.98     4.12     6.34     6.49     6.92     3.82
+candidate_passer[1]        3.38     2.93     2.19     3.52     4.91     4.53     4.90     2.15
+candidate_passer[2]        4.04     4.30     3.02     3.91     4.86     4.82     6.04     3.11
+candidate_passer[3]        1.87     1.40     1.18     1.54     2.08     2.26     2.69     1.86
+candidate_passer[4]        0.38     0.12     0.09     0.20     0.45     0.60     0.67     0.41
+isolated_backward[0]      21.56    25.67    19.95    23.99    27.63    25.98    26.63    14.33
+isolated_file[0]          10.25    14.32    13.92    15.48    13.58    12.70     9.65     2.91
+isolated_file[1]          14.08    17.59    15.45    19.11    20.02    18.24    15.50     5.47
+isolated_file[2]          13.22    13.30    12.37    15.78    17.89    17.70    16.15     7.15
+isolated_file[3]          11.85    15.51    14.39    16.45    16.68    15.38    11.50     4.43
+isolated_file[4]          15.19    22.19    21.34    21.79    20.22    16.75    14.19     5.40
+isolated_file[5]           9.28    18.87    15.96    15.34    11.48     8.99     6.84     2.01
+isolated_file[6]          27.46    31.08    26.94    30.69    33.07    30.45    29.60    21.17
+doubled_file[0]            3.13     3.01     1.42     2.53     3.95     4.21     3.95     3.32
+doubled_file[1]            4.10     2.86     1.78     3.19     5.17     5.43     6.25     4.02
+doubled_file[2]            2.92     1.12     0.93     1.72     2.97     3.59     4.99     3.53
+doubled_file[3]            3.62     1.56     1.46     2.41     4.06     4.93     5.63     4.00
+doubled_file[4]            5.34     4.33     3.31     4.79     7.11     6.68     7.99     4.33
+doubled_file[5]            3.74     3.61     2.32     3.46     4.84     4.73     4.76     3.38
+doubled_file[6]            3.43     3.10     1.88     2.80     4.23     3.97     4.98     3.39
+backward_rank[0]          13.86    14.05     9.67    11.55    14.27    15.17    19.18    14.43
+backward_rank[1]           7.40    12.27     7.82     8.25     9.15     8.61     9.56     4.40
+backward_rank[2]           0.74     1.71     1.04     1.02     1.09     0.82     0.77     0.21
+phalanx[0]                42.79     6.72     6.17    16.63    36.23    49.17    56.51    73.70
+phalanx[1]                17.38     8.18     4.83     9.07    15.86    18.62    22.74    27.19
+phalanx[2]                13.58     9.55     6.67     8.30    10.28    10.86    14.67    22.44
+phalanx[3]                 1.65     2.18     2.12     2.03     1.99     1.72     1.82     0.91
+phalanx[4]                 0.13     0.28     0.35     0.26     0.12     0.07     0.04     0.00
+phalanx[5]                 0.00     0.01     0.01     0.01     0.00     0.00     0.00     0.00
+supported[0]              50.88    25.90    22.07    38.15    53.54    57.86    61.69    66.01
+supported[1]              39.61    24.97    20.59    30.42    40.77    43.68    49.26    49.32
+supported[2]              20.73    20.24    16.31    19.07    22.50    22.97    26.98    19.66
+supported[3]               2.41     4.22     4.08     3.55     3.08     2.42     2.26     0.56
+supported[4]               0.16     0.18     0.38     0.31     0.18     0.10     0.05     0.00
+weak_unopposed[0]         50.44    56.56    61.29    61.74    58.28    54.12    51.10    32.43
+threat_pawn[0]             2.24     0.00     0.24     0.69     1.55     2.41     2.88     4.28
+threat_pawn[1]             1.16     0.00     0.13     0.46     0.99     1.40     1.72     1.91
+threat_pawn[2]             0.34     0.00     0.14     0.40     0.63     0.48     0.53     0.14
+threat_pawn[3]             0.40     0.00     0.00     0.02     0.17     0.65     1.02     0.58
+threat_piece[0]            1.17     0.00     0.28     1.39     2.09     1.58     1.52     0.80
+threat_piece[1]            0.75     0.00     0.00     0.02     0.24     0.96     1.74     1.31
+threat_piece[2]            1.66     0.00     0.28     1.35     2.40     2.23     2.46     1.72
+threat_piece[3]            0.61     0.00     0.00     0.02     0.21     0.77     1.35     1.09
+threat_piece[4]            0.76     0.00     0.00     0.14     0.58     2.16     2.27     0.49
+threat_minor[0]            3.87     0.00     0.91     2.26     4.06     4.95     5.08     5.52
+threat_minor[1]           13.08     0.00     1.60     4.01     9.31    14.96    15.46    25.06
+hanging_piece[0]           2.65     0.00     1.01     2.70     3.59     3.77     3.11     2.51
+hanging_piece[1]           3.05     0.00     1.23     3.45     4.27     4.40     3.56     2.57
+hanging_piece[2]           2.86     0.00     1.13     3.46     4.48     4.37     3.34     1.98
+hanging_piece[3]           1.74     0.00     0.00     0.36     1.56     4.06     4.26     1.71
+hanging_pawn[0]           17.06     0.83    10.39    18.10    22.56    23.44    21.13    13.70
+threat_king[0]             1.30     9.88     4.73     2.09     0.73     0.25     0.13     0.03
+threat_king[1]             0.58     0.00     1.58     0.94     0.56     0.36     0.18     0.10
+threat_king[2]             0.22     0.00     0.64     0.36     0.20     0.12     0.09     0.03
+threat_king[3]             0.86     0.00     2.03     2.14     0.80     0.21     0.09     0.01
+threat_push[0]            12.90     0.00     1.43     4.72    10.41    14.65    15.68    23.58
+threat_push[1]             7.00     0.00     0.98     2.79     6.03     8.47     9.18    11.89
+threat_push[2]             3.59     0.00     1.84     5.10     7.46     4.30     4.75     1.14
+threat_push[3]             3.94     0.00     0.00     0.26     1.90     6.31     9.63     5.86
+ks_checks[0]               5.73     0.00    10.78    11.80     6.62     3.83     2.01     1.16
+ks_checks[1]               6.68     0.00     6.99     8.06     6.39     5.68     3.50     7.64
+ks_checks[2]              16.35     0.00    34.28    40.53    16.76     7.18     2.80     0.47
+ks_checks[3]              11.85     0.00     0.11     6.78    16.45    21.63    16.66    14.02
+ks_weak[0]                49.64    59.84    75.14    74.46    61.92    49.14    39.32    19.76
+ks_defenders[0]           63.81     0.00    40.78    61.11    67.50    68.62    72.67    70.99
+ks_storm[0]                3.54    11.35    11.54     6.04     2.82     1.07     0.63     0.12
+ks_storm[1]               10.36    29.02    25.62    19.31    10.73     5.17     3.17     1.24
+ks_storm[2]               21.40    22.15    23.48    29.18    27.12    20.77    17.86    14.61
+ks_storm[3]               39.21    14.48    17.32    32.21    42.13    43.03    44.64    50.43
+ks_storm[4]                6.19     9.53     9.18    10.04     9.40     5.79     4.73     1.51
+ks_storm[5]               11.01     8.71     7.55    10.83    13.52    12.76    14.10     9.86
+ks_storm[6]                8.50     3.52     3.30     6.95    10.32    10.58    11.43     9.44
+mopup[0]                   0.19     0.00     1.23     0.00     0.00     0.00     0.00     0.00
+mopup[1]                   0.21     0.00     1.42     0.00     0.00     0.00     0.00     0.00
+mopup[2]                   0.01     0.00     0.05     0.00     0.00     0.00     0.00     0.00
+outpost[0]                 1.49     0.00     0.62     1.73     2.22     2.10     2.02     1.04
+outpost[1]                 4.77     0.00     2.12     4.86     6.02     5.81     6.83     4.31
+outpost[2]                 1.45     0.00     0.89     2.00     2.41     1.96     1.89     0.62
+outpost[3]                 0.20     0.00     0.19     0.36     0.33     0.22     0.19     0.05
+outpost[4]                 1.55     0.00     1.62     3.32     2.62     1.77     1.18     0.00
+outpost[5]                14.13     0.00    15.54    22.20    19.42    15.79    12.14     6.39
+outpost[6]                 1.97     0.00     0.74     1.92     2.72     2.70     2.88     1.67
+outpost[7]                 5.18     0.00     5.29     8.82     7.10     5.50     4.99     1.94
+outpost[8]                13.66     0.00     7.49    13.67    16.14    15.87    16.07    14.12
+space[0]                  85.04    77.89    74.04    81.45    87.43    88.54    89.46    88.94
+space[1]                  61.00    77.68    73.79    80.18    79.12    77.72    64.00    26.96
+space[2]                  88.25     0.00    79.72    88.70    90.72    90.99    90.97    90.29
+
+mobility support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support mobility_mg[knight][0] rows 262439 games 62851
+support mobility_mg[knight][1] rows 633761 games 107044
+support mobility_mg[knight][2] rows 1238783 games 130385
+support mobility_mg[knight][3] rows 1491509 games 131405
+support mobility_mg[knight][4] rows 1442465 games 131043
+support mobility_mg[knight][5] rows 1377692 games 130341
+support mobility_mg[knight][6] rows 1041999 games 121566
+support mobility_mg[knight][7] rows 497612 games 89074
+support mobility_mg[knight][8] rows 193660 games 46123
+support mobility_mg[bishop][0] rows 715641 games 119884
+support mobility_mg[bishop][1] rows 821332 games 115011
+support mobility_mg[bishop][2] rows 1323826 games 129580
+support mobility_mg[bishop][3] rows 1340761 games 129973
+support mobility_mg[bishop][4] rows 1370195 games 130691
+support mobility_mg[bishop][5] rows 1166008 games 128675
+support mobility_mg[bishop][6] rows 939106 games 123310
+support mobility_mg[bishop][7] rows 796151 games 113835
+support mobility_mg[bishop][8] rows 463343 games 92679
+support mobility_mg[bishop][9] rows 379250 games 76586
+support mobility_mg[bishop][10] rows 139895 games 43813
+support mobility_mg[bishop][11] rows 112210 games 33822
+support mobility_mg[bishop][12] rows 15302 games 7442
+support mobility_mg[bishop][13] rows 20940 games 9374
+support mobility_mg[rook][0] rows 646697 games 115170
+support mobility_mg[rook][1] rows 1174623 games 130150
+support mobility_mg[rook][2] rows 1304685 games 131046
+support mobility_mg[rook][3] rows 1185004 games 128955
+support mobility_mg[rook][4] rows 1113395 games 127971
+support mobility_mg[rook][5] rows 1054326 games 127509
+support mobility_mg[rook][6] rows 1011372 games 126864
+support mobility_mg[rook][7] rows 975703 games 126509
+support mobility_mg[rook][8] rows 875443 games 124008
+support mobility_mg[rook][9] rows 797156 games 120315
+support mobility_mg[rook][10] rows 663808 games 113920
+support mobility_mg[rook][11] rows 534099 games 104296
+support mobility_mg[rook][12] rows 407950 games 90318
+support mobility_mg[rook][13] rows 317265 games 78159
+support mobility_mg[rook][14] rows 342044 games 64857
+support mobility_mg[queen][0] rows 125231 games 52377
+support mobility_mg[queen][1] rows 174951 games 64745
+support mobility_mg[queen][2] rows 261228 games 85451
+support mobility_mg[queen][3] rows 359031 games 100237
+support mobility_mg[queen][4] rows 432892 games 106652
+support mobility_mg[queen][5] rows 494721 games 110096
+support mobility_mg[queen][6] rows 533210 games 111747
+support mobility_mg[queen][7] rows 522987 games 110323
+support mobility_mg[queen][8] rows 501351 games 108188
+support mobility_mg[queen][9] rows 461085 games 104751
+support mobility_mg[queen][10] rows 395858 games 98202
+support mobility_mg[queen][11] rows 336727 games 90720
+support mobility_mg[queen][12] rows 282122 games 82518
+support mobility_mg[queen][13] rows 231389 games 72834
+support mobility_mg[queen][14] rows 189399 games 63223
+support mobility_mg[queen][15] rows 152225 games 53441
+support mobility_mg[queen][16] rows 120557 games 44435
+support mobility_mg[queen][17] rows 94259 games 35828
+support mobility_mg[queen][18] rows 71330 games 28094
+support mobility_mg[queen][19] rows 52758 games 21435
+support mobility_mg[queen][20] rows 39039 games 16236
+support mobility_mg[queen][21] rows 29991 games 12307
+support mobility_mg[queen][22] rows 15702 games 7478
+support mobility_mg[queen][23] rows 11148 games 5324
+support mobility_mg[queen][24] rows 4982 games 2853
+support mobility_mg[queen][25] rows 3233 games 1919
+support mobility_mg[queen][26] rows 747 games 536
+support mobility_mg[queen][27] rows 595 games 438
+support mobility_eg[knight][0] rows 169074 games 45216
+support mobility_eg[knight][1] rows 319370 games 67333
+support mobility_eg[knight][2] rows 737173 games 109807
+support mobility_eg[knight][3] rows 995911 games 121423
+support mobility_eg[knight][4] rows 1072690 games 124755
+support mobility_eg[knight][5] rows 1063298 games 124299
+support mobility_eg[knight][6] rows 881614 games 114172
+support mobility_eg[knight][7] rows 464054 games 84966
+support mobility_eg[knight][8] rows 190637 games 45368
+support mobility_eg[bishop][0] rows 354033 games 74191
+support mobility_eg[bishop][1] rows 466009 games 87024
+support mobility_eg[bishop][2] rows 845408 games 117053
+support mobility_eg[bishop][3] rows 966279 games 122588
+support mobility_eg[bishop][4] rows 1008294 games 124560
+support mobility_eg[bishop][5] rows 912932 games 122189
+support mobility_eg[bishop][6] rows 781758 games 116127
+support mobility_eg[bishop][7] rows 707049 games 107102
+support mobility_eg[bishop][8] rows 431342 games 87757
+support mobility_eg[bishop][9] rows 365569 games 73915
+support mobility_eg[bishop][10] rows 135785 games 42605
+support mobility_eg[bishop][11] rows 111482 games 33601
+support mobility_eg[bishop][12] rows 15260 games 7424
+support mobility_eg[bishop][13] rows 20931 games 9367
+support mobility_eg[rook][0] rows 277175 games 61211
+support mobility_eg[rook][1] rows 663027 games 105826
+support mobility_eg[rook][2] rows 836419 games 118431
+support mobility_eg[rook][3] rows 884694 games 121731
+support mobility_eg[rook][4] rows 937344 games 124173
+support mobility_eg[rook][5] rows 948000 games 125286
+support mobility_eg[rook][6] rows 923081 games 124739
+support mobility_eg[rook][7] rows 931197 games 125408
+support mobility_eg[rook][8] rows 852121 games 123202
+support mobility_eg[rook][9] rows 785502 games 119714
+support mobility_eg[rook][10] rows 659087 games 113541
+support mobility_eg[rook][11] rows 532414 games 104080
+support mobility_eg[rook][12] rows 407303 games 90213
+support mobility_eg[rook][13] rows 316874 games 78063
+support mobility_eg[rook][14] rows 342032 games 64856
+support mobility_eg[queen][0] rows 27072 games 11222
+support mobility_eg[queen][1] rows 49472 games 21184
+support mobility_eg[queen][2] rows 89989 games 34894
+support mobility_eg[queen][3] rows 146760 games 50835
+support mobility_eg[queen][4] rows 216402 games 66747
+support mobility_eg[queen][5] rows 285662 games 79593
+support mobility_eg[queen][6] rows 349546 games 89114
+support mobility_eg[queen][7] rows 387156 games 93809
+support mobility_eg[queen][8] rows 399799 games 95634
+support mobility_eg[queen][9] rows 390372 games 94839
+support mobility_eg[queen][10] rows 351913 games 90829
+support mobility_eg[queen][11] rows 307310 games 84825
+support mobility_eg[queen][12] rows 262691 games 77889
+support mobility_eg[queen][13] rows 218393 games 69108
+support mobility_eg[queen][14] rows 181227 games 60505
+support mobility_eg[queen][15] rows 147211 games 51480
+support mobility_eg[queen][16] rows 117497 games 43093
+support mobility_eg[queen][17] rows 92658 games 35030
+support mobility_eg[queen][18] rows 70571 games 27671
+support mobility_eg[queen][19] rows 52453 games 21254
+support mobility_eg[queen][20] rows 38951 games 16174
+support mobility_eg[queen][21] rows 29969 games 12292
+support mobility_eg[queen][22] rows 15699 games 7476
+support mobility_eg[queen][23] rows 11147 games 5323
+support mobility_eg[queen][24] rows 4982 games 2853
+support mobility_eg[queen][25] rows 3233 games 1919
+support mobility_eg[queen][26] rows 747 games 536
+support mobility_eg[queen][27] rows 595 games 438
+
+passer family (S123) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support passed_free_mg[0] rows 621960 games 73732
+support passed_free_mg[1] rows 660967 games 84259
+support passed_free_mg[2] rows 883271 games 105822
+support passed_free_mg[3] rows 779417 games 102470
+support passed_free_mg[4] rows 405400 games 78154
+support passed_free_mg[5] rows 111472 games 33923
+support passed_safe_mg[0] rows 440873 games 64788
+support passed_safe_mg[1] rows 427534 games 72668
+support passed_safe_mg[2] rows 503994 games 91087
+support passed_safe_mg[3] rows 369373 games 82262
+support passed_safe_mg[4] rows 176067 games 54469
+support passed_safe_mg[5] rows 36731 games 17093
+support passed_king_own_mg[0] rows 729349 games 76758
+support passed_king_own_mg[1] rows 805794 games 88772
+support passed_king_own_mg[2] rows 1130061 games 109953
+support passed_king_own_mg[3] rows 1023276 games 106161
+support passed_king_own_mg[4] rows 575199 games 83697
+support passed_king_own_mg[5] rows 204011 games 42451
+support passed_king_enemy_mg[0] rows 741115 games 77116
+support passed_king_enemy_mg[1] rows 818383 games 89187
+support passed_king_enemy_mg[2] rows 1131193 games 110078
+support passed_king_enemy_mg[3] rows 1002217 games 106053
+support passed_king_enemy_mg[4] rows 541008 games 82771
+support passed_king_enemy_mg[5] rows 190591 games 40802
+support candidate_passer_mg[0] rows 277772 games 50450
+support candidate_passer_mg[1] rows 204070 games 43826
+support candidate_passer_mg[2] rows 244185 games 54932
+support candidate_passer_mg[3] rows 113360 games 39203
+support candidate_passer_mg[4] rows 22737 games 12416
+support passed_free_eg[0] rows 605395 games 73068
+support passed_free_eg[1] rows 654733 games 84154
+support passed_free_eg[2] rows 877429 games 105925
+support passed_free_eg[3] rows 764891 games 102066
+support passed_free_eg[4] rows 404072 games 78127
+support passed_free_eg[5] rows 112057 games 34212
+support passed_safe_eg[0] rows 435564 games 64441
+support passed_safe_eg[1] rows 426700 games 72730
+support passed_safe_eg[2] rows 506210 games 91476
+support passed_safe_eg[3] rows 371147 games 82739
+support passed_safe_eg[4] rows 177746 games 54979
+support passed_safe_eg[5] rows 37318 games 17442
+support passed_king_own_eg[0] rows 709572 games 76092
+support passed_king_own_eg[1] rows 797681 games 88639
+support passed_king_own_eg[2] rows 1119961 games 110000
+support passed_king_own_eg[3] rows 1004432 games 105779
+support passed_king_own_eg[4] rows 571036 games 83621
+support passed_king_own_eg[5] rows 204114 games 42680
+support passed_king_enemy_eg[0] rows 721643 games 76466
+support passed_king_enemy_eg[1] rows 810595 games 89082
+support passed_king_enemy_eg[2] rows 1121063 games 110166
+support passed_king_enemy_eg[3] rows 982644 games 105669
+support passed_king_enemy_eg[4] rows 536647 games 82678
+support passed_king_enemy_eg[5] rows 190858 games 41055
+support candidate_passer_eg[0] rows 254853 games 47224
+support candidate_passer_eg[1] rows 192518 games 41718
+support candidate_passer_eg[2] rows 226134 games 51333
+support candidate_passer_eg[3] rows 98579 games 34241
+support candidate_passer_eg[4] rows 19780 games 10805
+
+structure family (S125) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support isolated_backward_mg[0] rows 1301671 games 115076
+support isolated_file_mg[0] rows 618073 games 58840
+support isolated_file_mg[1] rows 850019 games 70870
+support isolated_file_mg[2] rows 798806 games 71824
+support isolated_file_mg[3] rows 715128 games 64901
+support isolated_file_mg[4] rows 916262 games 71086
+support isolated_file_mg[5] rows 558365 games 53286
+support isolated_file_mg[6] rows 1657806 games 99442
+support doubled_file_mg[0] rows 188992 games 21957
+support doubled_file_mg[1] rows 248048 games 30850
+support doubled_file_mg[2] rows 176628 games 26014
+support doubled_file_mg[3] rows 219094 games 30497
+support doubled_file_mg[4] rows 322807 games 33967
+support doubled_file_mg[5] rows 225669 games 23845
+support doubled_file_mg[6] rows 206998 games 17913
+support backward_rank_mg[0] rows 837346 games 77443
+support backward_rank_mg[1] rows 445943 games 45477
+support backward_rank_mg[2] rows 44747 games 6083
+support phalanx_mg[0] rows 2593237 games 132386
+support phalanx_mg[1] rows 1052238 games 96813
+support phalanx_mg[2] rows 821151 games 112142
+support phalanx_mg[3] rows 99745 games 27584
+support phalanx_mg[4] rows 7960 games 3307
+support phalanx_mg[5] rows 263 games 187
+support supported_mg[0] rows 3079734 games 132253
+support supported_mg[1] rows 2396148 games 128945
+support supported_mg[2] rows 1252135 games 99780
+support supported_mg[3] rows 145235 games 22343
+support supported_mg[4] rows 9547 games 2607
+support weak_unopposed_mg[0] rows 3045481 games 131456
+support isolated_backward_eg[0] rows 1209901 games 111567
+support isolated_file_eg[0] rows 605951 games 58289
+support isolated_file_eg[1] rows 828697 games 69576
+support isolated_file_eg[2] rows 760483 games 69452
+support isolated_file_eg[3] rows 694802 games 63591
+support isolated_file_eg[4] rows 896117 games 70488
+support isolated_file_eg[5] rows 552692 games 53099
+support isolated_file_eg[6] rows 1513570 games 96030
+support doubled_file_eg[0] rows 162789 games 18366
+support doubled_file_eg[1] rows 227774 games 25731
+support doubled_file_eg[2] rows 157936 games 20314
+support doubled_file_eg[3] rows 195554 games 24670
+support doubled_file_eg[4] rows 304326 games 30393
+support doubled_file_eg[5] rows 201275 games 20678
+support doubled_file_eg[6] rows 196155 games 15938
+support backward_rank_eg[0] rows 724147 games 70239
+support backward_rank_eg[1] rows 420050 games 43408
+support backward_rank_eg[2] rows 44047 games 6009
+support phalanx_eg[0] rows 1882799 games 123549
+support phalanx_eg[1] rows 793083 games 83144
+support phalanx_eg[2] rows 589515 games 91953
+support phalanx_eg[3] rows 93948 games 26259
+support phalanx_eg[4] rows 8019 games 3317
+support phalanx_eg[5] rows 266 games 187
+support supported_eg[0] rows 2465204 games 128704
+support supported_eg[1] rows 1945077 games 122289
+support supported_eg[2] rows 1096081 games 92963
+support supported_eg[3] rows 143657 games 22248
+support supported_eg[4] rows 9578 games 2624
+support weak_unopposed_eg[0] rows 2808842 games 131009
+
+threat family (S101) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support threat_pawn_mg[0] rows 136075 games 69067
+support threat_pawn_mg[1] rows 70540 games 42333
+support threat_pawn_mg[2] rows 20540 games 15049
+support threat_pawn_mg[3] rows 24145 games 18374
+support threat_piece_mg[0] rows 70718 games 40432
+support threat_piece_mg[1] rows 45414 games 31292
+support threat_piece_mg[2] rows 100695 games 53584
+support threat_piece_mg[3] rows 36895 games 26258
+support threat_piece_mg[4] rows 46334 games 30033
+support threat_minor_mg[0] rows 234819 games 77171
+support threat_minor_mg[1] rows 793519 games 117462
+support hanging_piece_mg[0] rows 160477 games 74687
+support hanging_piece_mg[1] rows 185089 games 83252
+support hanging_piece_mg[2] rows 173379 games 83265
+support hanging_piece_mg[3] rows 105508 games 59757
+support hanging_pawn_mg[0] rows 1034234 games 131093
+support threat_king_mg[0] rows 76510 games 34812
+support threat_king_mg[1] rows 35016 games 20742
+support threat_king_mg[2] rows 13613 games 10202
+support threat_king_mg[3] rows 52073 games 34089
+support threat_push_mg[0] rows 782280 games 118069
+support threat_push_mg[1] rows 424577 games 94835
+support threat_push_mg[2] rows 218003 games 61443
+support threat_push_mg[3] rows 238883 games 68613
+support threat_pawn_eg[0] rows 96828 games 51901
+support threat_pawn_eg[1] rows 53722 games 32550
+support threat_pawn_eg[2] rows 19814 games 14543
+support threat_pawn_eg[3] rows 20151 games 15246
+support threat_piece_eg[0] rows 65678 games 38088
+support threat_piece_eg[1] rows 36291 games 25305
+support threat_piece_eg[2] rows 87479 games 47543
+support threat_piece_eg[3] rows 29046 games 20675
+support threat_piece_eg[4] rows 44664 games 29018
+support threat_minor_eg[0] rows 191266 games 67452
+support threat_minor_eg[1] rows 556038 games 104123
+support hanging_piece_eg[0] rows 139543 games 66687
+support hanging_piece_eg[1] rows 165103 games 76423
+support hanging_piece_eg[2] rows 157543 games 78532
+support hanging_piece_eg[3] rows 95360 games 54601
+support hanging_pawn_eg[0] rows 919543 games 129617
+support threat_king_eg[0] rows 78734 games 35866
+support threat_king_eg[1] rows 34517 games 20409
+support threat_king_eg[2] rows 13572 games 10171
+support threat_king_eg[3] rows 52049 games 34073
+support threat_push_eg[0] rows 550846 games 101034
+support threat_push_eg[1] rows 315170 games 79145
+support threat_push_eg[2] rows 212777 games 60328
+support threat_push_eg[3] rows 196847 games 59110
+
+king safety family (S122) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support ks_checks_mg[0] rows 347215 games 69843
+support ks_checks_mg[1] rows 405030 games 89173
+support ks_checks_mg[2] rows 991525 games 107111
+support ks_checks_mg[3] rows 718377 games 104447
+support ks_weak_mg[0] rows 2996547 games 132379
+support ks_defenders_mg[0] rows 3869774 games 132708
+support ks_storm_mg[0] rows 211734 games 49982
+support ks_storm_mg[1] rows 621566 games 95670
+support ks_storm_mg[2] rows 1292518 games 124166
+support ks_storm_mg[3] rows 2374756 games 132400
+support ks_storm_mg[4] rows 373181 games 54170
+support ks_storm_mg[5] rows 665893 games 76084
+support ks_storm_mg[6] rows 514571 games 72848
+support ks_checks_eg[0] rows 337931 games 67792
+support ks_checks_eg[1] rows 319675 games 74767
+support ks_checks_eg[2] rows 989676 games 106887
+support ks_checks_eg[3] rows 583007 games 89775
+support ks_weak_eg[0] rows 2870318 games 132122
+support ks_defenders_eg[0] rows 3236071 games 132452
+support ks_storm_eg[0] rows 213980 games 50731
+support ks_storm_eg[1] rows 619733 games 95376
+support ks_storm_eg[2] rows 1171003 games 121117
+support ks_storm_eg[3] rows 1887519 games 130095
+support ks_storm_eg[4] rows 367812 games 53756
+support ks_storm_eg[5] rows 590540 games 71253
+support ks_storm_eg[6] rows 439432 games 63441
+
+mop-up (S124) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support mopup_mg[0] rows 11300 games 3049
+support mopup_mg[1] rows 13021 games 3125
+support mopup_mg[2] rows 487 games 65
+support mopup_eg[0] rows 11300 games 3049
+support mopup_eg[1] rows 13021 games 3125
+support mopup_eg[2] rows 487 games 65
+
+outposts (S102) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support outpost_mg[0] rows 90337 games 16841
+support outpost_mg[1] rows 289506 games 47308
+support outpost_mg[2] rows 88048 games 18116
+support outpost_mg[3] rows 12237 games 3505
+support outpost_mg[4] rows 93750 games 17862
+support outpost_mg[5] rows 856753 games 96425
+support outpost_mg[6] rows 119299 games 20714
+support outpost_mg[7] rows 314097 games 47098
+support outpost_mg[8] rows 828562 games 103441
+support outpost_eg[0] rows 84574 games 15869
+support outpost_eg[1] rows 259834 games 43857
+support outpost_eg[2] rows 84893 games 17614
+support outpost_eg[3] rows 12085 games 3474
+support outpost_eg[4] rows 93750 games 17862
+support outpost_eg[5] rows 816857 games 93535
+support outpost_eg[6] rows 108492 games 19538
+support outpost_eg[7] rows 302989 games 45813
+support outpost_eg[8] rows 713139 games 97403
+
+space (S102) support: rows with a non-zero cell coefficient and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support space_mg[0] rows 5138853 games 132709
+support space_mg[1] rows 3681266 games 131738
+support space_mg[2] rows 5351897 games 132712
+support space_eg[0] rows 4330821 games 132502
+support space_eg[1] rows 3531879 games 131573
+support space_eg[2] rows 4525478 games 132523
+
+endgame scale (S124) support: rows whose E1 at the shipped weights picks the cell at a phase below 24, the games they come from, 132713 games in all, and the rows where either candidate is the cell
+support endgame_scale[0] rows 42632 games 7692 candidate_rows 317086
+support endgame_scale[1] rows 70055 games 5463 candidate_rows 90151
+support endgame_scale[2] rows 21382 games 4221 candidate_rows 24167
+support endgame_scale[3] rows 138602 games 18844 candidate_rows 470510
+support endgame_scale[4] rows 78486 games 12378 candidate_rows 100848
+support endgame_scale[5] rows 29396 games 6527 candidate_rows 30827
+support endgame_scale[6] rows 218665 games 34549 candidate_rows 606099
+support endgame_scale[7] rows 128791 games 22025 candidate_rows 156649
+support endgame_scale[8] rows 36636 games 7852 candidate_rows 37898
+support endgame_scale[9] rows 34074 games 2151 candidate_rows 49799
+support endgame_scale[10] rows 27722 games 2379 candidate_rows 32308
+support endgame_scale[11] rows 8215 games 1046 candidate_rows 8414
+support endgame_scale[12] rows 65099 games 5682 candidate_rows 65243
+
+king safety curve (S122) support: rows with a non-zero input on either side and a non-zero taper weight for the half, and the games they come from, 132713 games in all
+support ks_curve_mg[0] rows 6041092 games 132713
+support ks_curve_mg[1] rows 1426136 games 115937
+support ks_curve_mg[2] rows 1731793 games 122661
+support ks_curve_mg[3] rows 1873334 games 120835
+support ks_curve_mg[4] rows 1206479 games 115848
+support ks_curve_mg[5] rows 4307341 games 132650
+support ks_curve_mg[6] rows 357378 games 69935
+support ks_curve_mg[7] rows 415589 games 89342
+support ks_curve_mg[8] rows 1216797 games 107556
+support ks_curve_mg[9] rows 774056 games 105546
+support ks_curve_mg[10] rows 3497270 games 132399
+support ks_curve_mg[11] rows 5004413 games 132713
+support ks_curve_eg[0] rows 5134239 games 132565
+support ks_curve_eg[1] rows 1280256 games 109044
+support ks_curve_eg[2] rows 1595643 games 118108
+support ks_curve_eg[3] rows 1854553 games 120468
+support ks_curve_eg[4] rows 1086689 games 108248
+support ks_curve_eg[5] rows 3958268 games 132450
+support ks_curve_eg[6] rows 348059 games 67887
+support ks_curve_eg[7] rows 327988 games 74967
+support ks_curve_eg[8] rows 1214940 games 107337
+support ks_curve_eg[9] rows 629535 games 90815
+support ks_curve_eg[10] rows 3365115 games 132164
+support ks_curve_eg[11] rows 4074023 games 132551
+
+tempo: 3022055 rows White to move, mean result 0.579017
+tempo: 3042642 rows Black to move, mean result 0.602543
+tempo: gap -0.023526, White relative
+
+collinearity: R^2 of a term column on the piece-square columns it overlaps, 202157 rows (every 30th)
+bishop pair        R^2 0.509137  on bishop psqt, 64 columns
+rook open          R^2 0.238495  on rook+pawn psqt, 128 columns
+rook half-open     R^2 0.164978  on rook+pawn psqt, 128 columns
+bad bishop         R^2 0.624136  on bishop+pawn psqt, 128 columns
+bishop rammed      R^2 0.164983  on bishop+pawn psqt, 128 columns
+trapped minor      R^2 0.406374  on knight+bishop+pawn psqt, 192 columns
+trapped rook       R^2 0.177841  on rook+king psqt, 128 columns
+passer bucket 0    R^2 0.225064  on pawn psqt, 64 columns
+passer bucket 1    R^2 0.219141  on pawn psqt, 64 columns
+passer bucket 2    R^2 0.288959  on pawn psqt, 64 columns
+passer bucket 3    R^2 0.305488  on pawn psqt, 64 columns
+passer bucket 4    R^2 0.694879  on pawn psqt, 64 columns
+outpost knight 4   R^2 0.182976  on knight+pawn psqt, 128 columns
+outpost knight 5   R^2 0.255463  on knight+pawn psqt, 128 columns
+outpost knight 6   R^2 0.273030  on knight+pawn psqt, 128 columns
+outpost knight 78  R^2 0.081090  on knight+pawn psqt, 128 columns
+outpost exchange   R^2 0.077026  on knight+pawn psqt, 128 columns
+outpost hole       R^2 0.541334  on knight+pawn psqt, 128 columns
+outpost flank      R^2 0.172029  on knight+pawn psqt, 128 columns
+outpost bishop     R^2 0.200338  on bishop+pawn psqt, 128 columns
+outpost reach      R^2 0.119700  on knight+pawn psqt, 128 columns
+space count        R^2 0.960435  on pawn psqt, 64 columns
+space open         R^2 0.548430  on pawn psqt, 64 columns
+space pieces       R^2 0.746164  on pawn psqt, 64 columns

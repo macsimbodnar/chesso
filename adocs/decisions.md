@@ -19026,3 +19026,43 @@ Why:          A record that contradicts itself is read later at its weaker state
 Rejected:     Editing the step file in `plan_done/` (history is not edited). Leaving the stale lines to the
               plan's restructure (`specs.md` holds current state and wins over plan and status).
 Consequences: None for the verdict or the order of work.
+
+## DEC-391  2026-12-04  S126's SPRT script is amended for a fit the old proofs stopped: the candidate, the reference and what the pre-registration names
+Tags:         refit, sprt, pre-registration, candidate, reference, feasible, guard, select, s126, s368, s381, s382,
+              s383, dec-371, dec-380, dec-381, dec-387, dec-143, dec-171
+Context:      `adocs/data/S126_sprt.sh` was written on 2026-12-01 for a fit that finished. T0 and T1 (DEC-387 (4))
+              were both stopped by the proofs of their day and both hold every proof since S368 landed (`5c695bf`:
+              stage one 29612 and 24079 of 32767, read again on the landed tree). As written the script refuses
+              them three ways: it wants `fit.done` and `candidate.txt`, it wants the reference's `src/` equal to
+              the fits' tuner commit `f75e546`, and its header describes the corpus of DEC-373. The independent
+              review of S368's proofs, asked for before the paste, also found two older defects of the
+              evaluation's compile-time proofs, filed as S382 and S383.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The candidate is the vector `select` names**: the chosen fit's decided round. It must have
+              been stopped by the feasibility check at a commit whose `src/` is not the reference's, pass
+              `feasible` at the reference, and carry a guard reading that says pass, taken under the reference's
+              proofs on the sample of seed 2027140000 and naming a selection that chose it. No ruling stands in
+              for the guard. A fit the landed proofs stop stays refused. `fit.done` and `candidate.txt` are
+              required only of a fit that finished.
+              (2) **The reference's `src/` is `5c695bf`'s, compared by tree id**, and `src/` is touched by that
+              commit alone since `f75e546`: S368's constexpr helpers, static_asserts and comments, bench 4586026
+              at both, the two objects' code the same. `CMakeLists.txt` and `cmake/` stay `f75e546`'s. `tools/`
+              is no longer compared: the fits' tuner is held by its sha256, and S379 changed
+              `tools/error_profile.py`, outside the engine. `verify_fit.py`'s 1214 of 1214 stays the proof that
+              the paste is the tuner's evaluation.
+              (3) **The pre-registration names what DEC-387 (6) lists**, and among the open findings (DEC-171)
+              the three filed today: S381 (`gate_extra.sh`'s `OUT`), S382 (the king-safety curve's proof counts
+              ten attackers of a type where a loaded board can hold fifteen; at fifteen the reach is 14709 at
+              HEAD, 14848 for T0 and 13099 for T1, of 46340) and S383 (nothing proves `evaluate()`'s own width;
+              the largest value reached on 1.8 million aimed boards with either fit pasted is 24693). Neither
+              binds at HEAD or at either fit, so neither is in front of the SPRT; both are fillers behind it.
+              (4) **The A/A** (DEC-371 (10)): the last one is S124's of 2026-11-12; `fastchess.sh`, the fastchess
+              build, the book and the kernel are as then; S370 changed `rating.sh` alone and S371 has not
+              landed and lands after this run. None is owed.
+Why:          The script's refusals were written for one path to a candidate; a second path, through the landed
+              proofs, needs its own refusals and no weaker ones.
+Rejected:     A ruling in place of the guard's pass (the guard is DEC-371 (1)'s only defence against a fit that
+              learned the held-out set). Landing S382's fix before the SPRT (it moves `src/`, the reference would
+              move with it, and it does not bind). Playing both fits (DEC-371 (10): one SPRT).
+Consequences: The paste is made in S126's worktree on the commit that carries this entry. S382 and S383 are open
+              steps. The SPRT takes a night with the machine alone, after S380's timed stages.
