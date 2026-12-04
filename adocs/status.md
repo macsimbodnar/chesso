@@ -7,6 +7,22 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 10:40: S380 is started, its method committed; S381 filed; S368's proofs reviewed
+
+- **S380 is in `plan_current/`**, its method committed with this entry before any game file was opened (round 7:
+  its Stockfish stage also values S375's pooled run at 30+0.6, as three places of the method already said, so the
+  admitted stages cost 9.0, 10.2 and 11.5 hours, low to high). Its scripts land in the next commit, gated while no
+  Stockfish runs because its stage tests skip beside one.
+- **S368's proofs were reviewed before the landing** (a clean reviewer, read-only, on the staged diff): sound as
+  far as checked, against `load_FEN`, the 46 accumulation sites, `make_move` and `unmake_move`'s intermediate states
+  and 189022 random accepted boards. Its one qualification: `adocs/data/S368_bounds.py` shares the model's premises
+  (fifteen men, a king distance of seven, mop-up's domain), so its agreement with the compiler confirms the
+  arithmetic and not the premises, which the review read against the code. Not audited by it: the reaches S368 did
+  not touch (threats, placement, outposts, space) and king safety's assert.
+- **S381 is filed** (filler, DEC-171): `tools/gate_extra.sh`'s documented `OUT=<dir>` reaches its stages.
+- **On the machine:** S379's frame A draws stage since 10:03; S126's selection between T0 and T1 under the landed
+  proofs since 10:40, its guard after it.
+
 ## 2026-12-04 10:27: S368 lands; the refit's room is read under the tight proofs
 
 - **S368, landed** (the commit that carries this entry, `No functional change`): the four compile-time proofs
