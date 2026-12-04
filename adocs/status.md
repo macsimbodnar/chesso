@@ -7,6 +7,22 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 12:38: S379's frame A is read with no addition, and rule (f) is decided: no category is added
+
+- **S379, frame A** (the claim's games at 10+0.2; 236 sampled losses, 120 screened-in draws, 40 audit draws, 60
+  control wins; 60347 positions at a million nodes, 614 confirmed at ten million; no game refused): loss events
+  **S 48 (16.1 % weighted), L 58 (28.8 %), U 18, V 6, H 3, O 103 (42.7 %)**; no B, R, T, K or M. S is above the
+  control wins by +32.1 points [22.8, 40.2] and goes to phase three as a class; L goes there by count. Of the 72
+  events in screened-in draws O is 57 and V is above the control by +44.2 points. The audit puts the won draws the
+  screen left at 94 [36, 224] of the frame's 1009 screened-out draws.
+- **Rule (f), decided once, with this entry: `f-none`.** Every O event is a confirmed single error that fails S. 60
+  of the 103 loss events in O meet S's first condition (the engine's own score 200 or more above the oracle's value
+  after the move) and fail its second (the own score falling 150 within two moves): it falls at the third move in
+  16, by the fifth in 34, later in 26. That mechanism is S's own, outside S's window; rule (f) never moves a
+  threshold, and no predicate over the events file's fields states it. The count is reported beside the reading.
+- **Next:** the re-ask of the engine on A's S, V and L positions (running), A's final reading under the (f) commit,
+  then frame B's stages (30+0.6), the same lines.
+
 ## 2026-12-04 12:03: S126's selection chose T0 and its guard passed; S380's zero-cost reading is taken
 
 - **S126, `select`** (11:37, from main at `fbae561`): T0, the fit as designed on the filtered labels, gains

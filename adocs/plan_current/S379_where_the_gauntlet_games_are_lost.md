@@ -653,7 +653,23 @@ ruled on 2026-12-03, recorded at 14:52 CET; (f) above is corrected in place (M).
 
 ## Rule (f) additions
 
-None yet. Rule (f) writes here once, after frame A is classified with no addition and before any event of frame B
-or C is: either one `f-category:` line and one `f-predicate:` line, or one `f-none:` line. The commit that carries it
-is the (f) commit, which `S379_classify.py read --f-sha` takes. This section lies outside the method text the method
-commit covers.
+Decided 2026-12-04 12:38 CET by the coordinator, once, on frame A's reading with no addition (`.tuning/s379/A/reading.txt`:
+236 loss events, O 103, 42.7 % weighted; 72 screened-in draw events, O 57) and on the implementer's analysis of
+frame A's O events from the events file's own fields (`.tuning/coord/S379/f_analysis.md`, sha256 `955f52a0...`), before
+any event of frame B or C was classified. This section lies outside the method text the method commit covers.
+
+f-none: no predicate over the events file's fields states a mechanism shared by ten or more of frame A's O events; every predicate the grammar can state is one field's level chosen after looking at them
+
+Why no category is added. Every O event is a confirmed one error that fails S. Of the 103 loss events in O, 60
+meet S's first condition (chesso's own score 200 or more above v after m_d) and fail its second (the own score
+falling 150 within two moves): the fall comes at chesso's third move in 16 of them, by its fifth in 34, later in
+26. That is the largest group in O, and its mechanism is S's own, outside S's window. Rule (f) adds a category and
+never moves a threshold of an existing one, and the events file holds no later own score for a predicate to read.
+40 loss events fail both of S's conditions and 3 meet only the fall; of the 57 draw events in O, 38 fail both and
+19 fail the fall. Nothing in O is near V, T, K or M. The three additions the grammar can state were each one
+field's level fitted on frame A: a won draw with the own score still up at the error (47 events, the count moving
+smoothly with the level), a loss with the own score already down (71, close to restating v before the error), and
+a late decisive move (88, a restatement of the reading's WHEN table). A fitted label would reach the triage as a
+class that looks like a finding. So O stays, the reading keeps its line that the categories do not describe these
+events, and the group outside S's window is reported beside the reading as a count for the close-out's triage and
+not as a class. Frames B and C are read under this decision.

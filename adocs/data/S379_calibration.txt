@@ -1,0 +1,51 @@
+$ ~/.venv/chess/bin/python -I adocs/data/S379_oracle.py calibrate --frame A --method-sha 565bce4
+# S379 accept (4): the Stockfish timing on this machine, before the first oracle stage. Stage sheet step 1, run
+# detached by the coordinator on 2026-12-03 (calibration.log written 17:20 CET); the log below is
+# .tuning/s379/A/calibration.log whole, and its method line and frame are the arguments above.
+# Never a training, tuning or fitting input (DEC-016).
+
+S379 calibration, frame A
+method   565bce413941114ef78e0f5ac29c53f9f7583282
+calibration: 0 sampled losses skipped as the two replays refuse them
+items 60, positions 60, workers 6, limit nodes 1000000
+done 10/60  3 s
+done 20/60  5 s
+done 30/60  7 s
+done 40/60  10 s
+done 50/60  12 s
+done 60/60  14 s
+items 10, positions 10, workers 6, limit nodes 1000000
+done 10/10  49 s
+
+CALIBRATION: 60 positions at 1000000 nodes, 6 workers: 1.386 s a position a worker; 10 chesso re-asks: 29.22 s a re-ask a worker
+oracle   Stockfish dev-20260810-5062aee5
+
+frame A priced at 1.385 s a position a worker and 29.22 s a re-ask a worker, 6 workers:
+  losses, with 154 book exits                            23906 positions   1.53 h  ceiling  13860 s
+  draws, screened in and audit                           30815 positions   1.98 h  ceiling  17820 s
+  control wins                                            5626 positions   0.36 h  ceiling   3300 s
+  confirmation at 10x the nodes, at most 2 a sampled loss or draw     792 positions   0.51 h  ceiling   4620 s
+  chesso asked again, at most 200                          200 positions   0.27 h  ceiling   2460 s
+S379-ORACLE-DONE calibrate
+
+# calibration.tsv, the figures `price` reads (its provenance lines and its one row):
+# method 565bce413941114ef78e0f5ac29c53f9f7583282
+# pgn b3dbdfcc60cb72d89e0b465d3a90dc8a57425edab3579189b700646160899e60
+# frame A
+# script S379_census.py 7cb5461e1d6a03c13ad2eee0094446f45dc8004a3f1b29b675c07617e2bccb21
+# script S379_oracle.py 7727a907593ac8b5c4a0851604678ede0074ae141b854bcd45e4a96a311217b0
+# script error_profile.py 71a590bb83a7e7c9ba923746677bdbc154b7486ccb2ae2249181909e191abac7
+# stage calibration part all
+# nodes 1000000
+# tablebase /home/max/syzygy
+# oracle Stockfish dev-20260810-5062aee5
+# positions	workers	nodes	s_position_worker	reasks	s_reask_worker	oracle
+# 60	6	1000000	1.3855	10	29.217	Stockfish dev-20260810-5062aee5
+
+# Beside, deciding nothing: each frame A stage as it ran (its own log), against the price above.
+#   losses, with 154 book exits   23906 positions   6536 s   priced 1.53 h (5508 s)   1.64 s a position a worker
+#   draws, screened in and audit  30815 positions   5753 s   priced 1.98 h (7128 s)   1.12 s a position a worker
+#   control wins                   5626 positions   1315 s   priced 0.36 h (1296 s)   1.40 s a position a worker
+#   confirmation at 10000000        614 positions   1470 s   priced 0.51 h for at most 792   14.4 s a position a worker
+# Every stage ran under its ceiling. The losses stage ran 1.19 times its price, the draws 0.81 times.
+rc 0 (the log ends S379-ORACLE-DONE calibrate, which the script prints only on a run that returns 0)
