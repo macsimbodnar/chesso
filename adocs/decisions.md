@@ -19066,3 +19066,52 @@ Rejected:     A ruling in place of the guard's pass (the guard is DEC-371 (1)'s 
               move with it, and it does not bind). Playing both fits (DEC-371 (10): one SPRT).
 Consequences: The paste is made in S126's worktree on the commit that carries this entry. S382 and S383 are open
               steps. The SPRT takes a night with the machine alone, after S380's timed stages.
+
+## DEC-392  2026-12-04  The owner rules the close-out's scope: S126 alone for strength, S345 now and the prober later, code-only clean-up, version 1.0.0, experiments in phase three
+Tags:         phases, close-out, release, version, tag, clean-up, tablebase, experiments, parallel-search, owner,
+              s126, s127, s129, s345, s311, s312, s313, dec-384, dec-385, dec-389, dec-014, dec-175, dec-342,
+              dec-372, dec-378, dec-381, dec-235
+Context:      The triage of 77 open items for the close of phase one (`.tuning/coord/closeout/triage.md`, 2026-12-02)
+              ended in six questions in DEC-265's form. They were put to the owner on 2026-12-02 22:58 and again,
+              restated whole with the coordinator's recommendation for each, on 2026-12-04 after S375 read certain
+              (DEC-389), which made the second question (what follows a reading that is not certain) moot. With
+              them went two requests about the disk, which had fallen to 1.6 GB that morning.
+Decision:     By the owner, 2026-12-04, in his words: "ok tutti consigliati. Per pulizia, gli engin lasciali, non
+              occupano tanto spazio. Per il workltree togli solo le build", after "Ho creato spazio sul HD ma la
+              regola di fare le pulizie dopo il lavoro svolto rimane". The recommendations he took, as they were
+              put to him:
+              (1) **Strength work in the release: S126 alone.** S127, the SPSA lane over the search parameters,
+              goes behind the first network (DEC-372 (3) already placed it there). If S126's SPRT reads H1 the
+              release gets its own gauntlet at both controls, "about 29 hours" as it was put to him (the
+              triage's figure for nine anchors; over sixteen the measured rates give 30 to 35); which
+              anchors it plays is decided on S380's recommendation (DEC-390 (4)).
+              (2) **The won endings the engine still draws** (bishop and knight 63 of 184 at 100000 nodes, queen
+              against rook, rook and pawn against rook): S345, the feasibility study, now; S129, the project's own
+              tablebase prober, in phase three; the release notes state the remaining conversion rates as a known
+              limitation. A hand-written bishop-and-knight term (the triage's option (d)) was not put to him
+              today and is not ruled: it is carried with S129.
+              (3) **"Clean up the code" is the code**: dead code, stale TODOs and false statements, proved by
+              identical node counts. The comment work he parked (S311 to S313, DEC-342) stays parked and goes to
+              phase three; the evaluation terms that sit at zero weight stay, documented as dormant.
+              (4) **The version is 1.0.0.** The stamp is CMake's project version in `id name`. The agent creates
+              a local annotated tag on the release commit and the owner pushes it. The notes are a section at
+              the top of `MANUAL.md`; `README.md` stays his.
+              (5) **Experiments and parallel search sit in phase three**, after the carried points have been
+              re-evaluated on the network engine. This places what DEC-014 called phase two and DEC-175 put
+              there; `CLAUDE.md`'s sentence that left it undecided is brought to it in this commit.
+              (6) **The clean-up after finished work stays a rule whatever the disk holds.** The refused
+              candidates' binaries under `/home/max/ws/engines/` stay ("they do not take much space"). The two
+              reserve worktrees, `chesso-s102p1` and `chesso-s102p1b`, keep their trees; their build directories
+              were removed on this ruling (2.2 GB).
+Why:          The owner's, on the triage's reasons: S126 is in flight and paid for and S127 is fitted to an
+              evaluation the network replaces; the prober is the costliest item left with the least-known gain;
+              the clean-up takes what a reader of the release meets at the least risk to the measurements.
+Rejected:     By the owner's choice of the recommended answers: no strength work at all, or S127 as well; the
+              prober in phase one; the comment work restarted or the dormant terms removed; a version continuing
+              the 2025 tags; parallel search inside phase two.
+Consequences: `plan.md` is restructured for the close on these answers: every open entry finished now, moved to
+              phase three by name, or dropped, and the release's own steps filed (the version stamp, the release
+              gauntlet on an H1, the provenance audit, the clean-up pass, the release notes, the phase's record
+              and the cut). Still the owner's and open: the trainer and its dependency (phase two), the wording of
+              `AGENTS.md`'s DATA rule and of `--no-tests=error`, the weekly Debug list, and, only on an H1 of
+              S126's SPRT, the ruling DEC-371 (9) reserves to him.

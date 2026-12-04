@@ -7,6 +7,22 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 14:51: the owner rules the close-out's scope (DEC-392); S126's candidate is pasted in its worktree
+
+- **The owner took every recommended answer** to the close-out's questions: S126 alone for strength, S127 behind
+  the first network, a release gauntlet on an H1; S345 now and the tablebase prober in phase three; a code-only
+  clean-up; version 1.0.0 with the agent's local annotated tag and notes at the top of `MANUAL.md`; experiments
+  and parallel search in phase three. The clean-up after finished work stays a rule whatever the disk holds: the
+  refused candidates' binaries stay, the two reserve worktrees lost their build directories only. 73 GB is free.
+- **Next for the plan:** its restructure for the close on these answers, with the release's steps filed.
+- **S126:** T0 is pasted in `chesso-s126r`, uncommitted: bench 4586026 -> 4299093, `verify_fit.py` 1214 of 1214,
+  every golden by its script, the mate guards holding, the Debug self-play clean; `gate_extra.sh` runs there. Three
+  tests are red on the pasted tree and none touches play: `test_tuner_gradient` (the 1e-6 recurrence, the owner's
+  on an H1 by DEC-371 (9)), the threats plant's budget (raised to its smallest measured green) and
+  `test_s368_bounds`' self-test (a step of its own). The pre-registration is committed today; S380's stages take
+  the night; the SPRT starts on the morning of 2026-12-05.
+- **S379:** frame B's losses are scored (21509 positions); its draws are being scored.
+
 ## 2026-12-04 12:38: S379's frame A is read with no addition, and rule (f) is decided: no category is added
 
 - **S379, frame A** (the claim's games at 10+0.2; 236 sampled losses, 120 screened-in draws, 40 audit draws, 60
@@ -244,7 +260,7 @@ Updated: 2026-12-04, by hand.
   (written, unrun: `.tuning/coord/S371/S371.diff` and `.tuning/coord/S371/files/RESTORE.txt`), S377 and S378
   (`tools/spsa_driver.py` leaving engines behind, filed today) land after S375's last run, S371 with a 1000-game
   A/A.
-- **With the owner, none blocking:** six questions on the close-out's scope, put on 2026-12-02 22:58 (strength work
+- **With the owner on 2026-12-03, answered on 2026-12-04 by DEC-392 except the trainer and the wordings:** six questions on the close-out's scope, put on 2026-12-02 22:58 (strength work
   in the release; what follows a reading that is not certain; the endings still drawn; the clean-up's scope; the
   version's number and tag; the experiment phase and parallel search), from the triage of 77 open items in
   `.tuning/coord/closeout/triage.md`; the trainer and its dependency (phase two); the wording of `AGENTS.md`'s DATA

@@ -65,8 +65,9 @@ Nothing of it starts before phase one is closed.
 engine.
 
 **Experiment** — looking for ways to be strong that are not in the literature —
-comes after the engine is strong. Where it sits among the three phases is the
-owner's to say and is not yet decided.
+comes after the engine is strong: in phase three, after the carried points have
+been re-evaluated on the network engine, and parallel search with it (the
+owner, DEC-392).
 
 The order is deliberate and it is not timidity. A novel idea measured against a
 weak engine produces a number that does not transfer. A strong engine is the
