@@ -167,7 +167,12 @@
 # DEC-373), S358 (the archive pass), S359 (gate.sh after a verdict), S365
 # (2026-12-01_tools_methods-F09), S366 (2026-12-01_tools_methods-F12), S371 (runs reap their
 # engines), S377 (2026-12-03_claim-F03), S378 (spsa_driver.py's engines), S372 (every run
-# leaves its hours), S373 (the stopping rule priced). 2026-12-01_adversarial-F06 is closed
+# leaves its hours), S373 (the stopping rule priced); and two filed 2026-12-04 by the review
+# of S368's proofs (DEC-391 (3)), neither binding at HEAD or at either fit: S382
+# (ks_curve_reach counts ten attackers of a type where a loaded board holds fifteen; at
+# fifteen the reach is 14709 at HEAD, 14848 at T0, 13099 at T1, of 46340) and S383
+# (evaluate()'s own width unproved; the largest value on 1.8 million aimed boards is 24693
+# with T0 pasted). 2026-12-01_adversarial-F06 is closed
 # for the corpus by DEC-373's filter; 2026-09-10_adversarial-F24 and
 # 2026-12-01_plan_adversarial-F04 close with this step.
 # [COORDINATOR: the open findings at the run's HEAD, by id.]
@@ -237,6 +242,9 @@ fit_tuner_sha="[COORDINATOR: the chosen fit's bin/tuner.sha256's value]"
 # and S368's, whose src/ REF must hold (the coordinator's ruling 2 of 2026-12-04).
 fit_built="f75e546"
 s368_commit="5c695bf"
+# The tree the candidate's fit, its selection and its guard sample's read record live in
+# (S126_bind, the fast check over fbae561): nothing outside it is played.
+l2_root="/home/max/ws/chesso/.tuning/s126/l2"
 case "$mode" in
   sprt)
     tc="8+0.08"; hash="16"; sprt_bounds="elo0=0 elo1=5 alpha=0.05 beta=0.05"; sprt_rounds="20950"
@@ -298,21 +306,35 @@ src_commits="$(git rev-list "$fit_built..$s368_commit" -- src | paste -sd ' ')"
 git diff --quiet "$fit_built" "$ref" -- CMakeLists.txt cmake ||
   fail "REF's CMakeLists.txt or cmake/ differ from $fit_built's, the tree the fit ran from"
 
-# THE FIT FINISHED AND ITS OWN GUARD PASSED, OR WAS RULED (S126's phase 3, from phase 2's
-# second fast check; bound to the candidate in phase 4, from phase 3's). The pinned
-# candidate is the one the fit's candidate.txt names, and candidate.txt the one its
-# fit.done records, written only past every check of the fit stage. The guard's reading
-# lives with the fit or trial, GUARD = FIT/guard (S126_refit.sh guard), and names the
-# candidate it read: its lines `candidate <the pinned header>, sha256 <the pinned sha256>`
-# and `candidate.txt <path>, sha256 <the sha256 of FIT/candidate.txt>`. It says `guard:
-# pass`; or else the coordinator's ruling file GUARD/ruling.txt rules on that reading for
-# that candidate: its first line `S126-GUARD-RULED DEC-<nnn>`, a decision adocs/decisions.md
-# holds whose Tags name both `s126` and `guard`, a line `reading <sha256 of
-# GUARD/reading.txt>` and a line `candidate <the pinned sha256>`. No reading written before
-# this binding is read: the main fit's first one, at s126/guard beside it with DEC-379's
-# ruling, belongs to a candidate the engine cannot be built with (DEC-380), and a branch
-# that read it for whatever .tuning/s126/fit held would let a later fit there play on it
-# (phase 4's fast check). It stays a file and a record.
+# THE FIT, ITS SELECTION AND ITS GUARD (DEC-391 (1); bound to the tree the fits live in by
+# S126_bind, the fast check over fbae561). One set of requirements, whichever way the fit
+# ended:
+#   - the fit lives under L2_ROOT (.tuning/s126/l2, DEC-381 (4)'s labels), its frozen tuner
+#     is the one pinned, and its own fit.txt says that tuner was built at fit_built;
+#   - its round is the pinned candidate: a finished fit's candidate.txt (recorded by its
+#     fit.done) names it, or a stopped fit's decided.txt names its decided round, the fit
+#     stopped by the feasibility check alone at a commit whose src/ is not REF's (a fit
+#     REF's own proofs stop is refused);
+#   - REF's proofs hold it now (S126_refit.sh feasible, a compile of seconds);
+#   - its guard reading says `guard: pass` -- no ruling stands in for it, on either path --
+#     taken under REF's proofs, on the second sample (seed 2027140000, DEC-387 (5)), naming
+#     L2_ROOT/select/select.txt itself, as it is, which chose this fit and recorded the
+#     candidate's sha256 on its `files` line under REF's proofs;
+#   - the second sample's read record (L2_ROOT/sample/reads.txt, written by the guard stage
+#     itself) names this fit and no other, and its `done` line for this fit carries the
+#     reading's sha256 as it is: a reading written by hand, or edited after the stage
+#     wrote it, is refused.
+# The main fit's first reading of 2026-12-01 (s126/guard, DEC-379's ruling) belongs to a
+# candidate the engine could not be built with (DEC-380) and lives outside L2_ROOT; it
+# stays a file and a record.
+l2_root_real="$(realpath "$l2_root")"
+[[ "$(realpath "$fit_dir")" == "$l2_root_real/"* ]] ||
+  fail "$fit_dir is not a fit of DEC-381 (4)'s labels: it is not under $l2_root"
+built_line="$(grep -m1 -E '^build +' "$fit_dir/fit.txt" 2> /dev/null)"
+built_at="$(sed -nE 's/.* built at ([0-9a-f]{7,40}) .*/\1/p' <<< "$built_line")"
+[[ -n "$built_at" && "$(git rev-parse --quiet --verify "$built_at^{commit}" 2> /dev/null)" == "$(git rev-parse "$fit_built^{commit}")" ]] ||
+  fail "$fit_dir/fit.txt says its tuner was built at '${built_at:-nothing}', not $fit_built"
+[[ "$built_line" != *"-dirty"* ]] || fail "$fit_dir/fit.txt says its tuner was built from a -dirty tree"
 guard_dir="$fit_dir/guard"
 reading="$guard_dir/reading.txt"
 if [[ -f "$fit_dir/fit.done" && -f "$fit_dir/candidate.txt" ]]; then
@@ -322,9 +344,6 @@ if [[ -f "$fit_dir/fit.done" && -f "$fit_dir/candidate.txt" ]]; then
   grep -qxF "candidate $candidate, sha256 $candidate_sha" "$from" ||
     fail "$from names another candidate than $candidate, sha256 $candidate_sha"
 elif [[ -f "$fit_dir/decided.txt" && ! -e "$fit_dir/fit.done" ]]; then
-  # Ruling 1: the vector `select` names. A fit the feasibility check stopped when it ran,
-  # under proofs that are not REF's, whose decided round is the pinned candidate, and which
-  # REF's proofs hold; a fit stopped by REF's own proofs stays refused.
   from="$fit_dir/decided.txt"
   decided="$(sed -n 's/^decided  *//p' "$from")"
   [[ -n "$decided" && -f "$decided/fit.hpp" && "$(realpath "$decided/fit.hpp")" == "$(realpath "$candidate")" ]] ||
@@ -336,59 +355,47 @@ elif [[ -f "$fit_dir/decided.txt" && ! -e "$fit_dir/fit.done" ]]; then
     fail "$fit_dir/feasible.txt names no commit of this repository its proofs were read at"
   [[ "$(git rev-parse "$stopped_at:src")" != "$(git rev-parse "$ref:src")" ]] ||
     fail "$fit_dir was stopped by REF's own proofs ($stopped_at): the engine cannot hold it"
-  feasible_out="$(adocs/data/S126_refit.sh feasible "$candidate" 2>&1)"
-  [[ "$(tail -n 1 <<< "$feasible_out")" == "S126-FEASIBLE-DONE pass" ]] ||
-    fail "REF's proofs do not hold $candidate: $(tail -n 1 <<< "$feasible_out")"
-  echo "feasible  $candidate: stopped at $stopped_at's proofs, held by REF's ($(grep -E '^bound stage_one_bound ' <<< "$feasible_out" | cut -d' ' -f3,4))"
 else
   fail "$fit_dir holds neither a finished fit (fit.done, candidate.txt) nor one the feasibility check alone stopped (decided.txt): the fit has not finished, or stopped or failed"
 fi
+feasible_out="$(adocs/data/S126_refit.sh feasible "$candidate" 2>&1)"
+[[ "$(tail -n 1 <<< "$feasible_out")" == "S126-FEASIBLE-DONE pass" ]] ||
+  fail "REF's proofs do not hold $candidate: $(tail -n 1 <<< "$feasible_out")"
+echo "feasible  $candidate held by REF's proofs ($(grep -E '^bound stage_one_bound ' <<< "$feasible_out" | cut -d' ' -f3,4))${stopped_at:+, stopped under the proofs of $stopped_at}"
 [[ -f "$reading" ]] || fail "no guard reading of this fit's own, $reading: run S126_refit.sh guard on $fit_dir first"
 grep -qxF "candidate $candidate, sha256 $candidate_sha" "$reading" ||
   fail "$reading is not a reading of the pinned candidate (no line 'candidate $candidate, sha256 $candidate_sha')"
 grep -qE "^$(basename "$from" | sed 's/\./\\./g') .*, sha256 $(sha256sum "$from" | cut -d' ' -f1)$" "$reading" ||
   fail "$reading names another $(basename "$from") than $from as it is"
-if [[ "$from" == */decided.txt ]]; then
-  # Ruling 1: the guard passed (S126-GUARD-DONE; no ruling stands in for it), under REF's
-  # proofs, on the second sample (DEC-387 (5)), and for the fit the selection chose.
-  grep -qx 'guard: pass' "$reading" ||
-    fail "the guard did not pass on $candidate ($reading); a fit stopped by the old proofs plays only on a passed guard"
-  proofs="$(sed -nE 's/^proofs +.* at ([0-9a-f]{7,40})$/\1/p' "$reading" | head -n 1)"
-  [[ -n "$proofs" && "$(git rev-parse --quiet --verify "$proofs:src" 2> /dev/null)" == "$(git rev-parse "$ref:src")" ]] ||
-    fail "$reading was not taken under REF's proofs (its proofs line names '${proofs:-nothing}')"
-  grep -qE '^sample +.*: [0-9]+ games, seed 2027140000, ' "$reading" ||
-    fail "$reading did not read the second guard sample, seed 2027140000 (DEC-387 (5))"
-  selection="$(sed -nE 's/^selection +(.*), sha256 [0-9a-f]{64}: this fit is its choice$/\1/p' "$reading")"
-  selection_sha="$(sed -nE 's/^selection +.*, sha256 ([0-9a-f]{64}): this fit is its choice$/\1/p' "$reading")"
-  [[ -n "$selection" && -f "$selection" && "$(sha256sum "$selection" | cut -d' ' -f1)" == "$selection_sha" ]] ||
-    fail "$reading names no selection as it is"
-  chosen="$(sed -nE 's/^chosen +[^ ]+ \((.*)\), gain .*/\1/p' "$selection")"
-  [[ -n "$chosen" && "$(realpath "$chosen")" == "$(realpath "$fit_dir")" ]] ||
-    fail "$selection chooses '${chosen:-nothing}', not $fit_dir"
-  selected_at="$(sed -nE 's/^proofs +.* at ([0-9a-f]{7,40}), what the engine can hold is read against$/\1/p' "$selection")"
-  [[ -n "$selected_at" && "$(git rev-parse --quiet --verify "$selected_at:src" 2> /dev/null)" == "$(git rev-parse "$ref:src")" ]] ||
-    fail "$selection was not read under REF's proofs (its proofs line names '${selected_at:-nothing}')"
-  echo "guard     passed ($reading), for the fit $selection chose, under REF's proofs"
-elif ! grep -qx 'guard: pass' "$reading"; then
-  ruling="$guard_dir/ruling.txt"
-  [[ -f "$ruling" ]] || fail "the guard did not pass ($reading) and there is no ruling file $ruling"
-  dec="$(sed -nE '1s/^S126-GUARD-RULED (DEC-[0-9]+)$/\1/p' "$ruling")"
-  [[ -n "$dec" ]] || fail "$ruling's first line is not 'S126-GUARD-RULED DEC-<nnn>'"
-  grep -qE "^## $dec( |$)" adocs/decisions.md || fail "$ruling names $dec, which adocs/decisions.md does not hold"
-  # The decision's Tags, its `Tags:` line and the indented lines that continue it.
-  tags="$(awk -v h="## $dec" 'index($0, h) == 1 && (length($0) == length(h) || substr($0, length(h) + 1, 1) == " ") { e = 1; next }
-                               e && /^## DEC-/ { exit }
-                               e && /^Tags:/ { t = 1; print; next }
-                               t && /^[A-Z][A-Za-z ]*:/ { exit }
-                               t { print }' adocs/decisions.md | tr ',' '\n' | sed 's/^Tags://; s/^[[:space:]]*//; s/[[:space:]]*$//')"
-  grep -qx 's126' <<< "$tags" && grep -qx 'guard' <<< "$tags" ||
-    fail "$ruling names $dec, whose Tags do not name both s126 and guard: no guard ruling of S126's"
-  grep -qx "reading $(sha256sum "$reading" | cut -d' ' -f1)" "$ruling" ||
-    fail "$ruling does not name $reading as it is (its line 'reading <sha256>')"
-  grep -qx "candidate $candidate_sha" "$ruling" ||
-    fail "$ruling does not name the pinned candidate (its line 'candidate $candidate_sha')"
-  echo "guard     not passed; ruled by $dec ($ruling)"
-fi
+grep -qx 'guard: pass' "$reading" ||
+  fail "the guard did not pass on $candidate ($reading); no ruling stands in for it (DEC-391 (1))"
+proofs="$(sed -nE 's/^proofs +.* at ([0-9a-f]{7,40})$/\1/p' "$reading" | head -n 1)"
+[[ -n "$proofs" && "$(git rev-parse --quiet --verify "$proofs:src" 2> /dev/null)" == "$(git rev-parse "$ref:src")" ]] ||
+  fail "$reading was not taken under REF's proofs (its proofs line names '${proofs:-nothing}')"
+grep -qE '^sample +.*: [0-9]+ games, seed 2027140000, ' "$reading" ||
+  fail "$reading did not read the second guard sample, seed 2027140000 (DEC-387 (5))"
+selection="$(sed -nE 's/^selection +(.*), sha256 [0-9a-f]{64}: this fit is its choice$/\1/p' "$reading")"
+selection_sha="$(sed -nE 's/^selection +.*, sha256 ([0-9a-f]{64}): this fit is its choice$/\1/p' "$reading")"
+[[ -n "$selection" && "$(realpath "$selection" 2> /dev/null)" == "$l2_root_real/select/select.txt" ]] ||
+  fail "$reading names the selection '${selection:-nothing}', not $l2_root/select/select.txt"
+[[ "$(sha256sum "$selection" | cut -d' ' -f1)" == "$selection_sha" ]] ||
+  fail "$selection is not the file $reading names (sha256 $selection_sha)"
+chosen="$(sed -nE 's/^chosen +([^ ]+) \((.*)\), gain .*/\2/p' "$selection")"
+chosen_name="$(sed -nE 's/^chosen +([^ ]+) \((.*)\), gain .*/\1/p' "$selection")"
+[[ -n "$chosen" && "$(realpath "$chosen")" == "$(realpath "$fit_dir")" ]] ||
+  fail "$selection chooses '${chosen:-nothing}', not $fit_dir"
+grep -qE "^files +$chosen_name: header .*, sha256 $candidate_sha; " "$selection" ||
+  fail "$selection's files line for $chosen_name does not carry the pinned candidate's sha256 $candidate_sha"
+selected_at="$(sed -nE 's/^proofs +.* at ([0-9a-f]{7,40}), what the engine can hold is read against$/\1/p' "$selection")"
+[[ -n "$selected_at" && "$(git rev-parse --quiet --verify "$selected_at:src" 2> /dev/null)" == "$(git rev-parse "$ref:src")" ]] ||
+  fail "$selection was not read under REF's proofs (its proofs line names '${selected_at:-nothing}')"
+reads="$l2_root/sample/reads.txt"
+[[ -f "$reads" ]] || fail "no read record $reads: the second sample's reading was not written by the guard stage"
+others="$(sed -nE 's/^(read|done) +[^ ]+ +fit (.*) +(selection|reading) .*/\2/p' "$reads" | sort -u | while read -r f; do [[ "$(realpath "$f")" == "$(realpath "$fit_dir")" ]] || echo "$f"; done)"
+[[ -z "$others" ]] || fail "$reads records the second sample read for another fit too: $others"
+grep -qE "^done +[^ ]+ +fit $(realpath "$fit_dir") +reading $(realpath "$reading") sha256 $(sha256sum "$reading" | cut -d' ' -f1)( |$)" "$reads" ||
+  fail "$reads holds no done line for $fit_dir with $reading's sha256 as it is: a reading the stage did not write, or edited since"
+echo "guard     passed ($reading), recorded in $reads, for the fit $selection chose, under REF's proofs"
 
 # THE TREE PLAYS AT THE CANDIDATE'S MARGIN (phase 2's fast check, finding C): the
 # LazyEvalMargin row of src/search_params.hpp, X(LAZY_EVAL_MARGIN, "LazyEvalMargin", <m>, ...),

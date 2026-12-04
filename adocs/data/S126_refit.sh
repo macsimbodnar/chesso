@@ -17,6 +17,9 @@
 #   adocs/data/S126_refit.sh ksr2     # DEC-371 (14)'s R^2 of the linear five on the curve
 #   adocs/data/S126_refit.sh fit      # the refit, its margin's fixed point, its readings
 #   adocs/data/S126_refit.sh guard    # DEC-371 (1)'s side reading on the guard games, into FIT_OUT/guard
+#   adocs/data/S126_refit.sh guard-record
+#                                     # the second sample's read record, once, from a reading taken
+#                                     # before the stage kept one (S126_bind)
 #   adocs/data/S126_refit.sh feasible <fit dir | decided fit dir | header>
 #                                     # DEC-380: can the engine be built with it; no build, about 10 s
 #
@@ -207,6 +210,20 @@
 # 1.0 % at the candidate's margin STOPS; the fixed set's gain at the rounded vector, by game.
 # The tuner, margin_census and the test binary are frozen into FIT_OUT/bin with their
 # sha256 before the first fit.
+#
+# THE SECOND SAMPLE IS READ FOR ONE FIT (S126_bind, the fast check over fbae561, 2026-12-04).
+# The guard's checks follow the sample, not the corpus record: a sample whose sample.txt
+# names seed SAMPLE_SEED is read on DEC-381 (4)'s labels only, for the fit that
+# $TUNING/s126/l2/select/select.txt itself chose (SELECT_OUT may not point elsewhere), every fit
+# of these labels ($TUNING/s126/l2/fit and each trial_* beside it) among that selection's
+# candidates and its `files` line carrying the candidate's header and vector sha256 as they
+# are; and its read record, SAMPLE_OUT/reads.txt, written by this stage beside the sample (a
+# `read` line before any set is read, a `done` line with the reading's sha256 after), names
+# one fit only: another fit is refused. The same fit may be read again, its earlier output
+# moved aside first; the reading then says it is a re-read and the record gains the lines.
+# S126_sprt.sh plays only a reading whose sha256 a `done` line carries. `guard-record` writes
+# that record once from a reading taken before the stage kept one (T0's of 2026-12-04, at
+# fbae561), and refuses when a record exists.
 #
 # THE GUARD READING (`guard`, DEC-371 (1)): the guard games split at |column 3| < 1000; K on
 # them at HEAD's constants at the candidate's margin (the tuner's own split, S122's side
@@ -1310,7 +1327,8 @@ read_sample() {
 }
 
 guard() {
-  local out="$GUARD_OUT" m cand want header rc from k_train l2=0 guard_set side_set h_line="" chosen
+  local out="$GUARD_OUT" m cand want header rc from k_train l2=0 second=0 guard_set side_set h_line="" chosen
+  local chosen_name reads reread="" d
   smoke_rules || fail "refused: SMOKE"
   if [[ -n "$GUARD_ENV" && "$(real_of "$GUARD_ENV")" != "$(real_of "$GUARD_OUT")" ]]; then
     fail "refused: GUARD_OUT is $GUARD_ENV; a reading lives with its fit, in $GUARD_OUT"
@@ -1357,19 +1375,48 @@ guard() {
     fail "refused: $SAMPLE_OUT holds no finished sample"
   want=$(sed -n 's/^pool .*, sha256 \([0-9a-f]\{64\}\)$/\1/p' "$SAMPLE_OUT/sample.txt")
   [[ "$(sha_of "$SAMPLE_OUT/pool.tsv")" == "$want" ]] || fail "refused: $SAMPLE_OUT/pool.tsv is not the pool sample.txt records"
-  if (( l2 )); then
-    # DEC-387 (5): the guard games of the filtered labels are the second sample's; the first
-    # sample stays bound to the first candidate alone.
-    grep -qE "^S126 sample .*: [0-9]+ games, seed $SAMPLE_SEED, " "$SAMPLE_OUT/sample.txt" ||
-      fail "refused: $SAMPLE_OUT/sample.txt is not the sample of seed $SAMPLE_SEED (DEC-387 (5))"
+  # The checks follow the SAMPLE (S126_bind, the fast check over fbae561): a sample of seed
+  # SAMPLE_SEED is the second guard sample, read on DEC-381 (4)'s labels only, for the fit
+  # that .tuning/s126/l2/select/select.txt chose and no other, once (its read record).
+  grep -qE "^S126 sample .*: [0-9]+ games, seed $SAMPLE_SEED, " "$SAMPLE_OUT/sample.txt" && second=1
+  if (( second && ! l2 )); then
+    fail "refused: $SAMPLE_OUT is the second guard sample (seed $SAMPLE_SEED), read on DEC-381 (4)'s labels only, and $CORPUS_OUT/filter.txt names no holdout"
+  fi
+  if (( l2 && ! second )); then
+    # DEC-387 (5): the first sample stays bound to the first candidate alone.
+    fail "refused: $SAMPLE_OUT/sample.txt is not the sample of seed $SAMPLE_SEED (DEC-387 (5))"
+  fi
+  if (( second )); then
     want=$(sed -n 's/^games .*, sha256 \([0-9a-f]\{64\}\)$/\1/p' "$SAMPLE_OUT/sample.txt")
     [[ -f "$SAMPLE_OUT/games.tsv" && -n "$want" && "$(sha_of "$SAMPLE_OUT/games.tsv")" == "$want" ]] ||
       fail "refused: $SAMPLE_OUT/games.tsv, which rule H's pass reads, is not the games file sample.txt records"
-    # DEC-380 (4), DEC-387 (5): the second sample is read for the chosen candidate alone, so
-    # the selection's own record must name this fit as its choice.
+    # DEC-380 (4), DEC-387 (5): the selection is .tuning/s126/l2/select itself, not one made
+    # elsewhere; it chose this fit; every fit of these labels was among its candidates; and
+    # its files line carries this candidate's header and vector as they are.
+    [[ "$(real_of "$SELECT_OUT")" == "$(real_of "$TUNING/s126/l2/select")" ]] ||
+      fail "refused: the second sample is read for the fit $TUNING/s126/l2/select/select.txt chose, and SELECT_OUT is $SELECT_OUT"
     chosen=$(sed -n 's/^chosen  *[^ ]* (\(.*\)), gain .*/\1/p' "$SELECT_OUT/select.txt" 2> /dev/null)
+    chosen_name=$(sed -n 's/^chosen  *\([^ ]*\) (.*), gain .*/\1/p' "$SELECT_OUT/select.txt" 2> /dev/null)
     [[ -n "$chosen" && "$(real_of "$chosen")" == "$(real_of "$FIT_OUT")" ]] ||
       fail "refused: $SELECT_OUT/select.txt chooses '${chosen:-nothing}', not $FIT_OUT: the second sample is read for the chosen candidate alone (DEC-380 (4), DEC-387 (5))"
+    for d in "$TUNING/s126/l2/fit" "$TUNING/s126/l2"/trial_*; do
+      [[ -f "$d/decided.txt" || -f "$d/fit.done" ]] || continue
+      grep -qE "^candidate +[^ ]+ \($(real_of "$d")[,)]" "$SELECT_OUT/select.txt" ||
+        fail "refused: $SELECT_OUT/select.txt did not read $d, a fit of these labels, among its candidates"
+    done
+    grep -qE "^files +$chosen_name: header .*, sha256 $(sha_of "$header"); vector .*, sha256 $(sha_of "$cand")\$" "$SELECT_OUT/select.txt" ||
+      fail "refused: $SELECT_OUT/select.txt's files line for $chosen_name does not carry $header's and $cand's sha256 as they are"
+    # The read record beside the sample: read for one fit only. The same fit may be read
+    # again, the earlier output moved aside first; the reading then says it is a re-read.
+    reads="$SAMPLE_OUT/reads.txt"
+    if [[ -f "$reads" ]]; then
+      while read -r d; do
+        [[ "$(real_of "$d")" == "$(real_of "$FIT_OUT")" ]] ||
+          fail "refused: $reads records the second sample read for $d: it is read for one fit only"
+      done < <(sed -nE 's/^(read|done) +[^ ]+ +fit (.*) +(selection|reading) .*/\2/p' "$reads" | sort -u)
+      reread="re-read   this sample was read for this fit before, $reads: $(grep -cE '^read ' "$reads") read(s), the first $(sed -nE '0,/^read /s/^read +([^ ]+) .*/\1/p' "$reads")"
+      say "guard     $reread"
+    fi
     IFS=$'\t' read -r side_set want < <(record_file "$CORPUS_OUT/filter.txt" side)
     [[ -n "$side_set" && -f "$side_set" && "$(sha_of "$side_set")" == "$want" ]] ||
       fail "refused: $CORPUS_OUT/filter.txt names no side sample less H's games as it is"
@@ -1383,6 +1430,11 @@ guard() {
     [[ -d "$out" && -z "$(ls -A "$out")" ]] || fail "refused: $out exists and is not empty; a reading is never written over"
   fi
   mkdir -p "$out/guard" || fail "cannot make $out/guard"
+  if (( second )); then
+    [[ -f "$reads" ]] || echo "S126 guard reads of $(real_of "$SAMPLE_OUT"), seed $SAMPLE_SEED (DEC-387 (5)): read for one fit only; written by adocs/data/S126_refit.sh guard" > "$reads"
+    echo "read      $(date -Is)  fit $(real_of "$FIT_OUT")  selection $(real_of "$SELECT_OUT/select.txt") sha256 $(sha_of "$SELECT_OUT/select.txt")  started" >> "$reads" ||
+      fail "cannot write $reads"
+  fi
   # S122_screen.sh sample_run's split of a pool into the recipe's band and the rest.
   awk -F'\t' -v d="$out/guard" '{ v = $3; if (v < 0) v = -v; print > (d "/qs_" ((v < 1000) ? "inside" : "past") ".tsv") }' \
       "$SAMPLE_OUT/pool.tsv" || fail "the split failed"
@@ -1431,7 +1483,8 @@ guard() {
     echo "candidate $header, sha256 $(sha_of "$header")"
     echo "$(basename "$from") $from, sha256 $(sha_of "$from")"
     echo "sample    $SAMPLE_OUT, $(head -n 1 "$SAMPLE_OUT/sample.txt")"
-    (( l2 )) && echo "selection $SELECT_OUT/select.txt, sha256 $(sha_of "$SELECT_OUT/select.txt"): this fit is its choice"
+    (( second )) && echo "selection $SELECT_OUT/select.txt, sha256 $(sha_of "$SELECT_OUT/select.txt"): this fit is its choice"
+    [[ -z "$reread" ]] || echo "$reread"
     echo "proofs    $FEASIBLE_TREE at $(git -C "$FEASIBLE_TREE" rev-parse --short HEAD)"
     echo "population rows not on a training position, in every set, the fixed set included (DEC-379 (1)), fixed"
     echo "           before any set was read: every row whose position the training corpus holds dropped"
@@ -1443,8 +1496,46 @@ guard() {
     sed 's/^/  /' "$out/every_row.txt"
   } > "$out/reading.txt"
   cat "$out/reading.txt"
+  if (( second )); then
+    echo "done      $(date -Is)  fit $(real_of "$FIT_OUT")  reading $(real_of "$out/reading.txt") sha256 $(sha_of "$out/reading.txt")  $(grep -qx 'guard: pass' "$out/reading.txt" && echo pass || echo stopped)" >> "$reads" ||
+      fail "cannot write $reads"
+  fi
   grep -qx 'guard: pass' "$out/reading.txt" || stop "the side reading (DEC-371 (1)): $out/reading.txt"
   done_note="$out"
+}
+
+# The second sample's read record for a reading the guard stage took before it kept one
+# (S126_bind): T0's of 2026-12-04, written by fbae561's stage. Written once, from the
+# reading itself: it must read the second sample, name this fit's candidate and selection as
+# they are, the selection choosing this fit, and no record may exist yet. The times are the
+# reading's own (its first line); the line says it was written after the fact.
+guard_record() {
+  local reads="$SAMPLE_OUT/reads.txt" reading="$GUARD_OUT/reading.txt" when sel sel_sha header head_sha chosen
+  [[ -f "$reading" ]] || fail "refused: no $reading"
+  [[ ! -e "$reads" ]] || fail "refused: $reads exists; guard-record writes the record of a reading taken before records were kept, once"
+  grep -qE "^S126 sample .*: [0-9]+ games, seed $SAMPLE_SEED, " "$SAMPLE_OUT/sample.txt" ||
+    fail "refused: $SAMPLE_OUT is not the second guard sample (seed $SAMPLE_SEED)"
+  grep -qxF "sample    $SAMPLE_OUT, $(head -n 1 "$SAMPLE_OUT/sample.txt")" "$reading" ||
+    fail "refused: $reading is not a reading of $SAMPLE_OUT"
+  header=$(sed -n 's/^candidate  *\(.*\), sha256 [0-9a-f]*$/\1/p' "$reading")
+  head_sha=$(sed -n 's/^candidate  *.*, sha256 \([0-9a-f]*\)$/\1/p' "$reading")
+  [[ -n "$header" && -f "$header" && "$(sha_of "$header")" == "$head_sha" && "$(real_of "$header")" == "$(real_of "$FIT_OUT")/"* ]] ||
+    fail "refused: $reading names no candidate of $FIT_OUT as it is"
+  sel=$(sed -nE 's/^selection +(.*), sha256 [0-9a-f]{64}: this fit is its choice$/\1/p' "$reading")
+  sel_sha=$(sed -nE 's/^selection +.*, sha256 ([0-9a-f]{64}): this fit is its choice$/\1/p' "$reading")
+  [[ -n "$sel" && "$(real_of "$sel")" == "$(real_of "$TUNING/s126/l2/select/select.txt")" && "$(sha_of "$sel")" == "$sel_sha" ]] ||
+    fail "refused: $reading names no selection $TUNING/s126/l2/select/select.txt as it is"
+  chosen=$(sed -n 's/^chosen  *[^ ]* (\(.*\)), gain .*/\1/p' "$sel")
+  [[ -n "$chosen" && "$(real_of "$chosen")" == "$(real_of "$FIT_OUT")" ]] || fail "refused: $sel chooses '${chosen:-nothing}', not $FIT_OUT"
+  when=$(head -n 1 "$reading" | sed -nE 's/.*, ([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:+-]+)$/\1/p')
+  [[ -n "$when" ]] || fail "refused: $reading's first line carries no time"
+  {
+    echo "S126 guard reads of $(real_of "$SAMPLE_OUT"), seed $SAMPLE_SEED (DEC-387 (5)): read for one fit only; written by adocs/data/S126_refit.sh guard"
+    echo "read      $when  fit $(real_of "$FIT_OUT")  selection $(real_of "$sel") sha256 $sel_sha  recorded after the fact at $(date -Is) by guard-record, from the reading"
+    echo "done      $when  fit $(real_of "$FIT_OUT")  reading $(real_of "$reading") sha256 $(sha_of "$reading")  $(grep -qx 'guard: pass' "$reading" && echo pass || echo stopped)"
+  } > "$reads.tmp" && mv "$reads.tmp" "$reads" || fail "cannot write $reads"
+  cat "$reads"
+  done_note="$reads"
 }
 
 # --- the selection, DEC-380 (4) under DEC-381 (4) and DEC-387 ---------------------------
@@ -1828,10 +1919,11 @@ case "$stage" in
   fit) fit ;;
   precheck) precheck ;;
   guard) guard ;;
+  guard-record) guard_record ;;
   feasible) feasible ;;
   select) select_stage ;;
   *)
-    reason="usage: $0 seeds | sample | filter | l2 | audit | k | ties | ksr2 | precheck | fit | guard | select | feasible <candidate>"
+    reason="usage: $0 seeds | sample | filter | l2 | audit | k | ties | ksr2 | precheck | fit | guard | guard-record | select | feasible <candidate>"
     echo "$reason" >&2
     exit 2 ;;
 esac

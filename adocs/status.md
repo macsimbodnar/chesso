@@ -7,6 +7,28 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-04, by hand.
 
+## 2026-12-04 12:03: S126's selection chose T0 and its guard passed; S380's zero-cost reading is taken
+
+- **S126, `select`** (11:37, from main at `fbae561`): T0, the fit as designed on the filtered labels, gains
+  +0.00096203 +/- 0.00009033 over HEAD on the side sample at its own K per phase bucket, T1 (`--lambda 0.5`)
+  +0.00091147 +/- 0.00006824; the pair, T1 over T0, -0.00005056 +/- 0.00003594, deciding nothing. **Chosen: T0.**
+- **S126, the guard** (11:48 to 11:54), the fresh sample of 12000 games read once, for T0: d +0.00157327 +/-
+  0.00009970 at its own K over 11690 games (310 out by rule H), positive past 1.645 errors and within 2.58 errors of
+  the fixed set's +0.00169046: **`guard: pass`**. The sample's read is recorded beside it
+  (`.tuning/s126/l2/sample/reads.txt`); no other fit can be read on it.
+- **The fast check of `fbae561`** found three defects in how the scripts bind a candidate to its selection and its
+  guard reading (a finished fit's branch of `S126_sprt.sh` unbound and taking a ruling for the pass; the guard's
+  checks following the corpus record and not the sample; the guard gate satisfied by a hand-written reading). None
+  touched today's two runs, made with every default. All three are closed with this entry, red first each.
+- **Next for S126:** the paste of T0 in its worktree, `verify_fit.py`, the goldens by their scripts, the mate
+  guards, `gate_extra.sh`, the Debug self-play; then the pre-registration and the SPRT, from the morning of
+  2026-12-05 (12 to 20 hours, the machine alone).
+- **S380's zero-cost reading** (11:43 to 11:49, `adocs/data/S380_zero.txt`, not yet committed): every base figure
+  reproduced first; heterogeneity beyond sampling shown at both controls on both sets; a slope of solve on list not
+  shown; the book's line sampling 1 to 7 % of the between-anchor variance; Leorik 2.1's and Leorik 2.4's offsets
+  persist on the second control; E3 is not triggered. Its Stockfish stage and three timed stages take the night.
+- **S379:** frame A's losses and draws are scored (23906 and 30815 positions); the control wins are being scored.
+
 ## 2026-12-04 11:16: S380's scripts landed; S126's restart scripts land with DEC-391; S382 and S383 filed
 
 - **S380's scripts are in** (`169fdec`; method commit `f243861`): 78 tests a build, none skipped, the gate run in a

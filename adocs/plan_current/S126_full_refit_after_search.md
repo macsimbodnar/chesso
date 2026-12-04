@@ -1990,3 +1990,25 @@ Read DRY (`adocs/data/S126_sprt_amend_smoke.txt`): the script as it was refused 
 planted out, at the missing `fit.done`, red; amended, T0 reaches the guard check (no reading yet), and nine planted copies
 are each refused by the check that names them, the last passing every check of the fit and the guard and stopping at the
 margin because this tree holds no paste.
+
+**2026-12-04, S126_bind: the candidate bound to its selection and its guard reading** (the fast check over `fbae561`
+found three ways a candidate could pass by text alone; none changes the day's readings). Red first, each
+(`adocs/data/S126_sprt_amend_smoke.txt`): `S126_sprt.sh` let a finished fit of DEC-373's labels (2026-12-01's
+`--lambda 0.5`, its tuner built at `97d86ff`) through with a forged pass and again with a ruling, and a clone of T0 under
+`.tuning/coord` with a hand-written pass; `S126_refit.sh guard` read the second sample for a fit of DEC-373's labels,
+for a fit a selection made elsewhere chose, and for two fits one after the other.
+1. **`S126_sprt.sh` holds both ways a fit ends to one set of requirements** (chosen over refusing a finished fit outright:
+   DEC-387 (4)'s later fallbacks fit under the landed proofs and would finish): the fit under `.tuning/s126/l2`, its
+   `fit.txt` saying its tuner was built at `f75e546`, `feasible` at REF, `guard: pass` (the ruling branch is gone), the
+   reading under REF's proofs on seed 2027140000, the selection `.tuning/s126/l2/select/select.txt` itself, choosing the
+   fit, its `files` line carrying the candidate's sha256, and the sample's read record naming this fit alone with a `done`
+   line carrying the reading's sha256.
+2. **`guard`'s checks follow the sample**: a sample of seed 2027140000 is read on DEC-381 (4)'s labels only, for the fit
+   `$TUNING/s126/l2/select/select.txt` chose, every fit of these labels among its candidates, its `files` line carrying the
+   candidate's digests; `SAMPLE_OUT/reads.txt` is written by the stage (`read` before any set, `done` with the reading's
+   sha256), another fit is refused and a re-read of the same fit, its output moved aside first, is stated in the reading.
+   `guard-record` wrote the real record from T0's reading of 11:54 (sha256 `57e90da5...`) at 12:01:
+   `.tuning/s126/l2/sample/reads.txt`, sha256 `f18c5f83...`.
+3. The fixtures are in the session scratchpad, outside every accepted tree, each header marked; the morning's clones
+   under `.tuning/coord/` are removed. The real T0, read DRY, passes every check of the fit and the guard and stops at
+   the margin (no paste yet).

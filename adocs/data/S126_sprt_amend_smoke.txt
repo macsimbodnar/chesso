@@ -1,43 +1,125 @@
-# S126's amended adocs/data/S126_sprt.sh, its refusals read DRY (the coordinator's rulings of 2026-12-04), 2026-12-04
-# 11:08 to 11:15 from ../chesso-s126r at 5c695bf, the S126 diff staged, the amendment unstaged; no engine built, no
-# game. Pinned scratch copies (REF 5c695bf, this worktree, every other bracketed line replaced), DRY=1; T0 itself
-# (.tuning/s126/l2/fit, read only) and scratch copies of it under .tuning/coord/S126/restart/sprt_smoke/fixtures/
-# (cN, their decided.txt naming the copy's own round; guard readings and selections written by hand in the stages'
-# formats). Driver: .tuning/coord/S126/restart/sprt_smoke/run_cases.sh. Each changed refusal red first on the script
-# as it was (cases 0 and 0b); case 10 passes every check of the fit and the guard and stops at the margin, because
-# this tree holds no paste.
+# S126's SPRT script and guard stage, their refusals read: the amendment of 2026-12-04 (DEC-391) and S126_bind, the
+# fast check over fbae561 (the three bindings of a candidate to its selection and its guard reading). Re-written
+# 2026-12-04 12:02 after S126_bind; the morning's record (cases 0 to 10) is in fbae561's copy of this file, and its
+# fixtures, clones of T0 with hand-written passing readings under .tuning/coord/, are removed.
+#
+# Every case runs from ../chesso-s126r at fbae561 (the fix unstaged on top). The SPRT script's cases are DRY, on
+# pinned scratch copies (REF fbae561); the guard's on smoke data. Fixtures live in the session scratchpad
+# (<scratch>: /tmp/.../bind/tuning, a scratch .tuning), outside every tree either script accepts, and every
+# header copied there carries a '// SMOKE FIXTURE' line, so none is byte for byte a real fit. <tuning> is the main
+# checkout's .tuning. Drivers: <scratch>/../{make_fixtures,red_guard,green,green_sprt}.sh, kept in the scratchpad.
 
-== 0 the script before the amendment, pinned for T0
-SPRT-RUN-FAILED: REF's src/, tools/ or build files differ from f75e546's, the tree the fit ran from
-== 0b the same with its REF line planted out, to reach the fit's own check
-SPRT-RUN-FAILED: /home/max/ws/chesso/.tuning/s126/l2/fit holds no fit.done and candidate.txt: the fit has not finished, or stopped or failed
+== RED, the scripts as they are at fbae561
 
-== 1 T0 as it stands, no guard reading yet
-feasible  /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
-SPRT-RUN-FAILED: no guard reading of this fit's own, /home/max/ws/chesso/.tuning/s126/l2/fit/guard/reading.txt: run S126_refit.sh guard on /home/max/ws/chesso/.tuning/s126/l2/fit first
-== 2 s368_commit planted f75e546: REF's src/ is not its
-SPRT-RUN-FAILED: REF's src/ tree is not f75e546's (S368's), the fits' engine with S368's proofs
-== 3 feasible.txt says REF's own proofs stopped it
-SPRT-RUN-FAILED: c3 was stopped by REF's own proofs (5c695bf): the engine cannot hold it
-== 4 no fit.done and no decided.txt
-SPRT-RUN-FAILED: c4 holds neither a finished fit (fit.done, candidate.txt) nor one the feasibility check alone stopped (decided.txt): the fit has not finished, or stopped or failed
-constexpr int passed_pawn_mg[5] = {2000, 18, -33, 61, 230};  // second rank .. sixth
-== 5 a header REF's proofs do not hold
-SPRT-RUN-FAILED: REF's proofs do not hold c5/r2_m300/e20000/fit.hpp: S126-FEASIBLE-STOPPED stage_one_bound 56162 over 32767; stage_one_with_mopup 56162 over 32767
-== 6 a reading without 'guard: pass'
-feasible  c6/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
-SPRT-RUN-FAILED: the guard did not pass on c6/r2_m300/e20000/fit.hpp (c6/guard/reading.txt); a fit stopped by the old proofs plays only on a passed guard
-== 7 select.txt chose another fit
-feasible  c7/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
-SPRT-RUN-FAILED: sel7.txt chooses '/home/max/ws/chesso/.tuning/s126/l2/trial_lambda_half', not c7
-== 8 the reading's proofs at f75e546
-feasible  c8/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
-SPRT-RUN-FAILED: c8/guard/reading.txt was not taken under REF's proofs (its proofs line names 'f75e546')
-== 9 the selection's proofs at f75e546
-feasible  c9/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
-SPRT-RUN-FAILED: sel9.txt was not read under REF's proofs (its proofs line names 'f75e546')
-== 10 a passed guard for the chosen fit under REF's proofs: on to the margin
+== R1a fbae561's script, a finished fit of 2026-12-01 (DEC-373's labels, tuner at 97d86ff), outside .tuning/s126/l2, a forged 'guard: pass'
+SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 325
+== R1b the same with a ruling file in place of the pass
+guard     not passed; ruled by DEC-379 (<scratch>/s126/old_r1b/guard/ruling.txt)
+SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 325
+== R3 fbae561's script, the fixture c10 under .tuning/coord (a clone of T0, a hand-written passing reading)
 feasible  c10/r2_m300/e20000/fit.hpp: stopped at f75e546's proofs, held by REF's (29612 32767)
 guard     passed (c10/guard/reading.txt), for the fit sel10.txt chose, under REF's proofs
 SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 300
-CASES-DONE
+
+== R2a a finished fit of DEC-373's labels (built at 97d86ff), CORPUS_OUT DEC-373's form: the second sample read with neither check
+guard     18191 rows under |column 3| 1000 of 19710
+S126-GUARD-DONE <scratch>/s126/trial_old/guard
+== R2b a one-candidate selection made elsewhere chooses trial_b: read
+guard     18191 rows under |column 3| 1000 of 19710
+S126-GUARD-DONE <scratch>/s126/l2/trial_b/guard
+== R2c then the real-path selection's choice, another fit, on the same sample: read again, nothing recorded
+guard     18191 rows under |column 3| 1000 of 19710
+S126-GUARD-DONE <scratch>/s126/l2/fit/guard
+
+== GREEN, the guard after the fix
+
+== G1 the second sample with a finished fit of DEC-373's labels and DEC-373's corpus record (R2a)
+refused: <scratch>/s126/l2/sample is the second guard sample (seed 2027140000), read on DEC-381 (4)'s labels only, and <scratch>/s126/corpus_nonl2/filter.txt names no holdout
+S126-GUARD-FAILED refused: <scratch>/s126/l2/sample is the second guard sample (seed 2027140000), read on DEC-381 (4)'s labels only, and <scratch>/s126/corpus_nonl2/filter.txt names no holdout
+== G2 a one-candidate selection made elsewhere (R2b)
+refused: the second sample is read for the fit <scratch>/s126/l2/select/select.txt chose, and SELECT_OUT is <scratch>/s126/elsewhere/select
+S126-GUARD-FAILED refused: the second sample is read for the fit <scratch>/s126/l2/select/select.txt chose, and SELECT_OUT is <scratch>/s126/elsewhere/select
+== G3 the selection read one of the two fits only
+refused: <scratch>/s126/l2/select/select.txt did not read <scratch>/s126/l2/trial_b, a fit of these labels, among its candidates
+S126-GUARD-FAILED refused: <scratch>/s126/l2/select/select.txt did not read <scratch>/s126/l2/trial_b, a fit of these labels, among its candidates
+== G4 the selection's files line carries another sha256
+refused: <scratch>/s126/l2/select/select.txt's files line for fit does not carry <scratch>/s126/l2/fit/r2_m300/e20000/fit.hpp's and <scratch>/s126/l2/fit/r2_m300/e20000/fit.vector's sha256 as they are
+S126-GUARD-FAILED refused: <scratch>/s126/l2/select/select.txt's files line for fit does not carry <scratch>/s126/l2/fit/r2_m300/e20000/fit.hpp's and <scratch>/s126/l2/fit/r2_m300/e20000/fit.vector's sha256 as they are
+== G5 the chosen fit, first read: read, and recorded
+guard     18191 rows under |column 3| 1000 of 19710
+S126-GUARD-DONE <scratch>/s126/l2/fit/guard
+S126 guard reads of <scratch>/s126/l2/sample, seed 2027140000 (DEC-387 (5)): read for one fit only; written by adocs/data/S126_refit.sh guard
+read      2026-12-04T11:57:08+01:00  fit <scratch>/s126/l2/fit  selection <scratch>/s126/l2/select/select.txt sha256 f9250b5da154364fa538a07b817b2e346dbfb1ebcde568c3fa29c02900062892  started
+done      2026-12-04T11:57:22+01:00  fit <scratch>/s126/l2/fit  reading <scratch>/s126/l2/fit/guard/reading.txt sha256 5f324a1d7d28088834aa770077a6fa2b1604ca5644987d8e4b98eb7f18782506  pass
+== G6 another fit on the same sample, the selection planted to choose it
+refused: <scratch>/s126/l2/sample/reads.txt records the second sample read for <scratch>/s126/l2/fit: it is read for one fit only
+S126-GUARD-FAILED refused: <scratch>/s126/l2/sample/reads.txt records the second sample read for <scratch>/s126/l2/fit: it is read for one fit only
+== G7 the same fit again, its first output moved aside: a re-read, stated
+guard     18191 rows under |column 3| 1000 of 19710
+S126-GUARD-DONE <scratch>/s126/l2/fit/guard
+the reading's re-read lines: 1
+S126 guard reads of <scratch>/s126/l2/sample, seed 2027140000 (DEC-387 (5)): read for one fit only; written by adocs/dat
+read      2026-12-04T11:57:08+01:00  fit <scratch>/s126/l2/fit  selection <scratch>/s126/l2/select/select.txt sha256 f92
+done      2026-12-04T11:57:22+01:00  fit <scratch>/s126/l2/fit  reading <scratch>/s126/l2/fit/guard/reading.txt sha256 5
+read      2026-12-04T11:57:31+01:00  fit <scratch>/s126/l2/fit  selection <scratch>/s126/l2/select/select.txt sha256 f92
+done      2026-12-04T11:57:45+01:00  fit <scratch>/s126/l2/fit  reading <scratch>/s126/l2/fit/guard/reading.txt sha256 b
+== G8 guard-record: refused while a record exists; on a reading without one, written once
+refused: <scratch>/s126/l2/sample/reads.txt exists; guard-record writes the record of a reading taken before records were kept, once
+S126-GUARD-RECORD-FAILED refused: <scratch>/s126/l2/sample/reads.txt exists; guard-record writes the record of a reading taken before records were kept, once
+read      2026-12-04T11:57:45+01:00  fit <scratch>/s126/l2/fit  selection <scratch>/s126/l2/select/select.txt sha256 f9250b5da154364fa538a07b817b2e346dbfb1ebcde568c3fa29c02900062892  recorded after the fact at 2026-12-04T11:57:45+01:00 by guard-record, from the reading
+done      2026-12-04T11:57:45+01:00  fit <scratch>/s126/l2/fit  reading <scratch>/s126/l2/fit/guard/reading.txt sha256 b655bf25b9baf06b67c5b3f27318cf829ea944d031de59c7394f5f38394e1efc  pass
+S126-GUARD-RECORD-DONE <scratch>/s126/l2/sample/reads.txt
+-- again
+refused: <scratch>/s126/l2/sample/reads.txt exists; guard-record writes the record of a reading taken before records were kept, once
+S126-GUARD-RECORD-FAILED refused: <scratch>/s126/l2/sample/reads.txt exists; guard-record writes the record of a reading taken before records were kept, once
+-- for a fit the selection did not choose (its own reading from G-red absent: refused on the reading)
+refused: no <scratch>/s126/l2/trial_b/guard/reading.txt
+S126-GUARD-RECORD-FAILED refused: no <scratch>/s126/l2/trial_b/guard/reading.txt
+
+== GREEN, the SPRT script after the fix (S0 and S0b on the real T0, read only; S3 on the guard's own output of G5 and G7)
+
+== S0 T0 itself, the real tree, before its read record is written
+feasible  <tuning>/s126/l2/fit/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+SPRT-RUN-FAILED: no read record <tuning>/s126/l2/sample/reads.txt: the second sample's reading was not written by the guard stage
+== S1 the finished 2026-12-01 fit (tuner at 97d86ff), outside the root, a forged pass (R1a)
+== S0b T0 itself, the real tree, after its read record (guard-record, 12:01)
+feasible  <tuning>/s126/l2/fit/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+guard     passed (<tuning>/s126/l2/fit/guard/reading.txt), recorded in <tuning>/s126/l2/sample/reads.txt, for the fit <tuning>/s126/l2/select/select.txt chose, under REF's proofs
+SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 300
+SPRT-RUN-FAILED: <scratch>/s126/old_r1a is not a fit of DEC-381 (4)'s labels: it is not under <tuning>/s126/l2
+== S2 the old fixture c10, a clone of T0 under .tuning/coord with a hand-written pass (R3)
+SPRT-RUN-FAILED: <tuning>/coord/S126/restart/sprt_smoke/fixtures/c10 is not a fit of DEC-381 (4)'s labels: it is not under <tuning>/s126/l2
+== S3 the scratch fit under the scratch root: its reading and record written by the guard stage (G5, G7)
+feasible  <scratch>/s126/l2/fit/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+guard     passed (<scratch>/s126/l2/fit/guard/reading.txt), recorded in <scratch>/s126/l2/sample/reads.txt, for the fit <scratch>/s126/l2/select/select.txt chose, under REF's proofs
+SPRT-RUN-FAILED: the tree's LazyEvalMargin is 275, the candidate was fitted at 300
+== S4 the same reading edited after the stage wrote it
+feasible  <scratch>/s126/l2/fit/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+SPRT-RUN-FAILED: <scratch>/s126/l2/sample/reads.txt holds no done line for <scratch>/s126/l2/fit with <scratch>/s126/l2/fit/guard/reading.txt's sha256 as it is: a reading the stage did not write, or edited since
+== S5 the record also names another fit
+feasible  <scratch>/s126/l2/fit/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+SPRT-RUN-FAILED: <scratch>/s126/l2/sample/reads.txt records the second sample read for another fit too: <scratch>/s126/l2/trial_b
+== S6 a finished fit under the root whose tuner was built at 97d86ff
+SPRT-RUN-FAILED: <scratch>/s126/l2/trial_old/fit.txt says its tuner was built at '97d86ff', not f75e546
+== S7 a reading without its pass and a ruling beside it
+feasible  <scratch>/s126/l2/trial_r/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+SPRT-RUN-FAILED: the guard did not pass on <scratch>/s126/l2/trial_r/r2_m300/e20000/fit.hpp (<scratch>/s126/l2/trial_r/guard/reading.txt); no ruling stands in for it (DEC-391 (1))
+== S8 a reading naming a selection made elsewhere
+feasible  <scratch>/s126/l2/trial_s/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+SPRT-RUN-FAILED: <scratch>/s126/l2/trial_s/guard/reading.txt names the selection '<scratch>/s126/elsewhere/select/select.txt', not <scratch>/s126/l2/select/select.txt
+== S9 the selection's files line for the fit carries another sha256
+feasible  <scratch>/s126/l2/fit/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+SPRT-RUN-FAILED: <scratch>/s126/l2/select/select.txt's files line for fit does not carry the pinned candidate's sha256 fcffb8f692923c3c75456e5bb7549ab9e4b2558cad92e823b1e000621e8263ed
+== S10 a fit REF's own proofs stopped
+SPRT-RUN-FAILED: <scratch>/s126/l2/trial_c3 was stopped by REF's own proofs (fbae561): the engine cannot hold it
+== S11 neither finished nor stopped by feasibility alone
+SPRT-RUN-FAILED: <scratch>/s126/l2/trial_c4 holds neither a finished fit (fit.done, candidate.txt) nor one the feasibility check alone stopped (decided.txt): the fit has not finished, or stopped or failed
+== S12 a header REF's proofs do not hold
+SPRT-RUN-FAILED: REF's proofs do not hold <scratch>/s126/l2/trial_c5/r2_m300/e20000/fit.hpp: S126-FEASIBLE-STOPPED stage_one_bound 56162 over 32767; stage_one_with_mopup 56162 over 32767
+
+== The real record, written by `adocs/data/S126_refit.sh guard-record` at 12:01 from T0's reading of 11:54
+
+S126 guard reads of <tuning>/s126/l2/sample, seed 2027140000 (DEC-387 (5)): read for one fit only; written by adocs/data/S126_refit.sh guard
+read      2026-12-04T11:54:25+01:00  fit <tuning>/s126/l2/fit  selection <tuning>/s126/l2/select/select.txt sha256 420a8d787c353a857227d677c520f801c2065c57ff510f1cad22498c55760c36  recorded after the fact at 2026-12-04T12:01:09+01:00 by guard-record, from the reading
+done      2026-12-04T11:54:25+01:00  fit <tuning>/s126/l2/fit  reading <tuning>/s126/l2/fit/guard/reading.txt sha256 57e90da5889caf180359956179f8314273e0edf495edf2e4e02956e51b968e0e  pass
+sha256 f18c5f83578949a4057e1aa5c112f6b5cf570b2f0d5ce1881ae6b3d12008574d
