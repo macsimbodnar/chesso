@@ -44,13 +44,14 @@ Blunder 7.1.0 (2388) 2981.1, Leorik 2.1 (2567) 2952.1, Blunder 8.5.5 (2662)
 gauntlet at 30+0.6 reads 3043.9 over 9 anchors, h +/- 26.5, the interval 3017.4
 to 3070.5, spread 119.9 (2026-12-03, `adocs/data/S152_second_reading.txt`).
 **The owner's bar for certainty is R - h at or above 3000 at both controls
-(DEC-385), set after the claim had been read: it holds at 30+0.6 and not at
-10+0.2, where R - h is 2997.5. S375 extends the anchor set to decide it: over
-sixteen anchors, the nine and seven admitted on 2026-12-03, the pooled reading at
-10+0.2 is R 3045.7, h +/- 22.5, R - h 3023.2
-(`adocs/data/S375_ext_10_reading.txt`); its interval covers less than the nominal
-95 %, the set having been extended after the first interval missed (DEC-385 (2));
-the pooled reading at 30+0.6 is not yet taken, and the bar is not met before it.** The
+(DEC-385), set after the claim had been read, and S375 met it on 2026-12-04
+(DEC-389): over sixteen anchors, the nine and seven admitted on 2026-12-03, the
+pooled reading is R 3045.7, h +/- 22.5, R - h 3023.2 at 10+0.2 and R 3044.3,
+h +/- 14.4, R - h 3029.9 at 30+0.6 (`adocs/data/S375_ext_10_reading.txt`,
+`adocs/data/S375_ext_30_reading.txt`). The interval covers less than its
+nominal 95 %, the set having been extended after the first interval missed
+(DEC-385 (2)). The rating is certain; phase one still ends only with its open
+points closed and the engine versioned (DEC-384).** The
 conditions differ from the list's, beside h and not measured: the list plays
 ponder off, a general book to 12 moves and up to 6-piece tablebases at the
 equivalent of 2'+1" on an i7-4770K; the gauntlet plays `8moves_v3.pgn`, no
@@ -163,7 +164,8 @@ against an earlier chesso and the factor between the two scales is not yet
 measured; it costs about 7.3 to 8.7 hours a time at 10+0.2 over the sixteen
 anchors of `references.tsv`, the nine S152 set and the seven S375 added on
 2026-12-03 (10688 games, 668 a pairing, DEC-383, DEC-385; 1231 to 1470 games
-an hour measured), and 21.9 to 26 hours at S152's second control, 30+0.6.
+an hour measured), and 23.1 to 26.3 hours at 30+0.6 (461.7 and 406.4 games an
+hour measured, S152's second control and S375's extension).
 
 ## Prime directive
 

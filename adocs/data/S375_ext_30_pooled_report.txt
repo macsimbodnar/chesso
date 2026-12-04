@@ -1,0 +1,31 @@
+S375 pooled sweep: the claim's games and the extension's, one PGN, the sweep rating.sh issues
+claim       /home/max/ws/chesso/.tuning/s152_second_20261202_175610
+extension   /home/max/ws/chesso/.tuning/s375_ext_30_0.6_20261203_204017
+renamed     chesso-43bf0c5 -> chesso-0178dd8 in 4676 extension games, after /home/max/ws/chesso/.tuning/s375_ext_30_0.6_20261203_204017/S375_gates.txt
+dropped     none
+pgn name    chesso-0178dd8
+opponents   Blunder 7.1.0 Leorik 2.1 Blunder 8.5.5 Nawito-22.07 Leorik 2.4 Puffin 5.0 Weiss 1.1 FabChess v1.16 BMI2 Stash v30.0 Inanis 1.5.0 Drofa 3.1.0 Marvin 3.5.0 Altair Counter 3.7 Topple 0.7.5 Bread Engine 1.6.0
+tc 30+0.6  hash 128MB  concurrency 12 of 12 cores
+rounds 334  -> 10688 games
+book        8moves_v3.pgn
+list        /home/max/ws/chesso/.tuning/s375_ext_30_0.6_20261203_204017/ccrl_list.html
+
+terminations outside normal/adjudication/time forfeit  0
+log lines matching disconnect, stall, illegal move or crash  0
+
+anchored on Blunder 7.1.0 at 2388 (CCRL Blunder 7.1.0):     3 chesso-0178dd8         :  3056.7   67.8  6943.5   10688    65
+anchored on Leorik 2.1 at 2567 (CCRL Leorik 2.1):     3 chesso-0178dd8         :  2980.5   37.7  6943.5   10688    65
+anchored on Blunder 8.5.5 at 2662 (CCRL Blunder 8.5.5):     3 chesso-0178dd8         :  3065.8   34.8  6943.5   10688    65
+anchored on Nawito-22.07 at 2743 (CCRL Nawito 22.07):     3 chesso-0178dd8         :  3038.3   28.0  6943.5   10688    65
+anchored on Leorik 2.4 at 2829 (CCRL Leorik 2.4):     3 chesso-0178dd8         :  3100.6   28.0  6943.5   10688    65
+anchored on Puffin 5.0 at 2978 (CCRL Puffin 5.0):     3 chesso-0178dd8         :  3028.4   22.3  6943.5   10688    65
+anchored on Weiss 1.1 at 2987 (CCRL Weiss 1.1):     3 chesso-0178dd8         :  3059.7   22.2  6943.5   10688    65
+anchored on FabChess v1.16 BMI2 at 3053 (CCRL FabChess 1.16):     3 chesso-0178dd8         :  3050.9   23.1  6943.5   10688    65
+anchored on Stash v30.0 at 3153 (CCRL Stash 30.0):     3 chesso-0178dd8         :  3011.5   22.3  6943.5   10688    65
+anchored on Inanis 1.5.0 at 2994 (CCRL Inanis 1.5.0):     3 chesso-0178dd8         :  3038.0   21.0  6943.5   10688    65
+anchored on Drofa 3.1.0 at 2995 (CCRL Drofa 3.1.0):     3 chesso-0178dd8         :  3015.6   21.3  6943.5   10688    65
+anchored on Marvin 3.5.0 at 2996 (CCRL Marvin 3.5.0):     3 chesso-0178dd8         :  3044.8   21.3  6943.5   10688    65
+anchored on Altair at 2999 (CCRL Altair 3.0.0):     3 chesso-0178dd8         :  3056.9   21.9  6943.5   10688    65
+anchored on Counter 3.7 at 3003 (CCRL Counter 3.7):     3 chesso-0178dd8         :  3044.8   21.5  6943.5   10688    65
+anchored on Topple 0.7.5 at 3004 (CCRL Topple 0.7.5):     3 chesso-0178dd8         :  3063.6   22.4  6943.5   10688    65
+anchored on Bread Engine 1.6.0 at 3008 (CCRL Bread 1.6.0):     3 chesso-0178dd8         :  3053.0   21.5  6943.5   10688    65

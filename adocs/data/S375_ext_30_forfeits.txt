@@ -1,0 +1,12 @@
+  forfeit: Altair lost to chesso-43bf0c5, overrun 453ms
+
+  Altair             668 games, 1 forfeits, 0.15 %
+  Bread Engine 1.6.0   668 games, 0 forfeits, 0.00 %
+  Counter 3.7        668 games, 0 forfeits, 0.00 %
+  Drofa 3.1.0        668 games, 0 forfeits, 0.00 %
+  Inanis 1.5.0       668 games, 0 forfeits, 0.00 %
+  Marvin 3.5.0       668 games, 0 forfeits, 0.00 %
+  Topple 0.7.5       668 games, 0 forfeits, 0.00 %
+  chesso-43bf0c5    4676 games, 0 forfeits, 0.00 %
+
+  chesso-43bf0c5 gained 1 point(s) from forfeits

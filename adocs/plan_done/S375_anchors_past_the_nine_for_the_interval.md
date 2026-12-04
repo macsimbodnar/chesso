@@ -20,7 +20,7 @@ closes:     <!-- none: the owner's rulings of 2026-12-02 on S152's reading -->
 blocks:
 paused_by:
 author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185); the coordinator holds the runs
-done:
+done:       2026-12-04 08:19 -- certain by DEC-385 (DEC-389): R - h 3023.17 at 10+0.2 and 3029.91 at 30+0.6 over sixteen anchors, the claim's nine and the seven admitted (`adocs/data/S375_ext_10_reading.txt`, `adocs/data/S375_ext_30_reading.txt`); accepts (1), (3) and (4) hold, (2) as amended by DEC-385 (6), (5) with the archive `chesso_S375_extension_2026-12-04.tar.xz` (66884100 bytes, sha256 `778c2a52992d0a754853c34c2b71a77d098df4df574e8e3d7e4abde265ea4f05`) in the owner's archive folder; the suite in both builds green at the closing commit (`tools/gate.sh`, the coordinator's)
 
 ## Why
 
@@ -804,3 +804,101 @@ at 30+0.6, read valid, census standing). Priced 10 h 8 m at S152's second contro
 run's ratio to the claim's rate (1231.0 / 1393.7 = 0.883) about 408 games an hour and 11 h 28 m. The stage's ceiling
 is 77753 s, 21 h 36 m. Blocks 0 to 2 are run again first if anything is committed after this run: the stage refuses
 another HEAD, and the rebuild's stamp and gate 4 are redone on the new binary.
+
+## The extension at 30+0.6, and the verdict, 2026-12-03 20:40 to 2026-12-04 08:12 (launched, watched and read by the coordinator)
+
+Recorded by the implementing agent from 08:13 on 2026-12-04 from the run's own files, every figure re-read from them:
+the run directory `.tuning/s375_ext_30_0.6_20261203_204017`, the stage's console `.tuning/s375_ext_30.console`, its
+load log and census, and the read's output `.tuning/coord/S375/read_ext_30.txt` (68 lines, `rc=0`). Nothing of the
+run was opened before the read.
+
+**The engine and the pins.** HEAD `43bf0c5` (2026-12-03 17:19:14), after this step's 10+0.2 record (`e9a8b19`) and two
+commits of S379's, none under `src/`, `cmake/` or `CMakeLists.txt`; the rebuild and the pins were redone for it, as
+the stage requires. `pins.env`: `head=43bf0c5`, `bench=4586026`, `cand_sha256=596dd948...f24c3`,
+`manifest_sha256=f9fd3899...d445b` (`references.tsv` as `955e1a3` left it). The run's gates: gate 1 no difference
+from `0178dd8`; gate 2 the claim's build configuration, `id name Chesso 43bf0c5 native`; gate 3 bench 4586026; gate
+4, **27 bytes differ from the preserved claim binary, all inside the stamp (`0178dd8` -> `43bf0c5`) and the build
+id**; `S375-GATES-OK chesso-43bf0c5 596dd948...`. The stage's order held before anything else: the 10+0.2 extension's
+pass line (`S375_pooled.py ready30`) and S152's second control read valid, its census standing and its `claim` line
+naming the claim's OUT.
+
+**The run.** The stage started 20:40:17 and waited 15 s for the load (2.77 at launch); `run pids 25496 25494`;
+launched 20:40:35. `rating.sh` rated at 30+0.6, Hash 128, concurrency 12 of 12, 334 rounds, the same seven rows, 4676
+games, `8moves_v3.pgn`, the claim's page in the OUT; the claim's side is S152's second control
+(`.tuning/s152_second_20261202_175610`, 6012 games of `0178dd8` at 30+0.6). Last game written 08:10:52 on
+2026-12-04; `RATING-RUN-DONE rated OK` at 08:11:01. **fastchess's Total Time 11:30:21, 406.4 games an hour**: priced
+10 h 8 m at S152's second control's 461.7 and 11 h 28 m at the 10+0.2 run's ratio to the claim's rate; inside the
+stage's ceiling of 77753 s. Terminations: 3532 adjudication, 1143 normal, 1 time forfeit, none outside the three;
+log lines for a disconnect, stall, illegal move or crash: 0. **One time forfeit: Altair lost to `chesso-43bf0c5`,
+overrun 453 ms**, 1 of Altair's 668 games, 0.15 %, under DEC-075's 1.0 %; every other engine 0, chesso 0 of 4676. A
+forfeit under the rate is a game result and is read as one (DEC-075); the void-anchor rule was not reached.
+
+**The census: STANDS** (`S375_LOAD.txt`): 690 blocks over 41398 s, the first 13 s before the first game and the last 32
+s before the end, every block logged against process 25494. The largest foreign accrual over the run:
+`btop[3675437]` 427.8 CPU-s against 2760 (240 an hour); in any ten minutes `ghostty[2835]` 8.1 against 120. The load
+log's one-minute load reached 13.20 at most.
+
+**The read, 08:11:29 to 08:11:48**: `S152-LOAD: STANDS`, then `S375_pooled.py combine` (S152's second control's 6012
+games and the extension's 4676 in one PGN, `chesso-43bf0c5` renamed to `chesso-0178dd8` after `S375-GATES-OK`, 10688
+games, the sweep `rating.sh` issues over all sixteen anchors on the claim's page) and `S375_pooled.py read`: ordo's
+tables and the PGN agree, every pairing holds 668 games.
+
+| anchor | list | solve | ordo95 | | anchor | list | solve | ordo95 |
+|---|---|---|---|---|---|---|---|---|
+| Blunder 7.1.0 | 2388 | 3056.7 | 67.8 | | Stash v30.0 | 3153 | 3011.5 | 22.3 |
+| Leorik 2.1 | 2567 | 2980.5 | 37.7 | | Inanis 1.5.0 | 2994 | 3038.0 | 21.0 |
+| Blunder 8.5.5 | 2662 | 3065.8 | 34.8 | | Drofa 3.1.0 | 2995 | 3015.6 | 21.3 |
+| Nawito 22.07 | 2743 | 3038.3 | 28.0 | | Marvin 3.5.0 | 2996 | 3044.8 | 21.3 |
+| Leorik 2.4 | 2829 | 3100.6 | 28.0 | | Altair 3.0.0 | 2999 | 3056.9 | 21.9 |
+| Puffin 5.0 | 2978 | 3028.4 | 22.3 | | Counter 3.7 | 3003 | 3044.8 | 21.5 |
+| Weiss 1.1 | 2987 | 3059.7 | 22.2 | | Topple 0.7.5 | 3004 | 3063.6 | 22.4 |
+| FabChess 1.16 | 3053 | 3050.9 | 23.1 | | Bread 1.6.0 | 3008 | 3053.0 | 21.5 |
+
+**R 3044.32 over n = 16; sd 27.05; h 14.41 = t(0.975, 15) 2.1314 x 27.05 / 4; R - h 3029.91; spread 120.1** (Leorik 2.4's
+3100.6 less Leorik 2.1's 2980.5). Re-derived here from the sixteen solves: the same four figures. **The reader's last
+lines: `S375-CERTAIN-AT 30+0.6: yes  R 3044.32 - h 14.41 = 3029.91 against 3000, n 16` and `S375-VERDICT: certain
+(R - h >= 3000 at 10+0.2 and at 30+0.6)`**, also written to the run's `S375_VERDICT.txt`. Printed with them, as the
+reader prints it: "coverage: the anchors were extended because the first interval missed 3000, so this interval
+covers less than its nominal 95 %; no correction is applied (DEC-385 (2))".
+
+Beside it and deciding nothing: S152's nine recorded second-control solves against the pooled ones, -0.80 to +0.30
+(the white advantage and draw rate fitted over 10688 games instead of 6012); the seven new solves average 3045.24 and
+the nine 3043.60; `rating.sh`'s own sweep over the extension's games alone is within 0.1 of every pooled new solve;
+h_stat 8.33; the fitted line 3041.97 + 0.0008 x list, 3044.4 +/- 16.9 at 3000, 1 - slope 0.999; the mean over the
+twelve anchors within 200 of the mark 3047.32; inverse-variance 3044.07 +/- 6.05; Cochran's Q 52.80 on 15, I-squared
+72 %, tau 19.69; random-effects 3044.27 +/- 13.72 (Hartung-Knapp). Beside the counts: 1683 `Bestmove does not match
+beginning of last PV` warnings (Bread Engine 1.6.0 1559, Drofa 3.1.0 99, Topple 0.7.5 25) and the trimmer's 34850
+PV-past-a-rule blocks (Counter 3.7 15383, Inanis 1.5.0 15367, Topple 0.7.5 4095, chesso 5); no `Illegal PV move`;
+none ended a game.
+
+### The verdict (the pre-registration's (a), DEC-385 (1))
+
+**Certain.** R - h is 3023.17 at 10+0.2 (R 3045.69, h 22.52) and 3029.91 at 30+0.6 (R 3044.32, h 14.41), each over the
+same sixteen anchors, the claim's nine and the seven this step admitted, on the list page computed 2026-11-28: the
+whole 95 % interval of the anchor mean is at or above 3000 at both controls, the owner's bar for a certain rating. It
+was read once at each control, as pre-registered ((g)): no anchor is added after it and neither reading is played
+again. Its interval covers less than its nominal 95 %, because the set was extended after the claim's interval had
+been seen to miss by 2.45; no correction is applied, and the reading says so beside its figure (DEC-385 (2)).
+
+What it does: it meets DEC-385's bar, the first of DEC-384's three conditions for the end of phase one. What it does
+not: it does not rewrite S152's claim, which stays DEC-258 (1)'s point estimate at 10+0.2, met; and it does not start
+phase two -- phase one still needs its open points closed or moved to phase three by name, the code cleaned up, and
+the engine versioned (DEC-384); the release then gets its own gauntlet at both controls (DEC-385, Consequences).
+
+### The accepts, read against the record
+
+- (1) holds: twelve candidates by the rule written first, fetched with URL, bytes, sha256 and licence (2026-12-02).
+- (2) holds **as amended by DEC-385 (6)**: each installed by this step's Install procedure and admitted or rejected
+  by S152's A0 to A5 unchanged, after S370 (`42378ca`); S371 moved to after this step's last run, with a 1000-game
+  A/A, by DEC-385 (6), so "after S371 has landed" no longer applies as written.
+- (3) holds: the coordinator ruled the pre-registration on 2026-12-02, and DEC-385 was recorded (`f75e546`) before the
+  first probe.
+- (4) holds: the bar read once at each control and recorded, **certain**.
+- (5) the runs hold: the ten probes and both extensions detached with a terminal marker, a watcher that ended on its
+  own and the census, every census standing, the orphan check empty before and after each. The record is this
+  commit. **The archive is not yet built**: `.tuning/coord/S375/archive_commands.sh`, run after this commit; the step
+  closes after it, its `done:` stamp naming the archive (`.tuning/coord/S375/make_close_diff.py`).
+
+## Closed, 2026-12-04 08:19
+
+The archive (DEC-235): `chesso_S375_extension_2026-12-04.tar.xz`, 66884100 bytes, sha256 `778c2a52992d0a754853c34c2b71a77d098df4df574e8e3d7e4abde265ea4f05`, with its bare-name `.sha256`, in the owner's archive folder, built under `.tuning/` by `.tuning/coord/S375/archive_commands.sh` and checked there and again from inside the folder. Nothing was deleted: every run directory stays where it is. The step moves to `plan_done/`.

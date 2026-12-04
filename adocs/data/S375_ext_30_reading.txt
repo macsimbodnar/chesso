@@ -1,0 +1,68 @@
+$ adocs/data/S375_reading.sh read ext /home/max/ws/chesso/.tuning/s375_ext_30_0.6_20261203_204017 .tuning/s375_ext_30.console .tuning/s375_ext_30.census
+S152-LOAD: STANDS
+S375 POOLED READING at 30+0.6: R 3044.32 over 16 anchors, h 14.41, R - h 3029.91 against 3000
+the bar: R - h >= 3000 at 10+0.2 and at 30+0.6 (the owner, 2026-12-02); DEC-258 (1)'s claim is S152's
+coverage: the anchors were extended because the first interval missed 3000, so this interval covers less than its nominal 95 %; no correction is applied (DEC-385 (2))
+EVERY FIGURE BELOW QUALIFIES THE READING AND MOVES NO BAR.
+
+pooled      /home/max/ws/chesso/.tuning/s375_ext_30_0.6_20261203_204017/pooled
+list        computed November 28, 2026
+list date   November 28, 2026
+checks      ordo tables agree, PGN agrees, every pairing 2 x rounds
+
+=== pooled, 16 anchors, on the claim's page ===
+anchor         list name        list   +/-  games    score  solve   ordo95    off R
+Blunder 7.1.0  Blunder 7.1.0    2388    17    668    97.8% 3056.7     67.8    +12.4
+Leorik 2.1     Leorik 2.1       2567    18    668    91.3% 2980.5     37.7    -63.8
+Blunder 8.5.5  Blunder 8.5.5    2662    11    668    90.9% 3065.8     34.8    +21.5
+Nawito-22.07   Nawito 22.07     2743    11    668    84.3% 3038.3     28.0     -6.0
+Leorik 2.4     Leorik 2.4       2829    11    668    82.4% 3100.6     28.0    +56.3
+Puffin 5.0     Puffin 5.0       2978    11    668    57.1% 3028.4     22.3    -15.9
+Weiss 1.1      Weiss 1.1        2987    18    668    60.2% 3059.7     22.2    +15.4
+FabChess v1.16 BMI2 FabChess 1.16    3053     9    668    49.7% 3050.9     23.1     +6.6
+Stash v30.0    Stash 30.0       3153    16    668    30.9% 3011.5     22.3    -32.8
+Inanis 1.5.0   Inanis 1.5.0     2994    17    668    56.2% 3038.0     21.0     -6.3
+Drofa 3.1.0    Drofa 3.1.0      2995    19    668    52.9% 3015.6     21.3    -28.7
+Marvin 3.5.0   Marvin 3.5.0     2996    16    668    56.9% 3044.8     21.3     +0.5
+Altair         Altair 3.0.0     2999    15    668    58.2% 3056.9     21.9    +12.6
+Counter 3.7    Counter 3.7      3003    16    668    55.9% 3044.8     21.5     +0.5
+Topple 0.7.5   Topple 0.7.5     3004    16    668    58.4% 3063.6     22.4    +19.3
+Bread Engine 1.6.0 Bread 1.6.0      3008    17    668    56.4% 3053.0     21.5     +8.7
+
+anchor mean R           3044.32 over 16 anchors
+spread (max - min)      120.1
+sd of the solves        27.05
+h_t                     14.41   t(0.975, 15) = 2.1314 x sd / sqrt(16)   h, DEC-369 (1)
+h_stat                  8.33   sqrt(sum ordo95^2 + sum list^2) / 16   beside, decides nothing
+specs.md floor          60   beside, decides nothing
+fitted line             solve = 3041.97 + 0.0008 x list   (OLS, unweighted)
+fitted value at 3000    3044.4 +/- 16.9 (95 %, t at 14)
+1 - slope               0.999   (DEC-077 compression, slope form)
+residual sd about line  27.99
+within 200 of 3000      3047.32 over Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess 1.16, Stash 30.0, Inanis 1.5.0, Drofa 3.1.0, Marvin 3.5.0, Altair 3.0.0, Counter 3.7, Topple 0.7.5, Bread 1.6.0
+inverse-variance mean   3044.07 +/- 6.05 (1.96 se)   heterogeneity ignored; beside, decides nothing
+Cochran's Q             52.80 on 15 df   I-squared 72 %   tau 19.69 (DerSimonian-Laird)
+random-effects mean     3044.27 +/- 13.72 (Hartung-Knapp, t at 15)   beside, decides nothing
+
+=== S152's recorded solves beside the pooled sweep's (they qualify and decide nothing) ===
+  Blunder 7.1.0        pooled  3056.7  S152  3057.5  difference  -0.80
+  Leorik 2.1           pooled  2980.5  S152  2981.2  difference  -0.70
+  Blunder 8.5.5        pooled  3065.8  S152  3066.5  difference  -0.70
+  Nawito-22.07         pooled  3038.3  S152  3038.8  difference  -0.50
+  Leorik 2.4           pooled  3100.6  S152  3101.1  difference  -0.50
+  Puffin 5.0           pooled  3028.4  S152  3028.5  difference  -0.10
+  Weiss 1.1            pooled  3059.7  S152  3059.8  difference  -0.10
+  FabChess v1.16 BMI2  pooled  3050.9  S152  3050.9  difference  +0.00
+  Stash v30.0          pooled  3011.5  S152  3011.2  difference  +0.30
+  Inanis 1.5.0         pooled  3038.0  new anchor
+  Drofa 3.1.0          pooled  3015.6  new anchor
+  Marvin 3.5.0         pooled  3044.8  new anchor
+  Altair               pooled  3056.9  new anchor
+  Counter 3.7          pooled  3044.8  new anchor
+  Topple 0.7.5         pooled  3063.6  new anchor
+  Bread Engine 1.6.0   pooled  3053.0  new anchor
+  largest difference 0.80 over 9 anchors
+
+S375-CERTAIN-AT 30+0.6: yes  R 3044.32 - h 14.41 = 3029.91 against 3000, n 16
+S375-VERDICT: certain (R - h >= 3000 at 10+0.2 and at 30+0.6)
+rc=0

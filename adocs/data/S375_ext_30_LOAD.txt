@@ -1,0 +1,5 @@
+S152 load census: .tuning/s375_ext_30.census, 690 blocks over 41398 s
+  largest foreign accrual over the census: btop[3675437] 427.8 CPU-s (limit 2760, 240 an hour)
+  largest foreign accrual in ten minutes:  ghostty[2835] 8.1 CPU-s (limit 120)
+  covers the run: first block 13 s before its first game, last block 32 s before its end, every block logged against process 25494
+S152-LOAD: STANDS

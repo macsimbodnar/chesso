@@ -18944,3 +18944,47 @@ Decision:     By the coordinator, shown to the owner. DEC-387 stands in every ru
 Why:          A decision that misstates what was measured is read later as the measurement.
 Rejected:     Editing DEC-387 in place (the file is append-only).
 Consequences: None for the order of work.
+
+## DEC-389  2026-12-04  S375 reads certain under DEC-385: the anchor mean's interval is at or above 3000 at both controls over sixteen anchors
+Tags:         rating, certainty, claim, anchors, interval, extension, pooled, s375, s152, s371, dec-385, dec-384,
+              dec-258, dec-369, dec-382, dec-383
+Context:      DEC-385 set the owner's bar for a certain rating after S152's claim had been read: R - h at or above
+              3000 at 10+0.2 and at 30+0.6, h as DEC-369 (1), over the claim's nine anchors and the new ones
+              admitted, read once. S375 chose twelve candidates by a rule fixed before any was ranked; ten
+              installed and seven were admitted by S152's probe unchanged (Inanis 1.5.0, Drofa 3.1.0, Marvin
+              3.5.0, Altair 3.0.0, Counter 3.7, Topple 0.7.5, Bread 1.6.0); Pingu 4.0.0 and Amoeba 3.1 were
+              rejected under A1 on voids of their own, Monolith 2 under A2, and Halogen 8.1 and Mr Bob 1.0.0 did
+              not build. The claim's engine, rebuilt at 955e1a3 and at 43bf0c5 and shown each time to be
+              0178dd8's by four gates (27 bytes differ, all inside the stamp and the build id), played the seven
+              4676 games at each control; the games were read in one sweep with the claim's own games at that
+              control, on the list page computed 2026-11-28. Every census stood.
+Decision:     By the coordinator, recording the pre-registered reading as it came out; nothing in it was chosen
+              after a figure had been seen.
+              (1) **Certain.** At 10+0.2: R 3045.69, h 22.52, R - h 3023.17, n 16. At 30+0.6: R 3044.32, h
+              14.41, R - h 3029.91, n 16. The reader's lines: `S375-CERTAIN-AT 10+0.2: yes`, `S375-CERTAIN-AT
+              30+0.6: yes`, `S375-VERDICT: certain (R - h >= 3000 at 10+0.2 and at 30+0.6)`
+              (`adocs/data/S375_ext_10_reading.txt`, `adocs/data/S375_ext_30_reading.txt`).
+              (2) **Its coverage, in the reading's words:** "the anchors were extended because the first
+              interval missed 3000, so this interval covers less than its nominal 95 %; no correction is
+              applied (DEC-385 (2))".
+              (3) **What it lifts:** the first of DEC-384 (1)'s three conditions for the end of phase one, the
+              Elo certain.
+              (4) **What it does not lift:** it does not start phase two. Phase one still needs its open points
+              closed or moved to phase three by name, the code cleaned up, and the engine versioned (DEC-384
+              (1)); nothing of a network starts before that (DEC-384 (2), DEC-378 as it replaced it). It does
+              not rewrite S152's claim, which stays DEC-258 (1)'s point estimate at 10+0.2, met, nor DEC-385
+              (2)'s statement that the bar was set after the claim had been read.
+              (5) **Taken once** (DEC-385 (3)): no anchor is added after it and neither reading is played again;
+              a later reading needs an engine that differs by a change landed on an H1 (DEC-382 (7)), and the
+              release gets its own gauntlet at both controls on the sixteen-anchor manifest (DEC-385,
+              Consequences).
+Why:          The reading pre-registered in S375's step file and DEC-385, read as written: R - h at or above 3000
+              at both controls.
+Rejected:     A correction for the extension applied after the fact (DEC-385 (2) fixed before the games that
+              none is applied, and that the reading says so). A further anchor or a third control to firm
+              the figure (DEC-385 (3): taken once). Reading it as the start of phase two (DEC-384).
+Consequences: `specs.md`'s measured strength states the rating as certain with both figures and the coverage
+              sentence. S375 closes with its archive. S371 lands after S380's games, which its method plays
+              on the claim's harness, and then takes its 1000-game A/A (DEC-385 (6) held the harness until
+              S375's last game). A rated run over the sixteen anchors now costs about 7.3 to 8.7 hours at 10+0.2 and 23
+              to 26 hours at 30+0.6 (1231 to 1470 and 406.4 to 461.7 games an hour measured).

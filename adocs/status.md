@@ -5,7 +5,24 @@ state. The filesystem beats this file: on disagreement, `plan_current/` wins.
 Nothing generates it since moltke v1 (DEC-109), so a stale line here is a
 missed edit and not a tool's opinion.
 
-Updated: 2026-12-03, by hand.
+Updated: 2026-12-04, by hand.
+
+## 2026-12-04 08:20: S375 reads certain at both controls, and is closed
+
+- **S375's extension at 30+0.6**, 2026-12-03 20:40 to 2026-12-04 08:11 at `43bf0c5`: `S375-CERTAIN-AT 30+0.6:
+  yes`, **R 3044.32, h 14.41, R - h 3029.91 against 3000, n 16**; 4676 games in 11 h 30 m, one time forfeit
+  (Altair 3.0.0 lost to chesso, overrun 453 ms, 0.15 % of its games), the census stands (the largest foreign
+  accrual 8.1 CPU-s in ten minutes), no process left. **The verdict: certain** -- R - h 3023.17 at 10+0.2 and
+  3029.91 at 30+0.6 (DEC-389). The interval covers less than its nominal 95 %, the set having been extended after
+  the first interval missed (DEC-385 (2)). Records: `adocs/data/S375_ext_30_*`.
+- **What it does not do:** phase two does not start. Phase one still needs its open points closed or moved to
+  phase three by name, the code cleaned up, and the engine versioned (DEC-384).
+- **S375 is closed**, its archive `chesso_S375_extension_2026-12-04.tar.xz` (66884100 bytes, sha256
+  `778c2a52992d0a754853c34c2b71a77d098df4df574e8e3d7e4abde265ea4f05`) in the owner's folder.
+- **On the machine:** S379's frame A oracle stages since 08:13 (Stockfish at fixed nodes, about 4.7 hours a frame,
+  node-limited so a gate may run beside them). **Next:** S368 is rebased and lands, then S126's selection and
+  guard; S380's method and scripts are committed and its timed stages (about 9.8 hours) take the night; S371 with
+  its 1000-game A/A lands after S380's games, S377 with it.
 
 ## 2026-12-03 16:48: the extension at 10+0.2 reads yes (R - h 3023.17 over sixteen anchors); S379 is started
 
