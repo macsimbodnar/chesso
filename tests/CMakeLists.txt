@@ -527,7 +527,10 @@ set_tests_properties(test_rating_script PROPERTIES LABELS "fast" TIMEOUT 60)
 # the stubs record every call and can each be turned red, so the test fails on
 # a gate that stops running the suite (2026-12-01_tools_methods-F03), and the
 # cases cover what the gate reads of the two caches (F10), a file that enters
-# by rename (F07) and every number of DEC-220's block (F08).
+# by rename (F07) and every number of DEC-220's block (F08). Since S350 a binary
+# that benches what the checkout holds covers the tree a ref is judged on, a
+# cached --build-parent binary and a block's log by ref
+# (2026-12-01_adversarial-F04).
 add_test(NAME test_gate_script
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh)

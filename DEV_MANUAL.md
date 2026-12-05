@@ -964,7 +964,7 @@ again on the commit once it exists:
 export CLANG_FORMAT_MAJOR=22          # this machine only, DEC-146
 tools/gate.sh --message .git/COMMIT_MSG   # the staged tree, message not yet committed
 tools/gate.sh                             # HEAD
-tools/gate.sh <ref>                       # any other commit
+tools/gate.sh <ref>                       # any other commit, from a checkout of it
 tools/gate.sh --build-parent              # for 'No functional change' over an
                                           # ancestry that predates the rule
 ```
@@ -972,7 +972,8 @@ tools/gate.sh --build-parent              # for 'No functional change' over an
 It prints `GATE-DONE <total>` or `GATE-FAILED: <reason>` as its last line,
 success and failure both, so a detached run can be watched (WATCHERS rule).
 What it does, in order: refuses a file over 20 MB that the commit adds
-(DEC-235); reads the two caches; `cmake --build build` and the `fast` suite,
+(DEC-235); reads the two caches; by ref, refuses a checkout that is not the
+ref's tree (S350, below); `cmake --build build` and the `fast` suite,
 the same two for `build-tune`, `./clang-format.sh --check`; then the bench, the
 result block if there is one, and the signature. Any red in the chain is
 `GATE-FAILED: TESTS rule command failed`, and the chain stops there: no bench is
@@ -1006,6 +1007,52 @@ nothing, so they come first:
   checkout's sources. Reconfigure the directory as the Build section above
   gives.
 
+**By ref it judges a commit only on a checkout of that commit, since S350**
+(2026-12-01_adversarial-F04). The suite builds this checkout and the signature
+is read off what it built, so `tools/gate.sh <ref>`, and `tools/gate.sh` for
+HEAD, refuse before anything is built when the checkout is not `<ref>`'s tree:
+a tracked file that differs from `<ref>`'s, staged or not, as `git diff <ref>`
+reads it, or an untracked file under `src/`, which `src/CMakeLists.txt`'s glob
+compiles into the binary. An untracked file anywhere else is not asked about,
+as `--message` does not ask. Until S350 neither was compared: `tools/gate.sh
+<ref>` benched the working tree against `<ref>`'s `Bench:` line, so a commit
+whose own tree benched otherwise passed when the working tree agreed with its
+message, and HEAD with an uncommitted edit under `src/` was benched as HEAD.
+To check an older commit, check it out where both directories can be
+configured, for instance:
+
+```bash
+git worktree add --detach /tmp/chesso-<sha> <sha>
+cd /tmp/chesso-<sha>        # tests/doctest first, as in any fresh worktree
+cmake -S . -B build      -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+cmake -S . -B build-tune -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCHESSO_TUNE=ON
+tools/gate.sh <sha>
+```
+
+The gate that runs is that commit's own `tools/gate.sh`, with the rules of its
+day: a commit from before S350 is judged by a gate that does not ask what tree
+it is on, so the checkout is what makes its answer that commit's. By ref the
+result block's log, below, is read out of `<ref>`'s tree, never the
+checkout's: the refusal makes the two one file except where git's index flags
+hide a difference -- a log marked skip-worktree and missing from a sparse
+checkout, or assume-unchanged and edited -- and the log is evidence the commit
+carries. `--message` reads the working tree's file as before; the unstaged
+refusal makes it the staged one.
+
+**`--build-parent` identifies a cached parent before it benches it**, since
+S350. `.ref-builds/<sha>` is `fastchess.sh`'s cache too, and the binary there
+can be a build of another commit, of a dirty worktree, or the tune build, which
+`fastchess.sh` makes of a reference when its candidate is one. The gate asks it
+`uci` and reuses it only when it answers `id name Chesso <sha> <arch>` with
+`<sha>` the parent's commit (any abbreviation of it), no `-dirty` and no
+` tune`. Anything else, the bare `Chesso` of a build from before S212 among it,
+is refused naming the answer, with the command that clears the cache:
+`git worktree remove --force .ref-builds/<sha>`, after which the gate builds
+the parent from a fresh detached worktree itself. Refused rather than rebuilt,
+because rebuilding removes a worktree `fastchess.sh` may be playing from.
+Until S350 any executable there was benched as the parent; `fastchess.sh` had
+closed the same reuse for its own references (2026-09-10_adversarial-F06).
+
 Both `ctest` calls in the gate carry `--no-tests=error`, so a `fast` label that
 selects nothing in either directory is red; without it ctest prints `No tests
 were found!!!` and exits 0 (F10). The TESTS rule's copy of the command in
@@ -1016,7 +1063,8 @@ What it enforces is DEC-140. A commit touching `src/` carries exactly one of
 `Bench: <n>` or `No functional change`, and the gate refuses a message that
 carries neither, both, a wrong `<n>`, or an unsupportable `No functional
 change` — for which it reads the parent's total off the nearest ancestor
-`Bench:` line, or builds the parent with `--build-parent`. A commit touching
+`Bench:` line, or builds the parent with `--build-parent`, a cached build of
+it played only once its `id name` names it (above). A commit touching
 nothing under `src/` owes neither line. In `--message` mode the tree under test
 is the staged one, so the run is refused outright when the working tree has
 unstaged edits: a signature taken from a tree the commit will not contain is
@@ -1096,7 +1144,9 @@ space becomes visible.
 An `SPRT |` line is the trigger. With one in the message the gate requires all
 six lines, one of each, each matching a tight pattern -- the six in `BLOCK_RE`
 in `tools/ledger.py` are the same patterns -- and it then reads the `Log |`
-path, which must exist and must be tracked. What the block is held to is the
+path, which must exist and must be tracked: a tracked file of the working tree
+with `--message`, a blob of `<ref>`'s tree by ref, read from there since S350
+(above). What the block is held to is the
 log's **last result**: from its last `Results of` line to its end, the block
 fastchess prints when the run ends, every earlier one being progress. Its
 `Results of cand-<sha> vs ref-<sha>` line must carry the `SPRT |` line's two
@@ -1132,8 +1182,8 @@ the build finishes, not before it starts.
 
 Why the commit and not only the step file: `git log` becomes the measurement
 ledger, and `tools/ledger.py` regenerates `plan.md`'s ledger table from it
-(see "What a verdict costs, measured"). Cases 11 to 17, 21 to 24 and 30 to 35
-of `tests/test_gate_script.sh`, and cases 3 and 4 of
+(see "What a verdict costs, measured"). Cases 11 to 17, 21 to 24, 30 to 35,
+41 and 42 of `tests/test_gate_script.sh`, and cases 3 and 4 of
 `tests/test_audit_gate_script.sh`, are the gate half of that.
 
 **The gate's own tests fail when the gate stops running the suite** (S362,
@@ -1157,11 +1207,34 @@ they were observed red under are `adocs/data/S362_script_mutants.py`, 35 of
 them, all killed
 (`adocs/data/S362_script_mutants.txt`): a shell-script mutant is outside
 `tools/mutation_check.py`'s registry, which refuses a file outside `src/`, so
-they live beside S197's and S298's for `gate_extra.sh`. Run them after any
-edit to `gate.sh`:
+they live beside S197's and S298's for `gate_extra.sh`.
+
+**Since S350 the set is `adocs/data/S350_script_mutants.py`.** Cases 38 to 43
+are S350's, over a binary that benches what the checkout holds: 38 and 39 the
+tree a ref is judged on, 40 and 43 a cached `--build-parent` binary, 41 and 42
+a block's log by ref. The gate before S350 reads 27 failures in them, every
+case red but for two rows of 42 -- an edit staged and a conflicted cherry-pick,
+the working tree put back to the ref's -- which that gate passes by reading the
+working tree; they are there for the index, which S350's fast check found no
+case told from the ref. Case 43 plants two commits whose shas share seven hex
+digits, deterministic by fixed trees, identities and dates, their message
+nonces goldens of `adocs/data/S350_prefix_pair.py` (below). By hand on
+2026-12-05 at load 2.4, three interleaved readings each, `test_gate_script`
+read 11.3 to 15.6 s with cases 38 to 41 and 10.8 to 13.2 s without: their cost
+is inside the spread. `test_audit_gate_script` read 1.8 and 2.2 s. Inside
+S350's two-build gate run the two read 10.3 and 2.0 s in `build`, 27.9 and
+2.6 s in `build-tune`, single readings, against the 60 s limit. Under `ctest`
+the same evening at load 2 to 4, three interleaved readings each,
+`test_gate_script` read 13.2 to 15.0 s with cases 42 and 43 and 10.3 to 14.3 s
+without, 2.5 s apart on the means. The set is
+S362's 35, read from its file, with G13 at the line S350 moved it to -- S362's
+script alone now stops there, its anchor gone -- and S350's G36 to G57 over
+what S350 added, G52 to G57 the fast check's; 57 of 57 killed
+(`adocs/data/S350_script_mutants.txt`). Run
+them after any edit to `gate.sh`:
 
 ```bash
-python3 adocs/data/S362_script_mutants.py .tuning/gate_mutants
+python3 adocs/data/S350_script_mutants.py .tuning/gate_mutants
 for m in .tuning/gate_mutants/*.sh; do
     bash tests/test_gate_script.sh "$m" > /dev/null 2>&1 \
         && bash tests/test_audit_gate_script.sh "$m" > /dev/null 2>&1 \
@@ -2670,6 +2743,7 @@ grep -rn 'GOLDEN (DEC-142)' tests/
 | `test_tuner_gradient.cpp` "the fit holds every gauge still and no score sees the hold", `ADAGRAD_HOLD_STEP` | **1 since S369**: mop-up at P1's weights with S124's re-picked corner pair keeps the onset at 5 and the rule answers 1; at 1 `apart` 6.25e-13 at epoch 300 and at most 2.27e-12 through 1200, every read of the 98 starts at most 1.85e-10, the smallest plain walk 0.4626 (`adocs/data/S369_goldens.txt`); **2, re-run at S102's landing on S341's tree (2026-11-13), line for line the same** (`adocs/data/S102_rebase_goldens.txt`); **2 since S102's coverage rows** (2026-11-11): the onset 6 -> 5, at 2 `apart` 9.09e-13 at epoch 300, every read of the 98 starts at most 1.09e-11, the smallest plain walk 0.1133 (`adocs/data/S102_preconditions.txt`); **3 since S124's rebase onto S122**: its coverage rows move the onset 5 -> 6, the script's second member found by identity since S124, the fixture less DEC-316's pair; at 3 `apart` 5.68e-13 at epoch 300 (`adocs/data/S124_rebase_goldens.txt`); **2, unmoved at S122**: on the re-derived fixture (DEC-354) the onset is 5 and the rule answers 2; on S101's pair the candidate had moved the onset 5 -> 7 and the rule to 3, carried until the re-pick (`adocs/data/S122_goldens.txt`); 2 since S310, over an onset of 5: the largest step on the ladder at most half the smallest at which any of 98 starts passes 1e-9 (`adocs/data/S310_adagrad_step.txt`) | `build/S310_adagrad_step SCRATCH_DIR` from the repository root, built by `adocs/data/S310_adagrad_step.cpp`'s header; exits 2 until the case carries what its rule picks |
 | `test_endgame_positions.hpp` `factor_gradient_rows`, `test_tuner_gradient.cpp` "the endgame factor's gradient is the derivative, chain rule in" | **The same two pairs at S369**, `reproduces the landed pair: yes` (`adocs/data/S369_goldens.txt`); **The same two pairs, re-derived at S102's landing (2026-11-13)**, at its identity, the case's loops and the script's reached set ending at `ENDGAME_SCALE_END` and both taking option B1's step (DEC-361): the script picks them after the same 303 and 4 eligible pairs, its output under clang++-22 with libc++ GCC's line for line, and the case reads **8.30801e-7 at parameter 435**, 636 next at 3.76149e-7 (`adocs/data/S102_rebase_goldens.txt`); on libstdc++'s draw with DEC-356's pair the same S102 tree had read 7.23043e-7 at 1202, `outpost_eg[3]`, with B1 and without (the S102 step file). **Two pairs since S341 (2026-11-13, DEC-359)**: `placements()` draws with the tree's own `shuffle_squares()`, one population under libstdc++ and libc++ (5719 rows at 40, 11436 at 80), where `std::shuffle` had drawn libstdc++ 5719 and libc++ 5696, at 40; on it DEC-356's pair read 8.99624e-6 at 646, `psqt_eg[queen][b8]`, red under both compilers, and the same rule, unchanged, picks `1Q6/7k/7b/8/8/8/K7/8 w` and its mirror for 646 (candidate 452 of 11436), then `8/6k1/8/1b3K2/2Q5/8/8/8 w` and its mirror for 679, where the case stood at 1.3848e-6 (candidate 464); the case reads **8.30801e-7 at parameter 435**, `psqt_eg[pawn][g3]`, over 5721 rows, a factor of 1.20, the script's output the same line for line under g++ 13.3 and clang++-22 with libc++ (S341's step file). Before it, **one pair since DEC-356 (2026-11-06)**, DEC-316's answer, appended to `population()` after the generator's rows (`placements()`): `8/8/8/3r4/8/1k6/8/K3R3 w` and its mirror, the first eligible pair of `placements(80)` putting 726's |g| at three times the base's, by the rule written before it first ran (`adocs/data/S124_factor_gradient_options.txt`, option A); it took 726's |g| x65, and the case read 6.27485e-7 at parameter 739, `psqt_eg[king][g5]`, over 5717 rows, a factor of 1.59, where at S122's constants it read 3.4757e-6 at 726, red. The walk's two S124 cases read 179059 -> 179079 assertions; the forced-cell case's worsts are unmoved (`adocs/data/S124_rebase_goldens.txt`) | `g++ -O2 -std=gnu++20 -march=native -DCHESSO_TRACE -I src -I tools -I tests -isystem tests/doctest/doctest -isystem tests/third_party/nlohmann adocs/data/S124_factor_gradient_rows.cpp build/src/libchesso_engine_trace.a -lpthread -o build/S124_factor_gradient_rows && build/S124_factor_gradient_rows`, which exits 1 unless its pick is `factor_gradient_rows`, row for row, when the weights, the generator or the case's setting move; since S341 also under clang, the same line with `clang++-22 -stdlib=libc++` and `build-clang` for `build`, whose output must be GCC's line for line |
 | `test_search.cpp` "a node that skipped moves claims no mate it did not search", `ALPHA` | **-2108, kept at S122**: inside the candidate's run -2182 to -2001, 74 below and 107 above (`adocs/data/S122_goldens.txt`); **-2108, kept at S101**: the shape holds on the candidate for every alpha from -2165 to -1935 (57 below, 173 above) and -1840 to -1802, by `adocs/data/S121_alpha_window.cpp`, the parent's band unmoved; the trace by `adocs/data/S136_trace_patch.py` meets the node at -2055, -2171 and -2350 (`adocs/data/S101_goldens.txt`). **-2108, kept at S125**: the shape holds on the candidate for every alpha from -2165 to -1935 (57 below, 173 above) and -1840 to -1802, by `adocs/data/S121_alpha_window.cpp`, which reproduces S123's band on the parent; the trace by `adocs/data/S136_trace_patch.py` meets the node at -2013, -2088, -2204 and -2383 (`adocs/data/S125_goldens.txt`). **-2108, kept at S123**: the shape holds on the candidate for every alpha from -2153 to -1923 (45 below, 185 above) and -1828 to -1790, by `adocs/data/S121_alpha_window.cpp`, which reproduces S121's band on the parent; the trace by `adocs/data/S136_trace_patch.py` meets the node at -2039, -2155 and -2334 (`adocs/data/S123_goldens.txt`). **-2108, kept at S121**: the case's shape holds on the candidate for every alpha from -2163 to -1932 (55 below, 176 above) and -1838 to -1788, by `adocs/data/S121_alpha_window.cpp`, the sweep written down (it reproduces S296's band on the parent); the trace, by `adocs/data/S136_trace_patch.py` since S295's patch no longer applies, now meets the node at -2011, -2086, -2202 and -2381 (`adocs/data/S121_goldens.txt`). **-2108 since S296**, at depth 3 and ply 5 on S295's traced node (S145 mined line 168 after `h3f2 h1g1 f2e4 d1d2 e4d2`): the window the node had in the trace. Margin 21 below and 203 above: the shipped tree, the probe's loop fields added, returns the mated best at every alpha from -2129 to -1905 (and -1804 to -1761) on a wiped table (`adocs/data/S296_forms.txt` section 6) | `adocs/data/S136_trace_patch.py` on the tree (S295's patch at S296's loop return; `adocs/data/S295_trace_patch.py` itself no longer applies since S296), `go depth 8` on line 168 as `adocs/data/S295_trace.txt` gives it, the ply-5 node on h3f2 h1g1 f2e4 d1d2 e4d2 at depth 3; the window band by `adocs/data/S121_alpha_window.cpp`, built and run as its header says (`S296_forms.txt` section 6's sweep, which had no tracked script until S121) |
+| `test_gate_script.sh` case 43, `nonce_p6` and `nonce_x7` | **36716 and 1210, picked at S350**: the message nonces that make P6, the parent, and X7, another root commit, share their first seven hex digits (`72a23fa`) over fixed trees, identities and dates; the case asserts that property itself, the two commits different, alike in seven digits and those seven ambiguous to git, so a git that writes either commit otherwise fails its precondition rather than planting a pair that does not collide | `python3 adocs/data/S350_prefix_pair.py`, a birthday search over 2^16 nonces of each, 0.14 s; re-derive whenever either commit's template in the case or the script moves |
 
 `test_engine.cpp`'s `MATE_DEPTH_SLACK` is marked **NOT A GOLDEN** at its site
 for the same reason the others are marked: it is a depth budget the mate reading

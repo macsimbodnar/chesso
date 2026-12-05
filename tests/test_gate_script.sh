@@ -126,6 +126,46 @@
 #  37. a symlink replaced by a 21 MB file, a type change, staged and then
 #      committed                                           -> GATE-FAILED each
 #
+# The tree a ref is judged on and the parent it is judged against, S350
+# (2026-12-01_adversarial-F04), over a binary that benches what the checkout
+# holds:
+#
+#  38. a ref other than HEAD, judged from a checkout of another commit
+#                                                          -> GATE-FAILED for
+#                                                             the tree, nothing
+#                                                             called; from a
+#                                                             checkout of it,
+#                                                             judged on its own
+#                                                             bench
+#  39. HEAD over an uncommitted edit of src/, unstaged and staged, and over an
+#      untracked src/*.cpp                                 -> GATE-FAILED each,
+#                                                             nothing called;
+#      an untracked file outside src/                      -> GATE-DONE
+#  40. --build-parent over a cached parent binary: one whose `id name` names
+#      the parent                                          -> asked and reused;
+#      another commit, `-dirty`, ` tune`, the bare name, no answer, another
+#      engine                                              -> GATE-FAILED naming
+#                                                             the answer, not
+#                                                             benched
+#  41. a block's log by ref: edited at a later commit or unstaged
+#                                                          -> GATE-FAILED for
+#                                                             the tree; hidden
+#                                                             from git by
+#                                                             skip-worktree or
+#                                                             assume-unchanged
+#                                                          -> GATE-DONE on the
+#                                                             ref's own log
+#  42. a block's log by ref where the index is not the ref's and the working
+#      tree is: an edit staged, a conflicted cherry-pick   -> GATE-DONE on the
+#                                                             ref's own log;
+#      a block naming a tracked directory                  -> GATE-FAILED, not
+#                                                             a log the ref holds
+#  43. --build-parent over a cached binary naming another commit that shares
+#      the parent's first seven hex digits, or the seven digits both share
+#                                                          -> GATE-FAILED naming
+#                                                             the answer, not
+#                                                             benched
+#
 # Usage: test_gate_script.sh <gate.sh>
 
 set -uo pipefail
@@ -1193,6 +1233,381 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
   fail "37: a link turned into a 21 MB file passed by ref, exit $status"; show
 fi
 rm -rf "$tmp/repo4"
+
+# --- The tree a ref is judged on, and the parent it is judged against, cases
+# 38 to 41 (S350, 2026-12-01_adversarial-F04) -------------------------------
+#
+# A scratch repository of its own, whose binary benches the number held in the
+# tracked file src/total: a build of the working tree benches what the working
+# tree holds, and each commit's own tree benches what that commit holds -- the
+# distinction the canned binary of every case above cannot make. P claims
+# `Bench: 12345` and holds 11111; Q, at HEAD, claims and holds 12345.
+mkdir -p "$tmp/repo5/tools" "$tmp/repo5/src" "$tmp/repo5/build/src" \
+         "$tmp/repo5/adocs/data" "$tmp/repo5/docs"
+cp "$gate_script" "$tmp/repo5/tools/gate.sh"
+chmod +x "$tmp/repo5/tools/gate.sh"
+cp "$tmp/repo/clang-format.sh" "$tmp/repo5/clang-format.sh"
+printf '#!/bin/sh\ncat > /dev/null\necho "chesso bench" >> "%s"\necho "bestmove e2e4"\necho "$(cat "%s/src/total") nodes 999 nps"\n' \
+  "$calls" "$tmp/repo5" > "$tmp/repo5/build/src/chesso"
+chmod +x "$tmp/repo5/build/src/chesso"
+set_cache "$tmp/repo5" build Release OFF
+set_cache "$tmp/repo5" build-tune Release ON
+r5()
+{
+  git -C "$tmp/repo5" "$@"
+}
+r5 init -q
+r5 config user.email smoke@example.invalid
+r5 config user.name smoke
+echo 11111 > "$tmp/repo5/src/total"
+echo a > "$tmp/repo5/src/a.cpp"
+r5 add src
+r5 commit -q -m "root
+
+Bench: 11111"
+echo b > "$tmp/repo5/src/b.cpp"
+r5 add src
+r5 commit -q -m "P, a src change whose message claims a bench its own tree does not give
+
+Bench: 12345"
+p5="$(r5 rev-parse --short HEAD)"
+echo 12345 > "$tmp/repo5/src/total"
+r5 add src
+r5 commit -q -m "Q, the change that benches 12345
+
+Bench: 12345"
+q5="$(r5 rev-parse --short HEAD)"
+q5_full="$(r5 rev-parse HEAD)"
+branch5="$(r5 symbolic-ref --short HEAD)"
+
+# 38. A ref other than HEAD. The precondition: HEAD, and Q by its own sha, over
+#     a clean checkout of Q go green through the whole chain. P judged with the
+#     checkout at Q benched Q's tree against P's message and passed until S350;
+#     it is refused naming P, with nothing called. Judged from a checkout of P
+#     it is red for P's own reason, its tree benching 11111.
+for ref5 in HEAD "$q5"; do
+  status="$(run_gate_in "$tmp/repo5" "$ref5")"
+  if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]] || ! grep -q 'GATE-DONE 12345$' "$tmp/out.txt"; then
+    fail "38: a clean checkout of Q judged as $ref5 did not go green through the whole chain, exit $status: [$(called)]"; show
+  fi
+done
+status="$(run_gate_in "$tmp/repo5" "$p5")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q "^GATE-FAILED: this checkout is not $p5's tree" "$tmp/out.txt"; then
+  fail "38: P judged from a checkout of Q was not refused for the tree, exit $status"; show
+fi
+if [[ -n "$(called)" ]]; then
+  fail "38: the gate called [$(called)] before refusing a checkout that is not P's"
+fi
+r5 checkout -q --detach "$p5"
+status="$(run_gate_in "$tmp/repo5" "$p5")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q 'message says Bench: 12345, the binary benches 11111' "$tmp/out.txt"; then
+  fail "38: P judged from its own checkout was not red for its own bench, exit $status"; show
+fi
+
+# 39. HEAD with something uncommitted. HEAD is P, which claims 12345 and holds
+#     11111: src/total edited to 12345 and not committed passed until S350, the
+#     edited tree benched against HEAD's message. Unstaged, then staged: each
+#     refused for the tree, nothing called. Back at Q, an untracked
+#     src/extra.cpp, which src/CMakeLists.txt's glob compiles into the binary,
+#     is refused by name, nothing called; an untracked file outside src/ is not
+#     asked about, as message mode does not ask -- the precondition that the
+#     refusal is the glob's and not any untracked file's.
+echo 12345 > "$tmp/repo5/src/total"
+for how in unstaged staged; do
+  if [[ "$how" == "staged" ]]; then
+    r5 add src/total
+  fi
+  status="$(run_gate_in "$tmp/repo5")"
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+     || ! grep -q "^GATE-FAILED: this checkout is not HEAD's tree" "$tmp/out.txt" || [[ -n "$(called)" ]]; then
+    fail "39/$how: HEAD over an uncommitted edit of src/ was not refused for the tree before the suite, exit $status: [$(called)]"; show
+  fi
+done
+r5 reset -q --hard
+r5 checkout -q "$branch5"
+echo x > "$tmp/repo5/src/extra.cpp"
+status="$(run_gate_in "$tmp/repo5")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -q '^GATE-FAILED: untracked under src/.*\[src/extra.cpp\]' "$tmp/out.txt" || [[ -n "$(called)" ]]; then
+  fail "39/untracked: an untracked src/extra.cpp was not refused by name before the suite, exit $status: [$(called)]"; show
+fi
+rm -f "$tmp/repo5/src/extra.cpp"
+echo x > "$tmp/repo5/docs/scratch.md"
+status="$(run_gate_in "$tmp/repo5")"
+if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+  fail "39/elsewhere: an untracked file outside src/ was refused, exit $status: [$(called)]"; show
+fi
+rm -f "$tmp/repo5/docs/scratch.md"
+
+# 40. --build-parent over a cached .ref-builds/<parent>. S moves src/total to
+#     13579 and claims `No functional change`, and its parent Q benches 12345,
+#     so the claim is false. The planted binary answers `uci` with a row's
+#     `id name` (`-`: no such line at all) and benches the row's total. Until
+#     S350 it was played whatever it was, and a cache benching 13579 passed S's
+#     claim. The first two rows are the precondition: a cache that names Q, by
+#     the short sha or by a longer abbreviation of it, is asked, reused --
+#     benched, nothing built -- and its 12345 refuses the claim, naming both
+#     numbers. Each other row is refused naming its answer, before its bench:
+#     another real commit, a dirty build, the tune build, the bare name of a
+#     build from before S212, no answer, and another engine claiming Q's sha.
+echo 13579 > "$tmp/repo5/src/total"
+r5 add src
+r5 commit -q -m "S, changes the bench and claims it does not
+
+No functional change"
+cache5="$tmp/repo5/.ref-builds/$q5/build/src"
+mkdir -p "$cache5"
+for row in "Chesso $q5 native|12345|reused" \
+           "Chesso ${q5_full:0:10} native|12345|reused" \
+           "Chesso $p5 native|13579|refused" \
+           "Chesso $q5-dirty native|13579|refused" \
+           "Chesso $q5 native tune|13579|refused" \
+           "Chesso|13579|refused" \
+           "-|13579|refused" \
+           "Stockfish $q5 native|13579|refused"; do
+  IFS='|' read -r id total expected <<< "$row"
+  answer="echo 'id name $id'"
+  [[ "$id" == "-" ]] && answer=":"
+  cat > "$cache5/chesso" << STUB
+#!/bin/sh
+input="\$(cat)"
+case "\$input" in *uci*) echo "parent uci" >> "$calls"; $answer ;; esac
+case "\$input" in *bench*) echo "parent bench" >> "$calls"; echo "bestmove e2e4"; echo "$total nodes 999 nps" ;; esac
+STUB
+  chmod +x "$cache5/chesso"
+  status="$(run_gate_in "$tmp/repo5" --build-parent)"
+  if [[ "$expected" == "reused" ]]; then
+    if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+       || ! grep -q "the binary benches 13579 against the parent's 12345" "$tmp/out.txt"; then
+      fail "40/$id: a cache naming the parent did not refuse S's claim on its own bench, exit $status"; show
+    fi
+    if [[ "$(called)" != "$whole_chain [parent uci] [parent bench]" ]] || grep -q 'Building parent' "$tmp/out.txt"; then
+      fail "40/$id: a cache naming the parent was not asked and reused as it is: [$(called)]"; show
+    fi
+    continue
+  fi
+  [[ "$id" == "-" ]] && id=""
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+     || ! grep -qF "GATE-FAILED: the cached parent binary [$cache5/chesso] answers 'id name $id'," "$tmp/out.txt"; then
+    fail "40/${id:--}: a cache answering [$id] was not refused naming the answer, exit $status"; show
+  fi
+  if [[ "$(called)" != "$whole_chain [parent uci]" ]]; then
+    fail "40/${id:--}: a cache answering [$id] was benched or rebuilt before the refusal: [$(called)]"; show
+  fi
+done
+rm -rf "$tmp/repo5/.ref-builds"
+r5 reset -q --hard "$q5"
+
+# 41. The DEC-220 block's log, by ref, read from the ref's tree. V records a
+#     verdict over S999's log; the precondition is V at HEAD, clean, passing.
+#     Until S350 ref mode read the log from the working tree and the index: V
+#     judged with the checkout at a later W that edited the log was red on the
+#     edited number, and V at HEAD with the log edited and not committed was red
+#     on the edit -- both are now refused for the tree, nothing called. Where the
+#     checkout is V's to git but the file is not V's blob -- the log
+#     skip-worktree and absent, as a sparse checkout leaves it, then
+#     assume-unchanged and edited -- `git diff` reads clean (the precondition,
+#     each time), and V's own log is the one the block is held to: GATE-DONE.
+write_log "$tmp/repo5/adocs/data/S999_sprt.log" 1a2b3c4
+r5 add adocs/data/S999_sprt.log
+r5 commit -q -m "the run log a block points at"
+echo v > "$tmp/repo5/docs/notes.md"
+r5 add docs/notes.md
+r5 commit -q -m "$(block)"
+v5="$(r5 rev-parse --short HEAD)"
+status="$(run_gate_in "$tmp/repo5")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -q 'SPRT block checked: cand 1a2b3c4 vs ref 5d6e7f8 against adocs/data/S999_sprt.log' "$tmp/out.txt"; then
+  fail "41: V at HEAD over its own log did not pass, exit $status"; show
+fi
+edit_log5()
+{
+  sed -i.bak 's/^Elo: 5.75 /Elo: 5.76 /' "$tmp/repo5/adocs/data/S999_sprt.log"
+  rm -f "$tmp/repo5/adocs/data/S999_sprt.log.bak"
+}
+edit_log5
+r5 add adocs/data/S999_sprt.log
+r5 commit -q -m "W, the log edited after its verdict"
+for how in later unstaged; do
+  if [[ "$how" == "later" ]]; then
+    status="$(run_gate_in "$tmp/repo5" "$v5")"
+    tree="$v5"
+  else
+    r5 reset -q --hard "$v5"
+    edit_log5
+    status="$(run_gate_in "$tmp/repo5")"
+    tree="HEAD"
+  fi
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+     || ! grep -q "^GATE-FAILED: this checkout is not $tree's tree" "$tmp/out.txt" || [[ -n "$(called)" ]]; then
+    fail "41/$how: V over a log that is not its own was not refused for the tree before the suite, exit $status: [$(called)]"; show
+  fi
+done
+r5 checkout -q -- adocs/data/S999_sprt.log
+for flag in skip-worktree assume-unchanged; do
+  r5 update-index "--$flag" adocs/data/S999_sprt.log
+  if [[ "$flag" == "skip-worktree" ]]; then
+    rm -f "$tmp/repo5/adocs/data/S999_sprt.log"
+  else
+    edit_log5
+  fi
+  if ! r5 diff --quiet HEAD --; then
+    fail "41/$flag precondition: git diff does not read the checkout as V's"
+  fi
+  status="$(run_gate_in "$tmp/repo5")"
+  if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+     || ! grep -q 'SPRT block checked: cand 1a2b3c4 vs ref 5d6e7f8 against adocs/data/S999_sprt.log' "$tmp/out.txt"; then
+    fail "41/$flag: V's block was not held to V's own log, exit $status"; show
+  fi
+  r5 update-index "--no-$flag" adocs/data/S999_sprt.log
+  r5 checkout -q -- adocs/data/S999_sprt.log
+done
+
+# 42. The block's log, by ref, where the index and the ref disagree and the
+#     working tree is the ref's: the states the refusal before the suite lets
+#     through, `git diff <ref>` comparing the ref with the working tree (S350's
+#     fast check, whose reviewer planted the log read from the index and its
+#     presence asked of the index, and neither was killed). Staged: an edit of
+#     V's log added to the index, the file put back to V's blob. Conflicted: a
+#     cherry-pick that conflicts on the log, which leaves it unmerged -- no
+#     stage 0 -- with the file put back to V's blob. Each time `git diff` reads
+#     the checkout as V's and the index holds no V's log at stage 0 (the
+#     precondition), and V's block is held to V's own log: GATE-DONE. Directory:
+#     a block naming a tracked directory under adocs/data/, which a pathspec
+#     matches in the index (the precondition), is refused by ref as a log the
+#     ref's tree does not hold as a file.
+log5="adocs/data/S999_sprt.log"
+for how in staged conflicted; do
+  if [[ "$how" == "staged" ]]; then
+    edit_log5
+    r5 add "$log5"
+  else
+    r5 checkout -q -b side5 "$v5^"
+    edit_log5
+    r5 commit -q -am "X, the log's Elo moved on a side branch"
+    sed -i.bak 's/^Elo: 5.76 /Elo: 5.77 /' "$tmp/repo5/$log5"
+    rm -f "$tmp/repo5/$log5.bak"
+    r5 commit -q -am "X2, and moved again"
+    x5="$(r5 rev-parse HEAD)"
+    r5 checkout -q "$branch5"
+    if r5 cherry-pick "$x5" > /dev/null 2>&1 || [[ -z "$(r5 ls-files -u -- "$log5")" ]]; then
+      fail "42/conflicted precondition: the cherry-pick did not leave the log unmerged"
+    fi
+  fi
+  r5 show "$v5:$log5" > "$tmp/repo5/$log5"
+  if ! r5 diff --quiet HEAD -- \
+     || [[ "$(r5 rev-parse -q --verify ":$log5" 2> /dev/null || true)" == "$(r5 rev-parse "$v5:$log5")" ]]; then
+    fail "42/$how precondition: the working tree is not V's to git diff, or the index holds V's log"
+  fi
+  status="$(run_gate_in "$tmp/repo5")"
+  if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+     || ! grep -q 'SPRT block checked: cand 1a2b3c4 vs ref 5d6e7f8 against adocs/data/S999_sprt.log' "$tmp/out.txt"; then
+    fail "42/$how: V's block was not held to V's own log with another in the index, exit $status"; show
+  fi
+  if [[ "$how" == "staged" ]]; then
+    r5 reset -q --hard
+  else
+    r5 cherry-pick --abort
+    r5 branch -q -D side5
+  fi
+done
+mkdir -p "$tmp/repo5/adocs/data/S999_runs"
+write_log "$tmp/repo5/adocs/data/S999_runs/S999_sprt.log" 1a2b3c4
+r5 add adocs/data/S999_runs
+r5 commit -q -m "a directory of run logs"
+line_Log_kept="$line_Log"
+line_Log="Log | adocs/data/S999_runs"
+echo w >> "$tmp/repo5/docs/notes.md"
+r5 add docs/notes.md
+r5 commit -q -m "$(block)"
+line_Log="$line_Log_kept"
+if ! r5 ls-files --error-unmatch adocs/data/S999_runs > /dev/null 2>&1; then
+  fail "42/directory precondition: the index does not match the directory as a pathspec"
+fi
+status="$(run_gate_in "$tmp/repo5")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+   || ! grep -qF "GATE-FAILED: the log [adocs/data/S999_runs] is not tracked in HEAD's tree" "$tmp/out.txt"; then
+  fail "42/directory: a block naming a directory was not refused as a log HEAD does not hold, exit $status"; show
+fi
+r5 reset -q --hard "$v5"
+
+# 43. --build-parent where the cached binary names another commit sharing the
+#     parent's first seven hex digits (S350's fast check, whose reviewer
+#     compared the shas on four and on seven digits, and neither was killed).
+#     Two commits made deterministic -- fixed trees, identities and dates,
+#     `git commit-tree` -- so their shas are known ahead: P6, the parent, and
+#     X7, a root commit whose sha shares P6's first seven digits, each found by
+#     a nonce in its message. The nonces are golden numbers, re-derived by
+#     adocs/data/S350_prefix_pair.py whenever either commit's template moves;
+#     the precondition asserts the property itself -- P6 and X7 different,
+#     alike in seven digits, those seven ambiguous to git. S6, on P6, moves
+#     src/total to 13579 and claims `No functional change`. The first row is
+#     the precondition: a cache naming P6 in full is asked, reused, and red on
+#     its own 12345. A cache naming X7 in full -- a real commit, not the
+#     parent -- and one naming the seven digits both share are each refused
+#     naming the answer, asked `uci` and never benched.
+nonce_p6=36716 # GOLDEN (DEC-142): python3 adocs/data/S350_prefix_pair.py
+nonce_x7=1210  # GOLDEN (DEC-142): python3 adocs/data/S350_prefix_pair.py
+fixed5()
+{
+  GIT_AUTHOR_NAME=smoke GIT_AUTHOR_EMAIL=smoke@example.invalid \
+  GIT_AUTHOR_DATE='1700000000 +0000' GIT_COMMITTER_NAME=smoke \
+  GIT_COMMITTER_EMAIL=smoke@example.invalid GIT_COMMITTER_DATE='1700000000 +0000' \
+    git -C "$tmp/repo5" commit-tree --no-gpg-sign "$@"
+}
+tree5()
+{
+  # tree5 <total>: a root tree holding src/total and nothing else
+  local blob sub
+  blob="$(printf '%s\n' "$1" | r5 hash-object -w --stdin)"
+  sub="$(printf '100644 blob %s\ttotal\n' "$blob" | r5 mktree)"
+  printf '040000 tree %s\tsrc\n' "$sub" | r5 mktree
+}
+tree12345="$(tree5 12345)"
+p6_full="$(fixed5 "$tree12345" -m "P6, the parent, nonce $nonce_p6
+
+Bench: 12345")"
+x7_full="$(fixed5 "$tree12345" -m "X7, another commit sharing P6's first seven hex digits, nonce $nonce_x7")"
+if [[ "$p6_full" == "$x7_full" || "${p6_full:0:7}" != "${x7_full:0:7}" ]] \
+   || r5 rev-parse -q --verify "${p6_full:0:7}^{commit}" > /dev/null 2>&1; then
+  fail "43 precondition: P6 [$p6_full] and X7 [$x7_full] are not two commits alike in seven digits; re-derive the nonces with adocs/data/S350_prefix_pair.py"
+fi
+s6_full="$(fixed5 "$(tree5 13579)" -p "$p6_full" -m "S6, changes the bench and claims it does not
+
+No functional change")"
+r5 reset -q --hard "$s6_full"
+p6="$(r5 rev-parse --short "$p6_full")"
+cache6="$tmp/repo5/.ref-builds/$p6/build/src"
+mkdir -p "$cache6"
+for row in "Chesso $p6_full native|12345|reused" \
+           "Chesso $x7_full native|13579|refused" \
+           "Chesso ${p6_full:0:7} native|13579|refused"; do
+  IFS='|' read -r id total expected <<< "$row"
+  cat > "$cache6/chesso" << STUB
+#!/bin/sh
+input="\$(cat)"
+case "\$input" in *uci*) echo "parent uci" >> "$calls"; echo 'id name $id' ;; esac
+case "\$input" in *bench*) echo "parent bench" >> "$calls"; echo "bestmove e2e4"; echo "$total nodes 999 nps" ;; esac
+STUB
+  chmod +x "$cache6/chesso"
+  status="$(run_gate_in "$tmp/repo5" --build-parent)"
+  if [[ "$expected" == "reused" ]]; then
+    if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+       || ! grep -q "the binary benches 13579 against the parent's 12345" "$tmp/out.txt" \
+       || [[ "$(called)" != "$whole_chain [parent uci] [parent bench]" ]]; then
+      fail "43/$id: a cache naming P6 was not asked, reused and red on its own bench, exit $status: [$(called)]"; show
+    fi
+    continue
+  fi
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
+     || ! grep -qF "GATE-FAILED: the cached parent binary [$cache6/chesso] answers 'id name $id'," "$tmp/out.txt" \
+     || [[ "$(called)" != "$whole_chain [parent uci]" ]]; then
+    fail "43/$id: a cache naming a commit alike in seven digits was not refused before its bench, exit $status: [$(called)]"; show
+  fi
+done
+rm -rf "$tmp/repo5"
 
 # 9. Static. bash 3.2 on the MacBook has none of these (S167, S177), and the
 #    comments in the script name no such form, so the whole file is searched.

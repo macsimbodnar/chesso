@@ -1,0 +1,91 @@
+# S350, 2026-12-05: adocs/data/S350_script_mutants.py's 57 cuts to tools/gate.sh
+# -- S362's 35 with G13 at its new anchor, S350's G36 to G51, and G52 to G57
+# after S350's fast check -- each run against tests/test_gate_script.sh and
+# tests/test_audit_gate_script.sh at the tree that completed S350. A mutant is
+# killed when either test prints a FAIL line; the columns are the case numbers
+# that did. Produced by
+#
+#   python3 adocs/data/S350_script_mutants.py <outdir>
+#   for m in <outdir>/*.sh; do
+#     bash tests/test_gate_script.sh "$m"          # FAIL: <case>...
+#     bash tests/test_audit_gate_script.sh "$m"    # FAIL: case <n>...
+#   done
+#
+# G36 to G51 are S350's: (1) the checkout not compared with the ref (G36),
+# compared with the index instead (G37), untracked sources not asked about
+# (G38) or every untracked file refused (G39); (iii) the ref's log asked of and
+# read from the checkout, whole (G40, G41) and one read at a time (G42, G43);
+# (2) a cached parent benched unidentified (G44), and each part of what
+# identifies it relaxed in turn (G45 to G51). G52 to G57 are the fast check's
+# survivors of cases 38 to 41, each observed surviving them first: the ref's log
+# read from the index (G52), its presence asked of the index's stage 0 (G53) or
+# as a pathspec (G54), killed by case 42; the commit an `id name` names compared
+# with the parent on four digits (G55), and its sha taken for the parent's on
+# seven (G56) or four (G57) digits, killed by case 43. Each S350 cut was checked
+# to fail its own row (the FAIL lines name it); G39 fails thirty-two cases
+# because every sandbox leaves gate.sh and its stubs untracked. Six mutants ran
+# at a time, nothing timed.
+#
+# Not in the set, and surviving both tests: the untracked check narrowed to
+# `-- 'src/*.cpp'`, and `--exclude-standard` dropped from it. The first differs
+# only on an untracked file under src/ that is not a .cpp, which the glob does
+# not compile; the second only on an ignored file under src/, S400's point (b).
+# What that check covers is S400's to settle, so no test pins either now.
+G01_no_suite                       killed    test_gate_script: 25 26 27 28 38 39 40 43      test_audit_gate_script: 1
+G02_suite_unchecked                killed    test_gate_script: 26 27                        test_audit_gate_script: 1
+G03_no_tune_build                  killed    test_gate_script: 25 26 28 38 39 40 43         test_audit_gate_script: -
+G04_no_tune_suite                  killed    test_gate_script: 25 26 27 28 38 39 40 43      test_audit_gate_script: 1
+G05_no_build_suite                 killed    test_gate_script: 25 26 27 28 38 39 40 43      test_audit_gate_script: -
+G06_no_format                      killed    test_gate_script: 25 26 28 38 39 40 43         test_audit_gate_script: -
+G07_build_no_tests_pass            killed    test_gate_script: 25 26 27 28 38 39 40 43      test_audit_gate_script: -
+G08_tune_no_tests_pass             killed    test_gate_script: 25 26 27 28 38 39 40 43      test_audit_gate_script: -
+G09_no_cache_check                 killed    test_gate_script: 28                           test_audit_gate_script: -
+G10_build_type_unchecked           killed    test_gate_script: 28                           test_audit_gate_script: -
+G11_tune_unchecked                 killed    test_gate_script: 28                           test_audit_gate_script: -
+G12_renames_in_message_mode        killed    test_gate_script: 29                           test_audit_gate_script: 2
+G13_first_result_block             killed    test_gate_script: 11 21 22 23 30 31 32 33 34 35 41 42 test_audit_gate_script: -
+G14_no_elo                         killed    test_gate_script: 31                           test_audit_gate_script: -
+G15_no_elo_error                   killed    test_gate_script: 31                           test_audit_gate_script: -
+G16_no_nelo                        killed    test_gate_script: 31                           test_audit_gate_script: -
+G17_no_nelo_error                  killed    test_gate_script: 31                           test_audit_gate_script: -
+G18_no_llr                         killed    test_gate_script: 31                           test_audit_gate_script: -
+G19_no_llr_lower                   killed    test_gate_script: 31                           test_audit_gate_script: -
+G20_no_llr_upper                   killed    test_gate_script: 31                           test_audit_gate_script: -
+G21_no_verdict                     killed    test_gate_script: 31 33 34                     test_audit_gate_script: -
+G22_no_n                           killed    test_gate_script: 31                           test_audit_gate_script: -
+G23_no_w                           killed    test_gate_script: 31                           test_audit_gate_script: -
+G24_no_l                           killed    test_gate_script: 31                           test_audit_gate_script: -
+G25_no_d                           killed    test_gate_script: 31                           test_audit_gate_script: -
+G26_no_pentanomial                 killed    test_gate_script: 31                           test_audit_gate_script: -
+G27_verdict_h1_only                killed    test_gate_script: -                            test_audit_gate_script: 3
+G28_shas_anywhere_in_log           killed    test_gate_script: 35 41                        test_audit_gate_script: -
+G29_verdict_anywhere_in_log        killed    test_gate_script: 34 41                        test_audit_gate_script: -
+G30_unreadable_tune_is_on          killed    test_gate_script: 28                           test_audit_gate_script: -
+G31_no_elo0                        killed    test_gate_script: 31                           test_audit_gate_script: -
+G32_no_elo1                        killed    test_gate_script: 31                           test_audit_gate_script: -
+G33_gitlink_sized                  killed    test_gate_script: 36                           test_audit_gate_script: -
+G34_type_change_dropped            killed    test_gate_script: 37                           test_audit_gate_script: -
+G35_any_source_directory           killed    test_gate_script: 28                           test_audit_gate_script: -
+G36_no_tree_check                  killed    test_gate_script: 38 39 41                     test_audit_gate_script: -
+G37_tree_against_index             killed    test_gate_script: 38 39 41 42                  test_audit_gate_script: -
+G38_untracked_src_unchecked        killed    test_gate_script: 39                           test_audit_gate_script: -
+G39_untracked_anywhere             killed    test_gate_script: 1 2 4 5 6 8 10 11 12 13 15 16 17 19 21 22 25 26 28 30 31 32 33 34 35 36 38 39 40 41 42 43 test_audit_gate_script: -
+G40_ref_log_present_in_checkout    killed    test_gate_script: 41 42                        test_audit_gate_script: -
+G41_ref_log_read_from_checkout     killed    test_gate_script: 41                           test_audit_gate_script: -
+G42_results_line_from_checkout     killed    test_gate_script: 41                           test_audit_gate_script: -
+G43_last_result_from_checkout      killed    test_gate_script: 41                           test_audit_gate_script: -
+G44_parent_unidentified            killed    test_gate_script: 40 43                        test_audit_gate_script: -
+G45_parent_tune_accepted           killed    test_gate_script: 40                           test_audit_gate_script: -
+G46_parent_dirty_accepted          killed    test_gate_script: 40                           test_audit_gate_script: -
+G47_parent_any_engine              killed    test_gate_script: 40                           test_audit_gate_script: -
+G48_parent_any_commit              killed    test_gate_script: 40 43                        test_audit_gate_script: -
+G49_parent_by_string               killed    test_gate_script: 40 43                        test_audit_gate_script: -
+G50_parent_bare_name_accepted      killed    test_gate_script: 40                           test_audit_gate_script: -
+G51_parent_no_answer_accepted      killed    test_gate_script: 40                           test_audit_gate_script: -
+G52_ref_log_read_from_index        killed    test_gate_script: 42                           test_audit_gate_script: -
+G53_ref_log_present_in_index       killed    test_gate_script: 42                           test_audit_gate_script: -
+G54_ref_log_present_by_pathspec    killed    test_gate_script: 42                           test_audit_gate_script: -
+G55_parent_commit_first_four       killed    test_gate_script: 43                           test_audit_gate_script: -
+G56_parent_string_first_seven      killed    test_gate_script: 43                           test_audit_gate_script: -
+G57_parent_string_first_four       killed    test_gate_script: 43                           test_audit_gate_script: -
+57 of 57 killed

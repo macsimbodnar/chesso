@@ -6,12 +6,15 @@ set -euo pipefail
 # commit message under test (DEC-140, S189).
 #
 #   tools/gate.sh                        check HEAD
-#   tools/gate.sh <ref>                  check any other commit
+#   tools/gate.sh <ref>                  check any other commit, from a
+#                                        checkout of it (S350)
 #   tools/gate.sh --message FILE         check a message not yet committed,
 #                                        against the staged tree
 #   tools/gate.sh --build-parent ...     for `No functional change`, build the
 #                                        parent and run its bench instead of
-#                                        reading its message
+#                                        reading its message; a cached build
+#                                        is played only once its `id name`
+#                                        says it is the parent (S350)
 #
 # WHAT IT IS FOR. INV-6 -- a change claimed behaviour-neutral proves it with
 # identical node counts -- was discharged by a person running
@@ -224,6 +227,29 @@ cache_or_fail()
 cache_or_fail build OFF
 cache_or_fail build-tune ON
 
+# WHAT TREE A REF IS JUDGED ON, S350 (2026-12-01_adversarial-F04). The suite
+# below builds this checkout and the signature is read off what it built, so by
+# ref the gate judges <ref> only when this checkout is <ref>'s tree. Until S350
+# nothing compared the two: `tools/gate.sh <ref>` benched the working tree
+# against <ref>'s `Bench:` line, and on HEAD an uncommitted edit under src/ was
+# benched against HEAD's -- a pass or a failure about a tree the commit does not
+# hold. Refused rather than built aside: a build of <ref> elsewhere would leave
+# the suite judging this checkout. Two questions, before anything is built. The
+# tracked files against <ref>'s tree as `git diff` reads them, staged and
+# unstaged alike, the convention of message mode's refusal below and of the
+# `-dirty` stamp (cmake/build_info.cmake). And no untracked file under src/:
+# src/CMakeLists.txt globs `*.cpp`, so an untracked source is in the binary the
+# signature is read from. An untracked file anywhere else is not asked about,
+# as message mode does not ask. Message mode is not touched here: its tree is
+# the staged one, and the working tree is held to it below.
+if [[ -z "$message_file" ]]; then
+  git diff --quiet "$ref" -- \
+    || fail "this checkout is not $ref's tree, so the suite and the bench would judge another tree against its message; run the gate from a checkout of $ref (DEV_MANUAL.md, \"The gate\")"
+  strays="$(git ls-files --others --exclude-standard -- src/)"
+  [[ -z "$strays" ]] \
+    || fail "untracked under src/, which src/CMakeLists.txt's glob compiles and $ref does not hold: [${strays//$'\n'/, }]; remove them or run the gate from a checkout of $ref"
+fi
+
 # THE SUITE FIRST. The TESTS rule's command, read as one status: piping ctest
 # into anything hides the status behind the pipe's last stage (DEV_MANUAL.md,
 # "Test"). A failure here is a failure of the gate, not a signature question,
@@ -317,19 +343,44 @@ if ((sprt_lines != 0)); then
   ref_sha="$(printf '%s\n' "$sprt_line" | sed -E 's/^SPRT \| cand ([0-9a-f+]+) vs ref ([0-9a-f]+),.*/\2/')"
   log_path="$(printf '%s\n' "$message" | grep -E '^Log \|' | head -1 | sed -E 's/^Log \| //')"
 
-  [[ -f "$log_path" ]] \
-    || fail "the 'Log |' line names [$log_path], which is not a file in this repository"
-  git ls-files --error-unmatch "$log_path" > /dev/null 2>&1 \
-    || fail "the log [$log_path] is not tracked; a verdict's evidence is committed with it"
+  # THE LOG AS THE TREE UNDER TEST HOLDS IT, S350. In message mode that is the
+  # working tree's file, which the unstaged refusal above makes the staged one,
+  # and it is read exactly as before S350. By ref it is <ref>'s blob, read out
+  # of the commit. Until S350 ref mode read the working tree and the index here
+  # as well, so `tools/gate.sh <old ref>` judged a log edited, moved or trimmed
+  # after it, and on HEAD judged an unstaged edit (S362's fast check). The
+  # refusal before the suite now makes the two one file in all but what git's
+  # index flags hide -- a skip-worktree log missing from a sparse checkout, an
+  # assume-unchanged edit -- and the log is evidence the commit carries, so by
+  # ref it is read from the commit. `log_read <command> [args]` runs the
+  # command over the log: the file its last argument in message mode, the blob
+  # on its stdin by ref.
+  if [[ -n "$message_file" ]]; then
+    [[ -f "$log_path" ]] \
+      || fail "the 'Log |' line names [$log_path], which is not a file in this repository"
+    git ls-files --error-unmatch "$log_path" > /dev/null 2>&1 \
+      || fail "the log [$log_path] is not tracked; a verdict's evidence is committed with it"
+  else
+    [[ "$(git cat-file -t "$ref:$log_path" 2> /dev/null || true)" == "blob" ]] \
+      || fail "the log [$log_path] is not tracked in $ref's tree; a verdict's evidence is committed with it"
+  fi
+  log_read()
+  {
+    if [[ -n "$message_file" ]]; then
+      "$@" "$log_path"
+    else
+      git cat-file blob "$ref:$log_path" | "$@"
+    fi
+  }
 
   # The log's last result: from its last `Results of` line to its end. fastchess
   # prints a result block at an interval through the run and the run's own at
   # its end, followed by the `completed -` line when the SPRT reached a bound,
   # so the last block is the run's result and every one above it is progress.
-  results_n="$(grep -n '^Results of ' "$log_path" | tail -n 1 | cut -d: -f1 || true)"
+  results_n="$(log_read grep -n '^Results of ' | tail -n 1 | cut -d: -f1 || true)"
   [[ -n "$results_n" ]] \
     || fail "[$log_path] carries no 'Results of cand-<sha> vs ref-<sha>' line; it is not a fastchess run log"
-  final="$(sed -n "${results_n},\$p" "$log_path")"
+  final="$(log_read sed -n "${results_n},\$p")"
   results_line="$(sed -n 1p <<< "$final")"
 
   # The `+` of a working-tree token is a literal here and a quantifier to
@@ -535,6 +586,29 @@ if ((build_parent == 1)); then
     git worktree add --detach "$parent_dir" "$parent_sha" > /dev/null
     cmake -S "$parent_dir" -B "$parent_dir/build" -DCMAKE_BUILD_TYPE=Release > /dev/null
     cmake --build "$parent_dir/build" --target chesso -j8 > /dev/null
+  else
+    # A CACHED PARENT IS IDENTIFIED BEFORE IT IS BENCHED, S350
+    # (2026-12-01_adversarial-F04; fastchess.sh closed the same reuse,
+    # 2026-09-10_adversarial-F06, and this script did not). .ref-builds/<sha>
+    # is fastchess.sh's cache as well as this one's, and the binary there can be
+    # a build of another commit, of a dirty worktree, or the tune build, which
+    # fastchess.sh makes of a reference whose candidate is one. Until S350 any
+    # executable there was benched as the parent. The engine says what it is,
+    # `id name Chesso <sha>[-dirty] <arch>[ tune]`, stamped on every build
+    # (cmake/build_info.cmake, S212), and it is reused only when that sha is the
+    # parent's, the build clean and not the tune one. Anything else, a build from
+    # before S212 answering the bare name among it, is refused rather than
+    # rebuilt: rebuilding means removing a worktree fastchess.sh may be playing
+    # from. A binary built just above, from a fresh detached worktree, is the
+    # parent by construction and is not asked.
+    parent_id="$(printf 'uci\nquit\n' | "$parent_binary" | sed -n 's/^id name //p' | head -n 1 || true)"
+    re_parent_id='^Chesso ([0-9a-f]+) [^ ]+$'
+    id_commit=""
+    if [[ "$parent_id" =~ $re_parent_id ]]; then
+      id_commit="$(git rev-parse --verify -q "${BASH_REMATCH[1]}^{commit}" || true)"
+    fi
+    [[ -n "$id_commit" && "$id_commit" == "$(git rev-parse --verify "$parent^{commit}")" ]] \
+      || fail "the cached parent binary [$parent_binary] answers 'id name $parent_id', not 'Chesso $parent_sha <arch>', the clean shipping build of $parent_sha; remove it with 'git worktree remove --force .ref-builds/$parent_sha' and re-run, and the gate builds the parent itself"
   fi
 
   parent_total="$(bench_of "$parent_binary" || true)"

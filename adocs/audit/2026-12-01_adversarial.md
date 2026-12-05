@@ -236,7 +236,7 @@ and it. Register the test.
 
 ### 2026-12-01_adversarial-F04 — low — `tools/gate.sh <ref>` benches the working tree against `<ref>`'s message, and `--build-parent` reuses a cached binary unchecked
 
-Status: planned -- S350
+Status: closed -- S350, 2026-12-05; no audit has re-run it since. Previously: planned -- S350
 
 **Evidence (from the script's text; not run).** `tools/gate.sh:158-163` builds `build` and `build-tune` from the
 checkout and runs the suite there; `:182` takes the signature from

@@ -7,6 +7,29 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 22:10: S350 closed, S400 filed; S126's landing and S351 still held; S364 in review
+
+- **S350 is closed** (this commit). By ref, `tools/gate.sh` now judges a commit only on a checkout of it. Before
+  anything is built it refuses a tracked file that differs from `<ref>`'s tree (`git diff --quiet "$ref" --`) and an
+  untracked file under `src/`, which the glob compiles. A DEC-220 block's log is read out of `<ref>`'s tree
+  (`git cat-file blob`). `--build-parent` asks a cached `.ref-builds/` binary its `id name` and reuses it only when
+  it names the parent's commit, clean and not tune; otherwise it refuses and gives the command that clears the cache.
+  The three wrong comparisons were reproduced first on the unfixed gate: a false green by ref, a false green on a
+  stale cache, false reds on a later-edited log. Cases 38 to 43 of `tests/test_gate_script.sh` went red first (27
+  failures, all theirs; two rows of 42 pass there by design) and read `ok` after; 42 and 43 came from the fast
+  check, which found the index never told from the ref for the log and no cache naming a commit that shares the
+  parent's prefix. 57 of 57 mutants killed (`adocs/data/S350_script_mutants.py`: S362's 35 with G13 re-anchored,
+  G36 to G57). `--message`, the ordinary path, against the unfixed gate: on S126's prepared landing with its result
+  block (suite stubbed, bench real) the output and calls are byte-identical raw. On `5c695bf` with the real suites
+  the calls and exit codes are byte-identical, and the output is identical once make's `-j8` target order and
+  ctest's timing column are normalised; an A/A of the unfixed gate differs raw the same way. Both gated builds
+  78/78 each under `unshare`, none skipped, format check silent. No `src/` change. Filed: S400 (`adocs/plan_todo/S400_gate_judges_the_tree_a_commit_holds.md`), what
+  S350 found and does not fix, filler under DEC-171. 2026-12-01_adversarial-F04's `Status:` line moved to closed.
+- **Unchanged since the entries below:** S126's landing is prepared and held for the owner's two rulings; S351 is
+  written and reviewed and lands after it.
+- **Next:** S364 (`tools/spsa_driver.py run`), written in its worktree and in its fast check; then S359, S400,
+  S373, S345, S358 in the Open list's order.
+
 ## 2026-12-05 20:54: S397 closed; S126's landing and S351 still held; S350 in progress
 
 - **S397 is closed** (this commit). `count` and `counts` of `adocs/data/S380_causes.py` refuse scripts that are not HEAD's
