@@ -39,6 +39,14 @@
 # THE MARKER. Every stage ends on `S380-STAGE-DONE <stage> <OK|INVALID> <out>` or `S380-STAGE-FAILED <stage>: <why>`,
 # the line its watcher waits for. `read` applies the census first (S152_load_census.py, S152's thresholds) and
 # prints nothing of the run unless it says `S152-LOAD: STANDS`.
+#
+# PATHS (2026-12-05). `run` changes directory to its OUT before it plays or values (`cd "$out"`), and on 2026-12-04 two
+# paths read after that named nothing: O's price file, given relative, and references.tsv, read relative, so every
+# anchor's cmd= reached fastchess empty; `check` reads from the tree's root and passed both. One rule: every path a
+# caller gives -- O's runs and records, the price file, the earlier OUT, E3's zero reading -- is made absolute against
+# the tree's root at entry, where `check`, `banner` and `read` already resolve it (the script stands at the root until
+# that `cd`); every file of the tree is named from "$repo"; and every engine's cmd= must be an executable before its
+# unit's launch is recorded, so a path that still goes wrong fails the stage without spending the unit's void.
 
 set -uo pipefail
 
@@ -102,6 +110,8 @@ sha256_of() { sha256sum "$1" 2> /dev/null | cut -d' ' -f1; }
 # S380_causes.py imported, not run as a script, so its bytecode is cached between the stage's many ledger calls.
 causes() { python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import S380_causes as m; sys.exit(m.main(sys.argv[2:]))' "$repo/adocs/data" "$@"; }
 md5_of() { md5sum "$1" 2> /dev/null | cut -d' ' -f1; }
+# PATHS: a path made absolute against the tree's root, where the script stands until `run` moves to its OUT.
+rooted() { if [[ "$1" == /* ]]; then printf '%s\n' "$1"; else printf '%s\n' "$repo/$1"; fi; }
 
 for name in TC HASH ROUNDS REF CAND OUT MANIFEST CONCURRENCY FORFEIT_MAX_PCT SRAND AA SPRT_BOUNDS SPRT_ROUNDS; do
   [[ -z "${!name+set}" ]] || fail "$name is set in the environment ('${!name}'); this stage is booked without it"
@@ -127,8 +137,15 @@ uci_answer()
   rm -rf "$dir" || true
 }
 
-# references.tsv's row of a uci name: binary and md5.
-row_of() { grep -v '^#' references.tsv | awk -F'\t' -v n="$1" 'NF >= 6 && $1 == n { print $2 "|" $6 }' | head -1; }
+# references.tsv's row of a uci name: binary and md5. Read from "$repo" and the binary made absolute (PATHS): `run`
+# asks it from its OUT, where a relative name read nothing and handed fastchess `cmd=` (2026-12-04).
+row_of()
+{
+  local row
+  row="$(grep -v '^#' "$repo/references.tsv" | awk -F'\t' -v n="$1" 'NF >= 6 && $1 == n { print $2 "|" $6 }' | head -1)"
+  [[ -n "$row" ]] || return 0
+  echo "$(rooted "${row%%|*}")|${row##*|}"
+}
 
 orphans()
 {
@@ -228,6 +245,26 @@ zero="${2:-}"
 price="${3:-}"
 part="${4:-}"
 previous="${5:-}"
+# PATHS: the caller's paths made absolute against the root now, so that `run` reads after its `cd` what `check` read.
+# O's runs are one argument of `--run TAG=DIR` and `--record TAG=FILE` pairs, split on blanks as the oracle's line
+# splits them; a word that is neither is refused, since no path in it could be made absolute.
+case "$stage" in
+  e3) [[ -z "$zero" ]] || zero="$(rooted "$zero")" ;;
+  o-calibrate | o)
+    read -ra words <<< "$zero"
+    resolved=()
+    for ((k = 0; k < ${#words[@]}; k += 2)); do
+      flag="${words[k]}"
+      value="${words[k + 1]:-}"
+      [[ "$flag" == --run || "$flag" == --record ]] && [[ "$value" =~ ^[a-z0-9]+=.+$ ]] \
+        || fail "O's runs are '--run TAG=DIR' and '--record TAG=FILE' pairs, each path one word; not '$flag $value'"
+      resolved+=("$flag" "${value%%=*}=$(rooted "${value#*=}")")
+    done
+    zero="${resolved[*]}"
+    [[ -z "$price" ]] || price="$(rooted "$price")"
+    [[ -z "$previous" ]] || previous="$(rooted "$previous")"
+    ;;
+esac
 gate="$(causes gate --method "$method_arg" 2>&1 | tail -1)"
 [[ "$gate" =~ ^S380-GATE-OK\ ([0-9a-f]{40})$ ]] || fail "the method gate: $gate"
 method="${BASH_REMATCH[1]}"
@@ -346,6 +383,12 @@ case "$stage" in
     [[ -x build/tools/pgn_to_positions ]] || fail "no build/tools/pgn_to_positions: S379's converter"
     [[ -x /usr/games/stockfish ]] || fail "no /usr/games/stockfish"
     [[ -n "$zero" ]] || fail "O needs its runs: --run claim=DIR --run second=DIR [--run pooled10=DIR] [--run pooled30=DIR] as one argument"
+    read -ra words <<< "$zero"
+    for ((k = 0; k < ${#words[@]}; k += 2)); do   # PATHS: what `run` hands the oracle exists, seen by `check` too
+      p="${words[k + 1]#*=}"
+      if [[ "${words[k]}" == --run ]]; then [[ -d "$p" ]] || fail "O's run $p is not a directory"
+      else [[ -r "$p" ]] || fail "O's record $p is not a readable file"; fi
+    done
     note "runs        $zero"
     if [[ "$stage" == "o" ]]; then
       [[ -r "$price" && "$part" =~ ^[1-9][0-9]*$ ]] || fail "O needs the calibration's o_price.tsv and a part number"
@@ -496,6 +539,12 @@ case "$stage" in
           rounds="$e3_rounds"
         fi
       fi
+      # PATHS: every engine's cmd= an executable before the launch is recorded, so a path gone wrong after the `cd`
+      # fails the stage here instead of voiding the unit (Leorik 2.1's hub, 2026-12-04, fastchess handed `cmd=`).
+      for x in "${args[@]}"; do
+        [[ "$x" != cmd=* || (-f "${x#cmd=}" && -x "${x#cmd=}") ]] \
+          || fail "before $stage:$name, an engine's '$x' names no executable; nothing is launched"
+      done
       causes unit --method "$method" --unit "$stage:$name" --event launch --console "$console_path" \
         --note "$out/$slug" > /dev/null || fail "the ledger refused $stage:$name at its launch"
       current_unit="$stage:$name"

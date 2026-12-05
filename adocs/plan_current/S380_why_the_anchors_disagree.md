@@ -882,3 +882,65 @@ The method's (e) is corrected in place.
   readings of O's population into its commit.
 
 <!-- S380: end of the method. Nothing above this line is edited after the method commit. -->
+
+## Two defects of the stage script, found at launch on 2026-12-04, fixed 2026-12-05
+
+Recorded outside the method, which is unchanged: nothing between its marks, nor the accepts or excludes block, is
+edited, so the gate's method commit stays `f243861`. Written 2026-12-05 01:30 CET by the subagent that made the fix;
+the coordinator commits it.
+
+**One class.** `run` changes directory to the stage's OUT before it plays or values (`cd "$out"` in
+`adocs/data/S380_stage.sh`), and a path read after that change, relative to the tree, named nothing. `check` reads
+from the tree's root and passed both launches.
+
+1. **`run o` with a relative price file.** The coordinator's sheet gives `PRICE` relative (`.tuning/s380/o-calibrate_.../o_price.tsv`);
+   `check o` read it from the root, `run o` handed it to the oracle after the `cd`, and the oracle died within a
+   minute with `FileNotFoundError` (OUT `.tuning/s380/o_20261204_165713`, console `.tuning/s380_o.console`). The
+   coordinator launched it again with the absolute path (OUT `o_20261204_165843`), and that run ended.
+2. **`run e1-nine` handed fastchess `cmd=` empty.** `adocs/data/S380_stage.sh` `row_of` read `references.tsv` by a
+   relative name; `check` and the preflight ask it before the `cd`, `anchor_args` after it, so every anchor's command
+   was empty, fastchess refused it (`Option "-engine" expects key=value pairs, got "cmd="`) and the stage ended
+   `S380-STAGE-DONE e1-nine VOID Leorik 2.1` (OUT `.tuning/s380/e1-nine_20261204_180057`, console
+   `.tuning/s380_e1n.console`). Nothing was played. E2 and E3 build their anchors' commands the same way and would have
+   failed the same way.
+
+**Why the registered tests missed them.** `test_s380_stage_run`'s stub fastchess read only the engines' `name=` and
+wrote games for them: an empty `cmd=` played on, and the test ran through defect 2 green on every launch it made
+(its consoles held the same `grep: references.tsv` lines, never read). It ran E1 alone, never E2, E3 or O. No test
+ran `run o` or `run o-calibrate` at all, since O needs Stockfish, and `test_s380_stage` gave every path absolute.
+
+**The fix, one rule** (the PATHS paragraph in `adocs/data/S380_stage.sh`'s header). Every path a caller gives -- O's
+runs and records, the price file, the earlier OUT of a resume, E3's zero reading -- is made absolute against the
+tree's root at entry (`rooted`), which is where `check`, `banner` and `read` already resolved it, since the script
+stands at the root until that `cd`; O's runs argument is taken as `--run TAG=DIR` and `--record TAG=FILE` pairs and
+any other word is refused; `check` now refuses a run directory or record that does not exist; `row_of` reads
+`references.tsv` from the root and returns the binary absolute; and every engine's `cmd=` must name an executable
+before its unit's launch is recorded, so a path that still goes wrong fails the stage and spends no void.
+`S380_causes.py` is unchanged: count and E3 accept the two readings written before the fix because
+`adocs/data/S380_causes.py` `check_header` compares only the method line and that file's own sha256.
+
+**Tests.** `tests/test_s380_stage.py` `paths_path`, part of the `run` test: its stub fastchess refuses an empty or
+non-executable `cmd=` as fastchess does, and a stub oracle in O's python refuses any path that does not resolve from
+the directory it starts in; E1 for the nine and the seven, E2 and E3 run from the root by the stage's relative path,
+E3 with the sheet's relative zero reading, O with the sheet's relative price file, O's calibration with relative runs
+and a record, O resumed from an earlier OUT named relative; one binary in the planted `references.tsv` is relative;
+and an engine taken away between two hubs fails the stage before that hub's launch is recorded. Two refusals in the
+`checks` test. Each was seen red on the unfixed script and green after; eight mutants of the fix were each killed and
+the ninth, E3's zero reading not made absolute, survives as it must: E3 reads it only before the `cd`. E2 and E3 ask
+the claim's preserved binary its `id name`, as their `check` does; the `run` test skips (77) without it.
+
+**What was voided, and under which line of the method.** `e1-nine:Leorik 2.1`, one `void` at 18:01:01, reason
+"fastchess exited 1", written by the stage's own void path. Method (e) counts a unit's voids whatever their cause --
+a `fail` or a stop between launch and played is a void by the trap (R2) -- and a unit void twice is not launched
+again, so this hub has one launch left: a second void of any kind would drop its three pairs, Blunder 7.1.0's only
+pair among them. No ledger line undoes it: `adocs/data/S380_causes.py` `cmd_unit` takes a void, by ruling or not, only
+for a launch with no outcome, and adds a void; it was refused on this launch on a copy of the ledger. The other four
+hubs had no launch. The first O launch left `o part 1 opened` at 16:57:13 with no `done`; method (a) lets a run that
+ended without an outcome run again under the same scripts, which the 16:58:43 relaunch did, and no reader pairs
+`opened` with `done` (`ledger_open` reads a unit's first `opened` only to compare scripts; `ledger_history` reads
+supersedes and rulings). Under the fixed script the readers not yet run (E1, E2, E3, the count) open; zero, the
+calibration, O and o-read, first run under the old script, would each need `--supersede` to run again. Found beside
+it, not of this class: `adocs/data/S380_causes.py` `cmd_o_read` writes no `done` row (it never calls
+`ledger_close`), so the ledger holds `o-read opened` and no outcome, against (a)'s "its outcome (each input's sha256)
+after"; the reading's own header carries every input's sha256. Fixing it changes that file's sha256, which every
+earlier reading's header check and O's raw files would then refuse.

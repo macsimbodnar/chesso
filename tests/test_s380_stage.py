@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """S380: adocs/data/S380_stage.sh's check paths against stub engines (review 1, F9 and the stage's refusals).
 
-    python3 -I tests/test_s380_stage.py [BOOK]
+    python3 -I tests/test_s380_stage.py [checks | run | paths] [BOOK]
+
+`run` and `paths` also need the claim's preserved binary at CLAIM_BIN (E2 and E3 check its sha256 and its `id name`)
+and skip (77) without it; `paths` is the part of `run` that holds S380's two defects of 2026-12-04, the paths read
+after `run`'s change of directory (paths_path).
 
 Needs this machine's kind: Linux with /proc, md5sum, nproc answering 12 and uname -r the pinned kernel (the stage
 checks both), git, ordo on PATH, and the opening book at /home/max/ws/chesso/books/8moves_v3.pgn (or the path given);
@@ -18,6 +22,8 @@ the coordinator's window, `quit` sent only after `uciok` (rating.sh's identify()
 stash-30.0.bin, fabchess-1.16.bin and weiss-1.1.bin, each answering its references.tsv name.
 """
 
+import itertools
+import json
 import os
 import shutil
 import subprocess
@@ -65,10 +71,26 @@ def stub(path, name, option):
 
 
 STUB_FASTCHESS = r"""#!/usr/bin/env python3
-import os, shutil, subprocess, sys, time
+import json, os, shutil, subprocess, sys, time
 a = sys.argv[1:]
 if a[:1] == ['--version']:
     print('fastchess alpha 1.8.1 20260720-daa3ea2'); sys.exit(0)
+if os.environ.get('S380_STUB_ARGV'):
+    open(os.environ['S380_STUB_ARGV'], 'a').write(json.dumps({'cwd': os.getcwd(), 'argv': a}) + '\n')
+# Every engine's cmd= must name an executable from the directory fastchess starts in, or fastchess cannot start it:
+# S380's second defect of 2026-12-04 handed it `cmd=` empty, and a stub that read only the names played on.
+for i, x in enumerate(a):
+    if x == '-engine':
+        grp = []
+        for y in a[i + 1:]:
+            if y.startswith('-'):
+                break
+            grp.append(y)
+        cmd = ([y[4:] for y in grp if y.startswith('cmd=')] or [''])[0]
+        if not cmd:
+            print('Option "-engine" expects key=value pairs, got "cmd="'); sys.exit(1)
+        if not (os.path.isfile(cmd) and os.access(cmd, os.X_OK)):
+            print('no executable %r from %s' % (cmd, os.getcwd())); sys.exit(1)
 if os.environ.get('S380_STUB_LINGER') and not os.path.exists(os.environ['S380_STUB_LINGER'] + '.done'):
     open(os.environ['S380_STUB_LINGER'] + '.done', 'w').close()
     q = subprocess.Popen([os.environ['S380_STUB_LINGER'], '30'], start_new_session=True)
@@ -325,13 +347,193 @@ def run_path(book, fails):
               ledger('e1-nine:Puffin 5.0', root2).count('void') == 2, open(con).read()[-300:] + r_.stdout + r_.stderr)
 
 
+# The claim's preserved binary (S380 (a)): E2 and E3 refuse any other, by its sha256, and ask it its `id name`. It is
+# not in the repository; the planted tree links to it.
+CLAIM_BIN = '/home/max/ws/chesso/.tuning/coord/S375/engine/chesso-0178dd8-native'
+
+# O's python as the stage starts it (`$venv_python -I .../S380_causes.py oracle ...`), with no Stockfish: it refuses,
+# as the real mode's open() and abspath() would, every path that does not resolve from the directory it starts in.
+STUB_ORACLE = r"""#!/usr/bin/env python3
+import json, os, sys
+a = sys.argv[1:]
+bad = []
+def need(kind, p):
+    if not (os.path.isdir(p) if kind == 'dir' else os.path.isfile(p)):
+        bad.append('%s %r' % (kind, p))
+need('file', a[1])
+for i, x in enumerate(a[:-1]):
+    if x == '--run':
+        need('dir', a[i + 1].split('=', 1)[1])
+    if x == '--record':
+        need('file', a[i + 1].split('=', 1)[1])
+    if x == '--price':
+        need('file', a[i + 1])
+    if x == '--out-dir':
+        need('dir', a[i + 1])
+if '--resume' in a:
+    need('file', os.path.join(a[a.index('--out-dir') + 1], 'raw_o_part%s.tsv' % a[a.index('--part') + 1]))
+open(os.environ['S380_STUB_ORACLE_LOG'], 'a').write(json.dumps({'cwd': os.getcwd(), 'argv': a, 'bad': bad}) + '\n')
+if bad:
+    print('FileNotFoundError: from %s: %s' % (os.getcwd(), '; '.join(bad)))
+    sys.exit(1)
+print('S380-O-DONE (stub)')
+"""
+
+
+def paths_path(book, fails):
+    """S380's two defects of 2026-12-04, one class: `run` changes directory to its OUT (`cd "$out"`) before it plays
+    or values, and a path read after that relative to the tree names another file; `check` reads from the tree's root
+    and passed both. (1) `run o` with the sheet's relative price file: the oracle could not open it. (2) `run e1-nine`
+    read references.tsv relative: every anchor's cmd= reached fastchess empty. Each stage that plays games or values
+    positions is run here the way the coordinator's sheet runs it -- from the tree's root, the stage by its relative
+    path, the arguments relative as the sheet gives them -- against a stub fastchess that refuses an empty or
+    non-executable cmd= as fastchess does, and a stub oracle that refuses a path that does not resolve from where it
+    starts. Nothing is played and no Stockfish is started; E2 and E3 ask the claim's binary its `id name`, as their
+    check does."""
+    def check(name, ok, detail=''):
+        print('%s  %s%s' % ('ok  ' if ok else 'FAIL', name, '' if ok else ': ' + detail[-400:]))
+        if not ok:
+            fails.append(name)
+
+    with tempfile.TemporaryDirectory() as t:
+        root, sha, env = planted_repo(t, book, NINE + SEVEN)
+        # One binary named relative to the tree, as the rule allows: it must reach fastchess absolute.
+        refs = os.path.join(root, 'references.tsv')
+        rel = os.path.relpath(os.path.join(t, 'eng_Blunder710'), root)
+        with open(refs) as fh:
+            text = fh.read().replace(os.path.join(t, 'eng_Blunder710'), rel)
+        with open(refs, 'w') as fh:
+            fh.write(text)
+        subprocess.run(['git', '-C', root, 'commit', '-q', '-a', '-m', 'relative'], check=True, env=env,
+                       capture_output=True)   # the method commit stays the first: `sha` is still it
+        home = os.path.join(t, 'home')   # E2's ~/syzygy (145 WDL names) and O's ~/.venv/chess/bin/python
+        os.makedirs(os.path.join(home, 'syzygy'))
+        for k in range(145):
+            open(os.path.join(home, 'syzygy', 'planted%03d.rtbw' % k), 'w').close()
+        venv = os.path.join(home, '.venv', 'chess', 'bin', 'python')
+        os.makedirs(os.path.dirname(venv))
+        with open(venv, 'w') as fh:
+            fh.write(STUB_ORACLE)
+        os.chmod(venv, 0o755)
+        claim = os.path.join(root, '.tuning', 'coord', 'S375', 'engine', 'chesso-0178dd8-native')
+        os.makedirs(os.path.dirname(claim))
+        os.symlink(CLAIM_BIN, claim)
+        conv = os.path.join(root, 'build', 'tools', 'pgn_to_positions')   # O's check asks only that it is executable
+        os.makedirs(os.path.dirname(conv))
+        with open(conv, 'w') as fh:
+            fh.write('#!/bin/sh\nexit 1\n')
+        os.chmod(conv, 0o755)
+        with open(os.path.join(root, 'adocs', 'data', 'S380_zero.txt'), 'w') as fh:   # untracked, as in the main tree
+            fh.write('# method %s\nS380-E3-TRIGGER: yes\n' % sha)
+        argv_log, oracle_log = os.path.join(t, 'fastchess.jsonl'), os.path.join(t, 'oracle.jsonl')
+        en = dict(env, HOME=home, S380_STUB_ARGV=argv_log, S380_STUB_ORACLE_LOG=oracle_log)
+        n = [0]
+
+        def launch(args):
+            """The stage by its relative path from the tree's root, its output in a <name>.console file."""
+            n[0] += 1
+            con = os.path.join(t, 'p%d.console' % n[0])
+            next_second()
+            with open(con, 'w') as fh:
+                subprocess.run([os.path.join('adocs', 'data', 'S380_stage.sh')] + args, stdout=fh,
+                               stderr=subprocess.STDOUT, env=en, cwd=root, start_new_session=True)
+            return open(con).read()
+
+        def calls(path):
+            return [json.loads(l) for l in open(path).read().splitlines()] if os.path.exists(path) else []
+
+        def engines(call):
+            """(name, cmd, executable from the call's directory) of each -engine group fastchess was handed."""
+            a, got = call['argv'], []
+            for i, x in enumerate(a):
+                if x == '-engine':
+                    grp = list(itertools.takewhile(lambda y: not y.startswith('-'), a[i + 1:]))
+                    cmd = ([y[4:] for y in grp if y.startswith('cmd=')] or [''])[0]
+                    name = ([y[5:] for y in grp if y.startswith('name=')] or ['?'])[0]
+                    p = os.path.join(call['cwd'], cmd)
+                    got.append((name, cmd, bool(cmd) and os.path.isfile(p) and os.access(p, os.X_OK)))
+            return got
+
+        # (2): every stage that plays games, each engine's cmd= an executable in every fastchess run it starts.
+        for st, extra, sizes in (('e1-nine', [], [4, 4, 3, 3, 2]), ('e1-seven', [], [8, 8, 8]), ('e2', [], [7]),
+                                 ('e3', ['adocs/data/S380_zero.txt'], [3])):
+            before = len(calls(argv_log))
+            got = launch(['run', st, sha] + extra)
+            mine = calls(argv_log)[before:]
+            eng = [engines(c) for c in mine]
+            empty = [(nm, cmd) for e in eng for nm, cmd, ok in e if not ok]
+            check('run %s from the root hands fastchess an executable cmd= for every engine (%s), and ends OK '
+                  '(2026-12-04, defect 2)' % (st, ' + '.join(str(s) for s in sizes)),
+                  'S380-STAGE-DONE %s OK' % st in got and [len(e) for e in eng] == sizes and not empty,
+                  '%s | engines a run %s, not executable %s' % (got[-250:], [len(e) for e in eng], empty[:3]))
+
+        # (1): O, with the sheet's relative price file; O's calibration with relative runs and a record; O resumed
+        # from an earlier OUT named relative.
+        price = os.path.join('.tuning', 's380', 'o-calibrate_planted', 'o_price.tsv')
+        os.makedirs(os.path.join(root, os.path.dirname(price)))
+        with open(os.path.join(root, price), 'w') as fh:
+            fh.write('# method %s\npart\tclaim\t0.01 h\t10 positions\n' % sha)
+        os.makedirs(os.path.join(root, '.tuning', 'planted_claim'))
+        with open(os.path.join(root, '.tuning', 'planted_reading.txt'), 'w') as fh:
+            fh.write('planted\n')
+        prev = os.path.join('.tuning', 's380', 'o_planted_prev')
+        os.makedirs(os.path.join(root, prev))
+        with open(os.path.join(root, prev, 'preflight.txt'), 'w') as fh:
+            fh.write('method      %s\n' % sha)
+        with open(os.path.join(root, prev, 'raw_o_part1.tsv'), 'w') as fh:
+            fh.write('# planted\nkey\tv\tstm\n')
+        claim_abs = os.path.join(root, '.tuning', 'planted_claim')
+        for st, args, what in (
+                ('o', ['--run claim=%s' % claim_abs, price, '1'], 'the sheet\'s relative price file'),
+                ('o-calibrate', ['--run claim=.tuning/planted_claim --record claim=.tuning/planted_reading.txt'],
+                 'relative runs and a relative record'),
+                ('o', ['--run claim=.tuning/planted_claim', price, '1', prev], 'an earlier OUT named relative')):
+            before = len(calls(oracle_log))
+            got = launch(['run', st, sha] + args)
+            mine = calls(oracle_log)[before:]
+            check('run %s from the root with %s hands the oracle paths that resolve from its directory, and ends OK '
+                  '(2026-12-04, defect 1)' % (st, what),
+                  'S380-STAGE-DONE %s OK' % st in got and len(mine) == 1 and not mine[0]['bad'],
+                  '%s | refused by the oracle %s' % (got[-250:], [c['bad'] for c in mine]))
+
+    # The guard: an engine whose cmd= names no executable when its unit comes fails the stage before that unit's
+    # launch is recorded, so a path gone wrong spends no void. Puffin 5.0 plays only in e1-nine's second hub; its stub
+    # is taken away while the first hub's fastchess runs.
+    with tempfile.TemporaryDirectory() as t:
+        root, sha, env = planted_repo(t, book, NINE)
+        led = os.path.join(root, '.tuning', 's380', 'ledger.tsv')
+        con = os.path.join(t, 'g.console')
+        next_second()
+        with open(con, 'w') as fh:
+            p = subprocess.Popen([os.path.join('adocs', 'data', 'S380_stage.sh'), 'run', 'e1-nine', sha], stdout=fh,
+                                 stderr=subprocess.STDOUT, env=dict(env, S380_STUB_SLEEP='3'), cwd=root,
+                                 start_new_session=True)
+            for _ in range(300):
+                if os.path.exists(led) and '\te1-nine:Leorik 2.1\tlaunch\t' in open(led).read():
+                    break
+                time.sleep(0.1)
+            os.remove(os.path.join(t, 'eng_Puffin50'))
+            p.wait()
+        rows = [l.split('\t') for l in open(led).read().splitlines()] if os.path.exists(led) else []
+        got = open(con).read()
+        check('an engine with no executable at its unit fails the stage before the launch is recorded (no void spent)',
+              'names no executable; nothing is launched' in got and
+              [r[2] for r in rows if r[1] == 'e1-nine:Puffin 5.0'] == [] and
+              [r[2] for r in rows if r[1] == 'e1-nine:Leorik 2.1'] == ['launch', 'played'],
+              '%s | ledger %s' % (got[-250:], [(r[1], r[2]) for r in rows]))
+
+
 def main(argv):
-    """`checks` (the refusals) or `run` (the run path, review 2, N1); each its own test, each a few CPU-seconds."""
-    part = argv[1] if len(argv) > 1 and argv[1] in ('checks', 'run') else 'checks'
-    argv = [argv[0]] + [a for a in argv[1:] if a not in ('checks', 'run')]
+    """`checks` (the refusals), `run` (the run path, review 2, N1, and the paths after `run`'s change of directory),
+    or `paths` (those alone: S380's two defects of 2026-12-04); each a few CPU-seconds."""
+    part = argv[1] if len(argv) > 1 and argv[1] in ('checks', 'run', 'paths') else 'checks'
+    argv = [argv[0]] + [a for a in argv[1:] if a not in ('checks', 'run', 'paths')]
     book = argv[1] if len(argv) > 1 else '/home/max/ws/chesso/books/8moves_v3.pgn'
     if not os.path.exists(book):
         print('skip: no book at %s' % book)
+        return SKIP
+    if part in ('run', 'paths') and not os.access(CLAIM_BIN, os.X_OK):
+        print('skip: no claim binary at %s: E2 and E3 check it by its sha256 and ask its id name' % CLAIM_BIN)
         return SKIP
     kernel = '7.2.15-76070215-generic'
     if (not os.path.isdir('/proc/self') or shutil.which('md5sum') is None or os.cpu_count() != 12 or
@@ -347,8 +549,10 @@ def main(argv):
         print('skip: a real engine, Stockfish or fastchess is alive; the stage\'s orphan check would refuse first')
         return SKIP
     fails = []
-    if part == 'run':
-        run_path(book, fails)
+    if part in ('run', 'paths'):
+        paths_path(book, fails)
+        if part == 'run':
+            run_path(book, fails)
         print('%d failure(s)' % len(fails))
         return 1 if fails else 0
     with tempfile.TemporaryDirectory() as t:
@@ -403,6 +607,21 @@ def main(argv):
         with open(zero, 'w') as fh:
             fh.write('# method %s\nS380-E3-TRIGGER: no\n' % sha)
         check_stage('E3 is refused without the trigger', ['check', 'e3', sha, zero], 'does not read S380-E3-TRIGGER: yes')
+        # PATHS (2026-12-05): O's runs are --run/--record pairs, each path made absolute against the root, so a word
+        # that is neither is refused; and what `run` will hand the oracle is seen by `check`, so a run directory that
+        # does not exist is refused there, not an hour into the stage.
+        check_stage('O refuses a word of its runs that is not a --run or --record pair',
+                    ['check', 'o-calibrate', sha, '--run claim=%s --workers 3' % t], "O's runs are '--run TAG=DIR'")
+        home = os.path.join(t, 'home')
+        os.makedirs(os.path.join(home, '.venv', 'chess', 'bin'))
+        os.symlink(sys.executable, os.path.join(home, '.venv', 'chess', 'bin', 'python'))
+        os.makedirs(os.path.join(root, 'build', 'tools'))
+        with open(os.path.join(root, 'build', 'tools', 'pgn_to_positions'), 'w') as fh:
+            fh.write('#!/bin/sh\nexit 1\n')
+        os.chmod(os.path.join(root, 'build', 'tools', 'pgn_to_positions'), 0o755)
+        check_stage('O\'s check refuses a run directory that does not exist, relative to the root',
+                    ['check', 'o-calibrate', sha, '--run claim=.tuning/no_such_run'],
+                    "O's run %s/.tuning/no_such_run is not a directory" % root, {'HOME': home})
         orphan = os.path.join(t, 'o', 'fastchess')
         os.makedirs(os.path.dirname(orphan))
         shutil.copy(shutil.which('sleep'), orphan)   # its own path is argv[0], as a real fastchess's is

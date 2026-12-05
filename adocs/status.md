@@ -5,7 +5,27 @@ state. The filesystem beats this file: on disagreement, `plan_current/` wins.
 Nothing generates it since moltke v1 (DEC-109), so a stale line here is a
 missed edit and not a tool's opinion.
 
-Updated: 2026-12-04, by hand.
+Updated: 2026-12-05, by hand.
+
+## 2026-12-05 01:43: S380's driver is fixed after two failed launches (DEC-395); S379's frame C is being scored
+
+- **Two launches of S380's stages failed on 2026-12-04 and played nothing**, both from a path read relative
+  after `S380_stage.sh`'s `cd` into its output directory: `run o` (a relative price file; relaunched absolute,
+  done at 17:58, read, `adocs/data/S380_o.txt`, not yet committed) and `run e1-nine` (an empty engine command
+  from `row_of`; the hub Leorik 2.1 recorded void at 18:01:01). The owner then powered the machine off; it is up
+  again since 01:02 today and nothing was lost.
+- **The fix** (this commit): every path made absolute against the tree's root at entry, every engine command
+  checked executable before its launch is written, tests first and seen red; an audit of every stage and verb
+  found no third path of the class, and an independent fast check found nothing that blocks a launch.
+- **DEC-395:** the void stays counted as Leorik 2.1's one void (the method as written), so that hub has one
+  launch left and a second void records E1 for the nine as "not separated"; `cmd_o_read`'s unclosed ledger line
+  is fixed inside S380 after `count`, since a change to `S380_causes.py` before it would have O played again.
+- **On the machine now:** S379's frame C (S375's extension at 10+0.2): census, sample and price done, its
+  losses stage running since 01:08 (19375 positions); wins, confirmation and the re-ask follow S126's SPRT.
+- **Next, in this order:** S380's `e1-nine`, `e1-seven`, `e2` and `count` from
+  `.tuning/coord/S380/stage_commands_v2.sh` (about 8 hours, the machine alone, no agent and no commit while a
+  stage plays), then S126's one SPRT (12 to 20 hours, the same rule). The times of the sections below ("tonight",
+  "from the morning of 2026-12-05") are a night late.
 
 ## 2026-12-04 16:04: the plan is restructured for the close of phase one (DEC-394); the release's steps S385 to S392 and three fillers filed
 

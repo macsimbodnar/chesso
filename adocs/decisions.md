@@ -19344,3 +19344,44 @@ Consequences: `plan.md` rewritten: its header, "Where chesso stands" and "What t
               by part; carried by name, 12 step files, 32 named items without one (in the eleven bullets of part
               IV) and 5 riding with S127 and S129; dropped, 7 entries. `specs.md`'s Open items are S386's to bring
               to this entry.
+
+## DEC-395  2026-12-05  S380's driver read two paths relative after its change of directory: the fix, the void that stays counted, and the ledger line `o-read` never closes
+Tags:         s380, stage, driver, paths, void, ledger, method, census, tests, dec-171
+Context:      Two launches of S380's stages failed on 2026-12-04 without valuing or playing anything, both from
+              one class of defect in `adocs/data/S380_stage.sh`: a path read relative after the script's `cd` into
+              its output directory. `run o` could not find a price file given relative (16:57; relaunched with
+              the absolute path, done and read), and `run e1-nine` handed fastchess an empty engine command,
+              because `row_of` read `references.tsv` by a relative name (18:01:01; the hub `e1-nine:Leorik 2.1`
+              recorded launched and void in the same second). `check` and `banner` passed both times: they read
+              before the `cd`. The registered tests were green: their stub fastchess read only the engines'
+              names, no test ran `run o`, and the checks test gave every path absolute. The implementer's audit
+              of every stage and verb found no third path of the class, and found beside it that `cmd_o_read`
+              of `S380_causes.py` opens its ledger line and never closes it. An independent fast check traced
+              the first unit's command line of `e1-nine`, `e1-seven` and `e2` from the fixed script's own
+              functions against the real `references.tsv` and found nothing that blocks a launch.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The fix is one rule.** Every path a caller may give relative is made absolute against the
+              tree's root at entry, `row_of` reads the tree's `references.tsv`, and every engine command is
+              checked executable before its unit's launch is written, so a broken command line costs no void.
+              The tests came first and were seen red on the unfixed script.
+              (2) **The void of 18:01:01 stays counted as that hub's one void.** The method (`f243861`) allows
+              a unit one void and names no exception by cause; its `--ruling` line records a void on a launch
+              with no outcome and removes none. The hub is launched once more under the method as written: a
+              second void, of any cause, drops its three pairs, Blunder 7.1.0's only pair among them, and the
+              reader then writes E1 for the nine "not separated".
+              (3) **`cmd_o_read`'s unclosed ledger line is not fixed before `count`.** `count` and `e3` bind
+              the zero reading and O's reading to `S380_causes.py`'s sha256, so a change to that file now would
+              have O played again. The reading's own header carries each input's sha256, which is what the
+              line would have said. It is S380's own code and is fixed inside S380 after `count`, before the
+              step closes; no run is pre-registered on it meanwhile except S380's own stages.
+Why:          A rule of the method bent for a void the script caused is still a rule bent after a launch was
+              seen, and the price of keeping it is one hub's risk, stated before the launch.
+Rejected:     Un-counting the void by a change to `S380_causes.py` (its sha256 moves, O's hour is replayed, and
+              the method's void rule gains an exception written after a void). Fixing `cmd_o_read` now (the same
+              cost). Patching the two lines without the audit (a third defect of the class costs a stage of two
+              to three and a half hours).
+Consequences: Blocks 3 to 7 run from `.tuning/coord/S380/stage_commands_v2.sh`; E1-nine's relaunch takes a new
+              console name, so the void launch's files stay as written. If Leorik 2.1's hub is void again, E1
+              for the nine is recorded as not separated and nothing is replayed. Two smaller things ride to
+              S380's record: the new test's claim-binary skip also gates older assertions that never needed
+              that binary, and the driver's usage text for `read` names an argument the code no longer takes.
