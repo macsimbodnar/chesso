@@ -1,0 +1,800 @@
+S379 reading, frame A
+METHOD COMMIT 565bce413941114ef78e0f5ac29c53f9f7583282
+RULE (f) COMMIT 19bc8640d74dd9c40377d09d402de47f0c67f33f: no category added (f-none: no predicate over the events file's fields states a mechanism shared by ten or more of frame A's O events; every predicate the grammar can state is one field's level chosen after looking at them)
+PGN sha256 b3dbdfcc60cb72d89e0b465d3a90dc8a57425edab3579189b700646160899e60
+script S379_census.py 7cb5461e1d6a03c13ad2eee0094446f45dc8004a3f1b29b675c07617e2bccb21
+script S379_oracle.py 7727a907593ac8b5c4a0851604678ede0074ae141b854bcd45e4a96a311217b0
+script error_profile.py 71a590bb83a7e7c9ba923746677bdbc154b7486ccb2ae2249181909e191abac7
+script S379_classify.py ab671cbae1512c9ddaaf830969a50572410134364144cdbf9ffdc14b27c8a0ba
+Every chess statement below is Stockfish's at the nodes stated, the Syzygy tablebase's, or python-chess's rules for a position with no legal move. tools/error_profile.py's Engine refuses since S379 (ruling 1); S018's figures (DEC-032, DEC-033) were taken with the old code, which did not.
+Never a training, tuning or fitting input (DEC-016).
+
+=== the sample ===
+loss   games scored  236, weights (population over games scored) Blunder 7.1.0|b 1.000, Blunder 7.1.0|w 1.000, Blunder 8.5.5|b 1.000, Blunder 8.5.5|w 1.000, FabChess v1.16 BMI2|b 6.600, FabChess v1.16 BMI2|w 6.200, Leorik 2.1|b 1.053, Leorik 2.1|w 1.000, Leorik 2.4|b 2.000, Leorik 2.4|w 1.733, Nawito-22.07|b 2.062, Nawito-22.07|w 1.000, Puffin 5.0|b 5.333, Puffin 5.0|w 5.467, Stash v30.0|b 12.400, Stash v30.0|w 12.533, Weiss 1.1|b 6.133, Weiss 1.1|w 5.667
+draw   games scored  120, weights (population over games scored) Blunder 7.1.0 2.200, Blunder 8.5.5 2.167, FabChess v1.16 BMI2 2.300, Leorik 2.1 2.250, Leorik 2.4 2.312, Nawito-22.07 2.286, Puffin 5.0 2.250, Stash v30.0 2.222, Weiss 1.1 2.286
+audit  games scored   40, weights (population over games scored) Blunder 7.1.0 19.000, Blunder 8.5.5 30.000, FabChess v1.16 BMI2 26.714, Leorik 2.1 31.500, Leorik 2.4 23.500, Nawito-22.07 21.667, Puffin 5.0 24.625, Stash v30.0 25.500, Weiss 1.1 24.429
+win    games scored   60, weights (population over games scored) Blunder 7.1.0 63.100, Blunder 8.5.5 64.000, FabChess v1.16 BMI2 60.750, Leorik 2.1 62.778, Leorik 2.4 60.125, Nawito-22.07 63.500, Puffin 5.0 54.600, Stash v30.0 50.500, Weiss 1.1 57.600
+
+=== GAMES THE TWO REPLAYS REFUSED (RP1): 0, dropped from the sample and never replaced ===
+
+=== TERMINATIONS NEITHER NORMAL NOR ADJUDICATION, chesso not at fault (RP11): 0, flagged, never H ===
+positions with no legal move, valued by the rules (W3): 3
+tablebase positions flagged uncertain by the counter (U3): 0, events whose m_d they touch: 0
+screened-in draws 120: events 72, the screen's false positives (no P_w) 48; events that ended before v fell to +50 (RP15) 0
+
+=== LOSSES: 236 events ===
+flag matrix (every predicate that holds; class by precedence H B R U T K M S V L O)
+  game   anchor         col class flags      shape           harness / termination
+  433    Blunder 7.1.0  w   L     L          slide           adjudication
+  1456   Blunder 7.1.0  w   S     S          one error       adjudication
+  3372   Blunder 7.1.0  w   O     -          one error       adjudication
+  482    Blunder 7.1.0  b   O     -          one error       adjudication
+  1369   Blunder 7.1.0  b   S     S          one error       adjudication
+  1653   Blunder 7.1.0  b   O     -          one error       adjudication
+  4048   Blunder 7.1.0  b   S     S          one error       adjudication
+  345    Blunder 8.5.5  w   U     UL         slide           adjudication
+  1014   Blunder 8.5.5  w   O     -          one error       adjudication
+  1338   Blunder 8.5.5  w   S     S          one error       adjudication
+  3478   Blunder 8.5.5  w   L     L          slide           adjudication
+  3672   Blunder 8.5.5  w   U     UL         slide           adjudication
+  3745   Blunder 8.5.5  w   O     -          one error       adjudication
+  5044   Blunder 8.5.5  w   S     S          one error       adjudication
+  5820   Blunder 8.5.5  w   O     -          one error       adjudication
+  979    Blunder 8.5.5  b   L     L          slide           adjudication
+  2205   Blunder 8.5.5  b   O     -          one error       adjudication
+  2546   Blunder 8.5.5  b   O     -          one error       adjudication
+  2991   Blunder 8.5.5  b   U     UL         slide           adjudication
+  3552   Blunder 8.5.5  b   S     S          one error       adjudication
+  4286   Blunder 8.5.5  b   S     S          one error       adjudication
+  4598   Blunder 8.5.5  b   O     -          one error       adjudication
+  4854   Blunder 8.5.5  b   O     -          one error       adjudication
+  4937   Blunder 8.5.5  b   L     L          slide           adjudication
+  5517   Blunder 8.5.5  b   S     S          one error       adjudication
+  5805   Blunder 8.5.5  b   S     S          one error       adjudication
+  407    FabChess v1.16 w   O     -          one error       adjudication
+  622    FabChess v1.16 w   O     -          one error       adjudication
+  1459   FabChess v1.16 w   O     -          one error       adjudication
+  2441   FabChess v1.16 w   O     -          one error       adjudication
+  2589   FabChess v1.16 w   L     L          slide           adjudication
+  2823   FabChess v1.16 w   L     L          slide           adjudication
+  2912   FabChess v1.16 w   O     -          one error       adjudication
+  2947   FabChess v1.16 w   U     UL         slide           adjudication
+  3050   FabChess v1.16 w   O     -          one error       adjudication
+  3993   FabChess v1.16 w   O     -          one error       adjudication
+  4298   FabChess v1.16 w   L     L          slide           adjudication
+  4463   FabChess v1.16 w   S     S          one error       adjudication
+  4906   FabChess v1.16 w   O     -          one error       adjudication
+  5411   FabChess v1.16 w   L     L          slide           adjudication
+  5934   FabChess v1.16 w   O     -          one error       adjudication
+  718    FabChess v1.16 b   L     L          slide           adjudication
+  965    FabChess v1.16 b   V     V          one error       adjudication
+  1224   FabChess v1.16 b   O     -          one error       adjudication
+  1331   FabChess v1.16 b   O     -          one error       adjudication
+  2229   FabChess v1.16 b   U     UL         slide           adjudication
+  2245   FabChess v1.16 b   S     S          one error       adjudication
+  2305   FabChess v1.16 b   U     UL         slide           adjudication
+  2697   FabChess v1.16 b   S     S          one error       adjudication
+  2769   FabChess v1.16 b   U     UL         slide           adjudication
+  2910   FabChess v1.16 b   O     -          one error       adjudication
+  3269   FabChess v1.16 b   L     L          slide           adjudication
+  4459   FabChess v1.16 b   S     S          one error       adjudication
+  4682   FabChess v1.16 b   O     -          one error       adjudication
+  5180   FabChess v1.16 b   S     S          one error       adjudication
+  5357   FabChess v1.16 b   O     -          one error       adjudication
+  1660   Leorik 2.1     w   O     -          one error       adjudication
+  1952   Leorik 2.1     w   O     -          one error       adjudication
+  2041   Leorik 2.1     w   O     -          one error       adjudication
+  2220   Leorik 2.1     w   S     S          one error       adjudication
+  3075   Leorik 2.1     w   O     -          one error       adjudication
+  3694   Leorik 2.1     w   O     -          one error       adjudication
+  4193   Leorik 2.1     w   S     S          one error       adjudication
+  4232   Leorik 2.1     w   L     L          slide           adjudication
+  4399   Leorik 2.1     w   O     -          one error       adjudication
+  4807   Leorik 2.1     w   S     S          one error       adjudication
+  5562   Leorik 2.1     w   S     S          one error       adjudication
+  199    Leorik 2.1     b   S     S          one error       adjudication
+  793    Leorik 2.1     b   S     S          one error       adjudication
+  1296   Leorik 2.1     b   O     -          one error       adjudication
+  1601   Leorik 2.1     b   S     S          one error       adjudication
+  2325   Leorik 2.1     b   O     -          one error       adjudication
+  2472   Leorik 2.1     b   L     L          slide           adjudication
+  2522   Leorik 2.1     b   O     -          one error       adjudication
+  2740   Leorik 2.1     b   O     -          one error       adjudication
+  2850   Leorik 2.1     b   U     UL         slide           adjudication
+  3910   Leorik 2.1     b   L     L          slide           adjudication
+  4457   Leorik 2.1     b   H     HU         no P_l          adjudication disputed
+  4581   Leorik 2.1     b   O     -          one error       adjudication
+  4788   Leorik 2.1     b   S     S          one error       adjudication
+  5169   Leorik 2.1     b   S     S          one error       adjudication
+  5244   Leorik 2.1     b   O     -          one error       adjudication
+  5308   Leorik 2.1     b   O     -          one error       adjudication
+  5362   Leorik 2.1     b   O     -          one error       adjudication
+  5493   Leorik 2.1     b   S     S          one error       adjudication
+  5782   Leorik 2.1     b   L     L          slide           adjudication
+  296    Leorik 2.4     w   L     L          slide           adjudication
+  399    Leorik 2.4     w   U     UL         slide           adjudication
+  515    Leorik 2.4     w   O     -          one error       adjudication
+  693    Leorik 2.4     w   O     -          one error       adjudication
+  870    Leorik 2.4     w   O     -          one error       adjudication
+  993    Leorik 2.4     w   O     -          one error       adjudication
+  1022   Leorik 2.4     w   O     -          one error       adjudication
+  1808   Leorik 2.4     w   S     S          one error       adjudication
+  2093   Leorik 2.4     w   O     -          one error       adjudication
+  2723   Leorik 2.4     w   S     S          one error       adjudication
+  2964   Leorik 2.4     w   O     -          one error       adjudication
+  3769   Leorik 2.4     w   S     S          one error       adjudication
+  4605   Leorik 2.4     w   O     -          one error       adjudication
+  5067   Leorik 2.4     w   S     S          one error       adjudication
+  5929   Leorik 2.4     w   L     L          slide           adjudication
+  294    Leorik 2.4     b   S     S          one error       adjudication
+  943    Leorik 2.4     b   S     S          one error       adjudication
+  994    Leorik 2.4     b   O     -          one error       adjudication
+  1194   Leorik 2.4     b   O     -          one error       adjudication
+  1217   Leorik 2.4     b   O     -          one error       adjudication
+  1611   Leorik 2.4     b   L     L          slide           adjudication
+  2563   Leorik 2.4     b   O     -          one error       adjudication
+  3282   Leorik 2.4     b   S     S          one error       adjudication
+  3350   Leorik 2.4     b   L     L          slide           adjudication
+  3412   Leorik 2.4     b   H     HU         no P_l          adjudication disputed
+  3593   Leorik 2.4     b   L     L          slide           adjudication
+  3662   Leorik 2.4     b   O     -          one error       adjudication
+  3774   Leorik 2.4     b   O     -          one error       adjudication
+  5249   Leorik 2.4     b   L     L          slide           adjudication
+  5951   Leorik 2.4     b   L     L          slide           adjudication
+  137    Nawito-22.07   w   L     L          slide           adjudication
+  374    Nawito-22.07   w   V     VL         slide           adjudication
+  821    Nawito-22.07   w   L     L          slide           adjudication
+  1661   Nawito-22.07   w   S     S          one error       adjudication
+  1774   Nawito-22.07   w   O     -          one error       adjudication
+  1933   Nawito-22.07   w   O     -          one error       adjudication
+  2317   Nawito-22.07   w   O     -          one error       adjudication
+  2602   Nawito-22.07   w   U     UL         slide           adjudication
+  3530   Nawito-22.07   w   O     -          one error       adjudication
+  4198   Nawito-22.07   w   L     L          slide           adjudication
+  4684   Nawito-22.07   w   S     S          one error       adjudication
+  4849   Nawito-22.07   w   L     L          slide           adjudication
+  5690   Nawito-22.07   w   O     -          one error       adjudication
+  5798   Nawito-22.07   w   O     -          one error       adjudication
+  130    Nawito-22.07   b   L     L          slide           adjudication
+  331    Nawito-22.07   b   O     -          one error       adjudication
+  1054   Nawito-22.07   b   L     L          slide           adjudication
+  1123   Nawito-22.07   b   L     L          slide           adjudication
+  1184   Nawito-22.07   b   O     -          one error       adjudication
+  1299   Nawito-22.07   b   V     VL         slide           adjudication
+  1557   Nawito-22.07   b   L     L          slide           adjudication
+  2460   Nawito-22.07   b   U     UL         slide           adjudication
+  2741   Nawito-22.07   b   S     S          one error       adjudication
+  3152   Nawito-22.07   b   S     S          one error       adjudication
+  3194   Nawito-22.07   b   O     -          one error       adjudication
+  3516   Nawito-22.07   b   S     S          one error       adjudication
+  4668   Nawito-22.07   b   L     L          slide           adjudication
+  4686   Nawito-22.07   b   U     UVL        slide           adjudication
+  5407   Nawito-22.07   b   O     -          one error       adjudication
+  5868   Nawito-22.07   b   S     S          one error       adjudication
+  264    Puffin 5.0     w   L     L          slide           adjudication
+  769    Puffin 5.0     w   O     -          one error       adjudication
+  786    Puffin 5.0     w   O     -          one error       adjudication
+  1288   Puffin 5.0     w   S     S          one error       adjudication
+  1529   Puffin 5.0     w   H     HU         no P_l          adjudication disputed
+  1609   Puffin 5.0     w   O     -          one error       adjudication
+  1793   Puffin 5.0     w   O     -          one error       adjudication
+  2400   Puffin 5.0     w   O     -          one error       adjudication
+  3335   Puffin 5.0     w   L     L          slide           adjudication
+  3641   Puffin 5.0     w   O     -          one error       adjudication
+  4221   Puffin 5.0     w   U     UVL        slide           adjudication
+  4525   Puffin 5.0     w   U     UL         slide           adjudication
+  4615   Puffin 5.0     w   O     -          one error       adjudication
+  5570   Puffin 5.0     w   O     -          one error       adjudication
+  5786   Puffin 5.0     w   O     -          one error       adjudication
+  171    Puffin 5.0     b   L     L          slide           adjudication
+  748    Puffin 5.0     b   L     L          slide           adjudication
+  983    Puffin 5.0     b   S     S          one error       adjudication
+  1203   Puffin 5.0     b   S     S          one error       adjudication
+  2645   Puffin 5.0     b   O     -          one error       adjudication
+  3088   Puffin 5.0     b   L     L          slide           adjudication
+  3251   Puffin 5.0     b   U     UL         slide           adjudication
+  3950   Puffin 5.0     b   O     -          one error       adjudication
+  4097   Puffin 5.0     b   O     -          one error       adjudication
+  4287   Puffin 5.0     b   L     L          slide           adjudication
+  4509   Puffin 5.0     b   L     L          slide           adjudication
+  5606   Puffin 5.0     b   O     -          one error       adjudication
+  5653   Puffin 5.0     b   L     L          slide           adjudication
+  5917   Puffin 5.0     b   L     L          slide           adjudication
+  5989   Puffin 5.0     b   L     L          slide           adjudication
+  356    Stash v30.0    w   L     L          slide           adjudication
+  585    Stash v30.0    w   S     S          one error       adjudication
+  677    Stash v30.0    w   O     -          one error       adjudication
+  1186   Stash v30.0    w   V     VL         slide           adjudication
+  1295   Stash v30.0    w   L     L          slide           adjudication
+  1976   Stash v30.0    w   O     -          one error       adjudication
+  2172   Stash v30.0    w   S     S          one error       adjudication
+  2247   Stash v30.0    w   L     L          slide           adjudication
+  2501   Stash v30.0    w   O     -          one error       adjudication
+  2667   Stash v30.0    w   O     -          one error       adjudication
+  4772   Stash v30.0    w   S     S          one error       adjudication
+  4945   Stash v30.0    w   L     L          slide           adjudication
+  5141   Stash v30.0    w   L     L          slide           adjudication
+  5632   Stash v30.0    w   O     -          one error       adjudication
+  5886   Stash v30.0    w   L     L          slide           adjudication
+  56     Stash v30.0    b   L     L          slide           adjudication
+  178    Stash v30.0    b   S     S          one error       adjudication
+  396    Stash v30.0    b   V     V          one error       adjudication
+  700    Stash v30.0    b   O     -          one error       adjudication
+  1943   Stash v30.0    b   S     S          one error       adjudication
+  2483   Stash v30.0    b   U     U          one error       adjudication
+  2732   Stash v30.0    b   O     -          one error       adjudication
+  2829   Stash v30.0    b   V     VL         slide           adjudication
+  2902   Stash v30.0    b   O     -          one error       adjudication
+  3025   Stash v30.0    b   L     L          slide           adjudication
+  3164   Stash v30.0    b   O     -          one error       adjudication
+  3384   Stash v30.0    b   O     -          one error       adjudication
+  3689   Stash v30.0    b   L     L          slide           adjudication
+  3881   Stash v30.0    b   L     L          slide           adjudication
+  5009   Stash v30.0    b   L     L          slide           adjudication
+  424    Weiss 1.1      w   O     -          one error       adjudication
+  545    Weiss 1.1      w   O     -          one error       adjudication
+  630    Weiss 1.1      w   O     -          one error       adjudication
+  2499   Weiss 1.1      w   O     -          one error       adjudication
+  2571   Weiss 1.1      w   U     UL         slide           adjudication
+  3250   Weiss 1.1      w   O     -          one error       adjudication
+  3382   Weiss 1.1      w   O     -          one error       adjudication
+  3512   Weiss 1.1      w   O     -          one error       adjudication
+  4008   Weiss 1.1      w   O     -          one error       adjudication
+  4153   Weiss 1.1      w   L     L          slide           adjudication
+  4837   Weiss 1.1      w   L     L          slide           adjudication
+  4980   Weiss 1.1      w   S     S          one error       adjudication
+  5275   Weiss 1.1      w   O     -          one error       adjudication
+  5597   Weiss 1.1      w   S     S          one error       adjudication
+  5727   Weiss 1.1      w   O     -          one error       adjudication
+  209    Weiss 1.1      b   L     L          slide           adjudication
+  249    Weiss 1.1      b   L     L          slide           adjudication
+  478    Weiss 1.1      b   O     -          one error       adjudication
+  1023   Weiss 1.1      b   L     L          slide           adjudication
+  1937   Weiss 1.1      b   L     L          slide           adjudication
+  2186   Weiss 1.1      b   L     L          slide           adjudication
+  2482   Weiss 1.1      b   O     -          one error       adjudication
+  2604   Weiss 1.1      b   O     -          one error       adjudication
+  2674   Weiss 1.1      b   O     -          one error       adjudication
+  2784   Weiss 1.1      b   U     UL         slide           adjudication
+  3521   Weiss 1.1      b   O     -          one error       adjudication
+  3540   Weiss 1.1      b   O     -          one error       adjudication
+  4030   Weiss 1.1      b   O     -          one error       adjudication
+  5103   Weiss 1.1      b   S     S          one error       adjudication
+  5160   Weiss 1.1      b   O     -          one error       adjudication
+classes (count; weighted share, Wilson 95 % on Kish's effective n)
+  H    3    0.8% [0.2%, 4.1%]  n_eff 140.7
+  B    0    0.0% [0.0%, 2.7%]  n_eff 140.7
+  R    0    0.0% [0.0%, 2.7%]  n_eff 140.7
+  U   18    7.3% [4.0%, 12.8%]  n_eff 140.7
+  T    0    0.0% [0.0%, 2.7%]  n_eff 140.7
+  K    0    0.0% [0.0%, 2.7%]  n_eff 140.7
+  M    0    0.0% [0.0%, 2.7%]  n_eff 140.7
+  S   48   16.1% [10.9%, 23.0%]  n_eff 140.7
+  V    6    4.4% [2.1%, 9.2%]  n_eff 140.7
+  L   58   28.8% [22.0%, 36.8%]  n_eff 140.7
+  O  103   42.7% [34.8%, 50.9%]  n_eff 140.7
+share in O: 43.6%  -- OVER A QUARTER: the categories do not describe these events (f)
+WHEN
+  decisive moves by move number (events, weighted share)
+  21-40            130   55.2%
+  41-60             53   27.8%
+  61-80             21    7.0%
+  9-20              22    6.9%
+  over 80            7    3.1%
+  by phase band (the engine's own phase) (events, weighted share)
+  early middlegame   113   48.1%
+  endgame           36   14.0%
+  late middlegame    47   20.5%
+  opening           37   17.4%
+  by material class before m_d (events, weighted share)
+  MM                 2    0.7%
+  MM imbalanced      8    2.4%
+  Q1 imbalanced      7    1.7%
+  QQ                67   27.2%
+  QQ imbalanced     89   40.9%
+  R1 imbalanced     11    5.8%
+  RR                33   14.2%
+  RR imbalanced     16    7.1%
+HOW
+  one error against slide (events, weighted share)
+  no P_l             3    0.8%
+  one error        154   61.7%
+  slide             79   37.5%
+  chesso's own score less v at P_h/P_w: median -5, mean -27.1 over 236
+  chesso's own score less v at m_d: median +12, mean +9.1 over 233
+  depth at m_d less the game's median depth: median +0 over 233
+  time on m_d: median 338 ms; clock before it: median 6417 ms, lowest 2990 ms
+  the anchor's own score at its reply (its side): median +186 over 233
+AGAINST WHOM (class mix per anchor and colour: count, weighted share, Wilson 95 % on Kish's n)
+  Blunder 7.1.0        w  n 3: S 1 33.3% [6.1%, 79.2%]; L 1 33.3% [6.1%, 79.2%]; O 1 33.3% [6.1%, 79.2%]
+  Blunder 7.1.0        b  n 4: S 2 50.0% [15.0%, 85.0%]; O 2 50.0% [15.0%, 85.0%]
+  Blunder 8.5.5        w  n 8: U 2 25.0% [7.1%, 59.1%]; S 2 25.0% [7.1%, 59.1%]; L 1 12.5% [2.2%, 47.1%]; O 3 37.5% [13.7%, 69.4%]
+  Blunder 8.5.5        b  n 11: U 1 9.1% [1.6%, 37.7%]; S 4 36.4% [15.2%, 64.6%]; L 2 18.2% [5.1%, 47.7%]; O 4 36.4% [15.2%, 64.6%]
+  FabChess v1.16 BMI2  w  n 15: U 1 6.7% [1.2%, 29.8%]; S 1 6.7% [1.2%, 29.8%]; L 4 26.7% [10.9%, 52.0%]; O 9 60.0% [35.7%, 80.2%]
+  FabChess v1.16 BMI2  b  n 15: U 3 20.0% [7.0%, 45.2%]; S 4 26.7% [10.9%, 52.0%]; V 1 6.7% [1.2%, 29.8%]; L 2 13.3% [3.7%, 37.9%]; O 5 33.3% [15.2%, 58.3%]
+  Leorik 2.1           w  n 11: S 4 36.4% [15.2%, 64.6%]; L 1 9.1% [1.6%, 37.7%]; O 6 54.5% [28.0%, 78.7%]
+  Leorik 2.1           b  n 19: H 1 5.3% [0.9%, 24.6%]; U 1 5.3% [0.9%, 24.6%]; S 6 31.6% [15.4%, 54.0%]; L 3 15.8% [5.5%, 37.6%]; O 8 42.1% [23.1%, 63.7%]
+  Leorik 2.4           w  n 15: U 1 6.7% [1.2%, 29.8%]; S 4 26.7% [10.9%, 52.0%]; L 2 13.3% [3.7%, 37.9%]; O 8 53.3% [30.1%, 75.2%]
+  Leorik 2.4           b  n 15: H 1 6.7% [1.2%, 29.8%]; S 3 20.0% [7.0%, 45.2%]; L 5 33.3% [15.2%, 58.3%]; O 6 40.0% [19.8%, 64.3%]
+  Nawito-22.07         w  n 14: U 1 7.1% [1.3%, 31.5%]; S 2 14.3% [4.0%, 39.9%]; V 1 7.1% [1.3%, 31.5%]; L 4 28.6% [11.7%, 54.6%]; O 6 42.9% [21.4%, 67.4%]
+  Nawito-22.07         b  n 16: U 2 12.5% [3.5%, 36.0%]; S 4 25.0% [10.2%, 49.5%]; V 1 6.2% [1.1%, 28.3%]; L 5 31.2% [14.2%, 55.6%]; O 4 25.0% [10.2%, 49.5%]
+  Puffin 5.0           w  n 15: H 1 6.7% [1.2%, 29.8%]; U 2 13.3% [3.7%, 37.9%]; S 1 6.7% [1.2%, 29.8%]; L 2 13.3% [3.7%, 37.9%]; O 9 60.0% [35.7%, 80.2%]
+  Puffin 5.0           b  n 15: U 1 6.7% [1.2%, 29.8%]; S 2 13.3% [3.7%, 37.9%]; L 8 53.3% [30.1%, 75.2%]; O 4 26.7% [10.9%, 52.0%]
+  Stash v30.0          w  n 15: S 3 20.0% [7.0%, 45.2%]; V 1 6.7% [1.2%, 29.8%]; L 6 40.0% [19.8%, 64.3%]; O 5 33.3% [15.2%, 58.3%]
+  Stash v30.0          b  n 15: U 1 6.7% [1.2%, 29.8%]; S 2 13.3% [3.7%, 37.9%]; V 2 13.3% [3.7%, 37.9%]; L 5 33.3% [15.2%, 58.3%]; O 5 33.3% [15.2%, 58.3%]
+  Weiss 1.1            w  n 15: U 1 6.7% [1.2%, 29.8%]; S 2 13.3% [3.7%, 37.9%]; L 2 13.3% [3.7%, 37.9%]; O 10 66.7% [41.7%, 84.8%]
+  Weiss 1.1            b  n 15: U 1 6.7% [1.2%, 29.8%]; S 1 6.7% [1.2%, 29.8%]; L 5 33.3% [15.2%, 58.3%]; O 8 53.3% [30.1%, 75.2%]
+
+=== DRAWS FROM A WON POSITION, screened in: 72 events ===
+flag matrix (every predicate that holds; class by precedence H B R U T K M S V L O)
+  game   anchor         col class flags      shape           harness / termination
+  3322   Blunder 7.1.0  w   O     -          one error       adjudication
+  3499   Blunder 7.1.0  b   S     S          one error       adjudication
+  2008   Blunder 8.5.5  w   O     -          one error       normal
+  2737   Blunder 8.5.5  b   O     -          one error       adjudication
+  182    FabChess v1.16 b   O     -          one error       normal
+  259    FabChess v1.16 b   O     -          one error       adjudication
+  543    FabChess v1.16 w   O     -          one error       normal
+  1179   FabChess v1.16 b   O     -          one error       normal
+  1301   FabChess v1.16 w   O     -          one error       normal
+  1610   FabChess v1.16 b   K     K          one error       normal
+  1780   FabChess v1.16 w   O     -          one error       adjudication
+  1973   FabChess v1.16 b   O     -          one error       adjudication
+  2562   FabChess v1.16 w   L     L          slide           adjudication
+  3155   FabChess v1.16 w   L     L          slide           adjudication
+  4081   FabChess v1.16 w   O     -          one error       adjudication
+  4186   FabChess v1.16 w   L     L          slide           adjudication
+  5339   FabChess v1.16 b   O     -          one error       normal
+  334    Leorik 2.1     w   O     -          one error       adjudication
+  4753   Leorik 2.1     w   O     -          one error       normal
+  5004   Leorik 2.1     w   S     S          one error       adjudication
+  5592   Leorik 2.1     w   O     -          one error       adjudication
+  260    Leorik 2.4     b   O     -          one error       normal
+  1836   Leorik 2.4     b   O     -          one error       normal
+  2237   Leorik 2.4     b   S     S          one error       normal
+  3096   Leorik 2.4     b   O     -          one error       adjudication
+  3116   Leorik 2.4     w   O     -          one error       normal
+  3161   Leorik 2.4     w   O     -          one error       normal
+  3166   Leorik 2.4     b   O     -          one error       normal
+  3311   Leorik 2.4     w   O     -          one error       normal
+  1380   Nawito-22.07   b   O     -          one error       normal
+  1544   Nawito-22.07   w   O     -          one error       normal
+  1820   Nawito-22.07   w   O     -          one error       adjudication
+  1839   Nawito-22.07   b   O     -          one error       normal
+  2291   Nawito-22.07   w   L     L          slide           adjudication
+  2298   Nawito-22.07   b   L     L          slide           normal
+  2395   Nawito-22.07   b   O     -          one error       normal
+  2676   Nawito-22.07   w   O     -          one error       adjudication
+  3139   Nawito-22.07   w   O     -          one error       normal
+  5139   Nawito-22.07   b   O     -          one error       adjudication
+  991    Puffin 5.0     w   O     -          one error       adjudication
+  1366   Puffin 5.0     b   O     -          one error       adjudication
+  2030   Puffin 5.0     w   O     -          one error       normal
+  3309   Puffin 5.0     b   O     -          one error       adjudication
+  3343   Puffin 5.0     w   O     -          one error       adjudication
+  3888   Puffin 5.0     w   O     -          one error       normal
+  4158   Puffin 5.0     b   O     -          one error       adjudication
+  4818   Puffin 5.0     w   L     L          slide           normal
+  5618   Puffin 5.0     w   O     -          one error       normal
+  5968   Puffin 5.0     w   L     L          slide           normal
+  402    Stash v30.0    w   O     -          one error       adjudication
+  546    Stash v30.0    b   O     -          one error       normal
+  764    Stash v30.0    w   U     UL         slide           normal
+  901    Stash v30.0    b   O     -          one error       normal
+  1019   Stash v30.0    w   O     -          one error       normal
+  3214   Stash v30.0    w   O     -          one error       normal
+  3273   Stash v30.0    b   O     -          one error       adjudication
+  3548   Stash v30.0    w   O     -          one error       normal
+  3714   Stash v30.0    w   O     -          one error       adjudication
+  4109   Stash v30.0    w   O     -          one error       normal
+  5023   Stash v30.0    w   O     -          one error       normal
+  5313   Stash v30.0    w   O     -          one error       normal
+  5450   Stash v30.0    w   U     U          one error       normal
+  508    Weiss 1.1      w   O     -          one error       normal
+  667    Weiss 1.1      b   O     -          one error       adjudication
+  1202   Weiss 1.1      b   O     -          one error       normal
+  1251   Weiss 1.1      b   K     K          one error       normal
+  1656   Weiss 1.1      b   O     -          one error       adjudication
+  1689   Weiss 1.1      b   S     S          one error       normal
+  1747   Weiss 1.1      b   O     -          one error       normal
+  1841   Weiss 1.1      b   O     -          one error       adjudication
+  3795   Weiss 1.1      b   O     -          one error       adjudication
+  5409   Weiss 1.1      w   O     -          one error       normal
+classes (count; weighted share, Wilson 95 % on Kish's effective n)
+  H    0    0.0% [0.0%, 5.1%]  n_eff 72.0
+  B    0    0.0% [0.0%, 5.1%]  n_eff 72.0
+  R    0    0.0% [0.0%, 5.1%]  n_eff 72.0
+  U    2    2.7% [0.7%, 9.5%]  n_eff 72.0
+  T    0    0.0% [0.0%, 5.1%]  n_eff 72.0
+  K    2    2.8% [0.8%, 9.6%]  n_eff 72.0
+  M    0    0.0% [0.0%, 5.1%]  n_eff 72.0
+  S    4    5.5% [2.2%, 13.4%]  n_eff 72.0
+  V    0    0.0% [0.0%, 5.1%]  n_eff 72.0
+  L    7    9.8% [4.8%, 18.8%]  n_eff 72.0
+  O   57   79.1% [68.4%, 86.9%]  n_eff 72.0
+share in O: 79.2%  -- OVER A QUARTER: the categories do not describe these events (f)
+WHEN
+  decisive moves by move number (events, weighted share)
+  21-40             14   19.5%
+  41-60             34   47.2%
+  61-80             15   20.8%
+  9-20               3    4.1%
+  over 80            6    8.5%
+  by phase band (the engine's own phase) (events, weighted share)
+  early middlegame    17   23.7%
+  endgame           33   45.9%
+  late middlegame    20   27.6%
+  opening            2    2.8%
+  by material class before m_d (events, weighted share)
+  MM                 2    2.7%
+  MM imbalanced      5    7.0%
+  Q1 imbalanced      2    2.8%
+  QQ                15   20.9%
+  QQ imbalanced     13   18.1%
+  R1 imbalanced      4    5.6%
+  RR                16   22.2%
+  RR imbalanced     15   20.7%
+HOW
+  one error against slide (events, weighted share)
+  one error         64   88.9%
+  slide              8   11.1%
+  chesso's own score less v at P_h/P_w: median -132, mean -152.9 over 72
+  chesso's own score less v at m_d: median -129, mean -146.8 over 72
+  depth at m_d less the game's median depth: median -1 over 72
+  time on m_d: median 201 ms; clock before it: median 6506 ms, lowest 3709 ms
+  the anchor's own score at its reply (its side): median -121 over 72
+AGAINST WHOM (class mix per anchor and colour: count, weighted share, Wilson 95 % on Kish's n)
+  Blunder 7.1.0        w  n 1: O 1 100.0% [20.7%, 100.0%]
+  Blunder 7.1.0        b  n 1: S 1 100.0% [20.7%, 100.0%]
+  Blunder 8.5.5        w  n 1: O 1 100.0% [20.7%, 100.0%]
+  Blunder 8.5.5        b  n 1: O 1 100.0% [20.7%, 100.0%]
+  FabChess v1.16 BMI2  w  n 7: L 3 42.9% [15.8%, 75.0%]; O 4 57.1% [25.0%, 84.2%]
+  FabChess v1.16 BMI2  b  n 6: K 1 16.7% [3.0%, 56.4%]; O 5 83.3% [43.6%, 97.0%]
+  Leorik 2.1           w  n 4: S 1 25.0% [4.6%, 69.9%]; O 3 75.0% [30.1%, 95.4%]
+  Leorik 2.4           w  n 3: O 3 100.0% [43.9%, 100.0%]
+  Leorik 2.4           b  n 5: S 1 20.0% [3.6%, 62.4%]; O 4 80.0% [37.6%, 96.4%]
+  Nawito-22.07         w  n 5: L 1 20.0% [3.6%, 62.4%]; O 4 80.0% [37.6%, 96.4%]
+  Nawito-22.07         b  n 5: L 1 20.0% [3.6%, 62.4%]; O 4 80.0% [37.6%, 96.4%]
+  Puffin 5.0           w  n 7: L 2 28.6% [8.2%, 64.1%]; O 5 71.4% [35.9%, 91.8%]
+  Puffin 5.0           b  n 3: O 3 100.0% [43.9%, 100.0%]
+  Stash v30.0          w  n 10: U 2 20.0% [5.7%, 51.0%]; O 8 80.0% [49.0%, 94.3%]
+  Stash v30.0          b  n 3: O 3 100.0% [43.9%, 100.0%]
+  Weiss 1.1            w  n 2: O 2 100.0% [34.2%, 100.0%]
+  Weiss 1.1            b  n 8: K 1 12.5% [2.2%, 47.1%]; S 1 12.5% [2.2%, 47.1%]; O 6 75.0% [40.9%, 92.9%]
+
+=== DRAWS FROM A WON POSITION, the audit (beside, never pooled; U5): 4 events ===
+The audit exists to measure what the screen missed; its classes are shown for comparison only and take no destination (N7).
+flag matrix (every predicate that holds; class by precedence H B R U T K M S V L O)
+  game   anchor         col class flags      shape           harness / termination
+  2255   Blunder 7.1.0  b   O     -          one error       normal
+  5501   Puffin 5.0     b   O     -          one error       adjudication
+  4395   Stash v30.0    b   O     -          one error       normal
+  3441   Weiss 1.1      b   U     UL         slide           normal
+classes (count; weighted share, Wilson 95 % on Kish's effective n)
+  H    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  B    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  R    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  U    1   26.1% [4.9%, 70.9%]  n_eff 4.0
+  T    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  K    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  M    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  S    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  V    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  L    0    0.0% [0.0%, 49.3%]  n_eff 4.0
+  O    3   73.9% [29.1%, 95.1%]  n_eff 4.0
+share in O: 75.0%  -- OVER A QUARTER: the categories do not describe these events (f)
+WHEN
+  decisive moves by move number (events, weighted share)
+  21-40              2   53.6%
+  41-60              2   46.4%
+  by phase band (the engine's own phase) (events, weighted share)
+  early middlegame     1   26.3%
+  endgame            1   20.3%
+  late middlegame     2   53.4%
+  by material class before m_d (events, weighted share)
+  QQ                 2   52.4%
+  QQ imbalanced      1   27.3%
+  R1 imbalanced      1   20.3%
+HOW
+  one error against slide (events, weighted share)
+  one error          3   73.9%
+  slide              1   26.1%
+  chesso's own score less v at P_h/P_w: median -199, mean -209.5 over 4
+  chesso's own score less v at m_d: median -199, mean -209.5 over 4
+  depth at m_d less the game's median depth: median +0 over 4
+  time on m_d: median 254 ms; clock before it: median 6915 ms, lowest 6545 ms
+  the anchor's own score at its reply (its side): median -19 over 4
+AGAINST WHOM (class mix per anchor and colour: count, weighted share, Wilson 95 % on Kish's n)
+  Blunder 7.1.0        b  n 1: O 1 100.0% [20.7%, 100.0%]
+  Puffin 5.0           b  n 1: O 1 100.0% [20.7%, 100.0%]
+  Stash v30.0          b  n 1: O 1 100.0% [20.7%, 100.0%]
+  Weiss 1.1            b  n 1: U 1 100.0% [20.7%, 100.0%]
+
+=== THE SAMPLED LOSSES AGAINST THE CONTROL WINS: per-game indicators (U1, U2) ===
+  T  losses   0.0% [0.0%, 2.7%] n_eff 140.7   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +0.0% [-6.0%, +2.7%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  losses   0.1% [0.0%, 2.8%] n_eff 140.7   control   1.7% [0.3%, 8.9%] n_eff 59.8   difference -1.6% [-8.8%, +1.5%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  M  losses   0.0% [0.0%, 2.7%] n_eff 140.7   control   3.4% [0.9%, 11.4%] n_eff 59.8   difference -3.4% [-11.4%, +0.2%]  printed beside; reproduction decides (i), not this comparison
+  S  losses  32.1% [25.0%, 40.2%] n_eff 140.7   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +32.1% [+22.8%, +40.2%]  (ii) phase three: the difference's interval is above zero
+  V  losses   9.9% [6.0%, 15.9%] n_eff 140.7   control   8.6% [3.8%, 18.4%] n_eff 59.8   difference +1.3% [-9.3%, +9.0%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  B  no control predicate (U1): (ii) by count and interval, no control test: 0 events,   0.0% [0.0%, 2.7%]
+  L  no control predicate (U1): (ii) by count and interval, no control test: 58 events,  28.8% [22.0%, 36.8%]
+
+=== THE SCREENED-IN DRAWS WITH AN EVENT AGAINST THE CONTROL WINS: per-game indicators (U1, U2, RP15) ===
+  T  event   0.0% [0.0%, 5.1%] n_eff 72.0   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +0.0% [-6.0%, +5.1%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  event   2.8% [0.8%, 9.6%] n_eff 72.0   control   1.7% [0.3%, 8.9%] n_eff 59.8   difference +1.1% [-6.4%, +8.1%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  M  event   0.0% [0.0%, 5.1%] n_eff 72.0   control   3.4% [0.9%, 11.4%] n_eff 59.8   difference -3.4% [-11.4%, +2.2%]  printed beside; reproduction decides (i), not this comparison
+  S  event   8.3% [3.9%, 17.0%] n_eff 72.0   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +8.3% [+0.8%, +17.0%]  (ii) phase three: the difference's interval is above zero
+  V  event  52.8% [41.4%, 63.9%] n_eff 72.0   control   8.6% [3.8%, 18.4%] n_eff 59.8   difference +44.2% [+29.2%, +56.3%]  (ii) phase three: the difference's interval is above zero
+
+comparisons made in frame A: 10 (losses 5, draws 5), each at 95 %; no correction for multiplicity is applied (U2, RP15)
+
+=== WHERE EACH CLASS GOES, (g) ===
+  H, loss: (iii) noise: adjudication dispute, its rate per pairing to S380 beside S377's count                   3
+  K, draw: (iii) noise: the difference's interval reaches zero; the difference is above zero (draws against the control, RP15) 2
+  L, draw: (ii) phase three by count and interval, no control test                                               7
+  L, loss: (ii) phase three by count and interval, no control test                                               58
+  O, draw: none: an audit event, classed and shown for comparison only (N7)                                      3
+  O, draw: other, counted for rule (f)                                                                           57
+  O, loss: other, counted for rule (f)                                                                           103
+  S, draw: (ii) phase three: the difference's interval is above zero (draws against the control, RP15)           4
+  S, loss: (ii) phase three: the difference's interval is above zero                                             48
+  U, draw: (iii) noise: not confirmed                                                                            2
+  U, draw: none: an audit event, classed and shown for comparison only (N7)                                      1
+  U, loss: (iii) noise: not confirmed                                                                            18
+  V, loss: (iii) noise: the difference's interval reaches zero; the difference is above zero                     6
+
+=== ADJUDICATION DISPUTES PER PAIRING, for S380 beside S377's count ((g)(iii), RP10) ===
+  losses             Blunder 7.1.0          0 of   7 sampled    0.0% [0.0%, 35.4%]
+  losses             Blunder 8.5.5          0 of  19 sampled    0.0% [0.0%, 16.8%]
+  losses             FabChess v1.16 BMI2    0 of  30 sampled    0.0% [0.0%, 11.4%]
+  losses             Leorik 2.1             1 of  30 sampled    3.4% [0.6%, 16.8%]
+  losses             Leorik 2.4             1 of  30 sampled    3.6% [0.7%, 17.1%]
+  losses             Nawito-22.07           0 of  30 sampled    0.0% [0.0%, 12.5%]
+  losses             Puffin 5.0             1 of  30 sampled    3.4% [0.6%, 16.7%]
+  losses             Stash v30.0            0 of  30 sampled    0.0% [0.0%, 11.4%]
+  losses             Weiss 1.1              0 of  30 sampled    0.0% [0.0%, 11.4%]
+  screened-in draws  Blunder 7.1.0          0 of   5 sampled    0.0% [0.0%, 43.4%]
+  screened-in draws  Blunder 8.5.5          0 of   6 sampled    0.0% [0.0%, 39.0%]
+  screened-in draws  FabChess v1.16 BMI2    0 of  20 sampled    0.0% [0.0%, 16.1%]
+  screened-in draws  Leorik 2.1             0 of   4 sampled    0.0% [0.0%, 49.0%]
+  screened-in draws  Leorik 2.4             0 of  16 sampled    0.0% [0.0%, 19.4%]
+  screened-in draws  Nawito-22.07           0 of  21 sampled    0.0% [0.0%, 15.5%]
+  screened-in draws  Puffin 5.0             0 of  16 sampled    0.0% [0.0%, 19.4%]
+  screened-in draws  Stash v30.0            0 of  18 sampled    0.0% [0.0%, 17.6%]
+  screened-in draws  Weiss 1.1              0 of  14 sampled    0.0% [0.0%, 21.5%]
+
+the audit: 4 of 40 screened-out draws hold a P_w; miss rate   9.3% [3.5%, 22.2%]; times the frame's whole screened-out population 1009: 94 [36, 224] won draws the screen left (U5, RP2)
+
+=== SEARCH OR EVALUATION: chesso asked again at 4000000 and 64000000 nodes, each answer costed by this step's own value function at 1000000 nodes, the tablebase first (DEC-033, RP8) ===
+  S  52 asked: cost 101.5 -> 25.9 cp a move, 74.5% removed by the deeper search; describes a phase-three item and changes no class
+  V  6 asked: cost 57.8 -> 16.2 cp a move, 72.0% removed by the deeper search; describes a phase-three item and changes no class
+  L  65 asked: cost 70.0 -> 36.7 cp a move, 47.6% removed by the deeper search; describes a phase-three item and changes no class
+
+=== AGAINST WHOM, the whole frame (the census, no engine) ===
+  Blunder 7.1.0        w  games  334  W  321 D   10 L    3  score 97.6%
+  Blunder 7.1.0        b  games  334  W  310 D   20 L    4  score 95.8%
+  Blunder 8.5.5        w  games  334  W  292 D   34 L    8  score 92.5%
+  Blunder 8.5.5        b  games  334  W  284 D   39 L   11  score 90.9%
+  FabChess v1.16 BMI2  w  games  334  W  133 D  108 L   93  score 56.0%
+  FabChess v1.16 BMI2  b  games  334  W  110 D  125 L   99  score 51.6%
+  Leorik 2.1           w  games  334  W  284 D   39 L   11  score 90.9%
+  Leorik 2.1           b  games  334  W  281 D   33 L   20  score 89.1%
+  Leorik 2.4           w  games  334  W  247 D   61 L   26  score 83.1%
+  Leorik 2.4           b  games  334  W  234 D   70 L   30  score 80.5%
+  Nawito-22.07         w  games  334  W  268 D   52 L   14  score 88.0%
+  Nawito-22.07         b  games  334  W  240 D   61 L   33  score 81.0%
+  Puffin 5.0           w  games  334  W  140 D  112 L   82  score 58.7%
+  Puffin 5.0           b  games  334  W  133 D  121 L   80  score 57.9%
+  Stash v30.0          w  games  334  W   65 D   81 L  188  score 31.6%
+  Stash v30.0          b  games  334  W   36 D  112 L  186  score 27.5%
+  Weiss 1.1            w  games  334  W  153 D   96 L   85  score 60.2%
+  Weiss 1.1            b  games  334  W  135 D  107 L   92  score 56.4%
+pairs: chesso's points from the two games of a book line
+  Blunder 7.1.0        pairs  334  0: 0  0.5: 1  1: 9  1.5: 23  2: 301
+  Blunder 8.5.5        pairs  334  0: 0  0.5: 3  1: 20  1.5: 62  2: 249
+  FabChess v1.16 BMI2  pairs  334  0: 29  0.5: 62  1: 119  1.5: 77  2: 47
+  Leorik 2.1           pairs  334  0: 0  0.5: 1  1: 33  1.5: 65  2: 235
+  Leorik 2.4           pairs  334  0: 5  0.5: 12  1: 43  1.5: 101  2: 173
+  Nawito-22.07         pairs  334  0: 2  0.5: 8  1: 44  1.5: 87  2: 193
+  Puffin 5.0           pairs  334  0: 19  0.5: 52  1: 121  1.5: 83  2: 59
+  Stash v30.0          pairs  334  0: 103  0.5: 112  1: 79  1.5: 35  2: 5
+  Weiss 1.1            pairs  334  0: 26  0.5: 45  1: 113  1.5: 92  2: 58
+book lines lost with both colours: 154; v at the book exit, Stockfish at 1000000 nodes or the table, from the side to move (U6)
+  b0    Stash v30.0                              d4 Nf6 Nf3 g6 c4 Bg7 g3 O-O Bg2 d6 O-O c6 b3 Qa5 Bb2 Qh5  v 41 (w to move)
+  b1    Stash v30.0                              Nf3 Nf6 e3 g6 b4 Bg7 Bb2 O-O Be2 d6 c4 e5 d3 a5 b5 Nbd7  v 10 (w to move)
+  b2    Stash v30.0                              e4 c5 Nf3 Nc6 Bb5 d6 O-O Bd7 c3 Nf6 d4 Nxe4 Re1 Nf6 d5 Ne5  v 19 (w to move)
+  b3    Stash v30.0|FabChess v1.16 BMI2          g3 c5 Bg2 Nc6 c3 e5 d3 g6 a3 a5 a4 Bg7 Na3 Nge7 Nf3 O-O  v -2 (w to move)
+  b4    FabChess v1.16 BMI2|Stash v30.0          Nf3 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 Qb3 Nb6 d4 Bg7 e4 Bg4 Bb5+ c6  v 9 (w to move)
+  b5    Stash v30.0                              e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 c3 Nge7 a3 O-O b4 d5  v -12 (w to move)
+  b6    Stash v30.0|Weiss 1.1                    e4 e6 d3 d5 Qe2 Nf6 Nf3 Be7 g3 b5 Bg2 dxe4 dxe4 b4 c4 bxc3  v 10 (w to move)
+  b7    Nawito-22.07                             d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Ne2 d5 a3 Be7 cxd5 exd5 b4 Bd6  v -15 (w to move)
+  b8    Stash v30.0                              e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O Bd7 Re1 Be7 c3 O-O d4 a6  v 29 (w to move)
+  b9    Stash v30.0|Weiss 1.1                    e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 c4 dxc4 Nc3 Nc6 Be3 cxd4  v -14 (w to move)
+  b10   FabChess v1.16 BMI2|Stash v30.0          e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O f4 Qb6  v 60 (w to move)
+  b11   Leorik 2.4                               c4 e6 g3 d5 Nf3 dxc4 Qa4+ Nd7 Qxc4 b6 Bg2 Bb7 O-O Ngf6 b3 Be7  v -6 (w to move)
+  b12   FabChess v1.16 BMI2                      e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 Rg1 e5 Bb5+ Nbd7  v 62 (w to move)
+  b13   Stash v30.0                              c4 Nf6 Nc3 e6 Nf3 Bb4 Qc2 O-O a3 Bxc3 Qxc3 b6 b4 Bb7 Bb2 d6  v 28 (w to move)
+  b14   Stash v30.0|Leorik 2.4                   d4 d5 c4 c6 e3 Nf6 Nc3 a6 Nf3 b5 cxd5 cxd5 Bd3 Bb7 Ne5 Nbd7  v 13 (w to move)
+  b15   Stash v30.0                              Nf3 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3 Qxc3 d5 b4 dxc4 Qxc4 b6  v 25 (w to move)
+  b16   Stash v30.0                              e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Bc5 Nb3 Be7 c4 d6 Nc3 Nd7  v 51 (w to move)
+  b17   Weiss 1.1                                e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Qb6 Nb3 Nf6 Bd3 e6 O-O Be7 c4 d5  v 8 (w to move)
+  b18   Stash v30.0|Puffin 5.0                   e4 c5 Nf3 Nc6 Bb5 e6 b3 Nge7 Bb2 Ng6 h4 h5 g3 d5 Qe2 a6  v 72 (w to move)
+  b19   Weiss 1.1|Puffin 5.0                     g3 g6 Bg2 Bg7 d4 d6 e4 Nc6 Ne2 Bg4 Be3 Bxe2 Kxe2 Nf6 h3 O-O  v 41 (w to move)
+  b20   Stash v30.0                              Nf3 g6 d4 Bg7 e4 d6 Bd3 c5 dxc5 Qa5+ c3 Qxc5 O-O Nf6 h3 O-O  v 24 (w to move)
+  b21   Stash v30.0|Weiss 1.1                    e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Ne2 h5 h4 Bg4 c3 Nd7  v 4 (w to move)
+  b22   FabChess v1.16 BMI2|Stash v30.0          d4 d5 c4 dxc4 Nf3 Nf6 e3 Bg4 Bxc4 e6 Qb3 Bxf3 gxf3 Nbd7 Nc3 Nb6  v 40 (w to move)
+  b23   Stash v30.0                              d4 d5 c4 c6 Nf3 Nf6 e3 g6 b4 Bg7 Bb2 O-O Nbd2 Bg4 Qb3 Nbd7  v 0 (w to move)
+  b24   Stash v30.0                              e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 c6 Nxe5 d5 d3 Bd6 f4 Bc5  v -9 (w to move)
+  b25   Stash v30.0                              d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 Qxd5 e3 O-O Bd2 Bxc3 Bxc3 Rd8  v 27 (w to move)
+  b26   Puffin 5.0                               d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 b4 Nc6 a3 d6 Bb2 e5 dxe5 Ng4  v 28 (w to move)
+  b27   Puffin 5.0|Stash v30.0                   c4 Nf6 Nc3 e6 Nf3 c5 e3 Be7 d4 cxd4 exd4 O-O Bd3 d5 cxd5 exd5  v 16 (w to move)
+  b28   Puffin 5.0|Stash v30.0                   d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 b6 Bg2 Bb7 O-O Bxd2 Qxd2 d6  v 38 (w to move)
+  b29   Weiss 1.1                                c4 e6 Nc3 d5 d4 Nf6 Nf3 Be7 Bg5 O-O e3 h6 Bh4 b6 Qb3 dxc4  v 22 (w to move)
+  b30   Stash v30.0|Weiss 1.1                    c4 e6 g3 d5 Bg2 dxc4 Qc2 Nd7 Nf3 Ngf6 O-O Nb6 Na3 Bxa3 bxa3 Bd7  v -35 (w to move)
+  b31   Stash v30.0                              d4 Nf6 Nf3 e6 Bf4 b6 Nbd2 Bb7 e3 Be7 h3 O-O c3 c5 Bd3 cxd4  v 23 (w to move)
+  b32   FabChess v1.16 BMI2                      d4 Nf6 Nf3 e6 c4 Bb4+ Bd2 a5 e3 b6 Bd3 O-O Nc3 Ba6 O-O d5  v 20 (w to move)
+  b33   Weiss 1.1                                Nf3 d5 g3 Nc6 d4 Bf5 Bg2 e6 O-O Nf6 a3 Be7 b3 O-O Bb2 Ne4  v 13 (w to move)
+  b34   Leorik 2.4                               e4 c5 Nf3 e6 c4 Nc6 Nc3 Nd4 d3 Ne7 g3 Nec6 Bg2 g6 O-O Nxf3+  v 6 (w to move)
+  b35   Weiss 1.1|Stash v30.0                    d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8  v 46 (w to move)
+  b36   Stash v30.0                              b3 c5 Bb2 Nc6 c4 e5 d3 g6 Nc3 Bg7 g3 d6 Bg2 Be6 Nd5 Qd7  v 21 (w to move)
+  b37   Stash v30.0                              d4 Nf6 Nf3 g6 g3 Bg7 Bg2 d5 O-O O-O Bf4 c6 Qc1 c5 dxc5 Qa5  v 19 (w to move)
+  b38   Leorik 2.4                               e4 e6 Qe2 d5 exd5 Qxd5 Nc3 Qd8 g3 Bd7 Bg2 Bc6 Nf3 Nf6 O-O Be7  v 35 (w to move)
+  b39   Stash v30.0                              d4 d5 c4 dxc4 e4 Nc6 Be3 Nf6 Nc3 Ng4 Bxc4 Nxe3 fxe3 e5 Qh5 g6  v 52 (w to move)
+  b40   Stash v30.0|Weiss 1.1                    e4 c5 Nf3 e6 g3 Nc6 Bg2 Nf6 Qe2 d5 exd5 Nxd5 O-O Be7 Rd1 Bf6  v 45 (w to move)
+  b41   FabChess v1.16 BMI2                      Nf3 c5 g3 Nc6 Bg2 e5 e4 g6 O-O Bg7 d3 Nge7 c3 O-O Nh4 d5  v -58 (w to move)
+  b42   Stash v30.0                              Nf3 d5 g3 Bg4 Ne5 Bf5 c4 Nd7 Nxd7 Qxd7 Bg2 Be4 f3 Bxb1 Rxb1 dxc4  v 42 (w to move)
+  b43   Stash v30.0|Puffin 5.0                   d4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O O-O d5 Nbd2 c6 c4 Bf5 b3 Nbd7  v 7 (w to move)
+  b44   Weiss 1.1                                d4 Nf6 c4 e6 Nf3 b6 e3 Bb7 Bd3 Bb4+ Nbd2 Ne4 O-O f5 Qc2 Nxd2  v 68 (w to move)
+  b45   Stash v30.0                              d4 d5 Bf4 Nf6 e3 g6 Nf3 Bg7 Nbd2 O-O h3 c5 c3 b6 Be2 Bb7  v 16 (w to move)
+  b46   Weiss 1.1|FabChess v1.16 BMI2            c4 e5 Nc3 Nc6 g3 f5 Bg2 Nf6 d3 g6 e3 Bg7 Nge2 O-O Qd2 d6  v 17 (w to move)
+  b47   FabChess v1.16 BMI2|Stash v30.0          e4 c6 d4 d5 e5 Bf5 Be3 e6 Nd2 Nd7 Ngf3 Bg6 Be2 Nh6 O-O Be7  v 22 (w to move)
+  b48   FabChess v1.16 BMI2                      e4 e5 Nf3 Nc6 Nc3 Nf6 g3 Bc5 Bg2 d6 d3 a6 O-O Be6 Be3 O-O  v 16 (w to move)
+  b49   Stash v30.0                              Nf3 Nf6 g3 g6 Bg2 Bg7 c4 c6 O-O O-O d4 d5 Qa4 Nbd7 cxd5 Nb6  v 11 (w to move)
+  b50   Stash v30.0                              Nf3 Nf6 c4 c5 Nc3 Nc6 e3 e6 d4 d5 a3 cxd4 exd4 Be7 c5 O-O  v 36 (w to move)
+  b51   Puffin 5.0|FabChess v1.16 BMI2           d4 Nf6 c4 e6 Nf3 d5 e3 a6 Qc2 dxc4 Bxc4 b5 Bd3 Bb7 a4 b4  v 17 (w to move)
+  b52   Stash v30.0                              Nf3 c5 g3 g6 Bg2 Bg7 c4 Nc6 Nc3 e6 O-O Nge7 e4 O-O Ne1 d6  v -35 (w to move)
+  b53   Stash v30.0                              e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Nbd7 Nxf6+ Nxf6 Nf3 c5 Qe2 Qa5+  v 6 (w to move)
+  b54   Puffin 5.0                               c4 e5 g3 Nc6 Bg2 g6 Nc3 Bg7 e4 d6 Nge2 Bg4 f3 Be6 Nd5 Qd7  v 25 (w to move)
+  b55   Stash v30.0                              e4 c5 Na3 g6 g3 Bg7 Bg2 Nc6 d3 d6 f4 Nf6 Nf3 O-O O-O Rb8  v -21 (w to move)
+  b56   FabChess v1.16 BMI2                      d4 d5 Nf3 Nf6 c4 c6 e3 Bf5 cxd5 cxd5 Qb3 Qc7 Nc3 e6 Ne5 Nc6  v -6 (w to move)
+  b57   FabChess v1.16 BMI2                      d4 Nf6 c4 g6 Nc3 Bg7 e4 O-O Be3 d6 f3 e5 Nge2 Nbd7 Qd2 a6  v 64 (w to move)
+  b58   Stash v30.0                              Nf3 Nf6 d4 g6 Nc3 d5 Bf4 Bg7 e3 a6 Be2 Nbd7 Ne5 c6 O-O O-O  v 9 (w to move)
+  b59   Weiss 1.1|FabChess v1.16 BMI2            d4 Nf6 c4 e6 g3 d5 Bg2 c6 Nf3 Bb4+ Nbd2 dxc4 O-O b5 b3 cxb3  v 30 (w to move)
+  b60   Stash v30.0                              e4 d6 d4 Nf6 Nc3 e5 Nf3 exd4 Nxd4 Be7 Qf3 O-O Nf5 Bxf5 Qxf5 Nc6  v 68 (w to move)
+  b61   Stash v30.0                              d4 Nf6 c4 g6 Nf3 Bg7 g3 c6 Bg2 d5 b3 dxc4 bxc4 c5 Bb2 Qb6  v 13 (w to move)
+  b62   Stash v30.0                              g3 d5 Bg2 c6 Nf3 g6 O-O Bg7 c4 e5 cxd5 cxd5 d3 Nc6 Nc3 Nge7  v -12 (w to move)
+  b63   Stash v30.0                              d4 d5 c4 c6 Nf3 dxc4 e3 Be6 a4 Nf6 Nc3 g6 Ng5 Bd5 e4 h6  v 0 (w to move)
+  b64   Stash v30.0                              e4 e5 Nf3 Nc6 Nc3 Nf6 g3 Nd4 Bg2 Nxf3+ Qxf3 Bc5 h3 d6 Na4 Bb6  v 22 (w to move)
+  b65   Puffin 5.0|Stash v30.0                   Nf3 Nf6 g3 d5 Bg2 c6 O-O Bg4 d3 e6 Nbd2 Be7 e4 O-O Qe2 c5  v 38 (w to move)
+  b66   Weiss 1.1                                c4 e6 Nc3 d5 Nf3 Nf6 e3 Be7 b3 O-O Bb2 c5 d4 b6 Bd3 Bb7  v 4 (w to move)
+  b67   Stash v30.0                              e4 c5 Nf3 Nc6 Nc3 d6 d4 cxd4 Nxd4 Nf6 Bc4 Bd7 O-O e6 Be3 a6  v 14 (w to move)
+  b68   Puffin 5.0                               c4 e5 Nc3 Bb4 Nd5 Be7 d4 d6 Nf3 e4 Nd2 f5 Nb1 Nf6 Nxe7 Qxe7  v 12 (w to move)
+  b69   Weiss 1.1|Stash v30.0                    e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 c3 d3  v 13 (w to move)
+  b70   Stash v30.0                              d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 g3 dxc4 Bg2 b5 Ne5 Qb6 O-O Bb7  v 30 (w to move)
+  b71   Stash v30.0                              Nf3 d5 g3 Nf6 Bg2 c6 O-O Bf5 d3 e6 c4 Bc5 Nc3 O-O Na4 Be7  v 10 (w to move)
+  b72   Stash v30.0                              d4 Nf6 c4 e6 Nf3 d5 Nc3 Nbd7 Bg5 h6 Bh4 dxc4 e4 Be7 Qc2 Nb6  v 7 (w to move)
+  b73   Stash v30.0                              d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 a3 Be7 Bg5 h6 Bh4 O-O Nf3 Nbd7  v 24 (w to move)
+  b74   Stash v30.0                              e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 d6 cxd4 e6 a3 Bd7 Nbd2 dxe5  v -3 (w to move)
+  b75   Stash v30.0                              Nf3 d5 d4 Nc6 Bg5 Bg4 e3 f6 Bh4 e6 h3 Bxf3 Qxf3 Nge7 Bg3 Nf5  v 24 (w to move)
+  b76   FabChess v1.16 BMI2                      e4 c6 d4 d5 e5 c5 dxc5 e6 Nf3 Bxc5 Bd3 Nc6 Qe2 Nge7 c3 Ng6  v 21 (w to move)
+  b77   Stash v30.0                              Nf3 d5 g3 Bg4 Bg2 Nd7 O-O c6 d3 e5 e4 dxe4 dxe4 Ngf6 Qe2 Be7  v 8 (w to move)
+  b78   Stash v30.0                              d4 d5 c4 c6 Nc3 Nf6 e3 a6 Qc2 e6 c5 Nbd7 Nf3 e5 dxe5 Ng4  v 41 (w to move)
+  b79   FabChess v1.16 BMI2                      d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 Nc6 Bg5 h6 Bh4 Re8  v 36 (w to move)
+  b80   Leorik 2.4                               d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Re1 a5 Nc3 Bb4  v 43 (w to move)
+  b81   Stash v30.0                              d4 Nf6 c4 e6 Nc3 Bb4 Bd2 O-O Nf3 c5 dxc5 Bxc5 a3 d5 cxd5 exd5  v -8 (w to move)
+  b82   Stash v30.0                              Nf3 Nf6 d4 e6 e3 c5 Bd3 d5 O-O Nbd7 b3 g6 Bb2 Bg7 Nbd2 O-O  v 11 (w to move)
+  b83   Puffin 5.0                               e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 f4 Qc7 Be3 b5 Nb3 Nf6  v 9 (w to move)
+  b84   Puffin 5.0                               d4 Nf6 Nf3 b6 Bg5 Bb7 Nbd2 e6 e3 c5 Bd3 Be7 O-O h6 Bh4 O-O  v 13 (w to move)
+  b85   Weiss 1.1                                d4 Nf6 c4 e6 Nf3 d5 Nc3 Nbd7 Bg5 h6 Bh4 Bb4 cxd5 exd5 e3 O-O  v 38 (w to move)
+  b86   Stash v30.0                              e4 c5 Nc3 Nc6 Nf3 d6 d4 cxd4 Nxd4 e6 Be3 Nf6 Bc4 Be7 Qe2 O-O  v 26 (w to move)
+  b87   Weiss 1.1|Stash v30.0                    d4 d5 Nf3 Nf6 c4 dxc4 Nc3 e6 e4 Bb4 Bg5 c5 Bxc4 cxd4 Nxd4 Nbd7  v 49 (w to move)
+  b88   Stash v30.0                              d4 Nf6 Nf3 e6 c4 b6 Bf4 Bb7 e3 Be7 h3 O-O Nc3 d5 cxd5 exd5  v 34 (w to move)
+  b89   Weiss 1.1|FabChess v1.16 BMI2            Nf3 Nf6 d4 b6 Bg5 e6 e4 h6 Bxf6 Qxf6 Bd3 Bb7 Nc3 Bb4 O-O Bxc3  v 13 (w to move)
+  b90   Stash v30.0                              d4 d5 c4 e6 Nc3 c6 e4 dxe4 Nxe4 Bb4+ Bd2 Qxd4 Bxb4 Qxe4+ Be2 c5  v 82 (w to move)
+  b91   FabChess v1.16 BMI2                      d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 c5 O-O cxd4 Nxd4 Bxg2 Kxg2 Qc8  v 11 (w to move)
+  b92   Stash v30.0                              d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 c5 Nf3 b6 d5 exd5 cxd5 d6  v 58 (w to move)
+  b93   Weiss 1.1|Stash v30.0                    c4 g6 Nc3 c5 Nf3 Bg7 e3 Nf6 d4 O-O Be2 d5 O-O cxd4 exd4 dxc4  v 2 (w to move)
+  b94   FabChess v1.16 BMI2                      e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 g3 e5 Nde2 Be6 Bg2 Be7  v 23 (w to move)
+  b95   Weiss 1.1|Stash v30.0                    d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Qa5 Ne2 cxd4 exd4 O-O  v -6 (w to move)
+  b96   Weiss 1.1                                d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 e3 O-O Bd2 c6 Be2 Ne4 O-O Nxd2  v 4 (w to move)
+  b97   Stash v30.0                              d4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O O-O d6 b3 a5 Bb2 Ne4 Nbd2 f5  v 38 (w to move)
+  b98   FabChess v1.16 BMI2|Stash v30.0          d4 d5 Nf3 c6 c4 e6 Qc2 Nf6 g3 b6 Bg2 Bb7 O-O Nbd7 Nbd2 c5  v 20 (w to move)
+  b99   Stash v30.0                              c4 c5 g3 g6 Bg2 Bg7 Nc3 Nc6 a3 d6 Nf3 e5 O-O Nge7 b4 e4  v 36 (w to move)
+  b100  Puffin 5.0                               c4 b6 Nc3 Bb7 e4 c5 g3 g6 Bg2 Bg7 d3 Nf6 f4 O-O Nf3 Nc6  v 5 (w to move)
+  b101  Puffin 5.0|Stash v30.0                   c4 Nf6 Nc3 e6 Nf3 b6 a3 c5 e3 g6 d4 Bg7 Be2 O-O O-O d5  v 2 (w to move)
+  b102  Stash v30.0                              e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6 c3 Nf6 d3 Bb6 Nbd2 O-O Bb3 Na5  v 22 (w to move)
+  b103  Stash v30.0                              c4 g6 Nc3 Bg7 g3 d6 Bg2 e5 e4 Ne7 Nge2 c5 d3 Nbc6 O-O O-O  v 3 (w to move)
+  b104  Puffin 5.0                               Nf3 Nc6 d4 d5 Bf4 Bg4 e3 e6 h3 Bh5 Be2 Bd6 Bxd6 cxd6 c4 Bxf3  v 9 (w to move)
+  b105  Stash v30.0                              e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 e6 Be3 Nd4 Qd2 d6 Nd1 e5  v 20 (w to move)
+  b106  FabChess v1.16 BMI2                      c4 f5 g3 Nf6 Bg2 g6 Nc3 Bg7 e3 O-O Nge2 Nc6 O-O a6 b3 Rb8  v 47 (w to move)
+  b107  Stash v30.0                              d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 Na6 Bg5 Nb4 Rc1 h6  v 20 (w to move)
+  b108  Stash v30.0                              d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 cxd4 Nxd4 Qb6  v 32 (w to move)
+  b109  Weiss 1.1|Stash v30.0                    e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 e5 Nb3 Be7 O-O a6  v 24 (w to move)
+  b110  Stash v30.0                              c4 e5 Nc3 d6 g3 f5 Bg2 Nf6 e3 Be7 Nge2 O-O O-O c6 d3 Na6  v 18 (w to move)
+  b111  Stash v30.0                              c4 e5 Nc3 Nf6 Nf3 Nc6 d3 d5 cxd5 Nxd5 e3 g6 Be2 Bg7 O-O O-O  v -2 (w to move)
+  b112  Stash v30.0                              e4 g6 d4 Bg7 c4 d6 Nc3 Nc6 d5 Nd4 Be3 c5 Nge2 Qb6 Qd2 e5  v 113 (w to move)
+  b113  Puffin 5.0                               e4 c5 Nf3 Nc6 Nc3 e6 d4 cxd4 Nxd4 Nf6 g3 d5 Bb5 Bd7 exd5 exd5  v -11 (w to move)
+  b114  Puffin 5.0                               e4 c5 Nf3 e6 Qe2 Nc6 g3 Nge7 Bg2 g6 O-O Bg7 c3 O-O Na3 d5  v 16 (w to move)
+  b115  Stash v30.0                              d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Be7 Bb2 O-O Nbd2 Bd7  v 32 (w to move)
+  b116  FabChess v1.16 BMI2                      e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 O-O Nf6 Nc3 O-O Bf4 Bg4  v 16 (w to move)
+  b117  Stash v30.0                              c4 Nf6 Nc3 g6 e4 d6 f4 c5 Nf3 Nc6 d3 Bg7 Be2 O-O O-O Bg4  v 0 (w to move)
+  b118  FabChess v1.16 BMI2|Stash v30.0          c4 e6 Nc3 d5 d4 c6 e4 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Nf5  v 23 (w to move)
+  b119  Stash v30.0                              e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O Bc5 Nc3 O-O Bg5 d6  v 28 (w to move)
+  b120  Weiss 1.1                                e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 b5 Bd5 Nxd5 exd5 Bb7  v 53 (w to move)
+  b121  Nawito-22.07                             e4 e6 Qe2 c5 Nf3 Nc6 b3 d6 Bb2 e5 g3 g6 Bg2 Bg7 O-O Nge7  v -19 (w to move)
+  b122  FabChess v1.16 BMI2                      e4 c5 Nf3 Nf6 e5 Nd5 Nc3 e6 Ne4 f5 Nc3 Ne7 b3 a6 g3 Nbc6  v 0 (w to move)
+  b123  Stash v30.0                              d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Ne2 d5 a3 Be7 cxd5 Nxd5 Nxd5 exd5  v 2 (w to move)
+  b124  Weiss 1.1                                d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 c5 Be2 d5 cxd5 cxd4 exd4 Nxd5  v 2 (w to move)
+  b125  Stash v30.0                              e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 a6 Nxc6 bxc6 e5 Qc7 Bf4 Rb8  v 34 (w to move)
+  b126  Stash v30.0                              e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 f4 c5 Ngf3 Nc6 Bd3 Qb6 dxc5 Nxc5  v 9 (w to move)
+  b127  Stash v30.0                              d4 Nf6 c4 g6 g3 Bg7 Bg2 O-O Nc3 d6 Nf3 Nc6 O-O Rb8 Bd2 e5  v 37 (w to move)
+  b128  FabChess v1.16 BMI2                      e4 g6 d4 Bg7 Nc3 c6 f4 d5 e5 h5 Be3 Nh6 Nge2 Bg4 Qd2 Nd7  v 38 (w to move)
+  b129  Weiss 1.1                                d4 Nf6 c4 e6 g3 Bb4+ Nd2 c5 a3 Bxd2+ Qxd2 cxd4 Nf3 b6 Qxd4 Bb7  v 17 (w to move)
+  b130  Stash v30.0                              d4 Nf6 Nf3 g6 g3 Bg7 Bg2 d5 O-O O-O Nbd2 Nbd7 c4 c5 b3 b6  v 9 (w to move)
+  b131  Stash v30.0                              d4 d5 c4 e6 Nc3 Bb4 e3 c5 Nf3 Nf6 Bd3 dxc4 Bxc4 Qc7 Bd2 O-O  v 8 (w to move)
+  b132  Puffin 5.0                               d4 Nf6 c4 c5 d5 a6 Nc3 b5 e4 b4 Na4 d6 Bd3 e5 f4 Bg4  v 52 (w to move)
+  b133  Stash v30.0                              c4 Nf6 Nc3 e6 d4 Bb4 Qc2 O-O e4 d5 e5 Ne4 Bd3 c5 Nf3 cxd4  v 24 (w to move)
+  b134  FabChess v1.16 BMI2                      d4 d6 Nf3 Bg4 e4 Nf6 Nc3 e6 h3 Bh5 Bd3 Be7 Be3 c6 g4 Bg6  v 104 (w to move)
+  b135  Stash v30.0                              e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Bg5 Qb6 Qd2 Nd7  v -1 (w to move)
+  b136  Stash v30.0                              e4 c5 b3 b6 Bb2 Bb7 Nc3 e6 f4 a6 Nf3 d5 d3 Nf6 e5 Nfd7  v 4 (w to move)
+  b137  FabChess v1.16 BMI2                      d4 Nf6 c4 c5 d5 b5 Nd2 bxc4 e4 Qa5 Qc2 e6 Bxc4 exd5 exd5 d6  v 70 (w to move)
+  b138  FabChess v1.16 BMI2                      e4 e5 Nf3 Nc6 Bb5 g6 d4 exd4 Bg5 Be7 Bxe7 Ngxe7 Nxd4 d5 Nc3 O-O  v 30 (w to move)
+  b139  Stash v30.0                              d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 exd5 Nf3 Ne4 e3 c6 Bd3 f5  v 19 (w to move)
+  b140  Stash v30.0                              d4 Nf6 Bg5 c5 Bxf6 gxf6 d5 Qb6 Qc1 f5 g3 Bg7 c3 e6 Bg2 Na6  v 62 (w to move)
+  b141  Stash v30.0                              c4 Nf6 g3 e6 Bg2 d5 Nf3 dxc4 Qa4+ Nbd7 Qxc4 Bd6 O-O O-O Qc2 c5  v 39 (w to move)
+  b142  Puffin 5.0                               e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Qc7 Nc3 e6 Be3 a6 f4 b5 Nb3 d6  v 17 (w to move)
+  b143  FabChess v1.16 BMI2                      e4 e5 Nc3 Bc5 Bc4 Nf6 d3 d6 Nf3 Bg4 h3 Bh5 g4 Bg6 Bg5 c6  v 20 (w to move)
+  b144  Stash v30.0                              c4 e6 Nc3 Nf6 Nf3 Bb4 g3 O-O Bg2 d5 d4 dxc4 O-O Nc6 Re1 Rb8  v -25 (w to move)
+  b145  Stash v30.0                              d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O c3 d6 e4 Nc6 Qc2 Qe8 Be2 h6  v 9 (w to move)
+  b146  Stash v30.0                              e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 g5 hxg5 Bxg5 a6  v 47 (w to move)
+  b147  Stash v30.0                              d4 Nf6 Nf3 e6 c4 b6 g3 Bb7 Bg2 c5 dxc5 Bxc5 O-O O-O Nc3 Be7  v 30 (w to move)
+  b148  Stash v30.0                              d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 h3 Nbd7  v 13 (w to move)
+  b149  Stash v30.0                              e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Nb3 Nbd7  v -1 (w to move)
+  b150  Stash v30.0                              Nf3 d5 c4 c6 e3 Nf6 Qc2 g6 b3 Bg7 Bb2 O-O Be2 Bg4 d3 Re8  v 16 (w to move)
+  b151  Stash v30.0                              e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 c5 Bxe7 Kxe7 f4 Qb6  v 68 (w to move)
+  b152  Stash v30.0                              d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 Qb3 Nc6 Nbd2 Bb7 e4 Be7 Bd3 O-O  v 35 (w to move)
+  b153  Weiss 1.1                                e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O  v 14 (w to move)
+results by ECO group (letter and first digit)
+  A0  games  630  W  379 D  146 L  105  score 71.7%
+  A1  games  414  W  247 D   82 L   85  score 69.6%
+  A2  games  180  W  109 D   42 L   29  score 72.2%
+  A3  games  144  W   84 D   35 L   25  score 70.5%
+  A4  games  450  W  272 D  103 L   75  score 71.9%
+  A5  games   90  W   59 D   16 L   15  score 74.4%
+  A8  games   18  W   13 D    2 L    3  score 77.8%
+  B0  games  180  W  112 D   40 L   28  score 73.3%
+  B1  games  198  W  135 D   26 L   37  score 74.7%
+  B2  games  324  W  192 D   67 L   65  score 69.6%
+  B3  games  162  W  106 D   30 L   26  score 74.7%
+  B4  games  234  W  146 D   45 L   43  score 72.0%
+  B5  games  126  W   81 D   26 L   19  score 74.6%
+  B6  games   18  W   13 D    3 L    2  score 80.6%
+  B8  games   90  W   50 D   18 L   22  score 65.6%
+  B9  games  108  W   64 D   24 L   20  score 70.4%
+  C0  games  198  W  117 D   45 L   36  score 70.5%
+  C1  games   54  W   34 D   13 L    7  score 75.0%
+  C2  games   54  W   34 D   11 L    9  score 73.1%
+  C3  games   18  W   11 D    3 L    4  score 69.4%
+  C4  games  162  W  105 D   40 L   17  score 77.2%
+  C5  games   90  W   51 D   28 L   11  score 72.2%
+  C6  games  126  W   76 D   29 L   21  score 71.8%
+  C7  games   54  W   36 D    6 L   12  score 72.2%
+  C8  games   18  W   11 D    4 L    3  score 72.2%
+  D0  games  198  W  127 D   43 L   28  score 75.0%
+  D1  games  324  W  195 D   70 L   59  score 71.0%
+  D2  games   90  W   57 D   15 L   18  score 71.7%
+  D3  games  288  W  174 D   62 L   52  score 71.2%
+  D4  games   54  W   29 D   13 L   12  score 65.7%
+  D5  games   72  W   48 D   15 L    9  score 77.1%
+  D7  games   18  W   10 D    4 L    4  score 66.7%
+  D9  games   36  W   23 D   10 L    3  score 77.8%
+  E0  games   54  W   27 D   14 L   13  score 63.0%
+  E1  games  252  W  145 D   57 L   50  score 68.8%
+  E2  games   72  W   39 D   18 L   15  score 66.7%
+  E3  games  144  W   88 D   31 L   25  score 71.9%
+  E4  games   90  W   48 D   20 L   22  score 64.4%
+  E5  games   18  W    9 D    4 L    5  score 61.1%
+  E6  games   72  W   49 D   10 L   13  score 75.0%
+  E8  games   72  W   49 D    7 L   16  score 72.9%
+  E9  games   18  W   12 D    4 L    2  score 77.8%
+events   /home/max/ws/chesso/.tuning/s379/A/events.tsv

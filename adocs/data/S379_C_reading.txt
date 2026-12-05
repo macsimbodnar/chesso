@@ -1,0 +1,517 @@
+S379 reading, frame C
+METHOD COMMIT 565bce413941114ef78e0f5ac29c53f9f7583282
+RULE (f) COMMIT 19bc8640d74dd9c40377d09d402de47f0c67f33f: no category added (f-none: no predicate over the events file's fields states a mechanism shared by ten or more of frame A's O events; every predicate the grammar can state is one field's level chosen after looking at them)
+PGN sha256 5c28c99476756e91e6a8d86bb02e1916c2e46ccc98a6ea7aff9517e83757e945
+script S379_census.py 7cb5461e1d6a03c13ad2eee0094446f45dc8004a3f1b29b675c07617e2bccb21
+script S379_oracle.py 7727a907593ac8b5c4a0851604678ede0074ae141b854bcd45e4a96a311217b0
+script error_profile.py 71a590bb83a7e7c9ba923746677bdbc154b7486ccb2ae2249181909e191abac7
+script S379_classify.py ab671cbae1512c9ddaaf830969a50572410134364144cdbf9ffdc14b27c8a0ba
+Every chess statement below is Stockfish's at the nodes stated, the Syzygy tablebase's, or python-chess's rules for a position with no legal move. tools/error_profile.py's Engine refuses since S379 (ruling 1); S018's figures (DEC-032, DEC-033) were taken with the old code, which did not.
+Never a training, tuning or fitting input (DEC-016).
+
+=== the sample ===
+loss   games scored  210, weights (population over games scored) Altair|b 4.933, Altair|w 3.800, Bread Engine 1.6.0|b 6.600, Bread Engine 1.6.0|w 5.267, Counter 3.7|b 6.467, Counter 3.7|w 5.600, Drofa 3.1.0|b 7.533, Drofa 3.1.0|w 6.133, Inanis 1.5.0|b 6.733, Inanis 1.5.0|w 5.800, Marvin 3.5.0|b 6.400, Marvin 3.5.0|w 4.800, Topple 0.7.5|b 6.400, Topple 0.7.5|w 5.533
+win    games scored   60, weights (population over games scored) Altair 32.700, Bread Engine 1.6.0 34.333, Counter 3.7 31.625, Drofa 3.1.0 34.857, Inanis 1.5.0 33.125, Marvin 3.5.0 34.111, Topple 0.7.5 34.000
+
+=== GAMES THE TWO REPLAYS REFUSED (RP1): 0, dropped from the sample and never replaced ===
+
+=== TERMINATIONS NEITHER NORMAL NOR ADJUDICATION, chesso not at fault (RP11): 0, flagged, never H ===
+positions with no legal move, valued by the rules (W3): 0
+tablebase positions flagged uncertain by the counter (U3): 0, events whose m_d they touch: 0
+screened-in draws 0: events 0, the screen's false positives (no P_w) 0; events that ended before v fell to +50 (RP15) 0
+
+=== LOSSES: 210 events ===
+flag matrix (every predicate that holds; class by precedence H B R U T K M S V L O)
+  game   anchor         col class flags      shape           harness / termination
+  78     Altair         w   O     -          one error       adjudication
+  329    Altair         w   O     -          one error       adjudication
+  749    Altair         w   S     S          one error       adjudication
+  833    Altair         w   L     L          slide           adjudication
+  948    Altair         w   L     L          slide           adjudication
+  1096   Altair         w   O     -          one error       adjudication
+  2141   Altair         w   V     VL         slide           adjudication
+  2481   Altair         w   L     L          slide           adjudication
+  2660   Altair         w   L     L          slide           adjudication
+  2669   Altair         w   L     L          slide           adjudication
+  2758   Altair         w   V     VL         slide           adjudication
+  2793   Altair         w   U     UL         slide           adjudication
+  2961   Altair         w   S     S          one error       adjudication
+  3611   Altair         w   L     L          slide           adjudication
+  4646   Altair         w   O     -          one error       adjudication
+  260    Altair         b   U     UL         slide           adjudication
+  284    Altair         b   O     -          one error       adjudication
+  681    Altair         b   L     L          slide           adjudication
+  1536   Altair         b   S     S          one error       adjudication
+  1685   Altair         b   O     -          one error       adjudication
+  1985   Altair         b   L     L          slide           adjudication
+  1993   Altair         b   O     -          one error       adjudication
+  2032   Altair         b   O     -          one error       adjudication
+  2846   Altair         b   O     -          one error       adjudication
+  2930   Altair         b   O     -          one error       adjudication
+  3101   Altair         b   V     VL         slide           adjudication
+  3574   Altair         b   L     L          slide           adjudication
+  3808   Altair         b   L     L          slide           adjudication
+  4222   Altair         b   S     S          one error       adjudication
+  4291   Altair         b   O     -          one error       adjudication
+  371    Bread Engine 1 w   S     S          one error       adjudication
+  1104   Bread Engine 1 w   L     L          slide           adjudication
+  1358   Bread Engine 1 w   O     -          one error       adjudication
+  1796   Bread Engine 1 w   L     L          slide           adjudication
+  1865   Bread Engine 1 w   V     VL         slide           adjudication
+  2815   Bread Engine 1 w   S     S          one error       adjudication
+  2942   Bread Engine 1 w   O     -          one error       adjudication
+  2987   Bread Engine 1 w   V     VL         slide           adjudication
+  3455   Bread Engine 1 w   O     -          one error       adjudication
+  3702   Bread Engine 1 w   O     -          one error       adjudication
+  3888   Bread Engine 1 w   S     S          one error       adjudication
+  3979   Bread Engine 1 w   L     L          slide           adjudication
+  4070   Bread Engine 1 w   O     -          one error       adjudication
+  4240   Bread Engine 1 w   O     -          one error       adjudication
+  4635   Bread Engine 1 w   S     S          one error       adjudication
+  783    Bread Engine 1 b   L     L          slide           adjudication
+  869    Bread Engine 1 b   V     V          one error       adjudication
+  1753   Bread Engine 1 b   O     -          one error       adjudication
+  2018   Bread Engine 1 b   U     UL         slide           adjudication
+  2077   Bread Engine 1 b   U     UL         slide           adjudication
+  2240   Bread Engine 1 b   S     S          one error       adjudication
+  2749   Bread Engine 1 b   O     -          one error       adjudication
+  2755   Bread Engine 1 b   L     L          slide           adjudication
+  2924   Bread Engine 1 b   O     -          one error       adjudication
+  3063   Bread Engine 1 b   L     L          slide           adjudication
+  3509   Bread Engine 1 b   O     -          one error       adjudication
+  3732   Bread Engine 1 b   S     S          one error       adjudication
+  3838   Bread Engine 1 b   S     S          one error       adjudication
+  4020   Bread Engine 1 b   O     -          one error       adjudication
+  4672   Bread Engine 1 b   O     -          one error       adjudication
+  213    Counter 3.7    w   L     L          slide           adjudication
+  339    Counter 3.7    w   O     -          one error       adjudication
+  437    Counter 3.7    w   L     L          slide           adjudication
+  594    Counter 3.7    w   L     L          slide           adjudication
+  878    Counter 3.7    w   O     -          one error       adjudication
+  1095   Counter 3.7    w   O     -          one error       adjudication
+  1994   Counter 3.7    w   S     S          one error       adjudication
+  2103   Counter 3.7    w   O     -          one error       adjudication
+  2212   Counter 3.7    w   U     UL         slide           adjudication
+  2236   Counter 3.7    w   S     S          one error       adjudication
+  2326   Counter 3.7    w   O     -          one error       adjudication
+  2835   Counter 3.7    w   U     U          one error       adjudication
+  3459   Counter 3.7    w   O     -          one error       adjudication
+  3654   Counter 3.7    w   O     -          one error       adjudication
+  3960   Counter 3.7    w   O     -          one error       adjudication
+  426    Counter 3.7    b   L     L          slide           adjudication
+  583    Counter 3.7    b   S     S          one error       adjudication
+  806    Counter 3.7    b   L     L          slide           adjudication
+  1025   Counter 3.7    b   O     -          one error       adjudication
+  1641   Counter 3.7    b   S     S          one error       adjudication
+  1805   Counter 3.7    b   L     L          slide           adjudication
+  1996   Counter 3.7    b   L     L          slide           adjudication
+  2414   Counter 3.7    b   S     S          one error       adjudication
+  2848   Counter 3.7    b   L     L          slide           adjudication
+  3102   Counter 3.7    b   O     -          one error       adjudication
+  3308   Counter 3.7    b   S     S          one error       adjudication
+  4024   Counter 3.7    b   S     S          one error       adjudication
+  4384   Counter 3.7    b   S     S          one error       adjudication
+  4431   Counter 3.7    b   O     -          one error       adjudication
+  4649   Counter 3.7    b   V     V          one error       adjudication
+  291    Drofa 3.1.0    w   U     UVL        slide           adjudication
+  435    Drofa 3.1.0    w   O     -          one error       adjudication
+  648    Drofa 3.1.0    w   O     -          one error       adjudication
+  1230   Drofa 3.1.0    w   L     L          slide           adjudication
+  1333   Drofa 3.1.0    w   L     L          slide           adjudication
+  1777   Drofa 3.1.0    w   S     S          one error       adjudication
+  2465   Drofa 3.1.0    w   S     S          one error       adjudication
+  2803   Drofa 3.1.0    w   U     UL         slide           adjudication
+  2940   Drofa 3.1.0    w   L     L          slide           adjudication
+  3319   Drofa 3.1.0    w   L     L          slide           adjudication
+  3629   Drofa 3.1.0    w   O     -          one error       adjudication
+  3796   Drofa 3.1.0    w   S     S          one error       adjudication
+  4077   Drofa 3.1.0    w   O     -          one error       adjudication
+  4160   Drofa 3.1.0    w   S     S          one error       adjudication
+  4414   Drofa 3.1.0    w   O     -          one error       adjudication
+  121    Drofa 3.1.0    b   O     -          one error       adjudication
+  223    Drofa 3.1.0    b   L     L          slide           adjudication
+  274    Drofa 3.1.0    b   O     -          one error       adjudication
+  323    Drofa 3.1.0    b   L     L          slide           adjudication
+  378    Drofa 3.1.0    b   V     VL         slide           adjudication
+  447    Drofa 3.1.0    b   O     -          one error       adjudication
+  803    Drofa 3.1.0    b   O     -          one error       adjudication
+  822    Drofa 3.1.0    b   O     -          one error       adjudication
+  1540   Drofa 3.1.0    b   O     -          one error       adjudication
+  1613   Drofa 3.1.0    b   L     L          slide           adjudication
+  2399   Drofa 3.1.0    b   L     L          slide           adjudication
+  2649   Drofa 3.1.0    b   L     L          slide           adjudication
+  3194   Drofa 3.1.0    b   U     UL         slide           adjudication
+  3730   Drofa 3.1.0    b   L     L          slide           adjudication
+  3835   Drofa 3.1.0    b   O     -          one error       adjudication
+  321    Inanis 1.5.0   w   S     S          one error       adjudication
+  726    Inanis 1.5.0   w   L     L          slide           adjudication
+  765    Inanis 1.5.0   w   S     S          one error       adjudication
+  808    Inanis 1.5.0   w   L     L          slide           adjudication
+  825    Inanis 1.5.0   w   L     L          slide           adjudication
+  1106   Inanis 1.5.0   w   O     -          one error       adjudication
+  1179   Inanis 1.5.0   w   O     -          one error       adjudication
+  2305   Inanis 1.5.0   w   O     -          one error       adjudication
+  2349   Inanis 1.5.0   w   O     -          one error       adjudication
+  2549   Inanis 1.5.0   w   L     L          slide           adjudication
+  2674   Inanis 1.5.0   w   O     -          one error       adjudication
+  2912   Inanis 1.5.0   w   L     L          slide           adjudication
+  3346   Inanis 1.5.0   w   O     -          one error       adjudication
+  4143   Inanis 1.5.0   w   L     L          slide           adjudication
+  4447   Inanis 1.5.0   w   O     -          one error       adjudication
+  112    Inanis 1.5.0   b   O     -          one error       adjudication
+  333    Inanis 1.5.0   b   L     L          slide           adjudication
+  810    Inanis 1.5.0   b   L     L          slide           adjudication
+  963    Inanis 1.5.0   b   O     -          one error       adjudication
+  1033   Inanis 1.5.0   b   O     -          one error       adjudication
+  1256   Inanis 1.5.0   b   S     S          one error       adjudication
+  1346   Inanis 1.5.0   b   O     -          one error       adjudication
+  1442   Inanis 1.5.0   b   L     L          slide           adjudication
+  1539   Inanis 1.5.0   b   O     -          one error       adjudication
+  1803   Inanis 1.5.0   b   O     -          one error       adjudication
+  2993   Inanis 1.5.0   b   O     -          one error       adjudication
+  3456   Inanis 1.5.0   b   S     S          one error       adjudication
+  3892   Inanis 1.5.0   b   U     UL         slide           adjudication
+  4255   Inanis 1.5.0   b   S     S          one error       adjudication
+  4380   Inanis 1.5.0   b   S     S          one error       adjudication
+  76     Marvin 3.5.0   w   S     S          one error       adjudication
+  256    Marvin 3.5.0   w   O     -          one error       adjudication
+  364    Marvin 3.5.0   w   O     -          one error       adjudication
+  1023   Marvin 3.5.0   w   S     S          one error       adjudication
+  1193   Marvin 3.5.0   w   V     VL         slide           adjudication
+  2034   Marvin 3.5.0   w   L     L          slide           adjudication
+  2072   Marvin 3.5.0   w   O     -          one error       adjudication
+  2288   Marvin 3.5.0   w   U     UL         slide           adjudication
+  2331   Marvin 3.5.0   w   L     L          slide           adjudication
+  2592   Marvin 3.5.0   w   S     S          one error       adjudication
+  2675   Marvin 3.5.0   w   L     L          slide           adjudication
+  3148   Marvin 3.5.0   w   U     UL         slide           adjudication
+  3389   Marvin 3.5.0   w   L     L          slide           adjudication
+  3518   Marvin 3.5.0   w   O     -          one error       adjudication
+  4346   Marvin 3.5.0   w   L     L          slide           adjudication
+  254    Marvin 3.5.0   b   O     -          one error       adjudication
+  285    Marvin 3.5.0   b   O     -          one error       adjudication
+  658    Marvin 3.5.0   b   S     S          one error       adjudication
+  708    Marvin 3.5.0   b   O     -          one error       adjudication
+  913    Marvin 3.5.0   b   O     -          one error       adjudication
+  2186   Marvin 3.5.0   b   S     S          one error       adjudication
+  2205   Marvin 3.5.0   b   O     -          one error       adjudication
+  2228   Marvin 3.5.0   b   O     -          one error       adjudication
+  2328   Marvin 3.5.0   b   O     -          one error       adjudication
+  2650   Marvin 3.5.0   b   O     -          one error       adjudication
+  2748   Marvin 3.5.0   b   L     L          slide           adjudication
+  3153   Marvin 3.5.0   b   L     L          slide           adjudication
+  3693   Marvin 3.5.0   b   L     L          slide           adjudication
+  4150   Marvin 3.5.0   b   O     -          one error       adjudication
+  4468   Marvin 3.5.0   b   L     L          slide           adjudication
+  83     Topple 0.7.5   w   S     S          one error       adjudication
+  389    Topple 0.7.5   w   L     L          slide           adjudication
+  441    Topple 0.7.5   w   L     L          slide           adjudication
+  541    Topple 0.7.5   w   L     L          slide           adjudication
+  1476   Topple 0.7.5   w   S     S          one error       adjudication
+  1663   Topple 0.7.5   w   U     UL         slide           adjudication
+  1841   Topple 0.7.5   w   O     -          one error       adjudication
+  2584   Topple 0.7.5   w   O     -          one error       adjudication
+  2732   Topple 0.7.5   w   S     S          one error       adjudication
+  3003   Topple 0.7.5   w   S     S          one error       adjudication
+  3776   Topple 0.7.5   w   L     L          slide           adjudication
+  4084   Topple 0.7.5   w   O     -          one error       adjudication
+  4210   Topple 0.7.5   w   O     -          one error       adjudication
+  4265   Topple 0.7.5   w   L     L          slide           adjudication
+  4357   Topple 0.7.5   w   O     -          one error       adjudication
+  652    Topple 0.7.5   b   L     L          slide           adjudication
+  920    Topple 0.7.5   b   O     -          one error       adjudication
+  1465   Topple 0.7.5   b   O     -          one error       adjudication
+  1481   Topple 0.7.5   b   O     -          one error       adjudication
+  1790   Topple 0.7.5   b   O     -          one error       adjudication
+  2530   Topple 0.7.5   b   L     L          slide           adjudication
+  2813   Topple 0.7.5   b   L     L          slide           adjudication
+  2850   Topple 0.7.5   b   O     -          one error       adjudication
+  2977   Topple 0.7.5   b   O     -          one error       adjudication
+  3105   Topple 0.7.5   b   O     -          one error       adjudication
+  3823   Topple 0.7.5   b   L     L          slide           adjudication
+  3989   Topple 0.7.5   b   U     UL         slide           adjudication
+  4097   Topple 0.7.5   b   L     L          slide           adjudication
+  4152   Topple 0.7.5   b   O     -          one error       adjudication
+  4560   Topple 0.7.5   b   L     L          slide           adjudication
+classes (count; weighted share, Wilson 95 % on Kish's effective n)
+  H    0    0.0% [0.0%, 1.8%]  n_eff 204.9
+  B    0    0.0% [0.0%, 1.8%]  n_eff 204.9
+  R    0    0.0% [0.0%, 1.8%]  n_eff 204.9
+  U   14    6.6% [3.9%, 10.9%]  n_eff 204.9
+  T    0    0.0% [0.0%, 1.8%]  n_eff 204.9
+  K    0    0.0% [0.0%, 1.8%]  n_eff 204.9
+  M    0    0.0% [0.0%, 1.8%]  n_eff 204.9
+  S   38   17.9% [13.3%, 23.8%]  n_eff 204.9
+  V    9    3.9% [2.0%, 7.6%]  n_eff 204.9
+  L   63   29.9% [24.0%, 36.5%]  n_eff 204.9
+  O   86   41.6% [35.1%, 48.5%]  n_eff 204.9
+share in O: 41.0%  -- OVER A QUARTER: the categories do not describe these events (f)
+WHEN
+  decisive moves by move number (events, weighted share)
+  21-40            120   57.3%
+  41-60             39   18.6%
+  61-80             16    7.5%
+  9-20              34   16.1%
+  over 80            1    0.5%
+  by phase band (the engine's own phase) (events, weighted share)
+  early middlegame   104   49.6%
+  endgame           27   12.9%
+  late middlegame    40   19.3%
+  opening           39   18.2%
+  by material class before m_d (events, weighted share)
+  MM                 3    1.4%
+  MM imbalanced      5    2.1%
+  Q1 imbalanced      3    1.6%
+  QQ                75   36.2%
+  QQ imbalanced     73   34.2%
+  R1 imbalanced      4    2.1%
+  RR                24   11.5%
+  RR imbalanced     23   10.9%
+HOW
+  one error against slide (events, weighted share)
+  one error        127   61.1%
+  slide             83   38.9%
+  chesso's own score less v at P_h/P_w: median +18, mean +6.7 over 210
+  chesso's own score less v at m_d: median +38, mean +41.9 over 210
+  depth at m_d less the game's median depth: median +0 over 210
+  time on m_d: median 369 ms; clock before it: median 6717 ms, lowest 3560 ms
+  the anchor's own score at its reply (its side): median +206 over 210
+AGAINST WHOM (class mix per anchor and colour: count, weighted share, Wilson 95 % on Kish's n)
+  Altair               w  n 15: U 1 6.7% [1.2%, 29.8%]; S 2 13.3% [3.7%, 37.9%]; V 2 13.3% [3.7%, 37.9%]; L 6 40.0% [19.8%, 64.3%]; O 4 26.7% [10.9%, 52.0%]
+  Altair               b  n 15: U 1 6.7% [1.2%, 29.8%]; S 2 13.3% [3.7%, 37.9%]; V 1 6.7% [1.2%, 29.8%]; L 4 26.7% [10.9%, 52.0%]; O 7 46.7% [24.8%, 69.9%]
+  Bread Engine 1.6.0   w  n 15: S 4 26.7% [10.9%, 52.0%]; V 2 13.3% [3.7%, 37.9%]; L 3 20.0% [7.0%, 45.2%]; O 6 40.0% [19.8%, 64.3%]
+  Bread Engine 1.6.0   b  n 15: U 2 13.3% [3.7%, 37.9%]; S 3 20.0% [7.0%, 45.2%]; V 1 6.7% [1.2%, 29.8%]; L 3 20.0% [7.0%, 45.2%]; O 6 40.0% [19.8%, 64.3%]
+  Counter 3.7          w  n 15: U 2 13.3% [3.7%, 37.9%]; S 2 13.3% [3.7%, 37.9%]; L 3 20.0% [7.0%, 45.2%]; O 8 53.3% [30.1%, 75.2%]
+  Counter 3.7          b  n 15: S 6 40.0% [19.8%, 64.3%]; V 1 6.7% [1.2%, 29.8%]; L 5 33.3% [15.2%, 58.3%]; O 3 20.0% [7.0%, 45.2%]
+  Drofa 3.1.0          w  n 15: U 2 13.3% [3.7%, 37.9%]; S 4 26.7% [10.9%, 52.0%]; L 4 26.7% [10.9%, 52.0%]; O 5 33.3% [15.2%, 58.3%]
+  Drofa 3.1.0          b  n 15: U 1 6.7% [1.2%, 29.8%]; V 1 6.7% [1.2%, 29.8%]; L 6 40.0% [19.8%, 64.3%]; O 7 46.7% [24.8%, 69.9%]
+  Inanis 1.5.0         w  n 15: S 2 13.3% [3.7%, 37.9%]; L 6 40.0% [19.8%, 64.3%]; O 7 46.7% [24.8%, 69.9%]
+  Inanis 1.5.0         b  n 15: U 1 6.7% [1.2%, 29.8%]; S 4 26.7% [10.9%, 52.0%]; L 3 20.0% [7.0%, 45.2%]; O 7 46.7% [24.8%, 69.9%]
+  Marvin 3.5.0         w  n 15: U 2 13.3% [3.7%, 37.9%]; S 3 20.0% [7.0%, 45.2%]; V 1 6.7% [1.2%, 29.8%]; L 5 33.3% [15.2%, 58.3%]; O 4 26.7% [10.9%, 52.0%]
+  Marvin 3.5.0         b  n 15: S 2 13.3% [3.7%, 37.9%]; L 4 26.7% [10.9%, 52.0%]; O 9 60.0% [35.7%, 80.2%]
+  Topple 0.7.5         w  n 15: U 1 6.7% [1.2%, 29.8%]; S 4 26.7% [10.9%, 52.0%]; L 5 33.3% [15.2%, 58.3%]; O 5 33.3% [15.2%, 58.3%]
+  Topple 0.7.5         b  n 15: U 1 6.7% [1.2%, 29.8%]; L 6 40.0% [19.8%, 64.3%]; O 8 53.3% [30.1%, 75.2%]
+
+=== THE SAMPLED LOSSES AGAINST THE CONTROL WINS: per-game indicators (U1, U2) ===
+  T  losses   0.0% [0.0%, 1.8%] n_eff 204.9   control   0.0% [0.0%, 6.0%] n_eff 59.9   difference +0.0% [-6.0%, +1.8%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  losses   0.0% [0.0%, 1.8%] n_eff 204.9   control   0.0% [0.0%, 6.0%] n_eff 59.9   difference +0.0% [-6.0%, +1.8%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  M  losses   0.0% [0.0%, 1.8%] n_eff 204.9   control   3.4% [1.0%, 11.5%] n_eff 59.9   difference -3.4% [-11.5%, -0.4%]  printed beside; reproduction decides (i), not this comparison
+  S  losses  39.4% [32.9%, 46.2%] n_eff 204.9   control   1.6% [0.3%, 8.8%] n_eff 59.9   difference +37.7% [+28.1%, +44.7%]  (ii) phase three: the difference's interval is above zero
+  V  losses  12.3% [8.5%, 17.5%] n_eff 204.9   control   5.0% [1.7%, 13.7%] n_eff 59.9   difference +7.3% [-2.2%, +13.5%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  B  no control predicate (U1): (ii) by count and interval, no control test: 0 events,   0.0% [0.0%, 1.8%]
+  L  no control predicate (U1): (ii) by count and interval, no control test: 63 events,  29.9% [24.0%, 36.5%]
+
+comparisons made in frame C: 5 (losses 5, draws 0), each at 95 %; no correction for multiplicity is applied (U2, RP15)
+
+=== WHERE EACH CLASS GOES, (g) ===
+  L, loss: (ii) phase three by count and interval, no control test                                               63
+  O, loss: other, counted for rule (f)                                                                           86
+  S, loss: (ii) phase three: the difference's interval is above zero                                             38
+  U, loss: (iii) noise: not confirmed                                                                            14
+  V, loss: (iii) noise: the difference's interval reaches zero; the difference is above zero                     9
+
+=== ADJUDICATION DISPUTES PER PAIRING, for S380 beside S377's count ((g)(iii), RP10) ===
+  losses             Altair                 0 of  30 sampled    0.0% [0.0%, 11.5%]
+  losses             Bread Engine 1.6.0     0 of  30 sampled    0.0% [0.0%, 11.5%]
+  losses             Counter 3.7            0 of  30 sampled    0.0% [0.0%, 11.4%]
+  losses             Drofa 3.1.0            0 of  30 sampled    0.0% [0.0%, 11.5%]
+  losses             Inanis 1.5.0           0 of  30 sampled    0.0% [0.0%, 11.4%]
+  losses             Marvin 3.5.0           0 of  30 sampled    0.0% [0.0%, 11.6%]
+  losses             Topple 0.7.5           0 of  30 sampled    0.0% [0.0%, 11.4%]
+
+=== SEARCH OR EVALUATION: chesso asked again at 4000000 and 64000000 nodes, each answer costed by this step's own value function at 1000000 nodes, the tablebase first (DEC-033, RP8) ===
+  S  38 asked: cost 99.2 -> 36.9 cp a move, 62.8% removed by the deeper search; describes a phase-three item and changes no class
+  V  9 asked: cost 89.9 -> 50.2 cp a move, 44.1% removed by the deeper search; describes a phase-three item and changes no class
+  L  63 asked: cost 63.9 -> 28.8 cp a move, 54.8% removed by the deeper search; describes a phase-three item and changes no class
+
+=== AGAINST WHOM, the whole frame (the census, no engine) ===
+  Altair               w  games  334  W  170 D  107 L   57  score 66.9%
+  Altair               b  games  334  W  157 D  103 L   74  score 62.4%
+  Bread Engine 1.6.0   w  games  334  W  166 D   89 L   79  score 63.0%
+  Bread Engine 1.6.0   b  games  334  W  143 D   92 L   99  score 56.6%
+  Counter 3.7          w  games  334  W  140 D  110 L   84  score 58.4%
+  Counter 3.7          b  games  334  W  113 D  124 L   97  score 52.4%
+  Drofa 3.1.0          w  games  334  W  128 D  114 L   92  score 55.4%
+  Drofa 3.1.0          b  games  334  W  116 D  105 L  113  score 50.4%
+  Inanis 1.5.0         w  games  334  W  143 D  104 L   87  score 58.4%
+  Inanis 1.5.0         b  games  334  W  122 D  111 L  101  score 53.1%
+  Marvin 3.5.0         w  games  334  W  165 D   97 L   72  score 63.9%
+  Marvin 3.5.0         b  games  334  W  142 D   96 L   96  score 56.9%
+  Topple 0.7.5         w  games  334  W  167 D   84 L   83  score 62.6%
+  Topple 0.7.5         b  games  334  W  139 D   99 L   96  score 56.4%
+pairs: chesso's points from the two games of a book line
+  Altair               pairs  334  0: 15  0.5: 35  1: 103  1.5: 101  2: 80
+  Bread Engine 1.6.0   pairs  334  0: 21  0.5: 47  1: 118  1.5: 76  2: 72
+  Counter 3.7          pairs  334  0: 22  0.5: 65  1: 114  1.5: 85  2: 48
+  Drofa 3.1.0          pairs  334  0: 35  0.5: 59  1: 113  1.5: 86  2: 41
+  Inanis 1.5.0         pairs  334  0: 29  0.5: 58  1: 106  1.5: 89  2: 52
+  Marvin 3.5.0         pairs  334  0: 13  0.5: 58  1: 109  1.5: 85  2: 69
+  Topple 0.7.5         pairs  334  0: 21  0.5: 43  1: 121  1.5: 86  2: 63
+book lines lost with both colours: 123; v at the book exit, Stockfish at 1000000 nodes or the table, from the side to move (U6)
+  b0    Marvin 3.5.0                             d4 d5 c4 c6 Bf4 Nf6 e3 Bf5 Nc3 e6 Qb3 Qc8 Nf3 Be7 Be2 Nbd7  v 36 (w to move)
+  b1    Inanis 1.5.0                             e4 d6 Nc3 g6 f4 Bg7 Nf3 Nf6 g3 c5 Bg2 Nc6 d3 Bg4 h3 Bxf3  v 24 (w to move)
+  b2    Marvin 3.5.0                             c4 c5 g3 Nc6 Bg2 g6 e3 Bg7 Ne2 e6 Nbc3 Nge7 Nf4 O-O O-O a6  v -8 (w to move)
+  b3    Altair|Inanis 1.5.0|Topple 0.7.5         e4 c5 Nf3 e6 d3 d6 c3 Nf6 Nbd2 Be7 d4 d5 e5 Nfd7 Bd3 b6  v 49 (w to move)
+  b4    Marvin 3.5.0|Drofa 3.1.0                 d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 Bc8 Bd3 Nc6 f4 e6  v 19 (w to move)
+  b5    Altair                                   d4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 c3 Bg4 Nbd2 e6 Bb5 Qb6 Qa4 Nd7  v 38 (w to move)
+  b6    Inanis 1.5.0                             b3 e5 Bb2 Nc6 e3 Nf6 Bb5 d6 Bxc6+ bxc6 Ne2 Be7 O-O O-O d3 Re8  v -8 (w to move)
+  b7    Counter 3.7|Marvin 3.5.0                 e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a6 c3 Nf6 d3 h6 Ba2 O-O  v 0 (w to move)
+  b8    Bread Engine 1.6.0                       e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O Bd7 c4 g6 d4 exd4 Nxd4 Bg7  v -4 (w to move)
+  b9    Drofa 3.1.0|Counter 3.7                  c4 e5 Nc3 Bb4 Nd5 Be7 d4 d6 e4 Nf6 Nxe7 Qxe7 f3 exd4 Qxd4 Nc6  v 37 (w to move)
+  b10   Topple 0.7.5                             d4 Nf6 c4 e6 Nf3 d5 Nc3 dxc4 e3 c5 Bxc4 a6 Bd3 b5 dxc5 Bxc5  v -6 (w to move)
+  b11   Counter 3.7                              Nf3 c5 c4 g6 e4 Bg7 d4 Nc6 dxc5 Qa5+ Nfd2 Qxc5 Be2 d6 O-O Nd4  v 28 (w to move)
+  b12   Drofa 3.1.0                              d4 d5 c4 e6 Nc3 Be7 Bf4 Nf6 e3 O-O Rc1 Nbd7 cxd5 exd5 Bd3 c6  v 28 (w to move)
+  b13   Counter 3.7                              d4 d5 c4 c6 Nc3 Nf6 Bg5 Ne4 Nxe4 dxe4 Qd2 Bf5 f4 Nd7 e3 h6  v -36 (w to move)
+  b14   Counter 3.7                              d4 d5 c4 dxc4 Nf3 a6 a4 Nf6 e3 Bg4 Bxc4 Nc6 O-O e6 b3 Bd6  v 14 (w to move)
+  b15   Drofa 3.1.0|Bread Engine 1.6.0           d4 e6 c4 f5 Nc3 Nf6 e3 Bb4 Qc2 O-O Bd3 d6 Ne2 c5 a3 Ba5  v 57 (w to move)
+  b16   Bread Engine 1.6.0                       e4 e5 Nf3 Nf6 Nc3 Nc6 Bb5 Bb4 O-O O-O d3 d6 Bxc6 Bxc3 Bxb7 Bxb2  v 15 (w to move)
+  b17   Counter 3.7                              Nf3 c5 g3 Nc6 d4 cxd4 Nxd4 g6 Bg2 Bg7 Nb3 Nf6 e4 O-O Nc3 d6  v -7 (w to move)
+  b18   Topple 0.7.5                             e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 Nbd7 f4 e5 Nf3 Qc7  v -12 (w to move)
+  b19   Inanis 1.5.0|Topple 0.7.5|Altair         e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O d6 a4 Bg4 c3 O-O Nbd2 Kh8  v 44 (w to move)
+  b20   Drofa 3.1.0                              d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bxf6 Bxf6 e3 O-O Qc2 dxc4  v -1 (w to move)
+  b21   Bread Engine 1.6.0|Marvin 3.5.0          e4 c5 Nc3 Nc6 Bb5 Nd4 Nf3 e6 O-O a6 Bd3 Ne7 Nxd4 cxd4 Ne2 d5  v 21 (w to move)
+  b22   Topple 0.7.5                             e4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bc5 Bg2 d6 d3 O-O O-O a6 Be3 Nd4  v 39 (w to move)
+  b23   Topple 0.7.5|Bread Engine 1.6.0          c4 Nf6 Nc3 g6 e4 d6 d4 Bg7 f3 b6 Be3 O-O Qd2 c5 d5 a6  v 36 (w to move)
+  b24   Inanis 1.5.0                             e4 c5 Nc3 d6 f4 e6 Nf3 Nf6 a3 Nc6 Bb5 Bd7 O-O a6 Bxc6 Bxc6  v -1 (w to move)
+  b25   Bread Engine 1.6.0                       e4 c6 d4 d5 f3 e6 Nc3 b6 Bf4 Nf6 Nge2 Ba6 Qd2 Be7 g4 O-O  v 51 (w to move)
+  b26   Altair|Counter 3.7                       c4 c5 Nc3 g6 g3 Bg7 Bg2 Nf6 b3 O-O Bb2 Nc6 d3 e6 Bxc6 bxc6  v -10 (w to move)
+  b27   Inanis 1.5.0|Topple 0.7.5|Bread Engine 1 d4 d6 Nf3 g6 e4 Bg7 c3 Nf6 Bd3 O-O Bg5 h6 Bh4 Bg4 Nbd2 Nh5  v 52 (w to move)
+  b28   Bread Engine 1.6.0                       e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nxc3 dxc3 Be6 Bf4 c5 O-O-O Qd7  v 110 (w to move)
+  b29   Drofa 3.1.0|Inanis 1.5.0|Topple 0.7.5    d4 Nf6 Nf3 c5 d5 b5 Bg5 e6 e4 Qa5+ c3 Nxe4 dxe6 fxe6 Bd3 Bb7  v 101 (w to move)
+  b30   Inanis 1.5.0                             e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Nxd7 O-O Ngf6 Re1 Rc8 b3 g6 Bb2 Bg7  v 13 (w to move)
+  b31   Drofa 3.1.0|Inanis 1.5.0                 d4 Nf6 Nf3 g6 c4 Bg7 Nc3 O-O g3 d5 cxd5 Nxd5 Bg2 c5 O-O cxd4  v 17 (w to move)
+  b32   Counter 3.7                              e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 a3 d5 exd5 exd5 Be2 Be7  v 15 (w to move)
+  b33   Drofa 3.1.0|Topple 0.7.5                 c4 Nf6 Nf3 b6 g3 Bb7 Bg2 g6 b3 Bg7 Bb2 O-O O-O d6 d4 Nbd7  v 31 (w to move)
+  b34   Drofa 3.1.0                              e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 O-O Qg4 f6 Bd3 Rf7  v 76 (w to move)
+  b35   Inanis 1.5.0|Altair                      d4 d6 c4 e5 Nf3 e4 Ng5 f5 Nc3 Be7 Nh3 c6 g3 Nd7 Nf4 Nb6  v 38 (w to move)
+  b36   Bread Engine 1.6.0                       d4 d6 Nf3 g6 c4 Bg7 Nc3 Bg4 e3 c5 Be2 cxd4 exd4 Nh6 O-O Nf5  v 40 (w to move)
+  b37   Drofa 3.1.0                              d4 Nf6 Bg5 Ne4 Bf4 d6 Nd2 Nf6 e4 Nc6 Ngf3 Nxd4 Nxd4 e5 Be3 exd4  v 8 (w to move)
+  b38   Drofa 3.1.0|Inanis 1.5.0                 Nf3 c5 e4 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 e5 Nf3 Be6 Bb3 h6  v 18 (w to move)
+  b39   Bread Engine 1.6.0                       e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bg7 d4 Nh5  v -32 (w to move)
+  b40   Counter 3.7                              d4 Nf6 Nf3 e6 c4 Bb4+ Bd2 a5 g3 d5 Qc2 c6 Bg2 b6 b3 Nbd7  v 3 (w to move)
+  b41   Drofa 3.1.0                              d3 c5 g3 Nc6 Bg2 g6 e4 Bg7 c3 e5 Be3 d6 Qd2 Nge7 Bh6 O-O  v -36 (w to move)
+  b42   Inanis 1.5.0|Drofa 3.1.0                 d4 Nf6 Nf3 e6 e3 c5 Bd3 d5 c3 Bd6 O-O Nbd7 Nbd2 O-O e4 cxd4  v -14 (w to move)
+  b43   Bread Engine 1.6.0                       d4 d5 c4 e6 g3 dxc4 Bg2 c6 Nf3 b5 O-O Bb7 a4 a6 Nc3 Nd7  v 12 (w to move)
+  b44   Topple 0.7.5                             e4 Nf6 Nc3 d5 exd5 Nxd5 Bc4 Nb6 Be2 c5 Nf3 Nc6 O-O e5 d3 Be7  v -15 (w to move)
+  b45   Topple 0.7.5                             e4 c5 Nf3 Nc6 Bb5 e6 O-O Nge7 b3 a6 Bxc6 Nxc6 Bb2 b6 d4 cxd4  v 10 (w to move)
+  b46   Inanis 1.5.0                             e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Bd2 c6 Bd3 Qd8 Nge2 g6 Bf4 Bg7  v 51 (w to move)
+  b47   Topple 0.7.5                             e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d3 Nd7 Bd2 Bc5 O-O-O Ne7  v 15 (w to move)
+  b48   Topple 0.7.5|Drofa 3.1.0                 c4 c5 Nf3 Nc6 Nc3 e5 e3 Nf6 d4 e4 d5 exf3 dxc6 fxg2 cxd7+ Bxd7  v 42 (w to move)
+  b49   Counter 3.7                              b4 e5 Bb2 Bxb4 Bxe5 Nf6 c4 O-O Nf3 Re8 e3 Nc6 Bb2 d5 a3 Ba5  v 8 (w to move)
+  b50   Counter 3.7                              e4 e6 d4 d5 exd5 exd5 Bd3 Bd6 Ne2 Ne7 O-O Bf5 Bf4 O-O c3 Bxd3  v 6 (w to move)
+  b51   Counter 3.7                              e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 Bd3 cxd4 Nxd4 Nc6 Nxc6 bxc6  v 55 (w to move)
+  b52   Bread Engine 1.6.0                       Nf3 Nf6 c4 b6 Nc3 Bb7 d4 e6 a3 g6 d5 Bg7 e4 exd5 cxd5 O-O  v 23 (w to move)
+  b53   Inanis 1.5.0                             e4 c5 Nf3 Nc6 Bb5 e6 O-O Nge7 b3 a6 Bxc6 Nxc6 Bb2 Qc7 Re1 b6  v 16 (w to move)
+  b54   Drofa 3.1.0                              e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 f4 Qc7 Be2 e5 Nf3 Be6  v 35 (w to move)
+  b55   Counter 3.7                              c4 e6 Nf3 d5 b3 Be7 Bb2 Bf6 Qc2 Bxb2 Qxb2 Nf6 g3 O-O Bg2 c5  v 29 (w to move)
+  b56   Topple 0.7.5                             c4 Nf6 Nc3 e6 d4 Bb4 Nf3 c5 e3 O-O Be2 d5 a3 Bxc3+ bxc3 dxc4  v 13 (w to move)
+  b57   Marvin 3.5.0                             e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Nbd7 Qf3 Qc7  v 19 (w to move)
+  b58   Bread Engine 1.6.0                       c4 e5 Nc3 Nc6 e3 Nf6 d4 Bb4 a3 Bxc3+ bxc3 O-O Nf3 d6 Be2 Bg4  v -41 (w to move)
+  b59   Altair|Drofa 3.1.0|Bread Engine 1.6.0    d4 Nf6 Nf3 e6 c4 Bb4+ Bd2 a5 Nc3 b6 a3 Bxc3 Bxc3 Ne4 Rc1 O-O  v 6 (w to move)
+  b60   Altair                                   e4 c6 d4 d5 Nd2 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nc3 e6 g3 b6 Bg2 Ba6  v -1 (w to move)
+  b61   Altair                                   Nf3 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ c6 Qxc4 b5 Qb3 Bb7 Nc3 a6  v 0 (w to move)
+  b62   Bread Engine 1.6.0                       Nf3 d5 g3 Bg4 Bg2 Nd7 c4 e6 Qb3 Nc5 Qc2 c6 d3 Nf6 Nbd2 Be7  v 10 (w to move)
+  b63   Inanis 1.5.0|Altair                      e4 c5 Nf3 Nc6 Bb5 e6 O-O Nge7 c3 a6 Ba4 b5 Bc2 Bb7 Qe2 Qb6  v 30 (w to move)
+  b64   Marvin 3.5.0                             c4 Nf6 Nc3 e6 e4 c5 e5 Ng8 d4 cxd4 Qxd4 Nc6 Qe4 Bb4 Bd2 d6  v 41 (w to move)
+  b65   Counter 3.7                              d4 f5 g3 g6 Nf3 Bg7 Bg2 Nf6 b4 O-O Bb2 d6 c4 Ne4 Qb3 e6  v 65 (w to move)
+  b66   Inanis 1.5.0                             d4 Nf6 Nf3 c5 d5 e6 Nc3 exd5 Nxd5 Nxd5 Qxd5 Be7 e4 Nc6 Bc4 O-O  v 35 (w to move)
+  b67   Drofa 3.1.0                              c4 g6 d4 Bg7 Nc3 d6 e4 Nf6 Nf3 O-O h3 e5 d5 a5 Be3 Na6  v 39 (w to move)
+  b68   Inanis 1.5.0                             d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 c5 Nbd7 Bf4 Nh5 Bd2 Nhf6 Rc1 e5  v 60 (w to move)
+  b69   Drofa 3.1.0                              d4 e6 c4 Nf6 Nc3 d5 Nf3 Be7 Bf4 O-O e3 Nbd7 Be2 dxc4 O-O Nd5  v 13 (w to move)
+  b70   Topple 0.7.5                             Nf3 Nf6 c4 g6 b4 Bg7 Bb2 O-O e3 d6 d4 c5 b5 cxd4 exd4 e5  v -17 (w to move)
+  b71   Drofa 3.1.0                              d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 d5 Ne5 Bf4 Nfd7 Qd4 c5  v 8 (w to move)
+  b72   Drofa 3.1.0                              d4 Nf6 Nf3 e6 Bg5 c5 c3 b6 e4 h6 Bxf6 Qxf6 Nbd2 cxd4 cxd4 Bb4  v 27 (w to move)
+  b73   Inanis 1.5.0                             e4 c5 Nf3 Nc6 Bb5 Nf6 e5 Nd5 Nc3 Nc7 Bxc6 dxc6 h3 g6 O-O Bg7  v 13 (w to move)
+  b74   Inanis 1.5.0                             e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 Re1 Bc5 c3 O-O  v 44 (w to move)
+  b75   Drofa 3.1.0                              e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3 b6 Nc3 e5 a3 f6  v 49 (w to move)
+  b76   Bread Engine 1.6.0                       e4 c6 d4 d5 e5 Bf5 c4 e6 Nc3 Ne7 a3 dxc4 Bxc4 Nd7 Nge2 Nb6  v 23 (w to move)
+  b77   Altair                                   d4 d6 e4 Nf6 Nc3 g6 Be3 a6 f3 b5 Nge2 Nbd7 g4 Nb6 Ng3 h5  v -24 (w to move)
+  b78   Counter 3.7|Inanis 1.5.0                 c4 Nf6 Nc3 c5 Nf3 e6 g3 d5 cxd5 Nxd5 Bg2 Nc6 O-O Nc7 b3 Be7  v 39 (w to move)
+  b79   Topple 0.7.5                             e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 d3 d6 c4 g6 Nc3 Bg7 d4 Bd7  v 29 (w to move)
+  b80   Counter 3.7|Inanis 1.5.0                 Nf3 Nf6 c4 e6 d4 b6 Nc3 Bb4 Qb3 c5 Bg5 Bb7 e3 O-O dxc5 Bxc5  v 4 (w to move)
+  b81   Altair|Drofa 3.1.0                       e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Nh3 Nf6 O-O h5 f3 b6  v -5 (w to move)
+  b82   Topple 0.7.5                             e4 c6 Nc3 d5 Nf3 a6 d4 Bg4 Be2 e6 O-O Nd7 h3 Bh5 a3 dxe4  v 21 (w to move)
+  b83   Drofa 3.1.0                              e4 e5 Nf3 Nc6 Bb5 Bc5 O-O d6 d4 exd4 Bxc6+ bxc6 Nxd4 Ne7 Nc3 O-O  v 0 (w to move)
+  b84   Bread Engine 1.6.0                       Nf3 Nf6 g3 b6 Bg2 Bb7 O-O e6 d3 c5 e4 d6 Nc3 Be7 Ne1 Nc6  v 0 (w to move)
+  b85   Bread Engine 1.6.0                       e4 c5 Nf3 d6 Bc4 Nf6 d3 Nc6 c3 a6 Nbd2 Na5 a4 e6 Ba2 Be7  v 17 (w to move)
+  b86   Marvin 3.5.0                             e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Bd3 Nc6 Nxc6 bxc6 O-O e5  v 20 (w to move)
+  b87   Marvin 3.5.0                             e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be2 Rc8 O-O Nh6 Na3 cxd4  v 48 (w to move)
+  b88   Topple 0.7.5                             e4 e5 Bc4 Nf6 d3 c6 Nf3 Be7 Bb3 O-O O-O d6 Re1 Qc7 c3 h6  v 10 (w to move)
+  b89   Inanis 1.5.0|Topple 0.7.5                c4 c6 d4 d5 cxd5 cxd5 Bf4 Nc6 e3 Nf6 Nc3 e6 Bd3 Bd6 Bg5 h6  v 16 (w to move)
+  b90   Topple 0.7.5                             d4 d5 Nf3 Nf6 c4 e6 Nc3 c6 e3 Ne4 Bd3 f5 Ne5 Qh4 g3 Qh3  v 33 (w to move)
+  b91   Altair                                   Nf3 Nf6 d4 c5 c3 e6 Bg5 Qb6 Qb3 Nc6 e3 h6 Bh4 d5 Nbd2 Bd7  v 7 (w to move)
+  b92   Drofa 3.1.0                              e4 c6 c4 d5 exd5 cxd5 Nf3 Nf6 d4 g6 Nc3 Bg7 c5 O-O h3 b6  v -8 (w to move)
+  b93   Marvin 3.5.0                             d4 Nf6 c4 g6 Nc3 d5 Qb3 dxc4 Qxc4 Bg7 e4 O-O Bf4 c6 Rd1 b5  v -12 (w to move)
+  b94   Marvin 3.5.0|Inanis 1.5.0                Nf3 g6 g3 Bg7 Bg2 e5 e4 Nc6 O-O d6 d3 Nge7 Nc3 O-O Nh4 Be6  v -4 (w to move)
+  b95   Drofa 3.1.0                              e4 d6 d4 g6 c3 Bg7 Bc4 Nf6 Qe2 O-O Nf3 a6 a4 Nc6 Bg5 h6  v 7 (w to move)
+  b96   Altair|Drofa 3.1.0                       d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Ne2 d5 a3 Be7 Nf4 c6 Bd3 dxc4  v 0 (w to move)
+  b97   Drofa 3.1.0                              e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 Nbd7 f4 g6 g4 h6  v 29 (w to move)
+  b98   Counter 3.7                              d4 d6 c4 e5 Nf3 exd4 Nxd4 g6 Nc3 Bg7 e4 Nc6 Be3 Nge7 Be2 O-O  v 28 (w to move)
+  b99   Inanis 1.5.0                             e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Kh1 d6 f4 Nbd7  v 48 (w to move)
+  b100  Drofa 3.1.0                              c4 Nf6 g3 g6 Bg2 Bg7 Nc3 O-O d3 e5 e4 d6 Nge2 Nc6 O-O Nh5  v 37 (w to move)
+  b101  Inanis 1.5.0                             d4 Nf6 c4 c5 d5 b5 Nf3 b4 Nbd2 g6 e4 d6 Bd3 Bg7 Nf1 O-O  v -5 (w to move)
+  b102  Counter 3.7                              c4 e5 Nc3 Nf6 Nf3 Nc6 a3 g6 g3 d5 cxd5 Nxd5 d3 Bg7 Nxd5 Qxd5  v 3 (w to move)
+  b103  Marvin 3.5.0|Inanis 1.5.0                d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 h3 O-O Be2 c5 c3 Nc6 O-O cxd4  v 16 (w to move)
+  b104  Drofa 3.1.0|Bread Engine 1.6.0           Nf3 Nf6 g3 b6 Bg2 Bb7 O-O e6 d3 d5 Nbd2 Nbd7 c3 Be7 Qc2 O-O  v 1 (w to move)
+  b105  Drofa 3.1.0                              Nf3 d5 b3 Bg4 d4 Nd7 Bb2 e6 e3 Ngf6 Nbd2 c6 Be2 Bd6 Ne5 Bxe2  v 2 (w to move)
+  b106  Counter 3.7                              c4 Nf6 Nf3 e6 b3 d5 Bb2 Be7 cxd5 exd5 e3 O-O Be2 a5 a3 Na6  v -9 (w to move)
+  b107  Drofa 3.1.0                              d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 Ne4 Bd2 f5 d5 Na6  v 20 (w to move)
+  b108  Topple 0.7.5                             e4 e5 Nf3 Nf6 d4 exd4 e5 Ne4 Qxd4 d5 exd6 Nxd6 Bd3 Nc6 Qf4 Be6  v 47 (w to move)
+  b109  Drofa 3.1.0                              e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 a4 Nc6 f4 e6 Be2 Be7  v 29 (w to move)
+  b110  Bread Engine 1.6.0|Counter 3.7           Nf3 Nf6 c4 c5 d4 cxd4 Nxd4 e5 Nb5 d5 cxd5 Qa5+ N5c3 b5 Nd2 b4  v 58 (w to move)
+  b111  Altair                                   d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O Bg5 c5 d5 Qa5 Bd2 e6  v 50 (w to move)
+  b112  Drofa 3.1.0                              d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Be7 Nc3 d5 Bg5 O-O e3 h6 Bxf6 Bxf6  v 6 (w to move)
+  b113  Altair                                   c4 e5 g3 Nf6 Bg2 c6 d4 exd4 Qxd4 d5 Nf3 dxc4 Qxc4 Be7 O-O O-O  v 28 (w to move)
+  b114  Counter 3.7                              e4 e5 Nf3 Nc6 Bb5 g6 c3 a6 Ba4 d6 d4 Bd7 O-O Bg7 h3 Nf6  v 41 (w to move)
+  b115  Drofa 3.1.0                              d4 Nf6 c4 e6 Nf3 c5 e3 d5 cxd5 exd5 Be2 Nc6 O-O cxd4 exd4 h6  v -1 (w to move)
+  b116  Marvin 3.5.0                             d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 a6 a4 b6 Qe2 Bb7 Nc3 c5  v 10 (w to move)
+  b117  Inanis 1.5.0                             e4 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 g3 Bg4 Qb3 Qb6  v 29 (w to move)
+  b118  Inanis 1.5.0                             Nf3 Nf6 c4 e6 d4 Bb4+ Nbd2 b6 a3 Bxd2+ Bxd2 Bb7 g3 O-O Bg2 Be4  v 19 (w to move)
+  b119  Counter 3.7                              d4 d5 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 Qc2 Bg4 f3 Bh5 O-O-O Nf6  v 38 (w to move)
+  b120  Inanis 1.5.0                             e4 c5 Nf3 Nc6 Bb5 e6 Bxc6 bxc6 d3 Qc7 O-O d6 c3 Nf6 Re1 e5  v 22 (w to move)
+  b121  Drofa 3.1.0                              c4 Nf6 Nc3 d6 d4 Bf5 Nf3 g6 g3 Ne4 Nxe4 Bxe4 Bh3 Bg7 O-O O-O  v 57 (w to move)
+  b122  Bread Engine 1.6.0                       d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 Qe2 cxd4 exd4 Nc6 O-O Be7  v 27 (w to move)
+results by ECO group (letter and first digit)
+  A0  games  448  W  192 D  131 L  125  score 57.5%
+  A1  games  182  W   77 D   51 L   54  score 56.3%
+  A2  games  168  W   80 D   45 L   43  score 61.0%
+  A3  games  182  W   78 D   54 L   50  score 57.7%
+  A4  games  294  W  136 D   82 L   76  score 60.2%
+  A5  games   28  W   11 D    7 L   10  score 51.8%
+  A6  games   14  W    7 D    4 L    3  score 64.3%
+  A8  games   28  W   10 D    6 L   12  score 46.4%
+  A9  games   14  W    7 D    2 L    5  score 57.1%
+  B0  games  182  W   75 D   60 L   47  score 57.7%
+  B1  games  252  W  107 D   90 L   55  score 60.3%
+  B2  games  126  W   53 D   37 L   36  score 56.7%
+  B3  games  154  W   62 D   48 L   44  score 55.8%
+  B4  games  196  W   83 D   66 L   47  score 59.2%
+  B5  games  126  W   47 D   43 L   36  score 54.4%
+  B8  games   28  W   10 D    7 L   11  score 48.2%
+  B9  games  126  W   54 D   30 L   42  score 54.8%
+  C0  games  126  W   59 D   32 L   35  score 59.5%
+  C1  games   98  W   42 D   32 L   24  score 59.2%
+  C2  games   70  W   34 D   18 L   18  score 61.4%
+  C3  games   14  W    8 D    1 L    5  score 60.7%
+  C4  games  112  W   42 D   47 L   23  score 58.5%
+  C5  games   42  W   17 D    6 L   19  score 47.6%
+  C6  games  112  W   54 D   37 L   21  score 64.7%
+  C7  games   84  W   35 D   26 L   23  score 57.1%
+  D0  games  126  W   53 D   39 L   34  score 57.5%
+  D1  games  266  W  126 D   78 L   62  score 62.0%
+  D2  games   70  W   21 D   27 L   22  score 49.3%
+  D3  games  247  W  101 D   87 L   59  score 58.5%
+  D4  games   47  W   23 D   15 L    9  score 64.9%
+  D5  games   28  W   13 D   10 L    5  score 64.3%
+  D7  games   28  W   13 D    7 L    8  score 58.9%
+  D8  games   56  W   26 D   19 L   11  score 63.4%
+  E0  games   28  W   17 D    6 L    5  score 71.4%
+  E1  games  308  W  129 D   96 L   83  score 57.5%
+  E2  games   28  W   11 D   10 L    7  score 57.1%
+  E3  games   70  W   31 D   28 L   11  score 64.3%
+  E4  games   56  W   20 D   23 L   13  score 56.2%
+  E6  games   56  W   25 D   16 L   15  score 58.9%
+  E7  games   14  W    5 D    4 L    5  score 50.0%
+  E8  games   14  W    3 D    3 L    8  score 32.1%
+  E9  games   28  W   14 D    5 L    9  score 58.9%
+events   /home/max/ws/chesso/.tuning/s379/C/events.tsv

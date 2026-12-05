@@ -7,6 +7,39 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 13:33: S379 closed (DEC-397): nothing to phase one; S, L, K and R carried to phase three by name
+
+- **S379 is closed** (this commit, DEC-397). Three frames: A (S152's claim, 10+0.2), B (its second control,
+  30+0.6), C (S375's extension's seven anchors, 10+0.2, no draws). 1158 games sampled, 0 refused by the two
+  replays. 38506 s of Stockfish and re-ask stages against 11.26 h priced, none beside a rated match. The three
+  readings, the side-by-side and the (f) analysis are under `adocs/data/`. The record, every figure quoted from
+  them and the running notes it rests on quoted verbatim, is in the step file. The archive
+  `chesso_S379_frames_2026-12-05.tar.xz` is in the owner's folder, `sha256sum -c` OK there at 13:14:28.
+- **Nothing goes to phase one.** Every H event is an adjudication dispute (A 3, B 2, C 0). The one R event, B's
+  game 1380, had chesso's own score at +0, under +100. No event took class M. No reading names an event breaking
+  `adocs/specs.md` or an INV, but no event was examined against either: the classifier has no such test and the
+  method no such step. No step is filed; S398 is not used.
+- **To phase three by name** (part IV):
+  - S, unseen then seen: class share of the losses 16.1 %, 13.2 %, 17.9 % (A, B, C), plus frame A's screened-in
+    draws. Its per-game indicator is 32.1 %, 20.7 %, 39.4 % in the losses against 0.0 %, 0.0 %, 1.6 % in the
+    control wins.
+  - L, slide: class share of the losses 28.8 %, 36.8 %, 29.9 %, plus the screened-in draws of A and B.
+  - K, tablebase: frame B's screened-in draws, 8.
+  - R under +100: frame B, one screened-in draw.
+  - The deeper search (chesso at 4M and 64M nodes) removed 74.5 / 68.8 / 62.8 % of S's cost and 47.6 / 44.4 /
+    54.8 % of L's. K and R have no share: the method's re-ask asks S, V and L only (DEC-397 (3)).
+- **To noise:**
+  - U in every frame's losses and in the draws of A and B; H's adjudication disputes in the losses of A and B;
+    V in every frame's losses.
+  - K in frame A's draws and in frame B's losses; it goes to phase three in frame B's draws.
+  - S in frame B's draws; it goes to phase three in every frame's losses and in frame A's draws.
+  - T: no event in any frame.
+- **O is over a quarter of every frame** (losses 42.7 %, 39.7 %, 41.6 %). The readings say the categories do not
+  describe those events, as (f) has them say. Part IV carries frame A's count beside S, as a count and not a
+  class: 60 of 103 meet S's first condition outside its window (DEC-397 (1), (2)).
+- **Next:** S126's landing on the owner's answer, then DEC-258 (3)'s and S374's drift points at its close; then
+  part II's fillers and the release's steps.
+
 ## 2026-12-05 13:02: S126's SPRT read H1; S380 closed (DEC-396), S397 filed; S379's machine work done
 
 - **S126's one SPRT read H1 in 22 minutes** (11:22 to 11:44): `cand-162777c+7e7549ac4688` against `ref-162777c`,

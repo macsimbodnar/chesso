@@ -19429,3 +19429,42 @@ Consequences: S380 closes once accept (7) holds: the archive moved into the owne
               scripts against HEAD's blobs nor write a ledger row of their own (found by the record); this is a
               filler under DEC-171, proposed as S397. S389's anchor question goes to the owner as S380's step
               file's section "The question put to the owner, 2026-12-05: which anchors S389 plays".
+
+## DEC-397  2026-12-05  S379's accept (6) holds with O read as rule (f) has it, and K and R without a share; part IV carries S, L, K and R by name, frame A's O count beside S
+Tags:         s379, accepts, method, rule-f, phase-three, re-ask, dec-394, dec-171, dec-384, dec-265
+Context:      S379 read three frames under method `565bce4` and the (f) commit `19bc864` (`f-none`). Nothing goes
+              to phase one: every H event is an adjudication dispute (A 3, B 2, C 0), the one R event (frame B's
+              game 1380) had chesso's own score at +0, under +100, and no event took class M. No reading names an
+              event that breaks `adocs/specs.md` or an INV, but no event was examined against either:
+              `S379_classify.py` has no such test and the method no such step. To phase three: S (losses in all
+              three frames, frame A's screened-in draws), L (losses in all three, the screened-in draws of A and
+              B), K (frame B's screened-in draws) and R under +100 (frame B). Accept (6) asks "every class a
+              destination by rule (g)". Rule (g) names none for O, and O is over a quarter of every frame (losses
+              42.7 %, 39.7 %, 41.6 %). Method (f) has the reading say "the categories do not describe those
+              losses. Nothing is stretched to fit", and every reading says so. (g)(ii) lists each item "with
+              counts, intervals and the search-or-evaluation share", but the method's re-ask asks S, V and L
+              events only ("123 S, V and L events; every one asked", frame A's `reask.log`), so K and R have no
+              share.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **Accept (6) holds with O's treatment the one (f) defines.** O takes no destination under (g),
+              and the readings say what (f) tells them to say.
+              (2) **Part IV carries** S and L by name, each with its counts, intervals and the share of its cost
+              the deeper search removes; K (frame B's draws) and R under +100 (frame B) by name with counts and
+              intervals; and **beside them, as a count and not a class**, frame A's 60 of 103 losses in O that
+              meet S's first condition outside its two-move window, as the (f) commit reports it. Each waits for
+              the network engine.
+              (3) **Accept (6) holds for K and R with counts and intervals and no share**, because the method's
+              own re-ask scope gives none. The record, part IV and this entry say "no share: the re-ask did not
+              ask them". Nothing is asked again.
+              (4) **No step is filed at the head of part II**: nothing reaches phase one.
+Why:          (f) and the re-ask's scope were fixed before any game was opened. Giving O a destination, or K and
+              R a share, now would add what the method left out, after the data were seen.
+Rejected:     A category or a destination for O added after the frames were read: (f) refuses it ("the section
+              changes exactly once"), and it would need a new method commit, which voids the oracle files too.
+              Leaving accept (6) unmet and S379 open: nothing is left to measure under its method. O as its own
+              part IV item: it reads as a class, which (f) says it is not. Asking K and R again at the re-ask's
+              depths: a stage outside the method, run after the data were seen.
+Consequences: S379 is closed: its archive `chesso_S379_frames_2026-12-05.tar.xz` is in the owner's folder,
+              `sha256sum -c` OK there at 2026-12-05 13:14:28. The adjudication disputes' rates per pairing (A:
+              Leorik 2.1, Leorik 2.4, Puffin 5.0; B: Nawito-22.07, Puffin 5.0; one of 30 each) stand in the
+              readings beside S377's count; S380 closed on its own method and does not take them.

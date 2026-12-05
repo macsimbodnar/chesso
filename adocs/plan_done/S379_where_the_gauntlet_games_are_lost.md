@@ -38,7 +38,7 @@ closes:     <!-- none: the owner's request of 2026-12-02, "a tool-driven study o
 blocks:
 paused_by:
 author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185), 2026-12-03
-done:
+done:       2026-12-05 13:14 -- three frames sampled, scored and read under method `565bce4` and the (f) commit `19bc864` (`f-none`): A, S152's claim at 10+0.2, 456 games; B, its second control at 30+0.6, 432; C, S375's extension's seven anchors at 10+0.2, 270, no draws (U4); 0 refused by the two replays in any frame; 38506 s of stages against 11.26 h priced, none beside a rated match; the readings bytes unchanged as `adocs/data/S379_A_reading.txt`, `S379_B_reading.txt`, `S379_C_reading.txt` and `S379_side.txt`, with `S379_f_analysis.md`; nothing to phase one: every H an adjudication dispute (A 3, B 2, C 0), the one R event under +100, no M event, and no reading names an event breaking `adocs/specs.md` or an INV, though no event was examined against either; so no step filed; to phase three by name: S (losses in A, B and C; A's screened-in draws) and L (losses in A, B and C; the screened-in draws of A and B), with the share of cost the deeper search removes, K (B's screened-in draws) and R under +100 (B's), with counts and intervals and no share, the re-ask not asking them (DEC-397 (3)); to noise: U (losses in A, B and C; draws in A and B), H's adjudication disputes (losses in A and B), V (losses in A, B and C), K (A's draws, B's one loss), S (B's draws) and T (no event); the audit events no destination; O over a quarter of every frame's every group, read as (f) says, with frame A's 60 of 103 beside S as a count and not a class (DEC-397 (1), (2)); the archive `chesso_S379_frames_2026-12-05.tar.xz` (3408892 bytes, sha256 `54057916e42decc01eb3b024a33efbf1f3175b07c424d8da920c0fbcc3e639a7`) in the owner's archive folder, `sha256sum -c` OK there at 2026-12-05 13:14:28 (the coordinator's); `plan_prose_check.py` in its five modes and on this file, `tests/test_plan_citations.py`, the classifier's own method and (f) comparison and the four S379 tests green on the record's tree; the fast suite in both builds at the closing commit (`tools/gate.sh`, the coordinator's); `DEV_MANUAL.md` (its `tools/error_profile.py` paragraph "since S379", still true at `c8d3015`) and `MANUAL.md` (no mention of S379, no UCI change) checked, neither changed; touched though `touches:` names them otherwise: the readings under per-frame names, not `S379_reading.txt`, and `S379_side.txt` and `S379_f_analysis.md`; `S379_events.tsv` stays with the runs (DEC-235)
 
 ## Why
 
@@ -673,3 +673,505 @@ a late decisive move (88, a restatement of the reading's WHEN table). A fitted l
 class that looks like a finding. So O stays, the reading keeps its line that the categories do not describe these
 events, and the group outside S's window is reported beside the reading as a count for the close-out's triage and
 not as a class. Frames B and C are read under this decision.
+
+## Record, 2026-12-05
+
+Written on 2026-12-05, finished at 13:29 CET, by the subagent briefed for the record; the coordinator commits it. It
+lies outside the method and outside the rule (f) section, and neither changes: `S379_census.py` `method_text` of this
+file equals `565bce4`'s, and its `f_text` equals `19bc864`'s. Every figure is quoted as a reading, a log or the
+coordinator's notes print it. Every chess statement is a reading's, so Stockfish's at the nodes it names, the
+tablebase's, or python-chess's rules for a position with no legal move. No Elo for any class (DEC-019); nothing is
+fixed (DEC-384).
+
+### What was sampled and scored
+
+Three frames, each run by the stage sheet (`.tuning/coord/S379/S379_stages_v6.txt`, sha256 `3f0849f7...`) under method
+`565bce4`, and each read under the (f) commit `19bc864`. The calibration came first, on 2026-12-03 from 17:19 to 17:20
+(`adocs/data/S379_calibration.txt`): 1.386 s a position a worker, 29.22 s a re-ask a worker. Times are CET. A stage's
+seconds are the last figure of its own log.
+
+| frame | the games | sampled and scored | refused by the two replays | positions at 1000000 nodes: losses (book exits among them), draws, wins | at 10000000 | re-asked | stages, run | priced |
+|---|---|---|---|---|---|---|---|---|
+| A | S152's claim, 10+0.2, `.tuning/s152_gauntlet_20261202_133616` | 236 losses, 120 screened-in and 40 audit draws, 60 control wins: 456 | 0 of 456 | 23906 (154), 30815, 5626 | 614 | 123 | 15685 s, 4.36 h | 4.65 h |
+| B | S152's second control, 30+0.6, `.tuning/s152_second_20261202_175610` | 212, 120 and 40, 60: 432 | 0 of 432 | 21509 (137), 30505, 5286 | 553 | 116 | 15081 s, 4.19 h | 4.43 h |
+| C | S375's extension, 10+0.2, seven anchors, `.tuning/s375_ext_10_0.2_20261203_125817` | 210 losses, 60 control wins, no draws stage (U4): 270 | 0 of 270 | 19375 (123), none, 6176 | 420 | 110 | 7740 s, 2.15 h | 2.18 h |
+
+Each stage against its price. A was priced by the calibration, B by `price --frame B` at 2026-12-04 12:40 (no file
+kept; the coordinator's running notes, quoted below, hold its figures), and C by `.tuning/s379/C/price.txt`:
+
+- **A**, 2026-12-04: losses 08:13 to 10:02, 6536 s (1.53 h priced); draws 10:03 to 11:39, 5753 s (1.98 h); wins 11:42
+  to 12:04, 1315 s (0.36 h); confirmation 12:05 to 12:29, 1470 s (0.51 h for at most 792 positions); re-ask 12:30 to
+  12:40, 611 s (0.27 h). Read with no addition at 12:30; the (f) commit at 12:53; the final read at 12:53.
+- **B**, 2026-12-04: losses 12:40 to 14:22, 6111 s (1.38 h); draws 14:23 to 16:05, 6122 s (1.96 h); wins 16:06 to
+  16:26, 1222 s (0.34 h); confirmation 16:27 to 16:46, 1137 s (0.48 h for at most 744); re-ask 16:46 to 16:54, 489 s
+  (0.27 h); the final read at 16:55.
+- **C**, 2026-12-05: census, sample and price at 01:08; losses 01:08 to 02:20, 4334 s (1.24 h); wins 11:46 to 12:12,
+  1601 s (0.40 h); events, then the confirmation 12:13 to 12:32, 1173 s (0.27 h); read at 12:33; re-ask 12:33 to 12:43,
+  632 s (0.27 h); the final read and the side-by-side at 12:43.
+
+In all, 38506 s (10.70 h) of stages against 11.26 h priced. No stage was priced at four hours or more, so none was
+split. Each log ends `S379-ORACLE-DONE`, and each of the fourteen runs was detached with a watcher (the
+coordinator's running notes, quoted below). No stage ran beside a rated match. Frame C's losses ended at 02:20,
+and S380's first timed stage began at 02:27. S126's SPRT ran from 11:22 to 11:44, and frame C's wins began at 11:46.
+Frames A and B shared the machine at times with gates, agents' suites, `gate_extra`, S126's selection and guard, and
+a Debug self-play; frame C with S380's fix gate and the S384, S380 and S126 agents. None was a rated match. A's losses
+ran at 1.19 times their price.
+
+The notes' entry of 2026-12-04 16:27 adds, of frame B's events step, "(events takes no --f-sha; read does.)".
+
+### The coordinator's running notes, quoted
+
+`.tuning/coord/S126/RUNNING.md` is machine-local and not in the archive, so the lines that hold frame B's prices,
+each stage's launch and its watcher are quoted here. A line beginning `>>` is this record's: it names the entry's
+time and the line where the entry starts. Every other line is the note's own, verbatim, so its figures are the
+coordinator's as written that minute.
+
+```
+>> the entry of 2026-12-04 08:14, RUNNING.md line 906
+  **S379 frame A LOSSES LIVE since 08:13**: PID 973686 (.tuning/coord/S379/losses_A.pid; the shell holding setsid),
+  log .tuning/s379/A/losses.log, ceiling 13860 s, watcher = background bjnwlmdf8; expect ~09:50. Node-limited, so
+>> the entry of 2026-12-04 10:03, RUNNING.md line 930
+  **S379 A DRAWS LIVE since 10:03:17**: PID 2426028 (.tuning/coord/S379/draws_A.pid), log .tuning/s379/A/draws.log,
+  ceiling 17820 s, watcher = background (armed 10:03). After it: wins (ceiling 3300), then events + price (foreground),
+>> the entry of 2026-12-04 11:42, RUNNING.md line 1009
+  **S379 A DRAWS DONE 11:41 (5753 s). S379 A WINS LIVE since 11:42:25**: PID 3227774, log .tuning/s379/A/wins.log,
+  ceiling 3300 s, watcher bg (armed 11:42). After it: events + price (foreground), confirm, read, reask, (f).
+>> the entry of 2026-12-04 12:05, RUNNING.md line 1032
+  S379 A CONFIRM LIVE since 12:05:10**: PID 3816123, log .tuning/s379/A/confirm.log, ceiling 3600 s, watcher bg.
+>> the entry of 2026-12-04 12:30, RUNNING.md line 1045
+  **S379 A REASK LIVE since 12:30:07**: PID 2406781, ceiling 2460 s, watcher bg bczwj8lo7.
+>> the entry of 2026-12-04 12:40, RUNNING.md line 1062
+- 2026-12-04 12:40: S379 A REASK DONE 12:40 (123 positions, 611 s). Frame B: sample rc 0 (137 book exits), priced: losses 21509
+  positions 1.38 h (ceiling 12420), draws 30505 1.96 h (17640), wins 5286 0.34 h (3060), confirmation <= 744 0.48 h
+  (4320), reask 0.27 h (2460). **S379 B LOSSES LIVE since 12:40:47**: PID 3222254, log .tuning/s379/B/losses.log,
+  watcher bg (armed 12:41). B's events/read need --f-sha FSHA (the (f) commit, gate b3euxk01i pending).
+>> the entry of 2026-12-04 14:23, RUNNING.md line 1081
+  plan, the H1-only owner question). **S379 B LOSSES DONE 14:23 (349 items, 6111 s). S379 B DRAWS LIVE since
+  14:23:29**: PID 1235707, log .tuning/s379/B/draws.log, ceiling 17640 s, watcher bg (armed 14:23). Expect ~16:10 to
+>> the entry of 2026-12-04 16:06, RUNNING.md line 1158
+- 2026-12-04 16:06: **S379 B DRAWS DONE 16:06 (160 items, 6122 s). S379 B WINS LIVE since 16:06:12**: PID 2298111, ceiling 3060 s,
+  watcher bg (armed 16:06). After: events B (needs HEAD/working tree = FSHA's (f) section: fine), price B, confirm B
+>> the entry of 2026-12-04 16:27, RUNNING.md line 1180
+- 2026-12-04 16:27: **S379 B WINS DONE 16:27 (1222 s). events B: 288 (final still won 1, no P_l 2, one error 192, slide 93);
+  confirmation list 553 positions. S379 B CONFIRM LIVE since 16:27:30**: PID 3573033, ceiling 3240 s, watcher bg.
+  (events takes no --f-sha; read does.) After: read B --f-sha 19bc864, reask B (2460 s) -> ~17:20; then
+>> the entry of 2026-12-04 16:46, RUNNING.md line 1185
+- 2026-12-04 16:46: **S379 B CONFIRM DONE 16:46 (553 positions, 1137 s). READ B --f-sha 19bc864 rc 0**: 211 loss events: H 2, U 17,
+  K 1, S 33 (13.2 %), V 5, L 65 (36.8 %), O 89 (39.7 %). **S379 B REASK LIVE since 16:46:43**: PID 3576701, ceiling
+  2460 s, watcher bg. After it: read B again (final). Then S379 implementer (ac30ec273bfda8894) for the record of A
+>> the entry of 2026-12-05 01:08, RUNNING.md line 1252
+  **S379 C LOSSES LIVE since 01:08:11**: PID 9839 (.tuning/coord/S379/c_losses.pid), log .tuning/s379/C/losses.log,
+  watcher bg. NEXT for C (sheet S379_stages_v6.txt, as for B): wins, events, confirm, read --f-sha 19bc864, reask,
+>> the entry of 2026-12-05 11:48, RUNNING.md line 1362
+- 2026-12-05 11:48: AFTER THE H1, three streams: **(1) S379 C WINS LIVE since 11:46** (PID 604686, log .tuning/s379/C/wins.log,
+  ceiling 3600 s, watcher bg bamig4sw0); next for C: events, confirm (2460 s), read --f-sha 19bc864, reask (2460 s),
+>> the entry of 2026-12-05 12:13, RUNNING.md line 1374
+  420 positions. **S379 C CONFIRM LIVE since 12:13**: PID 3363036, log .tuning/s379/C/confirm.log, ceiling 2460 s,
+  watcher bg bdu6itesg. NEXT: $PY -I adocs/data/S379_classify.py read --frame C --f-sha 19bc864 >
+>> the entry of 2026-12-05 12:33, RUNNING.md line 1379
+  S 38 (17.9 %), V 9 (3.9 %), L 63 (29.9 %), O 86 (41.6 %), H/B/R/T/K/M 0. **S379 C REASK LIVE since 12:33**: PID
+  79900, log .tuning/s379/C/reask.log, ceiling 2460 s, watcher bg bsduc804k. NEXT: read C again (final, with the
+```
+
+The 16:46 entry's "211 loss events" is the coordinator's typo. 212 is right: frame B's `events.tsv` holds 212 loss
+rows, and the entry's own class counts sum to 212.
+
+### The readings in the tree
+
+The bytes are unchanged, copied from the main tree's `.tuning/`. The raw files, the events files and the logs stay with
+the runs and go to the archive below.
+
+| file | from | bytes | sha256 |
+|---|---|---|---|
+| `adocs/data/S379_A_reading.txt` | `.tuning/s379/A/reading.txt`, 2026-12-04 12:53 | 66080 | `7e7d0978f667058c86565af8357c0e77bf2002691d546fa61723a739337fed8b` |
+| `adocs/data/S379_B_reading.txt` | `.tuning/s379/B/reading.txt`, 2026-12-04 16:55 | 62401 | `e37edc5abc05de97e75141d6ec7016fa1716b896476ba108cfdff9ae6d5276bb` |
+| `adocs/data/S379_C_reading.txt` | `.tuning/s379/C/reading.txt`, 2026-12-05 12:43 | 44586 | `9d928e231f651a2c0cf55fc09b4fc8ae043fe93875eb0af49741eaa1004eedeb` |
+| `adocs/data/S379_side.txt` | `.tuning/s379/side.txt`, 2026-12-05 12:43 | 5196 | `f8bbaf4e344d517f71a286d4379db2a0b518747be1602de3a91cfb51f93d3396` |
+| `adocs/data/S379_f_analysis.md` | `.tuning/coord/S379/f_analysis.md`, 2026-12-04 12:36, which the rule (f) section names | 12270 | `955f52a043da430f150338623cd2143f3797abc8125adb019edf14a5ddb64a84` |
+
+Each reading's head names method `565bce4...`, the (f) commit `19bc864...` ("no category added"), the PGN's sha256
+and four scripts' sha256. The four are the blobs at `d706b9d`.
+
+### The classes, as printed
+
+The frames side by side, `adocs/data/S379_side.txt`, whole but for its trailing blanks. Each class row equals the
+class line of that frame's reading, count and interval; this was checked for every class of every frame, losses and
+screened-in draws.
+
+```
+S379 reading, the frames side by side, never pooled
+METHOD COMMIT 565bce413941114ef78e0f5ac29c53f9f7583282
+RULE (f) COMMIT 19bc8640d74dd9c40377d09d402de47f0c67f33f
+comparisons made in frame A: 10
+comparisons made in frame B: 10
+comparisons made in frame C: 5
+comparisons made in all: 25, each at 95 %; no correction for multiplicity is applied (U2, RP14)
+
+=== losses: count, weighted share [Wilson 95 % on Kish's n] ===
+      frame A                           frame B                           frame C
+n     236                               212                               210
+H     3   0.8% [0.2%, 4.1%]             2   0.8% [0.1%, 4.1%]             0   0.0% [0.0%, 1.8%]
+B     0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 1.8%]
+R     0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 1.8%]
+U     18   7.3% [4.0%, 12.8%]           17   7.5% [4.1%, 13.1%]           14   6.6% [3.9%, 10.9%]
+T     0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 1.8%]
+K     0   0.0% [0.0%, 2.7%]             1   0.5% [0.1%, 3.7%]             0   0.0% [0.0%, 1.8%]
+M     0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 2.7%]             0   0.0% [0.0%, 1.8%]
+S     48  16.1% [10.9%, 23.0%]          33  13.2% [8.6%, 19.9%]           38  17.9% [13.3%, 23.8%]
+V     6   4.4% [2.1%, 9.2%]             5   1.5% [0.4%, 5.2%]             9   3.9% [2.0%, 7.6%]
+L     58  28.8% [22.0%, 36.8%]          65  36.8% [29.2%, 45.2%]          63  29.9% [24.0%, 36.5%]
+O     103  42.7% [34.8%, 50.9%]         89  39.7% [31.9%, 48.0%]          86  41.6% [35.1%, 48.5%]
+shape 3   0.8% [0.2%, 4.1%]             2   0.8% [0.1%, 4.1%]             0   0.0% [0.0%, 1.8%]             no P_l
+shape 154  61.7% [53.4%, 69.3%]         129  55.3% [46.9%, 63.3%]         127  61.1% [54.3%, 67.5%]         one error
+shape 79  37.5% [30.0%, 45.8%]          81  43.9% [35.9%, 52.3%]          83  38.9% [32.5%, 45.7%]          slide
+move  130  54.8% [46.5%, 62.7%]         107  52.9% [44.6%, 61.0%]         120  57.3% [50.5%, 63.9%]         21-40
+move  53  27.6% [20.8%, 35.5%]          44  18.7% [13.1%, 26.0%]          39  18.6% [13.8%, 24.4%]          41-60
+move  21   7.0% [3.8%, 12.4%]           20   9.8% [5.9%, 16.0%]           16   7.5% [4.6%, 11.9%]           61-80
+move  22   6.8% [3.7%, 12.3%]           30  12.8% [8.2%, 19.4%]           34  16.1% [11.7%, 21.8%]          9-20
+move  7   3.1% [1.3%, 7.4%]             9   5.0% [2.4%, 10.0%]            1   0.5% [0.1%, 2.7%]             over 80
+
+=== draws from a won position, screened in: count, weighted share [Wilson 95 % on Kish's n] ===
+      frame A                           frame B                           frame C
+n     72                                72                                0
+H     0   0.0% [0.0%, 5.1%]             0   0.0% [0.0%, 5.1%]             -
+B     0   0.0% [0.0%, 5.1%]             0   0.0% [0.0%, 5.1%]             -
+R     0   0.0% [0.0%, 5.1%]             1   1.4% [0.2%, 7.4%]             -
+U     2   2.7% [0.7%, 9.5%]             1   1.4% [0.2%, 7.4%]             -
+T     0   0.0% [0.0%, 5.1%]             0   0.0% [0.0%, 5.1%]             -
+K     2   2.8% [0.8%, 9.6%]             8  11.1% [5.7%, 20.4%]            -
+M     0   0.0% [0.0%, 5.1%]             0   0.0% [0.0%, 5.1%]             -
+S     4   5.5% [2.2%, 13.4%]            2   2.8% [0.8%, 9.6%]             -
+V     0   0.0% [0.0%, 5.1%]             0   0.0% [0.0%, 5.1%]             -
+L     7   9.8% [4.8%, 18.8%]            10  13.6% [7.5%, 23.4%]           -
+O     57  79.1% [68.4%, 86.9%]          50  69.8% [58.4%, 79.2%]          -
+shape 0   0.0% [0.0%, 5.1%]             1   1.4% [0.2%, 7.4%]             0   0.0% [0.0%, 100.0%]           final still won
+shape 64  88.9% [79.5%, 94.2%]          60  83.7% [73.5%, 90.5%]          0   0.0% [0.0%, 100.0%]           one error
+shape 8  11.1% [5.8%, 20.5%]            11  15.0% [8.5%, 25.0%]           0   0.0% [0.0%, 100.0%]           slide
+move  14  19.5% [12.0%, 30.1%]          18  24.9% [16.4%, 36.0%]          0   0.0% [0.0%, 100.0%]           21-40
+move  34  47.2% [36.1%, 58.5%]          30  41.7% [31.0%, 53.3%]          0   0.0% [0.0%, 100.0%]           41-60
+move  15  20.8% [13.0%, 31.5%]          8  11.1% [5.8%, 20.5%]            0   0.0% [0.0%, 100.0%]           61-80
+move  3   4.1% [1.4%, 11.5%]            1   1.3% [0.2%, 7.3%]             0   0.0% [0.0%, 100.0%]           9-20
+move  6   8.5% [4.0%, 17.2%]            15  20.9% [13.1%, 31.6%]          0   0.0% [0.0%, 100.0%]           over 80
+```
+
+The readings also print these beside the classes:
+
+- Kish's effective n: losses 140.7 (A), 137.4 (B) and 204.9 (C); screened-in draws 72.0 in A and in B.
+- "share in O" is by count: 43.6 %, 42.0 % and 41.0 % of the losses, 79.2 % and 69.4 % of the screened-in draws.
+- side.txt's move-band shares put every event of a frame in the denominator, and the readings' WHEN only the events
+  with a decisive move (`S379_classify.py` `cmd_side` against `describe`). So A's band 21-40 reads 54.8 % there and
+  55.2 % in the reading.
+- Counted beside, (h): positions with no legal move, valued by the rules, A 3, B 4, C 0; tablebase positions the
+  counter flagged (U3), A 0, B 3 ("events whose m_d they touch: 0"), C 0; of 120 screened-in draws a frame, 72 events
+  and 48 of the screen's false positives in A and in B; book lines lost with both colours 154, 137 and 123, each
+  valued at its book exit.
+- The audit (beside, never pooled, no destination, N7): A 4 events (O 3, U 1) and B 4 (O 3, L 1). Every anchor drew
+  an audit game in both frames, so no anchor's rate is extended (RP2).
+
+### The control comparisons, as printed
+
+Frame A:
+
+```
+=== THE SAMPLED LOSSES AGAINST THE CONTROL WINS: per-game indicators (U1, U2) ===
+  T  losses   0.0% [0.0%, 2.7%] n_eff 140.7   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +0.0% [-6.0%, +2.7%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  losses   0.1% [0.0%, 2.8%] n_eff 140.7   control   1.7% [0.3%, 8.9%] n_eff 59.8   difference -1.6% [-8.8%, +1.5%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  M  losses   0.0% [0.0%, 2.7%] n_eff 140.7   control   3.4% [0.9%, 11.4%] n_eff 59.8   difference -3.4% [-11.4%, +0.2%]  printed beside; reproduction decides (i), not this comparison
+  S  losses  32.1% [25.0%, 40.2%] n_eff 140.7   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +32.1% [+22.8%, +40.2%]  (ii) phase three: the difference's interval is above zero
+  V  losses   9.9% [6.0%, 15.9%] n_eff 140.7   control   8.6% [3.8%, 18.4%] n_eff 59.8   difference +1.3% [-9.3%, +9.0%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  B  no control predicate (U1): (ii) by count and interval, no control test: 0 events,   0.0% [0.0%, 2.7%]
+  L  no control predicate (U1): (ii) by count and interval, no control test: 58 events,  28.8% [22.0%, 36.8%]
+=== THE SCREENED-IN DRAWS WITH AN EVENT AGAINST THE CONTROL WINS: per-game indicators (U1, U2, RP15) ===
+  T  event   0.0% [0.0%, 5.1%] n_eff 72.0   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +0.0% [-6.0%, +5.1%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  event   2.8% [0.8%, 9.6%] n_eff 72.0   control   1.7% [0.3%, 8.9%] n_eff 59.8   difference +1.1% [-6.4%, +8.1%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  M  event   0.0% [0.0%, 5.1%] n_eff 72.0   control   3.4% [0.9%, 11.4%] n_eff 59.8   difference -3.4% [-11.4%, +2.2%]  printed beside; reproduction decides (i), not this comparison
+  S  event   8.3% [3.9%, 17.0%] n_eff 72.0   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +8.3% [+0.8%, +17.0%]  (ii) phase three: the difference's interval is above zero
+  V  event  52.8% [41.4%, 63.9%] n_eff 72.0   control   8.6% [3.8%, 18.4%] n_eff 59.8   difference +44.2% [+29.2%, +56.3%]  (ii) phase three: the difference's interval is above zero
+comparisons made in frame A: 10 (losses 5, draws 5), each at 95 %; no correction for multiplicity is applied (U2, RP15)
+the audit: 4 of 40 screened-out draws hold a P_w; miss rate   9.3% [3.5%, 22.2%]; times the frame's whole screened-out population 1009: 94 [36, 224] won draws the screen left (U5, RP2)
+```
+
+Frame B:
+
+```
+=== THE SAMPLED LOSSES AGAINST THE CONTROL WINS: per-game indicators (U1, U2) ===
+  T  losses   0.0% [0.0%, 2.7%] n_eff 137.4   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +0.0% [-6.0%, +2.7%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  losses   0.5% [0.1%, 3.7%] n_eff 137.4   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +0.5% [-5.5%, +3.7%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  M  losses   0.0% [0.0%, 2.7%] n_eff 137.4   control   4.8% [1.6%, 13.5%] n_eff 59.8   difference -4.8% [-13.5%, -0.6%]  printed beside; reproduction decides (i), not this comparison
+  S  losses  20.7% [14.8%, 28.2%] n_eff 137.4   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +20.7% [+12.3%, +28.2%]  (ii) phase three: the difference's interval is above zero
+  V  losses   5.4% [2.7%, 10.6%] n_eff 137.4   control   8.6% [3.8%, 18.4%] n_eff 59.8   difference -3.2% [-13.4%, +3.9%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  B  no control predicate (U1): (ii) by count and interval, no control test: 0 events,   0.0% [0.0%, 2.7%]
+  L  no control predicate (U1): (ii) by count and interval, no control test: 65 events,  36.8% [29.2%, 45.2%]
+=== THE SCREENED-IN DRAWS WITH AN EVENT AGAINST THE CONTROL WINS: per-game indicators (U1, U2, RP15) ===
+  T  event   0.0% [0.0%, 5.1%] n_eff 72.0   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +0.0% [-6.0%, +5.1%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  event  11.1% [5.7%, 20.4%] n_eff 72.0   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +11.1% [+3.0%, +20.4%]  (ii) phase three: the difference's interval is above zero
+  M  event   8.3% [3.8%, 16.9%] n_eff 72.0   control   4.8% [1.6%, 13.5%] n_eff 59.8   difference +3.5% [-6.3%, +12.7%]  printed beside; reproduction decides (i), not this comparison
+  S  event   2.8% [0.8%, 9.6%] n_eff 72.0   control   0.0% [0.0%, 6.0%] n_eff 59.8   difference +2.8% [-3.6%, +9.6%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  V  event  69.2% [57.7%, 78.6%] n_eff 72.0   control   8.6% [3.8%, 18.4%] n_eff 59.8   difference +60.5% [+45.5%, +71.2%]  (ii) phase three: the difference's interval is above zero
+comparisons made in frame B: 10 (losses 5, draws 5), each at 95 %; no correction for multiplicity is applied (U2, RP15)
+the audit: 4 of 40 screened-out draws hold a P_w; miss rate   9.8% [3.9%, 22.9%]; times the frame's whole screened-out population 1132: 111 [44, 260] won draws the screen left (U5, RP2)
+```
+
+Frame C (no draws, U4):
+
+```
+=== THE SAMPLED LOSSES AGAINST THE CONTROL WINS: per-game indicators (U1, U2) ===
+  T  losses   0.0% [0.0%, 1.8%] n_eff 204.9   control   0.0% [0.0%, 6.0%] n_eff 59.9   difference +0.0% [-6.0%, +1.8%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  K  losses   0.0% [0.0%, 1.8%] n_eff 204.9   control   0.0% [0.0%, 6.0%] n_eff 59.9   difference +0.0% [-6.0%, +1.8%]  (iii) noise: the difference's interval reaches zero; the difference is at or below zero
+  M  losses   0.0% [0.0%, 1.8%] n_eff 204.9   control   3.4% [1.0%, 11.5%] n_eff 59.9   difference -3.4% [-11.5%, -0.4%]  printed beside; reproduction decides (i), not this comparison
+  S  losses  39.4% [32.9%, 46.2%] n_eff 204.9   control   1.6% [0.3%, 8.8%] n_eff 59.9   difference +37.7% [+28.1%, +44.7%]  (ii) phase three: the difference's interval is above zero
+  V  losses  12.3% [8.5%, 17.5%] n_eff 204.9   control   5.0% [1.7%, 13.7%] n_eff 59.9   difference +7.3% [-2.2%, +13.5%]  (iii) noise: the difference's interval reaches zero; the difference is above zero
+  B  no control predicate (U1): (ii) by count and interval, no control test: 0 events,   0.0% [0.0%, 1.8%]
+  L  no control predicate (U1): (ii) by count and interval, no control test: 63 events,  29.9% [24.0%, 36.5%]
+comparisons made in frame C: 5 (losses 5, draws 0), each at 95 %; no correction for multiplicity is applied (U2, RP15)
+```
+
+The draws' V line reads "(ii) phase three" in A and B. But (g) routes a draw *event* of class V, and no screened-in
+draw took class V in either frame (the class tables above), so no destination line carries one. The M lines are
+"printed beside; reproduction decides (i), not this comparison", and no event of any frame took class M.
+
+### Where each class goes, as printed
+
+Frame A:
+
+```
+  H, loss: (iii) noise: adjudication dispute, its rate per pairing to S380 beside S377's count                   3
+  K, draw: (iii) noise: the difference's interval reaches zero; the difference is above zero (draws against the control, RP15) 2
+  L, draw: (ii) phase three by count and interval, no control test                                               7
+  L, loss: (ii) phase three by count and interval, no control test                                               58
+  O, draw: none: an audit event, classed and shown for comparison only (N7)                                      3
+  O, draw: other, counted for rule (f)                                                                           57
+  O, loss: other, counted for rule (f)                                                                           103
+  S, draw: (ii) phase three: the difference's interval is above zero (draws against the control, RP15)           4
+  S, loss: (ii) phase three: the difference's interval is above zero                                             48
+  U, draw: (iii) noise: not confirmed                                                                            2
+  U, draw: none: an audit event, classed and shown for comparison only (N7)                                      1
+  U, loss: (iii) noise: not confirmed                                                                            18
+  V, loss: (iii) noise: the difference's interval reaches zero; the difference is above zero                     6
+```
+
+Frame B:
+
+```
+  H, loss: (iii) noise: adjudication dispute, its rate per pairing to S380 beside S377's count                   2
+  K, draw: (ii) phase three: the difference's interval is above zero (draws against the control, RP15)           8
+  K, loss: (iii) noise: the difference's interval reaches zero; the difference is above zero                     1
+  L, draw: (ii) phase three by count and interval, no control test                                               10
+  L, draw: none: an audit event, classed and shown for comparison only (N7)                                      1
+  L, loss: (ii) phase three by count and interval, no control test                                               65
+  O, draw: none: an audit event, classed and shown for comparison only (N7)                                      3
+  O, draw: other, counted for rule (f)                                                                           50
+  O, loss: other, counted for rule (f)                                                                           89
+  R, draw: (ii) phase three by count and interval, no control test: chesso's own score at its last move +0, under +100 (RP15) 1
+  S, draw: (iii) noise: the difference's interval reaches zero; the difference is above zero (draws against the control, RP15) 2
+  S, loss: (ii) phase three: the difference's interval is above zero                                             33
+  U, draw: (iii) noise: not confirmed                                                                            1
+  U, loss: (iii) noise: not confirmed                                                                            17
+  V, loss: (iii) noise: the difference's interval reaches zero; the difference is at or below zero               5
+```
+
+Frame C:
+
+```
+  L, loss: (ii) phase three by count and interval, no control test                                               63
+  O, loss: other, counted for rule (f)                                                                           86
+  S, loss: (ii) phase three: the difference's interval is above zero                                             38
+  U, loss: (iii) noise: not confirmed                                                                            14
+  V, loss: (iii) noise: the difference's interval reaches zero; the difference is above zero                     9
+```
+
+### Chesso asked again at 4000000 and 64000000 nodes
+
+The engine asked was the claim's preserved binary, `.tuning/coord/S375/engine/chesso-0178dd8-native` (sha256
+`e2841017...`), as every `raw_reask.tsv` header names it. Each answer was costed at 1000000 nodes by the step's own
+value function (RP8). Each reading's lines, prefixed with the frame:
+
+```
+frame A  S  52 asked: cost 101.5 -> 25.9 cp a move, 74.5% removed by the deeper search; describes a phase-three item and changes no class
+frame A  V  6 asked: cost 57.8 -> 16.2 cp a move, 72.0% removed by the deeper search; describes a phase-three item and changes no class
+frame A  L  65 asked: cost 70.0 -> 36.7 cp a move, 47.6% removed by the deeper search; describes a phase-three item and changes no class
+frame B  S  35 asked: cost 135.1 -> 42.1 cp a move, 68.8% removed by the deeper search; describes a phase-three item and changes no class
+frame B  V  5 asked: cost 68.0 -> 21.6 cp a move, 68.2% removed by the deeper search; describes a phase-three item and changes no class
+frame B  L  76 asked: cost 90.9 -> 50.6 cp a move, 44.4% removed by the deeper search; describes a phase-three item and changes no class
+frame C  S  38 asked: cost 99.2 -> 36.9 cp a move, 62.8% removed by the deeper search; describes a phase-three item and changes no class
+frame C  V  9 asked: cost 89.9 -> 50.2 cp a move, 44.1% removed by the deeper search; describes a phase-three item and changes no class
+frame C  L  63 asked: cost 63.9 -> 28.8 cp a move, 54.8% removed by the deeper search; describes a phase-three item and changes no class
+```
+
+Frame B's L line counts 76: its 65 losses, its 10 screened-in draws and the audit event of game 2219, whose key
+`raw_reask.tsv` holds. A's and C's lines hold no audit event.
+
+### What differs between the frames, as `S379_side.txt` states it
+
+side.txt prints each frame's figures beside the others' and tests nothing between them. Frame C is read beside A,
+never pooled and never against A's control (method (a)), and each of the 25 comparisons it counts lies within one
+frame. The rows whose point shares lie eight points or more apart are listed below. The cut is for display and is not
+a test.
+
+- Losses, L: 28.8 % (A), 36.8 % (B), 29.9 % (C).
+- Losses, move band 41-60: 27.6 %, 18.7 %, 18.6 %.
+- Losses, move band 9-20: 6.8 %, 12.8 %, 16.1 %.
+- Screened-in draws (A and B only): K 2.8 % against 11.1 %; O 79.1 % against 69.8 %; band 61-80 20.8 % against
+  11.1 %; band over 80 8.5 % against 20.9 %.
+
+Where a reading routes a class by a comparison, the destinations also differ: S in the draws goes to (ii) in A and to
+(iii) in B; K in the draws goes to (iii) in A and to (ii) in B; the one R event is B's; and C has no H event.
+
+### The dispositions, by the readings' own lines
+
+**To phase one: nothing.** (g)(i) takes these: H events with a loss on time, an illegal move, a crash or a
+disconnect; R events where chesso's own score at its last move was +100 or more; M events; and any event a finding
+shows breaking a statement of `adocs/specs.md` or an INV. None occurs in the readings:
+
+- Every H event is an adjudication dispute, "(iii) noise: adjudication dispute, its rate per pairing to S380 beside
+  S377's count": A 3, B 2, C 0. Each reading prints "TERMINATIONS NEITHER NORMAL NOR ADJUDICATION, chesso not at fault
+  (RP11): 0".
+- The one R event, frame B's game 1380 against Leorik 2.4, reads "chesso's own score at its last move +0, under +100
+  (RP15)" and goes to (ii).
+- Class M holds no event in any frame.
+- No reading names an event that breaks a statement of `adocs/specs.md` or an INV. No event was examined against
+  `adocs/specs.md` or an INV: `S379_classify.py` has no such test and the method no such step, so this half of
+  (g)(i) rests on a finding that was never sought, not on one that came back empty.
+
+So no phase-one candidate exists, no reproduction was owed and no step is filed; S398 is not used.
+
+**To phase three, by name** ((ii), listed for the close-out's triage, DEC-384):
+
+- **S, unseen then seen.** Losses in every frame: A 48 (16.1 % [10.9 %, 23.0 %]), B 33 (13.2 % [8.6 %, 19.9 %]),
+  C 38 (17.9 % [13.3 %, 23.8 %]), each "(ii) phase three: the difference's interval is above zero". Per game, the
+  losses less the control: +32.1 % [+22.8 %, +40.2 %], +20.7 % [+12.3 %, +28.2 %] and +37.7 % [+28.1 %, +44.7 %].
+  Also frame A's screened-in draws: 4 (5.5 % [2.2 %, 13.4 %]), "(ii) ... (draws against the control, RP15)", at
+  +8.3 % [+0.8 %, +17.0 %]. The deeper search removed 74.5 %, 68.8 % and 62.8 % of its cost (A, B, C).
+- **L, slide.** Losses in every frame: A 58 (28.8 % [22.0 %, 36.8 %]), B 65 (36.8 % [29.2 %, 45.2 %]), C 63 (29.9 %
+  [24.0 %, 36.5 %]). Also the screened-in draws of A, 7 (9.8 % [4.8 %, 18.8 %]), and of B, 10 (13.6 % [7.5 %,
+  23.4 %]). Each is "(ii) phase three by count and interval, no control test". The deeper search removed 47.6 %,
+  44.4 % and 54.8 % of its cost (A, B, C).
+- **K, tablebase.** Frame B's screened-in draws only: 8 (11.1 % [5.7 %, 20.4 %]), "(ii) phase three: the
+  difference's interval is above zero (draws against the control, RP15)", at +11.1 % [+3.0 %, +20.4 %]. No share:
+  the re-ask did not ask them. The method's re-ask asks S, V and L events only ("123 S, V and L events; every one
+  asked", `reask.log`), and nothing is asked again (DEC-397 (3)).
+- **R, under +100.** Frame B, one screened-in draw (1.4 % [0.2 %, 7.4 %]), "(ii) phase three by count and interval,
+  no control test: chesso's own score at its last move +0, under +100 (RP15)". No share: the re-ask did not ask it,
+  for the same reason.
+- B, from the book, has 0 events in every frame ("(ii) by count and interval, no control test: 0 events"), so
+  nothing is carried.
+
+**To noise** ((iii)), each with the reading's reason:
+
+- **U, not confirmed:** losses A 18, B 17, C 14; screened-in draws A 2, B 1. "(iii) noise: not confirmed".
+- **H, adjudication disputes:** losses A 3, B 2. "(iii) noise: adjudication dispute, its rate per pairing to S380
+  beside S377's count". The rates are each reading's "ADJUDICATION DISPUTES PER PAIRING" table. In A: Leorik 2.1,
+  Leorik 2.4 and Puffin 5.0, 1 of 30 sampled losses each. In B: Nawito-22.07 and Puffin 5.0, 1 of 30 each. In C:
+  none.
+- **V:** losses A 6, B 5, C 9. "(iii) noise: the difference's interval reaches zero"; the difference is above zero
+  in A and C, at or below zero in B.
+- **K:** frame A's screened-in draws, 2, and frame B's losses, 1. "(iii) noise: the difference's interval reaches
+  zero; the difference is above zero".
+- **S:** frame B's screened-in draws, 2, for the same reason "(draws against the control, RP15)".
+- **T:** no event in any frame. Each of its comparisons reads "(iii) noise: the difference's interval reaches zero;
+  the difference is at or below zero".
+
+**No destination**: the audit events, A 4 (O 3, U 1) and B 4 (O 3, L 1). "none: an audit event, classed and shown for
+comparison only (N7)".
+
+**O, other**: losses A 103, B 89, C 86; screened-in draws A 57, B 50. Each reading prints "other, counted for rule (f)"
+and, under every group, "OVER A QUARTER: the categories do not describe these events (f)".
+
+- Rule (g) names no destination for O. Method (f) has the reading say "the categories do not describe those
+  losses", and adds "Nothing is stretched to fit".
+- The (f) commit `19bc864` added no category. It reports "the group outside S's window ... beside the reading as a
+  count for the close-out's triage and not as a class".
+- In frame A, 60 of the 103 loss events in O meet S's first condition and fail its second. The fall comes at chesso's
+  third move in 16, by its fifth in 34, and later in 26 (the section's own figures; `adocs/data/S379_f_analysis.md`,
+  section 2).
+- No reading prints that count for frames B and C, and none is made here.
+
+### What the plan takes
+
+- **Part II: nothing.** No class goes to phase one, so no step is filed at its head.
+- **Part IV** carries by name S and L (all three frames), with their counts, intervals and the share of cost the
+  deeper search removes; and K (frame B's draws) and R under +100 (frame B), with counts and intervals and no share,
+  because the re-ask did not ask them (DEC-397 (3)). Beside them, as a count and not a class, it carries frame A's 60
+  of 103 losses in O meeting S's first condition outside its two-move window (DEC-397 (2)). The coordinator writes
+  the line in `plan.md`.
+- **S348**: no game was refused by the two replays in any frame, so no game goes to it as evidence (RP1).
+- **The disputes' rates** go "to S380 beside S377's count" by (g)(iii). S380 closed on its own method, whose C4c
+  valued every adjudicated final position itself, and does not read them. They stand in `S379_A_reading.txt` and
+  `S379_B_reading.txt` beside S377 (2)'s count of decisive adjudications.
+
+### The archive
+
+- **What:** `chesso_S379_frames_2026-12-05.tar.xz`, 3408892 bytes, sha256
+  `54057916e42decc01eb3b024a33efbf1f3175b07c424d8da920c0fbcc3e639a7`. Built 2026-12-05 at 12:56 under
+  `.tuning/coord/S379/archive/`, with its `.sha256` sidecar and a manifest.
+- **What it holds:** 107 files, 23252502 bytes: `.tuning/s379/` whole, and from `.tuning/coord/S379/` the stage
+  sheets, the pid files, `fsha.txt`, `f_analysis.md` and the four reviews this file cites.
+- **How it was checked:** `xz -t`; the listing against the file list; every extracted file's sha256 against the
+  source's; the sources re-hashed unchanged; `sha256sum -c` of the sidecar.
+- **Nothing** under `.tuning/` was deleted.
+- **Its move:** the coordinator moved it with its sidecar into the owner's archive folder, under its name, and
+  `sha256sum -c` read OK there at 2026-12-05 13:14:28. The independent fast check listed it there against the
+  manifest, 107 files, every current file under `.tuning/s379/` inside.
+
+### The accepts
+
+1. **The method came first.** Method `565bce4` was committed on 2026-12-03 at 16:55:19, before any script read a game
+   of a frame. The scripts landed with `b856ce6` at 17:02. The census's first run refused both frames (the
+   coordinator's notes, 17:05). On the fixed script, `43bf0c5` at 17:19, it read them in the main tree at 17:19
+   (`census.txt`'s time). Each reading prints "METHOD COMMIT 565bce4..." at its head.
+2. **The census reproduces S152.** `S379_census.py` reads a whole frame with no engine, and its self-test is
+   `test_s379_census`. Frames A and B print "RECORDS: REPRODUCED" before anything new (`.tuning/s379/A/census.txt`,
+   `B/census.txt`):
+   - 6012 games, 668 a pairing, in each;
+   - terminations `{'adjudication': 5053, 'normal': 959}` (A) and `{'adjudication': 5012, 'normal': 999, 'time
+     forfeit': 1}` (B);
+   - draws 1281 (A) and 1390 (B);
+   - each anchor's score "as the reading prints them", in each; A's W/D/L against Stash v30.0, `(101, 193, 374)`;
+   - B's one forfeit, Puffin 5.0's: "game 1045: the loser on time below zero after its last move (reconstructed
+     -38 ms, fastchess overrun 38 ms): True";
+   - chesso's lowest reconstructed clock, 325 ms in game 1380 (A) and 49 ms in game 3949 (B), "not below zero:
+     True".
+3. **The driver refuses, and both replays agree.** `tools/error_profile.py` `Engine` refuses as `EngineError` does;
+   `tests/test_error_profile.py` was red first, 5 of 7 on the old code and 7 of 7 after (`b856ce6`'s message). Every
+   sampled game was replayed by both: "the two replays: 0 of the frame's 456 sampled games refused", 432 in B, 270 in
+   C.
+4. **Priced and run as ruled.** The calibration (60 of frame A's positions, 6 workers, 1000000 nodes) was timed on
+   2026-12-03 at 17:19, before the first oracle stage (`S379_calibration.txt`). Every stage was priced from it before
+   launch, and none at four hours or more. Every run was detached, each log ends `S379-ORACLE-DONE`, a watcher was
+   armed on each (the running notes quoted above), and none ran beside a rated match (above).
+5. **Classified from the raw records.** `S379_classify.py read` printed each reading from the raw records alone, with
+   no engine. Each shows the flag matrix, the stratum weights, Wilson intervals on Kish's effective n, Newcombe's
+   interval for every loss-against-control and draw-against-control difference, and the share in O.
+6. **The readings answer and route.** The readings under `adocs/data/` answer WHEN, HOW and AGAINST WHOM per frame
+   (frame C without draws, U4), and print each class's destination by (g). No phase-one candidate exists, so none
+   carries a reproduction. The phase-three items are named above for the close-out's triage, and each noise class has
+   its reason. DEC-397 reads (6) as holding: (1) O takes no destination under (g), and the readings say what (f)
+   tells them to say; (2) part IV carries frame A's O count beside S, as a count and not a class; (3) K and R carry
+   counts and intervals and no share, because the method's re-ask asks S, V and L only.
+7. **Nothing outside the step moved.** S379's four commits (`565bce4`, `b856ce6`, `43bf0c5`, `19bc864`) and this
+   record touch nothing in `src/`, `rating.sh`, `fastchess.sh`, `references.tsv` or the book:
+   - `git diff --stat 565bce4 c8d3015 -- rating.sh fastchess.sh references.tsv books/` prints nothing;
+   - `src/` was moved in that range only by S368's `5c695bf`;
+   - `books/8moves_v3.pgn` hashes to `books/fetch_book.sh`'s pin, `5835239f...`.
+
+   The raw records stay under `.tuning/s379/`, and the archive holding them is in the owner's folder (above). The
+   largest file added under `adocs/data/` is 66080 bytes. Of S379's commits, only `b856ce6` changed `tests/`.
+   `5c695bf`, `169fdec` and `84d1181` changed it afterwards, for other steps. So the gate of `b856ce6`
+   (`.tuning/coord/S379/gate_code.log`, 74 of 74 in each build then) proves nothing about the suite now; the closing
+   commit's gate does.
+
+### Not shown, and noted
+
+- No reading prints frame B's or frame C's count of O losses outside S's two-move window. Frame A's is the (f)
+  section's.
+- The per-game M indicator holds in every frame's control wins (3.4 %, 4.8 %, 3.4 %) and in 8.3 % of frame B's
+  screened-in draws with an event. The readings print it beside, and it decides nothing.
+- Frame B has 212 sampled losses (its reading, `side.txt` and `events.tsv`). The coordinator's note of 2026-12-04
+  16:46 says "211", which is a typo (above).
+- Frame C's census names its chesso `chesso-955e1a3`: the claim's engine, rebuilt and shown by S375 to be `0178dd8`'s
+  by four gates. The re-ask used the preserved `0178dd8` binary in every frame.
+- `touches:` names `S379_reading.txt` and `S379_events.tsv`. The three frames gave three readings, which landed under
+  per-frame names, `S379_A_reading.txt`, `S379_B_reading.txt` and `S379_C_reading.txt`. Two files `touches:` does
+  not name also landed: `S379_side.txt`, the frames side by side, and `S379_f_analysis.md`, the analysis the rule (f)
+  section names by its sha256. The events files are derived from the raw records, so they stay with the runs and go
+  to the archive (DEC-235).
