@@ -7,6 +7,20 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 02:14: S384 closed, S396 filed; S380's timed stages start when S379's frame C losses end
+
+- **S384 is closed:** `adocs/data/S368_bounds.py --self-test` plants its eight headers and draws its 300 random
+  vectors on `5c695bf`'s constants, held as `adocs/data/S384_fixture_5c695bf.json` and bound by its sha256; the
+  checks about the tree stay on the tree. Seen red first on S126's candidate, green there and on HEAD, the eight
+  edges equal S368's record, eight mutants killed. An independent fast check found nothing relaxed. One of the
+  three red tests S126's paste rides with (DEC-393) is thereby green once the paste is rebased on this commit.
+- **S396 is filed** (filler, part II, after S381): the self-test's one surviving mutant, which predates S384
+  (the model's mop-up reach without its negative side), the tree's reaches and widths now exercised by one vector
+  where 300 were, and `plants` refusing a refit's tree without saying why.
+- **The machine:** S379's frame C losses stage ends about 03:00; then S380's `e1-nine`, `e1-seven`, `e2` and
+  `count`, about 8.1 hours, and S126's SPRT directly after. No agent, no compile and no commit from the first
+  launch until the SPRT has started, and none during it.
+
 ## 2026-12-05 01:43: S380's driver is fixed after two failed launches (DEC-395); S379's frame C is being scored
 
 - **Two launches of S380's stages failed on 2026-12-04 and played nothing**, both from a path read relative

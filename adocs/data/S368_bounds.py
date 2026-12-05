@@ -50,15 +50,17 @@ both; each `between` plant fails its bound by name under REF and nothing under T
 each `past` plant fails its bound by name under TREE. Exit 1 on any miss.
 
 --SELF-TEST (registered in tests/CMakeLists.txt as test_s368_bounds, nothing built, no
-git): on the tree's own constants and on seeded random vectors, the model and the closed
-form agree on all four bounds and S368's form is never above the one before it; every
-snippet S126_refit.py holds is in the working sources; the plants land where they say;
-the applier writes the tree's own constants back unchanged.
+git): on the tree's own constants, and on seeded random vectors drawn around FIXTURE
+(5c695bf's constants), the model and the closed form agree on all four bounds and S368's
+form is never above the one before it; every snippet S126_refit.py holds is in the
+working sources; the plants land where they say on FIXTURE; the applier writes the tree's
+own constants back unchanged.
 
 Standard library only, plus adocs/data/S126_refit.py (and through it S135_screen.py).
 """
 import argparse
 import hashlib
+import json
 import os
 import random
 import re
@@ -290,6 +292,31 @@ def sha256_of(path):
 
 def label_of(header):
     return "the tree's own constants" if header == "HEAD" else f"{header}, sha256 {sha256_of(header)}"
+
+
+# The self-test's plants and random vectors stand on a fixed vector, not on the tree's: a
+# `between` plant is found by raising one array from where the form before S368 holds, and
+# a tree S368 admits past that form (a refit's paste) has no such start (S384). FIXTURE is
+# 5c695bf's constants, those S368 was written against, as vector_of reads them. A golden
+# (DEC-142): FIXTURE_SHA256 is its sha256, re-derived from the tree's root by
+#   d=$(mktemp -d) && git archive 5c695bf src | tar -x -C "$d" && python3 -I -c 'import sys; sys.path.insert(0, "adocs/data"); import S368_bounds as s; sys.stdout.write(s.fixture_text(s.vector_of("HEAD", s.tree_sources(sys.argv[1], True))))' "$d" > adocs/data/S384_fixture_5c695bf.json
+# and never re-read from a run; it changes only if vector_of, or a reader under it, does.
+FIXTURE = os.path.join(HERE, "S384_fixture_5c695bf.json")
+FIXTURE_SHA256 = "42ad3d2f41fd888ac17c4f6e99de0ac7b4d5083587411da412b75f61c019cf93"
+
+
+def fixture_text(w):
+    """W as FIXTURE holds it: one array a line, names sorted."""
+    return "{\n" + ",\n".join(f"{json.dumps(n)}: {json.dumps(w[n])}" for n in sorted(w)) + "\n}\n"
+
+
+def fixture_vector():
+    """FIXTURE's vector, refused unless its sha256 is FIXTURE_SHA256."""
+    digest = sha256_of(FIXTURE)
+    if digest != FIXTURE_SHA256:
+        raise Refused(f"{os.path.basename(FIXTURE)} reads sha256 {digest}, not {FIXTURE_SHA256}")
+    with open(FIXTURE) as handle:
+        return json.load(handle)
 
 
 # ------------------------------------------------------------------------------ enumerate
@@ -662,15 +689,16 @@ def self_test():
     for name in BOUNDS:
         check(model[name] == form[name], f"the tree's constants, {name}: model {model[name]}, form {form[name]}")
         check(form[name] <= before[name], f"the tree's constants, {name}: S368 {form[name]} above {before[name]}")
+    fixed = fixture_vector()
     rng = random.Random(368)
     for i in range(300):
-        w = random_vector(base, rng)
+        w = random_vector(fixed, rng)
         model, form, before = enumerated(w), closed(w), refit.before_s368_of(w)
         for name in BOUNDS:
             check(model[name] == form[name], f"random vector {i}, {name}: model {model[name]}, form {form[name]}")
             check(form[name] <= before[name], f"random vector {i}, {name}: S368 {form[name]} above {before[name]}")
-    for name, bound, kind, make, v, now, then in plant_specs(base):
-        here, below = with_arrays(base, make(v)), with_arrays(base, make(v - 1))
+    for name, bound, kind, make, v, now, then in plant_specs(fixed):
+        here, below = with_arrays(fixed, make(v)), with_arrays(fixed, make(v - 1))
         if kind == "between":
             check(refit.before_s368_of(here)[bound] > HALF and all(x <= HALF for x in closed(here).values()),
                   f"plant {name} at {v} is not between the forms")
@@ -699,7 +727,8 @@ def self_test():
             pass
     for f in failures[:20]:
         print(f"FAIL {f}")
-    print(f"self-test: {len(failures)} failures; 300 random vectors, the tree's constants, 8 plants, the applier")
+    print(f"self-test: {len(failures)} failures; the tree's constants, 300 random vectors and 8 plants "
+          f"on {os.path.basename(FIXTURE)}, the applier")
     return 1 if failures else 0
 
 
