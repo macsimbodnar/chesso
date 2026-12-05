@@ -122,6 +122,14 @@ fi
 
 stamp="$(date +%Y%m%d_%H%M%S)"
 outdir="${OUT:-/tmp/chesso_gate_extra_${stamp}}"
+# Read once, then taken out of the environment, as STAGES is in the driver and
+# for the same reason: stages 4 and 6 run the whole `fast` label, and a test in
+# it that drives a booked run's script -- adocs/data/S152_reading.sh,
+# adocs/data/S380_stage.sh -- is refused a caller's OUT. Inherited, the
+# documented `OUT=<dir> tools/gate_extra.sh` turned test_s152_void_anchor red
+# with 12 failures on a green C++ build (2026-12-04). Case 18 of
+# tests/test_gate_extra_script.sh is the guard (S381).
+unset OUT
 mkdir -p "$outdir" || fail "cannot create $outdir"
 
 if ! command -v cmake > /dev/null; then fail "cmake not on PATH"; fi

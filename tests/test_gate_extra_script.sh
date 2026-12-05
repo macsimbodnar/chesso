@@ -55,6 +55,11 @@
 #  16. mixed defaults, c++ Apple clang and cc g++: the default pair is passed
 #      over for clang++-22 and clang-22, because both halves must be clang
 #  17. no ninja on PATH: the stage is red, names ninja, and configures nothing
+#  18. the documented outdir override, OUT in the script's own environment:
+#      the logs land in the directory OUT names, and OUT does not reach the
+#      environment of the stages — stages 4 and 6 run the `fast` label, where
+#      a test driving adocs/data/S152_reading.sh is refused a caller's OUT and
+#      went red 12 times (2026-12-04, S381)
 #
 # Cases 4 and 5 exist because a first version of this file asserted only that
 # the comparison had run, and a cut replacing its condition with `false`
@@ -109,6 +114,9 @@ calls="$tmp/calls.log"
 # so an inherited STAGES is the defect and the stub's environment is where it
 # is visible.
 ctest_env="$tmp/ctest_env.log"
+# The same for OUT, which run_sandbox exports into every case; case 18 reads it.
+# A file of its own, so that case 11's every-line-is-STAGES=unset stays as it is.
+ctest_out="$tmp/ctest_out.log"
 # Set by case 11 only, and exported into the sandbox by run_sandbox.
 outer_stages=""
 
@@ -204,9 +212,10 @@ make_stub ninja 'exit 0'
 # The one stub with an opinion: red on the fast label, and only when the case
 # asks for it by touching the flag file. It also records whether STAGES was in
 # its environment, which is all case 11 needs: a nested gate_extra.sh driven
-# from inside a ctest sees exactly this environment.
+# from inside a ctest sees exactly this environment. OUT likewise, for case 18.
 make_stub ctest "
 echo \"STAGES=\${STAGES-unset}\" >> \"$ctest_env\"
+echo \"OUT=\${OUT-unset}\" >> \"$ctest_out\"
 if [ -f \"$tmp/fail_ctest_fast\" ]; then
   for a in \"\$@\"; do
     if [ \"\$a\" = fast ]; then exit 1; fi
@@ -242,6 +251,7 @@ run_sandbox()
 {
   : > "$calls"
   : > "$ctest_env"
+  : > "$ctest_out"
   [[ -n "${tmp:-}" ]] && rm -rf "$tmp/out" "$tmp/build/CMakeCache.txt" \
                                "$tmp/build-debug" "$tmp/build-sanitize/CMakeCache.txt" \
                                "$tmp/build-clang" "$tmp/build-clang-tune"
@@ -750,6 +760,38 @@ if ! grep -q 'no ninja on PATH' "$tmp/out.txt"; then
 fi
 if grep -q 'cmake -S .* -B [^ ]*/build-clang' "$calls"; then
   fail "17: a clang directory was configured with no ninja on PATH"; show
+fi
+
+# 18. The documented outdir override, `OUT=<dir> tools/gate_extra.sh`: OUT in
+#     the script's own environment, which is how run_sandbox drives every case.
+#     The logs must land in the directory OUT names -- the default is under
+#     /tmp, outside the sandbox, so a script that stopped reading OUT fails the
+#     first two checks -- and the variable must not reach the stages. Stages 4
+#     and 6 run the whole `fast` label, and test_s152_void_anchor in it drives
+#     adocs/data/S152_reading.sh, which refuses a caller's OUT because a booked
+#     run takes no output path from its caller: the sanitize stage went red with
+#     12 failures, and build-clang's half the same, on a green C++ build
+#     (2026-12-04, S368's landing; S381). test_s380_stage and
+#     test_s380_stage_run are refused the same way by adocs/data/S380_stage.sh.
+status="$(run_sandbox)"
+if [[ "$status" -ne 0 ]]; then
+  fail "18: exited $status with OUT set and every stub succeeding"; show
+fi
+if ! awk -v d="$tmp/out" '/^GATE-EXTRA-DONE 6 stages / && $NF == d { f = 1 } END { exit !f }' \
+       "$tmp/out.txt"; then
+  fail "18: the DONE marker does not name the directory OUT names ($tmp/out)"; show
+fi
+for name in 01_prose 02_citations 03_debug 04_sanitize 05_perft 06_clang; do
+  if [[ ! -f "$tmp/out/$name.log" ]]; then
+    fail "18: no $name.log in the directory OUT names"; show
+  fi
+done
+if [[ ! -s "$ctest_out" ]]; then
+  fail "18: no ctest ran, so the stage environment was never recorded"; show
+fi
+if grep -qv '^OUT=unset$' "$ctest_out"; then
+  fail "18: OUT reached a stage's environment ($(sort -u "$ctest_out" | tr '\n' ' '))," \
+       "so a fast test that refuses a caller's OUT goes red"; show
 fi
 
 if [[ $failures -ne 0 ]]; then

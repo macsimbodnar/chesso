@@ -7,6 +7,30 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 17:06: S381 closed; S126's landing prepared and held for the owner; S351 written, held for S126
+
+- **S381 is closed** (this commit). `tools/gate_extra.sh` now unsets `OUT` once `outdir` is read, as it unsets
+  `STAGES` (S225), so `OUT=<dir> tools/gate_extra.sh` keeps its logs in `<dir>` and no stage inherits it. Three
+  `fast` tests were refused an inherited `OUT`: `test_s152_void_anchor` (12 failures, `S152_reading.sh`) and, found
+  since, `test_s380_stage` (7) and `test_s380_stage_run` (8 and a traceback), both through `S380_stage.sh`'s same
+  refusal loop; each exits 0 under `env -u OUT` and in the environment the fixed script's stages see. Case 18 of
+  `tests/test_gate_extra_script.sh` is the guard, seen red on the unfixed script and killing both mutants (the unset
+  removed; the unset moved above the read). Both gated builds 78/78, no skip, format clean;
+  `JOBS=8 STAGES=sanitize OUT=<dir> tools/gate_extra.sh` ended `GATE-EXTRA-DONE 1 stages 1170 s` with its log in
+  `<dir>` (`.tuning/coord/S381/gate_extra_sanitize`), 78/78 under the sanitizers, INV-6 both 4586026 nodes. No
+  `src/` change; the readers' refusals untouched. Not a `GATE-EXTRA-DONE` of all six stages: the weekly line in
+  this file does not move.
+- **S126's landing is prepared and held.** Its `src/` is byte for byte the measured candidate (tree `da365d56`,
+  bench 4299093); with three fixture pairs `test_tuner_gradient` is green and both builds read 78/78, and the
+  second tier's sanitize and clang stages are green. Two rulings are the owner's and were put on 2026-12-05: how
+  the 1e-6 recurrence is answered (DEC-371 (9); the three pairs are prepared, not chosen), and whether S124's and
+  S102's coverage programs' flat-column clause is scoped to their own families (a conditioned assertion).
+  Nothing of it is committed.
+- **S351 is written and reviewed in its worktree, and lands after S126** (DEC-371 (10)): a `position` line that
+  loads no base is refused with the board untouched; every line that loads a base plays as before. It files S398.
+- **Next:** S126's landing on the owner's answers, then the two drift points at its close; S351 behind it; the
+  tool fillers that touch no `src/` meanwhile (S396, S397).
+
 ## 2026-12-05 13:33: S379 closed (DEC-397): nothing to phase one; S, L, K and R carried to phase three by name
 
 - **S379 is closed** (this commit, DEC-397). Three frames: A (S152's claim, 10+0.2), B (its second control,

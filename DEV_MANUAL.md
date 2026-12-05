@@ -1468,6 +1468,19 @@ C++ build (measured 2026-09-13). Case 11
 of that test is the guard — it runs the script with `STAGES` exported and
 asserts the stages' environment carries none. S225.
 
+**`OUT` as a command prefix is supported for the same reason.** It is read once
+into the outdir and then `unset`, so the logs still land where it names and no
+stage inherits it. The same `fast` label holds tests that drive a booked run's
+script, which refuses a caller's `OUT` because a booked run takes no output
+path from its caller: `test_s152_void_anchor` drives
+`adocs/data/S152_reading.sh`, and `test_s380_stage` and `test_s380_stage_run`
+drive `adocs/data/S380_stage.sh`. While the variable leaked,
+`OUT=<dir> tools/gate_extra.sh` failed the sanitize stage on a green C++ build,
+`test_s152_void_anchor` red with 12 failures, and `build-clang`'s half the same
+(S368's landing, 2026-12-04). Case 18 of that test is the guard — every case
+runs the script with `OUT` exported, and case 18 asserts the logs land in the
+directory it names and the stages' environment carries none. S381.
+
 **It presumes the automatic gate is green.** Stage 4 runs the whole `fast`
 label under the sanitizer, so any red in that label fails the sanitize stage —
 and the marker then names the sanitizers for something that is not theirs, after
@@ -1515,8 +1528,9 @@ GATE-EXTRA-FAILED: <stage> <stage>... <outdir>
 ```
 
 `tests/test_gate_extra_script.sh` is the guard on all of that, in the `fast`
-label at about 5.5 s on the workstation (4.98 to 6.01 s under ctest; the
-eleven-case version read 1.01 to 1.80 s there, 2026-10-30): seventeen cases
+label at about 4.6 s on the workstation (4.50 and 4.66 s under ctest in the
+two gated builds, 2026-12-05; the seventeen-case version read 4.98 to 6.01 s
+and the eleven-case one 1.01 to 1.80 s there, 2026-10-30): eighteen cases
 over a sandbox whose `PATH` holds stubs for `cmake`, `ctest`, `python3`,
 `nproc`, `ninja` and the compilers the clang stage asks for, so no stage does
 any real work. Both `fastchess.sh` and
@@ -1524,7 +1538,8 @@ any real work. Both `fastchess.sh` and
 all and both were found after the fact (S167, S177); this one is checked from
 the day the script exists. The sixteen cuts the first ten cases were observed
 red under are `adocs/data/S197_script_mutants.py`, all sixteen still killed at
-S225; case 11 was observed red against the script as it stood before its fix.
+S225; case 11 was observed red against the script as it stood before its fix,
+and case 18 the same way (S381).
 The clang stage's cuts are `adocs/data/S298_script_mutants.py`, one per thing
 the stage claims, each naming the case meant to kill it: all 16 killed, each by
 the case it names, and S197's sixteen still killed, on 2026-10-29
