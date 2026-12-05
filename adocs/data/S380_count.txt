@@ -1,0 +1,25 @@
+# S380: DIAGNOSTIC, NOT R. No figure in this file is chesso's rating; every re-solve, re-anchored mean and share is a diagnostic (S380 (a)).
+# Never a training, tuning or fitting input, now or later (DEC-016).
+# S380 count
+# method f243861c8d485482b16aa3f3a00f092721c2a841
+# script S152_gauntlet_reading.py 59ad89475299339c1a99798e705ba072a4d2af24f95e21e8802d2ab5c83b1409
+# script S152_load_census.py 0e0145fd1c7a5ffbcb173ab807654c426c6f5b36715ff2dfbe56a1d969e23f93
+# script S152_select.py 6bc94bcf9611fb9cdbfe8154409ff57137df6acad0604338f9b6bbdb9b82723d
+# script S267_gauntlet_reading.py 4e231c0a933ac9015c553e1de26f5f8992708193485f9cbf972623233a499bc5
+# script S379_census.py 7cb5461e1d6a03c13ad2eee0094446f45dc8004a3f1b29b675c07617e2bccb21
+# script S379_oracle.py 7727a907593ac8b5c4a0851604678ede0074ae141b854bcd45e4a96a311217b0
+# script S380_causes.py 8314bc2ec77b90ff8f8a3c8f7800f03bc48d1f46d7b8279c634045781c5ea9dc
+# script S380_probes.tsv 6e4f2dda1c370d9723fcf196c6cd7e33015cfe0a78da1cabe7e90ca9614f5364
+# script S380_stage.sh dfa1ab650036a32381dff8dccc6558d8cada469ff90ed7c8c04eaed370d03a0f
+# script ccrl_rating.py 489884cc3329da3aef8ebd14d237aa69897f37f6bc9b88db38346474f95948df
+# script error_profile.py 71a590bb83a7e7c9ba923746677bdbc154b7486ccb2ae2249181909e191abac7
+# script forfeit_report.py c381288bbe9ba72b6d54022349a2844307553c23461e710cbeb4cdf6c263aaa0
+# input /home/max/ws/chesso/adocs/data/S380_zero.txt 47f2cfb41c3115a0690fbfdb937e326f4ec8224006f883e4c3a9692c07ec7c5f
+# input /home/max/ws/chesso/adocs/data/S380_o.txt dc1e4bb40d0211654d64e3f3c64185e3df1581c1fdfb6f29312346ca0ad96215
+# input /home/max/ws/chesso/adocs/data/S380_e1_nine.txt 28f8d6174473fdae706bf659f036548c89ccc9b778d26e3fc23f06410c2fa68c
+# input /home/max/ws/chesso/adocs/data/S380_e1_sixteen.txt 9b44453f10a1b8f7ff4c6b1021e2fd14828578b868dce73103f451fbd83ed376
+# input /home/max/ws/chesso/adocs/data/S380_e2.txt 628d35a4977d63006bdee68f6f370141bff8f2d5abe839886354bed87a8f9f78
+verdict lines: 48 (adjustment 15, paired experiment 3, replay 2, test 28)
+expected to read "shown" by chance if every null held: at most 2.35 = 2 x 0.025 + 46 x 0.050; 0 line(s) that cannot read "shown" left out; the adjustments' share is an upper figure, their re-centred interval erring toward "not shown" (simulated 0.021 and 0.034 in all, against 0.05; review 2, N7)
+ledger /home/max/ws/chesso/.tuning/s380/ledger.tsv sha256 77c502e275b6ec1afa4c8a592e893ded796ed4a86202df3b33d8f158fbc67084 (copied to adocs/data/ with the reading)
+no correction for multiplicity is applied; no line is read as more than itself (S380 (f))

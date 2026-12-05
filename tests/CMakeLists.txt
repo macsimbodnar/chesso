@@ -842,7 +842,8 @@ set_tests_properties(test_s380_causes PROPERTIES LABELS "fast" TIMEOUT 60)
 # S380: adocs/data/S380_stage.sh's check paths with stub engines and a stub fastchess in a planted repository:
 # E4 refused, E2's three option lines matched by name, type and default whatever follows (a changed default
 # refused), E3 refused without its trigger, O's runs refused unless --run/--record pairs and refused at check for
-# a run directory that does not exist, a live fastchess refused before anything. Skipped (77) off this
+# a run directory that does not exist, a live fastchess refused before anything, and the header's usage of `read`
+# naming the arguments the verb takes (it named a `<census>` the code no longer takes). Skipped (77) off this
 # machine (the book, /proc, md5sum, 12 cores, the pinned kernel) or while anything the stage's orphan check
 # matches is alive, Stockfish included. Nothing is played. Each stage run starts in a new second: the stage
 # names its directory by the second and refuses one that exists. ~5 s, 2 CPU-s.
@@ -850,7 +851,9 @@ add_test(NAME test_s380_stage
          COMMAND python3 -I ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py checks)
 set_tests_properties(test_s380_stage PROPERTIES LABELS "fast" TIMEOUT 120 SKIP_RETURN_CODE 77)
 # The stage's run path (review 2, N1): a stub fastchess writing planted games, censuses planted by hand -- a
-# killed launch closed by `abandon`, every hub played then valid on a standing census, an error and no event on
+# killed launch closed by `abandon`, every hub played then valid on a standing census and the read then running the
+# reader with the sheet's arguments and ending on its status (it ended on `exec causes`, a shell function: status
+# 127 at e1-nine, e1-seven and e2, 2026-12-05), an error and no event on
 # a census the reader gives no verdict on, void on an empty census, a row cut short, a census never taken and a
 # foreign load (one more launch allowed), a unit void twice not launched again, a process left alive stopping
 # the next hub, the ruled stop (TERM to the stage's group) recorded void by the trap, a short PGN void before
@@ -858,7 +861,8 @@ set_tests_properties(test_s380_stage PROPERTIES LABELS "fast" TIMEOUT 120 SKIP_R
 # and O launched from the root by the stage's relative path with relative arguments, the stub fastchess refusing an
 # empty or non-executable cmd= as fastchess does, a stub oracle (O's python, no Stockfish) refusing a path that
 # does not resolve from where it starts, and an engine gone between two hubs failing the stage before that hub's
-# launch is recorded. E2 and E3 ask the claim's preserved binary its id name; skipped (77) without it.
+# launch is recorded. E2 and E3 ask the claim's preserved binary its id name: without it those two launches are
+# skipped, every other check runs, and the test exits 77 unless one failed (a partial run is never a pass).
 # ~62 s, ~47 CPU-s in all beside a six-worker Stockfish run (2026-12-05).
 add_test(NAME test_s380_stage_run
          COMMAND python3 -I ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py run)

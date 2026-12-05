@@ -45,7 +45,7 @@ closes:     <!-- none: the owner's request of 2026-12-02, "why the anchors disag
 blocks:
 paused_by:
 author:     Opus 5.5 subagent, briefed by the coordinator (DEC-185), 2026-12-03; the coordinator holds the runs
-done:
+done:       2026-12-05 12:40 -- every stage played and read, the record written ("## Record, 2026-12-05"); (1) the method committed at `f243861` before any game file was opened and after S375's last run was read, its gated text unchanged since (the gate's `method_commit`), every stage and reader that opens a game file proved it first, `counts` inside a stage after the stage's proof, and every data-opening mode in the ledger but `count` and `counts` (S397); (2) the base figures reproduced first in `adocs/data/S380_zero.txt` (the four runs' solves to 0.1, Q 71.80 / 42.89 and tau 39.32 / 28.65, S375's pooled solves, the ten probes' A5 solves, the fit within 0.046 to 0.050 of ordo); (3) O (18553 positions, 0 refused), E1 for the nine and the seven (2200 and 4200 games) and E2 (4020 games, 0 time forfeits in every arm) priced before launch, each under four hours (9.82 h in all against 9.04 / 10.22 / 11.47 priced), each census STANDS, E3 not triggered (`S380-E3-TRIGGER: no`), E4 not played; `git diff --stat f243861 d706b9d -- rating.sh references.tsv books/` empty, the book at its pin; (4) by DEC-396: the six files `S380_zero.txt`, `S380_o.txt`, `S380_e1_nine.txt`, `S380_e1_sixteen.txt`, `S380_e2.txt` and `S380_count.txt` with `S380_ledger.tsv`, 48 verdict lines, at most 2.35 expected "shown" by chance, no correction for multiplicity, the shares' non-additivity stated in the record; (5) `git diff --stat f243861 -- 'adocs/data/S152_*' 'adocs/data/S375_*'` empty at `d706b9d` and in the main tree, no anchor added or removed, every reading's header "DIAGNOSTIC, NOT R"; (6) the recommendation for S389's anchors in DEC-265's form, the record's section "The question put to the owner, 2026-12-05: which anchors S389 plays" with its warnings and options tables, A (the sixteen as S375 leaves them, 30.4 / 30.8 / 35.1 h), nothing adopted; (7) the run outputs under `.tuning/s380/` and their siblings `.tuning/s380_*` (every console, census, `.read` and `.load` file) archived together as `chesso_S380_runs_2026-12-05.tar.xz` (12237524 bytes, sha256 `1c5b0f20e5b72c43f540de48bb099c5d960a41b477c33b32d1c5c31e6112225c`) in the owner's archive folder, `sha256sum -c` OK there at 12:35:37, every file added under `adocs/data/` under 55 KB (the ledger copy, 54522 bytes, the largest), the suite in both builds green at the closing commit (`tools/gate.sh`, the coordinator's); the driver's remaining defects fixed with tests first and seen red (`read` calling `causes` and ending on its status, two mutants killed; `cmd_o_read`'s outcome row, DEC-395 (3); the `read` usage text; the claim-binary skip narrowed to E2 and E3), the self-test 131 ok and `test_s380_stage` `checks`, `paths`, `run` green in a PID namespace, `plan_prose_check.py` in its five modes and `tests/test_plan_citations.py` green; the two disclosures recorded as the files show them (E1 nine's census logged by three processes in turn, the set-aside first watcher, one block from the coordinator's correcting shell, the replacement watcher, 24.25 s of the run covered by neither file; the `read` verb's status 127, the readers then run by hand with the same file and arguments, their command lines recorded); `DEV_MANUAL.md` and `MANUAL.md` checked, neither changed; `adocs/data/README.md`'s rows for both scripts amended and seven rows added; `cmd_count`'s and `cmd_counts`' missing checks filed as S397
 
 ## Why
 
@@ -944,3 +944,560 @@ it, not of this class: `adocs/data/S380_causes.py` `cmd_o_read` writes no `done`
 `ledger_close`), so the ledger holds `o-read opened` and no outcome, against (a)'s "its outcome (each input's sha256)
 after"; the reading's own header carries every input's sha256. Fixing it changes that file's sha256, which every
 earlier reading's header check and O's raw files would then refuse.
+
+## Record, 2026-12-05
+
+Recorded outside the method, which is unchanged: nothing between its marks, nor the `accepts:` or `excludes:` block,
+is edited, so the gate's method commit stays `f243861`. Written 2026-12-05 from 12:20 CET by the subagent briefed for
+the record; the coordinator commits it. Every figure here is a reading's own, quoted as printed. None is chesso's
+rating (method (a)); no line is read as more than itself and no correction for multiplicity is applied (method (f)).
+
+### What was played and valued
+
+| stage | when, CET | units | games or positions | wall | games an hour | priced, low / middle / high | census | ledger |
+|---|---|---|---|---|---|---|---|---|
+| zero | 12-04 11:43:03 to 11:49:30 | none | no new games: S152's two runs, S375's two pooled runs, the ten probes | 6 m 27 s | | CPU minutes | | opened, done |
+| O's calibration | 12-04 16:55:52 to 16:56:24 | none | 60 positions in 11 s on 6 workers, 1.12 s a position a worker | | | | | opened, done |
+| O, first launch | 12-04 16:57:13 | none | nothing: the relative price file (defect 1 above) | | | 0.96 h | | opened, no done |
+| O | 12-04 16:58:43 to 17:58:14 | one part | "O: 18553 positions asked, 18553 valued, 0 refused by the two replays"; the oracle 3107 s, 1.00 s a position a worker | 59 m 31 s | | 0.96 h | STANDS, 59 blocks | opened, done |
+| o-read | 12-04 17:58:27 | none | | | | | | opened, no done (DEC-395 (3)) |
+| E1 nine, first launch | 12-04 18:01:01 | Leorik 2.1 | nothing: an empty `cmd=` (defect 2 above) | | | | | launch, void |
+| E1 nine | 12-05 02:27:22 to 04:20:15 | five hubs | 2200 games | 1 h 52 m 53 s | 1169 (hubs 1133 to 1201) | 1.67 / 1.80 / 1.94 h | STANDS, 113 blocks | each hub launch, played; valid 04:21:11 |
+| E1 seven | 12-05 04:22:08 to 07:59:56 | three hubs | 4200 games | 3 h 37 m 48 s | 1157 (hubs 1148 to 1173) | 3.19 / 3.44 / 3.71 h | STANDS, 218 blocks | valid 08:00:41 and 08:00:42 |
+| E2 | 12-05 08:01:44 to 11:20:38 | one run, six arms | 4020 games, 670 an arm, 0 time forfeits in every arm | 3 h 18 m 54 s | 1213 | 2.73 / 2.88 / 3.09 h | STANDS, 199 blocks | valid 11:21:14 |
+| E3 | not played | | `S380-E3-TRIGGER: no` | | | | | |
+| E4 | not played (not admitted) | | | | | | | |
+| count | 12-05 11:21 | none | the five readings | | | | | no row (see Deviations, 5) |
+
+10420 new games and 18553 positions valued. The stages held the machine 9.82 hours (35346 s: O 0.99, E1 1.88 and 3.63,
+E2 3.31) against 9.04 / 10.22 / 11.47 priced; each under four hours. E2 ran over its high figure: 1213 games an hour
+against the 1299 that figure assumed. One void, in which nothing was played, counted as that hub's one void (DEC-395
+(2)). The census lines are each run's `S152_LOAD.txt`: the largest foreign accrual over the census and in ten minutes
+was btop 51.1 CPU-s (limit 240) and claude 9.2 (limit 120) for O, btop 59.5 (445) and 5.1 for E1 nine, btop 118.4
+(869) and 5.0 for E1 seven, btop 106.2 (793) and 4.9 for E2, every block of each logged against its run's process.
+
+Accept (3)'s diff: `git diff --stat f243861 d706b9d -- rating.sh references.tsv books/` prints nothing, and
+`books/8moves_v3.pgn` hashes to its pin, `5835239f...`. Accept (5)'s: `git diff --stat f243861 --
+'adocs/data/S152_*' 'adocs/data/S375_*'` prints nothing, at `d706b9d` and in the main tree's working copy; no anchor
+was added or removed; every reading's first line reads "S380: DIAGNOSTIC, NOT R".
+
+### The readings
+
+Six files under `adocs/data/`, copied from the main tree unchanged; `S380_count.txt`'s header binds the other five by
+sha256.
+
+| file | sha256 | written by `S380_causes.py` / `S380_stage.sh` |
+|---|---|---|
+| `S380_zero.txt` | `47f2cfb41c3115a0690fbfdb937e326f4ec8224006f883e4c3a9692c07ec7c5f` | `8314bc2e...` / `2fa17a9d...` (`169fdec`) |
+| `S380_o.txt` | `dc1e4bb40d0211654d64e3f3c64185e3df1581c1fdfb6f29312346ca0ad96215` | `8314bc2e...` / `2fa17a9d...` (`169fdec`) |
+| `S380_e1_nine.txt` | `28f8d6174473fdae706bf659f036548c89ccc9b778d26e3fc23f06410c2fa68c` | `8314bc2e...` / `dfa1ab65...` (`84d1181`) |
+| `S380_e1_sixteen.txt` | `9b44453f10a1b8f7ff4c6b1021e2fd14828578b868dce73103f451fbd83ed376` | as E1 nine |
+| `S380_e2.txt` | `628d35a4977d63006bdee68f6f370141bff8f2d5abe839886354bed87a8f9f78` | as E1 nine |
+| `S380_count.txt` | `65ca8ebbe6cb2e0350a8ea61f98df9247616a3c8955918ee6937cf4cccb8aae4` | as E1 nine |
+| `S380_ledger.tsv` | `77c502e275b6ec1afa4c8a592e893ded796ed4a86202df3b33d8f158fbc67084` | the ledger, copied after the count, as the count prints its sha256 |
+
+`8314bc2e...` is `adocs/data/S380_causes.py` at `169fdec`, `84d1181` and `d706b9d`; `dfa1ab65...` is
+`adocs/data/S380_stage.sh` at `84d1181` and `d706b9d`. Every other script's sha256 in the headers is its blob at
+`d706b9d`. The base figures came first, as accept (2) asks: "reproduced nine at 10+0.2: 9 solves to 0.1 against
+S152_gauntlet_reading.txt; Q 71.80 and tau 39.32 from the run's ordo errors; the fit within 0.046 of ordo (tolerance
+0.15)", the same at 30+0.6 (Q 42.89, tau 28.65, 0.047), for the sixteen at both controls (0.050 each), and the ten
+probes' A5 solves each on its own day's page.
+
+### Every verdict line, as printed
+
+The zero-cost reading, `S380_zero.txt` (21 lines and the trigger):
+
+```
+VERDICT | C6 | nine | 10+0.2 | test | shown | heterogeneity beyond sampling: generalised Q 76.67 on 8 df against 15.51 (B = 2000), GLS mean 3043.7
+VERDICT | C3a | nine | 10+0.2 | test | not shown | slope of solve on list 0.0756, 95 % [-0.0844, 0.2355] (t at 7); list error alone gives 0.0247 (tau^2 1539.5 over the list's variance 62449, an upper figure); shown only above it or below 0; permutation p 0.2975 over 362880
+VERDICT | C4b | nine | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 70.54 -> 69.51 on 8 df, tau^2 1539.5 -> 1528.9 untruncated (1539.5 -> 1528.9 truncated), Delta 10.6, share 0.01, 95 % [-69.0, 111.0] re-centred, over 2000 replicates
+VERDICT | C6 | nine | 30+0.6 | test | shown | heterogeneity beyond sampling: generalised Q 45.13 on 8 df against 15.51 (B = 2000), GLS mean 3045.5
+VERDICT | C3a | nine | 30+0.6 | test | not shown | slope of solve on list -0.0034, 95 % [-0.1268, 0.1200] (t at 7); list error alone gives 0.0126 (tau^2 784.1 over the list's variance 62449, an upper figure); shown only above it or below 0; permutation p 0.9506 over 362880
+VERDICT | C4b | nine | 30+0.6 | adjustment | not shown | errors from the line bootstrap: Q 40.67 -> 37.69 on 8 df, tau^2 784.1 -> 727.5 untruncated (784.1 -> 727.5 truncated), Delta 56.6, share 0.07, 95 % [-36.1, 167.3] re-centred, over 2000 replicates
+VERDICT | C6 | sixteen | 10+0.2 | test | shown | heterogeneity beyond sampling: generalised Q 133.82 on 15 df against 25.00 (B = 2000), GLS mean 3053.6
+VERDICT | C3a | sixteen | 10+0.2 | test | not shown | slope of solve on list 0.0882, 95 % [-0.0187, 0.1950] (t at 14); list error alone gives 0.0262 (tau^2 1101.3 over the list's variance 42020, an upper figure); shown only above it or below 0; permutation p 0.0996 over 20000
+VERDICT | C3a (the seven) | sixteen | 10+0.2 | test | shown | disagreement without large differences: generalised Q 49.73 on 6 df against 12.59
+VERDICT | C4b | sixteen | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 120.80 -> 119.51 on 15 df, tau^2 1101.3 -> 1094.5 untruncated (1101.3 -> 1094.5 truncated), Delta 6.9, share 0.01, 95 % [-29.7, 52.6] re-centred, over 2000 replicates
+VERDICT | C6 | sixteen | 30+0.6 | test | shown | heterogeneity beyond sampling: generalised Q 64.60 on 15 df against 25.00 (B = 2000), GLS mean 3043.6
+VERDICT | C3a | sixteen | 30+0.6 | test | not shown | slope of solve on list 0.0008, 95 % [-0.0748, 0.0764] (t at 14); list error alone gives 0.0092 (tau^2 386.3 over the list's variance 42020, an upper figure); shown only above it or below 0; permutation p 0.9802 over 20000
+VERDICT | C3a (the seven) | sixteen | 30+0.6 | test | shown | disagreement without large differences: generalised Q 13.71 on 6 df against 12.59
+VERDICT | C4b | sixteen | 30+0.6 | adjustment | not shown | errors from the line bootstrap: Q 53.79 -> 50.95 on 15 df, tau^2 386.3 -> 362.0 untruncated (386.3 -> 362.0 truncated), Delta 24.3, share 0.06, 95 % [-20.3, 69.9] re-centred, over 2000 replicates
+VERDICT | C1a | nine | both | test | shown | S152 10+0.2 x S152 30+0.6: r 0.778 over 9 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Nawito-22.07, Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess v1.16 BMI2, Stash v30.0), 95 % [0.236, 0.951]
+VERDICT | C1a | nine | 10+0.2 | test | not shown | S267 x S152 10+0.2: r 0.601 over 6 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Leorik 2.4, Weiss 1.1, Stash v30.0), 95 % [-0.412, 0.949]
+VERDICT | C1b | the ten probes | 10+0.2 | test | not shown | the bridges' gap not holding here: random-effects mean of 10 differences +6.8, 95 % [-26.2, 39.8] (Hartung-Knapp, t at 9), tau 31.8; fixed-effect +6.2 +/- 21.8 beside
+VERDICT | C2 (zero cost) | the ten probes | 10+0.2 | test | not shown | triangles: Q over the 10 differences 16.32 on 9 df against 16.92
+VERDICT | C1b | nine | 10+0.2 | test | not shown | chesso's Leorik 2.4 less Weiss 1.1 +47.1 against the prediction interval for one more engine +6.8 +/- 89.1 (tau, the mean's error and chesso's own, t at 9)
+VERDICT | C5c | nine | 30+0.6 | replay | persists | Leorik 2.1: first offset -82.8 at 10+0.2; on the second control -62.7, 95 % [-95.4, -27.6]
+VERDICT | C5c | nine | 30+0.6 | replay | persists | Leorik 2.4: first offset +58.1 at 10+0.2; on the second control +57.2, 95 % [29.8, 85.3]
+S380-E3-TRIGGER: no
+```
+
+O's reading, `S380_o.txt` (12 lines):
+
+```
+VERDICT | C4c | nine | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 68.21 -> 65.99 on 8 df, tau^2 1523.0 -> 1469.6 untruncated (1523.0 -> 1469.6 truncated), Delta 53.4, share 0.04, 95 % [-32.6, 161.4] re-centred, over 2000 replicates
+VERDICT | C5b | nine | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 68.21 -> 45.36 on 8 df, tau^2 1523.0 -> 1820.0 untruncated (1523.0 -> 1820.0 truncated), Delta -297.0, share -0.20, 95 % [-1493.7, 652.8] re-centred, over 2000 replicates (the balanced half alone)
+VERDICT | C5b (interaction) | nine | 10+0.2 | test | not shown | line by anchor: Q over the anchors' balanced-less-unbalanced differences 12.94 on 8 df against 15.51
+VERDICT | C4c | nine | 30+0.6 | adjustment | not shown | errors from the line bootstrap: Q 40.35 -> 39.28 on 8 df, tau^2 772.3 -> 747.0 untruncated (772.3 -> 747.0 truncated), Delta 25.3, share 0.03, 95 % [-20.3, 73.4] re-centred, over 2000 replicates
+VERDICT | C5b | nine | 30+0.6 | adjustment | not shown | errors from the line bootstrap: Q 40.35 -> 32.33 on 8 df, tau^2 772.3 -> 1143.0 untruncated (772.3 -> 1143.0 truncated), Delta -370.7, share -0.48, 95 % [-1246.2, 343.8] re-centred, over 2000 replicates (the balanced half alone)
+VERDICT | C5b (interaction) | nine | 30+0.6 | test | not shown | line by anchor: Q over the anchors' balanced-less-unbalanced differences 8.20 on 8 df against 15.51
+VERDICT | C4c | sixteen | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 119.06 -> 116.91 on 15 df, tau^2 1097.2 -> 1076.8 untruncated (1097.2 -> 1076.8 truncated), Delta 20.4, share 0.02, 95 % [-32.0, 72.4] re-centred, over 2000 replicates
+VERDICT | C5b | sixteen | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 119.06 -> 66.89 on 15 df, tau^2 1097.2 -> 1040.2 untruncated (1097.2 -> 1040.2 truncated), Delta 57.0, share 0.05, 95 % [-510.3, 540.5] re-centred, over 2000 replicates (the balanced half alone)
+VERDICT | C5b (interaction) | sixteen | 10+0.2 | test | not shown | line by anchor: Q over the anchors' balanced-less-unbalanced differences 17.23 on 15 df against 25.00
+VERDICT | C4c | sixteen | 30+0.6 | adjustment | not shown | errors from the line bootstrap: Q 54.07 -> 52.38 on 15 df, tau^2 388.6 -> 371.6 untruncated (388.6 -> 371.6 truncated), Delta 17.0, share 0.04, 95 % [-7.2, 45.1] re-centred, over 2000 replicates
+VERDICT | C5b | sixteen | 30+0.6 | adjustment | not shown | errors from the line bootstrap: Q 54.07 -> 40.67 on 15 df, tau^2 388.6 -> 488.1 untruncated (388.6 -> 488.1 truncated), Delta -99.5, share -0.26, 95 % [-500.6, 230.2] re-centred, over 2000 replicates (the balanced half alone)
+VERDICT | C5b (interaction) | sixteen | 30+0.6 | test | not shown | line by anchor: Q over the anchors' balanced-less-unbalanced differences 9.14 on 15 df against 25.00
+```
+
+E1's readings, `S380_e1_nine.txt` ("=== E1, nine: 3400 pool games over 17 pairs ===") and `S380_e1_sixteen.txt`
+("=== E1, sixteen: 10400 pool games over 52 pairs ===", four lines each):
+
+```
+VERDICT | C1c | nine | 10+0.2 | adjustment | shown to remove | errors from the line bootstrap: Q 68.70 -> 7.90 on 8 df, tau^2 1504.6 -> -4.9 untruncated (1504.6 -> 0.0 truncated), Delta 1509.5, share 1.00, 95 % [619.3, 2333.0] re-centred, over 2000 replicates (re-anchored on the ratings here; the mean is unchanged, never R)
+VERDICT | C2 | nine | 10+0.2 | test | not shown | non-transitivity after re-anchoring: generalised Q 8.47 on 8 df against 15.51 (B = 2000); diagonal Q 7.90 with the combined errors beside, described
+VERDICT | C2 (E1's fit) | nine | 10+0.2 | test | not shown | the anchors among themselves: residual chi-squared 3.57 over 17 pairs on 9 df against 16.92
+VERDICT | C3b | nine | 10+0.2 | test | not shown | slope of the ratings here on the list 0.991, 95 % [0.837, 1.144] (t at 7, from the residuals), against 1; the pool bootstrap's [0.906, 1.080] beside, game noise alone
+VERDICT | C1c | sixteen | 10+0.2 | adjustment | shown to remove | errors from the line bootstrap: Q 116.62 -> 15.73 on 15 df, tau^2 1081.9 -> 12.7 untruncated (1081.9 -> 12.7 truncated), Delta 1069.2, share 0.99, 95 % [568.2, 1544.8] re-centred, over 2000 replicates (re-anchored on the ratings here; the mean is unchanged, never R)
+VERDICT | C2 | sixteen | 10+0.2 | test | not shown | non-transitivity after re-anchoring: generalised Q 16.80 on 15 df against 25.00 (B = 2000); diagonal Q 15.73 with the combined errors beside, described
+VERDICT | C2 (E1's fit) | sixteen | 10+0.2 | test | not shown | the anchors among themselves: residual chi-squared 37.72 over 52 pairs on 37 df against 52.19
+VERDICT | C3b | sixteen | 10+0.2 | test | not shown | slope of the ratings here on the list 0.948, 95 % [0.843, 1.053] (t at 14, from the residuals), against 1; the pool bootstrap's [0.874, 1.033] beside, game noise alone
+```
+
+E2's reading, `S380_e2.txt` (7 lines; every arm "670 games, 0 time forfeit(s), 0.00 % against 1.0 %: playable"):
+
+```
+VERDICT | C1d | Stash v30.0 | 10+0.2 | paired experiment | not shown | chesso's solve against Stash v30.0 MO20 less against Stash v30.0 +2.5, 95 % [-28.8, 33.0]
+VERDICT | C1d | FabChess v1.16 BMI2 | 10+0.2 | paired experiment | not shown | chesso's solve against FabChess v1.16 BMI2 MO5 less against FabChess v1.16 BMI2 +6.8, 95 % [-22.6, 36.9]
+VERDICT | C1d | Weiss 1.1 | 10+0.2 | paired experiment | not shown | chesso's solve against Weiss 1.1 TB345 less against Weiss 1.1 -22.0, 95 % [-49.5, 5.4]
+VERDICT | C1d | nine | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 70.54 -> 56.95 on 8 df, tau^2 1539.5 -> 1766.9 untruncated (1539.5 -> 1766.9 truncated), Delta -227.4, share -0.15, 95 % [-763.8, 294.3] re-centred, over 2000 replicates (the nine moved by the playable differences)
+VERDICT | E2 replay | Stash v30.0 | 10+0.2 | test | not shown | the default arm played again less S152's solve +6.1, 95 % [-26.6, 40.4]
+VERDICT | E2 replay | FabChess v1.16 BMI2 | 10+0.2 | test | not shown | the default arm played again less S152's solve -10.6, 95 % [-41.1, 19.3]
+VERDICT | E2 replay | Weiss 1.1 | 10+0.2 | test | not shown | the default arm played again less S152's solve +4.7, 95 % [-27.4, 35.5]
+```
+
+The shares printed beside every adjustment are not additive across causes: the causes overlap (method (c)). No
+reading prints that sentence beside them; see Deviations, 4.
+
+Described lines this record cites, no verdict: C1c's deltas, list less here, nine: Blunder 7.1.0 +34.9, Leorik 2.1
+-93.8, Blunder 8.5.5 +15.4, Nawito-22.07 +5.4, Leorik 2.4 +29.4, Puffin 5.0 -9.3, Weiss 1.1 +7.6, FabChess +46.8, Stash
+v30.0 -36.3, "Q of the deltas 74.84 on 8 df"; sixteen: Leorik 2.1 -108.8, Altair +61.1, Bread Engine 1.6.0 +47.3,
+FabChess +38.6, Stash v30.0 -38.8, Drofa 3.1.0 -28.8, the other ten within 21, "Q of the deltas 168.63 on 15 df".
+"C1c (described, no verdict): slope of offsets on deltas 0.797, share of fit 0.50, permutation p 0.0280 over 362880;
+reliability of the deltas 0.871; corrected 0.916" (sixteen: 0.837, 0.60, 0.0002 over 20000, 0.891, 0.940). "C1c and C2
+at 30+0.6 (described, no verdict; 10+0.2 measurements applied across controls): re-anchored Q 10.70, tau^2 130.4,
+against list-anchored tau^2 720.9" (sixteen: Q 35.15, tau^2 350.8 against 316.1).
+
+### The count, as `S380_count.txt` states it
+
+```
+verdict lines: 48 (adjustment 15, paired experiment 3, replay 2, test 28)
+expected to read "shown" by chance if every null held: at most 2.35 = 2 x 0.025 + 46 x 0.050; 0 line(s) that cannot read "shown" left out; the adjustments' share is an upper figure, their re-centred interval erring toward "not shown" (simulated 0.021 and 0.034 in all, against 0.05; review 2, N7)
+ledger /home/max/ws/chesso/.tuning/s380/ledger.tsv sha256 77c502e275b6ec1afa4c8a592e893ded796ed4a86202df3b33d8f158fbc67084 (copied to adocs/data/ with the reading)
+no correction for multiplicity is applied; no line is read as more than itself (S380 (f))
+```
+
+By word, a tally of the 48 lines: "not shown" 37; "shown" 7 (C6 four times, C3a (the seven) twice, C1a over S152's two
+controls once); "shown to remove" 2 (C1c, nine and sixteen); "persists" 2 (C5c). 48 is (f)'s figure with S375's
+30+0.6, and E3 was not played. The count prints no `ledger:` line: the ledger holds no supersede and no ruling.
+
+### Deviations and disclosures
+
+1. **E1 nine's census was logged by three processes in turn** (the coordinator's disclosure and account, checked
+   against the files).
+   - **3469793, the first watcher**, started with the wrong root. Its file, set aside as
+     `.tuning/s380_e1n2.census.wrongroot`, holds two blocks, at 02:27:25.34 and 02:28:25.43, logged against process
+     3468760, where the preflight's `run pids` line names 3468776. The same watcher wrote the two lines of
+     `.tuning/s380_e1n2.load` at 02:27:25 and 02:28:25.
+   - **3472007, the coordinator's correcting shell, not a watcher.** It ran `S152_load_census.py log --out <census>
+     --run 3468776 --watcher $$` once, which logged one block itself into the fresh `.tuning/s380_e1n2.census` at
+     02:28:47.02, so that the file held a block inside the reader's 120 s at once; then the shell ended. The file shows
+     one block from 3472007, its logging process 3472053.
+   - **3472257, the replacement watcher**, armed by the coordinator's next command, logged 112 blocks from 02:28:53.39
+     to the run's end.
+   The recorded census starts 84 s after the run's first game, and the census reader covers that ("first block 84 s
+   after its first game"; its rule refuses a start over 120 s late).
+   Read here, read-only, with S152's census reader: the set-aside file against the run's process is refused ("its block
+   at 1796434045 is logged against process 3468760, not the run's (3468776)"); against its own process it stands over
+   its 60 s (btop and ghostty 0.5 CPU-s each, claude 2.8), which is a classification of one minute and not the method's
+   verdict; the recorded census reproduces its `S152_LOAD.txt` (STANDS, btop 59.5 against 445, 5.1 in ten minutes); and
+   both files joined, as a diagnostic only, stand (115 blocks over 6757 s, btop 60.2 against 450). Neither file accrues
+   the run's first 2.66 s, from its launch at 02:27:22.68 to the first block at 02:27:25.34, or the 21.59 s from the
+   set-aside file's last block at 02:28:25.43 to the recorded file's first at 02:28:47.02: 24.25 s in all, from the
+   launch line of `.tuning/s380_e1n2.console` and the blocks' own times. The recorded verdict is the recorded
+   census's, as the stage's read took it.
+2. **The `read` verb ended at status 127 after the census, at every game stage** (the coordinator's disclosure,
+   verified). `adocs/data/S380_stage.sh`'s `read` ended `exec causes ...`, and `causes` is a shell function, which
+   `exec` cannot run: each of `.tuning/s380_e1n2.read`, `s380_e1s.read` and `s380_e2.read` holds
+   `S380-COMPLETE-DONE`, then `exec: causes: not found`, then the reader's whole output to `S380-E1-DONE` or
+   `S380-E2-DONE`, appended. The units' `valid` rows were written before the failing line. The coordinator then ran
+   each reader by hand, from `/home/max/ws/chesso` with the variables of `.tuning/coord/S380/stage_commands_v2.sh`
+   (R, M, CLAIM, SECOND, POOLED10, POOLED10_READING, POOLED30, PROBES9, PROBES7), each after the stage's `read` verb
+   had been given the same arguments after `"$M"`:
+
+```
+python3 -I $R/adocs/data/S380_causes.py e1 --method "$M" --set nine --run claim=$CLAIM --run second=$SECOND "${PROBES9[@]}" "${PROBES7[@]}" --out $R/adocs/data/S380_e1_nine.txt >> $R/.tuning/s380_e1n2.read 2>&1
+python3 -I $R/adocs/data/S380_causes.py e1 --method "$M" --set sixteen --run pooled10=$POOLED10 --record pooled10=$POOLED10_READING --run pooled30=$POOLED30 "${PROBES9[@]}" "${PROBES7[@]}" --out $R/adocs/data/S380_e1_sixteen.txt >> $R/.tuning/s380_e1s.read 2>&1
+python3 -I $R/adocs/data/S380_causes.py e2 --method "$M" --run claim=$CLAIM --out $R/adocs/data/S380_e2.txt >> $R/.tuning/s380_e2.read 2>&1
+```
+
+   What is shown:
+   - the same reader file: every reading's header names `S380_causes.py` `8314bc2e...`;
+   - the same arguments: the ledger's `e1 nine`, `e1 sixteen` and `e2` `opened` rows name the inputs those commands
+     pass, and the `done` rows name the sheet's out paths;
+   - the seeds, fixed in the code;
+   - `__file__` resolving to the same absolute path either way. The verb imports the file through `causes`
+     (`python3 -I -c 'import S380_causes ...'` with `$repo/adocs/data` on `sys.path`), the hand runs name it
+     absolutely, so the root and the scripts' sha256s the reader takes from it are the same.
+   The two ways differ in `sys.path` and the module's name, which no code of the reader reads. What cannot be shown is
+   that the verb would have printed the same: it never ran the reader.
+3. **DEC-395.** (2): `e1-nine:Leorik 2.1`'s void of 2026-12-04 18:01:01 stays counted; the hub's second launch was
+   valid, so no pair was dropped. (3): `adocs/data/S380_causes.py` `cmd_o_read` now writes its outcome row; the
+   ledger's `o-read opened` of 2026-12-04 17:58:27 stays without a `done`, because o-read is not run again (O's raw
+   file names the earlier `S380_causes.py`, which `_read_raw_one` would now refuse). Its Consequences' two smaller
+   things are fixed: the `run` test's skip and the `read` usage text (below).
+4. **Accept (4) as written is not met by the files as they are.** It names one reading, `adocs/data/S380_reading.txt`;
+   the readers wrote six (above), and no `S380_reading.txt` exists. It asks each adjustment's share "stated as not
+   additive across causes"; the readings print each share and the method's sentence (c) "The shares are not additive:
+   the causes overlap, and the reading says so beside them", but no reading prints that statement. Neither can be put
+   into a reading: a reading is not edited, and a reader run again under the fixed script needs `--supersede` and, for
+   O's reading, O valued again (about one hour). Ruled by DEC-396: the six files are the reading, the shares'
+   non-additivity is stated in this record (under the verdict lines above), and the readings are verified against
+   `d706b9d`'s blobs.
+5. **`count` and `counts` check no blobs, and neither writes a ledger row of its own.**
+   - `adocs/data/S380_causes.py` `cmd_count` calls neither `scripts_at_head` nor `ledger_open`; method (a) asks both
+     of a mode that reads a result. Its header names `S380_causes.py` `8314bc2e...` and `S380_stage.sh`
+     `dfa1ab65...`, `d706b9d`'s blobs, so the scripts it ran are known from the file.
+   - `cmd_counts`, which the stage runs on a unit's `games.pgn` before recording it `played`, calls neither either. It
+     runs only inside a stage, whose preflight checked the blobs at the stage's start, and the unit's `launch` and
+     `played` or `void` rows are its trace.
+   Not fixed here: outside the defects this record was briefed to fix, and no figure depends on it. Filed as the
+   filler S397 (DEC-171), on the coordinator's ruling.
+6. **Two stage-script defects of 2026-12-04**, fixed 2026-12-05, are recorded in the section above.
+
+### The driver's remaining defects, fixed 2026-12-05
+
+Each with a test written first and seen red on the unfixed code, then green.
+
+- **`read` through to the reader.** `adocs/data/S380_stage.sh`'s `read` now calls `causes` and exits on its status.
+  `tests/test_s380_stage.py` `run_path` passes the reader's arguments through the read of a planted standing census
+  and asserts the reader runs: status 1, the reader's own refusal on the fixed probe list (the planted tree holds no
+  probe), its `e1 nine opened` row naming the planted claim, no `not found`. Red: status 127 and
+  `exec: causes: not found`. Two mutants killed: the arguments dropped, and `exit 0` for `exit $?`.
+- **`o-read`'s outcome row.** `cmd_o_read` calls `ledger_close` after writing the reading. `oracle_self_test` asserts
+  `o-read`'s rows are `opened`, `done`, the `done` naming the reading and each input's sha256. Red: `[('opened', '',
+  'claim')]`.
+- **The `read` usage text.** The header's `read` line no longer names `<census>`. The `checks` test compares the
+  header's arguments for `read` with the usage the verb prints. Red: `header ['<stage>', '<out>', '<console>',
+  '<census>', '<method sha>'], verb ['<stage>', '<out>', '<console>', '<method sha>']`.
+- **The claim-binary skip.** Only `paths_path`'s E2 and E3 launches need the claim's binary; without it those two are
+  skipped by name, every other check runs, and the test exits 77 unless one failed. Seen with the binary hidden in a
+  private mount: before, `skip: no claim binary ...` and nothing run; after, 19 checks run, 2 named skips, status 77.
+
+**What the fix does to the record.** The readings' headers bind `S380_causes.py` and `S380_stage.sh` by sha256. Under
+the fixed files every committed reading would be refused by `check_header` (in `count`, and the zero reading in `e3`),
+O's raw file by `_read_raw_one` in `o-read`, an O resume by S379's `same_run`, and any rerun by `ledger_open` without
+`--supersede`; the gate, `method_commit`, compares only the method, `accepts:` and `excludes:` text and is unaffected,
+and `tools/gate.sh` reads no S380 file. `count` is taken and E3 was not triggered, so no mode reads a reading again.
+The method binds the code a run used, by its blobs and the ledger, and forbids adding an analysis; it does not forbid
+fixing the code after the count, and DEC-395 (3) orders the `o-read` fix now. The fix adds no analysis and changes no
+figure. A later reader verifies a reading against its producing scripts by the headers: `git show
+d706b9d:adocs/data/S380_causes.py | sha256sum` gives `8314bc2e...`, `S380_stage.sh` gives `2fa17a9d...` at `169fdec`
+and `dfa1ab65...` at `d706b9d`; to run a reader again, a clone at `d706b9d` (stages and readers run only from a main
+worktree), the archived games at the headers' paths and the ledger's copy.
+
+### What stays unexplained
+
+- **Why the anchors' list ratings do not hold here.** C1c reads "shown to remove" on the nine and on the sixteen at
+  10+0.2, and the method's text says C1c measures "each anchor's list rating not holding here for any reason, the
+  conditions included". The three conditions C1d measured alone read "not shown". No other line separates the list
+  from the conditions here.
+- **30+0.6.** No game was played at 30+0.6 (ruling 1); C1c and C2 there are described only, and C1b's 30+0.6 figures
+  are described.
+- **The seven among themselves.** "C3a (the seven)" reads "shown" at both controls; no line on the seven alone names a
+  cause.
+- **Leorik 2.1 and Leorik 2.4.** C5c reads "persists" for both on the second control, so E3 was not played; the second
+  control changed the control and the seed together, and nothing here separates them.
+- **The anchors' harness warnings.** The method does not read them; S389 carries them to the owner (DEC-394).
+
+### The coordinator's rulings of 2026-12-05, and the close
+
+- **Accept (4): DEC-396.** The six files are the reading, bound by the count's header, with the ledger's copy. The
+  shares' non-additivity is stated in this record, and the readings are verified against `d706b9d`'s blobs, not HEAD's.
+- **`cmd_count` and `cmd_counts`: S397**, a filler under DEC-171, filed in `plan_todo/`.
+- **Accept (7), the archive:** `chesso_S380_runs_2026-12-05.tar.xz`, 12237524 bytes, sha256
+  `1c5b0f20e5b72c43f540de48bb099c5d960a41b477c33b32d1c5c31e6112225c`, 124 files, with its `.sha256` sidecar in the
+  owner's archive folder. It holds the run outputs under `.tuning/s380/` (the ledger, every stage's OUT, the units'
+  PGNs, fastchess logs and consoles, O's raw files and logs) and their siblings `.tuning/s380_*` (every launch's and
+  read's console, census, `.read` and `.load` file, the set-aside census among them), with the coordinator's checks
+  before each launch, the launches' pid files and the stage sheets. The coordinator renamed it to the folder's convention, moved it, and verified it with
+  `sha256sum -c` from inside the folder at 2026-12-05 12:35:37. It was built and verified under `.tuning/` first (`xz
+  -t`, the listing, a full extraction against every file's sha256). Its manifest, every file's sha256 and size with
+  what it holds and omits, stays beside its build as `.tuning/coord/S380/archive/S380_runs_2026-12-05.manifest.txt`,
+  machine-local; neither DATA nor the method asks for it under `adocs/data/`.
+- **Accept (6):** recommendation A for S389's anchors (the sixteen as S375 leaves them, 30.4 / 30.8 / 35.1 hours)
+  goes to the owner as the next section, "The question put to the owner, 2026-12-05: which anchors S389 plays",
+  whole, with the warnings table S389's accept (1) asks for. S380 does not wait for the answer, which is S389's.
+- **The fast suite in both builds** is the coordinator's gate, run on the staged tree before the closing commit.
+
+## The question put to the owner, 2026-12-05: which anchors S389 plays
+
+For the owner, through the coordinator. Written 2026-12-05 by the subagent that wrote this record, and corrected at
+12:56 CET on the fast check. Nothing here is adopted (accept (6)). A copy of this section is at
+`.tuning/coord/S380/record/S380_owner_question.md`; this section is the copy of record.
+
+**Recommendation: A, the sixteen anchors as S375 leaves them, at their list ratings, 668 games a pairing, both
+controls, 10+0.2 first; 30.4 / 30.8 / 35.1 hours.** No line of S380 shows an effect S389 could remove by its own
+settings, and the one adjustment a line shows would be a new rating rule. The reasons are under "Recommendation".
+
+The question matters only if S126's SPRT reads H1. On H0 or no verdict S389 closes unplayed and this question lapses
+(S389 accept (0), DEC-392 (1)). It is asked now so that S389's pre-registration does not wait on it.
+
+### Why it is asked
+
+- **DEC-390 (4):** which anchors the release's gauntlet plays is not decided. S380 was to end with a recommendation,
+  put to you in this form.
+- **DEC-392 (1):** on an H1 of S126 the release gets its own gauntlet at both controls. You were told "about 29
+  hours". DEC-392 (1) calls that "the triage's figure for nine anchors", but the close-out triage's table (its item
+  2.2) priced the release gauntlet at 23.0 / 28.8 / 42.5 hours for 12 / 15 / 21 anchors, so the 29 was its middle,
+  fifteen anchors. At the measured rates, nine anchors cost 17.1 to 19.8 hours (option B) and sixteen 30.4 to 35.1
+  (option A).
+- **S389 accept (1):** your ruling is recorded as a decision before S389's pre-registration is written, and the
+  question has to name each anchor's harness warnings and say what the recommendation does about each one (below).
+- **What the agent cannot settle:** the anchor set is part of the rating procedure, which is yours (DEC-067). DEC-382
+  (7) requires that what could be chosen after a reading's number is seen is fixed before it, so the ruling comes
+  before S389's first game.
+
+### What S380 did
+
+Over nine anchors, the claim's solves of chesso disagreed far beyond game noise: Cochran's Q 71.80 on 8 df at
+10+0.2, where 15.5 is the 95 % point. S380 tested six candidate causes on the games that already existed, on 18553
+Stockfish valuations of book exits and adjudicated final positions, and on 10420 new games: 6400 of anchors against
+each other (E1), and 4020 of chesso's claim binary against three anchors under two settings each (E2). Each cause got
+one verdict line per anchor set and time control, in words fixed before any game. There were 48 lines; at most 2.35
+were expected to read "shown" by chance if no cause held. No correction for multiplicity was applied, and no figure
+is a rating of chesso.
+
+**Terms.**
+- **Solve:** chesso's rating from its games against one anchor, taken at that anchor's list rating.
+- **R:** a reading's rating, the plain mean of its solves (DEC-369 (1)).
+- **h:** the 95 % half-width of that mean, `t(0.975, n-1) s / sqrt(n)`, with s the standard deviation of the solves
+  over the n anchors (DEC-369 (1)). The bar reads R - h.
+- **Offset:** one solve less the mean of the solves.
+- **tau^2:** the variance between the anchors beyond game noise.
+- **Re-anchored:** each anchor taken at its rating measured here, from anchor-against-anchor games with chesso not in
+  them, instead of at its list rating.
+- **Nine** is the claim's set (S152); **sixteen** is the nine plus S375's seven.
+
+### Why the anchors disagree, as far as S380's lines say
+
+Every line below is quoted as printed in the six readings under `adocs/data/`. Each reading's header reads "No
+figure in this file is chesso's rating".
+
+1. **Disagreement beyond sampling at both controls, in both sets: "shown".**
+
+```
+VERDICT | C6 | nine | 10+0.2 | test | shown | heterogeneity beyond sampling: generalised Q 76.67 on 8 df against 15.51 (B = 2000), GLS mean 3043.7
+VERDICT | C6 | nine | 30+0.6 | test | shown | heterogeneity beyond sampling: generalised Q 45.13 on 8 df against 15.51 (B = 2000), GLS mean 3045.5
+VERDICT | C6 | sixteen | 10+0.2 | test | shown | heterogeneity beyond sampling: generalised Q 133.82 on 15 df against 25.00 (B = 2000), GLS mean 3053.6
+VERDICT | C6 | sixteen | 30+0.6 | test | shown | heterogeneity beyond sampling: generalised Q 64.60 on 15 df against 25.00 (B = 2000), GLS mean 3043.6
+```
+
+2. **Taking the anchors at their ratings measured here: "shown to remove" at 10+0.2.** S380's method defines this
+   line as measuring "each anchor's list rating not holding here for any reason, the conditions included".
+
+```
+VERDICT | C1c | nine | 10+0.2 | adjustment | shown to remove | errors from the line bootstrap: Q 68.70 -> 7.90 on 8 df, tau^2 1504.6 -> -4.9 untruncated (1504.6 -> 0.0 truncated), Delta 1509.5, share 1.00, 95 % [619.3, 2333.0] re-centred, over 2000 replicates (re-anchored on the ratings here; the mean is unchanged, never R)
+VERDICT | C1c | sixteen | 10+0.2 | adjustment | shown to remove | errors from the line bootstrap: Q 116.62 -> 15.73 on 15 df, tau^2 1081.9 -> 12.7 untruncated (1081.9 -> 12.7 truncated), Delta 1069.2, share 0.99, 95 % [568.2, 1544.8] re-centred, over 2000 replicates (re-anchored on the ratings here; the mean is unchanged, never R)
+```
+
+   After re-anchoring, what remains reads "not shown":
+
+```
+VERDICT | C2 | nine | 10+0.2 | test | not shown | non-transitivity after re-anchoring: generalised Q 8.47 on 8 df against 15.51 (B = 2000); diagonal Q 7.90 with the combined errors beside, described
+VERDICT | C2 | sixteen | 10+0.2 | test | not shown | non-transitivity after re-anchoring: generalised Q 16.80 on 15 df against 25.00 (B = 2000); diagonal Q 15.73 with the combined errors beside, described
+```
+
+   No game was played at 30+0.6, so these two parts have no verdict there.
+
+3. **The three conditions that differ from the list, each measured alone: "not shown" at the values tried.**
+
+```
+VERDICT | C1d | Stash v30.0 | 10+0.2 | paired experiment | not shown | chesso's solve against Stash v30.0 MO20 less against Stash v30.0 +2.5, 95 % [-28.8, 33.0]
+VERDICT | C1d | FabChess v1.16 BMI2 | 10+0.2 | paired experiment | not shown | chesso's solve against FabChess v1.16 BMI2 MO5 less against FabChess v1.16 BMI2 +6.8, 95 % [-22.6, 36.9]
+VERDICT | C1d | Weiss 1.1 | 10+0.2 | paired experiment | not shown | chesso's solve against Weiss 1.1 TB345 less against Weiss 1.1 -22.0, 95 % [-49.5, 5.4]
+VERDICT | C1d | nine | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 70.54 -> 56.95 on 8 df, tau^2 1539.5 -> 1766.9 untruncated (1539.5 -> 1766.9 truncated), Delta -227.4, share -0.15, 95 % [-763.8, 294.3] re-centred, over 2000 replicates (the nine moved by the playable differences)
+```
+
+4. **The rating scale: "not shown"; the seven among themselves: "shown".** C3a reads "not shown" for both sets at
+   both controls, and C3b on both sets, for example:
+
+```
+VERDICT | C3a | sixteen | 10+0.2 | test | not shown | slope of solve on list 0.0882, 95 % [-0.0187, 0.1950] (t at 14); list error alone gives 0.0262 (tau^2 1101.3 over the list's variance 42020, an upper figure); shown only above it or below 0; permutation p 0.0996 over 20000
+VERDICT | C3b | sixteen | 10+0.2 | test | not shown | slope of the ratings here on the list 0.948, 95 % [0.843, 1.053] (t at 14, from the residuals), against 1; the pool bootstrap's [0.874, 1.033] beside, game noise alone
+```
+
+   The seven alone, all within 14 list points of each other:
+
+```
+VERDICT | C3a (the seven) | sixteen | 10+0.2 | test | shown | disagreement without large differences: generalised Q 49.73 on 6 df against 12.59
+VERDICT | C3a (the seven) | sixteen | 30+0.6 | test | shown | disagreement without large differences: generalised Q 13.71 on 6 df against 12.59
+```
+
+5. **Adjudication, draw rate and the opening book: "not shown".** All eight C4 lines (C4b and C4c, both sets, both
+   controls) and all eight C5b lines read "not shown", for example:
+
+```
+VERDICT | C4c | sixteen | 10+0.2 | adjustment | not shown | errors from the line bootstrap: Q 119.06 -> 116.91 on 15 df, tau^2 1097.2 -> 1076.8 untruncated (1097.2 -> 1076.8 truncated), Delta 20.4, share 0.02, 95 % [-32.0, 72.4] re-centred, over 2000 replicates
+VERDICT | C5b (interaction) | sixteen | 10+0.2 | test | not shown | line by anchor: Q over the anchors' balanced-less-unbalanced differences 17.23 on 15 df against 25.00
+```
+
+6. **Persistence of the offsets: "shown" across the claim's two controls, "not shown" across S267 and S152;
+   Leorik 2.1 and 2.4 "persist"; the default arms played again: "not shown".**
+
+```
+VERDICT | C1a | nine | both | test | shown | S152 10+0.2 x S152 30+0.6: r 0.778 over 9 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Nawito-22.07, Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess v1.16 BMI2, Stash v30.0), 95 % [0.236, 0.951]
+VERDICT | C1a | nine | 10+0.2 | test | not shown | S267 x S152 10+0.2: r 0.601 over 6 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Leorik 2.4, Weiss 1.1, Stash v30.0), 95 % [-0.412, 0.949]
+VERDICT | C5c | nine | 30+0.6 | replay | persists | Leorik 2.1: first offset -82.8 at 10+0.2; on the second control -62.7, 95 % [-95.4, -27.6]
+VERDICT | C5c | nine | 30+0.6 | replay | persists | Leorik 2.4: first offset +58.1 at 10+0.2; on the second control +57.2, 95 % [29.8, 85.3]
+VERDICT | E2 replay | Stash v30.0 | 10+0.2 | test | not shown | the default arm played again less S152's solve +6.1, 95 % [-26.6, 40.4]
+VERDICT | E2 replay | FabChess v1.16 BMI2 | 10+0.2 | test | not shown | the default arm played again less S152's solve -10.6, 95 % [-41.1, 19.3]
+VERDICT | E2 replay | Weiss 1.1 | 10+0.2 | test | not shown | the default arm played again less S152's solve +4.7, 95 % [-27.4, 35.5]
+```
+
+The shares beside the adjustments are not additive: the causes overlap. "Not shown" means that line's interval
+held its null, not that the cause is absent. What stays unexplained:
+- which reason makes the list ratings fail to hold here (line 2 covers every reason, and line 3 tried three
+  conditions at one value each);
+- everything at 30+0.6 beyond lines 1, 4, 5 and 6;
+- what the seven's disagreement comes from.
+
+The anchors' ratings here are described, with no verdict (`adocs/data/S380_e1_sixteen.txt`, list less here):
+Leorik 2.1 -108.8, Altair +61.1, Bread Engine 1.6.0 +47.3, FabChess +38.6, Stash v30.0 -38.8, Drofa 3.1.0 -28.8; the
+other ten are within 21.
+
+### The anchors' harness warnings (S389 accept (1))
+
+The counts are the per-engine figures `tools/trim_console.py` wrote into the four recorded reports: S152's claim
+(10+0.2) and second control (30+0.6), and S375's extension at 10+0.2 and at 30+0.6. "Threefold" and "fifty" are
+fastchess's "PV continues after" a threefold repetition or the fifty-move rule; "Illegal PV" is its `Illegal PV
+move`.
+
+DEC-386 (2) ruled that they stay beside the reading: "They are an anchor's PV failing fastchess's check of a line,
+not a move played; no game ended on one". In all four reports, "terminations outside normal/adjudication/time
+forfeit" is 0 and "log lines matching disconnect, stall, illegal move or crash" is 0. S380's method does not read
+the warnings, and no verdict line concerns them.
+
+| anchor | list | 10+0.2 | 30+0.6 |
+|---|---|---|---|
+| Leorik 2.4 | 2829 | threefold 23826, fifty 2478 | threefold 32441, fifty 3762 |
+| Nawito 22.07 | 2743 | Illegal PV 14787, fifty 2051, threefold 779 | Illegal PV 14925, fifty 978, threefold 829 |
+| Puffin 5.0 | 2978 | threefold 11262 | threefold 15653 |
+| Leorik 2.1 | 2567 | threefold 10436, fifty 406 | threefold 17772, fifty 1721 |
+| Blunder 8.5.5 | 2662 | threefold 1 | fifty 44, threefold 1 |
+| Counter 3.7 | 3003 | threefold 13407, fifty 1613 | threefold 13551, fifty 1832 |
+| Inanis 1.5.0 | 2994 | threefold 13173, fifty 458 | threefold 14821, fifty 546 |
+| Topple 0.7.5 | 3004 | fifty 1470, threefold 34 | fifty 4078, threefold 17 |
+| Blunder 7.1.0, Weiss 1.1, FabChess 1.16, Stash 30.0, Drofa 3.1.0, Marvin 3.5.0, Altair 3.0.0, Bread 1.6.0 | | none | none |
+
+chesso itself: threefold 4 (claim), 4 (second control), none (S375 at 10+0.2) and 5 (S375 at 30+0.6).
+
+### Options
+
+**How the hours are computed:** `668 x pairings / rate`, from measured gauntlet rates.
+- At 10+0.2: 1470 games an hour (S267's second gauntlet), 1393.7 (S152's claim), 1231 (S375's extension) and 1212.8
+  (S380's E2 on 2026-12-05, chesso's claim binary against six arms, 4020 games in 3 h 18 m 54 s, the lowest
+  measured).
+- At 30+0.6: 461.7 (S152's second control) and 406.4 (S375's extension).
+- **Low** pairs 1470 with 461.7, **middle** pairs 1393.7 with 461.7, **high** pairs 1212.8 with 406.4. S389's file
+  gives 30.4 / 30.8 / 35.0 for sixteen anchors. Its high figure pairs 1231 with 406.4, measured before E2; the slower
+  E2 rate adds 0.1 hour, so the high figure here is 35.1.
+
+None of the three options needs a probe stage: every anchor in them is already admitted, with its binary in
+`references.tsv`. Preflight and pins take minutes. Each control runs over four hours, so it goes to the night
+(DEC-155), and 30+0.6 takes more than one night.
+
+| option | pairings | games a control | 10+0.2 hours at 1470 / 1393.7 / 1231 / 1212.8 | 30+0.6 hours at 461.7 / 406.4 | both, low / middle / high |
+|---|---|---|---|---|---|
+| A, the sixteen | 16 | 10688 | 7.27 / 7.67 / 8.68 / 8.81 | 23.15 / 26.30 | 30.4 / 30.8 / 35.1 |
+| B, the nine | 9 | 6012 | 4.09 / 4.31 / 4.88 / 4.96 | 13.02 / 14.79 | 17.1 / 17.3 / 19.8 |
+| C, the sixteen without Leorik 2.1 | 15 | 10020 | 6.82 / 7.19 / 8.14 / 8.26 | 21.70 / 24.66 | 28.5 / 28.9 / 32.9 |
+
+**DEC-382 (7), read for this choice.** It fixes before a reading's number is seen what could be chosen after it.
+It names:
+- the load census;
+- that a reading stands for its engine;
+- that a re-measurement is played only on an engine changed by an H1, pre-registered afresh, read alone, never
+  pooled and never the better of two;
+- that an anchor failing in the run or missing from the day's list is dropped or the run restarted by rules
+  written beforehand.
+
+It does not forbid choosing a later reading's anchors before that reading's first game, on earlier data. Any of A, B
+or C ruled before S389's first game meets its letter. S389's own `excludes:` forbids an anchor added after the first
+game, and DEC-385 (3) forbids adding an anchor at all; neither is touched by A, B or C.
+
+**A. The sixteen as S375 leaves them** (the procedure as it stands).
+- *Changes:* nothing. S389 runs as written: the sixteen at their list ratings on the claim's page, 668 games a
+  pairing, 10+0.2 first.
+- *Costs:* 10688 games a control; 30.4 / 30.8 / 35.1 hours.
+- *Risks:* the disagreement line 1 reads as beyond sampling enters h through the solves' spread, as in DEC-389's
+  reading, and the coverage sentence binds (DEC-390 (5)). No S380 line shows an effect of the conditions tried, the
+  adjudication or the book (lines 3 and 5). A figure under 3000 is recorded as read, with no anchor, control or game
+  added after it (S389 accept (6), DEC-385 (3)).
+- *Leaves unmeasured:* why the list ratings do not hold here; the 30+0.6 side of line 2; any effect of the warnings.
+- *The warnings:* every anchor keeps its warnings, which stay beside the reading per DEC-386 (2). S389 prints each
+  anchor's counts from its own report beside its solve, as the table above does for the recorded runs.
+
+**B. The nine of the claim only.**
+- *Changes:* the seven of S375's extension are not played, so the reading has the nine anchors of S152's claim.
+- *Costs:* 6012 games a control; 17.1 / 17.3 / 19.8 hours, 13 to 15 hours fewer than A.
+- *Risks:* it undoes DEC-385's extension, which was taken to narrow the interval. S380's step file, following
+  `adocs/methods_study.md` section 7, states that more anchors narrow h and more games do not. With n = 9 in place of
+  16, h's `t / sqrt(n)` factor grows; what the spread s would be on the release is not measured.
+  For context only: the C3a lines print tau^2 1539.5 for the nine and 1101.3 for the sixteen at 10+0.2 (784.1 and
+  386.3 at 30+0.6). Those are figures from different game sets, S152's runs against S152's and S375's pooled, and no
+  line compares them.
+- *Gives up:* the seven anchors near 3000 that the extension added; the release is not measured against them.
+- *Leaves unmeasured:* as A, and the release against the seven.
+- *The warnings:* keeps those of Leorik 2.4, Nawito, Puffin, Leorik 2.1 and Blunder 8.5.5. It drops those of Counter,
+  Inanis and Topple along with their anchors, not because of them.
+
+**C. The sixteen without Leorik 2.1.**
+- *Changes:* the anchor whose list rating and rating measured here differ most in both sets (described: -93.8 in the
+  nine, -108.8 in the sixteen) is not played.
+- *What is measured about it:* its offset in the claim's games is -82.8 at 10+0.2 and -62.7 at 30+0.6, negative at
+  both controls, and it "persists" (line 6). In the claim's games, dropping an anchor with a negative offset raises
+  the mean of the remaining solves. Whether that offset carries over to the release engine is not measured: the
+  offsets were taken on the claim binary, and S267 against S152 reads "not shown" (line 6).
+- *Costs:* 10020 games a control; 28.5 / 28.9 / 32.9 hours.
+- *Risks:* the anchor is chosen by numbers already seen on an earlier engine, its delta and its offset. Ruled before
+  S389's first game, that meets DEC-382 (7)'s letter; whether it moves the release's R, and in which direction, is not
+  measured. The set also loses one of its two anchors below 2600.
+- *Gives up:* one anchor, n = 15.
+- *Leaves unmeasured:* whether Leorik 2.1's delta comes from its list rating or from a condition here (not
+  separated); the other fifteen as in A.
+- *The warnings:* drops Leorik 2.1's threefold and fifty-move blocks with it; the others as in A.
+
+**Not offered, named so that the lever is visible:**
+- *R re-anchored on ratings measured here* (line 2's adjustment applied to the release). This would be a new rating
+  rule. S380's method labels every re-anchored figure "never R", and nothing in the project defines or validates it as
+  a rating. It would also need the anchors' ratings here at 30+0.6, which no run measured, and no
+  anchor-against-anchor rate at 30+0.6 has been measured to price that. If you want it, it is a design step of its
+  own, pre-registered, before any release run.
+- *Dropping an anchor for its warnings* (for example, Nawito's `Illegal PV move`). S380 read nothing about the
+  warnings, and DEC-386 rejected dropping Nawito's games for them ("no rule written before the run reads a PV warning
+  as a fault of the game"). Nawito's described delta is +5.4 in the nine and -8.4 in the sixteen.
+- *More games a pairing:* 668 is DEC-067's and DEC-072's figure, and S380's step file states that more games do not
+  narrow h.
+
+### Recommendation
+
+**A**, for three reasons:
+1. No S380 line shows an effect S389 could remove by its own settings: the conditions tried (line 3), the
+   adjudication and the book (line 5) and the scale (line 4) read "not shown".
+2. The one adjustment a line shows, re-anchoring (line 2), is a rating rule that does not exist. Adopting it inside
+   S389 would invent one.
+3. B and C each give something up. B gives up seven anchors and the extension DEC-385 took to narrow the interval.
+   C drops an anchor on numbers seen on another engine, and whether they carry over is not measured.
+
+A costs 30.4 / 30.8 / 35.1 hours. S389's file prices it at 30.4 / 30.8 / 35.0, the high figure measured before E2's
+slower rate. Every anchor's warnings stay beside the reading, counted, as DEC-386 (2) rules.

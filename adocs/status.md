@@ -7,6 +7,37 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 13:02: S126's SPRT read H1; S380 closed (DEC-396), S397 filed; S379's machine work done
+
+- **S126's one SPRT read H1 in 22 minutes** (11:22 to 11:44): `cand-162777c+7e7549ac4688` against `ref-162777c`,
+  8+0.08, Hash 16, `noob_3moves.epd`, `{0, 5}`: Elo 81.53 +/- 19.41, nElo 109.03 +/- 25.00, LLR 2.96; 742 games,
+  W 309 L 138 D 295, no forfeit. **Not landed yet:** the landing waits on the owner's answer to the 1e-6
+  recurrence of `test_tuner_gradient` (DEC-371 (9); the question is in S126's step file and was put on 2026-12-05
+  11:50); its implementer prepares the rebased tree, the verdict's record and what S126 owes meanwhile.
+- **S380 is closed** (this commit, DEC-396). O valued 18553 positions; E1 played 6400 games for the nine and the
+  seven; E2 played 4020. Each census STANDS and E3 was not triggered: 10420 new games, 9.82 hours of stages
+  against 9.04 / 10.22 / 11.47 priced. The count: 48 verdict lines, at most 2.35 expected "shown" by chance, no
+  correction for multiplicity. The six readings and the ledger's copy are under `adocs/data/`; the record, every
+  verdict line quoted, is in the step file; the archive `chesso_S380_runs_2026-12-05.tar.xz` is in the owner's
+  folder, checked there.
+- **What S380 reads**, line by line and no more: the disagreement is beyond sampling at both controls on both
+  sets (C6); re-anchoring on the anchors' ratings measured here removes it at 10+0.2 (C1c, "shown to remove",
+  nine and sixteen); E2's three conditions, the adjudication, the book and the scale read "not shown"; the seven
+  disagree among themselves (C3a, "shown"); Leorik 2.1's and 2.4's offsets persist on the second control.
+- **Disclosed in S380's record:** the driver's `read` verb ended at status 127 at every game stage and the
+  readers were run by hand with the same arguments; and at `e1-nine` the coordinator's launch line made the first
+  census watcher log against the wrong process, corrected 84 s after the first game (24.25 s covered by neither
+  census file; the set-aside file is in the archive).
+- **For the owner:** which anchors S389 plays, in the step file's section "The question put to the owner,
+  2026-12-05: which anchors S389 plays"; the recommendation is A, the sixteen as S375 leaves them, 30.4 to 35.1
+  hours. S389 waits on the answer.
+- **S397 is filed** (filler, part II, after S396): `S380_causes.py`'s `count` and `counts` check HEAD's blobs and
+  write their ledger rows.
+- **S379's machine work is done:** frame C read under rule (f) (210 loss events: S 38, L 63, O 86, U 14, V 9) with
+  its re-ask, and the side-by-side of the three frames written; its record is with its implementer.
+- **Next:** S126's landing on the owner's answer, then DEC-258 (3)'s and S374's drift points at its close; S379's
+  record; then part II's fillers and the release's steps.
+
 ## 2026-12-05 02:14: S384 closed, S396 filed; S380's timed stages start when S379's frame C losses end
 
 - **S384 is closed:** `adocs/data/S368_bounds.py --self-test` plants its eight headers and draws its 300 random

@@ -3,9 +3,10 @@
 
     python3 -I tests/test_s380_stage.py [checks | run | paths] [BOOK]
 
-`run` and `paths` also need the claim's preserved binary at CLAIM_BIN (E2 and E3 check its sha256 and its `id name`)
-and skip (77) without it; `paths` is the part of `run` that holds S380's two defects of 2026-12-04, the paths read
-after `run`'s change of directory (paths_path).
+`run` and `paths` launch E2 and E3, which need the claim's preserved binary at CLAIM_BIN (they check its sha256 and
+ask its `id name`): without it those two launches are skipped, every other check still runs, and the test exits 77
+unless one failed (a partial run is never a pass); `paths` is the part of `run` that holds S380's two defects of
+2026-12-04, the paths read after `run`'s change of directory (paths_path).
 
 Needs this machine's kind: Linux with /proc, md5sum, nproc answering 12 and uname -r the pinned kernel (the stage
 checks both), git, ordo on PATH, and the opening book at /home/max/ws/chesso/books/8moves_v3.pgn (or the path given);
@@ -25,6 +26,7 @@ stash-30.0.bin, fabchess-1.16.bin and weiss-1.1.bin, each answering its referenc
 import itertools
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -228,9 +230,10 @@ def run_path(book, fails):
             t1 = max(os.path.getmtime(os.path.join(dp, f)) for dp, _, fs in os.walk(out) for f in fs if f == 'games.pgn')
             census(con[:-len('.console')] + '.census', pid, t0, t1, foreign, mode)
 
-        def read(stage_name, out, con, where=None):
+        def read(stage_name, out, con, where=None, reader=()):
+            """The stage's read; `reader` is what the sheet passes on to S380_causes.py after the method sha."""
             rt, st, en = (where or (root, stage, env))[:3]
-            return subprocess.run([st, 'read', stage_name, out, con, sha if where is None else where[3]],
+            return subprocess.run([st, 'read', stage_name, out, con, sha if where is None else where[3]] + list(reader),
                                   capture_output=True, text=True, env=en, cwd=rt)
 
         def unit_cli(args, rt=None, sh=None, en=None):
@@ -265,9 +268,20 @@ def run_path(book, fails):
         check('a census the reader gives no verdict on (a traceback) ends the read with an error and no event (F1)',
               r_.returncode != 0 and ledger('e1-nine:Puffin 5.0')[-1] == 'played', r_.stdout + r_.stderr)
         plant(out, con)
-        r_ = read('e1-nine', out, con)
+        planted_claim = os.path.join(t, 'planted_claim')
+        r_ = read('e1-nine', out, con, reader=['--set', 'nine', '--run', 'claim=' + planted_claim,
+                                               '--out', os.path.join(t, 'e1_nine.txt')])
         check('a standing census records every played hub valid, and the read goes on to the reader',
               ledger('e1-nine:Puffin 5.0')[-1] == 'valid' and 'S380-READ-PARTIAL' not in r_.stdout, r_.stdout + r_.stderr)
+        # The read's last line hands S380_causes.py the sheet's arguments. On 2026-12-05 it was `exec causes ...`, and
+        # `causes` is a shell function, so the verb died there with status 127 at e1-nine, e1-seven and e2. The planted
+        # tree holds none of the ten probes, so the reader, reached, writes its intent and refuses on the fixed list.
+        rows = [l.split('\t') for l in open(os.path.join(root, '.tuning', 's380', 'ledger.tsv')).read().splitlines()]
+        mine = [r for r in rows if r[1] == 'e1 nine']
+        check('the read runs the reader with the arguments it was given, and ends on the reader\'s status',
+              r_.returncode == 1 and 'S380-E1-FAILED: the probes given are not the fixed list' in r_.stdout and
+              'not found' not in r_.stderr and [r[2] for r in mine] == ['opened'] and mine[0][6] == 'planted_claim',
+              '%s | ledger %s | status %d' % ((r_.stdout + r_.stderr)[-200:], [r[2:3] + r[6:7] for r in mine], r_.returncode))
         # A census void: one more launch allowed; a second void drops the unit; the last launch says so.
         p, con = launch(['run', 'e1-seven', sha])
         out = out_of(con)
@@ -380,7 +394,7 @@ print('S380-O-DONE (stub)')
 """
 
 
-def paths_path(book, fails):
+def paths_path(book, fails, skipped):
     """S380's two defects of 2026-12-04, one class: `run` changes directory to its OUT (`cd "$out"`) before it plays
     or values, and a path read after that relative to the tree names another file; `check` reads from the tree's root
     and passed both. (1) `run o` with the sheet's relative price file: the oracle could not open it. (2) `run e1-nine`
@@ -389,7 +403,7 @@ def paths_path(book, fails):
     path, the arguments relative as the sheet gives them -- against a stub fastchess that refuses an empty or
     non-executable cmd= as fastchess does, and a stub oracle that refuses a path that does not resolve from where it
     starts. Nothing is played and no Stockfish is started; E2 and E3 ask the claim's binary its `id name`, as their
-    check does."""
+    check does, and are skipped, named in `skipped`, when it is not on this machine."""
     def check(name, ok, detail=''):
         print('%s  %s%s' % ('ok  ' if ok else 'FAIL', name, '' if ok else ': ' + detail[-400:]))
         if not ok:
@@ -423,7 +437,7 @@ def paths_path(book, fails):
         with open(conv, 'w') as fh:
             fh.write('#!/bin/sh\nexit 1\n')
         os.chmod(conv, 0o755)
-        with open(os.path.join(root, 'adocs', 'data', 'S380_zero.txt'), 'w') as fh:   # untracked, as in the main tree
+        with open(os.path.join(root, 'adocs', 'data', 'S380_zero.txt'), 'w') as fh:   # untracked in the planted tree
             fh.write('# method %s\nS380-E3-TRIGGER: yes\n' % sha)
         argv_log, oracle_log = os.path.join(t, 'fastchess.jsonl'), os.path.join(t, 'oracle.jsonl')
         en = dict(env, HOME=home, S380_STUB_ARGV=argv_log, S380_STUB_ORACLE_LOG=oracle_log)
@@ -457,6 +471,11 @@ def paths_path(book, fails):
         # (2): every stage that plays games, each engine's cmd= an executable in every fastchess run it starts.
         for st, extra, sizes in (('e1-nine', [], [4, 4, 3, 3, 2]), ('e1-seven', [], [8, 8, 8]), ('e2', [], [7]),
                                  ('e3', ['adocs/data/S380_zero.txt'], [3])):
+            if st in ('e2', 'e3') and not os.access(CLAIM_BIN, os.X_OK):
+                print('skip  run %s from the root: no claim binary at %s (its check asks its sha256 and id name)'
+                      % (st, CLAIM_BIN))
+                skipped.append('run %s' % st)
+                continue
             before = len(calls(argv_log))
             got = launch(['run', st, sha] + extra)
             mine = calls(argv_log)[before:]
@@ -532,9 +551,6 @@ def main(argv):
     if not os.path.exists(book):
         print('skip: no book at %s' % book)
         return SKIP
-    if part in ('run', 'paths') and not os.access(CLAIM_BIN, os.X_OK):
-        print('skip: no claim binary at %s: E2 and E3 check it by its sha256 and ask its id name' % CLAIM_BIN)
-        return SKIP
     kernel = '7.2.15-76070215-generic'
     if (not os.path.isdir('/proc/self') or shutil.which('md5sum') is None or os.cpu_count() != 12 or
             os.uname().release != kernel):
@@ -550,11 +566,12 @@ def main(argv):
         return SKIP
     fails = []
     if part in ('run', 'paths'):
-        paths_path(book, fails)
+        skipped = []   # only the checks that need the claim's binary; every other check runs without it
+        paths_path(book, fails, skipped)
         if part == 'run':
             run_path(book, fails)
-        print('%d failure(s)' % len(fails))
-        return 1 if fails else 0
+        print('%d failure(s)%s' % (len(fails), '; skipped: %s' % ', '.join(skipped) if skipped else ''))
+        return 1 if fails else SKIP if skipped else 0
     with tempfile.TemporaryDirectory() as t:
         root = os.path.join(t, 'root')
         for rel in COPY:
@@ -599,6 +616,19 @@ def main(argv):
                 fails.append(name)
 
         check_stage('E4 is refused', ['check', 'e4', sha], 'E4 is not admitted')
+        # The header's usage line for `read` names the arguments the verb takes and no other: it kept a `<census>`
+        # argument after the census path became the launch's own (review 4, R4), and the sheet is written from it.
+        next_second()
+        p = subprocess.run([stage, 'read', 'e1-nine'], capture_output=True, text=True, env=env, cwd=root)
+        said = [l for l in (p.stdout + p.stderr).splitlines() if 'usage:' in l and ' read ' in l]
+        takes = re.findall(r'<[^>]+>', said[0].split(' read ', 1)[1].split(' [')[0]) if said else None
+        doc = [l for l in open(stage).read().splitlines() if l.startswith('#   adocs/data/S380_stage.sh read ')]
+        names = re.findall(r'<[^>]+>', doc[0].split(' read ', 1)[1].split(' [')[0]) if doc else None
+        hit = takes is not None and names == takes
+        print('%s  %s%s' % ('ok  ' if hit else 'FAIL', 'the header\'s usage of read names the arguments the verb takes',
+                            '' if hit else ': header %s, verb %s' % (names, takes)))
+        if not hit:
+            fails.append('read usage')
         check_stage('E2 passes the three option lines and stops at the claim\'s binary (absent here)',
                     ['check', 'e2', sha], "is not the claim's binary")
         check_stage('E2 refuses a binary whose default is not the audit\'s', ['check', 'e2', sha],

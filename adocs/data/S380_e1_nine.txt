@@ -1,0 +1,83 @@
+# S380: DIAGNOSTIC, NOT R. No figure in this file is chesso's rating; every re-solve, re-anchored mean and share is a diagnostic (S380 (a)).
+# Never a training, tuning or fitting input, now or later (DEC-016).
+# S380 e1 nine
+# method f243861c8d485482b16aa3f3a00f092721c2a841
+# script S152_gauntlet_reading.py 59ad89475299339c1a99798e705ba072a4d2af24f95e21e8802d2ab5c83b1409
+# script S152_load_census.py 0e0145fd1c7a5ffbcb173ab807654c426c6f5b36715ff2dfbe56a1d969e23f93
+# script S152_select.py 6bc94bcf9611fb9cdbfe8154409ff57137df6acad0604338f9b6bbdb9b82723d
+# script S267_gauntlet_reading.py 4e231c0a933ac9015c553e1de26f5f8992708193485f9cbf972623233a499bc5
+# script S379_census.py 7cb5461e1d6a03c13ad2eee0094446f45dc8004a3f1b29b675c07617e2bccb21
+# script S379_oracle.py 7727a907593ac8b5c4a0851604678ede0074ae141b854bcd45e4a96a311217b0
+# script S380_causes.py 8314bc2ec77b90ff8f8a3c8f7800f03bc48d1f46d7b8279c634045781c5ea9dc
+# script S380_probes.tsv 6e4f2dda1c370d9723fcf196c6cd7e33015cfe0a78da1cabe7e90ca9614f5364
+# script S380_stage.sh dfa1ab650036a32381dff8dccc6558d8cada469ff90ed7c8c04eaed370d03a0f
+# script ccrl_rating.py 489884cc3329da3aef8ebd14d237aa69897f37f6bc9b88db38346474f95948df
+# script error_profile.py 71a590bb83a7e7c9ba923746677bdbc154b7486ccb2ae2249181909e191abac7
+# script forfeit_report.py c381288bbe9ba72b6d54022349a2844307553c23461e710cbeb4cdf6c263aaa0
+# input /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616/games.pgn b3dbdfcc60cb72d89e0b465d3a90dc8a57425edab3579189b700646160899e60
+# input /home/max/ws/chesso/.tuning/s380/e1-nine_20261205_022718/unit_Leorik_2.1/games.pgn dfca5b6bd7341bafc30b9a3a0e37de76ed1ce6de642943a25bafa37dd5ce06a8
+# input /home/max/ws/chesso/.tuning/s380/e1-nine_20261205_022718/unit_Puffin_5.0/games.pgn 502dc289f1cbaea8d6182447f3a31bdc06c142ef47e56cc74252c002a393ef10
+# input /home/max/ws/chesso/.tuning/s380/e1-nine_20261205_022718/unit_Blunder_8.5.5/games.pgn f78a49219948af55e73d4506586365bb62d3c6f64b5394e78019b788e4ce6bec
+# input /home/max/ws/chesso/.tuning/s380/e1-nine_20261205_022718/unit_Weiss_1.1/games.pgn 76e8f97cdbd21f4b8ebd735828fdd931636eef19ca2af57af882a74ab3a8ae7a
+# input /home/max/ws/chesso/.tuning/s380/e1-nine_20261205_022718/unit_FabChess_v1.16_BMI2/games.pgn e227c9005b6b7cfec1e7c2197e1a30497a71091a757220de267daed8c85cdb76
+# input /home/max/ws/chesso/.tuning/s152_probe_Altair_20261203_090857/games.pgn 56a0840bcb0ac9843e974f0c1a744512c3ab8b2e17afa6f07bb93f075ac5d6c7
+# input /home/max/ws/chesso/.tuning/s152_probe_Bread_Engine_1.6.0_20261203_120028/games.pgn 19f867a67c854f70fcfe40e0916b563c366a7498a14c2472a4fe55b1f9e68268
+# input /home/max/ws/chesso/.tuning/s152_probe_Counter_3.7_20261203_092903/games.pgn 4c070b86a1cec6351682a9f0dccf364072431809bab2b35dde3e1177f72a9849
+# input /home/max/ws/chesso/.tuning/s152_probe_Drofa_3.1.0_20261203_103321/games.pgn 650deb8988184313c6c88eb832db472b7a2e4ea93f65472410087cdbdcc13626
+# input /home/max/ws/chesso/.tuning/s152_probe_FabChess_v1.16_BMI2_20261202_115334/games.pgn 0aa3cb19d2a41812db43f98a68538050df31fff8bc793b64c4817539bc1f6a26
+# input /home/max/ws/chesso/.tuning/s152_probe_Inanis_1.5.0_20261203_111658/games.pgn 4e0bb6f56afec847e6fb1730c753bab17a9a2b31d30508b0cd45e66c243562be
+# input /home/max/ws/chesso/.tuning/s152_probe_Marvin_3.5.0_20261203_095009/games.pgn dc707d319a9651dc5bcf4ec5ca314d93e9d99526c725658c90918fbfa2026005
+# input /home/max/ws/chesso/.tuning/s152_probe_Nawito_22.07_20261202_121912/games.pgn 179d22275c1b6c39755315c7af2ad901c5b4a8db987c87678b19e7598d8441f2
+# input /home/max/ws/chesso/.tuning/s152_probe_Puffin_5.0_20261202_124146/games.pgn fc6796d63fa29bad4209f8e8a0ab09bbdf6e91b1cb69d45e74843a231b79061a
+# input /home/max/ws/chesso/.tuning/s152_probe_Topple_0.7.5_20261203_101115/games.pgn 3242caaec6c4e9f26c829d255ef704530f6bf8e52356976b06fd2c89a1c2f2d6
+# input /home/max/ws/chesso/references.tsv f9fd38994f4db9d8b62cc012b80937f59a62aeecbdfdb883152dfe10d1fd445b
+# input /home/max/ws/chesso/adocs/data/S152_anchor_ratings_2026-11-28.tsv d17d732623917eab7a2f7b860fe06aa5268e8443528a153669ed076840b413b6
+# input /home/max/ws/chesso/adocs/data/S375_ccrl_window_2026-11-28.tsv a8185b52ee0b35dcd264f0f0d824d2c56f823504f4fe480b612827fe24e16f27
+=== E1, nine: 3400 pool games over 17 pairs ===
+line structure, pool e1-nine:Blunder 8.5.5: 400 game(s), 2 group(s)
+  50 line(s) shared by 1 pairing(s): Blunder 8.5.5 vs Leorik 2.4
+  50 line(s) shared by 1 pairing(s): Blunder 8.5.5 vs Nawito-22.07
+  games a line within a group: 4
+line structure, pool e1-nine:FabChess v1.16 BMI2: 200 game(s), 1 group(s)
+  100 line(s) shared by 1 pairing(s): FabChess v1.16 BMI2 vs Stash v30.0
+  games a line within a group: 2
+line structure, pool e1-nine:Leorik 2.1: 600 game(s), 1 group(s)
+  100 line(s) shared by 3 pairing(s): Blunder 7.1.0 vs Leorik 2.1, Blunder 8.5.5 vs Leorik 2.1, Leorik 2.1 vs Nawito-22.07
+  games a line within a group: 6
+line structure, pool e1-nine:Puffin 5.0: 600 game(s), 1 group(s)
+  100 line(s) shared by 3 pairing(s): FabChess v1.16 BMI2 vs Puffin 5.0, Nawito-22.07 vs Puffin 5.0, Puffin 5.0 vs Stash v30.0
+  games a line within a group: 6
+line structure, pool e1-nine:Weiss 1.1: 400 game(s), 2 group(s)
+  50 line(s) shared by 1 pairing(s): Leorik 2.4 vs Weiss 1.1
+  50 line(s) shared by 1 pairing(s): Stash v30.0 vs Weiss 1.1
+  games a line within a group: 4
+line structure, pool s152_probe_FabChess_v1.16_BMI2_20261202_115334: 400 game(s), 2 group(s)
+  50 line(s) shared by 1 pairing(s): FabChess v1.16 BMI2 vs Leorik 2.4
+  50 line(s) shared by 1 pairing(s): FabChess v1.16 BMI2 vs Weiss 1.1
+  games a line within a group: 4
+line structure, pool s152_probe_Nawito_22.07_20261202_121912: 400 game(s), 2 group(s)
+  50 line(s) shared by 1 pairing(s): Leorik 2.4 vs Nawito-22.07
+  50 line(s) shared by 1 pairing(s): Nawito-22.07 vs Weiss 1.1
+  games a line within a group: 4
+line structure, pool s152_probe_Puffin_5.0_20261202_124146: 400 game(s), 2 group(s)
+  50 line(s) shared by 1 pairing(s): Leorik 2.4 vs Puffin 5.0
+  50 line(s) shared by 1 pairing(s): Puffin 5.0 vs Weiss 1.1
+  games a line within a group: 4
+the pool fit against ordo -a 2817.78: worst 0.046; chesso's fit against ordo: within
+C1c (described, no verdict): list less here, per anchor, with its bootstrap sd:
+  Blunder 7.1.0        list   2388  here  2353.1  delta  +34.9  sd  30.0
+  Leorik 2.1           list   2567  here  2660.8  delta  -93.8  sd  14.2
+  Blunder 8.5.5        list   2662  here  2646.6  delta  +15.4  sd  12.6
+  Nawito-22.07         list   2743  here  2737.6  delta   +5.4  sd  10.5
+  Leorik 2.4           list   2829  here  2799.6  delta  +29.4  sd  11.3
+  Puffin 5.0           list   2978  here  2987.3  delta   -9.3  sd  11.4
+  Weiss 1.1            list   2987  here  2979.4  delta   +7.6  sd  12.2
+  FabChess v1.16 BMI2  list   3053  here  3006.2  delta  +46.8  sd  12.4
+  Stash v30.0          list   3153  here  3189.3  delta  -36.3  sd  14.8
+  Q of the deltas 74.84 on 8 df (described)
+VERDICT | C1c | nine | 10+0.2 | adjustment | shown to remove | errors from the line bootstrap: Q 68.70 -> 7.90 on 8 df, tau^2 1504.6 -> -4.9 untruncated (1504.6 -> 0.0 truncated), Delta 1509.5, share 1.00, 95 % [619.3, 2333.0] re-centred, over 2000 replicates (re-anchored on the ratings here; the mean is unchanged, never R)
+C1c (described, no verdict): slope of offsets on deltas 0.797, share of fit 0.50, permutation p 0.0280 over 362880; reliability of the deltas 0.871; corrected 0.916
+VERDICT | C2 | nine | 10+0.2 | test | not shown | non-transitivity after re-anchoring: generalised Q 8.47 on 8 df against 15.51 (B = 2000); diagonal Q 7.90 with the combined errors beside, described
+VERDICT | C2 (E1's fit) | nine | 10+0.2 | test | not shown | the anchors among themselves: residual chi-squared 3.57 over 17 pairs on 9 df against 16.92
+VERDICT | C3b | nine | 10+0.2 | test | not shown | slope of the ratings here on the list 0.991, 95 % [0.837, 1.144] (t at 7, from the residuals), against 1; the pool bootstrap's [0.906, 1.080] beside, game noise alone
+C1c and C2 at 30+0.6 (described, no verdict; 10+0.2 measurements applied across controls): re-anchored Q 10.70, tau^2 130.4, against list-anchored tau^2 720.9

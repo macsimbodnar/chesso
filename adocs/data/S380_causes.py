@@ -1679,6 +1679,7 @@ def cmd_o_read(args):
                         'line by anchor: Q over the anchors\' balanced-less-unbalanced differences %.2f on %d df '
                         'against %.2f' % (q, len(names) - 1, crit))
     out.write()
+    ledger_close(args, method, 'o-read', 'written %s' % args.out, inputs)
     return 0
 
 
@@ -2722,6 +2723,14 @@ def oracle_self_test(check):
                     got = open(nso.out).read()
                     check('o-read reads what O wrote, the refusal counted', '1 refused by the two replays' in got and
                           'VERDICT | C4c | nine | 10+0.2 |' in got, got[-300:])
+                    # Method (a): intent before the data, outcome after. o-read wrote no outcome until 2026-12-05
+                    # (DEC-395 (3)): S380's ledger holds `o-read opened` of 2026-12-04 17:58:27 and nothing after.
+                    rows = [r_ for r_ in ledger_rows(root) if r_['unit'] == 'o-read']
+                    want = 'games.pgn=%s,raw_o.tsv=%s' % (file_sha256(os.path.join(tmp, 'claim', 'games.pgn'))[:16],
+                                                          file_sha256(nso.raw[0])[:16])
+                    check('o-read records its outcome in the ledger: the reading it wrote, each input\'s sha256',
+                          [r_['event'] for r_ in rows] == ['opened', 'done'] and rows[-1]['note'] == 'written %s' % nso.out
+                          and rows[-1]['inputs'] == want, str([(r_['event'], r_['note'], r_['inputs']) for r_ in rows]))
                 except Exception as exc:
                     check('o-read reads what O wrote (%s: %s)' % (type(exc).__name__, exc), False)
         finally:

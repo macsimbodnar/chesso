@@ -19385,3 +19385,47 @@ Consequences: Blocks 3 to 7 run from `.tuning/coord/S380/stage_commands_v2.sh`; 
               for the nine is recorded as not separated and nothing is replayed. Two smaller things ride to
               S380's record: the new test's claim-binary skip also gates older assertions that never needed
               that binary, and the driver's usage text for `read` names an argument the code no longer takes.
+
+## DEC-396  2026-12-05  S380's accept (4): the reading is six files, and the shares' non-additivity is stated by the record
+Tags:         s380, reading, accepts, method, ledger, provenance, dec-395, dec-171
+Context:      S380's accept (4) names one reading, `adocs/data/S380_reading.txt`, and asks every adjustment's
+              share "stated as not additive across causes"; the method's (c) says "the reading says so beside
+              them". The readers, committed at `169fdec` before any game file was opened, wrote six files
+              (`S380_zero.txt`, `S380_o.txt`, `S380_e1_nine.txt`, `S380_e1_sixteen.txt`, `S380_e2.txt` and the
+              count, `S380_count.txt`, whose header binds the other five by sha256). No file is named
+              `S380_reading.txt`, and none prints the sentence: each prints every share beside its adjustment,
+              and the count prints the chance figure and "no correction for multiplicity is applied". A reading
+              is not edited (method (a)). Running a reader again needs `--supersede`; it needs code that prints
+              the sentence, written after the data were seen; and for O's reading it needs O valued again
+              (about one hour), because `_read_raw_one` refuses O's raw file under any other `S380_causes.py`.
+              The gate binds accept (4)'s text to `f243861`, so the text cannot change either.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **Accept (4)'s "the reading" is the six files** named above, bound together by the count's
+              header, with the ledger's copy `S380_ledger.tsv`. Each gives its parts one verdict line per set
+              and control in (c)'s words. The count gives the number of lines, the chance figure with its
+              formula, and the absence of a multiplicity correction.
+              (2) **The shares' non-additivity is stated in S380's record**, under "The shares printed beside
+              every adjustment are not additive across causes", beside the verdict lines it quotes. That
+              stands for (c)'s "the reading says so beside them". No reading is run again for it.
+              (3) **S380's readings are verified against `d706b9d`'s blobs, not HEAD's.** The fixes of
+              2026-12-05 to `S380_causes.py` (`cmd_o_read`'s outcome row, DEC-395 (3)) and `S380_stage.sh`
+              (the `read` verb and its usage text) change both sha256s. From that commit on, `check_header`
+              refuses every committed reading, and `_read_raw_one` refuses O's raw file. The record says how
+              to check a reading against its producing scripts.
+              (4) **DEC-392 (1)'s "about 29 hours" was the triage's middle figure for fifteen anchors**
+              (`.tuning/coord/closeout/triage.md`: 23.0 / 28.8 / 42.5 hours for 12 / 15 / 21 anchors), not a
+              figure for nine: at the measured rates nine anchors take 17.1 to 19.8 hours and the sixteen 30.4
+              to 35.1, the high end now from E2's 1212.8 games an hour. DEC-392 (1) stands as ruled; its figure
+              is read with this clause and with DEC-394's 30.4 / 30.8 / 35.0.
+Why:          The six files hold every line accept (4) asks for. The one sentence missing from them is
+              not worth an hour of O and a reading run again under code written after the data.
+Rejected:     Running the readers again under a script that prints the sentence (`--supersede` for all
+              five, O valued again, code added after the data were seen, all for one sentence). Leaving
+              accept (4) unmet and S380 open (the record holds every figure, and nothing is left to measure).
+              Renaming a reading to `S380_reading.txt` (its bytes are bound by name and sha256 in the count's
+              header, so a rename breaks that binding).
+Consequences: S380 closes once accept (7) holds: the archive moved into the owner's folder and verified
+              there, and the fast suite green in both builds. `cmd_count` and `cmd_counts` neither check the
+              scripts against HEAD's blobs nor write a ledger row of their own (found by the record); this is a
+              filler under DEC-171, proposed as S397. S389's anchor question goes to the owner as S380's step
+              file's section "The question put to the owner, 2026-12-05: which anchors S389 plays".

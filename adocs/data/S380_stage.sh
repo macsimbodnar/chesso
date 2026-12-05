@@ -7,7 +7,7 @@
 #   adocs/data/S380_stage.sh check <stage> <method sha> [<zero reading>]
 #   adocs/data/S380_stage.sh run   <stage> <method sha> [<zero reading>]
 #   adocs/data/S380_stage.sh banner <stage> <out> <console>
-#   adocs/data/S380_stage.sh read  <stage> <out> <console> <census> <method sha> [args for S380_causes.py]
+#   adocs/data/S380_stage.sh read  <stage> <out> <console> <method sha> [args for S380_causes.py]
 #
 #   <stage>: o-calibrate, o, e1-nine, e1-seven, e2, e3. E4 is refused (not admitted).
 #
@@ -228,8 +228,10 @@ if [[ "$mode" == "read" ]]; then
     echo "S380-READ-PARTIAL $stage $out: launch the stage again; it plays the units left"
     exit 1
   fi
-  # The readers take every unit's first valid run from the ledger, not from this directory (F2 (iii)).
-  exec causes "$mode_py" --method "$method" "$@"
+  # The readers take every unit's first valid run from the ledger, not from this directory (F2 (iii)). Called, not
+  # exec'd: `causes` is a function, which exec cannot run (status 127 at e1-nine, e1-seven and e2, 2026-12-05).
+  causes "$mode_py" --method "$method" "$@"
+  exit $?
 fi
 
 # ------------------------------------------------------------------------------------------------ check, run
