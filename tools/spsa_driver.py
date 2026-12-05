@@ -78,6 +78,7 @@ import os
 import random
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -105,6 +106,49 @@ class ConfigError(Exception):
 
 class RunError(Exception):
     """A run that has to stop. Ends in SPSA-FAILED, never in a quiet return."""
+
+
+# The signals a run turns into its marker. SIGHUP as well as SIGTERM: a run
+# started without nohup otherwise dies with its terminal, unmarked. A signal the
+# process inherited ignored -- nohup's SIGHUP -- is left ignored.
+STOP_SIGNALS = (signal.SIGTERM, signal.SIGHUP)
+
+
+class Terminated(BaseException):
+    """A stop signal, raised where the run is so it ends on its marker like any
+    other stop. A BaseException, as KeyboardInterrupt is, so no `except
+    Exception` on the way up mistakes a request to stop for an error to
+    handle."""
+
+    def __init__(self, signum):
+        self.signum = signum
+        super().__init__(f"stopped by {signal.Signals(signum).name}; the "
+                         "checkpoint holds the last whole iteration and "
+                         "--resume continues it")
+
+
+def stop_on_signal(signum, frame):
+    # One stop is enough: a second signal must not interrupt the marker the
+    # first one is on its way to printing.
+    for s in STOP_SIGNALS:
+        if signal.getsignal(s) is stop_on_signal:
+            signal.signal(s, signal.SIG_IGN)
+    raise Terminated(signum)
+
+
+# The files only a run writes. A fresh run into a directory holding any of them
+# appended its trajectory under the earlier run's header and played the earlier
+# run's engine.snapshot, whatever its own config named
+# (2026-12-01_tools_methods-F05).
+RUN_FILES = ("checkpoint.json", "trajectory.tsv", "engine.snapshot")
+
+
+def sha256_of(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 class Param:
@@ -290,9 +334,16 @@ class MatchObjective:
     becomes a mixture of two versions -- which has already happened once to the
     SPRT harness (fastchess.sh, the comment "Snapshot the candidate before
     playing a single game.").
+
+    The snapshot belongs to one run. Without `snapshot_sha256` this is a fresh
+    run and a snapshot already in the directory is refused: reusing it played
+    the earlier run's engine under this run's config (F05). With it this is a
+    resume, handed the digest its checkpoint stored, and a snapshot that is
+    missing or no longer matches is refused -- copying the build now would
+    continue the trajectory on another engine.
     """
 
-    def __init__(self, match, params, rundir):
+    def __init__(self, match, params, rundir, snapshot_sha256=None):
         self.params = params
         self.rundir = rundir
         self.tc = str(match.get("tc", "8+0.08"))
@@ -316,9 +367,25 @@ class MatchObjective:
             raise ConfigError("no fastchess on PATH")
 
         self.engine = os.path.join(rundir, "engine.snapshot")
-        if not os.path.exists(self.engine):
+        if snapshot_sha256 is None:
+            if os.path.lexists(self.engine):
+                raise ConfigError(
+                    f"{self.engine} is an earlier run's engine; a fresh run "
+                    "copies its own into a directory of its own")
             shutil.copy2(engine, self.engine)
             os.chmod(self.engine, 0o755)
+            self.snapshot_sha256 = sha256_of(self.engine)
+        else:
+            if not os.path.lexists(self.engine):
+                raise ConfigError(
+                    f"no {self.engine} to resume with; copying {engine} now "
+                    "would continue the run on another engine")
+            self.snapshot_sha256 = sha256_of(self.engine)
+            if self.snapshot_sha256 != snapshot_sha256:
+                raise ConfigError(
+                    f"{self.engine} has sha256 {self.snapshot_sha256} and the "
+                    f"checkpoint was written against {snapshot_sha256}; resuming "
+                    "would continue the trajectory on another engine")
         self.pgn = os.path.join(rundir, "games.pgn")
         self.log = os.path.join(rundir, "fastchess.log")
 
@@ -353,6 +420,9 @@ class MatchObjective:
         # and replaying from the top beats fastchess deciding for us.
         start = 1 + (start_round % self.book_size)
         cmd = self.command(plus, minus, pairs, start)
+        # fastchess appends to games.pgn, so this iteration's games are the
+        # bytes past its old end.
+        seen = os.path.getsize(self.pgn) if os.path.exists(self.pgn) else 0
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True,
                                   timeout=self._timeout(pairs))
@@ -361,7 +431,47 @@ class MatchObjective:
                            f"{self._timeout(pairs)} s: {' '.join(cmd)}")
         if proc.returncode != 0:
             raise RunError(f"fastchess exited {proc.returncode}:\n{proc.stderr[-2000:]}")
-        return parse_match(proc.stdout)
+        result = parse_match(proc.stdout)
+        with open(self.pgn, "rb") as fh:
+            fh.seek(seen)
+            void_unless_counted(fh.read().decode("utf-8", "replace"), pairs)
+        return result
+
+
+# The endings a game may have and still be a result. Observed under the
+# installed fastchess with -recover (S364): an engine that crashes, exits or
+# closes its output mid-game is "{White disconnects}" on stdout, tagged
+# [Termination "abandoned"] and scored a loss for it in the Games: line, and an
+# illegal move is "illegal move" and a loss the same way -- and fastchess exits
+# 0 for both, so the gradient read each as y. fastchess.sh keeps these three
+# and voids a run on any other ending (S212); here the iteration is void. A
+# time forfeit is a result: the engine was there and its clock ran out, and
+# both sides are one binary.
+COUNTED_ENDINGS = ("normal", "adjudication", "time forfeit")
+TERMINATION_RE = re.compile(r'^\[Termination "([^"]*)"\]', re.M)
+
+
+def void_unless_counted(pgn, pairs):
+    """Refuse an iteration whose games did not all end in COUNTED_ENDINGS.
+
+    Raised before the trajectory row and the checkpoint, so the iteration never
+    reaches theta and --resume plays it again; the void games stay in games.pgn
+    as the record of what happened. The count is checked too, both ways, and
+    is the driver's own (fastchess.sh has none): a PGN missing a game could not
+    show that game was not a crash, and one holding more than the iteration
+    owes is not this iteration's alone."""
+    endings = TERMINATION_RE.findall(pgn)
+    if len(endings) != 2 * pairs:
+        raise RunError(
+            f"games.pgn holds {len(endings)} game endings for this iteration's "
+            f"{2 * pairs} games, so a crash cannot be ruled out; void")
+    odd = collections.Counter(e for e in endings if e not in COUNTED_ENDINGS)
+    if odd:
+        raise RunError(
+            "void iteration: " + ", ".join(f'{n} game(s) ended "{e}"'
+                                           for e, n in sorted(odd.items())) +
+            " -- an engine that crashed, disconnected or played an illegal move "
+            "is a defect and not a result, and fastchess scores it a loss")
 
 
 def parse_match(text):
@@ -715,6 +825,16 @@ def run(cfg, rundir, sim_spec=None, resume=False, flip_sign=False,
     ck_path = os.path.join(rundir, "checkpoint.json")
     tj_path = os.path.join(rundir, "trajectory.tsv")
 
+    # Before anything is written: refusing after run.json is rewritten would
+    # leave the earlier run's directory describing this one.
+    if not resume:
+        used = [n for n in RUN_FILES if os.path.lexists(os.path.join(rundir, n))]
+        if used:
+            raise RunError(
+                f"{rundir} already holds {', '.join(used)} from an earlier run; "
+                "a fresh run would splice its trajectory onto that one -- "
+                "--resume continues it, or give a new --out")
+
     # The frozen config, written before the run and never rewritten: what the
     # numbers in the trajectory are numbers about.
     digest = cfg.digest(sim_spec, flip_sign)
@@ -727,6 +847,7 @@ def run(cfg, rundir, sim_spec=None, resume=False, flip_sign=False,
     rng = random.Random(cfg.seed)
     theta = [p.start for p in cfg.params]
     k0, pairs_done = 0, 0
+    snapshot_sha256 = None
 
     if resume:
         if not os.path.exists(ck_path):
@@ -742,14 +863,30 @@ def run(cfg, rundir, sim_spec=None, resume=False, flip_sign=False,
         pairs_done = int(ck["pairs"])
         state = ck["rng"]
         rng.setstate((state[0], tuple(state[1]), state[2]))
+        if sim_spec is None:
+            # Refused rather than trusted: a checkpoint from before S364 stores
+            # no engine digest, so nothing could tell the engine it was written
+            # against from a rebuild copied in since.
+            snapshot_sha256 = ck.get("engine_sha256")
+            if not snapshot_sha256:
+                raise RunError(
+                    f"{ck_path} stores no engine_sha256 (written before S364), so "
+                    "engine.snapshot cannot be shown to be the engine its "
+                    "trajectory was played with; resume refused -- this run "
+                    "cannot be continued, start a fresh one with a new --out")
+
+    # Built before the trajectory is touched, so a refused snapshot leaves the
+    # run directory as it found it.
+    objective = (SimObjective(sim_spec, cfg.params, rng) if sim_spec is not None
+                 else MatchObjective(cfg.match, cfg.params, rundir,
+                                     snapshot_sha256=snapshot_sha256))
+    if resume:
         truncate_trajectory(tj_path, k0, cfg)
         print(f"resumed at iteration {k0} of {cfg.iterations}, {pairs_done} pairs in")
 
     if not os.path.exists(tj_path):
         atomic_write(tj_path, trajectory_header(cfg))
 
-    objective = (SimObjective(sim_spec, cfg.params, rng) if sim_spec is not None
-                 else MatchObjective(cfg.match, cfg.params, rundir))
     sign = -1.0 if flip_sign else 1.0
     if durable is None:
         durable = sim_spec is None
@@ -785,10 +922,11 @@ def run(cfg, rundir, sim_spec=None, resume=False, flip_sign=False,
             os._exit(9)  # test hook: killed between the row and the checkpoint
 
         state = rng.getstate()
-        atomic_write(ck_path, json.dumps({
-            "k": k + 1, "theta": theta, "pairs": pairs_done,
-            "rng": [state[0], list(state[1]), state[2]],
-            "digest": digest}) + "\n", durable=durable)
+        point = {"k": k + 1, "theta": theta, "pairs": pairs_done,
+                 "rng": [state[0], list(state[1]), state[2]], "digest": digest}
+        if sim_spec is None:
+            point["engine_sha256"] = objective.snapshot_sha256
+        atomic_write(ck_path, json.dumps(point) + "\n", durable=durable)
 
         if crash_after == k and crash_phase == "checkpoint":
             os._exit(9)  # test hook: killed just after the checkpoint landed
@@ -833,7 +971,7 @@ def main(argv=None):
         with open(args.config) as fh:
             cfg = Config(json.load(fh))
     except Exception as exc:
-        print(f"ERROR: {args.config}: {exc}")
+        print(f"ERROR: {args.config}: {type(exc).__name__}: {exc}")
         print("SPSA-FAILED")
         return 1
 
@@ -861,24 +999,52 @@ def main(argv=None):
         print("SPSA-DONE")
         return 0
 
-    sim_spec = None
-    if args.sim:
-        with open(args.sim) as fh:
-            sim_spec = json.load(fh)
-
-    for w in cfg.warnings():
-        print(f"WARNING: {w}")
+    # Every exception and not two classes (2026-12-01_tools_methods-F06): a
+    # checkpoint that will not parse, a --sim file that is not there, a disk
+    # that fills under trajectory.tsv each ended in a traceback, which no
+    # watcher exits on (DEC-061). SIGTERM and SIGHUP are turned into an
+    # exception for the same reason (STOP_SIGNALS); SIGKILL cannot be caught
+    # and leaves the log unmarked.
+    installed = {}
+    for s in STOP_SIGNALS:
+        before = signal.getsignal(s)
+        if before not in (signal.SIG_IGN, None):
+            installed[s] = before
+            signal.signal(s, stop_on_signal)
     try:
+        sim_spec = None
+        if args.sim:
+            with open(args.sim) as fh:
+                sim_spec = json.load(fh)
+        for w in cfg.warnings():
+            print(f"WARNING: {w}")
         theta = run(cfg, args.out, sim_spec=sim_spec, resume=args.resume,
                     flip_sign=args.flip_sign, crash_after=args.crash_after,
                     crash_phase=args.crash_phase)
-    except (ConfigError, RunError) as exc:
-        print(f"ERROR: {exc}")
-        print("SPSA-FAILED")  # DEC-061: the last line a watcher exits on
-        return 1
-    print(json.dumps(final_vector(cfg, theta), indent=2, sort_keys=True))
-    print("SPSA-DONE")
+        vector = json.dumps(final_vector(cfg, theta), indent=2, sort_keys=True)
+    except (Exception, KeyboardInterrupt, Terminated) as exc:
+        return failed(exc)
+    finally:
+        for s, before in installed.items():
+            signal.signal(s, before)
+    print(vector)
+    print("SPSA-DONE", flush=True)
     return 0
+
+
+def failed(exc):
+    """The one way `run` ends on anything but success: the type and message,
+    then the marker alone as the last line (DEC-061), flushed so a log behind a
+    pipe has it before the process is gone. The exit status of a signal is the
+    one the shell would have reported had it killed the process."""
+    text = str(exc)
+    print(f"ERROR: {type(exc).__name__}" + (f": {text}" if text else ""))
+    print("SPSA-FAILED", flush=True)
+    if isinstance(exc, KeyboardInterrupt):
+        return 128 + signal.SIGINT
+    if isinstance(exc, Terminated):
+        return 128 + exc.signum
+    return 1
 
 
 if __name__ == "__main__":

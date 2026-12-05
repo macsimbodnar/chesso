@@ -7,6 +7,30 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 23:10: S364 closed; S126's landing and S351 still held; S359 in progress
+
+- **S364 is closed** (this commit; `2026-12-01_tools_methods-F05`, `-F06`): `tools/spsa_driver.py run` refuses, by
+  name, a fresh run into a directory holding `checkpoint.json`, `trajectory.tsv` or `engine.snapshot` (a dangling
+  link included); a match checkpoint now stores `engine_sha256` and `--resume` refuses a snapshot that differs, is
+  missing, or a checkpoint written before S364 (no field: that run cannot be continued, a new `--out` is needed).
+  Every exit the process can catch ends on the marker, `ERROR: <type>: <message>` then `SPSA-FAILED` alone (SIGTERM
+  143, SIGHUP 129 unless inherited ignored as under nohup, Ctrl-C 130); SIGKILL, a power cut, the `--crash-after`
+  hook and argparse's exit 2 print none. Accept (2)'s literal `SPSA-FAILED <type>: <message>` is not met as
+  written: a deviation the coordinator ruled on 2026-12-05. Observed: fastchess `-recover` scores a crashed, exited
+  or disconnected engine's game as a loss (`[Termination "abandoned"]`) and exits 0, so it entered the gradient; the
+  driver now voids an iteration whose games end outside the three endings `fastchess.sh` keeps (normal,
+  adjudication, time forfeit) or number other than the iteration owes (`void_unless_counted`, the count its own); a
+  void at k = 0 needs a new `--out`. No recorded lane read one (S085, S222, S231, S098 v1, S261: 60000 games each,
+  normal/adjudication only); S124's lane was not a fastchess lane. `test_audit_spsa_run_directory` registered; 79
+  fast tests in each build.
+- **Ruled by the coordinator, shown to the owner:** the failure marker stays in two lines (`ERROR: <type>:
+  <message>`, then `SPSA-FAILED` alone), a deviation from accept (2)'s literal text; and a void stops the run, since
+  `--resume` replays the same perturbation and a replay inside the driver would loop on a deterministic crash.
+- **Unchanged since the entries below:** S126's landing is prepared and held for the owner's two rulings; S351 is
+  written and reviewed and lands after it.
+- **Next:** S359 (the gate's rule on the plan's standing and cost stamps), in progress in its worktree; then S400,
+  S373, S345, S358 in the Open list's order.
+
 ## 2026-12-05 22:10: S350 closed, S400 filed; S126's landing and S351 still held; S364 in review
 
 - **S350 is closed** (this commit). By ref, `tools/gate.sh` now judges a commit only on a checkout of it. Before

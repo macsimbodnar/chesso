@@ -618,9 +618,23 @@ set_tests_properties(test_build_info_freshness
 # are sized by measurement rather than by preference: 5000 iterations x 4 pairs
 # converges the same objective as 20000 x 1 and costs a quarter of the wall
 # time. The system python3 is enough -- stdlib only, no python-chess.
+#
+# S364 added the run directory's refusals, the marker on every exit and the
+# crash void, against a fake fastchess first on PATH: ~5 s.
 add_test(NAME test_spsa_driver
          COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_spsa_driver.py)
 set_tests_properties(test_spsa_driver PROPERTIES LABELS "fast" TIMEOUT 120)
+
+# S364: 2026-12-01_tools_methods-F05 and -F06. The audit wrote this file and
+# left it out of this one for the fix to register; S364 saw its five cases red
+# on the unfixed driver first. A fresh run into a used directory spliced two
+# trajectories and played the earlier run's engine.snapshot, and three exits
+# ended in a traceback rather than SPSA-FAILED. No game is played, the system
+# python3 is enough, ~0.3 s.
+add_test(NAME test_audit_spsa_run_directory
+         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_audit_spsa_run_directory.py)
+set_tests_properties(test_audit_spsa_run_directory
+                     PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S214, 2026-09-10_adversarial-F28: tools/analyse_game.py, the tool CLAUDE.md
 # mandates *because* agent chess judgement is banned. It used to initialise

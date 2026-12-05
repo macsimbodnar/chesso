@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Regression test for adocs/audit/2026-12-01_tools_methods.md, F05 and F06.
 
-Written by the audit, NOT registered in tests/CMakeLists.txt: it is red at
-bbe2cec and the audit fixes nothing. Run it by hand:
+Written by the audit, which left it out of tests/CMakeLists.txt: it was red at
+bbe2cec and the audit fixes nothing. S364 fixed both findings and registered it
+in the fast label, its five cases seen red first on the unfixed driver (8bad4a8,
+whose tools/spsa_driver.py is e6037c2's blob). Since S364 the third F06 case,
+a trajectory.tsv that is a directory, ends on the marker through F05's refusal
+of a used directory; tests/test_spsa_driver.py plants the arbitrary exception
+that case was written for. By hand:
 
     python3 tests/test_audit_spsa_run_directory.py
 

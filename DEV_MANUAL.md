@@ -572,6 +572,22 @@ tools/spsa_driver.py run <config.json> --out .spsa/<name>
 
 `--resume` continues from the checkpoint. `.spsa/` is gitignored.
 
+**A run directory belongs to one run** (S364, `2026-12-01_tools_methods-F05`).
+Without `--resume`, a `--out` that already holds `checkpoint.json`,
+`trajectory.tsv` or `engine.snapshot` is refused, the files named, before
+anything is written (`RUN_FILES` and the `used` check at the top of `run()`):
+the run used to append its rows under the earlier run's header, rewrite
+`run.json`, and play the earlier run's `engine.snapshot` whatever its own config
+named. An empty directory, which the lane runners `mkdir` first, is accepted.
+With `--resume`, a match run's checkpoint carries `engine_sha256`, the
+snapshot's sha256, and the resume refuses a snapshot that no longer hashes to
+it, a snapshot that is missing (copying the build in would continue the run on
+another engine), and a checkpoint written before S364, which stores no
+`engine_sha256` at all: refused rather than trusted, because nothing else tells
+the run's engine from a build copied in since. Such a run cannot be continued,
+and the refusal says so: start a fresh run with a new `--out`. A `--sim` run has
+no snapshot and its checkpoint no such field.
+
 ### The config
 
 `tools/spsa_dryrun.json` is the smoke config and the format, verbatim:
@@ -616,7 +632,8 @@ together.
 
 `run.json` (the frozen config, written before the first game), `checkpoint.json`
 (rewritten atomically every iteration: k, the float theta, the RNG state, the
-pair count), `trajectory.tsv` (one row per iteration), `engine.snapshot` (the
+pair count, the digest a resume must match, and in a match run `engine_sha256`),
+`trajectory.tsv` (one row per iteration), `engine.snapshot` (the
 binary copied once, so a rebuild mid-run cannot swap the engine under it, which
 has already happened to the SPRT harness once), `games.pgn` and
 `fastchess.log`.
@@ -644,10 +661,50 @@ comes back empty (S089):
 tools/forfeit_report.py .spsa/<name>/games.pgn
 ```
 
+**A crash voids the iteration** (S364, the 2026-12-01 audit's unconfirmed
+point, settled by observation). Under `-recover` the installed fastchess scores
+a game whose engine crashed, exited or closed its output as a loss for that
+engine -- `{White disconnects}` on stdout, `[Termination "abandoned"]` in the
+PGN, `Crashed: N` under the result block -- and an illegal move the same way as
+`[Termination "illegal move"]`, and it exits 0, so before S364 each entered the
+gradient as `y`. Now `MatchObjective.play()` reads the `[Termination]` tags of
+the games the iteration appended to `games.pgn` (`void_unless_counted`) and
+stops the run with `SPSA-FAILED` when any is outside `normal`, `adjudication`
+and `time forfeit` -- the three endings `fastchess.sh` keeps, voiding a run on
+any other (S212) -- so `abandoned`, `illegal move` and `unterminated` all void.
+It stops the run too when the PGN holds fewer or more games than the iteration
+played, a check that is the driver's own: `fastchess.sh` has no count void. It
+happens before the trajectory row and the checkpoint, so `--resume` plays the
+same iteration again; the void games stay in `games.pgn`, and a forfeit count
+over it includes them. A void at the first iteration leaves no checkpoint, so
+there is nothing for `--resume` to replay (it refuses: no checkpoint), and the
+directory already holds `trajectory.tsv` and `engine.snapshot`, so a fresh run
+there is refused too: relaunch with a new `--out`. A time forfeit is a result
+and is kept. No recorded lane read one: S085's, S222's, S231's, S098 v1's and
+S261's 60000 games each ended `normal` or `adjudication`, nothing else.
+
 ### Detach it and watch the marker
 
 The last line is `SPSA-DONE` or `SPSA-FAILED`, both of them, so a watcher exits
-on the run rather than on a turn boundary (DEC-061):
+on the run rather than on a turn boundary (DEC-061). For `run` (S364,
+`2026-12-01_tools_methods-F06`) the marker is caught onto four kinds of stop.
+Any exception -- a refusal, a void, a checkpoint or `--sim` file that will not
+load, a disk that fills -- prints `ERROR: <type>: <message>`, then
+`SPSA-FAILED`, exit 1. The message is one line except from a fastchess that
+exited non-zero: that `RunError` carries up to 2000 characters of fastchess's
+stderr on the lines after it, and the marker is still last. SIGTERM and SIGHUP
+(`STOP_SIGNALS`) print `ERROR: Terminated: stopped by SIGTERM` or `SIGHUP` and
+`SPSA-FAILED`, exit 143 or 129, with fastchess killed and reaped and the
+checkpoint at the last whole iteration; fastchess's engines are not signalled by
+the driver, and real ones end on the pipe that closes with it. A SIGHUP the
+process inherited ignored, as under `nohup`, stays ignored. Ctrl-C prints `ERROR: KeyboardInterrupt` and the marker, exit
+130. What cannot be caught prints nothing: SIGKILL, a power cut, the
+`--crash-after` test hook (`_exit(9)` on purpose), and a bad command line, which
+is argparse's exit 2 before any of this. Windows of microseconds also print no
+marker or end in a traceback: a stop signal inside `failed()` after an
+exception, a SIGHUP between the two restores in `main()`'s `finally`, and any
+stop signal after the `finally` and before `SPSA-DONE`. A watcher still needs
+its process-death exit for all of those (WATCHERS).
 
 ```bash
 nohup tools/spsa_driver.py run <config.json> --out .spsa/<name> > .spsa/<name>.log 2>&1 &
@@ -839,12 +896,17 @@ UHO-class book, `UHO_4060_v3.epd`, for exactly this: the run tunes on it and
 
 ### What decides whether it worked
 
-`tests/test_spsa_driver.py`, in the fast suite, 22 assertions and about four
+`tests/test_spsa_driver.py`, in the fast suite, 55 cases and about five
 seconds. It plays no games: the objective is a noisy quadratic with a known
 optimum, because a driver tested by playing games cannot tell a bug in itself
 from noise in the objective at any budget this machine can afford — a sign error
 and a parameter that does not matter produce the same flat trajectory. The
 sign-flipped run is asserted to **fail** the criterion the honest one passes.
+Since S364 it also holds the run directory's refusals, the marker on every exit
+the process can catch, SIGTERM and SIGHUP included, and the crash void, against a fake `fastchess` first on `PATH` that either
+computes a result block from the options it is handed or replays, verbatim, the
+crash run S364 observed. `tests/test_audit_spsa_run_directory.py`, the audit's
+five F05/F06 cases, is registered beside it, about 0.3 s.
 
 `tests/test_spsa_probe.py` is the other half, also in the fast suite, 32 cases
 and under twenty seconds: the reachability probe of "Tune search parameters with

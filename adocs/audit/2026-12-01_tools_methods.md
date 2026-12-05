@@ -290,7 +290,7 @@ rule before the step lands.
 
 ### 2026-12-01_tools_methods-F05 — low — `spsa_driver.py run` into a directory an earlier run left splices two trajectories and plays the earlier run's engine
 
-Status: planned -- S364
+Status: closed -- S364, 2026-12-05; no audit has re-run it since. Previously: planned -- S364
 
 **Evidence.** `tools/spsa_driver.py:319`: the engine is copied to
 `<out>/engine.snapshot` only `if not os.path.exists(self.engine)`. `:748`: the
@@ -325,7 +325,7 @@ compare the snapshot's digest with one stored in the checkpoint.
 
 ### 2026-12-01_tools_methods-F06 — low — `spsa_driver.py run` ends in a traceback with no `SPSA-FAILED` for any error but two classes
 
-Status: planned -- S364
+Status: closed -- S364, 2026-12-05; no audit has re-run it since. Previously: planned -- S364
 
 **Evidence.** `tools/spsa_driver.py:875` catches `(ConfigError, RunError)`
 around `run()`, and `:866` reads `--sim` outside any `try`. The file's own
