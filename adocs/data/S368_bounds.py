@@ -42,7 +42,10 @@ for psqt_bound, stage_one_bound, stage_one_with_mopup and mobility_bound, a head
 `<bound>_between.hpp` whose bound the form before S368 refuses while every bound S368
 proves holds, and `<bound>_past.hpp` whose S368 bound itself is over 32767, each value
 the smallest that does so, read by the closed forms; then `plants.txt`, what each is
-expected to do, with its sha256. It refuses a directory that exists.
+expected to do, with its sha256. It refuses a directory that exists, and a tree whose
+constants the form before S368 already refuses, naming each bound it refuses there: a
+`between` plant is one array raised from the tree's constants until that form refuses,
+and on such a tree it has no start (S396).
 
 ACCEPT3 compiles, plain, TREE's constants and every plant under REF's src/ (the form
 before) and TREE's working src/ (S368's), and checks accept (3): TREE's constants pass
@@ -50,11 +53,14 @@ both; each `between` plant fails its bound by name under REF and nothing under T
 each `past` plant fails its bound by name under TREE. Exit 1 on any miss.
 
 --SELF-TEST (registered in tests/CMakeLists.txt as test_s368_bounds, nothing built, no
-git): on the tree's own constants, and on seeded random vectors drawn around FIXTURE
-(5c695bf's constants), the model and the closed form agree on all four bounds and S368's
-form is never above the one before it; every snippet S126_refit.py holds is in the
-working sources; the plants land where they say on FIXTURE; the applier writes the tree's
-own constants back unchanged.
+git): on the tree's own constants, and on seeded random vectors drawn around them at the
+tree's keys, widths and reaches -- among them pawn-free ones, of which at least one puts a
+negative mop-up beside the pieces above stage one -- the model and the closed form agree
+on all four bounds and S368's form is never above the one before it; every snippet
+S126_refit.py holds is in the working sources; the plants land where they say on FIXTURE
+(5c695bf's constants); the applier writes the tree's own constants back unchanged; PLANTS
+refuses a tree past the form before S368, on constants planted between the two forms and
+past both whatever the tree's, by naming each bound that form refuses, with its value.
 
 Standard library only, plus adocs/data/S126_refit.py (and through it S135_screen.py).
 """
@@ -294,10 +300,15 @@ def label_of(header):
     return "the tree's own constants" if header == "HEAD" else f"{header}, sha256 {sha256_of(header)}"
 
 
-# The self-test's plants and random vectors stand on a fixed vector, not on the tree's: a
-# `between` plant is found by raising one array from where the form before S368 holds, and
-# a tree S368 admits past that form (a refit's paste) has no such start (S384). FIXTURE is
-# 5c695bf's constants, those S368 was written against, as vector_of reads them. A golden
+# The self-test's plants stand on a fixed vector, not on the tree's: a `between` plant is
+# found by raising one array from where the form before S368 holds, and a tree S368 admits
+# past that form (a refit's paste) has no such start (S384). Its random vectors are drawn
+# around the tree's own vector again since S396: random_vector redraws every value the four
+# bounds read, so a base gives them only its keys, widths and reaches, and those are what a
+# later change under src/ moves; held to the fixture, nothing would fail when the fixture
+# stopped matching the tree, and re-deriving it at a commit whose constants the form before
+# S368 refuses gives the plants no start. FIXTURE is 5c695bf's constants, those S368 was
+# written against, as vector_of reads them. A golden
 # (DEC-142): FIXTURE_SHA256 is its sha256, re-derived from the tree's root by
 #   d=$(mktemp -d) && git archive 5c695bf src | tar -x -C "$d" && python3 -I -c 'import sys; sys.path.insert(0, "adocs/data"); import S368_bounds as s; sys.stdout.write(s.fixture_text(s.vector_of("HEAD", s.tree_sources(sys.argv[1], True))))' "$d" > adocs/data/S384_fixture_5c695bf.json
 # and never re-read from a run; it changes only if vector_of, or a reader under it, does.
@@ -594,6 +605,17 @@ def plants_cmd(args):
     if os.path.exists(args.out):
         raise Refused(f"{args.out} exists; a plant is never written over")
     w = vector_of("HEAD", tree_sources(args.tree, args.worktree))
+    # Without this, such a tree reaches plant_specs and smallest refuses with only "no edge in
+    # [start, top]" (S396). Every bound has a `between` plan, and each plan's start keeps that
+    # bound's form before S368 at or above the tree's, so every bound listed here has none.
+    before = refit.before_s368_of(w)
+    over = [f"{n} {before[n]}" for n in BOUNDS if before[n] > HALF]
+    if over:
+        raise Refused(f"{args.tree}'s constants ({'working sources' if args.worktree else 'HEAD'}) are past the "
+                      f"form before S368 already ({', '.join(over)}, over {HALF}): a `between` plant raises one "
+                      "array from the tree's constants until that form refuses, so it has no start here, and no "
+                      "plant is written; plant on a tree whose constants that form holds, as the self-test does on "
+                      f"{os.path.basename(FIXTURE)} (S384)")
     specs = plant_specs(w)
     os.makedirs(args.out)
     report = ["# S368's accept (3) plants, from the tree's constants, each one array changed, the",
@@ -651,23 +673,58 @@ def accept3_cmd(args):
 
 # ------------------------------------------------------------------------------ self-test
 
-def random_vector(base, rng):
+# The arrays `groups` counts as `pawns`, which add nothing on the boards mop-up reads.
+PAWN_ARRAYS = ("passed_pawn", "pawn_structure") + PASSER_ARRAYS + DISTANCE_ARRAYS + STRUCTURE_ARRAYS
+PAWN_FREE_VECTORS = 100
+# Every array the four bounds read, in the order random_vector draws them: the seeded draws
+# depend on that order.
+BOUND_ARRAYS = tuple(["psqt_mg", "psqt_eg"]
+                     + [f"{n}_{h}" for h in HALVES for n in
+                        ("passed_pawn", "pawn_structure", "piece_placement", "outpost", "space", "mopup")
+                        + PASSER_ARRAYS + DISTANCE_ARRAYS + STRUCTURE_ARRAYS + THREAT_ONE_CELL
+                        + ("threat_piece", "threat_king")
+                        + tuple(f"mobility_{t}" for t in MOBILITY_TYPES)])
+
+
+def random_vector(base, rng, pawns=True):
     """BASE with every array the four bounds read redrawn: signs mixed, one-signed, or
-    zero, magnitudes up to a few hundred, so the closed forms' maxima and minima move."""
+    zero, magnitudes up to a few hundred, so the closed forms' maxima and minima move.
+    Without PAWNS every pawn array is then zero, as on a board mop-up adds on: with them,
+    fifteen men a side over fourteen pawn arrays outweigh mop-up's 25 adds, and none of
+    the 300 draws puts mop-up of either sign beside the pieces above stage one (S396)."""
     w = dict(base)
-    arrays = (["psqt_mg", "psqt_eg"]
-              + [f"{n}_{h}" for h in HALVES for n in
-                 ("passed_pawn", "pawn_structure", "piece_placement", "outpost", "space", "mopup")
-                 + PASSER_ARRAYS + DISTANCE_ARRAYS + STRUCTURE_ARRAYS + THREAT_ONE_CELL
-                 + ("threat_piece", "threat_king")
-                 + tuple(f"mobility_{t}" for t in MOBILITY_TYPES)])
-    for name in arrays:
+    for name in BOUND_ARRAYS:
         size = len(base[name])
         top = rng.choice((0, 3, 40, 300))
         shape = rng.choice(("mixed", "positive", "negative"))
         lo, hi = {"mixed": (-top, top), "positive": (0, top), "negative": (-top, 0)}[shape]
         w[name] = [rng.randint(lo, hi) for _ in range(size)]
+    if not pawns:
+        for name in PAWN_ARRAYS:
+            for h in HALVES:
+                w[f"{name}_{h}"] = [0] * len(base[f"{name}_{h}"])
     return w
+
+
+def shape_of(w):
+    """What random_vector keeps of its base: every name, each array's width, the reaches."""
+    return {n: v if n in refit.REACHES else len(v) for n, v in w.items()}
+
+
+def negative_mopup_sets(w):
+    """Whether mop-up's most negative sum, negated, beside the pieces is above stage one
+    and above the pieces beside mop-up's most positive sum, in either half: a vector on
+    which a mop-up reach that forgets its negative side reads stage_one_with_mopup low.
+    Mop-up's two sums are read from its adds, not from `groups`' reach of it."""
+    halves = []
+    for h in HALVES:
+        g = groups(w, h)
+        pieces = sum(v for k, v in g.values() if k == "pieces")
+        pawns = sum(v for k, v in g.values() if k == "pawns")
+        high, low = extremes([[v] for r, v in zip(MOPUP_REACH, w[f"mopup_{h}"]) for _ in range(r)])
+        halves.append((pieces, pawns, high, low))
+    others = max(max(p + q, p + high) for p, q, high, _low in halves)
+    return any(p - low > others for p, _q, _high, low in halves)
 
 
 def self_test():
@@ -689,14 +746,26 @@ def self_test():
     for name in BOUNDS:
         check(model[name] == form[name], f"the tree's constants, {name}: model {model[name]}, form {form[name]}")
         check(form[name] <= before[name], f"the tree's constants, {name}: S368 {form[name]} above {before[name]}")
-    fixed = fixture_vector()
-    rng = random.Random(368)
-    for i in range(300):
-        w = random_vector(fixed, rng)
+    tree_shape = shape_of(base)
+
+    def vector_checks(w, label):
+        check(shape_of(w) == tree_shape, f"{label} is not drawn at the tree's names, widths and reaches")
         model, form, before = enumerated(w), closed(w), refit.before_s368_of(w)
         for name in BOUNDS:
-            check(model[name] == form[name], f"random vector {i}, {name}: model {model[name]}, form {form[name]}")
-            check(form[name] <= before[name], f"random vector {i}, {name}: S368 {form[name]} above {before[name]}")
+            check(model[name] == form[name], f"{label}, {name}: model {model[name]}, form {form[name]}")
+            check(form[name] <= before[name], f"{label}, {name}: S368 {form[name]} above {before[name]}")
+
+    rng = random.Random(368)
+    for i in range(300):
+        vector_checks(random_vector(base, rng), f"random vector {i}")
+    rng = random.Random(396)
+    negative = 0
+    for i in range(PAWN_FREE_VECTORS):
+        w = random_vector(base, rng, pawns=False)
+        vector_checks(w, f"pawn-free vector {i}")
+        negative += negative_mopup_sets(w)
+    check(negative > 0, "no pawn-free vector puts a negative mop-up beside the pieces above stage one")
+    fixed = fixture_vector()
     for name, bound, kind, make, v, now, then in plant_specs(fixed):
         here, below = with_arrays(fixed, make(v)), with_arrays(fixed, make(v - 1))
         if kind == "between":
@@ -725,10 +794,43 @@ def self_test():
             failures.append("the applier wrote a three-wide passed_pawn_mg")
         except Refused:
             pass
+        # plants on a tree past the form before S368, at constants that are not the tree's:
+        # every array the four bounds read at zero, so no constant, reach or width of the tree
+        # moves a bound, but a king's distance at KING and mop-up's kings weight at 1, which
+        # keeps stage_one_with_mopup's value apart from stage_one_bound's. At 200 S368's form
+        # holds (15 x 7 x 200) and the one before refuses (2 x 15 x 7 x 200), a refit's case,
+        # which a refusal read through S368's form misses; at 1000 both refuse. Inputs, not
+        # goldens: what each reads is checked here before plants is asked. The refusal must
+        # name each bound the form before S368 refuses, with its value, and only those, psqt
+        # and mobility being zero (S396, after its fast check).
+        shutil.copy(os.path.join(tree, "src", "evaluation.hpp"), os.path.join(scratch, "src", "evaluation.hpp"))
+        planted = {n: [0] * len(base[n]) for n in BOUND_ARRAYS}
+        planted["mopup_mg"][1] = 1
+        apply_weights(planted, scratch)
+        for king, s368_holds in ((200, True), (1000, False)):
+            planted["passed_king_own_mg"] = [king] * len(base["passed_king_own_mg"])
+            apply_weights({"passed_king_own_mg": planted["passed_king_own_mg"]}, scratch)
+            w = vector_of("HEAD", tree_sources(scratch, worktree=True))
+            now, then = closed(w), refit.before_s368_of(w)
+            label = f"plants on a tree past the form before S368, a king's distance at {king}"
+            check(all(w[n] == planted[n] for n in planted)
+                  and all(now[n] <= HALF for n in BOUNDS) == s368_holds
+                  and [n for n in BOUNDS if then[n] > HALF] == ["stage_one_bound", "stage_one_with_mopup"],
+                  f"{label}: the planted tree reads S368's form {now}, the one before {then}")
+            over = ", ".join(f"{n} {then[n]}" for n in BOUNDS if then[n] > HALF)
+            out = os.path.join(scratch, f"plants_{king}")
+            try:
+                plants_cmd(argparse.Namespace(tree=scratch, out=out, worktree=True))
+                failures.append(f"{label}: plants wrote")
+            except Refused as error:
+                check(f"past the form before S368 already ({over}, over {HALF})" in str(error)
+                      and not os.path.exists(out), f"{label}: refused as {error}")
     for f in failures[:20]:
         print(f"FAIL {f}")
-    print(f"self-test: {len(failures)} failures; the tree's constants, 300 random vectors and 8 plants "
-          f"on {os.path.basename(FIXTURE)}, the applier")
+    print(f"self-test: {len(failures)} failures; the tree's constants, 300 random vectors and "
+          f"{PAWN_FREE_VECTORS} pawn-free ones at the tree's widths and reaches ({negative} of them a "
+          f"negative mop-up above stage one), 8 plants on {os.path.basename(FIXTURE)}, the applier, "
+          "plants' refusal")
     return 1 if failures else 0
 
 

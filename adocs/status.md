@@ -7,6 +7,34 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 19:37: S396 closed; S126's landing and S351 still held; S397 in progress
+
+- **S396 is closed** (this commit). `adocs/data/S368_bounds.py --self-test` now kills a mop-up reach without its
+  negative side: the `groups` mutant (`max(high, -low)` to `high`) and its closed-form counterpart (`S126_refit.py`
+  `mopup_terms`, `max(above, below)` to `above`), both seen surviving first, each read 41 failures on 100 pawn-free
+  draws (seed 396, every pawn array zero; the 300 draws of seed 368 had never put mop-up of either sign beside the
+  pieces above stage one), and the self-test requires at least one such vector. Its random vectors run at the tree's
+  widths and reaches again, each checked to hold them (red, 400 failures, on a planted reach and a planted width when
+  put back on the fixture; a model capping an outpost's count at fifteen is caught on the planted reach, missed by
+  S384's script); a guard on the fixture was not taken, because after S126 no commit's constants could re-derive it.
+  `plants --tree` on a tree past the form before S368 names each bound that form refuses (`stage_one_bound 40759,
+  stage_one_with_mopup 43123, over 32767` on S126's candidate) where it printed `no edge in [43, 65536]`; planting
+  from the fixture was not taken: over the candidate's constants its eight headers still give their named outcome,
+  but six of them not at the smallest value `plants.txt` states, and `accept3`'s first case cannot hold there. After
+  the fast check the self-test's guard on that refusal plants constants that are not the tree's (every array the four
+  bounds read zero, a king's distance between the two forms and past both) and requires each bound over named at its
+  value and only those: `plants_cmd` reading S368's form, and a refusal naming `stage_one_bound` alone, both passed
+  the first guard (0 failures) and now read 2 failures each on HEAD's tree and on S126's candidate. The eight edges
+  equal S368's record, the headers byte for byte; green on HEAD and on S126's candidate, 2.8 s where it took 1.9;
+  both gated builds 78/78 at the first pass, `test_s368_bounds` green in both after the fast check, format clean. No
+  `src/` change. Two leads, not filed: a new array the closed forms read breaks the plants on the fixture;
+  `random_vector`'s array list (`BOUND_ARRAYS` since the fast check) is kept by hand.
+- **Unchanged since the entry below:** S126's landing is prepared and held for the owner's two rulings; S351 is
+  written and reviewed and lands after it. The workstation was shut down at the owner's request and restarted at
+  19:12; nothing was lost.
+- **Next:** S397 (`S380_causes.py`'s `count` and `counts`), in progress in its worktree; then the tool fillers
+  that follow it in the Open list.
+
 ## 2026-12-05 17:06: S381 closed; S126's landing prepared and held for the owner; S351 written, held for S126
 
 - **S381 is closed** (this commit). `tools/gate_extra.sh` now unsets `OUT` once `outdir` is read, as it unsets
