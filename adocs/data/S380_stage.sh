@@ -497,9 +497,11 @@ play()
     | tee "$dir/census.txt"
   why_void="fastchess exited $status, $unexpected termination(s) outside the three, $broken broken-instrument line(s), over the forfeit rate: ${over:-none}"
   ((status == 0 && unexpected == 0 && broken == 0)) && [[ -z "$over" ]] || return 1
-  # R5: every pairing at 2 x rounds games, the pairings the ones asked, before the unit is `played`.
+  # R5: every pairing at 2 x rounds games, the pairings the ones asked, before the unit is `played`; `counts` writes
+  # its intent and its outcome as rows of the unit (S397), so it takes the method, the unit and any supersede.
   local pairings=$(( $(grep -c '^-engine$' <<< "$(printf '%s\n' "$@")") - 1 ))
-  if ! counted="$(causes counts --pgn "$dir/games.pgn" --rounds "$rounds" --pairings "$pairings" 2>&1)"; then
+  if ! counted="$(causes counts --method "$method" --unit "$stage:$name" --pgn "$dir/games.pgn" --rounds "$rounds" \
+    --pairings "$pairings" "${supersede[@]}" 2>&1)"; then
     why_void="the games: $(grep -m1 '^REFUSED' <<< "$counted")"
     echo "run $dir: $why_void" | tee -a "$dir/census.txt"
     return 1

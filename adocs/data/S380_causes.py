@@ -13,6 +13,7 @@ E1, E2 and E3. Every figure it prints is a diagnostic and never R.
     python3 -I adocs/data/S380_causes.py e2     --method SHA --run claim=DIR --out FILE
     python3 -I adocs/data/S380_causes.py e3     --method SHA --run claim=DIR --zero FILE --out FILE
     python3 -I adocs/data/S380_causes.py count  --method SHA FILE... --out FILE
+    python3 -I adocs/data/S380_causes.py counts --method SHA --unit STAGE:UNIT --pgn PGN --rounds N --pairings N
     python3 -I adocs/data/S380_causes.py unit   --method SHA --unit STAGE:UNIT --event query|launch|valid|void [--note X]
     python3 -I adocs/data/S380_causes.py option-check --name N --type T --default D   < an engine's uci answer
   Every data-opening mode takes --supersede "<the coordinator's reason>" (review 1, F2 (ii)); E1, E2 and E3 read
@@ -2080,6 +2081,10 @@ def null_rate(kind, word):
 
 def cmd_count(args):
     method = method_commit(args.method, args.root)
+    scripts_at_head(args.root)
+    led = ledger_path(args.root)
+    # The ledger is read too (its sha256, its history): an input, named in the intent row and hashed in the outcome.
+    ledger_open(args, method, 'count', list(args.files) + [led])
     out = Out(args.out, 'count', method, list(args.files))
     kinds, rates, left = {}, {}, 0
     for p in args.files:
@@ -2102,13 +2107,13 @@ def cmd_count(args):
         '"shown" left out; the adjustments\' share is an upper figure, their re-centred interval erring toward "not '
         'shown" (simulated 0.021 and 0.034 in all, against 0.05; review 2, N7)'
         % (expected, ' + '.join('%d x %.3f' % (n, r) for r, n in sorted(rates.items())), left))
-    led = ledger_path(args.root)
-    out('ledger %s sha256 %s (copied to adocs/data/ with the reading)' % (led, file_sha256(led) if os.path.exists(led)
-                                                                          else 'none'))
+    out('ledger %s sha256 %s through this count\'s intent row, its outcome row next (copied to adocs/data/ with the '
+        'reading)' % (led, file_sha256(led) if os.path.exists(led) else 'none'))
     out('no correction for multiplicity is applied; no line is read as more than itself (S380 (f))')
     for line in ledger_history(args.root, method):
         out('ledger: ' + line)
     out.write()
+    ledger_close(args, method, 'count', 'written %s' % args.out, list(args.files) + [led])
     return 0
 
 
@@ -2317,17 +2322,28 @@ def cmd_unit(args):
 
 
 def cmd_counts(args):
-    """R5: every pairing of a unit's PGN at 2 x rounds games, its pairings the ones asked, before `played`."""
-    games = load_pool_games(args.pgn)
-    per = {}
-    for g in games:
-        k = ' vs '.join(sorted((g['white'], g['black'])))
-        per[k] = per.get(k, 0) + 1
-    bad = ['%s %d' % kv for kv in sorted(per.items()) if kv[1] != 2 * args.rounds]
-    if len(per) != args.pairings or bad:
-        raise Refused('%d pairing(s) where %d were asked; not at %d games: %s' % (
-            len(per), args.pairings, 2 * args.rounds, '; '.join(bad) or 'none'))
-    print('S380-COUNTS %d pairings at %d games' % (len(per), 2 * args.rounds))
+    """R5: every pairing of a unit's PGN at 2 x rounds games, its pairings the ones asked, before `played`. Its intent
+    and its outcome are rows of the stage's unit (S397): the PGN's sha256 and the count printed, or the refusal."""
+    method = method_commit(args.method, args.root)
+    scripts_at_head(args.root)
+    ledger_open(args, method, args.unit, [args.pgn])
+    sha = file_sha256(args.pgn)
+    try:
+        games = load_pool_games(args.pgn)
+        per = {}
+        for g in games:
+            k = ' vs '.join(sorted((g['white'], g['black'])))
+            per[k] = per.get(k, 0) + 1
+        bad = ['%s %d' % kv for kv in sorted(per.items()) if kv[1] != 2 * args.rounds]
+        if len(per) != args.pairings or bad:
+            raise Refused('%d pairing(s) where %d were asked; not at %d games: %s' % (
+                len(per), args.pairings, 2 * args.rounds, '; '.join(bad) or 'none'))
+    except Refused as exc:
+        ledger_close(args, method, args.unit, 'refused %s sha256 %s: %s' % (args.pgn, sha, exc), [args.pgn])
+        raise
+    line = 'S380-COUNTS %d pairings at %d games' % (len(per), 2 * args.rounds)
+    print(line)
+    ledger_close(args, method, args.unit, 'counted %s sha256 %s: %s' % (args.pgn, sha, line), [args.pgn])
     return 0
 
 
@@ -2420,9 +2436,12 @@ def parser():
     u.add_argument('--why', default='', help='void only: the reason, recorded')
     u.add_argument('--ruling', action='store_true', help='void only: the coordinator\'s void by ruling (review 4, F1)')
     q = sub.add_parser('counts')
+    q.add_argument('--method', required=True)
+    q.add_argument('--unit', required=True, help='the stage\'s unit whose games.pgn this counts, STAGE:UNIT')
     q.add_argument('--pgn', required=True)
     q.add_argument('--rounds', type=int, required=True)
     q.add_argument('--pairings', type=int, required=True)
+    q.add_argument('--supersede', help='the coordinator\'s reason to run under other scripts (F2 (ii))')
     q = sub.add_parser('pending')
     q.add_argument('--method', required=True)
     q.add_argument('--out', required=True)
@@ -2436,6 +2455,7 @@ def parser():
     c = sub.add_parser('count')
     c.add_argument('--method', required=True)
     c.add_argument('--out', required=True)
+    c.add_argument('--supersede', help='the coordinator\'s reason to run under other scripts (F2 (ii))')
     c.add_argument('files', nargs='+')
     return p
 
@@ -3077,9 +3097,147 @@ def self_test(keep=None):
             check('count sums each line\'s own null rate (%.3f) and says no correction is applied' % rate,
                   ('expected to read "shown" by chance if every null held: at most %.2f' % rate) in got and
                   'no correction for multiplicity' in got and 'planted reason' in got)
+            # S397, method (a): count writes its intent before it reads and its outcome after. The ledger is one of
+            # its inputs: the sha256 it prints is the ledger through its intent row, and its outcome is the next row.
+            rows_c = [r_ for r_ in ledger_rows(root) if r_['unit'] == 'count']
+            led_c = re.search(r'^ledger \S+ sha256 ([0-9a-f]{64})', got, re.M)
+            with open(ledger_path(root), encoding='utf-8') as fh:
+                led_lines = fh.readlines()
+            want_c = 'zero.txt=%s,ledger.tsv=%s' % (file_sha256(ns.out)[:16], led_c.group(1)[:16] if led_c else '?')
+            check('count records its intent, then its outcome: the reading it wrote, each input\'s sha256 (S397)',
+                  [r_['event'] for r_ in rows_c] == ['opened', 'done'] and rows_c[0]['inputs'] == 'zero.txt,ledger.tsv'
+                  and rows_c[1]['note'] == 'written %s' % ns_c.out and rows_c[1]['inputs'] == want_c,
+                  str([(r_['event'], r_['note'], r_['inputs']) for r_ in rows_c]))
+            check('... the ledger\'s sha256 it prints is the ledger through its intent row, its outcome the row after',
+                  led_c is not None and led_lines[-1].split('\t')[1:3] == ['count', 'done'] and
+                  hashlib.sha256(''.join(led_lines[:-1]).encode('utf-8')).hexdigest() == led_c.group(1))
             alien = os.path.join(tmp, 'alien.txt')
             _write(alien, zero.replace('# method %s' % sha, '# method %s' % ('0' * 40)))
             refuses('count refuses a file of another method', check_header, alien, sha)
+            n_c = len(ledger_rows(root))
+            refuses('count refuses a file of another method among its files', cmd_count, argparse.Namespace(
+                method=sha, root=root, out=os.path.join(tmp, 'count_alien.txt'), files=[ns.out, alien], supersede=None))
+            check('... after its intent row, with no outcome: the intent comes before the files are read (S397)',
+                  [(r_['unit'], r_['event']) for r_ in ledger_rows(root)[n_c:]] == [('count', 'opened')])
+
+            def unopened(fn, ns_):
+                """The rows a mode writes when its input cannot be opened: its intent alone, if it names it first."""
+                n_ = len(ledger_rows(root))
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        fn(ns_)
+                except (OSError, Refused):
+                    pass
+                return [(r_['unit'], r_['event']) for r_ in ledger_rows(root)[n_:]]
+            check('count names a file it cannot open in its intent row before it opens any (S397)',
+                  unopened(cmd_count, argparse.Namespace(method=sha, root=root, out=os.path.join(tmp, 'count_x.txt'),
+                                                         files=[ns.out, os.path.join(tmp, 'no_such.txt')],
+                                                         supersede=None)) == [('count', 'opened')])
+            # S397: counts writes its intent before it reads the unit's games.pgn and its outcome after, naming the
+            # PGN's sha256 and the count it printed or the refusal; the unit is the stage's, as the stage passes it.
+            upgn = os.path.join(tmp, 'counts_unit', 'games.pgn')
+            _write(upgn, planted_star(CLAIM_NAME, {a: (0, 0.3) for a in NINE[:3]}, 4, 17))
+            nsk = argparse.Namespace(method=sha, root=root, unit='e1-nine:Planted', pgn=upgn, rounds=4, pairings=3,
+                                     supersede=None)
+            said = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(said):
+                    cmd_counts(nsk)
+            except Exception as exc:
+                said.write('raised %s: %s' % (type(exc).__name__, exc))
+            rows_k = [r_ for r_ in ledger_rows(root) if r_['unit'] == nsk.unit]
+            sha_k = file_sha256(upgn)
+            check('counts records its intent, then its outcome: the PGN\'s sha256 and the count it printed (S397)',
+                  'S380-COUNTS 3 pairings at 8 games' in said.getvalue() and
+                  [r_['event'] for r_ in rows_k] == ['opened', 'done'] and rows_k[0]['inputs'] == 'games.pgn' and
+                  rows_k[1]['note'] == 'counted %s sha256 %s: S380-COUNTS 3 pairings at 8 games' % (upgn, sha_k) and
+                  rows_k[1]['inputs'] == 'games.pgn=%s' % sha_k[:16],
+                  said.getvalue()[-200:] + str([(r_['event'], r_['note'], r_['inputs']) for r_ in rows_k]))
+            spgn = os.path.join(tmp, 'counts_short', 'games.pgn')
+            whole = open(upgn, encoding='utf-8').read()
+            _write(spgn, whole[:whole.rindex('[Event ')])            # one game short (R5)
+            nss = argparse.Namespace(**dict(vars(nsk), unit='e1-nine:Short', pgn=spgn))
+            why = refuses('counts refuses a pairing short of 2 x rounds games', cmd_counts, nss)
+            rows_k = [r_ for r_ in ledger_rows(root) if r_['unit'] == nss.unit]
+            check('... and records the refusal as its outcome, with the PGN\'s sha256 (S397)',
+                  [r_['event'] for r_ in rows_k] == ['opened', 'done'] and
+                  rows_k[1]['note'] == 'refused %s sha256 %s: %s' % (spgn, file_sha256(spgn), why) and
+                  rows_k[1]['inputs'] == 'games.pgn=%s' % file_sha256(spgn)[:16],
+                  str([(r_['event'], r_['note'], r_['inputs']) for r_ in rows_k]))
+            check('counts names a PGN it cannot open in its intent row before it opens it (S397)',
+                  unopened(cmd_counts, argparse.Namespace(**dict(vars(nsk), unit='e1-nine:Absent', pgn=os.path.join(
+                      tmp, 'counts_absent', 'games.pgn')))) == [('e1-nine:Absent', 'opened')])
+            n_k = len(ledger_rows(root))
+            why = refuses('counts proves the method commit first (S397)', cmd_counts,
+                          argparse.Namespace(**dict(vars(nsk), method=later)))
+            check('... refusing a commit that is not the method commit, before any row',
+                  'is not the method commit' in why and len(ledger_rows(root)) == n_k, why)
+            # S397: a rerun under other scripts, in a tree of its own. Each mode runs first under a planted sha of this
+            # file (SCRIPTS), counts on the PGN one game short as a voided launch would; run again under the real
+            # one, each is refused without --supersede, and with it writes its `supersede` row before its intent.
+            r4, s4, _ = planted_tree(os.path.join(tmp, 't4'))
+            zero_at = {}
+            first_said = io.StringIO()
+            for tag in ('other', 'real'):
+                SCRIPTS['S380_causes.py'] = '4' * 64 if tag == 'other' else saved_sha
+                zero_at[tag] = os.path.join(tmp, 't4_zero_%s.txt' % tag)
+                o4 = Out(zero_at[tag], 'zero', s4, [], echo=False)   # a reading under this tag's scripts
+                o4.verdict('C6', 'nine', '10+0.2', 'test', 'not shown', 'planted')
+                o4.write()
+                if tag == 'other':
+                    try:
+                        with contextlib.redirect_stdout(first_said):
+                            cmd_count(argparse.Namespace(method=s4, root=r4, out=os.path.join(tmp, 't4_count0.txt'),
+                                                         files=[zero_at[tag]], supersede=None))
+                            try:
+                                cmd_counts(argparse.Namespace(**dict(vars(nss), method=s4, root=r4)))
+                            except Refused:
+                                pass                                      # one game short: refused, its outcome written
+                    except Exception as exc:
+                        first_said.write('raised %s: %s' % (type(exc).__name__, exc))
+                    finally:
+                        SCRIPTS['S380_causes.py'] = saved_sha
+            got4 = [(r_['unit'], r_['event'], '4' * 64 in r_['scripts']) for r_ in ledger_rows(r4)]
+            check('the first runs of count and counts, under a planted sha of this file, wrote their rows (S397)',
+                  got4 == [('count', 'opened', True), ('count', 'done', True), (nss.unit, 'opened', True),
+                           (nss.unit, 'done', True)], first_said.getvalue()[-200:] + str(got4))
+            for name, fn, ns_ in (
+                    ('count', cmd_count, argparse.Namespace(method=s4, root=r4, out=os.path.join(tmp, 't4_count1.txt'),
+                                                            files=[zero_at['real']], supersede=None)),
+                    ('counts', cmd_counts, argparse.Namespace(**dict(vars(nsk), method=s4, root=r4, unit=nss.unit)))):
+                unit_ = 'count' if name == 'count' else nss.unit
+                n4 = len(ledger_rows(r4))
+                why = refuses('%s run again under other scripts is refused without --supersede (S397)' % name, fn, ns_)
+                check('... naming the rule, before any row', '%s was first run under other scripts' % unit_ in why and
+                      'run again only with --supersede' in why and len(ledger_rows(r4)) == n4, why)
+                ns_.supersede = 'planted reason (%s)' % name
+                said = io.StringIO()
+                try:
+                    with contextlib.redirect_stdout(said):
+                        fn(ns_)
+                except Exception as exc:
+                    said.write('raised %s: %s' % (type(exc).__name__, exc))
+                got4 = [(r_['unit'], r_['event'], r_['note']) for r_ in ledger_rows(r4)[n4:]]
+                check('with --supersede %s runs, its supersede row, with the reason, before its intent and outcome '
+                      '(S397)' % name, [(u_, e_) for u_, e_, _ in got4] == [(unit_, 'supersede'), (unit_, 'opened'),
+                                                                           (unit_, 'done')]
+                      and got4[0][2] == ns_.supersede, said.getvalue()[-200:] + str(got4))
+            # S397: count and counts refuse a script that is not HEAD's blob, before any row or file is written.
+            with open(git_blob, 'ab') as fh:
+                fh.write(b'\n# planted\n')
+            git('commit', '-q', '-m', 'planted change', '--', 'adocs/data/S152_select.py')
+            off = argparse.Namespace(method=sha, root=root, out=os.path.join(tmp, 'count_off.txt'), files=[ns.out],
+                                     supersede=None)
+            why = refuses('count refuses a script that is not HEAD\'s blob (S397)', cmd_count, off)
+            check('... by the blob check, before its intent row and its file',
+                  'differs from HEAD\'s blob' in why and len(ledger_rows(root)) == n_k and not os.path.exists(off.out),
+                  why)
+            why = refuses('counts refuses a script that is not HEAD\'s blob (S397)', cmd_counts, nsk)
+            check('... by the blob check, before its intent row', 'differs from HEAD\'s blob' in why and
+                  len(ledger_rows(root)) == n_k, why)
+            with open(git_blob, 'wb') as fh:
+                fh.write(orig)
+            git('commit', '-q', '-m', 'back', '--', 'adocs/data/S152_select.py')
             # The ledger's units (F2 (iii)): launch refused after a valid run and after two voids.
             def unit(u, event, note, console='', where=None, why=''):
                 rt, sh = where or (root, sha)

@@ -346,7 +346,8 @@ def run_path(book, fails):
               open(con).read()[-300:] + q.stdout + q.stderr)
         p, con = launch(['run', 'e1-nine', sha2], {'S380_STUB_SHORT': '1'}, where=two[:3])   # Leorik 2.1 void twice
         check('a short PGN is voided before played, with its reason (R5)',
-              ledger('e1-nine:Puffin 5.0', root2)[-2:] == ['launch', 'void'] and 'the games:' in open(con).read(),
+              ledger('e1-nine:Puffin 5.0', root2)[-4:] == ['launch', 'opened', 'done', 'void'] and
+              'the games:' in open(con).read(),
               open(con).read()[-400:])
         # A foreign load (the census reader's VOID, abort clause (4)) beside the REFUSED cases above: the hubs left,
         # Puffin 5.0's second launch among them, all played, then all void.
@@ -359,6 +360,30 @@ def run_path(book, fails):
         check('a census of a foreign load (VOID) records every played hub void, Puffin 5.0 now twice (F1)',
               played and 'S152-LOAD: VOID' in r_.stdout and ledger('e1-nine:Weiss 1.1', root2)[-1] == 'void' and
               ledger('e1-nine:Puffin 5.0', root2).count('void') == 2, open(con).read()[-300:] + r_.stdout + r_.stderr)
+        # S397: a unit voided once and relaunched after a script it runs was changed and committed. Its first `counts`
+        # ran under the old scripts, so without --supersede `counts` refuses once the games are played and the stage
+        # records the unit void (S397's known limitation, pinned here as it stands, not fixed); with --supersede the
+        # stage passes the reason through to `counts` and the unit is played.
+        for k, given in enumerate(([], ['--supersede=planted: relaunched under the changed script'])):
+            os.makedirs(os.path.join(t, 'super%d' % k))
+            rk, shk, enk = planted_repo(os.path.join(t, 'super%d' % k), book, NINE)
+            where = (rk, os.path.join(rk, 'adocs', 'data', 'S380_stage.sh'), enk)
+            launch(['run', 'e1-nine', shk], {'S380_STUB_SHORT': '1'}, where=where)   # Leorik 2.1 void once, at counts
+            with open(os.path.join(rk, 'adocs', 'data', 'S152_select.py'), 'a') as fh:
+                fh.write('\n# a later commit of a script the modes import\n')
+            subprocess.run(['git', '-C', rk, 'commit', '-q', '-am', 'script change'], check=True, env=enk,
+                           capture_output=True)
+            p, con = launch(['run', 'e1-nine', shk] + given, where=where)
+            got, said, out = ledger('e1-nine:Leorik 2.1', rk), open(con).read(), out_of(con)
+            if not given:
+                check('a relaunch under changed scripts is played, then voided at counts without --supersede (S397)',
+                      got == ['launch', 'opened', 'done', 'void', 'launch', 'void'] and
+                      'was first run under other scripts' in said and out is not None and
+                      os.path.isfile(os.path.join(out, 'unit_Leorik_2.1', 'games.pgn')), '%s | %s' % (got, said[-300:]))
+            else:
+                check('... and with --supersede the stage passes it to counts and the unit is played (S397)',
+                      got == ['launch', 'opened', 'done', 'void', 'launch', 'supersede', 'opened', 'done', 'played'] and
+                      'S380-STAGE-DONE e1-nine OK' in said, '%s | %s' % (got, said[-300:]))
 
 
 # The claim's preserved binary (S380 (a)): E2 and E3 refuse any other, by its sha256, and ask it its `id name`. It is
@@ -538,7 +563,7 @@ def paths_path(book, fails, skipped):
         check('an engine with no executable at its unit fails the stage before the launch is recorded (no void spent)',
               'names no executable; nothing is launched' in got and
               [r[2] for r in rows if r[1] == 'e1-nine:Puffin 5.0'] == [] and
-              [r[2] for r in rows if r[1] == 'e1-nine:Leorik 2.1'] == ['launch', 'played'],
+              [r[2] for r in rows if r[1] == 'e1-nine:Leorik 2.1'] == ['launch', 'opened', 'done', 'played'],
               '%s | ledger %s' % (got[-250:], [(r[1], r[2]) for r in rows]))
 
 

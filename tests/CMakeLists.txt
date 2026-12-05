@@ -833,8 +833,9 @@ set_tests_properties(test_s368_bounds PROPERTIES LABELS "fast" TIMEOUT 60)
 # a round count that splits them and one that does not, a partial overlap flagged); the fit against exact
 # scores and against ordo on planted games when ordo is on PATH; the zero, e1, e2, e3, o-read and count modes
 # end to end on planted runs and records, S375's two pooled sets among them, with ordo replaced by the fit;
-# both sides of every decision rule. ~15 s beside a six-worker Stockfish run, stdlib only, nothing built, no
-# engine.
+# count's and counts' ledger rows, intent before any input is opened, their refusal of a script off HEAD and of
+# a rerun under other scripts without --supersede, and the supersede row with it (S397); both sides of every
+# decision rule. ~15 s beside a six-worker Stockfish run, stdlib only, nothing built, no engine.
 add_test(NAME test_s380_causes
          COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S380_causes.py --self-test)
 set_tests_properties(test_s380_causes PROPERTIES LABELS "fast" TIMEOUT 60)
@@ -857,13 +858,15 @@ set_tests_properties(test_s380_stage PROPERTIES LABELS "fast" TIMEOUT 120 SKIP_R
 # a census the reader gives no verdict on, void on an empty census, a row cut short, a census never taken and a
 # foreign load (one more launch allowed), a unit void twice not launched again, a process left alive stopping
 # the next hub, the ruled stop (TERM to the stage's group) recorded void by the trap, a short PGN void before
-# played. And the paths after `run`'s change of directory (S380's two defects of 2026-12-04): every game stage
+# played, a relaunch under a changed script voided at `counts` without --supersede and played with it (S397).
+# And the paths after `run`'s change of directory (S380's two defects of 2026-12-04): every game stage
 # and O launched from the root by the stage's relative path with relative arguments, the stub fastchess refusing an
 # empty or non-executable cmd= as fastchess does, a stub oracle (O's python, no Stockfish) refusing a path that
 # does not resolve from where it starts, and an engine gone between two hubs failing the stage before that hub's
 # launch is recorded. E2 and E3 ask the claim's preserved binary its id name: without it those two launches are
 # skipped, every other check runs, and the test exits 77 unless one failed (a partial run is never a pass).
-# ~62 s, ~47 CPU-s in all beside a six-worker Stockfish run (2026-12-05).
+# ~62 s, ~47 CPU-s in all beside a six-worker Stockfish run (2026-12-05); 64 s, 41 CPU-s with S397's two
+# relaunch checks, the machine lightly loaded (2026-12-05).
 add_test(NAME test_s380_stage_run
          COMMAND python3 -I ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py run)
 set_tests_properties(test_s380_stage_run PROPERTIES LABELS "fast" TIMEOUT 300 SKIP_RETURN_CODE 77)

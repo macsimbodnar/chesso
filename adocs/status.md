@@ -7,6 +7,26 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-05, by hand.
 
+## 2026-12-05 20:54: S397 closed; S126's landing and S351 still held; S350 in progress
+
+- **S397 is closed** (this commit). `count` and `counts` of `adocs/data/S380_causes.py` refuse scripts that are not HEAD's
+  blobs and write their intent and outcome to S380's ledger, `count` as the unit `count` with the ledger among its
+  inputs, `counts` as the stage's unit, its outcome, when it counts or refuses the PGN, naming the PGN's sha256 and its
+  count or refusal; the stage passes `counts` its method, unit and any supersede. Self-test 131 -> 153 ok, 22 checks
+  added (20 red on `cfaea8c`'s functions, 2 passing on them by design), 12 mutants and the fast check's 3 `--supersede`
+  survivors killed; `test_s380_stage.py`'s two exact-row checks re-pinned on ruling A, and two checks added pinning a
+  relaunch under changed scripts (`run` 21 -> 23 ok). Known limitation, pinned as it stands and not fixed or filed: a
+  unit relaunched under other scripts than its first `counts` run's is voided at `counts`, after its games, without
+  `--supersede` (S380 closed, nothing runs its stage again). No S380 reading, ledger row or count touched; the live
+  ledger's sha256 unchanged.
+- **Ruled by the coordinator, shown to the owner:** the two exact-row expectations of `tests/test_s380_stage.py`
+  name the new sequence (`launch, opened, done, played` and `launch, opened, done, void`), since the stage now writes
+  the `counts` rows; filtering the rows out and writing them under another unit were refused.
+- **Unchanged since the entries below:** S126's landing is prepared and held for the owner's two rulings; S351 is
+  written and reviewed and lands after it.
+- **Next:** S350 (`tools/gate.sh <ref>` and `--build-parent`), in progress in its worktree; then S359, S364, S373,
+  S345, S358 in the Open list's order.
+
 ## 2026-12-05 19:37: S396 closed; S126's landing and S351 still held; S397 in progress
 
 - **S396 is closed** (this commit). `adocs/data/S368_bounds.py --self-test` now kills a mop-up reach without its
