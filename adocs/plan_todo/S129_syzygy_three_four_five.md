@@ -93,3 +93,43 @@ and knight, queen against rook, rook and pawn against rook (DEC-381 (3)) -- as a
 with it and not ruled: a hand-written bishop-and-knight term from a published description, with a direct guard test
 and a non-regression SPRT in S369's form (the triage's option (d) of 2026-12-02). It was not put to the owner on
 2026-12-04 (DEC-392 (2)) and is asked beside this step when phase three takes it up.
+
+## Read 2026-12-06 by S345 (1): no independent description exists; proposed "keep as a different step"
+
+Written by S345 (`2026-12-01_plan_adversarial-F12`). No `accepts:` line is rewritten. The reading, every source
+opened and every source declined with its reason, the test applied and the exposure log are
+`adocs/data/S345_tablebase_sources.md`. The decision is the owner's; this step is carried to phase three whatever it
+says (DEC-392 (2)). Round two of the same day, after S345's fast check, added four sources (two more of the
+designer's threads read, R15 and R16; two declined) and reclassified two; the answer did not move.
+
+- **The answer: no.** No description of the three-to-five-man compressed format exists that is independent of a
+  generator's or prober's source and complete enough to write a prober from. The test: the author learned the format
+  by designing it or from the files, not from source (T1); prose, not a walk through the source in its own
+  identifiers (T2); readable and implementable (T3); completeness judged apart (T4). The designer's own prose
+  (forum posts of 2013 to 2020, the generator's README) and the Chess Programming Wiki pass T1 to T3 and describe the
+  design only: two files, the five-valued WDL50+ and one-sided DTZ50+, 64-byte blocks, a Re-Pair variant, don't-care
+  values and capture resolution, per-table index orderings. None gives the header, the index function, the block
+  tables, the DTZ map or the exact capture rule, and the compression's serialisation is given only in outline (the
+  designer's 2018 posts: the pair tree's entry width, a length byte a symbol, canonical code lengths stored as
+  counts; not their byte order or where they sit). The one first-hand text that
+  reaches the layout, the designer's two posts of 2022-10-15 and 10-16, is written in his source's identifiers with
+  code fragments and fails T2; it was not read. A Stack Exchange answer of 2018 says in its first sentence that it is
+  "based on the probing code, the generator" and fails T1; not read.
+- **So the step as written stops**, as this file's 2026-10-08 section requires, and its retirement is a decision.
+- **Proposed instead, "keep as a different step": an own retrograde generator for three and four men, inside the
+  engine.** Its tables are the project's own data (DEC-016), it needs no supplied file, so it also plays where no
+  tablebase is supplied (DEC-365), and its algorithm has an independent literature (Thompson 1986; Wu and Beal
+  2001-2002). Of the three endings DEC-381 (3) leaves to this step, bishop and knight against king and queen against
+  rook have four men and rook and pawn against rook five; the rook and two bishops against a bare king that its
+  context also lists have three and four.
+  The 35 three- and four-man tables hold 160 million positions both sides, 38 MiB at 2 bits (arithmetic,
+  `adocs/data/S345_table_sizes.py`); all five-man tables 33 billion, which needs a file format of the project's own.
+  Unmeasured: generation time, the rating list's view of engine-computed tables, and the distance metric conversion
+  within the fifty-move rule needs (DTZ50, or the simpler DTM). The hand-written bishop-and-knight term carried with
+  this step would be subsumed by a four-man table.
+- **The other options**, for the owner's ruling: keep the Syzygy route by admitting the designer's 2022 posts and
+  recovering what they leave open from the freely redistributable files with another engine's binary as the oracle
+  (cost unknown and large); Fathom (refused, DEC-258 (9)); retire outright, the conversion rates staying a stated
+  limitation (S390).
+- **The step route (A) would file**, its goal, accepts and excludes: `adocs/data/S345_tablebase_sources.md`, the
+  section "Proposed step, pending the owner's route". It is filed only if the owner rules (A).

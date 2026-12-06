@@ -7,6 +7,141 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-06, by hand.
 
+## 2026-12-06 07:22: S345 closed, S401 and S402 filed for phase three; S126's landing and S351 still held; S358 in progress
+
+- **S345 is closed** (this commit; `2026-12-01_plan_adversarial-F12`). Its first two fast checks read "not fit to
+  commit". Round two fixed round one's six findings. Round three removed a generator source identifier that round
+  two had quoted, held every estimate's upper corner to the measured cycles, corrected the floor wording, and moved
+  the re-take to S388.
+  - **Part (1)** (`adocs/data/S345_tablebase_sources.md`): no description of the three-to-five-man Syzygy format
+    exists that is independent of a generator's or prober's source. Sixteen sources were read and thirteen
+    declined. Proposed: "keep as a different step", an own retrograde generator for three and four men. The answer is
+    written into S129's file. The generator's step text, goal and accepts, is at the end of the sources file, to be
+    filed only on route (A).
+  - **Part (2)** (`adocs/data/S345_profile_audit.md`): a callgrind profile of `chesso bench` and pos11 on
+    `02c12ad`. The profiled `.text` is byte-identical to the timed build, and its instructions are within 0.07 % of
+    `tools/perf_counters`'.
+  - **The five largest costs by source function** (bench / pos11; prologue apart):
+
+    | | function | bench | pos11 |
+    |---|---|---|---|
+    | 1 | the expensive evaluation stage's own lines | 11.58 % | 11.49 % |
+    | 2 | `negamax_at` | 9.52 % | 9.94 % |
+    | 3 | the selection sort | 9.47 % | 9.11 % |
+    | 4 | `generate_moves_body` | 4.44 % | 4.25 % |
+    | 5 | `threat_terms` | 4.13 % | 4.46 % |
+    | next | the slider lookups | 7.41 % | 7.10 % |
+- **Filed for phase three**, each with INV-6's proof as its first accept:
+  - **S401**, the move picker: the same first-maximum pick without a data-dependent branch. Estimate +4 to +10 %.
+  - **S402**, a per-square magic entry with the shift precomputed. Estimate +0.8 to +1.5 %, under DEC-266's 2 %
+    threshold and above every A/A floor measured here (0.14 to 0.78 %).
+- **Ranked** (written into S032's and S030's files): S401; S032 (+2.2 to +4.6 %); S402; then S030 last (a guess,
+  0 to +0.5 %, at and under the floors), **proposed retired**.
+- **The release baseline** is re-taken on the frozen tree: S388's 2026-12-06 amendment, in its compile window. It
+  records the three per-call numbers, and the inclusive count at the evaluation's two entry points, while both stay
+  out of line. That count is the one a network is compared against, and S391's record cites the reading.
+- **Open for the owner, for phase three:** S129's route (A own generator, recommended; B; C; D) and S030's
+  retirement, in DEC-265's form below.
+- **Three fast checks.** The first read the copying side clean and every profile figure reproducing byte for byte,
+  and asked for the proposed steps to be filed, the per-call baseline relabelled, four sources added and two
+  estimates derived. The second found one generator identifier quoted from a designer's post in the sources reading
+  (removed, name and value; T2 now states the rule) and two upper corners above what their basis supports. The
+  third reads fit to commit, with three notes not acted on: the audit's cross-check divides by the counters'
+  instructions and says "the run's"; each upper corner is a ceiling that fits the measured cycles, not an expected
+  price; S391's own file does not name the release reading, which S388's amendment and this plan's entry do.
+- **Ruled by the coordinator, shown to the owner (DEC-400):** S401 and S402 are carried to phase three by name; the
+  release's evaluation cost is re-taken on the frozen tree in S388's window and S391's record cites that reading;
+  S129's route and S030's retirement stay the owner's, asked below. S126 has read H1, so S389 is played whatever
+  lands; S401 still waits for phase three under DEC-392 (1) unless the owner pulls it forward.
+- **Open for the owner, unchanged:** the two answers S126's landing waits on, S389's anchors, the three `AGENTS.md`
+  changes, S373's choice (a); each stands whole in the sections below and in the step files they name.
+- **In progress:** S358 (the archive pass) in its worktree; it deletes nothing.
+- **Next:** S358's close; then S404 and S405, the gate's fillers, which wait on nothing. S126's landing and S351
+  stay held on the owner's two answers.
+
+**Question 1 for the owner, for phase three (DEC-265): Which route does S129 take in phase three?**
+
+**Why it is asked.** S129 was kept on the condition that an independent description of the Syzygy format exists
+(DEC-258: "If none does, the step stops and is retired by a decision"). S345 found none.
+
+- The designer's own prose, his README and the wiki describe the design, not the file. Three spans of prose are in
+  question: forum posts of 2013 to 2020, a 2018-2019 thread that outlines how the compression is stored, and a 2013
+  thread on generation.
+- The one text by the designer that reaches the file's layout (two posts, 2022-10-15 and 10-16) is written in his
+  source's field names, with code fragments.
+- A Stack Exchange answer says it is based on the probing code.
+
+DEC-392 (2) carries S129 to phase three anyway, so its route has to be decided then. Two of the routes turn on how
+the COPYING rule reads, which is the owner's call (DEC-381 (5) says so of its sentence on data). The agent cannot
+settle it from the code or the record.
+
+**What each answer implies.**
+
+- **(A) An own retrograde generator, three and four men, inside the engine** (recommended). The step text, goal and
+  accepts, is at the end of `adocs/data/S345_tablebase_sources.md`, to be filed if you choose this.
+  - *Changes:* S129 becomes a generator plus probing of the project's own tables, built at start-up or per table on
+    demand. There is no Syzygy file, no `SyzygyPath` and no prober.
+  - *Costs:*
+    - a generator from the literature (Thompson 1986; Wu and Beal 2001-2002);
+    - a distance metric for conversion within the fifty-move rule (DTZ50, or the simpler DTM);
+    - memory: 38 MiB at 2 bits or 152 MiB at a byte for all 35 tables;
+    - then an SPRT with adjudication off, and DEC-143's A/A.
+  - *Risks:*
+    - start-up or first-probe time is unmeasured;
+    - five-man endings such as rook and pawn against rook stay unanswered unless a five-man file format of the
+      project's own follows (33 billion positions, 7.8 GiB at 2 bits);
+    - the rating list may not admit tables an engine computes itself: DEC-085 and DEC-089 record no such condition,
+      and nobody has asked.
+  - *Unmeasured:* the gain, as for Syzygy at three to five men.
+  - *Why recommended:*
+    - it answers every ending DEC-381 lists as drawn from won positions except rook and pawn against rook, with no
+      copying question;
+    - it also plays where nobody supplies files (DEC-365's gap);
+    - it subsumes the bishop-and-knight term carried with S129.
+- **(B) Keep the Syzygy prober, admitting the designer's 2022 posts** as a description: T2 is waived for the
+  format's own designer. What the posts leave open is recovered by black-box work on the freely redistributable
+  files, with another engine's binary as the oracle (DEC-016 allows the binary).
+  - *Changes:* S129's accepts stand.
+  - *Costs:* unknown and large. The posts reportedly cover the WDL file only (a search summary's account,
+    unverified). DTZ, the index function and most of the compression's serialisation would be reverse-engineered;
+    the 2018-2019 thread outlines the latter.
+  - *Risks:* the provenance story rests on a ruling that a text in the source's own identifiers is a description.
+    The step can fail late.
+  - *Unmeasured:* the gain, and whether the posts suffice for WDL.
+- **(C) Fathom (MIT).** An exception to the COPYING rule, and a dependency. Refused before (DEC-258 (9)). Cheapest
+  in agent time; the exception is the cost.
+- **(D) Retire S129 outright.**
+  - *Changes:* the conversion rates stay a stated limitation (S390's notes).
+  - *Costs:* none.
+  - *Risks:* nothing answers DEC-381 (3)'s endings except the carried bishop-and-knight term, which is unruled.
+
+**Question 2 for the owner, for phase three (DEC-265): Is S030 retired?**
+
+**Why it is asked.** S345 (3) ranks S030 last on the profile, and retiring a step is a decision; decisions belong to
+the owner. The case:
+
+- The move list does not miss: its code holds under 0.1 % of the modelled cycles in L1 misses on both workloads.
+- A 16-bit move leaves the table entry at 18 bytes, three to a cluster, as now.
+- Its worth is a guess of 0 to +0.5 %. That sits at and under the A/A floors DEC-266 reads a timing against (0.14 to
+  0.78 % in the six sessions here), for a change across six areas with a known neutrality trap at the countermove key.
+
+The agent cannot rule it.
+
+**What each answer implies.**
+
+- **Retire** (recommended).
+  - *Changes:* S030 goes to a decision, and its file's history stays.
+  - *Costs:* none.
+  - *Risks:* if a later profile, on the network engine, finds the move's width matters, the step is rewritten from
+    its file.
+  - *Unmeasured:* the real speed change, which the profile puts at or under what this machine resolves.
+  - *Why recommended:* a step whose guessed best case sits at the measured floors may not produce a verdict here, and
+    it costs six areas of change.
+- **Keep it carried** as DEC-394 has it.
+  - *Changes:* nothing now; it waits for the network's accumulator code.
+  - *Costs:* a re-read at phase three.
+  - *Risks:* agent time on a change that cannot be shown to pay.
+
 ## 2026-12-06 06:45: S400 closed, S403 to S405 filed; S126's landing and S351 still held; S345 in its second round
 
 - **S400 is closed** (this commit). `tools/gate.sh` now judges only the tree a commit holds, in both modes and

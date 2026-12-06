@@ -550,7 +550,7 @@ stated exemption for the two reserve files.
 
 ### 2026-12-01_plan_adversarial-F12 — low — The tail of part D is three steps priced at or below what the instruments resolve, and S129's free feasibility check has not been made
 
-Status: planned -- S345
+Status: closed -- S345, 2026-12-06; no audit has re-run it since. Previously: planned -- S345
 
 **Evidence.**
 

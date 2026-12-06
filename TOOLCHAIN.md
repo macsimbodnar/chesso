@@ -224,6 +224,15 @@ samply record --save-only -r 2000 -o /tmp/prof.json.gz \
 tools/samply_report.py /tmp/prof.json.gz
 ```
 
+Without root, valgrind's callgrind is the fallback: it counts instructions
+instead of sampling, and it records at `perf_event_paranoid` 2 (`valgrind
+--tool=callgrind --cache-sim=yes --branch-sim=yes`). Its instruction counts
+matched `tools/perf_counters`' within 0.07 % once memset's `rep` iterations,
+which it counts one by one, were set aside; its cache and branch figures are a
+simulation of an older CPU, and it gives no cycles of this one.
+`adocs/data/S345_profile.sh` and `adocs/data/S345_profile.py` are the worked
+recipe (S345).
+
 ### clang-tidy-22
 
 No `xcrun`, no `-isysroot`: the SDK problem is Apple's. `build/compile_commands.json`

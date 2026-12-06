@@ -36,3 +36,33 @@ PEXT at 12.8 s against 13.5 s for magics on Kiwipete perft(6), so call it about
 path is now the one nothing exercises locally, and it stays built and
 perft-verified because BMI2 is not universal and pre-Zen 3 AMD runs PEXT in
 microcode, slower than magics.
+
+## Amended 2026-12-06 by S345 (3): the profile's price, and its rank
+
+Written by S345 (`adocs/data/S345_profile_audit.md`, its section "Next, the slider lookups"). No `accepts:` line is
+rewritten.
+
+- **What it targets, measured.** The slider lookups (`get_bishop_attacks`, `get_rook_attacks`, src/bitboard.hpp,
+  inlined at 85 and 86 sites) are 7.41 % of `chesso bench`'s instructions and 7.10 % of pos11's on `02c12ad`
+  (callgrind; its instruction counts match `tools/perf_counters`' within 0.07 %; `adocs/data/S345_profile_detail.txt`).
+  By line on bench: the mask 1.52 %, the magic multiply 1.31 %, the shift 2.61 %, the table load 1.86 %, and the
+  queen's call line 0.12 %. PEXT takes the first three into one instruction.
+- **Its worth, an estimate:** −4.4 to −4.9 % instructions, **+2.2 to +4.6 % nps** on bench and +2.1 to +4.3 % on
+  pos11. Not a measurement. The removed instructions are costed at 0.25 cycles each at the low end and, at the high
+  end, at the largest price consistent with the measured cycles once every misprediction in the run carries the
+  model's least price (0.455 on bench, 0.460 on pos11). The chain's shortening (and, multiply and shift, 5 cycles;
+  PEXT 3) is not counted (`adocs/data/S345_profile.py detail`, "Estimates"; the audit names the assumptions). The
+  low corner sits just above DEC-266's 2 % threshold, below which its stricter method applies, and the band falls
+  below the threshold if the removed work sat in issue slots that were idle anyway, which the estimate cannot
+  exclude. So the timing is planned by DEC-266's method (the 2026-12-01 amendment above), which reads a result on
+  either side of 2 %. Every corner is above the A/A floors of the six sessions S345's audit cites (0.14 to 0.78 %).
+  The "about 1 % of perft" below stands beside the published pair it quotes, 13.5 s against 12.8 s, which is 5.2 %
+  of perft time; this profile prices the search directly instead.
+- **Its portable half is a separate step, S402.** GCC rebuilds `64 - relevant_bits[index]` at every lookup, 6.6
+  instructions a bishop site and 4.3 a rook site statically, 2.61 % of bench's instructions. One entry per square
+  holding mask, magic and the shift already subtracted removes most of that on every platform, the Mac included:
+  estimate +0.8 to +1.5 %. If S402 lands first it is this step's fallback, and this step's own gain is the figure
+  above less S402's part, since both remove the shift lines.
+- **Rank: second of four** in S345's list, behind S401, the move picker (estimate +4 to +10 %), ahead of S402 and
+  S030. **Proposed: keep.** In phase two the evaluation's lookups go with the hand-written evaluation; the
+  generator's, SEE's, the gives-check test's and the pins' stay.

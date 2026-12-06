@@ -19559,3 +19559,38 @@ Consequences: S400 is closed. A gate on either machine refuses with `.DS_Store`,
               inputs outside `src/`: `CMakeLists.txt`, `cmake/`, `tests/`, `.clang-format`), S405 (a symlinked
               log, the marker printed when a signal stops the gate, a child leaving the group, `stty tostop`,
               and two cuts of the probe's clock that survive S400's rows).
+
+## DEC-400  2026-12-06  S345's two speed findings are carried to phase three as S401 and S402, and the release's evaluation cost is re-taken on the frozen tree at S388
+Tags:         planning, phase-one, phase-three, speed, profile, s345, s401, s402, s388, s391, s032, s030, s129, dec-392, dec-394, dec-266
+Context:      S345's second profile, on `02c12ad`, found two cuts meant to keep every node: the move picker's
+              selection sort (9.47 / 9.11 % of instructions on bench and pos11) and the shift rebuilt at every
+              slider lookup (2.61 / 2.55 %), estimated at +4 to +10 % and +0.8 to +1.5 %, derived from named
+              assumptions and not measured. Its accept (4) has findings become steps. Its amendment of 2026-12-04
+              reads no speed change into phase one, on two reasons: a speed change alters timed play and is
+              decided by measurement, with DEC-392 (1) naming S126 the release's only strength work; and on an H0
+              of S126 a speed change alone would force the release gauntlet. S126 has since read H1, so the
+              second reason no longer binds and the first does. The profile is also the hand-crafted
+              evaluation's cost a network is later compared against, and it was taken before S126's refit lands
+              and before the clean-up.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **S401 (the move picker) and S402 (a per-square magic entry) are carried to phase three by
+              name**, in part IV beside S032 and S030, in S345 (3)'s order: S401, S032, S402, S030. Each proves
+              by INV-6 that no node changes before any timing. The owner can pull S401 into phase one by saying
+              so; nothing else does.
+              (2) **The release's evaluation cost is re-taken on the frozen tree**, in S388's compile window,
+              with `adocs/data/S345_profile.sh run`: the three per-call numbers and the inclusive count at the
+              evaluation's two entry points. S391's record cites that reading.
+              (3) **S129's route in phase three and S030's retirement are the owner's**, asked in DEC-265's form
+              in `status.md`'s section of this date. Until ruled, both stay carried as DEC-392 (2) and DEC-394
+              have them, and the own-generator step S345 proposes is text in
+              `adocs/data/S345_tablebase_sources.md`, not a filed step.
+Why:          DEC-392 (1) is the owner's and names the release's strength work; and a baseline measured on the
+              tree that ships costs half an hour, where one inferred from an earlier tree cannot be checked later.
+Rejected:     Landing S401 in phase one on the coordinator's reading: its gain is an estimate, it alters timed
+              play, and it would re-open the tree S387 freezes. Recording the re-take in S391: its `excludes:`
+              forbids a new measurement. Inferring the release's cost from the two builds' symbol sizes: equal
+              sizes do not show equal code.
+Consequences: The Open list holds 50 entries. S388's entry and file carry the re-take; S391's are unchanged.
+              S032's entry no longer reads "about 1 %, under DEC-266's 2 % floor": DEC-266's floor is the
+              session's own A/A bound, 0.14 to 0.78 % over the six sessions on this machine, and 2 % is the
+              threshold under which its stricter protocol applies. `2026-12-01_plan_adversarial-F12` is closed.

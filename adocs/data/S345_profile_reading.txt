@@ -1,0 +1,529 @@
+
+=== bench: build-prof/src/chesso bench
+callgrind: Ir 10533016943, CEst 12708020363 (Ir / CEst 0.829); D1 misses 38356130, LL data misses 2776000, mispredicted branches 88342665 of 1186021138; self costs sum to the totals
+perf_counters on build/src/chesso, 5 runs, median: instructions 10382750560, cycles 5382035348, IPC 1.929, scaled 0; callgrind's Ir over those instructions 1.0145
+  without memset's rep iterations (148711590): Ir 10384305353, over those instructions 1.00015
+nodes 4586026: Ir per node 2296.8, CEst per node 2771.0
+calls per node (out-of-line calls only):
+  evaluate_mobility_and_king_safety         1526696    0.3329
+  cheap_score                               2244712    0.4895
+  make_move                                 3788735    0.8261
+  unmake_move                               7577470    1.6523
+  move_gives_check                          3930308    0.8570
+  see_ge                                    3495329    0.7622
+  score_move                                9687268    2.1123
+  tt_get_entry                              4563554    0.9951
+  tt_store_entry                            2415716    0.5268
+  generate_moves_body                       2179499    0.4752
+  generate_quiets                            374408    0.0816
+  quiescence                                2042333    0.4453
+  negamax_at                                2543693    0.5547
+  __memset                                      579    0.0001
+
+By symbol, self cost (inlined code counted in the symbol it was inlined into):
+  Ir share  CEst share              Ir  name
+    22.38 %      21.10 %      2356914925  int evaluate_mobility_and_king_safety<false>(board_t const*, pawn_shelter_t...  calls 1526696
+    20.56 %      20.29 %      2165632814  int negamax_at<false>(int, int, int, unsigned long, game_t*, search_state_t...  calls 2467354
+     6.48 %       6.30 %       682696271  see_ge(board_t const*, unsigned int, int)  calls 3495329
+     6.47 %       6.13 %       681251897  make_move(game_t*, unsigned int)  calls 3788735
+     4.64 %       4.22 %       489111357  score_move()  calls 9687268
+     4.64 %       4.20 %       488421229  cheap_score(board_t const*, pawn_entry_t const*)  calls 2244712
+     3.88 %       3.30 %       408811240  move_gives_check(board_t const*, unsigned int)  calls 3930308
+     2.82 %       2.80 %       297505172  quiescence(int, int, unsigned long, unsigned long, game_t*, search_state_t*...  calls 1276571
+     2.25 %       2.13 %       236760964  void unmake_move_impl<(color_t)0>(game_t*)  calls 1968431
+     2.19 %       2.00 %       230745345  void unmake_move_impl<(color_t)1>(game_t*)  calls 1820304
+     1.94 %       1.94 %       204320742  tt_store_entry()  calls 2415716
+     1.52 %       1.66 %       160093132  quiescence(int, int, unsigned long, unsigned long, game_t*, search_state_t*...  calls 765762
+     1.41 %       2.82 %       148710716  __memset_avx2_unaligned_erms  calls 578
+     1.32 %       1.50 %       139088221  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)1>(bb_tabl...  calls 553147
+     1.30 %       1.24 %       136726200  side_to_move_checkers(bb_tables_t const*, board_t const*)  calls 2734524
+     1.26 %       1.30 %       132567477  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)1>(bb_tabl...  calls 552103
+     1.19 %       1.17 %       125584609  int negamax_at<false>()  calls 30815
+     0.92 %       0.97 %        96523054  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*)  calls 1729279
+     0.88 %       1.04 %        92814558  pinned_pieces(bb_tables_t const*, board_t const*, int)  calls 3053392
+     0.88 %       0.96 %        92382911  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)2>(bb_tabl...  calls 130248
+     0.80 %       0.82 %        83923228  void pawn_pass<false>(unsigned long, unsigned long, pawn_entry_t*, int (*) ...  calls 209214
+     0.79 %       0.93 %        82742479  unsigned long generate_moves_body<()  calls 250595
+     0.75 %       1.64 %        79223642  tt_get_entry(transposition_table_t const*, board_t const*)  calls 4563554
+     0.73 %       0.84 %        77391699  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)2>(bb_tabl...  calls 120182
+     0.70 %       0.87 %        73212423  unsigned long generate_moves_body<()  calls 250634
+    92.69 %  in the 25 rows shown
+
+By source function, self cost (each instruction charged to the function whose source line it came from):
+  Ir share  CEst share              Ir  name
+    11.58 %      10.80 %      1219899855  evaluation.cpp:evaluate_mobility_and_king_safety
+     9.52 %       9.70 %      1003090526  search.cpp:negamax_at
+     9.47 %       9.36 %       997525592  search.cpp:pick_next_move
+     4.44 %       5.27 %       468083737  bitboard.cpp:generate_moves_body
+     4.13 %       3.84 %       434897801  evaluation.cpp:threat_terms
+     4.05 %       3.66 %       426845074  bitboard.hpp:get_bishop_attacks
+     3.24 %       3.32 %       341319056  search.cpp:quiescence
+     3.24 %       2.97 %       341038507  bitboard.hpp:get_rook_attacks
+     3.07 %       2.62 %       323498124  bitboard.cpp:move_gives_check
+     3.05 %       2.74 %       320816444  bitboard.cpp:see_ge
+     2.82 %       2.57 %       297127422  bitboard.cpp:make_move_impl
+     2.57 %       2.40 %       270962480  bitboard.cpp:unmake_move_impl
+     2.42 %       2.15 %       255113075  evaluation.cpp:score_move
+     2.11 %       1.98 %       222194339  bit
+     1.44 %       1.40 %       152151622  evaluation.hpp:quiet_history_sum
+     1.44 %       1.27 %       151697543  data_structures.hpp:(outside a function)
+     1.41 %       2.82 %       148711587  memset-vec-unaligned-erms.S
+     1.25 %       1.10 %       131243390  eval_tables.hpp:eval_remove_piece
+     1.22 %       1.24 %       128587845  transposition_table.cpp:tt_store_entry
+     1.00 %       1.17 %       105757733  bitboard.cpp:least_valuable_attacker
+     0.89 %       0.82 %        93485507  search.cpp:(outside a function)
+     0.83 %       0.87 %        87638708  evaluation.cpp:king_storm_features
+     0.83 %       0.97 %        87135201  bitboard.cpp:move_piece
+     0.81 %       1.00 %        85122625  bitboard.cpp:attackers_to_square
+     0.80 %       0.75 %        84761675  eval_tables.hpp:eval_add_piece
+     0.77 %       1.04 %        81596213  bitboard.cpp:pinned_to_king
+     0.76 %       1.07 %        80523260  bitboard.cpp:is_attacked_with_occupancy
+     0.70 %       0.67 %        73625629  bitboard.cpp:make_move
+     0.67 %       1.57 %        70096534  transposition_table.cpp:tt_get_entry
+     0.64 %       0.55 %        67856061  data_structures.hpp:continuation_entry
+    81.20 %  in the 30 rows shown
+
+By source function, simulated data misses and mispredicted branches (D1 38356130, LL 2776000, mispredicted 88342665; CEst charges 10, 100 and 10):
+  D1 share  LL share  mispredict share  name
+     0.38 %    0.00 %            21.43 %  search.cpp:pick_next_move
+     3.83 %    0.00 %            13.68 %  search.cpp:negamax_at
+     5.35 %    0.03 %            10.78 %  evaluation.cpp:evaluate_mobility_and_king_safety
+     2.33 %    0.03 %             8.71 %  bitboard.cpp:generate_moves_body
+     1.50 %    0.00 %             5.99 %  search.cpp:quiescence
+     9.24 %   27.64 %             1.97 %  transposition_table.cpp:tt_get_entry
+     8.57 %    0.30 %             1.74 %  bitboard.cpp:is_attacked_with_occupancy
+     7.48 %    0.06 %             1.61 %  bitboard.cpp:pinned_to_king
+    10.15 %    0.58 %             0.00 %  bitboard.cpp:attackers_to_square
+     0.00 %    0.00 %             4.25 %  bitboard.cpp:least_valuable_attacker
+     0.00 %    0.00 %             3.61 %  evaluation.cpp:threat_terms
+     6.51 %    0.10 %             0.00 %  evaluation.hpp:quiet_history_sum
+     0.34 %    0.00 %             2.62 %  transposition_table.cpp:tt_store_entry
+     6.12 %    0.00 %             0.00 %  bitboard.cpp:move_piece
+     6.06 %   67.23 %             0.00 %  memset-vec-unaligned-erms.S
+     0.20 %    0.00 %             2.35 %  bitboard.cpp:make_move_impl
+
+By source file:
+  Ir share  CEst share              Ir  name
+    26.87 %      25.34 %      2830284975  evaluation.cpp
+    26.00 %      26.57 %      2738122100  bitboard.cpp
+    25.95 %      25.90 %      2733001335  search.cpp
+     7.47 %       6.93 %       786739007  bitboard.hpp
+     2.43 %       2.12 %       255750146  data_structures.hpp
+     2.16 %       3.12 %       227967509  transposition_table.cpp
+     2.11 %       1.98 %       222194339  bit
+     2.05 %       1.85 %       216018223  eval_tables.hpp
+     1.82 %       1.72 %       192110414  evaluation.hpp
+     1.41 %       2.82 %       148711587  memset-vec-unaligned-erms.S
+     0.72 %       0.65 %        75877630  transposition_table.hpp
+     0.42 %       0.36 %        43808477  stl_algobase.h
+     0.26 %       0.22 %        27741888  move.h
+     0.13 %       0.13 %        14218833  bb_tables.hpp
+     0.12 %       0.13 %        12746277  correction_history.hpp
+    99.93 %  in the 15 rows shown
+
+Hottest source lines, self cost:
+  Ir share  CEst share  line
+     5.53 %       5.42 %  search.cpp:855  pick_next_move
+     3.72 %       3.69 %  search.cpp:854  pick_next_move
+     1.48 %       1.32 %  bitboard.hpp:52  get_bishop_attacks
+     1.41 %       2.82 %  memset-vec-unaligned-erms.S:328  memset-vec-unaligned-erms.S
+     1.13 %       0.99 %  bitboard.hpp:66  get_rook_attacks
+     1.10 %       0.95 %  bit:301  bit
+     0.99 %       0.84 %  bitboard.hpp:50  get_bishop_attacks
+     0.98 %       0.87 %  evaluation.cpp:3824  evaluate_mobility_and_king_safety
+     0.96 %       0.99 %  bit:263  bit
+     0.96 %       0.98 %  evaluation.cpp:3850  evaluate_mobility_and_king_safety
+     0.94 %       0.90 %  bitboard.hpp:67  get_rook_attacks
+     0.92 %       0.91 %  bitboard.hpp:53  get_bishop_attacks
+     0.80 %       0.78 %  evaluation.cpp:3843  evaluate_mobility_and_king_safety
+     0.77 %       0.89 %  bitboard.cpp:1369  least_valuable_attacker
+     0.76 %       0.66 %  evaluation.cpp:3852  evaluate_mobility_and_king_safety
+     0.73 %       0.61 %  evaluation.hpp:1206  quiet_history_sum
+     0.72 %       0.75 %  evaluation.cpp:3827  evaluate_mobility_and_king_safety
+     0.71 %       0.63 %  bitboard.cpp:375  generate_moves_body
+     0.69 %       0.89 %  bitboard.cpp:368  generate_moves_body
+     0.66 %       0.60 %  bitboard.hpp:51  get_bishop_attacks
+     0.65 %       0.58 %  bitboard.hpp:65  get_rook_attacks
+     0.64 %       0.60 %  evaluation.cpp:4073  evaluate_mobility_and_king_safety
+     0.64 %       0.54 %  data_structures.hpp:1307  continuation_entry
+     0.62 %       0.53 %  evaluation.cpp:4074  evaluate_mobility_and_king_safety
+     0.59 %       0.49 %  evaluation.cpp:3940  evaluate_mobility_and_king_safety
+     0.58 %       0.50 %  search.cpp:1591  (outside a function)
+     0.57 %       0.48 %  evaluation.cpp:4376  score_move
+     0.54 %       0.45 %  evaluation.cpp:3941  evaluate_mobility_and_king_safety
+     0.53 %       0.51 %  bitboard.hpp:64  get_rook_attacks
+     0.49 %       0.53 %  evaluation.hpp:1227  quiet_history_sum
+     0.48 %       0.74 %  bitboard.cpp:362  generate_moves_body
+     0.47 %       0.44 %  evaluation.cpp:800  neighbour_files
+     0.45 %       0.37 %  bitboard.cpp:1797  move_gives_check
+     0.45 %       0.43 %  search.cpp:2685  negamax_at
+     0.41 %       0.35 %  bitboard.cpp:1744  move_gives_check
+     0.40 %       0.36 %  evaluation.cpp:4366  score_move
+     0.38 %       0.37 %  evaluation.cpp:3423  king_storm_features
+     0.38 %       0.32 %  search.cpp:2769  negamax_at
+     0.37 %       0.31 %  bitboard.cpp:1793  move_gives_check
+     0.37 %       0.38 %  search.cpp:2795  negamax_at
+
+Call sites of the out-of-line leaf symbols (the search's own recursion left out, where inclusive cost means nothing): count, inclusive Ir share of the call, site
+  int evaluate_mobility_and_king_safety<false>(board_t const*, pawn_shelter_t...: 23.30 % inclusive through calls, 1526696 calls
+          1011263   15.53 %  evaluation.cpp:4138 in evaluate_lazy()
+           515433    7.77 %  evaluation.cpp:4138 in evaluate(board_t const*, pawn_table_t*)
+  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*): 20.98 % inclusive through calls, 1729279 calls
+          1147416   13.82 %  search.cpp:1197 in quiescence(int, int, unsigned long, unsigned lo...
+           581863    7.16 %  search.cpp:1197 in quiescence(int, int, unsigned long, unsigned lo...
+  see_ge(board_t const*, unsigned int, int): 6.48 % inclusive through calls, 3495329 calls
+          1196326    2.36 %  search.cpp:1421 in quiescence(int, int, unsigned long, unsigned lo...
+           612416    1.19 %  search.cpp:1421 in quiescence(int, int, unsigned long, unsigned lo...
+           569635    1.03 %  search.cpp:2869 in int negamax_at<false>(int, int, int, unsigned l...
+           506997    0.87 %  search.cpp:2919 in int negamax_at<false>(int, int, int, unsigned l...
+           352481    0.60 %  search.cpp:2893 in int negamax_at<false>(int, int, int, unsigned l...
+  make_move(game_t*, unsigned int): 6.47 % inclusive through calls, 3788735 calls
+          2240773    3.73 %  search.cpp:2976 in int negamax_at<false>(int, int, int, unsigned l...
+           849941    1.52 %  search.cpp:1460 in quiescence(int, int, unsigned long, unsigned lo...
+           430996    0.77 %  search.cpp:1460 in quiescence(int, int, unsigned long, unsigned lo...
+           180894    0.30 %  search.cpp:2976 in int negamax_at<false>()
+            32822    0.05 %  search.cpp:2976 in int negamax_at<false>(int, int, int, unsigned l...
+  cheap_score(board_t const*, pawn_entry_t const*): 4.96 % inclusive through calls, 2244712 calls
+          1729279    3.89 %  evaluation.cpp:4314 in evaluate_lazy()
+           515433    1.07 %  evaluation.cpp:4260 in evaluate(board_t const*, pawn_table_t*)
+  unmake_move(game_t*): 4.65 % inclusive through calls, 3788735 calls
+          2240773    2.64 %  search.cpp:3196 in int negamax_at<false>(int, int, int, unsigned l...
+           849941    1.13 %  search.cpp:1508 in quiescence(int, int, unsigned long, unsigned lo...
+           430996    0.57 %  search.cpp:1508 in quiescence(int, int, unsigned long, unsigned lo...
+           180894    0.21 %  search.cpp:3196 in int negamax_at<false>()
+            32822    0.04 %  search.cpp:3196 in int negamax_at<false>(int, int, int, unsigned l...
+  score_move(): 4.64 % inclusive through calls, 9687268 calls
+          4697976    2.47 %  search.cpp:2769 in int negamax_at<false>(int, int, int, unsigned l...
+          4337330    1.88 %  search.cpp:2686 in int negamax_at<false>(int, int, int, unsigned l...
+           265979    0.12 %  search.cpp:2686 in int negamax_at<false>()
+           188498    0.09 %  search.cpp:2769 in int negamax_at<false>()
+            64823    0.03 %  search.cpp:2686 in int negamax_at<false>(int, int, int, unsigned l...
+  move_gives_check(board_t const*, unsigned int): 3.88 % inclusive through calls, 3930308 calls
+          3386676    3.35 %  search.cpp:2953 in int negamax_at<false>(int, int, int, unsigned l...
+           210890    0.21 %  search.cpp:1394 in quiescence(int, int, unsigned long, unsigned lo...
+           182757    0.18 %  search.cpp:2953 in int negamax_at<false>()
+            99353    0.10 %  search.cpp:1394 in quiescence(int, int, unsigned long, unsigned lo...
+            36487    0.04 %  search.cpp:2953 in int negamax_at<false>(int, int, int, unsigned l...
+  generate_quiets(): 2.45 % inclusive through calls, 374408 calls
+           148152    1.19 %  search.cpp:2761 in int negamax_at<false>(int, int, int, unsigned l...
+           201908    1.10 %  search.cpp:2674 in int negamax_at<false>(int, int, int, unsigned l...
+             6950    0.06 %  search.cpp:2674 in int negamax_at<false>()
+             5897    0.05 %  search.cpp:2761 in int negamax_at<false>()
+             6951    0.03 %  search.cpp:2674 in int negamax_at<false>(int, int, int, unsigned l...
+  void unmake_move_impl<(color_t)0>(game_t*): 2.25 % inclusive through calls, 1968431 calls
+          1968431    2.25 %  bitboard.cpp:1243 in unmake_move(game_t*)
+  void unmake_move_impl<(color_t)1>(game_t*): 2.19 % inclusive through calls, 1820304 calls
+          1820304    2.19 %  bitboard.cpp:1241 in unmake_move(game_t*)
+  tt_store_entry(): 1.94 % inclusive through calls, 2415716 calls
+           592599    0.41 %  search.cpp:3379 in int negamax_at<false>(int, int, int, unsigned l...
+           444773    0.38 %  search.cpp:1284 in quiescence(int, int, unsigned long, unsigned lo...
+           438743    0.37 %  search.cpp:1567 in quiescence(int, int, unsigned long, unsigned lo...
+           290617    0.25 %  search.cpp:1513 in quiescence(int, int, unsigned long, unsigned lo...
+           228464    0.19 %  search.cpp:1567 in quiescence(int, int, unsigned long, unsigned lo...
+  __memset_avx2_unaligned_erms: 1.41 % inclusive through calls, 578 calls
+                8    1.27 %  string_fortified.h:59 in tt_reset(transposition_table_t*)
+                8    0.11 %  unique_ptr.h:1070 in iterative_deepening_search()
+                1    0.02 %  string_fortified.h:59 in initialize_game_const_data(game_t*)
+                8    0.00 %  string_fortified.h:59 in command_bench()
+                1    0.00 %  string_fortified.h:59 in uci_init()
+  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)1>(bb_tabl...: 1.32 % inclusive through calls, 553147 calls
+           548073    1.31 %  bitboard.cpp:577 in generate_captures()
+             5074    0.01 %  bitboard.cpp:577 in generate_captures()
+  side_to_move_checkers(bb_tables_t const*, board_t const*): 1.30 % inclusive through calls, 2734524 calls
+          1177767    0.56 %  search.cpp:1266 in quiescence(int, int, unsigned long, unsigned lo...
+           900615    0.43 %  search.cpp:1769 in int negamax_at<false>(int, int, int, unsigned l...
+           606426    0.29 %  search.cpp:1266 in quiescence(int, int, unsigned long, unsigned lo...
+            21827    0.01 %  search.cpp:1769 in int negamax_at<false>()
+            18417    0.01 %  search.cpp:1769 in int negamax_at<false>(int, int, int, unsigned l...
+  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)1>(bb_tabl...: 1.26 % inclusive through calls, 552103 calls
+           546347    1.24 %  bitboard.cpp:577 in generate_captures()
+             5756    0.02 %  bitboard.cpp:577 in generate_captures()
+  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)2>(bb_tabl...: 0.89 % inclusive through calls, 130248 calls
+           130248    0.89 %  bitboard.cpp:577 in generate_quiets()
+  pinned_pieces(bb_tables_t const*, board_t const*, int): 0.88 % inclusive through calls, 3053392 calls
+          1526696    0.45 %  evaluation.cpp:3804 in int evaluate_mobility_and_king_safety<false>(bo...
+          1526696    0.43 %  evaluation.cpp:3805 in int evaluate_mobility_and_king_safety<false>(bo...
+  void pawn_pass<false>(unsigned long, unsigned long, pawn_entry_t*, int (*) ...: 0.80 % inclusive through calls, 209214 calls
+           168866    0.64 %  evaluation.cpp:2723 in evaluate_lazy()
+            40348    0.16 %  evaluation.cpp:2723 in evaluate(board_t const*, pawn_table_t*)
+  unsigned long generate_moves_body<(): 0.79 % inclusive through calls, 250595 calls
+           248836    0.78 %  bitboard.cpp:573 in generate_captures()
+             1759    0.01 %  bitboard.cpp:573 in generate_captures()
+  tt_get_entry(transposition_table_t const*, board_t const*): 0.75 % inclusive through calls, 4563554 calls
+          2445708    0.40 %  search.cpp:1683 in int negamax_at<false>(int, int, int, unsigned l...
+          1276571    0.22 %  search.cpp:1166 in quiescence(int, int, unsigned long, unsigned lo...
+           765762    0.13 %  search.cpp:1166 in quiescence(int, int, unsigned long, unsigned lo...
+            32896    0.01 %  search.cpp:1683 in int negamax_at<false>(int, int, int, unsigned l...
+            30045    0.00 %  search.cpp:1683 in int negamax_at<false>()
+  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)2>(bb_tabl...: 0.75 % inclusive through calls, 120182 calls
+           120182    0.75 %  bitboard.cpp:577 in generate_quiets()
+  unsigned long generate_moves_body<(): 0.70 % inclusive through calls, 250634 calls
+           249105    0.69 %  bitboard.cpp:573 in generate_captures()
+             1529    0.00 %  bitboard.cpp:573 in generate_captures()
+  unsigned long generate_moves_body<(): 0.47 % inclusive through calls, 97779 calls
+            97749    0.47 %  bitboard.cpp:573 in generate_moves()
+               30    0.00 %  bitboard.cpp:573 in generate_moves()
+
+=== pos11: build-prof/src/chesso
+callgrind: Ir 87607542837, CEst 105439914967 (Ir / CEst 0.831); D1 misses 312827904, LL data misses 8318943, mispredicted branches 773949357 of 9010982208; self costs sum to the totals
+perf_counters on build/src/chesso, 5 runs, median: instructions 87109120721, cycles 45909353460, IPC 1.897, scaled 0; callgrind's Ir over those instructions 1.0057
+  without memset's rep iterations (443158948): Ir 87164383889, over those instructions 1.00063
+nodes 36598416: Ir per node 2393.8, CEst per node 2881.0
+calls per node (out-of-line calls only):
+  evaluate_mobility_and_king_safety        14351993    0.3921
+  cheap_score                              19961968    0.5454
+  make_move                                27843943    0.7608
+  unmake_move                              55687886    1.5216
+  move_gives_check                         36465389    0.9964
+  see_ge                                   24872965    0.6796
+  score_move                               92988944    2.5408
+  tt_get_entry                             36568138    0.9992
+  tt_store_entry                           21611188    0.5905
+  generate_moves_body                      19872815    0.5430
+  generate_quiets                           3497142    0.0956
+  quiescence                               17284261    0.4723
+  negamax_at                               19314155    0.5277
+  __memset                                    17242    0.0005
+
+By symbol, self cost (inlined code counted in the symbol it was inlined into):
+  Ir share  CEst share              Ir  name
+    22.35 %      21.14 %     19581164013  int evaluate_mobility_and_king_safety<false>(board_t const*, pawn_shelter_t...  calls 14351993
+    19.12 %      19.23 %     16750996394  int negamax_at<false>(int, int, int, unsigned long, game_t*, search_state_t...  calls 17566502
+     6.15 %       5.58 %      5385195011  cheap_score(board_t const*, pawn_entry_t const*)  calls 19961968
+     5.70 %       5.55 %      4994057347  make_move(game_t*, unsigned int)  calls 27843943
+     5.57 %       5.52 %      4880045759  see_ge(board_t const*, unsigned int, int)  calls 24872965
+     5.44 %       4.94 %      4766869928  score_move()  calls 92988944
+     4.33 %       3.70 %      3796370183  move_gives_check(board_t const*, unsigned int)  calls 36465389
+     2.80 %       2.75 %      2454751454  tt_store_entry()  calls 21611188
+     2.08 %       2.06 %      1824864627  quiescence(int, int, unsigned long, unsigned long, game_t*, search_state_t*...  calls 9018677
+     2.01 %       1.88 %      1757600227  void unmake_move_impl<(color_t)1>(game_t*)  calls 13923437
+     1.94 %       2.00 %      1697064089  int negamax_at<false>()  calls 884878
+     1.91 %       1.89 %      1672257549  void unmake_move_impl<(color_t)0>(game_t*)  calls 13920506
+     1.84 %       2.00 %      1609751554  quiescence(int, int, unsigned long, unsigned long, game_t*, search_state_t*...  calls 8265584
+     1.41 %       1.37 %      1239454750  side_to_move_checkers(bb_tables_t const*, board_t const*)  calls 24789095
+     1.37 %       1.63 %      1195952922  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)1>(bb_tabl...  calls 6004344
+     1.27 %       1.32 %      1114463177  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)1>(bb_tabl...  calls 5777796
+     1.07 %       1.18 %       939496730  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)2>(bb_tabl...  calls 1320636
+     1.06 %       1.21 %       931456730  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)2>(bb_tabl...  calls 1329097
+     1.06 %       1.01 %       929770583  is_attacked(bb_tables_t const*, board_t const*, unsigned char, color_t)  calls 18218233
+     0.95 %       1.07 %       831715270  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*)  calls 14808589
+     0.90 %       1.13 %       785403344  pinned_pieces(bb_tables_t const*, board_t const*, int)  calls 28703986
+     0.76 %       1.86 %       663185364  tt_get_entry(transposition_table_t const*, board_t const*)  calls 36568138
+     0.74 %       0.83 %       644179498  int negamax_at<false>(int, int, int, unsigned long, game_t*, search_state_t...  calls 503307
+     0.61 %       0.69 %       533135748  gen_masks_with_checkers(bb_tables_t const*, board_t const*, unsigned long)  calls 16245943
+     0.58 %       0.57 %       507137664  generate_captures()  calls 14446380
+    93.01 %  in the 25 rows shown
+
+By source function, self cost (each instruction charged to the function whose source line it came from):
+  Ir share  CEst share              Ir  name
+    11.49 %      10.71 %     10068644998  evaluation.cpp:evaluate_mobility_and_king_safety
+     9.94 %      10.44 %      8704488389  search.cpp:negamax_at
+     9.11 %       9.19 %      7982463129  search.cpp:pick_next_move
+     4.46 %       4.12 %      3906703931  evaluation.cpp:threat_terms
+     4.25 %       5.12 %      3719264638  bitboard.cpp:generate_moves_body
+     3.85 %       3.49 %      3375566134  bitboard.hpp:get_bishop_attacks
+     3.43 %       2.94 %      3003797459  bitboard.cpp:move_gives_check
+     3.17 %       2.97 %      2773418659  bitboard.hpp:get_rook_attacks
+     2.91 %       2.99 %      2547539774  search.cpp:quiescence
+     2.82 %       2.52 %      2473266392  evaluation.cpp:score_move
+     2.61 %       2.43 %      2288100183  bitboard.cpp:see_ge
+     2.49 %       2.30 %      2178180281  bitboard.cpp:make_move_impl
+     2.27 %       2.18 %      1989557766  bitboard.cpp:unmake_move_impl
+     1.91 %       1.81 %      1675515258  bit
+     1.73 %       1.64 %      1513819036  evaluation.hpp:quiet_history_sum
+     1.56 %       1.62 %      1368959374  transposition_table.cpp:tt_store_entry
+     1.28 %       1.25 %      1120550375  evaluation.cpp:passer_family_side
+     1.27 %       1.14 %      1113755389  data_structures.hpp:(outside a function)
+     1.21 %       1.59 %      1062775987  bitboard.cpp:is_attacked_with_occupancy
+     1.10 %       1.00 %       962435085  eval_tables.hpp:eval_remove_piece
+     0.91 %       0.98 %       794763625  evaluation.cpp:king_storm_features
+     0.87 %       0.75 %       763813520  evaluation.cpp:chebyshev
+     0.86 %       1.01 %       756687749  bitboard.cpp:least_valuable_attacker
+     0.84 %       0.79 %       735407990  search.cpp:(outside a function)
+     0.77 %       0.66 %       675114517  data_structures.hpp:continuation_entry
+     0.74 %       1.08 %       645379314  bitboard.cpp:pinned_to_king
+     0.73 %       0.92 %       641095908  bitboard.cpp:move_piece
+     0.72 %       0.62 %       634006856  transposition_table.hpp:tt_age
+     0.71 %       0.68 %       618434413  eval_tables.hpp:eval_add_piece
+     0.70 %       0.87 %       613585550  bitboard.cpp:attackers_to_square
+    80.71 %  in the 30 rows shown
+
+By source function, simulated data misses and mispredicted branches (D1 312827904, LL 8318943, mispredicted 773949357; CEst charges 10, 100 and 10):
+  D1 share  LL share  mispredict share  name
+     0.33 %    0.00 %            21.66 %  search.cpp:pick_next_move
+     3.92 %    0.00 %            14.76 %  search.cpp:negamax_at
+     4.77 %    0.09 %             9.07 %  evaluation.cpp:evaluate_mobility_and_king_safety
+     2.26 %    0.06 %             7.63 %  bitboard.cpp:generate_moves_body
+    11.80 %    0.76 %             2.33 %  bitboard.cpp:is_attacked_with_occupancy
+     8.60 %   94.01 %             3.16 %  transposition_table.cpp:tt_get_entry
+     9.98 %    0.09 %             1.35 %  bitboard.cpp:pinned_to_king
+     1.39 %    0.01 %             4.58 %  search.cpp:quiescence
+     0.31 %    0.00 %             3.76 %  transposition_table.cpp:tt_store_entry
+     8.80 %    0.90 %             0.00 %  bitboard.cpp:attackers_to_square
+     0.00 %    0.00 %             3.48 %  bitboard.cpp:least_valuable_attacker
+     0.00 %    0.00 %             2.99 %  evaluation.cpp:threat_terms
+     7.01 %    0.01 %             0.00 %  evaluation.hpp:quiet_history_sum
+     6.16 %    0.00 %             0.00 %  bitboard.cpp:move_piece
+     5.81 %    0.75 %             0.00 %  bitboard.hpp:get_rook_attacks
+     0.11 %    0.00 %             2.30 %  bitboard.cpp:make_move_impl
+
+By source file:
+  Ir share  CEst share              Ir  name
+    28.67 %      27.06 %     25114986560  evaluation.cpp
+    25.79 %      26.36 %     22589751077  search.cpp
+    24.71 %      25.88 %     21651703982  bitboard.cpp
+     7.17 %       6.71 %      6277683152  bitboard.hpp
+     2.65 %       3.83 %      2322000796  transposition_table.cpp
+     2.39 %       2.12 %      2093082573  data_structures.hpp
+     2.14 %       2.00 %      1876920614  evaluation.hpp
+     1.91 %       1.81 %      1675515258  bit
+     1.80 %       1.69 %      1581102472  eval_tables.hpp
+     1.08 %       0.96 %       948244841  transposition_table.hpp
+     0.55 %       0.47 %       482969969  stl_algobase.h
+     0.51 %       0.50 %       443158945  memset-vec-unaligned-erms.S
+     0.30 %       0.26 %       266569650  move.h
+     0.16 %       0.18 %       143523406  correction_history.hpp
+     0.07 %       0.08 %        61740201  memmove-vec-unaligned-erms.S
+    99.91 %  in the 15 rows shown
+
+Hottest source lines, self cost:
+  Ir share  CEst share  line
+     5.31 %       5.34 %  search.cpp:855  pick_next_move
+     3.58 %       3.59 %  search.cpp:854  pick_next_move
+     1.44 %       1.28 %  bitboard.hpp:52  get_bishop_attacks
+     1.12 %       1.00 %  bitboard.hpp:66  get_rook_attacks
+     1.09 %       0.99 %  evaluation.cpp:3824  evaluate_mobility_and_king_safety
+     1.06 %       0.91 %  bit:301  bit
+     0.91 %       0.90 %  bitboard.hpp:67  get_rook_attacks
+     0.90 %       0.77 %  bitboard.hpp:50  get_bishop_attacks
+     0.89 %       0.86 %  bitboard.hpp:53  get_bishop_attacks
+     0.88 %       0.73 %  evaluation.hpp:1206  quiet_history_sum
+     0.81 %       0.85 %  bit:263  bit
+     0.77 %       0.69 %  bitboard.cpp:375  generate_moves_body
+     0.76 %       0.65 %  data_structures.hpp:1307  continuation_entry
+     0.76 %       0.75 %  evaluation.cpp:3850  evaluate_mobility_and_king_safety
+     0.72 %       0.62 %  transposition_table.hpp:29  tt_age
+     0.72 %       0.69 %  evaluation.cpp:4073  evaluate_mobility_and_king_safety
+     0.70 %       0.60 %  evaluation.cpp:4074  evaluate_mobility_and_king_safety
+     0.68 %       0.57 %  evaluation.cpp:4376  score_move
+     0.67 %       0.56 %  evaluation.cpp:3940  evaluate_mobility_and_king_safety
+     0.67 %       0.78 %  bitboard.cpp:1369  least_valuable_attacker
+     0.63 %       0.81 %  bitboard.cpp:368  generate_moves_body
+     0.63 %       0.58 %  bitboard.hpp:51  get_bishop_attacks
+     0.63 %       0.57 %  bitboard.hpp:65  get_rook_attacks
+     0.62 %       0.67 %  evaluation.cpp:3827  evaluate_mobility_and_king_safety
+     0.61 %       0.51 %  evaluation.cpp:3941  evaluate_mobility_and_king_safety
+     0.60 %       0.61 %  evaluation.cpp:3843  evaluate_mobility_and_king_safety
+     0.59 %       0.62 %  evaluation.hpp:1227  quiet_history_sum
+     0.53 %       0.47 %  evaluation.cpp:3852  evaluate_mobility_and_king_safety
+     0.52 %       0.45 %  search.cpp:1591  (outside a function)
+     0.51 %       0.51 %  bitboard.hpp:64  get_rook_attacks
+     0.51 %       0.50 %  memset-vec-unaligned-erms.S:328  memset-vec-unaligned-erms.S
+     0.50 %       0.42 %  bitboard.cpp:1797  move_gives_check
+     0.49 %       0.47 %  search.cpp:2685  negamax_at
+     0.48 %       0.45 %  evaluation.cpp:800  neighbour_files
+     0.46 %       0.39 %  bitboard.cpp:1744  move_gives_check
+     0.45 %       0.39 %  search.cpp:2686  negamax_at
+     0.45 %       0.41 %  evaluation.cpp:4366  score_move
+     0.43 %       0.68 %  bitboard.cpp:362  generate_moves_body
+     0.42 %       0.35 %  bitboard.cpp:1793  move_gives_check
+     0.42 %       0.37 %  evaluation.cpp:4364  score_move
+
+Call sites of the out-of-line leaf symbols (the search's own recursion left out, where inclusive cost means nothing): count, inclusive Ir share of the call, site
+  int evaluate_mobility_and_king_safety<false>(board_t const*, pawn_shelter_t...: 23.30 % inclusive through calls, 14351993 calls
+          9198614   14.94 %  evaluation.cpp:4138 in evaluate_lazy()
+          5153379    8.35 %  evaluation.cpp:4138 in evaluate(board_t const*, pawn_table_t*)
+  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*): 21.59 % inclusive through calls, 14808589 calls
+          8093832   11.20 %  search.cpp:1197 in quiescence(int, int, unsigned long, unsigned lo...
+          6714757   10.39 %  search.cpp:1197 in quiescence(int, int, unsigned long, unsigned lo...
+  cheap_score(board_t const*, pawn_entry_t const*): 7.27 % inclusive through calls, 19961968 calls
+         14808589    5.43 %  evaluation.cpp:4314 in evaluate_lazy()
+          5153379    1.84 %  evaluation.cpp:4260 in evaluate(board_t const*, pawn_table_t*)
+  make_move(game_t*, unsigned int): 5.70 % inclusive through calls, 27843943 calls
+         15580212    3.14 %  search.cpp:2976 in int negamax_at<false>(int, int, int, unsigned l...
+          4823045    1.02 %  search.cpp:1460 in quiescence(int, int, unsigned long, unsigned lo...
+          4202131    0.89 %  search.cpp:1460 in quiescence(int, int, unsigned long, unsigned lo...
+          1591708    0.32 %  search.cpp:2976 in int negamax_at<false>()
+           678509    0.14 %  search.cpp:2976 in int negamax_at<false>(int, int, int, unsigned l...
+  see_ge(board_t const*, unsigned int, int): 5.57 % inclusive through calls, 24872965 calls
+          6154633    1.43 %  search.cpp:1421 in quiescence(int, int, unsigned long, unsigned lo...
+          6536442    1.43 %  search.cpp:2869 in int negamax_at<false>(int, int, int, unsigned l...
+          4958207    1.16 %  search.cpp:1421 in quiescence(int, int, unsigned long, unsigned lo...
+          2122870    0.46 %  search.cpp:2893 in int negamax_at<false>(int, int, int, unsigned l...
+          1813188    0.39 %  search.cpp:2919 in int negamax_at<false>(int, int, int, unsigned l...
+  score_move(): 5.44 % inclusive through calls, 92988944 calls
+         38161067    2.41 %  search.cpp:2769 in int negamax_at<false>(int, int, int, unsigned l...
+         40742718    2.23 %  search.cpp:2686 in int negamax_at<false>(int, int, int, unsigned l...
+          4536603    0.24 %  search.cpp:2686 in int negamax_at<false>()
+          3135556    0.18 %  search.cpp:2769 in int negamax_at<false>()
+          2182747    0.12 %  search.cpp:2686 in int negamax_at<false>(int, int, int, unsigned l...
+  move_gives_check(board_t const*, unsigned int): 4.33 % inclusive through calls, 36465389 calls
+         29336140    3.49 %  search.cpp:2953 in int negamax_at<false>(int, int, int, unsigned l...
+          3208499    0.38 %  search.cpp:2953 in int negamax_at<false>()
+          1080981    0.13 %  search.cpp:2953 in int negamax_at<false>(int, int, int, unsigned l...
+          1071821    0.13 %  search.cpp:1394 in quiescence(int, int, unsigned long, unsigned lo...
+           972571    0.11 %  search.cpp:1394 in quiescence(int, int, unsigned long, unsigned lo...
+  unmake_move(game_t*): 4.11 % inclusive through calls, 27843943 calls
+         15580212    2.23 %  search.cpp:3196 in int negamax_at<false>(int, int, int, unsigned l...
+          4823045    0.75 %  search.cpp:1508 in quiescence(int, int, unsigned long, unsigned lo...
+          4202131    0.66 %  search.cpp:1508 in quiescence(int, int, unsigned long, unsigned lo...
+          1591708    0.22 %  search.cpp:3196 in int negamax_at<false>()
+           678509    0.10 %  search.cpp:3196 in int negamax_at<false>(int, int, int, unsigned l...
+  generate_quiets(): 2.81 % inclusive through calls, 3497142 calls
+          1688184    1.23 %  search.cpp:2674 in int negamax_at<false>(int, int, int, unsigned l...
+          1310089    1.16 %  search.cpp:2761 in int negamax_at<false>(int, int, int, unsigned l...
+           172137    0.13 %  search.cpp:2674 in int negamax_at<false>()
+           113193    0.10 %  search.cpp:2761 in int negamax_at<false>()
+            69063    0.06 %  search.cpp:2674 in int negamax_at<false>(int, int, int, unsigned l...
+  tt_store_entry(): 2.80 % inclusive through calls, 21611188 calls
+          5509543    0.61 %  search.cpp:3379 in int negamax_at<false>(int, int, int, unsigned l...
+          3489573    0.49 %  search.cpp:1567 in quiescence(int, int, unsigned long, unsigned lo...
+          3028666    0.43 %  search.cpp:1284 in quiescence(int, int, unsigned long, unsigned lo...
+          2612707    0.36 %  search.cpp:1567 in quiescence(int, int, unsigned long, unsigned lo...
+          2385804    0.33 %  search.cpp:1284 in quiescence(int, int, unsigned long, unsigned lo...
+  void unmake_move_impl<(color_t)1>(game_t*): 2.01 % inclusive through calls, 13923437 calls
+         13923437    2.01 %  bitboard.cpp:1241 in unmake_move(game_t*)
+  void unmake_move_impl<(color_t)0>(game_t*): 1.91 % inclusive through calls, 13920506 calls
+         13920506    1.91 %  bitboard.cpp:1243 in unmake_move(game_t*)
+  side_to_move_checkers(bb_tables_t const*, board_t const*): 1.41 % inclusive through calls, 24789095 calls
+          8316459    0.47 %  search.cpp:1769 in int negamax_at<false>(int, int, int, unsigned l...
+          8279534    0.47 %  search.cpp:1266 in quiescence(int, int, unsigned long, unsigned lo...
+          7017298    0.40 %  search.cpp:1266 in quiescence(int, int, unsigned long, unsigned lo...
+           600322    0.03 %  search.cpp:1769 in int negamax_at<false>()
+           337579    0.02 %  search.cpp:1769 in int negamax_at<false>(int, int, int, unsigned l...
+  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)1>(bb_tabl...: 1.37 % inclusive through calls, 6004344 calls
+          5945067    1.35 %  bitboard.cpp:577 in generate_captures()
+            59277    0.01 %  bitboard.cpp:577 in generate_captures()
+  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)1>(bb_tabl...: 1.27 % inclusive through calls, 5777796 calls
+          5717825    1.26 %  bitboard.cpp:577 in generate_captures()
+            59971    0.01 %  bitboard.cpp:577 in generate_captures()
+  unsigned long generate_moves_body<(color_t)0, false, (gen_type_t)2>(bb_tabl...: 1.08 % inclusive through calls, 1320636 calls
+          1320636    1.08 %  bitboard.cpp:577 in generate_quiets()
+  unsigned long generate_moves_body<(color_t)1, false, (gen_type_t)2>(bb_tabl...: 1.07 % inclusive through calls, 1329097 calls
+          1329097    1.07 %  bitboard.cpp:577 in generate_quiets()
+  is_attacked(bb_tables_t const*, board_t const*, unsigned char, color_t): 1.06 % inclusive through calls, 18218233 calls
+         18218233    1.06 %  evaluation.cpp:1166 in cheap_score(board_t const*, pawn_entry_t const*)
+  pinned_pieces(bb_tables_t const*, board_t const*, int): 0.90 % inclusive through calls, 28703986 calls
+         14351993    0.46 %  evaluation.cpp:3805 in int evaluate_mobility_and_king_safety<false>(bo...
+         14351993    0.44 %  evaluation.cpp:3804 in int evaluate_mobility_and_king_safety<false>(bo...
+  tt_get_entry(transposition_table_t const*, board_t const*): 0.76 % inclusive through calls, 36568138 calls
+         17537313    0.36 %  search.cpp:1683 in int negamax_at<false>(int, int, int, unsigned l...
+          9018677    0.19 %  search.cpp:1166 in quiescence(int, int, unsigned long, unsigned lo...
+          8265584    0.17 %  search.cpp:1166 in quiescence(int, int, unsigned long, unsigned lo...
+           884348    0.02 %  search.cpp:1683 in int negamax_at<false>()
+           502946    0.01 %  search.cpp:1683 in int negamax_at<false>(int, int, int, unsigned l...
+  __memset_avx2_unaligned_erms: 0.51 % inclusive through calls, 17241 calls
+              300    0.50 %  unique_ptr.h:1070 in iterative_deepening_search()
+                1    0.00 %  string_fortified.h:59 in initialize_game_const_data(game_t*)
+             6563    0.00 %  search.cpp:3894 in search(int, game_t*, search_state_t*, int, int)
+             6593    0.00 %  char_traits.h:447 in std::__cxx11::to_string(unsigned long)
+             2877    0.00 %  char_traits.h:447 in iterative_deepening_search()
+  unsigned long generate_moves_body<(): 0.48 % inclusive through calls, 928199 calls
+           928181    0.48 %  bitboard.cpp:573 in generate_moves()
+               18    0.00 %  bitboard.cpp:573 in generate_moves()
+  unsigned long generate_moves_body<(): 0.47 % inclusive through calls, 871434 calls
+           871382    0.47 %  bitboard.cpp:573 in generate_moves()
+               52    0.00 %  bitboard.cpp:573 in generate_moves()
+  unsigned long generate_moves_body<(): 0.43 % inclusive through calls, 1467691 calls
+          1460759    0.43 %  bitboard.cpp:573 in generate_captures()
+             6932    0.00 %  bitboard.cpp:573 in generate_captures()

@@ -1,0 +1,224 @@
+
+=== bench: 4586026 nodes, Ir 10533016943
+
+The selection sort, per line (Bc conditional branches, Bcm mispredicted, simulated):
+  search.cpp:852   Ir  0.01 %       791674  Bc           0  Bcm          0  D1mr        0  size_t best = i;
+  search.cpp:854   Ir  3.72 %    392189716  Bc    96540779  Bcm    7688881  D1mr        0  for (size_t j = i + 1; j < count; ++j) {
+  search.cpp:855   Ir  5.53 %    582287107  Bc    89244616  Bcm   10332429  D1mr   144609  if (scores[j] > scores[best]) { best = j; }
+  search.cpp:858   Ir  0.17 %     18278590  Bc     6391041  Bcm     906257  D1mr        0  if (best != i) {
+  search.cpp:859   Ir  0.04 %      3978505  Bc           0  Bcm          0  D1mr        0  std::swap(moves[i], moves[best]);
+  total: Ir 9.47 %, mispredicted 18927567 = 21.43 % of the run's
+
+The slider lookups, per line:
+  bitboard.hpp:50    Ir  0.99 %    104066292  D1mr     51972  occupancy &= tables->bishop_masks[index];
+  bitboard.hpp:51    Ir  0.66 %     69177887  D1mr    158535  occupancy *= bishop_magic_numbers[index];
+  bitboard.hpp:52    Ir  1.48 %    156230436  D1mr      4508  occupancy >>= 64 - bishop_relevant_bits_count[index];
+  bitboard.hpp:53    Ir  0.92 %     97370459  D1mr   1202193  return tables->bishop_attacks[index][occupancy];
+  bitboard.hpp:64    Ir  0.53 %     55413718  D1mr    435601  occupancy &= tables->rook_masks[index];
+  bitboard.hpp:65    Ir  0.65 %     68038942  D1mr    207540  occupancy *= rook_magic_numbers[index];
+  bitboard.hpp:66    Ir  1.13 %    118668607  D1mr      3967  occupancy >>= 64 - rook_relevant_bits_count[index];
+  bitboard.hpp:67    Ir  0.94 %     98917240  D1mr   1123472  return tables->rook_attacks[index][occupancy];
+  bitboard.hpp:76    Ir  0.12 %     12220384  D1mr   1559358  get_rook_attacks(tables, index, occupancy);
+  total: Ir 7.41 %
+
+The evaluation's piece loop, lines naming the pins, the area or the pawn attacks (S121):
+  evaluation.cpp:3802  Ir  0.10 %  const bb_t pawn_attacks[2] = {neighbour_files(board->bitboards[W_PAWN]) 
+  evaluation.cpp:3803  Ir  0.06 %  neighbour_files(board->bitboards[B_PAWN]) << 8};
+  evaluation.cpp:3804  Ir  0.12 %  const bb_t pinned[2] = {pinned_pieces(tables, board, WHITE),
+  evaluation.cpp:3805  Ir  0.13 %  pinned_pieces(tables, board, BLACK)};
+  evaluation.cpp:3822  Ir  0.35 %  const bb_t area = ~own & ~pawn_attacks[1 - colour];
+  evaluation.cpp:3843  Ir  0.80 %  if ((pinned[colour] >> square) & 1) {
+  evaluation.cpp:3847  Ir  0.15 %  const int count = count_bits(moves & area);
+  total: Ir 1.70 %
+
+Named source functions, self cost:
+   4.13 %  evaluation.cpp:threat_terms
+   0.00 %  evaluation.cpp:threat_piece_reach
+   0.23 %  bitboard.cpp:pinned_pieces
+   0.77 %  bitboard.cpp:pinned_to_king
+   0.59 %  evaluation.cpp:passer_family_side
+   0.08 %  evaluation.cpp:candidate_passers
+   0.00 %  evaluation.cpp:pawn_cells_reach
+   0.21 %  evaluation.cpp:outside_pawn_terms
+   0.32 %  evaluation.cpp:pawn_pass
+   0.12 %  evaluation.cpp:for_each_cell
+   0.24 %  evaluation.cpp:pawn_entry_of
+   0.01 %  evaluation.cpp:pawn_entry_fill
+   0.76 %  bitboard.cpp:is_attacked_with_occupancy
+
+The lazy shortcut: calls into the expensive stage by caller
+      515433 from evaluate(board_t const*, pawn_table_t*) (evaluation.cpp:4138)
+     1011263 from evaluate_lazy() (evaluation.cpp:4138)
+  evaluate_lazy calls 1729279
+
+The evaluation's two entry points the search calls, inclusive:
+   9.22 %  evaluate(board_t const*, pawn_table_t*), 515433 calls
+  20.98 %  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*), 1729279 calls
+  30.20 %  together
+
+The selection sort by the symbol its copy runs in (line 855's conditional branches are the elements scanned, line 858's the picks):
+  negamax_at   Ir  9.15 %  elements    87594531  picks    5605043  elements a node  19.10
+  quiescence   Ir  0.32 %  elements     1650085  picks     785998  elements a node   0.36
+
+Instructions a call, three ways (symbol self: the symbol's own instructions, inlined code included, out-of-line calls excluded; own source lines: only instructions from the function's own lines; inclusive: everything executed between entry and return):
+  the expensive stage          calls    1526696  symbol self   1543.8  own source lines    799.0  inclusive   1607.6
+  the cheap stage              calls    2244712  symbol self    217.6  own source lines     29.5  inclusive    232.6
+  evaluate (entry point)       calls     515433  symbol self     45.8  own source lines        -  inclusive   1883.1
+  evaluate_lazy (entry point)  calls    1729279  symbol self     55.8  own source lines        -  inclusive   1278.0
+
+Further single figures:
+  game_tables()                  self  0.253 %  calls     8878080  a node  1.9359
+  initialize_game_const_data(    self  0.249 %  calls           1  a node  0.0000
+  book_is_valid(                 self  0.021 %  calls           1  a node  0.0000
+  evaluation.cpp:3833 (S101's unions)  Ir  0.15 %  if constexpr (threat_unions_on) { attacks_by[colour][type] |= attacks; }
+  bitboard.cpp:375 (the generator's store)  D1 write misses 208108 = 0.54 % of all D1 misses  moves[move_count++] = NEW_MOVE(from, to, piece, 0, capture, 0, 0, 0);
+  all D1 misses at CEst's 10 each: 3.02 % of CEst
+   0.26 %  evaluation.cpp:chebyshev (source function)
+  is_attacked(bb_tables_t from cheap_score(: calls 646536, inclusive 0.30 %
+  void pawn_pass<false> from any caller: calls 209214, inclusive 0.80 %
+
+The largest lines charged to (outside a function), and the function whose signature holds the line (its prologue), else none:
+   0.58 %  search.cpp:1591  prologue of negamax_at                         static int negamax_at(int alpha0,
+   0.33 %  data_structures.hpp:317   prologue of none                               promoted_to(MOVE_PROMOTED(move)),
+   0.31 %  search.cpp:1127  prologue of quiescence                         int quiescence(int alpha,
+   0.29 %  data_structures.hpp:315   prologue of none                               to(MOVE_TO(move)),
+   0.25 %  data_structures.hpp:316   prologue of none                               piece(MOVE_PIECE(move)),
+   0.25 %  bitboard.cpp:1115  prologue of unmake_move_impl                   static void unmake_move_impl(game_t* game)
+   0.24 %  bitboard.cpp:95    prologue of generate_moves_body                static size_t generate_moves_body(const bb_tables_t* tab
+   0.22 %  evaluation.cpp:3742  prologue of evaluate_mobility_and_king_safety  static int evaluate_mobility_and_king_safety(
+
+Each named function's signature lines, the cost the source view leaves outside it:
+  evaluation.cpp:evaluate_mobility_and_king_safety   lines 3742-3750:  0.22 %  own lines 11.58 %, together 11.80 %
+  search.cpp:negamax_at                              lines 1591-1600:  0.58 %  own lines  9.52 %, together 10.10 %
+  search.cpp:pick_next_move                          lines 850-850:  0.00 %  own lines  9.47 %, together  9.47 %
+  bitboard.cpp:generate_moves_body                   lines 95-100:  0.24 %  own lines  4.44 %, together  4.69 %
+  evaluation.cpp:threat_terms                        lines 3480-3485:  0.00 %  own lines  4.13 %, together  4.13 %
+  search.cpp:quiescence                              lines 1127-1132:  0.31 %  own lines  3.24 %, together  3.55 %
+  evaluation.cpp:cheap_score                         lines 2649-2649:  0.00 %  own lines  0.63 %, together  0.63 %
+
+Estimates, not measurements: the audit's arithmetic from this run's counts and the assumptions named in this file (C_LOW 0.25, P (15, 20), K (0.5, 1.0), NEW (45, 30)); real cycles, median 5382035348; real instructions, median 10382750560; simulated mispredictions, all 88342665:
+  C's upper value: 0.348 where mispredictions cost K 1.0 x P 20 (the picker's high corner), 0.455 where they cost K 0.5 x P 15 (the lookups' high corners)
+  cross-check, no corner may imply more cycles than the run measured: low corners, instructions x 0.250 + mispredictions x 0.5 x 15 = 0.605 of the measured cycles
+  cross-check, no corner may imply more cycles than the run measured: the picker's high corner, instructions x 0.348 + mispredictions x 1.0 x 20 = 1.000 of the measured cycles
+  cross-check, no corner may imply more cycles than the run measured: the lookups' high corners, instructions x 0.455 + mispredictions x 0.5 x 15 = 1.000 of the measured cycles
+  the selection sort: Ir 997525592, 156.1 a pick over 6391041 picks, mispredicted 18927567
+    its cycles, Ir x C + mispredicted x K x P: 7.3 to 13.5 %
+    a vector pick, low: removes Ir 709928747 and 3941388 mispredictions, 3.85 % of cycles, nps +4.0 %
+    a vector pick, high: removes Ir 805794362 and 10332429 mispredictions, 9.05 % of cycles, nps +10.0 %
+  the shift lines 52 and 66: Ir 2.61 %; static 6.6 and 4.3 instructions a site
+    a per-square entry, low: removes Ir 1.64 %, 0.80 % of cycles, nps +0.8 %
+    a per-square entry, high: removes Ir 1.64 %, 1.46 % of cycles, nps +1.5 %
+    PEXT, low: removes Ir 4.39 %, 2.15 % of cycles, nps +2.2 % (its shorter dependency chain not counted)
+    PEXT, high: removes Ir 4.91 %, 4.37 % of cycles, nps +4.6 % (its shorter dependency chain not counted)
+
+=== pos11: 36598416 nodes, Ir 87607542837
+
+The selection sort, per line (Bc conditional branches, Bcm mispredicted, simulated):
+  search.cpp:852   Ir  0.01 %      5222288  Bc           0  Bcm          0  D1mr        0  size_t best = i;
+  search.cpp:854   Ir  3.58 %   3135749118  Bc   771218188  Bcm   64202997  D1mr        0  for (size_t j = i + 1; j < count; ++j) {
+  search.cpp:855   Ir  5.31 %   4654406947  Bc   710654676  Bcm   95472943  D1mr  1019986  if (scores[j] > scores[best]) { best = j; }
+  search.cpp:858   Ir  0.17 %    148916678  Bc    52267576  Bcm    7995387  D1mr        0  if (best != i) {
+  search.cpp:859   Ir  0.04 %     38168098  Bc           0  Bcm          0  D1mr        0  std::swap(moves[i], moves[best]);
+  total: Ir 9.11 %, mispredicted 167671327 = 21.66 % of the run's
+
+The slider lookups, per line:
+  bitboard.hpp:50    Ir  0.90 %    787502749  D1mr    523306  occupancy &= tables->bishop_masks[index];
+  bitboard.hpp:51    Ir  0.63 %    551596108  D1mr   1248138  occupancy *= bishop_magic_numbers[index];
+  bitboard.hpp:52    Ir  1.44 %   1259157554  D1mr     35277  occupancy >>= 64 - bishop_relevant_bits_count[index];
+  bitboard.hpp:53    Ir  0.89 %    777309723  D1mr   7301219  return tables->bishop_attacks[index][occupancy];
+  bitboard.hpp:64    Ir  0.51 %    446062459  D1mr   4440861  occupancy &= tables->rook_masks[index];
+  bitboard.hpp:65    Ir  0.63 %    550650029  D1mr   1774809  occupancy *= rook_magic_numbers[index];
+  bitboard.hpp:66    Ir  1.12 %    977962486  D1mr     30244  occupancy >>= 64 - rook_relevant_bits_count[index];
+  bitboard.hpp:67    Ir  0.91 %    798743685  D1mr  11916717  return tables->rook_attacks[index][occupancy];
+  bitboard.hpp:76    Ir  0.08 %     67502487  D1mr  10397792  get_rook_attacks(tables, index, occupancy);
+  total: Ir 7.10 %
+
+The evaluation's piece loop, lines naming the pins, the area or the pawn attacks (S121):
+  evaluation.cpp:3802  Ir  0.11 %  const bb_t pawn_attacks[2] = {neighbour_files(board->bitboards[W_PAWN]) 
+  evaluation.cpp:3803  Ir  0.07 %  neighbour_files(board->bitboards[B_PAWN]) << 8};
+  evaluation.cpp:3804  Ir  0.13 %  const bb_t pinned[2] = {pinned_pieces(tables, board, WHITE),
+  evaluation.cpp:3805  Ir  0.15 %  pinned_pieces(tables, board, BLACK)};
+  evaluation.cpp:3822  Ir  0.39 %  const bb_t area = ~own & ~pawn_attacks[1 - colour];
+  evaluation.cpp:3843  Ir  0.60 %  if ((pinned[colour] >> square) & 1) {
+  evaluation.cpp:3847  Ir  0.11 %  const int count = count_bits(moves & area);
+  total: Ir 1.56 %
+
+Named source functions, self cost:
+   4.46 %  evaluation.cpp:threat_terms
+   0.00 %  evaluation.cpp:threat_piece_reach
+   0.26 %  bitboard.cpp:pinned_pieces
+   0.74 %  bitboard.cpp:pinned_to_king
+   1.28 %  evaluation.cpp:passer_family_side
+   0.03 %  evaluation.cpp:candidate_passers
+   0.00 %  evaluation.cpp:pawn_cells_reach
+   0.26 %  evaluation.cpp:outside_pawn_terms
+   0.13 %  evaluation.cpp:pawn_pass
+   0.04 %  evaluation.cpp:for_each_cell
+   0.25 %  evaluation.cpp:pawn_entry_of
+   0.00 %  evaluation.cpp:pawn_entry_fill
+   1.21 %  bitboard.cpp:is_attacked_with_occupancy
+
+The lazy shortcut: calls into the expensive stage by caller
+     5153379 from evaluate(board_t const*, pawn_table_t*) (evaluation.cpp:4138)
+     9198614 from evaluate_lazy() (evaluation.cpp:4138)
+  evaluate_lazy calls 14808589
+
+The evaluation's two entry points the search calls, inclusive:
+  10.52 %  evaluate(board_t const*, pawn_table_t*), 5153379 calls
+  21.59 %  evaluate_lazy(board_t const*, int, int, bool*, pawn_table_t*), 14808589 calls
+  32.12 %  together
+
+The selection sort by the symbol its copy runs in (line 855's conditional branches are the elements scanned, line 858's the picks):
+  negamax_at   Ir  8.85 %  elements   700063359  picks   47166265  elements a node  19.13
+  quiescence   Ir  0.26 %  elements    10591317  picks    5101311  elements a node   0.29
+
+Instructions a call, three ways (symbol self: the symbol's own instructions, inlined code included, out-of-line calls excluded; own source lines: only instructions from the function's own lines; inclusive: everything executed between entry and return):
+  the expensive stage          calls   14351993  symbol self   1364.4  own source lines    701.6  inclusive   1422.1
+  the cheap stage              calls   19961968  symbol self    269.8  own source lines     29.5  inclusive    319.1
+  evaluate (entry point)       calls    5153379  symbol self     45.6  own source lines        -  inclusive   1788.9
+  evaluate_lazy (entry point)  calls   14808589  symbol self     56.2  own source lines        -  inclusive   1277.4
+
+Further single figures:
+  game_tables()                  self  0.320 %  calls    93478079  a node  2.5542
+  initialize_game_const_data(    self  0.030 %  calls           1  a node  0.0000
+  book_is_valid(                 self  0.003 %  calls           1  a node  0.0000
+  evaluation.cpp:3833 (S101's unions)  Ir  0.11 %  if constexpr (threat_unions_on) { attacks_by[colour][type] |= attacks; }
+  bitboard.cpp:375 (the generator's store)  D1 write misses 1812828 = 0.58 % of all D1 misses  moves[move_count++] = NEW_MOVE(from, to, piece, 0, capture, 0, 0, 0);
+  all D1 misses at CEst's 10 each: 2.97 % of CEst
+   0.87 %  evaluation.cpp:chebyshev (source function)
+  is_attacked(bb_tables_t from cheap_score(: calls 18218233, inclusive 1.06 %
+  void pawn_pass<false> from any caller: calls 747524, inclusive 0.33 %
+
+The largest lines charged to (outside a function), and the function whose signature holds the line (its prologue), else none:
+   0.52 %  search.cpp:1591  prologue of negamax_at                         static int negamax_at(int alpha0,
+   0.32 %  search.cpp:1127  prologue of quiescence                         int quiescence(int alpha,
+   0.29 %  data_structures.hpp:317   prologue of none                               promoted_to(MOVE_PROMOTED(move)),
+   0.26 %  bitboard.cpp:95    prologue of generate_moves_body                static size_t generate_moves_body(const bb_tables_t* tab
+   0.25 %  data_structures.hpp:315   prologue of none                               to(MOVE_TO(move)),
+   0.25 %  evaluation.cpp:3742  prologue of evaluate_mobility_and_king_safety  static int evaluate_mobility_and_king_safety(
+   0.22 %  data_structures.hpp:316   prologue of none                               piece(MOVE_PIECE(move)),
+   0.22 %  bitboard.cpp:1115  prologue of unmake_move_impl                   static void unmake_move_impl(game_t* game)
+
+Each named function's signature lines, the cost the source view leaves outside it:
+  evaluation.cpp:evaluate_mobility_and_king_safety   lines 3742-3750:  0.25 %  own lines 11.49 %, together 11.74 %
+  search.cpp:negamax_at                              lines 1591-1600:  0.52 %  own lines  9.94 %, together 10.46 %
+  search.cpp:pick_next_move                          lines 850-850:  0.00 %  own lines  9.11 %, together  9.11 %
+  bitboard.cpp:generate_moves_body                   lines 95-100:  0.26 %  own lines  4.25 %, together  4.51 %
+  evaluation.cpp:threat_terms                        lines 3480-3485:  0.00 %  own lines  4.46 %, together  4.46 %
+  search.cpp:quiescence                              lines 1127-1132:  0.32 %  own lines  2.91 %, together  3.22 %
+  evaluation.cpp:cheap_score                         lines 2649-2649:  0.00 %  own lines  0.67 %, together  0.67 %
+
+Estimates, not measurements: the audit's arithmetic from this run's counts and the assumptions named in this file (C_LOW 0.25, P (15, 20), K (0.5, 1.0), NEW (45, 30)); real cycles, median 45909353460; real instructions, median 87109120721; simulated mispredictions, all 773949357:
+  C's upper value: 0.349 where mispredictions cost K 1.0 x P 20 (the picker's high corner), 0.460 where they cost K 0.5 x P 15 (the lookups' high corners)
+  cross-check, no corner may imply more cycles than the run measured: low corners, instructions x 0.250 + mispredictions x 0.5 x 15 = 0.601 of the measured cycles
+  cross-check, no corner may imply more cycles than the run measured: the picker's high corner, instructions x 0.349 + mispredictions x 1.0 x 20 = 1.000 of the measured cycles
+  cross-check, no corner may imply more cycles than the run measured: the lookups' high corners, instructions x 0.460 + mispredictions x 0.5 x 15 = 1.000 of the measured cycles
+  the selection sort: Ir 7982463129, 152.7 a pick over 52267576 picks, mispredicted 167671327
+    its cycles, Ir x C + mispredicted x K x P: 7.1 to 13.4 %
+    a vector pick, low: removes Ir 5630422209 and 43205367 mispredictions, 3.77 % of cycles, nps +3.9 %
+    a vector pick, high: removes Ir 6414435849 and 95472943 mispredictions, 9.04 % of cycles, nps +9.9 %
+  the shift lines 52 and 66: Ir 2.55 %; static 6.6 and 4.3 instructions a site
+    a per-square entry, low: removes Ir 1.60 %, 0.76 % of cycles, nps +0.8 %
+    a per-square entry, high: removes Ir 1.60 %, 1.41 % of cycles, nps +1.4 %
+    PEXT, low: removes Ir 4.22 %, 2.01 % of cycles, nps +2.1 % (its shorter dependency chain not counted)
+    PEXT, high: removes Ir 4.72 %, 4.15 % of cycles, nps +4.3 % (its shorter dependency chain not counted)

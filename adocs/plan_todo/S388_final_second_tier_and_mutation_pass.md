@@ -24,3 +24,31 @@ games are played on the tree. Machine, measured where it can be: `gate_extra.sh`
 175 and 203 s a row of S118's two runs (`adocs/data/S118_mutants.txt`, a fast label of 50 tests) is 12.9 to 14.9 h,
 and at the 240 s a row the 2026-09-22 note used, an estimate, 17.7 h; the fast label holds 78 tests now, so the
 measured rows are a floor. Over four hours: a night, or two nights split by `--only` lists.
+
+## Amended 2026-12-06 by S345: the release's evaluation cost, re-taken on the frozen tree
+
+Written by S345 in its third round, placed here by the coordinator's ruling after S345's second fast check: S391's
+`excludes:` forbids a new measurement, and this step already holds the frozen tree in a compile window. No `accepts:`
+line is rewritten.
+
+- **What.** `adocs/data/S345_profile.sh run`, with a new `OUT`, on the tree S387 leaves and this step freezes, then
+  `adocs/data/S345_profile.py read` and `detail` over it. It records the hand-written evaluation's cost at the
+  release:
+  - the inclusive share of instructions at the search's two entry points, `evaluate` and `evaluate_lazy`;
+  - the three per-call numbers -- symbol self, own source lines, inclusive -- for both stages and both entry
+    points, on `chesso bench` and pos11.
+
+  The inclusive count at the entry points is the one a network's cost is compared against.
+  `adocs/data/S345_profile_audit.md` (its cost 1) defines the three and says why. That count holds only while
+  `evaluate` and `evaluate_lazy` stay out of line: the reader reads inclusive cost from callgrind's `calls=` records,
+  and an inlined call leaves none, so the reading states whether both are still called.
+- **Where it goes.** The reading and detail files go under `adocs/data/`, and that reading is what S391's record
+  cites for the release's evaluation cost. The callgrind files go to the archive (DEC-235).
+- **Why.** S345's 2026-12-04 amendment makes its profile also that baseline. S345's run was on `02c12ad`, before
+  S126's refit and the version, and the baseline is the release tree's own. It is not argued from `02c12ad`'s
+  figures.
+- **Price.** 1.5 minutes of counters in a quiet window, the run's only load-dependent part. Then about 30 minutes of
+  callgrind that load does not affect. The machine holder starts it. `run` refuses unless `build`'s and
+  `build-prof`'s `.text` are byte-identical, so both are built from the frozen tree first.
+- **Against this step's `excludes:`.** That line forbids a match or an SPRT and any change to `src/`, `tests/` or
+  `tools/`. This run is neither, and it writes only under `OUT` and `adocs/data/`, which `touches:` holds.
