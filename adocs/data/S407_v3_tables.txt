@@ -1,0 +1,1676 @@
+# 2026-12-06 17:10:09 CET python3 adocs/data/S407_v3_tables.py .tuning/s407/v3, on 49af12c's tree (this checkout); the raw outputs of adocs/data/S407_v3.sh, whose consoles are adocs/data/S407_v3_console.txt
+
+==============================================================================
+1. readings: ctest's test_tuner_gradient entry in each CMake build
+==============================================================================
+tree | config | run | factor | gradient | clamp | group | tally | ctest | time s | load before -> after (1-min)
+head | gR | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.93 | 3.52 -> 3.52
+head | gR | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.56 | 3.52 -> 3.32
+head | gD | 1 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 15.41 | 3.32 -> 3.03
+head | gD | 2 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 14.47 | 3.03 -> 2.74
+head | gP | 1 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 3.81 | 2.74 -> 2.77
+head | gP | 2 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 3.75 | 2.77 -> 2.86
+head | cR | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.56 | 2.86 -> 2.86
+head | cR | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.71 | 2.86 -> 2.71
+head | cD | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 15.48 | 2.71 -> 2.58
+head | cD | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 15.15 | 2.58 -> 2.15
+land | gR | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.64 | 2.15 -> 2.14
+land | gR | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.44 | 2.14 -> 2.21
+land | gD | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 16.37 | 2.21 -> 3.07
+land | gD | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 18.06 | 3.07 -> 4.37
+land | gP | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 4.79 | 4.37 -> 4.37
+land | gP | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 4.60 | 4.37 -> 4.42
+land | cR | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 4.10 | 4.42 -> 4.55
+land | cR | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.83 | 4.55 -> 4.50
+land | cD | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 16.25 | 4.50 -> 4.27
+land | cD | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 15.12 | 4.27 -> 3.79
+la | gR | 1 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | exit 8 ***Failed | 4.20 | 4.95 -> 4.95
+la | gR | 2 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | exit 8 ***Failed | 3.84 | 4.95 -> 4.95
+la | gD | 1 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 2.26548e-07 at 1217 | cases 16/18, assertions 64331 (2 failed) | exit 8 ***Failed | 15.88 | 4.95 -> 4.89
+la | gD | 2 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 2.26548e-07 at 1217 | cases 16/18, assertions 64331 (2 failed) | exit 8 ***Failed | 15.30 | 4.89 -> 4.39
+la | gP | 1 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 2.26548e-07 at 1217 | cases 16/18, assertions 64331 (2 failed) | exit 8 ***Failed | 3.75 | 4.39 -> 4.04
+la | gP | 2 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 2.26548e-07 at 1217 | cases 16/18, assertions 64331 (2 failed) | exit 8 ***Failed | 3.90 | 4.04 -> 4.28
+la | cR | 1 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | exit 8 ***Failed | 3.66 | 4.28 -> 4.17
+la | cR | 2 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | exit 8 ***Failed | 3.54 | 4.17 -> 4.17
+la | cD | 1 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | exit 8 ***Failed | 14.89 | 4.17 -> 3.63
+la | cD | 2 | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | exit 8 ***Failed | 15.06 | 3.63 -> 3.36
+a3 | gR | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.53 | 3.79 -> 3.65
+a3 | gR | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.61 | 3.65 -> 3.68
+a3 | gD | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 14.59 | 3.68 -> 3.54
+a3 | gD | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 14.59 | 3.54 -> 3.53
+a3 | gP | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 3.79 | 3.53 -> 3.53
+a3 | gP | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 3.93 | 3.53 -> 3.33
+a3 | cR | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.52 | 3.33 -> 3.22
+a3 | cR | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.53 | 3.22 -> 3.20
+a3 | cD | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 16.52 | 3.20 -> 3.78
+a3 | cD | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 18.58 | 3.78 -> 4.95
+
+the test unit's flags, from each build's compile_commands.json (head; the clones' are the same but for paths):
+  gR: /usr/bin/c++ -O3 -DNDEBUG -std=gnu++20 -march=native
+  gD: /usr/bin/c++ -g -std=gnu++20 -march=native
+  gP: /usr/bin/c++ -O3 -DNDEBUG -std=gnu++20 -march=x86-64-v2
+  cR: /usr/bin/clang++-22 -stdlib=libc++ -O3 -DNDEBUG -std=gnu++20 -march=native
+  cD: /usr/bin/clang++-22 -stdlib=libc++ -g -std=gnu++20 -march=native
+
+==============================================================================
+2. variants: the test unit compiled again with a build's own command, edits and flags as named
+==============================================================================
+tree | config | variant | edits | flag | factor | gradient | clamp | group | tally | fma in the test unit's object
+head | gR | base | none | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 157
+head | gR | nos4_g_unf | s1,s2,s3,s5,g,unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 63855 (0 failed) | 83
+head | gR | nos4_unf | s1,s2,s3,s5,unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 65325 (0 failed) | 90
+head | gR | s4_unf | s4,unf | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 65325 (1 failed) | 141
+head | gR | unf | unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 65325 (0 failed) | 156
+head | gD | base | none | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 0
+head | gP | base | none | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 0
+head | cR | base | none | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 106
+head | cD | base | none | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 36
+land | gR | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 157
+land | gD | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | gP | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | cR | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 106
+land | cD | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 36
+la | gR | base | none | none | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | 157
+la | gD | base | none | none | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 2.26548e-07 at 1217 | cases 16/18, assertions 64331 (2 failed) | 0
+la | gP | base | none | none | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 2.26548e-07 at 1217 | cases 16/18, assertions 64331 (2 failed) | 0
+la | cR | base | none | none | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | 106
+la | cD | base | none | none | 8.82996e-07 at 655 | 1.37103e-06 at 74 RED | 3.21422e-06 at 1163 RED | 1.49999e-07 at 1217 | cases 16/18, assertions 65997 (2 failed) | 36
+a3 | gR | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 157
+a3 | gD | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | gP | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | cR | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 106
+a3 | cD | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 36
+
+the factor case's column 484 as each col variant's probe reads it (COL-TAIL), with its up and down means:
+  head-gP-fma_col          error 7.14477e-08  up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548ep-2
+  head-gR-fma_col          error 7.14477e-08  up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548ep-2
+  head-gR-nos4_g_unf       error 7.14477e-08  up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548ep-2
+  head-gR-nos4_unf         error 7.14477e-08  up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548ep-2
+  head-gR-s4_unf           error 6.53854e-06  up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548dp-2
+  head-gR-unf              error 7.14477e-08  up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548ep-2
+
+==============================================================================
+3. forms, per tree, configuration and case (base variants' probe, DIST4)
+==============================================================================
+case = error_range() as the build compiles it; long double = x87 sums; __float128 = 113-bit sums;
+D(i) = Neumaier per side rounded to one double mean; D(ii) = the (sum, compensation) pairs differenced
+before the division, squares rounded; D(iii) = the same over exact squares (fma(d, d, -p));
+row-by-row = the sum over rows of (u - d)(u + d) as written; then with the product rounded first, and
+with it fused by std::fma. worst = the largest relative(form, analytic) over the case's columns;
+from quad = the largest relative(form, __float128) over them.
+head gR factor (494 columns):
+    case 8.30801e-07 at 435 [from quad 8.26e-07 at 435]
+    long double 8.40788e-08 at 484 [from quad 1.53e-09 at 484]
+    __float128 8.56078e-08 at 484
+    D(i) 1.41121e-07 at 435 [from quad 1.36e-07 at 435]
+    D(ii) 8.43713e-08 at 484 [from quad 1.24e-09 at 484]
+    D(iii) 8.56078e-08 at 484 [from quad 2.66e-16 at 416]
+    row-by-row 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product rounded 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product fused 8.56078e-08 at 484 [from quad 2.66e-14 at 737]
+head gR gradient (1214 columns):
+    case 8.80624e-08 at 992 [from quad 8.66e-08 at 181]
+    long double 1.15976e-07 at 992 [from quad 7.86e-11 at 141]
+    __float128 1.15992e-07 at 992
+    D(i) 1.44054e-07 at 992 [from quad 8.49e-08 at 1163]
+    D(ii) 1.15333e-07 at 992 [from quad 1.82e-09 at 59]
+    D(iii) 1.15992e-07 at 992 [from quad 2.84e-16 at 168]
+    row-by-row 1.15992e-07 at 992 [from quad 3.95e-14 at 59]
+    row-by-row, product rounded 1.15992e-07 at 992 [from quad 3.95e-14 at 59]
+    row-by-row, product fused 1.15992e-07 at 992 [from quad 4.72e-14 at 59]
+head gR clamp (1214 columns):
+    case 1.14734e-07 at 641 [from quad 1.12e-07 at 641]
+    long double 1.03619e-08 at 913 [from quad 3.28e-10 at 641]
+    __float128 1.03333e-08 at 913
+    D(i) 4.80351e-07 at 641 [from quad 4.83e-07 at 641]
+    D(ii) 1.18955e-08 at 913 [from quad 1.56e-09 at 913]
+    D(iii) 1.03333e-08 at 913 [from quad 2.8e-16 at 96]
+    row-by-row 1.03332e-08 at 913 [from quad 5.71e-14 at 641]
+    row-by-row, product rounded 1.03332e-08 at 913 [from quad 5.71e-14 at 641]
+    row-by-row, product fused 1.03333e-08 at 913 [from quad 3.69e-14 at 913]
+head gR group (10 columns):
+    case 1.17778e-07 at 1217 [from quad 1.18e-07 at 1217]
+    long double 1.99721e-09 at 1222 [from quad 1.47e-11 at 1217]
+    __float128 2.00678e-09 at 1222
+    D(i) 3.49129e-09 at 1217 [from quad 4.12e-09 at 1217]
+    D(ii) 2.01287e-09 at 1222 [from quad 2.11e-10 at 1217]
+    D(iii) 2.00678e-09 at 1222 [from quad 1.69e-16 at 1220]
+    row-by-row 2.00678e-09 at 1222 [from quad 3.47e-15 at 1217]
+    row-by-row, product rounded 2.00678e-09 at 1222 [from quad 3.47e-15 at 1217]
+    row-by-row, product fused 2.00678e-09 at 1222 [from quad 3.24e-15 at 1217]
+head gD factor (494 columns):
+    case 6.53854e-06 at 484 [from quad 6.45e-06 at 484]
+    long double 8.40788e-08 at 484 [from quad 1.53e-09 at 484]
+    __float128 8.56078e-08 at 484
+    D(i) 1.41121e-07 at 435 [from quad 1.36e-07 at 435]
+    D(ii) 8.43713e-08 at 484 [from quad 1.24e-09 at 484]
+    D(iii) 8.56078e-08 at 484 [from quad 2.22e-16 at 701]
+    row-by-row 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product rounded 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product fused 8.56078e-08 at 484 [from quad 3.25e-14 at 435]
+head gD gradient (1214 columns):
+    case 1.26601e-07 at 642 [from quad 9.61e-08 at 642]
+    long double 1.15976e-07 at 992 [from quad 3.7e-11 at 181]
+    __float128 1.15997e-07 at 992
+    D(i) 1.44054e-07 at 992 [from quad 3.83e-08 at 141]
+    D(ii) 1.15339e-07 at 992 [from quad 1.79e-09 at 59]
+    D(iii) 1.15997e-07 at 992 [from quad 2.84e-16 at 168]
+    row-by-row 1.15997e-07 at 992 [from quad 4.64e-14 at 59]
+    row-by-row, product rounded 1.15997e-07 at 992 [from quad 4.64e-14 at 59]
+    row-by-row, product fused 1.15997e-07 at 992 [from quad 6.76e-14 at 992]
+head gD clamp (1214 columns):
+    case 1.14734e-07 at 641 [from quad 1.03e-07 at 641]
+    long double 1.12912e-08 at 641 [from quad 6.2e-11 at 1211]
+    __float128 1.13106e-08 at 641
+    D(i) 4.80351e-07 at 641 [from quad 4.92e-07 at 641]
+    D(ii) 1.13112e-08 at 913 [from quad 1.5e-09 at 641]
+    D(iii) 1.13106e-08 at 641 [from quad 2.61e-16 at 42]
+    row-by-row 1.13106e-08 at 641 [from quad 5.86e-14 at 913]
+    row-by-row, product rounded 1.13106e-08 at 641 [from quad 5.86e-14 at 913]
+    row-by-row, product fused 1.13107e-08 at 641 [from quad 4.97e-14 at 913]
+head gD group (10 columns):
+    case 6.50858e-08 at 1219 [from quad 6.5e-08 at 1219]
+    long double 2.00637e-09 at 1222 [from quad 5.22e-11 at 1217]
+    __float128 2.01502e-09 at 1222
+    D(i) 3.49129e-09 at 1217 [from quad 4.21e-09 at 1217]
+    D(ii) 2.0213e-09 at 1222 [from quad 2.24e-10 at 1217]
+    D(iii) 2.01502e-09 at 1222 [from quad 1.89e-16 at 1223]
+    row-by-row 2.01502e-09 at 1222 [from quad 3.93e-15 at 1217]
+    row-by-row, product rounded 2.01502e-09 at 1222 [from quad 3.93e-15 at 1217]
+    row-by-row, product fused 2.01502e-09 at 1222 [from quad 3.93e-15 at 1217]
+head gP factor (494 columns):
+    case 6.53854e-06 at 484 [from quad 6.45e-06 at 484]
+    long double 8.40788e-08 at 484 [from quad 1.53e-09 at 484]
+    __float128 8.56078e-08 at 484
+    D(i) 1.41121e-07 at 435 [from quad 1.36e-07 at 435]
+    D(ii) 8.43713e-08 at 484 [from quad 1.24e-09 at 484]
+    D(iii) 8.56078e-08 at 484 [from quad 2.22e-16 at 701]
+    row-by-row 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product rounded 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product fused 8.56078e-08 at 484 [from quad 3.25e-14 at 435]
+head gP gradient (1214 columns):
+    case 1.26601e-07 at 642 [from quad 9.61e-08 at 642]
+    long double 1.15976e-07 at 992 [from quad 3.7e-11 at 181]
+    __float128 1.15997e-07 at 992
+    D(i) 1.44054e-07 at 992 [from quad 3.83e-08 at 141]
+    D(ii) 1.15339e-07 at 992 [from quad 1.79e-09 at 59]
+    D(iii) 1.15997e-07 at 992 [from quad 2.84e-16 at 168]
+    row-by-row 1.15997e-07 at 992 [from quad 4.64e-14 at 59]
+    row-by-row, product rounded 1.15997e-07 at 992 [from quad 4.64e-14 at 59]
+    row-by-row, product fused 1.15997e-07 at 992 [from quad 6.76e-14 at 992]
+head gP clamp (1214 columns):
+    case 1.14734e-07 at 641 [from quad 1.03e-07 at 641]
+    long double 1.12912e-08 at 641 [from quad 6.2e-11 at 1211]
+    __float128 1.13106e-08 at 641
+    D(i) 4.80351e-07 at 641 [from quad 4.92e-07 at 641]
+    D(ii) 1.13112e-08 at 913 [from quad 1.5e-09 at 641]
+    D(iii) 1.13106e-08 at 641 [from quad 2.61e-16 at 42]
+    row-by-row 1.13106e-08 at 641 [from quad 5.86e-14 at 913]
+    row-by-row, product rounded 1.13106e-08 at 641 [from quad 5.86e-14 at 913]
+    row-by-row, product fused 1.13107e-08 at 641 [from quad 4.97e-14 at 913]
+head gP group (10 columns):
+    case 6.50858e-08 at 1219 [from quad 6.5e-08 at 1219]
+    long double 2.00637e-09 at 1222 [from quad 5.22e-11 at 1217]
+    __float128 2.01502e-09 at 1222
+    D(i) 3.49129e-09 at 1217 [from quad 4.21e-09 at 1217]
+    D(ii) 2.0213e-09 at 1222 [from quad 2.24e-10 at 1217]
+    D(iii) 2.01502e-09 at 1222 [from quad 1.89e-16 at 1223]
+    row-by-row 2.01502e-09 at 1222 [from quad 3.93e-15 at 1217]
+    row-by-row, product rounded 2.01502e-09 at 1222 [from quad 3.93e-15 at 1217]
+    row-by-row, product fused 2.01502e-09 at 1222 [from quad 3.93e-15 at 1217]
+head cR factor (494 columns):
+    case 8.30801e-07 at 435 [from quad 8.26e-07 at 435]
+    long double 8.40788e-08 at 484 [from quad 1.53e-09 at 484]
+    __float128 8.56078e-08 at 484
+    D(i) 1.41121e-07 at 435 [from quad 1.36e-07 at 435]
+    D(ii) 8.43713e-08 at 484 [from quad 1.24e-09 at 484]
+    D(iii) 8.56078e-08 at 484 [from quad 2.66e-16 at 416]
+    row-by-row 8.56078e-08 at 484 [from quad 2.66e-14 at 737]
+    row-by-row, product rounded 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product fused 8.56078e-08 at 484 [from quad 2.66e-14 at 737]
+head cR gradient (1214 columns):
+    case 8.80624e-08 at 992 [from quad 8.66e-08 at 181]
+    long double 1.15976e-07 at 992 [from quad 7.86e-11 at 141]
+    __float128 1.15992e-07 at 992
+    D(i) 1.44054e-07 at 992 [from quad 8.49e-08 at 1163]
+    D(ii) 1.15333e-07 at 992 [from quad 1.82e-09 at 59]
+    D(iii) 1.15992e-07 at 992 [from quad 2.84e-16 at 168]
+    row-by-row 1.15992e-07 at 992 [from quad 4.72e-14 at 59]
+    row-by-row, product rounded 1.15992e-07 at 992 [from quad 3.95e-14 at 59]
+    row-by-row, product fused 1.15992e-07 at 992 [from quad 4.72e-14 at 59]
+head cR clamp (1214 columns):
+    case 1.14734e-07 at 641 [from quad 1.12e-07 at 641]
+    long double 1.03619e-08 at 913 [from quad 3.28e-10 at 641]
+    __float128 1.03333e-08 at 913
+    D(i) 4.80351e-07 at 641 [from quad 4.83e-07 at 641]
+    D(ii) 1.18955e-08 at 913 [from quad 1.56e-09 at 913]
+    D(iii) 1.03333e-08 at 913 [from quad 2.8e-16 at 96]
+    row-by-row 1.03333e-08 at 913 [from quad 3.69e-14 at 913]
+    row-by-row, product rounded 1.03332e-08 at 913 [from quad 5.71e-14 at 641]
+    row-by-row, product fused 1.03333e-08 at 913 [from quad 3.69e-14 at 913]
+head cR group (10 columns):
+    case 1.17778e-07 at 1217 [from quad 1.18e-07 at 1217]
+    long double 1.99721e-09 at 1222 [from quad 1.47e-11 at 1217]
+    __float128 2.00678e-09 at 1222
+    D(i) 3.49129e-09 at 1217 [from quad 4.12e-09 at 1217]
+    D(ii) 2.01287e-09 at 1222 [from quad 2.11e-10 at 1217]
+    D(iii) 2.00678e-09 at 1222 [from quad 1.69e-16 at 1220]
+    row-by-row 2.00678e-09 at 1222 [from quad 3.24e-15 at 1217]
+    row-by-row, product rounded 2.00678e-09 at 1222 [from quad 3.47e-15 at 1217]
+    row-by-row, product fused 2.00678e-09 at 1222 [from quad 3.24e-15 at 1217]
+head cD factor (494 columns):
+    case 8.30801e-07 at 435 [from quad 8.26e-07 at 435]
+    long double 8.40788e-08 at 484 [from quad 1.53e-09 at 484]
+    __float128 8.56078e-08 at 484
+    D(i) 1.41121e-07 at 435 [from quad 1.36e-07 at 435]
+    D(ii) 8.43713e-08 at 484 [from quad 1.24e-09 at 484]
+    D(iii) 8.56078e-08 at 484 [from quad 2.66e-16 at 416]
+    row-by-row 8.56078e-08 at 484 [from quad 2.66e-14 at 737]
+    row-by-row, product rounded 8.56078e-08 at 484 [from quad 2.92e-14 at 484]
+    row-by-row, product fused 8.56078e-08 at 484 [from quad 2.66e-14 at 737]
+head cD gradient (1214 columns):
+    case 8.80624e-08 at 992 [from quad 8.66e-08 at 181]
+    long double 1.15976e-07 at 992 [from quad 7.86e-11 at 141]
+    __float128 1.15992e-07 at 992
+    D(i) 1.44054e-07 at 992 [from quad 8.49e-08 at 1163]
+    D(ii) 1.15333e-07 at 992 [from quad 1.82e-09 at 59]
+    D(iii) 1.15992e-07 at 992 [from quad 2.84e-16 at 168]
+    row-by-row 1.15992e-07 at 992 [from quad 4.72e-14 at 59]
+    row-by-row, product rounded 1.15992e-07 at 992 [from quad 3.95e-14 at 59]
+    row-by-row, product fused 1.15992e-07 at 992 [from quad 4.72e-14 at 59]
+head cD clamp (1214 columns):
+    case 1.14734e-07 at 641 [from quad 1.12e-07 at 641]
+    long double 1.03619e-08 at 913 [from quad 3.28e-10 at 641]
+    __float128 1.03333e-08 at 913
+    D(i) 4.80351e-07 at 641 [from quad 4.83e-07 at 641]
+    D(ii) 1.18955e-08 at 913 [from quad 1.56e-09 at 913]
+    D(iii) 1.03333e-08 at 913 [from quad 2.8e-16 at 96]
+    row-by-row 1.03333e-08 at 913 [from quad 3.69e-14 at 913]
+    row-by-row, product rounded 1.03332e-08 at 913 [from quad 5.71e-14 at 641]
+    row-by-row, product fused 1.03333e-08 at 913 [from quad 3.69e-14 at 913]
+head cD group (10 columns):
+    case 1.17778e-07 at 1217 [from quad 1.18e-07 at 1217]
+    long double 1.99721e-09 at 1222 [from quad 1.47e-11 at 1217]
+    __float128 2.00678e-09 at 1222
+    D(i) 3.49129e-09 at 1217 [from quad 4.12e-09 at 1217]
+    D(ii) 2.01287e-09 at 1222 [from quad 2.11e-10 at 1217]
+    D(iii) 2.00678e-09 at 1222 [from quad 1.69e-16 at 1220]
+    row-by-row 2.00678e-09 at 1222 [from quad 3.24e-15 at 1217]
+    row-by-row, product rounded 2.00678e-09 at 1222 [from quad 3.47e-15 at 1217]
+    row-by-row, product fused 2.00678e-09 at 1222 [from quad 3.24e-15 at 1217]
+land gR factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+land gR gradient (1214 columns):
+    case 1.18548e-05 at 1132 [from quad 1.1e-05 at 1132]
+    long double 8.49881e-07 at 1132 [from quad 2.71e-09 at 1132]
+    __float128 8.52595e-07 at 1132
+    D(i) 8.76857e-07 at 74 [from quad 1.35e-06 at 1132]
+    D(ii) 7.45074e-07 at 1132 [from quad 1.08e-07 at 1132]
+    D(iii) 8.52595e-07 at 1132 [from quad 2.73e-16 at 1046]
+    row-by-row 8.52594e-07 at 1132 [from quad 7.53e-13 at 1132]
+    row-by-row, product rounded 8.52594e-07 at 1132 [from quad 7.53e-13 at 1132]
+    row-by-row, product fused 8.52598e-07 at 1132 [from quad 2.76e-12 at 1132]
+land gR clamp (1214 columns):
+    case 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    long double 6.88091e-08 at 1163 [from quad 6.08e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.74e-16 at 953]
+    row-by-row 6.27241e-08 at 1163 [from quad 2.45e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 2.45e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 2.17e-14 at 437]
+land gR group (10 columns):
+    case 3.23393e-07 at 1217 [from quad 3.24e-07 at 1217]
+    long double 2.18867e-09 at 1222 [from quad 5.47e-11 at 1217]
+    __float128 2.18238e-09 at 1222
+    D(i) 1.08867e-08 at 1217 [from quad 1.07e-08 at 1217]
+    D(ii) 2.18305e-09 at 1222 [from quad 4.61e-11 at 1217]
+    D(iii) 2.18238e-09 at 1222 [from quad 2.21e-16 at 1222]
+    row-by-row 2.18238e-09 at 1222 [from quad 1.47e-15 at 1214]
+    row-by-row, product rounded 2.18238e-09 at 1222 [from quad 1.47e-15 at 1214]
+    row-by-row, product fused 2.18238e-09 at 1222 [from quad 1.53e-15 at 1216]
+land gD factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 6.82e-10 at 665]
+    __float128 1.07076e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07076e-08 at 484 [from quad 2.71e-16 at 1047]
+    row-by-row 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product rounded 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product fused 1.07076e-08 at 484 [from quad 1.11e-14 at 769]
+land gD gradient (1214 columns):
+    case 1.18548e-05 at 1132 [from quad 1.1e-05 at 1132]
+    long double 8.09673e-07 at 1132 [from quad 4.1e-09 at 1132]
+    __float128 8.13778e-07 at 1132
+    D(i) 8.76857e-07 at 74 [from quad 1.31e-06 at 1132]
+    D(ii) 7.1309e-07 at 1132 [from quad 1.01e-07 at 1132]
+    D(iii) 8.13778e-07 at 1132 [from quad 2.73e-16 at 1046]
+    row-by-row 8.13776e-07 at 1132 [from quad 1.67e-12 at 1132]
+    row-by-row, product rounded 8.13776e-07 at 1132 [from quad 1.67e-12 at 1132]
+    row-by-row, product fused 8.13779e-07 at 1132 [from quad 1.84e-12 at 1132]
+land gD clamp (1214 columns):
+    case 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    long double 6.41721e-08 at 1163 [from quad 1.45e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.56e-16 at 1116]
+    row-by-row 6.27241e-08 at 1163 [from quad 1.77e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 1.77e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 1.49e-14 at 437]
+land gD group (10 columns):
+    case 3.23393e-07 at 1217 [from quad 3.24e-07 at 1217]
+    long double 2.16897e-09 at 1222 [from quad 4.79e-11 at 1217]
+    __float128 2.16444e-09 at 1222
+    D(i) 1.08867e-08 at 1217 [from quad 1.06e-08 at 1217]
+    D(ii) 2.1616e-09 at 1222 [from quad 3.09e-11 at 1220]
+    D(iii) 2.16444e-09 at 1222 [from quad 2.17e-16 at 1215]
+    row-by-row 2.16444e-09 at 1222 [from quad 1.74e-15 at 1214]
+    row-by-row, product rounded 2.16444e-09 at 1222 [from quad 1.74e-15 at 1214]
+    row-by-row, product fused 2.16444e-09 at 1222 [from quad 1.53e-15 at 1220]
+land gP factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 6.82e-10 at 665]
+    __float128 1.07076e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07076e-08 at 484 [from quad 2.71e-16 at 1047]
+    row-by-row 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product rounded 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product fused 1.07076e-08 at 484 [from quad 1.11e-14 at 769]
+land gP gradient (1214 columns):
+    case 1.18548e-05 at 1132 [from quad 1.1e-05 at 1132]
+    long double 8.09673e-07 at 1132 [from quad 4.1e-09 at 1132]
+    __float128 8.13778e-07 at 1132
+    D(i) 8.76857e-07 at 74 [from quad 1.31e-06 at 1132]
+    D(ii) 7.1309e-07 at 1132 [from quad 1.01e-07 at 1132]
+    D(iii) 8.13778e-07 at 1132 [from quad 2.73e-16 at 1046]
+    row-by-row 8.13776e-07 at 1132 [from quad 1.67e-12 at 1132]
+    row-by-row, product rounded 8.13776e-07 at 1132 [from quad 1.67e-12 at 1132]
+    row-by-row, product fused 8.13779e-07 at 1132 [from quad 1.84e-12 at 1132]
+land gP clamp (1214 columns):
+    case 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    long double 6.41721e-08 at 1163 [from quad 1.45e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.56e-16 at 1116]
+    row-by-row 6.27241e-08 at 1163 [from quad 1.77e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 1.77e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 1.49e-14 at 437]
+land gP group (10 columns):
+    case 3.23393e-07 at 1217 [from quad 3.24e-07 at 1217]
+    long double 2.16897e-09 at 1222 [from quad 4.79e-11 at 1217]
+    __float128 2.16444e-09 at 1222
+    D(i) 1.08867e-08 at 1217 [from quad 1.06e-08 at 1217]
+    D(ii) 2.1616e-09 at 1222 [from quad 3.09e-11 at 1220]
+    D(iii) 2.16444e-09 at 1222 [from quad 2.17e-16 at 1215]
+    row-by-row 2.16444e-09 at 1222 [from quad 1.74e-15 at 1214]
+    row-by-row, product rounded 2.16444e-09 at 1222 [from quad 1.74e-15 at 1214]
+    row-by-row, product fused 2.16444e-09 at 1222 [from quad 1.53e-15 at 1220]
+land cR factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+land cR gradient (1214 columns):
+    case 1.18548e-05 at 1132 [from quad 1.1e-05 at 1132]
+    long double 8.49881e-07 at 1132 [from quad 2.71e-09 at 1132]
+    __float128 8.52595e-07 at 1132
+    D(i) 8.76857e-07 at 74 [from quad 1.35e-06 at 1132]
+    D(ii) 7.45074e-07 at 1132 [from quad 1.08e-07 at 1132]
+    D(iii) 8.52595e-07 at 1132 [from quad 2.73e-16 at 1046]
+    row-by-row 8.52598e-07 at 1132 [from quad 2.76e-12 at 1132]
+    row-by-row, product rounded 8.52594e-07 at 1132 [from quad 7.53e-13 at 1132]
+    row-by-row, product fused 8.52598e-07 at 1132 [from quad 2.76e-12 at 1132]
+land cR clamp (1214 columns):
+    case 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    long double 6.88091e-08 at 1163 [from quad 6.08e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.74e-16 at 953]
+    row-by-row 6.27241e-08 at 1163 [from quad 2.17e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 2.45e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 2.17e-14 at 437]
+land cR group (10 columns):
+    case 3.23393e-07 at 1217 [from quad 3.24e-07 at 1217]
+    long double 2.18867e-09 at 1222 [from quad 5.47e-11 at 1217]
+    __float128 2.18238e-09 at 1222
+    D(i) 1.08867e-08 at 1217 [from quad 1.07e-08 at 1217]
+    D(ii) 2.18305e-09 at 1222 [from quad 4.61e-11 at 1217]
+    D(iii) 2.18238e-09 at 1222 [from quad 2.21e-16 at 1222]
+    row-by-row 2.18238e-09 at 1222 [from quad 1.53e-15 at 1216]
+    row-by-row, product rounded 2.18238e-09 at 1222 [from quad 1.47e-15 at 1214]
+    row-by-row, product fused 2.18238e-09 at 1222 [from quad 1.53e-15 at 1216]
+land cD factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+land cD gradient (1214 columns):
+    case 1.18548e-05 at 1132 [from quad 1.1e-05 at 1132]
+    long double 8.49881e-07 at 1132 [from quad 2.71e-09 at 1132]
+    __float128 8.52595e-07 at 1132
+    D(i) 8.76857e-07 at 74 [from quad 1.35e-06 at 1132]
+    D(ii) 7.45074e-07 at 1132 [from quad 1.08e-07 at 1132]
+    D(iii) 8.52595e-07 at 1132 [from quad 2.73e-16 at 1046]
+    row-by-row 8.52598e-07 at 1132 [from quad 2.76e-12 at 1132]
+    row-by-row, product rounded 8.52594e-07 at 1132 [from quad 7.53e-13 at 1132]
+    row-by-row, product fused 8.52598e-07 at 1132 [from quad 2.76e-12 at 1132]
+land cD clamp (1214 columns):
+    case 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    long double 6.88091e-08 at 1163 [from quad 6.08e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 6.37971e-06 at 1163 [from quad 6.32e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.74e-16 at 953]
+    row-by-row 6.27241e-08 at 1163 [from quad 2.17e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 2.45e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 2.17e-14 at 437]
+land cD group (10 columns):
+    case 3.23393e-07 at 1217 [from quad 3.24e-07 at 1217]
+    long double 2.18867e-09 at 1222 [from quad 5.47e-11 at 1217]
+    __float128 2.18238e-09 at 1222
+    D(i) 1.08867e-08 at 1217 [from quad 1.07e-08 at 1217]
+    D(ii) 2.18305e-09 at 1222 [from quad 4.61e-11 at 1217]
+    D(iii) 2.18238e-09 at 1222 [from quad 2.21e-16 at 1222]
+    row-by-row 2.18238e-09 at 1222 [from quad 1.53e-15 at 1216]
+    row-by-row, product rounded 2.18238e-09 at 1222 [from quad 1.47e-15 at 1214]
+    row-by-row, product fused 2.18238e-09 at 1222 [from quad 1.53e-15 at 1216]
+la gR factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+la gR gradient (1214 columns):
+    case 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    long double 4.0575e-08 at 774 [from quad 1.68e-09 at 1163]
+    __float128 4.0576e-08 at 774
+    D(i) 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    D(ii) 4.05235e-08 at 774 [from quad 3.14e-09 at 1163]
+    D(iii) 4.0576e-08 at 774 [from quad 3.16e-16 at 992]
+    row-by-row 4.0576e-08 at 774 [from quad 6.3e-14 at 0]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 6.3e-14 at 0]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 6.24e-14 at 0]
+la gR clamp (1214 columns):
+    case 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    long double 6.50854e-08 at 1163 [from quad 2.36e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.83e-16 at 952]
+    row-by-row 6.27241e-08 at 1163 [from quad 2.42e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 2.42e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 2.16e-14 at 437]
+la gR group (10 columns):
+    case 1.49999e-07 at 1217 [from quad 1.51e-07 at 1217]
+    long double 2.10796e-09 at 1222 [from quad 3.2e-10 at 1217]
+    __float128 2.1026e-09 at 1222
+    D(i) 7.96472e-08 at 1217 [from quad 7.86e-08 at 1217]
+    D(ii) 2.10486e-09 at 1222 [from quad 5.51e-10 at 1217]
+    D(iii) 2.1026e-09 at 1222 [from quad 1.57e-16 at 1218]
+    row-by-row 2.1026e-09 at 1222 [from quad 2.32e-15 at 1217]
+    row-by-row, product rounded 2.1026e-09 at 1222 [from quad 2.32e-15 at 1217]
+    row-by-row, product fused 2.1026e-09 at 1222 [from quad 2.17e-15 at 1217]
+la gD factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 6.82e-10 at 665]
+    __float128 1.07076e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07076e-08 at 484 [from quad 2.71e-16 at 1047]
+    row-by-row 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product rounded 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product fused 1.07076e-08 at 484 [from quad 1.11e-14 at 769]
+la gD gradient (1214 columns):
+    case 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    long double 4.05725e-08 at 774 [from quad 1.68e-09 at 1163]
+    __float128 4.0576e-08 at 774
+    D(i) 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    D(ii) 4.05235e-08 at 774 [from quad 3.14e-09 at 1163]
+    D(iii) 4.0576e-08 at 774 [from quad 2.8e-16 at 1055]
+    row-by-row 4.0576e-08 at 774 [from quad 8.13e-14 at 0]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 8.13e-14 at 0]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 7.91e-14 at 0]
+la gD clamp (1214 columns):
+    case 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    long double 6.97927e-08 at 1163 [from quad 7.07e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.46e-16 at 954]
+    row-by-row 6.27241e-08 at 1163 [from quad 1.75e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 1.75e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 1.49e-14 at 437]
+la gD group (10 columns):
+    case 2.26548e-07 at 1217 [from quad 2.28e-07 at 1217]
+    long double 2.09678e-09 at 1222 [from quad 3.05e-10 at 1217]
+    __float128 2.09369e-09 at 1222
+    D(i) 7.96472e-08 at 1217 [from quad 7.83e-08 at 1217]
+    D(ii) 2.09353e-09 at 1222 [from quad 4.65e-10 at 1217]
+    D(iii) 2.09369e-09 at 1222 [from quad 1.66e-16 at 1221]
+    row-by-row 2.09369e-09 at 1222 [from quad 3.41e-15 at 1217]
+    row-by-row, product rounded 2.09369e-09 at 1222 [from quad 3.41e-15 at 1217]
+    row-by-row, product fused 2.09369e-09 at 1222 [from quad 2.63e-15 at 1217]
+la gP factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 6.82e-10 at 665]
+    __float128 1.07076e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07076e-08 at 484 [from quad 2.71e-16 at 1047]
+    row-by-row 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product rounded 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product fused 1.07076e-08 at 484 [from quad 1.11e-14 at 769]
+la gP gradient (1214 columns):
+    case 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    long double 4.05725e-08 at 774 [from quad 1.68e-09 at 1163]
+    __float128 4.0576e-08 at 774
+    D(i) 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    D(ii) 4.05235e-08 at 774 [from quad 3.14e-09 at 1163]
+    D(iii) 4.0576e-08 at 774 [from quad 2.8e-16 at 1055]
+    row-by-row 4.0576e-08 at 774 [from quad 8.13e-14 at 0]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 8.13e-14 at 0]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 7.91e-14 at 0]
+la gP clamp (1214 columns):
+    case 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    long double 6.97927e-08 at 1163 [from quad 7.07e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.46e-16 at 954]
+    row-by-row 6.27241e-08 at 1163 [from quad 1.75e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 1.75e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 1.49e-14 at 437]
+la gP group (10 columns):
+    case 2.26548e-07 at 1217 [from quad 2.28e-07 at 1217]
+    long double 2.09678e-09 at 1222 [from quad 3.05e-10 at 1217]
+    __float128 2.09369e-09 at 1222
+    D(i) 7.96472e-08 at 1217 [from quad 7.83e-08 at 1217]
+    D(ii) 2.09353e-09 at 1222 [from quad 4.65e-10 at 1217]
+    D(iii) 2.09369e-09 at 1222 [from quad 1.66e-16 at 1221]
+    row-by-row 2.09369e-09 at 1222 [from quad 3.41e-15 at 1217]
+    row-by-row, product rounded 2.09369e-09 at 1222 [from quad 3.41e-15 at 1217]
+    row-by-row, product fused 2.09369e-09 at 1222 [from quad 2.63e-15 at 1217]
+la cR factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+la cR gradient (1214 columns):
+    case 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    long double 4.0575e-08 at 774 [from quad 1.68e-09 at 1163]
+    __float128 4.0576e-08 at 774
+    D(i) 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    D(ii) 4.05235e-08 at 774 [from quad 3.14e-09 at 1163]
+    D(iii) 4.0576e-08 at 774 [from quad 3.16e-16 at 992]
+    row-by-row 4.0576e-08 at 774 [from quad 6.24e-14 at 0]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 6.3e-14 at 0]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 6.24e-14 at 0]
+la cR clamp (1214 columns):
+    case 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    long double 6.50854e-08 at 1163 [from quad 2.36e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.83e-16 at 952]
+    row-by-row 6.27241e-08 at 1163 [from quad 2.16e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 2.42e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 2.16e-14 at 437]
+la cR group (10 columns):
+    case 1.49999e-07 at 1217 [from quad 1.51e-07 at 1217]
+    long double 2.10796e-09 at 1222 [from quad 3.2e-10 at 1217]
+    __float128 2.1026e-09 at 1222
+    D(i) 7.96472e-08 at 1217 [from quad 7.86e-08 at 1217]
+    D(ii) 2.10486e-09 at 1222 [from quad 5.51e-10 at 1217]
+    D(iii) 2.1026e-09 at 1222 [from quad 1.57e-16 at 1218]
+    row-by-row 2.1026e-09 at 1222 [from quad 2.17e-15 at 1217]
+    row-by-row, product rounded 2.1026e-09 at 1222 [from quad 2.32e-15 at 1217]
+    row-by-row, product fused 2.1026e-09 at 1222 [from quad 2.17e-15 at 1217]
+la cD factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+la cD gradient (1214 columns):
+    case 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    long double 4.0575e-08 at 774 [from quad 1.68e-09 at 1163]
+    __float128 4.0576e-08 at 774
+    D(i) 1.37103e-06 at 74 [from quad 1.37e-06 at 74]
+    D(ii) 4.05235e-08 at 774 [from quad 3.14e-09 at 1163]
+    D(iii) 4.0576e-08 at 774 [from quad 3.16e-16 at 992]
+    row-by-row 4.0576e-08 at 774 [from quad 6.24e-14 at 0]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 6.3e-14 at 0]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 6.24e-14 at 0]
+la cD clamp (1214 columns):
+    case 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    long double 6.50854e-08 at 1163 [from quad 2.36e-09 at 1163]
+    __float128 6.27241e-08 at 1163
+    D(i) 3.21422e-06 at 1163 [from quad 3.15e-06 at 1163]
+    D(ii) 5.77084e-08 at 1163 [from quad 5.02e-09 at 1163]
+    D(iii) 6.27241e-08 at 1163 [from quad 2.83e-16 at 952]
+    row-by-row 6.27241e-08 at 1163 [from quad 2.16e-14 at 437]
+    row-by-row, product rounded 6.27241e-08 at 1163 [from quad 2.42e-14 at 437]
+    row-by-row, product fused 6.27241e-08 at 1163 [from quad 2.16e-14 at 437]
+la cD group (10 columns):
+    case 1.49999e-07 at 1217 [from quad 1.51e-07 at 1217]
+    long double 2.10796e-09 at 1222 [from quad 3.2e-10 at 1217]
+    __float128 2.1026e-09 at 1222
+    D(i) 7.96472e-08 at 1217 [from quad 7.86e-08 at 1217]
+    D(ii) 2.10486e-09 at 1222 [from quad 5.51e-10 at 1217]
+    D(iii) 2.1026e-09 at 1222 [from quad 1.57e-16 at 1218]
+    row-by-row 2.1026e-09 at 1222 [from quad 2.17e-15 at 1217]
+    row-by-row, product rounded 2.1026e-09 at 1222 [from quad 2.32e-15 at 1217]
+    row-by-row, product fused 2.1026e-09 at 1222 [from quad 2.17e-15 at 1217]
+a3 gR factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+a3 gR gradient (1214 columns):
+    case 2.31683e-07 at 877 [from quad 2.3e-07 at 877]
+    long double 4.05756e-08 at 774 [from quad 1.07e-10 at 857]
+    __float128 4.0576e-08 at 774
+    D(i) 9.26772e-08 at 857 [from quad 9.18e-08 at 857]
+    D(ii) 4.05235e-08 at 774 [from quad 3.73e-10 at 1083]
+    D(iii) 4.0576e-08 at 774 [from quad 3e-16 at 887]
+    row-by-row 4.0576e-08 at 774 [from quad 3.28e-14 at 761]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 3.28e-14 at 761]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 2.65e-14 at 761]
+a3 gR clamp (1214 columns):
+    case 1.94546e-07 at 891 [from quad 2.06e-07 at 891]
+    long double 2.96107e-08 at 865 [from quad 9.3e-11 at 1015]
+    __float128 2.96371e-08 at 865
+    D(i) 1.42207e-07 at 1015 [from quad 1.35e-07 at 1015]
+    D(ii) 2.14157e-08 at 865 [from quad 8.22e-09 at 865]
+    D(iii) 2.96371e-08 at 865 [from quad 2.48e-16 at 674]
+    row-by-row 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product rounded 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product fused 2.96371e-08 at 865 [from quad 8.11e-14 at 865]
+a3 gR group (10 columns):
+    case 4.03843e-07 at 1217 [from quad 4.04e-07 at 1217]
+    long double 6.42632e-09 at 1222 [from quad 6.38e-11 at 1217]
+    __float128 6.41566e-09 at 1222
+    D(i) 1.30788e-08 at 1222 [from quad 1.29e-08 at 1217]
+    D(ii) 6.4263e-09 at 1222 [from quad 3.36e-11 at 1217]
+    D(iii) 6.41566e-09 at 1222 [from quad 1.49e-16 at 1218]
+    row-by-row 6.41566e-09 at 1222 [from quad 1.48e-15 at 1214]
+    row-by-row, product rounded 6.41566e-09 at 1222 [from quad 1.48e-15 at 1214]
+    row-by-row, product fused 6.41566e-09 at 1222 [from quad 1.54e-15 at 1216]
+a3 gD factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 6.82e-10 at 665]
+    __float128 1.07076e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07076e-08 at 484 [from quad 2.71e-16 at 1047]
+    row-by-row 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product rounded 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product fused 1.07076e-08 at 484 [from quad 1.11e-14 at 769]
+a3 gD gradient (1214 columns):
+    case 2.31683e-07 at 877 [from quad 2.3e-07 at 877]
+    long double 4.0573e-08 at 774 [from quad 4.74e-11 at 877]
+    __float128 4.0576e-08 at 774
+    D(i) 9.26772e-08 at 857 [from quad 9.18e-08 at 857]
+    D(ii) 4.05235e-08 at 774 [from quad 3.73e-10 at 1083]
+    D(iii) 4.0576e-08 at 774 [from quad 2.61e-16 at 1117]
+    row-by-row 4.0576e-08 at 774 [from quad 3.44e-14 at 0]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 3.44e-14 at 0]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 3.34e-14 at 0]
+a3 gD clamp (1214 columns):
+    case 1.94546e-07 at 891 [from quad 2.05e-07 at 891]
+    long double 2.9956e-08 at 865 [from quad 3.19e-10 at 865]
+    __float128 2.96371e-08 at 865
+    D(i) 1.42207e-07 at 1015 [from quad 1.35e-07 at 1015]
+    D(ii) 2.14157e-08 at 865 [from quad 8.22e-09 at 865]
+    D(iii) 2.96371e-08 at 865 [from quad 2.81e-16 at 851]
+    row-by-row 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product rounded 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product fused 2.96371e-08 at 865 [from quad 8.11e-14 at 865]
+a3 gD group (10 columns):
+    case 4.03843e-07 at 1217 [from quad 4.04e-07 at 1217]
+    long double 6.40356e-09 at 1222 [from quad 5.68e-11 at 1217]
+    __float128 6.40026e-09 at 1222
+    D(i) 1.30788e-08 at 1222 [from quad 1.3e-08 at 1217]
+    D(ii) 6.40543e-09 at 1222 [from quad 3.09e-11 at 1220]
+    D(iii) 6.40026e-09 at 1222 [from quad 2.18e-16 at 1215]
+    row-by-row 6.40026e-09 at 1222 [from quad 1.88e-15 at 1214]
+    row-by-row, product rounded 6.40026e-09 at 1222 [from quad 1.88e-15 at 1214]
+    row-by-row, product fused 6.40026e-09 at 1222 [from quad 1.36e-15 at 1220]
+a3 gP factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 6.82e-10 at 665]
+    __float128 1.07076e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07076e-08 at 484 [from quad 2.71e-16 at 1047]
+    row-by-row 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product rounded 1.07076e-08 at 484 [from quad 1.15e-14 at 769]
+    row-by-row, product fused 1.07076e-08 at 484 [from quad 1.11e-14 at 769]
+a3 gP gradient (1214 columns):
+    case 2.31683e-07 at 877 [from quad 2.3e-07 at 877]
+    long double 4.0573e-08 at 774 [from quad 4.74e-11 at 877]
+    __float128 4.0576e-08 at 774
+    D(i) 9.26772e-08 at 857 [from quad 9.18e-08 at 857]
+    D(ii) 4.05235e-08 at 774 [from quad 3.73e-10 at 1083]
+    D(iii) 4.0576e-08 at 774 [from quad 2.61e-16 at 1117]
+    row-by-row 4.0576e-08 at 774 [from quad 3.44e-14 at 0]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 3.44e-14 at 0]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 3.34e-14 at 0]
+a3 gP clamp (1214 columns):
+    case 1.94546e-07 at 891 [from quad 2.05e-07 at 891]
+    long double 2.9956e-08 at 865 [from quad 3.19e-10 at 865]
+    __float128 2.96371e-08 at 865
+    D(i) 1.42207e-07 at 1015 [from quad 1.35e-07 at 1015]
+    D(ii) 2.14157e-08 at 865 [from quad 8.22e-09 at 865]
+    D(iii) 2.96371e-08 at 865 [from quad 2.81e-16 at 851]
+    row-by-row 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product rounded 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product fused 2.96371e-08 at 865 [from quad 8.11e-14 at 865]
+a3 gP group (10 columns):
+    case 4.03843e-07 at 1217 [from quad 4.04e-07 at 1217]
+    long double 6.40356e-09 at 1222 [from quad 5.68e-11 at 1217]
+    __float128 6.40026e-09 at 1222
+    D(i) 1.30788e-08 at 1222 [from quad 1.3e-08 at 1217]
+    D(ii) 6.40543e-09 at 1222 [from quad 3.09e-11 at 1220]
+    D(iii) 6.40026e-09 at 1222 [from quad 2.18e-16 at 1215]
+    row-by-row 6.40026e-09 at 1222 [from quad 1.88e-15 at 1214]
+    row-by-row, product rounded 6.40026e-09 at 1222 [from quad 1.88e-15 at 1214]
+    row-by-row, product fused 6.40026e-09 at 1222 [from quad 1.36e-15 at 1220]
+a3 cR factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+a3 cR gradient (1214 columns):
+    case 2.31683e-07 at 877 [from quad 2.3e-07 at 877]
+    long double 4.05756e-08 at 774 [from quad 1.07e-10 at 857]
+    __float128 4.0576e-08 at 774
+    D(i) 9.26772e-08 at 857 [from quad 9.18e-08 at 857]
+    D(ii) 4.05235e-08 at 774 [from quad 3.73e-10 at 1083]
+    D(iii) 4.0576e-08 at 774 [from quad 3e-16 at 887]
+    row-by-row 4.0576e-08 at 774 [from quad 2.65e-14 at 761]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 3.28e-14 at 761]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 2.65e-14 at 761]
+a3 cR clamp (1214 columns):
+    case 1.94546e-07 at 891 [from quad 2.06e-07 at 891]
+    long double 2.96107e-08 at 865 [from quad 9.3e-11 at 1015]
+    __float128 2.96371e-08 at 865
+    D(i) 1.42207e-07 at 1015 [from quad 1.35e-07 at 1015]
+    D(ii) 2.14157e-08 at 865 [from quad 8.22e-09 at 865]
+    D(iii) 2.96371e-08 at 865 [from quad 2.48e-16 at 674]
+    row-by-row 2.96371e-08 at 865 [from quad 8.11e-14 at 865]
+    row-by-row, product rounded 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product fused 2.96371e-08 at 865 [from quad 8.11e-14 at 865]
+a3 cR group (10 columns):
+    case 4.03843e-07 at 1217 [from quad 4.04e-07 at 1217]
+    long double 6.42632e-09 at 1222 [from quad 6.38e-11 at 1217]
+    __float128 6.41566e-09 at 1222
+    D(i) 1.30788e-08 at 1222 [from quad 1.29e-08 at 1217]
+    D(ii) 6.4263e-09 at 1222 [from quad 3.36e-11 at 1217]
+    D(iii) 6.41566e-09 at 1222 [from quad 1.49e-16 at 1218]
+    row-by-row 6.41566e-09 at 1222 [from quad 1.54e-15 at 1216]
+    row-by-row, product rounded 6.41566e-09 at 1222 [from quad 1.48e-15 at 1214]
+    row-by-row, product fused 6.41566e-09 at 1222 [from quad 1.54e-15 at 1216]
+a3 cD factor (494 columns):
+    case 8.82996e-07 at 655 [from quad 8.81e-07 at 655]
+    long double 1.04768e-08 at 484 [from quad 5.14e-10 at 655]
+    __float128 1.07075e-08 at 484
+    D(i) 1.78976e-07 at 655 [from quad 1.77e-07 at 655]
+    D(ii) 1.05658e-08 at 484 [from quad 1.77e-10 at 665]
+    D(iii) 1.07075e-08 at 484 [from quad 2.29e-16 at 565]
+    row-by-row 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+    row-by-row, product rounded 1.07075e-08 at 484 [from quad 7.96e-15 at 769]
+    row-by-row, product fused 1.07075e-08 at 484 [from quad 1.09e-14 at 731]
+a3 cD gradient (1214 columns):
+    case 2.31683e-07 at 877 [from quad 2.3e-07 at 877]
+    long double 4.05756e-08 at 774 [from quad 1.07e-10 at 857]
+    __float128 4.0576e-08 at 774
+    D(i) 9.26772e-08 at 857 [from quad 9.18e-08 at 857]
+    D(ii) 4.05235e-08 at 774 [from quad 3.73e-10 at 1083]
+    D(iii) 4.0576e-08 at 774 [from quad 3e-16 at 887]
+    row-by-row 4.0576e-08 at 774 [from quad 2.65e-14 at 761]
+    row-by-row, product rounded 4.0576e-08 at 774 [from quad 3.28e-14 at 761]
+    row-by-row, product fused 4.0576e-08 at 774 [from quad 2.65e-14 at 761]
+a3 cD clamp (1214 columns):
+    case 1.94546e-07 at 891 [from quad 2.06e-07 at 891]
+    long double 2.96107e-08 at 865 [from quad 9.3e-11 at 1015]
+    __float128 2.96371e-08 at 865
+    D(i) 1.42207e-07 at 1015 [from quad 1.35e-07 at 1015]
+    D(ii) 2.14157e-08 at 865 [from quad 8.22e-09 at 865]
+    D(iii) 2.96371e-08 at 865 [from quad 2.48e-16 at 674]
+    row-by-row 2.96371e-08 at 865 [from quad 8.11e-14 at 865]
+    row-by-row, product rounded 2.96372e-08 at 865 [from quad 1.13e-13 at 865]
+    row-by-row, product fused 2.96371e-08 at 865 [from quad 8.11e-14 at 865]
+a3 cD group (10 columns):
+    case 4.03843e-07 at 1217 [from quad 4.04e-07 at 1217]
+    long double 6.42632e-09 at 1222 [from quad 6.38e-11 at 1217]
+    __float128 6.41566e-09 at 1222
+    D(i) 1.30788e-08 at 1222 [from quad 1.29e-08 at 1217]
+    D(ii) 6.4263e-09 at 1222 [from quad 3.36e-11 at 1217]
+    D(iii) 6.41566e-09 at 1222 [from quad 1.49e-16 at 1218]
+    row-by-row 6.41566e-09 at 1222 [from quad 1.54e-15 at 1216]
+    row-by-row, product rounded 6.41566e-09 at 1222 [from quad 1.48e-15 at 1214]
+    row-by-row, product fused 6.41566e-09 at 1222 [from quad 1.54e-15 at 1216]
+
+==============================================================================
+4. section 3 summed up: per tree, each form's largest worst over the configurations read
+==============================================================================
+form: largest worst (configuration, case, column), margin 1e-6 / it; largest distance from __float128;
+configurations past 1e-6 in any case; then each case's distinct worsts and the configurations reading them
+head (read in gR gD gP cR cD):
+    case                         6.53854e-06 (gD, factor, 484), x0.153; from quad at most 6.45e-06 (gD, factor, 484); past 1e-6 in: gD gP
+    long double                  1.15976e-07 (gR, gradient, 992), x8.62; from quad at most 1.53e-09 (gR, factor, 484); past 1e-6 in: none
+    __float128                   1.15997e-07 (gD, gradient, 992), x8.62; past 1e-6 in: none
+    D(i)                         4.80351e-07 (gR, clamp, 641), x2.08; from quad at most 4.92e-07 (gD, clamp, 641); past 1e-6 in: none
+    D(ii)                        1.15339e-07 (gD, gradient, 992), x8.67; from quad at most 1.82e-09 (gR, gradient, 59); past 1e-6 in: none
+    D(iii)                       1.15997e-07 (gD, gradient, 992), x8.62; from quad at most 2.84e-16 (gR, gradient, 168); past 1e-6 in: none
+    row-by-row                   1.15997e-07 (gD, gradient, 992), x8.62; from quad at most 5.86e-14 (gD, clamp, 913); past 1e-6 in: none
+    row-by-row, product rounded  1.15997e-07 (gD, gradient, 992), x8.62; from quad at most 5.86e-14 (gD, clamp, 913); past 1e-6 in: none
+    row-by-row, product fused    1.15997e-07 (gD, gradient, 992), x8.62; from quad at most 6.76e-14 (gD, gradient, 992); past 1e-6 in: none
+  head factor, distinct worsts:
+    case                         8.30801e-07 at 435 (gR cR cD); 6.53854e-06 at 484 (gD gP)
+    long double                  8.40788e-08 at 484 (gR gD gP cR cD)
+    __float128                   8.56078e-08 at 484 (gR gD gP cR cD)
+    D(i)                         1.41121e-07 at 435 (gR gD gP cR cD)
+    D(ii)                        8.43713e-08 at 484 (gR gD gP cR cD)
+    D(iii)                       8.56078e-08 at 484 (gR gD gP cR cD)
+    row-by-row                   8.56078e-08 at 484 (gR gD gP cR cD)
+    row-by-row, product rounded  8.56078e-08 at 484 (gR gD gP cR cD)
+    row-by-row, product fused    8.56078e-08 at 484 (gR gD gP cR cD)
+  head gradient, distinct worsts:
+    case                         8.80624e-08 at 992 (gR cR cD); 1.26601e-07 at 642 (gD gP)
+    long double                  1.15976e-07 at 992 (gR gD gP cR cD)
+    __float128                   1.15992e-07 at 992 (gR cR cD); 1.15997e-07 at 992 (gD gP)
+    D(i)                         1.44054e-07 at 992 (gR gD gP cR cD)
+    D(ii)                        1.15333e-07 at 992 (gR cR cD); 1.15339e-07 at 992 (gD gP)
+    D(iii)                       1.15992e-07 at 992 (gR cR cD); 1.15997e-07 at 992 (gD gP)
+    row-by-row                   1.15992e-07 at 992 (gR cR cD); 1.15997e-07 at 992 (gD gP)
+    row-by-row, product rounded  1.15992e-07 at 992 (gR cR cD); 1.15997e-07 at 992 (gD gP)
+    row-by-row, product fused    1.15992e-07 at 992 (gR cR cD); 1.15997e-07 at 992 (gD gP)
+  head clamp, distinct worsts:
+    case                         1.14734e-07 at 641 (gR gD gP cR cD)
+    long double                  1.03619e-08 at 913 (gR cR cD); 1.12912e-08 at 641 (gD gP)
+    __float128                   1.03333e-08 at 913 (gR cR cD); 1.13106e-08 at 641 (gD gP)
+    D(i)                         4.80351e-07 at 641 (gR gD gP cR cD)
+    D(ii)                        1.18955e-08 at 913 (gR cR cD); 1.13112e-08 at 913 (gD gP)
+    D(iii)                       1.03333e-08 at 913 (gR cR cD); 1.13106e-08 at 641 (gD gP)
+    row-by-row                   1.03332e-08 at 913 (gR); 1.13106e-08 at 641 (gD gP); 1.03333e-08 at 913 (cR cD)
+    row-by-row, product rounded  1.03332e-08 at 913 (gR cR cD); 1.13106e-08 at 641 (gD gP)
+    row-by-row, product fused    1.03333e-08 at 913 (gR cR cD); 1.13107e-08 at 641 (gD gP)
+  head group, distinct worsts:
+    case                         1.17778e-07 at 1217 (gR cR cD); 6.50858e-08 at 1219 (gD gP)
+    long double                  1.99721e-09 at 1222 (gR cR cD); 2.00637e-09 at 1222 (gD gP)
+    __float128                   2.00678e-09 at 1222 (gR cR cD); 2.01502e-09 at 1222 (gD gP)
+    D(i)                         3.49129e-09 at 1217 (gR gD gP cR cD)
+    D(ii)                        2.01287e-09 at 1222 (gR cR cD); 2.0213e-09 at 1222 (gD gP)
+    D(iii)                       2.00678e-09 at 1222 (gR cR cD); 2.01502e-09 at 1222 (gD gP)
+    row-by-row                   2.00678e-09 at 1222 (gR cR cD); 2.01502e-09 at 1222 (gD gP)
+    row-by-row, product rounded  2.00678e-09 at 1222 (gR cR cD); 2.01502e-09 at 1222 (gD gP)
+    row-by-row, product fused    2.00678e-09 at 1222 (gR cR cD); 2.01502e-09 at 1222 (gD gP)
+land (read in gR gD gP cR cD):
+    case                         1.18548e-05 (gR, gradient, 1132), x0.0844; from quad at most 1.1e-05 (gD, gradient, 1132); past 1e-6 in: gR gD gP cR cD
+    long double                  8.49881e-07 (gR, gradient, 1132), x1.18; from quad at most 6.08e-09 (gR, clamp, 1163); past 1e-6 in: none
+    __float128                   8.52595e-07 (gR, gradient, 1132), x1.17; past 1e-6 in: none
+    D(i)                         6.37971e-06 (gR, clamp, 1163), x0.157; from quad at most 6.32e-06 (gR, clamp, 1163); past 1e-6 in: gR gD gP cR cD
+    D(ii)                        7.45074e-07 (gR, gradient, 1132), x1.34; from quad at most 1.08e-07 (gR, gradient, 1132); past 1e-6 in: none
+    D(iii)                       8.52595e-07 (gR, gradient, 1132), x1.17; from quad at most 2.74e-16 (gR, clamp, 953); past 1e-6 in: none
+    row-by-row                   8.52598e-07 (cR, gradient, 1132), x1.17; from quad at most 2.76e-12 (cR, gradient, 1132); past 1e-6 in: none
+    row-by-row, product rounded  8.52594e-07 (gR, gradient, 1132), x1.17; from quad at most 1.67e-12 (gD, gradient, 1132); past 1e-6 in: none
+    row-by-row, product fused    8.52598e-07 (gR, gradient, 1132), x1.17; from quad at most 2.76e-12 (gR, gradient, 1132); past 1e-6 in: none
+  land factor, distinct worsts:
+    case                         8.82996e-07 at 655 (gR gD gP cR cD)
+    long double                  1.04768e-08 at 484 (gR gD gP cR cD)
+    __float128                   1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    D(i)                         1.78976e-07 at 655 (gR gD gP cR cD)
+    D(ii)                        1.05658e-08 at 484 (gR gD gP cR cD)
+    D(iii)                       1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row                   1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row, product rounded  1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row, product fused    1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+  land gradient, distinct worsts:
+    case                         1.18548e-05 at 1132 (gR gD gP cR cD)
+    long double                  8.49881e-07 at 1132 (gR cR cD); 8.09673e-07 at 1132 (gD gP)
+    __float128                   8.52595e-07 at 1132 (gR cR cD); 8.13778e-07 at 1132 (gD gP)
+    D(i)                         8.76857e-07 at 74 (gR gD gP cR cD)
+    D(ii)                        7.45074e-07 at 1132 (gR cR cD); 7.1309e-07 at 1132 (gD gP)
+    D(iii)                       8.52595e-07 at 1132 (gR cR cD); 8.13778e-07 at 1132 (gD gP)
+    row-by-row                   8.52594e-07 at 1132 (gR); 8.13776e-07 at 1132 (gD gP); 8.52598e-07 at 1132 (cR cD)
+    row-by-row, product rounded  8.52594e-07 at 1132 (gR cR cD); 8.13776e-07 at 1132 (gD gP)
+    row-by-row, product fused    8.52598e-07 at 1132 (gR cR cD); 8.13779e-07 at 1132 (gD gP)
+  land clamp, distinct worsts:
+    case                         6.37971e-06 at 1163 (gR gD gP cR cD)
+    long double                  6.88091e-08 at 1163 (gR cR cD); 6.41721e-08 at 1163 (gD gP)
+    __float128                   6.27241e-08 at 1163 (gR gD gP cR cD)
+    D(i)                         6.37971e-06 at 1163 (gR gD gP cR cD)
+    D(ii)                        5.77084e-08 at 1163 (gR gD gP cR cD)
+    D(iii)                       6.27241e-08 at 1163 (gR gD gP cR cD)
+    row-by-row                   6.27241e-08 at 1163 (gR gD gP cR cD)
+    row-by-row, product rounded  6.27241e-08 at 1163 (gR gD gP cR cD)
+    row-by-row, product fused    6.27241e-08 at 1163 (gR gD gP cR cD)
+  land group, distinct worsts:
+    case                         3.23393e-07 at 1217 (gR gD gP cR cD)
+    long double                  2.18867e-09 at 1222 (gR cR cD); 2.16897e-09 at 1222 (gD gP)
+    __float128                   2.18238e-09 at 1222 (gR cR cD); 2.16444e-09 at 1222 (gD gP)
+    D(i)                         1.08867e-08 at 1217 (gR gD gP cR cD)
+    D(ii)                        2.18305e-09 at 1222 (gR cR cD); 2.1616e-09 at 1222 (gD gP)
+    D(iii)                       2.18238e-09 at 1222 (gR cR cD); 2.16444e-09 at 1222 (gD gP)
+    row-by-row                   2.18238e-09 at 1222 (gR cR cD); 2.16444e-09 at 1222 (gD gP)
+    row-by-row, product rounded  2.18238e-09 at 1222 (gR cR cD); 2.16444e-09 at 1222 (gD gP)
+    row-by-row, product fused    2.18238e-09 at 1222 (gR cR cD); 2.16444e-09 at 1222 (gD gP)
+la (read in gR gD gP cR cD):
+    case                         3.21422e-06 (gR, clamp, 1163), x0.311; from quad at most 3.15e-06 (gR, clamp, 1163); past 1e-6 in: gR gD gP cR cD
+    long double                  6.97927e-08 (gD, clamp, 1163), x14.3; from quad at most 7.07e-09 (gD, clamp, 1163); past 1e-6 in: none
+    __float128                   6.27241e-08 (gR, clamp, 1163), x15.9; past 1e-6 in: none
+    D(i)                         3.21422e-06 (gR, clamp, 1163), x0.311; from quad at most 3.15e-06 (gR, clamp, 1163); past 1e-6 in: gR gD gP cR cD
+    D(ii)                        5.77084e-08 (gR, clamp, 1163), x17.3; from quad at most 5.02e-09 (gR, clamp, 1163); past 1e-6 in: none
+    D(iii)                       6.27241e-08 (gR, clamp, 1163), x15.9; from quad at most 3.16e-16 (gR, gradient, 992); past 1e-6 in: none
+    row-by-row                   6.27241e-08 (gR, clamp, 1163), x15.9; from quad at most 8.13e-14 (gD, gradient, 0); past 1e-6 in: none
+    row-by-row, product rounded  6.27241e-08 (gR, clamp, 1163), x15.9; from quad at most 8.13e-14 (gD, gradient, 0); past 1e-6 in: none
+    row-by-row, product fused    6.27241e-08 (gR, clamp, 1163), x15.9; from quad at most 7.91e-14 (gD, gradient, 0); past 1e-6 in: none
+  la factor, distinct worsts:
+    case                         8.82996e-07 at 655 (gR gD gP cR cD)
+    long double                  1.04768e-08 at 484 (gR gD gP cR cD)
+    __float128                   1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    D(i)                         1.78976e-07 at 655 (gR gD gP cR cD)
+    D(ii)                        1.05658e-08 at 484 (gR gD gP cR cD)
+    D(iii)                       1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row                   1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row, product rounded  1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row, product fused    1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+  la gradient, distinct worsts:
+    case                         1.37103e-06 at 74 (gR gD gP cR cD)
+    long double                  4.0575e-08 at 774 (gR cR cD); 4.05725e-08 at 774 (gD gP)
+    __float128                   4.0576e-08 at 774 (gR gD gP cR cD)
+    D(i)                         1.37103e-06 at 74 (gR gD gP cR cD)
+    D(ii)                        4.05235e-08 at 774 (gR gD gP cR cD)
+    D(iii)                       4.0576e-08 at 774 (gR gD gP cR cD)
+    row-by-row                   4.0576e-08 at 774 (gR gD gP cR cD)
+    row-by-row, product rounded  4.0576e-08 at 774 (gR gD gP cR cD)
+    row-by-row, product fused    4.0576e-08 at 774 (gR gD gP cR cD)
+  la clamp, distinct worsts:
+    case                         3.21422e-06 at 1163 (gR gD gP cR cD)
+    long double                  6.50854e-08 at 1163 (gR cR cD); 6.97927e-08 at 1163 (gD gP)
+    __float128                   6.27241e-08 at 1163 (gR gD gP cR cD)
+    D(i)                         3.21422e-06 at 1163 (gR gD gP cR cD)
+    D(ii)                        5.77084e-08 at 1163 (gR gD gP cR cD)
+    D(iii)                       6.27241e-08 at 1163 (gR gD gP cR cD)
+    row-by-row                   6.27241e-08 at 1163 (gR gD gP cR cD)
+    row-by-row, product rounded  6.27241e-08 at 1163 (gR gD gP cR cD)
+    row-by-row, product fused    6.27241e-08 at 1163 (gR gD gP cR cD)
+  la group, distinct worsts:
+    case                         1.49999e-07 at 1217 (gR cR cD); 2.26548e-07 at 1217 (gD gP)
+    long double                  2.10796e-09 at 1222 (gR cR cD); 2.09678e-09 at 1222 (gD gP)
+    __float128                   2.1026e-09 at 1222 (gR cR cD); 2.09369e-09 at 1222 (gD gP)
+    D(i)                         7.96472e-08 at 1217 (gR gD gP cR cD)
+    D(ii)                        2.10486e-09 at 1222 (gR cR cD); 2.09353e-09 at 1222 (gD gP)
+    D(iii)                       2.1026e-09 at 1222 (gR cR cD); 2.09369e-09 at 1222 (gD gP)
+    row-by-row                   2.1026e-09 at 1222 (gR cR cD); 2.09369e-09 at 1222 (gD gP)
+    row-by-row, product rounded  2.1026e-09 at 1222 (gR cR cD); 2.09369e-09 at 1222 (gD gP)
+    row-by-row, product fused    2.1026e-09 at 1222 (gR cR cD); 2.09369e-09 at 1222 (gD gP)
+a3 (read in gR gD gP cR cD):
+    case                         8.82996e-07 (gR, factor, 655), x1.13; from quad at most 8.81e-07 (gR, factor, 655); past 1e-6 in: none
+    long double                  4.05756e-08 (gR, gradient, 774), x24.6; from quad at most 6.82e-10 (gD, factor, 665); past 1e-6 in: none
+    __float128                   4.0576e-08 (gR, gradient, 774), x24.6; past 1e-6 in: none
+    D(i)                         1.78976e-07 (gR, factor, 655), x5.59; from quad at most 1.77e-07 (gR, factor, 655); past 1e-6 in: none
+    D(ii)                        4.05235e-08 (gR, gradient, 774), x24.7; from quad at most 8.22e-09 (gR, clamp, 865); past 1e-6 in: none
+    D(iii)                       4.0576e-08 (gR, gradient, 774), x24.6; from quad at most 3e-16 (gR, gradient, 887); past 1e-6 in: none
+    row-by-row                   4.0576e-08 (gR, gradient, 774), x24.6; from quad at most 1.13e-13 (gR, clamp, 865); past 1e-6 in: none
+    row-by-row, product rounded  4.0576e-08 (gR, gradient, 774), x24.6; from quad at most 1.13e-13 (gR, clamp, 865); past 1e-6 in: none
+    row-by-row, product fused    4.0576e-08 (gR, gradient, 774), x24.6; from quad at most 8.11e-14 (gR, clamp, 865); past 1e-6 in: none
+  a3 factor, distinct worsts:
+    case                         8.82996e-07 at 655 (gR gD gP cR cD)
+    long double                  1.04768e-08 at 484 (gR gD gP cR cD)
+    __float128                   1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    D(i)                         1.78976e-07 at 655 (gR gD gP cR cD)
+    D(ii)                        1.05658e-08 at 484 (gR gD gP cR cD)
+    D(iii)                       1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row                   1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row, product rounded  1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+    row-by-row, product fused    1.07075e-08 at 484 (gR cR cD); 1.07076e-08 at 484 (gD gP)
+  a3 gradient, distinct worsts:
+    case                         2.31683e-07 at 877 (gR gD gP cR cD)
+    long double                  4.05756e-08 at 774 (gR cR cD); 4.0573e-08 at 774 (gD gP)
+    __float128                   4.0576e-08 at 774 (gR gD gP cR cD)
+    D(i)                         9.26772e-08 at 857 (gR gD gP cR cD)
+    D(ii)                        4.05235e-08 at 774 (gR gD gP cR cD)
+    D(iii)                       4.0576e-08 at 774 (gR gD gP cR cD)
+    row-by-row                   4.0576e-08 at 774 (gR gD gP cR cD)
+    row-by-row, product rounded  4.0576e-08 at 774 (gR gD gP cR cD)
+    row-by-row, product fused    4.0576e-08 at 774 (gR gD gP cR cD)
+  a3 clamp, distinct worsts:
+    case                         1.94546e-07 at 891 (gR gD gP cR cD)
+    long double                  2.96107e-08 at 865 (gR cR cD); 2.9956e-08 at 865 (gD gP)
+    __float128                   2.96371e-08 at 865 (gR gD gP cR cD)
+    D(i)                         1.42207e-07 at 1015 (gR gD gP cR cD)
+    D(ii)                        2.14157e-08 at 865 (gR gD gP cR cD)
+    D(iii)                       2.96371e-08 at 865 (gR gD gP cR cD)
+    row-by-row                   2.96372e-08 at 865 (gR gD gP); 2.96371e-08 at 865 (cR cD)
+    row-by-row, product rounded  2.96372e-08 at 865 (gR gD gP cR cD)
+    row-by-row, product fused    2.96371e-08 at 865 (gR gD gP cR cD)
+  a3 group, distinct worsts:
+    case                         4.03843e-07 at 1217 (gR gD gP cR cD)
+    long double                  6.42632e-09 at 1222 (gR cR cD); 6.40356e-09 at 1222 (gD gP)
+    __float128                   6.41566e-09 at 1222 (gR cR cD); 6.40026e-09 at 1222 (gD gP)
+    D(i)                         1.30788e-08 at 1222 (gR gD gP cR cD)
+    D(ii)                        6.4263e-09 at 1222 (gR cR cD); 6.40543e-09 at 1222 (gD gP)
+    D(iii)                       6.41566e-09 at 1222 (gR cR cD); 6.40026e-09 at 1222 (gD gP)
+    row-by-row                   6.41566e-09 at 1222 (gR cR cD); 6.40026e-09 at 1222 (gD gP)
+    row-by-row, product rounded  6.41566e-09 at 1222 (gR cR cD); 6.40026e-09 at 1222 (gD gP)
+    row-by-row, product fused    6.41566e-09 at 1222 (gR cR cD); 6.40026e-09 at 1222 (gD gP)
+
+==============================================================================
+5. the row-by-row difference's three ways: largest relative distance between them, per tree and configuration
+==============================================================================
+head gR: as written vs rounded 1.75e-16; as written vs fused 4.4e-14; rounded vs fused 4.4e-14
+head gD: as written vs rounded 0; as written vs fused 4.4e-14; rounded vs fused 4.4e-14
+head gP: as written vs rounded 0; as written vs fused 4.4e-14; rounded vs fused 4.4e-14
+head cR: as written vs rounded 4.4e-14; as written vs fused 0; rounded vs fused 4.4e-14
+head cD: as written vs rounded 4.4e-14; as written vs fused 0; rounded vs fused 4.4e-14
+land gR: as written vs rounded 0; as written vs fused 3.51e-12; rounded vs fused 3.51e-12
+land gD: as written vs rounded 0; as written vs fused 3.51e-12; rounded vs fused 3.51e-12
+land gP: as written vs rounded 0; as written vs fused 3.51e-12; rounded vs fused 3.51e-12
+land cR: as written vs rounded 3.51e-12; as written vs fused 0; rounded vs fused 3.51e-12
+land cD: as written vs rounded 3.51e-12; as written vs fused 0; rounded vs fused 3.51e-12
+la gR: as written vs rounded 0; as written vs fused 1e-14; rounded vs fused 1e-14
+la gD: as written vs rounded 0; as written vs fused 6.55e-15; rounded vs fused 6.55e-15
+la gP: as written vs rounded 0; as written vs fused 6.55e-15; rounded vs fused 6.55e-15
+la cR: as written vs rounded 1e-14; as written vs fused 0; rounded vs fused 1e-14
+la cD: as written vs rounded 1e-14; as written vs fused 0; rounded vs fused 1e-14
+a3 gR: as written vs rounded 0; as written vs fused 3.2e-14; rounded vs fused 3.2e-14
+a3 gD: as written vs rounded 0; as written vs fused 3.2e-14; rounded vs fused 3.2e-14
+a3 gP: as written vs rounded 0; as written vs fused 3.2e-14; rounded vs fused 3.2e-14
+a3 cR: as written vs rounded 3.2e-14; as written vs fused 0; rounded vs fused 3.2e-14
+a3 cD: as written vs rounded 3.2e-14; as written vs fused 0; rounded vs fused 3.2e-14
+
+==============================================================================
+6. a planted error: analytic' = analytic x (1 + eps), each column with a non-zero analytic gradient
+==============================================================================
+red = relative(form, analytic') >= 1e-6. Per tree, case and eps: the red counts under today's form, D(iii)
+and the row-by-row difference (as written); the columns red today and green under D(iii), and green today
+and red under D(iii) (at most eight named); the columns where D(iii) and the row-by-row difference
+disagree. Configurations with the same line are grouped.
+head factor:
+    eps +1.0e-06 (gR cR cD): red today 256, D(iii) 308, row-by-row 308 of 475; today red & D(iii) green 75 [398, 402, 404, 462, 469, 475, 476, 477]; today green & D(iii) red 127 [397, 405, 411, 412, 414, 417, 420, 421]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 245, D(iii) 308, row-by-row 308 of 475; today red & D(iii) green 73 [398, 402, 462, 469, 475, 476, 477, 487]; today green & D(iii) red 136 [397, 405, 406, 411, 412, 414, 417, 420]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 219, D(iii) 167, row-by-row 167 of 475; today red & D(iii) green 127 [397, 405, 411, 412, 414, 417, 420, 421]; today green & D(iii) red 75 [398, 402, 404, 462, 469, 475, 476, 477]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 231, D(iii) 167, row-by-row 167 of 475; today red & D(iii) green 137 [397, 405, 406, 411, 412, 414, 417, 420]; today green & D(iii) red 73 [398, 402, 462, 469, 475, 476, 477, 487]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gD gP): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [699]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [435]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+head gradient:
+    eps +1.0e-06 (gR cR cD): red today 490, D(iii) 523, row-by-row 523 of 817; today red & D(iii) green 102 [28, 32, 54, 150, 197, 209, 225, 230]; today green & D(iii) red 135 [2, 13, 34, 36, 52, 97, 125, 127]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 485, D(iii) 514, row-by-row 514 of 817; today red & D(iii) green 103 [28, 32, 54, 72, 77, 150, 197, 209]; today green & D(iii) red 132 [2, 34, 36, 42, 43, 52, 97, 127]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 327, D(iii) 293, row-by-row 293 of 817; today red & D(iii) green 136 [2, 13, 34, 36, 52, 97, 125, 127]; today green & D(iii) red 102 [28, 32, 54, 150, 197, 209, 225, 230]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 332, D(iii) 301, row-by-row 301 of 817; today red & D(iii) green 133 [2, 34, 36, 42, 43, 52, 97, 127]; today green & D(iii) red 102 [28, 32, 54, 72, 77, 150, 197, 209]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+head clamp:
+    eps +1.0e-06 (gR cR cD): red today 414, D(iii) 492, row-by-row 492 of 817; today red & D(iii) green 172 [22, 28, 32, 36, 52, 73, 94, 97]; today green & D(iii) red 250 [0, 1, 13, 14, 15, 20, 23, 24]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 389, D(iii) 491, row-by-row 491 of 817; today red & D(iii) green 157 [22, 28, 36, 52, 73, 94, 96, 120]; today green & D(iii) red 259 [0, 1, 13, 14, 15, 19, 20, 24]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 403, D(iii) 322, row-by-row 322 of 817; today red & D(iii) green 252 [0, 1, 13, 14, 15, 20, 23, 24]; today green & D(iii) red 171 [22, 28, 32, 36, 52, 73, 94, 97]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 428, D(iii) 325, row-by-row 325 of 817; today red & D(iii) green 259 [0, 1, 13, 14, 15, 19, 20, 24]; today green & D(iii) red 156 [22, 28, 36, 52, 73, 94, 96, 120]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 817, D(iii) 817, row-by-row 817 of 817; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+head group:
+    eps +1.0e-06 (gR gD gP cR cD): red today 5, D(iii) 6, row-by-row 6 of 10; today red & D(iii) green 2 [1217, 1218]; today green & D(iii) red 3 [1214, 1221, 1223]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR gD gP cR cD): red today 5, D(iii) 4, row-by-row 4 of 10; today red & D(iii) green 3 [1214, 1221, 1223]; today green & D(iii) red 2 [1217, 1218]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+land factor:
+    eps +1.0e-06 (gR cR cD): red today 249, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 88 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 248, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 87 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 226, D(iii) 161, row-by-row 161 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 433, 459, 465, 470, 471, 482, 483]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 227, D(iii) 162, row-by-row 162 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 409, 433, 459, 465, 470, 471, 482]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [484]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [655]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+land gradient:
+    eps +1.0e-06 (gR cR cD): red today 474, D(iii) 482, row-by-row 482 of 819; today red & D(iii) green 122 [23, 28, 32, 59, 72, 74, 80, 111]; today green & D(iii) red 130 [1, 4, 14, 34, 53, 57, 96, 97]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 463, D(iii) 472, row-by-row 472 of 819; today red & D(iii) green 126 [23, 28, 32, 59, 72, 74, 80, 123]; today green & D(iii) red 135 [1, 4, 14, 22, 34, 53, 96, 97]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 346, D(iii) 335, row-by-row 335 of 819; today red & D(iii) green 131 [1, 4, 14, 34, 53, 57, 96, 97]; today green & D(iii) red 120 [23, 28, 32, 59, 72, 74, 80, 111]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 357, D(iii) 339, row-by-row 339 of 819; today red & D(iii) green 137 [1, 4, 14, 22, 34, 53, 96, 97]; today green & D(iii) red 119 [23, 28, 32, 59, 72, 74, 80, 123]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 818, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 1 [1163]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 818, D(iii) 818, row-by-row 818 of 819; today red & D(iii) green 1 [1132]; today green & D(iii) red 1 [74]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+land clamp:
+    eps +1.0e-06 (gR cR cD): red today 432, D(iii) 480, row-by-row 480 of 815; today red & D(iii) green 172 [1, 13, 19, 71, 72, 77, 94, 96]; today green & D(iii) red 220 [4, 16, 31, 34, 39, 40, 42, 44]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 435, D(iii) 481, row-by-row 481 of 815; today red & D(iii) green 165 [13, 71, 72, 77, 94, 96, 121, 123]; today green & D(iii) red 211 [4, 16, 31, 34, 39, 40, 42, 44]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 384, D(iii) 329, row-by-row 329 of 815; today red & D(iii) green 225 [4, 16, 31, 34, 39, 40, 42, 44]; today green & D(iii) red 170 [1, 13, 19, 71, 72, 77, 94, 96]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 381, D(iii) 328, row-by-row 328 of 815; today red & D(iii) green 216 [4, 16, 31, 34, 39, 40, 42, 44]; today green & D(iii) red 163 [13, 71, 72, 77, 94, 96, 121, 123]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+land group:
+    eps +1.0e-06 (gR cR cD): red today 5, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 2 [1217, 1220]; today green & D(iii) red 2 [1216, 1219]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 5, D(iii) 6, row-by-row 6 of 10; today red & D(iii) green 1 [1217]; today green & D(iii) red 2 [1216, 1219]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 5, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 2 [1216, 1219]; today green & D(iii) red 2 [1217, 1220]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 5, D(iii) 4, row-by-row 4 of 10; today red & D(iii) green 2 [1216, 1219]; today green & D(iii) red 1 [1217]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+la factor:
+    eps +1.0e-06 (gR cR cD): red today 249, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 88 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 248, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 87 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 226, D(iii) 161, row-by-row 161 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 433, 459, 465, 470, 471, 482, 483]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 227, D(iii) 162, row-by-row 162 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 409, 433, 459, 465, 470, 471, 482]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [484]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [655]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+la gradient:
+    eps +1.0e-06 (gR cR cD): red today 453, D(iii) 486, row-by-row 486 of 819; today red & D(iii) green 112 [20, 23, 28, 59, 72, 74, 80, 123]; today green & D(iii) red 145 [1, 4, 14, 34, 41, 53, 57, 96]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 457, D(iii) 476, row-by-row 476 of 819; today red & D(iii) green 118 [20, 23, 28, 59, 72, 74, 80, 123]; today green & D(iii) red 137 [1, 4, 14, 22, 34, 41, 53, 96]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 364, D(iii) 331, row-by-row 331 of 819; today red & D(iii) green 145 [1, 4, 14, 34, 41, 53, 57, 96]; today green & D(iii) red 112 [20, 23, 28, 59, 72, 74, 80, 123]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 360, D(iii) 335, row-by-row 335 of 819; today red & D(iii) green 138 [1, 4, 14, 22, 34, 41, 53, 96]; today green & D(iii) red 113 [20, 23, 28, 59, 72, 74, 80, 123]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 818, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 1 [1163]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 818, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 1 [74]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 818, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 1 [74]; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+la clamp:
+    eps +1.0e-06 (gR cR cD): red today 449, D(iii) 481, row-by-row 481 of 815; today red & D(iii) green 181 [1, 13, 15, 17, 18, 19, 20, 71]; today green & D(iii) red 213 [4, 16, 31, 32, 34, 38, 39, 40]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 444, D(iii) 482, row-by-row 482 of 815; today red & D(iii) green 179 [13, 15, 17, 18, 20, 71, 72, 77]; today green & D(iii) red 217 [4, 16, 31, 32, 34, 38, 39, 40]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 367, D(iii) 328, row-by-row 328 of 815; today red & D(iii) green 219 [4, 16, 31, 32, 34, 38, 39, 40]; today green & D(iii) red 180 [1, 13, 15, 17, 18, 19, 20, 71]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 372, D(iii) 327, row-by-row 327 of 815; today red & D(iii) green 223 [4, 16, 31, 32, 34, 38, 39, 40]; today green & D(iii) red 178 [13, 15, 17, 18, 20, 71, 72, 77]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 815, D(iii) 815, row-by-row 815 of 815; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+la group:
+    eps +1.0e-06 (gR cR cD): red today 4, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 2 [1220, 1223]; today green & D(iii) red 3 [1216, 1217, 1219]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 4, D(iii) 4, row-by-row 4 of 10; today red & D(iii) green 3 [1214, 1220, 1223]; today green & D(iii) red 3 [1216, 1217, 1219]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 6, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 3 [1216, 1217, 1219]; today green & D(iii) red 2 [1220, 1223]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 6, D(iii) 6, row-by-row 6 of 10; today red & D(iii) green 3 [1216, 1217, 1219]; today green & D(iii) red 3 [1214, 1220, 1223]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+a3 factor:
+    eps +1.0e-06 (gR cR cD): red today 249, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 88 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 248, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 87 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 226, D(iii) 161, row-by-row 161 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 433, 459, 465, 470, 471, 482, 483]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 227, D(iii) 162, row-by-row 162 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 409, 433, 459, 465, 470, 471, 482]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [484]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [655]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+a3 gradient:
+    eps +1.0e-06 (gR cR cD): red today 476, D(iii) 493, row-by-row 493 of 823; today red & D(iii) green 115 [28, 59, 74, 111, 125, 127, 128, 129]; today green & D(iii) red 132 [1, 4, 14, 34, 44, 57, 97, 149]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 468, D(iii) 483, row-by-row 483 of 823; today red & D(iii) green 121 [28, 59, 74, 125, 127, 128, 129, 130]; today green & D(iii) red 136 [1, 4, 14, 22, 34, 44, 97, 144]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 347, D(iii) 330, row-by-row 330 of 823; today red & D(iii) green 132 [1, 4, 14, 34, 44, 57, 97, 149]; today green & D(iii) red 115 [28, 59, 74, 111, 125, 127, 128, 129]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 355, D(iii) 334, row-by-row 334 of 823; today red & D(iii) green 137 [1, 4, 14, 22, 34, 44, 97, 144]; today green & D(iii) red 116 [28, 59, 74, 125, 127, 128, 129, 130]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 823, D(iii) 823, row-by-row 823 of 823; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+a3 clamp:
+    eps +1.0e-06 (gR cR cD): red today 424, D(iii) 505, row-by-row 505 of 819; today red & D(iii) green 154 [0, 14, 19, 20, 30, 96, 105, 121]; today green & D(iii) red 235 [3, 16, 27, 34, 36, 37, 39, 47]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 417, D(iii) 506, row-by-row 506 of 819; today red & D(iii) green 154 [0, 13, 14, 15, 20, 30, 96, 121]; today green & D(iii) red 243 [3, 27, 34, 36, 37, 39, 47, 48]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 394, D(iii) 311, row-by-row 311 of 819; today red & D(iii) green 235 [3, 16, 27, 34, 36, 37, 39, 47]; today green & D(iii) red 152 [0, 14, 19, 20, 30, 96, 105, 121]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 401, D(iii) 310, row-by-row 310 of 819; today red & D(iii) green 242 [3, 27, 34, 36, 37, 39, 47, 48]; today green & D(iii) red 151 [0, 13, 14, 15, 20, 30, 96, 121]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+a3 group:
+    eps +1.0e-06 (gR cR cD): red today 4, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 2 [1217, 1220]; today green & D(iii) red 3 [1216, 1219, 1223]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 5, D(iii) 6, row-by-row 6 of 10; today red & D(iii) green 1 [1217]; today green & D(iii) red 2 [1216, 1219]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 6, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 3 [1216, 1219, 1223]; today green & D(iii) red 2 [1217, 1220]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 5, D(iii) 4, row-by-row 4 of 10; today red & D(iii) green 2 [1216, 1219]; today green & D(iii) red 1 [1217]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+
+over every tree, configuration and case, |eps| >= 1.5e-6: plants each form reads green (missed)
+  head: 84760 plants; missed today 7 ['gR factor 435 -1.5e-06', 'gD factor 699 +1.5e-06', 'gD factor 435 -1.5e-06', 'gP factor 699 +1.5e-06', 'gP factor 435 -1.5e-06', 'cR factor 435 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+  land: 84760 plants; missed today 20 ['gR factor 484 +1.5e-06', 'gR factor 655 -1.5e-06', 'gR gradient 1163 +1.5e-06', 'gR gradient 74 -1.5e-06', 'gD factor 484 +1.5e-06', 'gD factor 655 -1.5e-06']; D(iii) 5 ['gR gradient 1132 -1.5e-06', 'gD gradient 1132 -1.5e-06', 'gP gradient 1132 -1.5e-06', 'cR gradient 1132 -1.5e-06', 'cD gradient 1132 -1.5e-06']; row-by-row 5 ['gR gradient 1132 -1.5e-06', 'gD gradient 1132 -1.5e-06', 'gP gradient 1132 -1.5e-06', 'cR gradient 1132 -1.5e-06', 'cD gradient 1132 -1.5e-06']
+  la: 84760 plants; missed today 25 ['gR factor 484 +1.5e-06', 'gR factor 655 -1.5e-06', 'gR gradient 1163 +1.5e-06', 'gR gradient 74 -1.5e-06', 'gR gradient 74 -2.0e-06', 'gD factor 484 +1.5e-06']; D(iii) 0 []; row-by-row 0 []
+  a3: 85080 plants; missed today 10 ['gR factor 484 +1.5e-06', 'gR factor 655 -1.5e-06', 'gD factor 484 +1.5e-06', 'gD factor 655 -1.5e-06', 'gP factor 484 +1.5e-06', 'gP factor 655 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+
+==============================================================================
+7. the fifth case through check_differences(): "a planted error in the gradient reads red under the scaled step"
+==============================================================================
+It reads two of the gradient case's columns at the gradient case's setting: the first of the largest
+scale (DIST's scale) and the first of the smallest |analytic| above 1e-12; REQUIRE(clean < 1e-6), then
+CHECK(planted >= 1e-6) with analytic x (1 + 1e-5). Each form's clean and planted reading:
+head gR: large 1213 (scale 64): case 3.52e-09/1e-05, D(iii) 1.02e-11/1e-05, row-by-row 1.02e-11/1e-05; small 141 (|g| 2.068e-08): case 3.81e-08/9.96e-06, D(iii) 1.49e-10/1e-05, row-by-row 1.49e-10/1e-05
+head gD: large 1213 (scale 64): case 4.52e-09/1e-05, D(iii) 1.26e-10/1e-05, row-by-row 1.26e-10/1e-05; small 141 (|g| 2.068e-08): case 3.81e-08/9.96e-06, D(iii) 1.49e-10/1e-05, row-by-row 1.49e-10/1e-05
+head gP: large 1213 (scale 64): case 4.52e-09/1e-05, D(iii) 1.26e-10/1e-05, row-by-row 1.26e-10/1e-05; small 141 (|g| 2.068e-08): case 3.81e-08/9.96e-06, D(iii) 1.49e-10/1e-05, row-by-row 1.49e-10/1e-05
+head cR: large 1213 (scale 64): case 3.52e-09/1e-05, D(iii) 1.02e-11/1e-05, row-by-row 1.02e-11/1e-05; small 141 (|g| 2.068e-08): case 3.81e-08/9.96e-06, D(iii) 1.49e-10/1e-05, row-by-row 1.49e-10/1e-05
+head cD: large 1213 (scale 64): case 3.52e-09/1e-05, D(iii) 1.02e-11/1e-05, row-by-row 1.02e-11/1e-05; small 141 (|g| 2.068e-08): case 3.81e-08/9.96e-06, D(iii) 1.49e-10/1e-05, row-by-row 1.49e-10/1e-05
+land gR: large 1213 (scale 64): case 1.31e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.137e-09): case 7.18e-07/9.28e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+land gD: large 1213 (scale 64): case 7.52e-10/1e-05, D(iii) 8.76e-11/1e-05, row-by-row 8.76e-11/1e-05; small 1163 (|g| 1.137e-09): case 7.18e-07/9.28e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+land gP: large 1213 (scale 64): case 7.52e-10/1e-05, D(iii) 8.76e-11/1e-05, row-by-row 8.76e-11/1e-05; small 1163 (|g| 1.137e-09): case 7.18e-07/9.28e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+land cR: large 1213 (scale 64): case 1.31e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.137e-09): case 7.18e-07/9.28e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+land cD: large 1213 (scale 64): case 1.31e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.137e-09): case 7.18e-07/9.28e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+la gR: large 1213 (scale 64): case 1.02e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+la gD: large 1213 (scale 64): case 4.53e-10/1e-05, D(iii) 8.76e-11/1e-05, row-by-row 8.76e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+la gP: large 1213 (scale 64): case 4.53e-10/1e-05, D(iii) 8.76e-11/1e-05, row-by-row 8.76e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+la cR: large 1213 (scale 64): case 1.02e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+la cD: large 1213 (scale 64): case 1.02e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+a3 gR: large 1213 (scale 64): case 9.24e-10/1e-05, D(iii) 1.12e-10/1e-05, row-by-row 1.12e-10/1e-05; small 877 (|g| 8.823e-09): case 2.32e-07/9.77e-06, D(iii) 1.48e-09/1e-05, row-by-row 1.48e-09/1e-05
+a3 gD: large 1213 (scale 64): case 2.87e-10/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 877 (|g| 8.823e-09): case 2.32e-07/9.77e-06, D(iii) 1.48e-09/1e-05, row-by-row 1.48e-09/1e-05
+a3 gP: large 1213 (scale 64): case 2.87e-10/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 877 (|g| 8.823e-09): case 2.32e-07/9.77e-06, D(iii) 1.48e-09/1e-05, row-by-row 1.48e-09/1e-05
+a3 cR: large 1213 (scale 64): case 9.24e-10/1e-05, D(iii) 1.12e-10/1e-05, row-by-row 1.12e-10/1e-05; small 877 (|g| 8.823e-09): case 2.32e-07/9.77e-06, D(iii) 1.48e-09/1e-05, row-by-row 1.48e-09/1e-05
+a3 cD: large 1213 (scale 64): case 9.24e-10/1e-05, D(iii) 1.12e-10/1e-05, row-by-row 1.12e-10/1e-05; small 877 (|g| 8.823e-09): case 2.32e-07/9.77e-06, D(iii) 1.48e-09/1e-05, row-by-row 1.48e-09/1e-05
+
+==============================================================================
+8. the landing's 1132, gradient case, against h (SWEEP4, B1's step h / scale)
+==============================================================================
+each form's relative error against the analytic gradient; D(iii)'s over (h / 0.01)^2, which an O(h^2)
+truncation term holds constant
+land gR:
+    h 0.2    case 0.0003381  __float128 0.0003381  D(iii) 0.0003381  row-by-row 0.0003381  D(iii)/(h/0.01)^2 8.452e-07
+    h 0.1    case 8.452e-05  __float128 8.457e-05  D(iii) 8.457e-05  row-by-row 8.457e-05  D(iii)/(h/0.01)^2 8.457e-07
+    h 0.05   case 2.009e-05  __float128 2.114e-05  D(iii) 2.114e-05  row-by-row 2.114e-05  D(iii)/(h/0.01)^2 8.455e-07
+    h 0.02   case 6.708e-06  __float128 3.459e-06  D(iii) 3.459e-06  row-by-row 3.459e-06  D(iii)/(h/0.01)^2 8.648e-07
+    h 0.01   case 1.185e-05  __float128 8.526e-07  D(iii) 8.526e-07  row-by-row 8.526e-07  D(iii)/(h/0.01)^2 8.526e-07
+    h 0.005  case 4.971e-07  __float128 2.103e-07  D(iii) 2.103e-07  row-by-row 2.103e-07  D(iii)/(h/0.01)^2 8.414e-07
+    h 0.002  case 5.679e-06  __float128 1.836e-06  D(iii) 1.836e-06  row-by-row 1.836e-06  D(iii)/(h/0.01)^2 4.59e-05
+    h 0.001  case 4.614e-06  __float128 2.787e-07  D(iii) 2.787e-07  row-by-row 2.787e-07  D(iii)/(h/0.01)^2 2.787e-05
+land gD:
+    h 0.2    case 0.0003381  __float128 0.0003381  D(iii) 0.0003381  row-by-row 0.0003381  D(iii)/(h/0.01)^2 8.452e-07
+    h 0.1    case 8.473e-05  __float128 8.457e-05  D(iii) 8.457e-05  row-by-row 8.457e-05  D(iii)/(h/0.01)^2 8.457e-07
+    h 0.05   case 2.009e-05  __float128 2.113e-05  D(iii) 2.113e-05  row-by-row 2.113e-05  D(iii)/(h/0.01)^2 8.45e-07
+    h 0.02   case 4.65e-06  __float128 3.456e-06  D(iii) 3.456e-06  row-by-row 3.456e-06  D(iii)/(h/0.01)^2 8.639e-07
+    h 0.01   case 1.185e-05  __float128 8.138e-07  D(iii) 8.138e-07  row-by-row 8.138e-07  D(iii)/(h/0.01)^2 8.138e-07
+    h 0.005  case 4.971e-07  __float128 3.65e-07  D(iii) 3.65e-07  row-by-row 3.65e-07  D(iii)/(h/0.01)^2 1.46e-06
+    h 0.002  case 5.679e-06  __float128 1.795e-06  D(iii) 1.795e-06  row-by-row 1.795e-06  D(iii)/(h/0.01)^2 4.486e-05
+    h 0.001  case 4.579e-05  __float128 5.731e-07  D(iii) 5.731e-07  row-by-row 5.731e-07  D(iii)/(h/0.01)^2 5.731e-05
+land cR:
+    h 0.2    case 0.0003381  __float128 0.0003381  D(iii) 0.0003381  row-by-row 0.0003381  D(iii)/(h/0.01)^2 8.452e-07
+    h 0.1    case 8.452e-05  __float128 8.457e-05  D(iii) 8.457e-05  row-by-row 8.457e-05  D(iii)/(h/0.01)^2 8.457e-07
+    h 0.05   case 2.009e-05  __float128 2.114e-05  D(iii) 2.114e-05  row-by-row 2.114e-05  D(iii)/(h/0.01)^2 8.455e-07
+    h 0.02   case 6.708e-06  __float128 3.459e-06  D(iii) 3.459e-06  row-by-row 3.459e-06  D(iii)/(h/0.01)^2 8.648e-07
+    h 0.01   case 1.185e-05  __float128 8.526e-07  D(iii) 8.526e-07  row-by-row 8.526e-07  D(iii)/(h/0.01)^2 8.526e-07
+    h 0.005  case 4.971e-07  __float128 2.103e-07  D(iii) 2.103e-07  row-by-row 2.103e-07  D(iii)/(h/0.01)^2 8.414e-07
+    h 0.002  case 5.679e-06  __float128 1.836e-06  D(iii) 1.836e-06  row-by-row 1.836e-06  D(iii)/(h/0.01)^2 4.59e-05
+    h 0.001  case 4.614e-06  __float128 2.787e-07  D(iii) 2.787e-07  row-by-row 2.787e-07  D(iii)/(h/0.01)^2 2.787e-05
+
+==============================================================================
+9. timing: S407 timing, error_range() over the factor case's 5721 rows, threads 1, ns a row
+==============================================================================
+gP-base              runs 9 median 110.9 min 109.4 max 371.8; 1-min load 1.22 to 1.98
+gP-fma               runs 9 median 112.2 min 110.3 max 371.4; 1-min load 1.22 to 1.98
+gR-base              runs 9 median 104.3 min 102.6 max 283.7; 1-min load 1.20 to 1.98
+gR-fma               runs 9 median 105.9 min 103.5 max 488.6; 1-min load 1.20 to 1.98
+gP-base-nofma-cpu    runs 9 median 117.0 min 113.8 max 131.7; 1-min load 1.98 to 3.31
+gP-fma-nofma-cpu     runs 9 median 286.6 min 284.4 max 302.4; 1-min load 2.54 to 3.52
+software fma's increment a row (gP-fma-nofma-cpu - gP-base-nofma-cpu): median 169.6 ns, min 170.6 ns
+
+==============================================================================
+10. the clamp push rule (S083_tuner_preconditions clamp) with its clause (3) in each form, per tree
+==============================================================================
+orig = the tree's own program; case, d3, rd = S407_v3_s083.py's copy under S407_FORM (case is error_range(),
+as orig). Built by S083's own recipe against the tree's gR trace library. Each run's table and last lines;
+for case, only whether its output equals orig's.
+-- head
+  orig: clamp: 132 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0) | clamp: the rule picks +50, every row 49.64 from the kink; the case carries +50 | EXIT 0
+  case equals orig: True
+  d3:
+    clamp: 132 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      144.4      130.59   2.27e-08         -1         -1  binds on none or all;
+      +20      0        0.0      141.8      133.25   2.51e-08         -1         -1  binds on none or all;
+      +30      0        0.0      207.2       67.82   1.55e-08         -1         -1  binds on none or all;
+      +40      4      280.4      257.5        2.18   1.24e-08          0    0.00835  ok
+      +50      6      360.4      225.4       49.64   1.03e-08          0    0.00572  ok  <- CHOSEN
+      +60      8      440.4      256.8        0.36   5.68e-08          0    0.00429  a row within 1 cp of the kink;
+      +70     12      520.4      258.2       13.98   5.39e-09          0     0.0052  ok
+      +80     16      600.4      268.1        6.79   8.98e-09          0    0.00388  ok
+      +90     24      680.4      269.0        0.79   4.08e-08          0    0.00281  a row within 1 cp of the kink;
+     +100     26      760.4      263.2       11.76   3.65e-08          0    0.00403  ok
+     +110     34      840.4      274.4        0.59   1.91e-08          0    0.00231  a row within 1 cp of the kink;
+     +120     41      920.4      267.7        7.28   9.06e-09          0    0.00256  ok
+     +130     42     1000.4      257.4       12.72   9.76e-09          0    0.00253  ok
+     +140     44     1080.4      263.7        2.42   1.05e-07          0    0.00257  ok
+     +150     49     1160.4      262.3        0.59   4.85e-09          0    0.00263  a row within 1 cp of the kink;
+     +160     50     1240.4      264.5        7.27   5.59e-09          0    0.00258  ok
+     +170     53     1320.4      268.7        6.33   4.01e-08          0    0.00243  ok
+     +180     56     1400.4      269.5        4.18   7.68e-09          0     0.0023  ok
+     +190     58     1480.4      274.0        0.95   2.35e-08          0    0.00222  a row within 1 cp of the kink;
+     +200     64     1560.4      264.8        4.32   3.97e-08          0    0.00201  ok
+    clamp: the rule picks +50, every row 49.64 from the kink; the case carries +50
+    EXIT 0
+  rd:
+    clamp: 132 fixture rows, LAZY_EVAL_MARGIN 275; at the built constants the largest |stage two| is 174.4 (the case "sits clear" needs < 274.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      144.4      130.59   2.27e-08         -1         -1  binds on none or all;
+      +20      0        0.0      141.8      133.25   2.51e-08         -1         -1  binds on none or all;
+      +30      0        0.0      207.2       67.82   1.55e-08         -1         -1  binds on none or all;
+      +40      4      280.4      257.5        2.18   1.24e-08          0    0.00835  ok
+      +50      6      360.4      225.4       49.64   1.03e-08          0    0.00572  ok  <- CHOSEN
+      +60      8      440.4      256.8        0.36   5.68e-08          0    0.00429  a row within 1 cp of the kink;
+      +70     12      520.4      258.2       13.98   5.39e-09          0     0.0052  ok
+      +80     16      600.4      268.1        6.79   8.98e-09          0    0.00388  ok
+      +90     24      680.4      269.0        0.79   4.08e-08          0    0.00281  a row within 1 cp of the kink;
+     +100     26      760.4      263.2       11.76   3.65e-08          0    0.00403  ok
+     +110     34      840.4      274.4        0.59   1.91e-08          0    0.00231  a row within 1 cp of the kink;
+     +120     41      920.4      267.7        7.28   9.06e-09          0    0.00256  ok
+     +130     42     1000.4      257.4       12.72   9.76e-09          0    0.00253  ok
+     +140     44     1080.4      263.7        2.42   1.05e-07          0    0.00257  ok
+     +150     49     1160.4      262.3        0.59   4.85e-09          0    0.00263  a row within 1 cp of the kink;
+     +160     50     1240.4      264.5        7.27   5.59e-09          0    0.00258  ok
+     +170     53     1320.4      268.7        6.33   4.01e-08          0    0.00243  ok
+     +180     56     1400.4      269.5        4.18   7.68e-09          0     0.0023  ok
+     +190     58     1480.4      274.0        0.95   2.35e-08          0    0.00222  a row within 1 cp of the kink;
+     +200     64     1560.4      264.8        4.32   3.97e-08          0    0.00201  ok
+    clamp: the rule picks +50, every row 49.64 from the kink; the case carries +50
+    EXIT 0
+-- land
+  orig: clamp: 132 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0) | clamp: no push from +10 to +200 satisfies the rule | EXIT 2
+  case equals orig: True
+  d3:
+    clamp: 132 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      228.7       71.33   7.41e-08         -1         -1  binds on none or all;
+      +20      0        0.0      249.9       50.08   3.77e-08         -1         -1  binds on none or all;
+      +30      0        0.0      279.9       20.08   3.15e-08         -1         -1  binds on none or all;
+      +40      4      316.9      284.7        9.92   6.27e-08          0    0.00608  ok
+      +50     10      376.9      276.0        9.25   5.37e-08          0    0.00445  ok
+      +60     12      436.9      264.5       16.04   1.01e-07          0    0.00823  ok
+      +70     17      512.9      288.7        7.76   2.75e-06          0    0.00577  fd past 2e-7;
+      +80     19      592.9      256.8       28.74   8.46e-08          0    0.00516  ok  <- CHOSEN
+      +90     20      672.9      277.4        6.81   3.65e-08          0     0.0049  ok
+     +100     26      752.9      294.7        5.31   4.44e-08          0    0.00422  ok
+     +110     32      832.9      292.0        8.02    4.3e-08          0    0.00415  ok
+     +120     36      912.9      297.7        2.26   5.21e-07          0    0.00563  fd past 2e-7;
+     +130     41      992.9      290.5        3.82   2.28e-08          0     0.0051  ok
+     +140     42     1072.9      297.1        2.93   3.71e-09          0    0.00501  ok
+     +150     46     1152.9      290.5        0.03   2.35e-08          0      0.003  a row within 1 cp of the kink;
+     +160     50     1232.9      294.0        4.62   1.91e-07          0    0.00324  ok
+     +170     56     1312.9      292.5        2.00   9.33e-09          0    0.00287  ok
+     +180     58     1392.9      295.6        2.47   7.53e-09          0    0.00281  ok
+     +190     62     1472.9      280.7        0.31    3.9e-07          0    0.00263  a row within 1 cp of the kink; fd past 2e-7;
+     +200     62     1552.9      290.7        9.32   8.55e-09          0    0.00263  ok
+    clamp: the rule picks +80, every row 28.74 from the kink; the case carries +40
+    EXIT 2
+  rd:
+    clamp: 132 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      228.7       71.33   7.41e-08         -1         -1  binds on none or all;
+      +20      0        0.0      249.9       50.08   3.77e-08         -1         -1  binds on none or all;
+      +30      0        0.0      279.9       20.08   3.15e-08         -1         -1  binds on none or all;
+      +40      4      316.9      284.7        9.92   6.27e-08          0    0.00608  ok
+      +50     10      376.9      276.0        9.25   5.37e-08          0    0.00445  ok
+      +60     12      436.9      264.5       16.04   1.01e-07          0    0.00823  ok
+      +70     17      512.9      288.7        7.76   2.75e-06          0    0.00577  fd past 2e-7;
+      +80     19      592.9      256.8       28.74   8.46e-08          0    0.00516  ok  <- CHOSEN
+      +90     20      672.9      277.4        6.81   3.65e-08          0     0.0049  ok
+     +100     26      752.9      294.7        5.31   4.44e-08          0    0.00422  ok
+     +110     32      832.9      292.0        8.02    4.3e-08          0    0.00415  ok
+     +120     36      912.9      297.7        2.26   5.21e-07          0    0.00563  fd past 2e-7;
+     +130     41      992.9      290.5        3.82   2.28e-08          0     0.0051  ok
+     +140     42     1072.9      297.1        2.93   3.71e-09          0    0.00501  ok
+     +150     46     1152.9      290.5        0.03   2.35e-08          0      0.003  a row within 1 cp of the kink;
+     +160     50     1232.9      294.0        4.62   1.91e-07          0    0.00324  ok
+     +170     56     1312.9      292.5        2.00   9.33e-09          0    0.00287  ok
+     +180     58     1392.9      295.6        2.47   7.53e-09          0    0.00281  ok
+     +190     62     1472.9      280.7        0.31    3.9e-07          0    0.00263  a row within 1 cp of the kink; fd past 2e-7;
+     +200     62     1552.9      290.7        9.32   8.55e-09          0    0.00263  ok
+    clamp: the rule picks +80, every row 28.74 from the kink; the case carries +40
+    EXIT 2
+-- la
+  orig: clamp: 134 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0) | clamp: no push from +10 to +200 satisfies the rule | EXIT 2
+  case equals orig: True
+  d3:
+    clamp: 134 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      228.7       71.33   7.41e-08         -1         -1  binds on none or all;
+      +20      0        0.0      249.9       50.08   3.49e-08         -1         -1  binds on none or all;
+      +30      0        0.0      279.9       20.08   3.15e-08         -1         -1  binds on none or all;
+      +40      4      316.9      284.7        9.92   6.27e-08          0    0.00608  ok
+      +50     10      376.9      276.0        9.25   5.37e-08          0    0.00445  ok
+      +60     12      436.9      264.5       16.04   1.01e-07          0    0.00823  ok
+      +70     17      512.9      288.7        7.76   2.75e-06          0    0.00577  fd past 2e-7;
+      +80     19      592.9      256.8       28.74   8.46e-08          0    0.00516  ok  <- CHOSEN
+      +90     20      672.9      277.4        6.81   3.65e-08          0     0.0049  ok
+     +100     26      752.9      294.7        5.31   4.44e-08          0    0.00422  ok
+     +110     32      832.9      292.0        8.02    4.3e-08          0    0.00415  ok
+     +120     36      912.9      297.7        2.26   5.21e-07          0    0.00563  fd past 2e-7;
+     +130     41      992.9      290.5        3.82   2.28e-08          0     0.0051  ok
+     +140     42     1072.9      297.1        2.93   3.71e-09          0    0.00501  ok
+     +150     46     1152.9      290.5        0.03   2.35e-08          0      0.003  a row within 1 cp of the kink;
+     +160     50     1232.9      294.0        4.62   1.91e-07          0    0.00324  ok
+     +170     56     1312.9      292.5        2.00   9.33e-09          0    0.00287  ok
+     +180     58     1392.9      295.6        2.47   7.53e-09          0    0.00281  ok
+     +190     62     1472.9      280.7        0.31    3.9e-07          0    0.00263  a row within 1 cp of the kink; fd past 2e-7;
+     +200     62     1552.9      290.7        9.32   8.55e-09          0    0.00263  ok
+    clamp: the rule picks +80, every row 28.74 from the kink; the case carries +40
+    EXIT 2
+  rd:
+    clamp: 134 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      228.7       71.33   7.41e-08         -1         -1  binds on none or all;
+      +20      0        0.0      249.9       50.08   3.49e-08         -1         -1  binds on none or all;
+      +30      0        0.0      279.9       20.08   3.15e-08         -1         -1  binds on none or all;
+      +40      4      316.9      284.7        9.92   6.27e-08          0    0.00608  ok
+      +50     10      376.9      276.0        9.25   5.37e-08          0    0.00445  ok
+      +60     12      436.9      264.5       16.04   1.01e-07          0    0.00823  ok
+      +70     17      512.9      288.7        7.76   2.75e-06          0    0.00577  fd past 2e-7;
+      +80     19      592.9      256.8       28.74   8.46e-08          0    0.00516  ok  <- CHOSEN
+      +90     20      672.9      277.4        6.81   3.65e-08          0     0.0049  ok
+     +100     26      752.9      294.7        5.31   4.44e-08          0    0.00422  ok
+     +110     32      832.9      292.0        8.02    4.3e-08          0    0.00415  ok
+     +120     36      912.9      297.7        2.26   5.21e-07          0    0.00563  fd past 2e-7;
+     +130     41      992.9      290.5        3.82   2.28e-08          0     0.0051  ok
+     +140     42     1072.9      297.1        2.93   3.71e-09          0    0.00501  ok
+     +150     46     1152.9      290.5        0.03   2.35e-08          0      0.003  a row within 1 cp of the kink;
+     +160     50     1232.9      294.0        4.62   1.91e-07          0    0.00324  ok
+     +170     56     1312.9      292.5        2.00   9.33e-09          0    0.00287  ok
+     +180     58     1392.9      295.6        2.47   7.53e-09          0    0.00281  ok
+     +190     62     1472.9      280.7        0.31    3.9e-07          0    0.00263  a row within 1 cp of the kink; fd past 2e-7;
+     +200     62     1552.9      290.7        9.32   8.55e-09          0    0.00263  ok
+    clamp: the rule picks +80, every row 28.74 from the kink; the case carries +40
+    EXIT 2
+-- a3
+  orig: clamp: 138 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0) | clamp: the rule picks +60, every row 16.04 from the kink; the case carries +60 | EXIT 0
+  case equals orig: True
+  d3:
+    clamp: 138 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      228.7       71.33   7.41e-08         -1         -1  binds on none or all;
+      +20      0        0.0      249.9       50.08   3.49e-08         -1         -1  binds on none or all;
+      +30      0        0.0      279.9       20.08   1.18e-08         -1         -1  binds on none or all;
+      +40      4      316.9      284.7        9.92   1.83e-08          0    0.00608  ok
+      +50     10      376.9      276.0        9.25   1.22e-08          0    0.00445  ok
+      +60     12      436.9      264.5       16.04   2.96e-08          0    0.00823  ok
+      +70     19      512.9      288.7        7.76   2.75e-06          0    0.00607  fd past 2e-7;
+      +80     21      592.9      256.8       28.74   8.46e-08          0    0.00549  ok  <- CHOSEN
+      +90     22      672.9      277.4        6.81   3.65e-08          0    0.00524  ok
+     +100     28      752.9      294.7        5.31   4.44e-08          0    0.00403  ok
+     +110     34      832.9      292.0        8.02   1.32e-08          0    0.00385  ok
+     +120     38      912.9      297.7        2.26   5.21e-07          0    0.00579  fd past 2e-7;
+     +130     43      992.9      290.5        3.82   2.28e-08          0    0.00527  ok
+     +140     44     1072.9      297.1        2.93   3.71e-09          0    0.00518  ok
+     +150     48     1152.9      290.5        0.03   2.35e-08          0    0.00324  a row within 1 cp of the kink;
+     +160     52     1232.9      294.0        4.62   1.91e-07          0    0.00345  ok
+     +170     58     1312.9      292.5        2.00   1.17e-08          0    0.00307  ok
+     +180     60     1392.9      295.6        2.47   5.34e-09          0      0.003  ok
+     +190     64     1472.9      280.7        0.31    3.9e-07          0    0.00282  a row within 1 cp of the kink; fd past 2e-7;
+     +200     64     1552.9      290.7        9.32   8.55e-09          0    0.00282  ok
+    clamp: the rule picks +80, every row 28.74 from the kink; the case carries +60
+    EXIT 2
+  rd:
+    clamp: 138 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0)
+     push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+      +10      0        0.0      228.7       71.33   7.41e-08         -1         -1  binds on none or all;
+      +20      0        0.0      249.9       50.08   3.49e-08         -1         -1  binds on none or all;
+      +30      0        0.0      279.9       20.08   1.18e-08         -1         -1  binds on none or all;
+      +40      4      316.9      284.7        9.92   1.83e-08          0    0.00608  ok
+      +50     10      376.9      276.0        9.25   1.22e-08          0    0.00445  ok
+      +60     12      436.9      264.5       16.04   2.96e-08          0    0.00823  ok
+      +70     19      512.9      288.7        7.76   2.75e-06          0    0.00607  fd past 2e-7;
+      +80     21      592.9      256.8       28.74   8.46e-08          0    0.00549  ok  <- CHOSEN
+      +90     22      672.9      277.4        6.81   3.65e-08          0    0.00524  ok
+     +100     28      752.9      294.7        5.31   4.44e-08          0    0.00403  ok
+     +110     34      832.9      292.0        8.02   1.32e-08          0    0.00385  ok
+     +120     38      912.9      297.7        2.26   5.21e-07          0    0.00579  fd past 2e-7;
+     +130     43      992.9      290.5        3.82   2.28e-08          0    0.00527  ok
+     +140     44     1072.9      297.1        2.93   3.71e-09          0    0.00518  ok
+     +150     48     1152.9      290.5        0.03   2.35e-08          0    0.00324  a row within 1 cp of the kink;
+     +160     52     1232.9      294.0        4.62   1.91e-07          0    0.00345  ok
+     +170     58     1312.9      292.5        2.00   1.17e-08          0    0.00307  ok
+     +180     60     1392.9      295.6        2.47   5.34e-09          0      0.003  ok
+     +190     64     1472.9      280.7        0.31    3.9e-07          0    0.00282  a row within 1 cp of the kink; fd past 2e-7;
+     +200     64     1552.9      290.7        9.32   8.55e-09          0    0.00282  ok
+    clamp: the rule picks +80, every row 28.74 from the kink; the case carries +60
+    EXIT 2
+
+==============================================================================
+11. the clamp case at +80, the push the clamp rule picks in D's forms on land, la and a3 (section 10)
+==============================================================================
+each form's worst relative error and column over the case's columns, and its largest distance from __float128
+land gR (1214 columns): case 9.856e-07 at 1163 [from quad 1.07e-06]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.84e-16]; row-by-row 8.45654e-08 at 1163 [from quad 1.87e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1163 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+land gD (1214 columns): case 9.856e-07 at 1163 [from quad 9.87e-07]; D(ii) 4.29978e-08 at 840 [from quad 2.68e-08]; D(iii) 3.8874e-08 at 840 [from quad 2.84e-16]; row-by-row 3.8874e-08 at 840 [from quad 1.87e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1163 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+land gP (1214 columns): case 9.856e-07 at 1163 [from quad 9.87e-07]; D(ii) 4.29978e-08 at 840 [from quad 2.68e-08]; D(iii) 3.8874e-08 at 840 [from quad 2.84e-16]; row-by-row 3.8874e-08 at 840 [from quad 1.87e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1163 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+land cR (1214 columns): case 9.856e-07 at 1163 [from quad 1.07e-06]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.84e-16]; row-by-row 8.45654e-08 at 1163 [from quad 3.95e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1163 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+land cD (1214 columns): case 9.856e-07 at 1163 [from quad 1.07e-06]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.84e-16]; row-by-row 8.45654e-08 at 1163 [from quad 3.95e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1163 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+la gR (1214 columns): case 1.94297e-05 at 1163 [from quad 1.95e-05]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.78e-16]; row-by-row 8.45654e-08 at 1163 [from quad 1.9e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1159 +1.5e-06']; D(iii) 0 []; row-by-row 0 []
+la gD (1214 columns): case 1.94297e-05 at 1163 [from quad 1.94e-05]; D(ii) 4.29978e-08 at 840 [from quad 2.68e-08]; D(iii) 3.8874e-08 at 840 [from quad 2.78e-16]; row-by-row 3.8874e-08 at 840 [from quad 1.9e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 0 []; D(iii) 0 []; row-by-row 0 []
+la gP (1214 columns): case 1.94297e-05 at 1163 [from quad 1.94e-05]; D(ii) 4.29978e-08 at 840 [from quad 2.68e-08]; D(iii) 3.8874e-08 at 840 [from quad 2.78e-16]; row-by-row 3.8874e-08 at 840 [from quad 1.9e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 0 []; D(iii) 0 []; row-by-row 0 []
+la cR (1214 columns): case 1.94297e-05 at 1163 [from quad 1.95e-05]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.78e-16]; row-by-row 8.45654e-08 at 1163 [from quad 3.95e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1159 +1.5e-06']; D(iii) 0 []; row-by-row 0 []
+la cD (1214 columns): case 1.94297e-05 at 1163 [from quad 1.95e-05]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.78e-16]; row-by-row 8.45654e-08 at 1163 [from quad 3.95e-14]
+    plants of |eps| >= 1.5e-6: 6488; read green today 1 ['1159 +1.5e-06']; D(iii) 0 []; row-by-row 0 []
+a3 gR (1214 columns): case 3.24678e-05 at 1163 [from quad 3.26e-05]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.51e-16]; row-by-row 8.45654e-08 at 1163 [from quad 1.87e-14]
+    plants of |eps| >= 1.5e-6: 6520; read green today 2 ['764 +1.5e-06', '1159 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+a3 gD (1214 columns): case 3.24678e-05 at 1163 [from quad 3.25e-05]; D(ii) 4.29978e-08 at 840 [from quad 2.68e-08]; D(iii) 3.8874e-08 at 840 [from quad 2.66e-16]; row-by-row 3.8874e-08 at 840 [from quad 1.87e-14]
+    plants of |eps| >= 1.5e-6: 6520; read green today 2 ['764 +1.5e-06', '1159 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+a3 gP (1214 columns): case 3.24678e-05 at 1163 [from quad 3.25e-05]; D(ii) 4.29978e-08 at 840 [from quad 2.68e-08]; D(iii) 3.8874e-08 at 840 [from quad 2.66e-16]; row-by-row 3.8874e-08 at 840 [from quad 1.87e-14]
+    plants of |eps| >= 1.5e-6: 6520; read green today 2 ['764 +1.5e-06', '1159 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+a3 cR (1214 columns): case 3.24678e-05 at 1163 [from quad 3.26e-05]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.51e-16]; row-by-row 8.45654e-08 at 1163 [from quad 3.95e-14]
+    plants of |eps| >= 1.5e-6: 6520; read green today 2 ['764 +1.5e-06', '1159 -1.5e-06']; D(iii) 0 []; row-by-row 0 []
+a3 cD (1214 columns): case 3.24678e-05 at 1163 [from quad 3.26e-05]; D(ii) 1.0753e-07 at 1163 [from quad 2.3e-08]; D(iii) 8.45654e-08 at 1163 [from quad 2.51e-16]; row-by-row 8.45654e-08 at 1163 [from quad 3.95e-14]
+    plants of |eps| >= 1.5e-6: 6520; read green today 2 ['764 +1.5e-06', '1159 -1.5e-06']; D(iii) 0 []; row-by-row 0 []

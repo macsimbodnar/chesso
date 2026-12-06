@@ -7,6 +7,96 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-06, by hand.
 
+## 2026-12-06 17:47: S407 closed, the owner's question on `test_tuner_gradient` put in its final form; S409 and S410 filed; S405 and S406 in progress; S126's landing and S351 still held
+
+- **S407 is closed** (this commit), rounds two to four on three checks; round four, text only, on the third check's
+  ten notes. Read on the workstation in five configurations (GCC Release, Debug and portable; clang 22 Release and
+  Debug) of four trees: `49af12c`, S126's landing, the landing with 1132's pair alone (la), landing plus a3. Eight
+  configurations of three of them as round two read. Nothing the test reads changed between `49af12c` and `86098fd`.
+- **`49af12c`**: portable Release and GCC `-O0` read the factor case red, 6.53854e-6 at 484. The red needs
+  `error_range`'s square and the score tapers unfused together; every other score group with the square unfused
+  reads green.
+- **D, the same difference computed without the double sums' rounding**, in two forms, exact squares (D(iii)) and
+  row by row (D(iv), no `fma`, no `volatile`, no wider type). They read every case green on all four trees in the
+  five configurations, within 3.2e-16 and 2.8e-12 of a `__float128` difference.
+- **S126's routes, side by side**: a3 alone (on the ruling, 1.13 times under, 655 and 484 one rounding from red);
+  D alone (1.17 times under from 1132's truncation, five plants read green, all 1132 at -1.5e-6); D and a3, or D and
+  1132's pair alone (11.8 times under, the same worst); a3 now and D after (route 1, then route 3). 1132's pair
+  cannot land before D: la is red in today's form. In D's forms the clamp rule picks +80, so `CLAMP_PUSH` moves.
+  What waits is S126's H1 (81.53 +/- 19.41 Elo, 742 games, 8+0.08); waiting costs no measurement.
+- **The owner's question is put** (the S407 step file). The recommendation: D's step first, closing on the
+  workstation with D(iv) and handing the Mac's reading to S403; then S126 by route 4, D and 1132's one pair,
+  `CLAMP_PUSH` +80; E and a portable test path as fillers. Its weakest point is that S126 waits for D's step and
+  that the pair is taken on a column D reads green.
+- **TESTS not owed by rounds three and four**: only `adocs/` text and data changed. Round two's gate (82/82 both
+  builds) stands; the coordinator's gate runs on commit.
+- No `src/`, `tests/` or `tools/` change. The step's worktree and its branch are removed at this close.
+- **S409 and S410 are filed from S407's findings** (DEC-171, fillers either way): S409, a weekly `gate_extra.sh`
+  stage that builds Release with `CHESSO_ARCH=portable` and runs the fast label, after S126's landing; S410, the
+  clamp case hears a curve input only above a stated floor, with S394. S407's other proposed steps (D's step, the
+  explicit `fma` fallback, the Debug stage's entry) are filed on the owner's answer and not before.
+- **S405 is in progress** in `/home/max/ws/chesso-s405`: the gate names the signal that stopped it, refuses a
+  symlinked `Log |` path in both modes, the gate test is split further (`probe`, `stops`) and a guard holds that
+  `src/` starts no process: 87 fast tests on its tree. Its mutant table (344 cuts, 4 jobs) is running, expected to
+  end about 20:30; TESTS, the real gate and the hand-back follow. One Bash call of its implementer was denied by the
+  permission classifier at 16:46 (a kill list built from `ps | grep`); it was not worked around and the owner was
+  told.
+- **S406 is in progress** in `/home/max/ws/chesso-s406`: what S358 left held or unnamed; it deletes nothing and
+  compiles nothing before S405's table ends.
+- **Still held, nothing committed:** S126's landing (on this question and on the flat-column question of
+  2026-12-05, which stands as put: A scope S124's and S102's clause to their own families, recommended; B move
+  the pair for 1163 before S124's block; C leave the two programs exiting 1), and S351 behind it.
+
+**The question for the owner, S407's. It replaces question 1 of 2026-12-05 on S126's landing: the four options put
+then (three pairs, one pair, change the metric, accept the red) are no longer the ones to answer.** The whole text,
+with every reading named, is `adocs/plan_done/S407_debug_reading_of_tuner_gradient.md`, "The owner's question".
+
+*How does `test_tuner_gradient` meet the rounding floor of its double sums, with which fixture pairs, and in which
+order with S126's landing?*
+
+- **Why it is asked.** S126's landing reads two of the test's cases red in every configuration (parameters 1132 and
+  1163), and DEC-371 (9) makes a recurrence on the 1e-6 the owner's stop. S407 found the cause: on a column with a
+  tiny gradient, one rounding of a side's summed error is a large relative error. It also read D, the same
+  difference formed without that rounding: the same metric, step and 1e-6, a change to the test and to nothing the
+  engine runs. Whether the test changes, whether pairs are added, and what lands first are not the agent's to
+  settle.
+- **What waits, and what waiting costs.** S126's H1: 81.53 +/- 19.41 Elo over 742 games at 8+0.08, an early stop
+  and upward-biased (DEC-063). No route touches `src/`, so the binary, `Bench: 4299093` and the H1 stand through any
+  rebase and no match is owed. Waiting costs time only: the gain and everything behind it (S351, the `src/` fillers,
+  the drift points) wait for D's step.
+- **Route 1, a3 alone.** Three fixture pairs, `CLAMP_PUSH` +40 to +60. Lands on the ruling. Worst 8.83e-7, 1.13
+  times under the bound. Risks: parameters 655 and 484 sit one rounding from red in every configuration; ten
+  planted errors of 1.5e-6 read green; +60 meets its own script's clause by 1.03 times; it is the class DEC-361
+  rejected, a further pair per recurrence.
+- **Route 2, D alone.** `check_differences()` forms the difference row by row; no pair; `CLAMP_PUSH` +80. Lands
+  after D's step. Worst 8.53e-7 at 1132, 1.17 times under, from the step's own truncation, which D does not answer;
+  five planted errors read green, all at 1132 at -1.5e-6.
+- **Route 3, D and a3.** Worst 8.46e-8, 11.8 times under, no planted error of 1.5e-6 or more read green. Two of the
+  three pairs buy nothing under D.
+- **Route 4, D and the one pair for 1132.** Route 3's readings with one pair. Risk: the pair is taken on a column D
+  reads green, and DEC-316's rule for adding rows was written for a red.
+- **Route 5, a3 now and D after.** Lands on the ruling as route 1 and ends as route 3; `CLAMP_PUSH` and the goldens
+  are re-derived twice. The one pair for 1132 cannot land before D: with it alone today's form still reads red.
+- **`CLAMP_PUSH` moves under every route.** It is a fixture input picked by its recorded script (DEC-142), not a
+  tolerance. At +80 more rows bind and every row sits farther from the kink than at +60.
+- **For every route with D, a sub-choice.** (i) D's step closes on the workstation in the row-by-row form, which
+  needs no `fma`, no `volatile` and no `long double`, and the Mac's reading becomes a clause of S403's session on
+  the MacBook; risk: a red found on the Mac after S126 has landed. (ii) D's step waits for the Mac's reading; cost:
+  S126 waits for a hand-off between the machines, days.
+- **For the builds no gate runs** (GCC Debug and portable read `49af12c` red at 484): the step file's part two
+  lists the options. With D taken nothing more is needed there but two fillers, S409 and a Debug-stage entry at the
+  unchanged 1e-6 (which amends DEC-167 (2) and is filed on the answer). Without D, the fallback is an explicit
+  `fma` in `error_range`.
+- **Recommendation: D first by (i), then S126 by route 4.** The implementer and the independent reviewer both
+  arrive there. D removes the rounding class; the one pair answers the truncation left at 1132 by DEC-316's own
+  remedy; nothing sits near the bound and no planted error is missed.
+- **Its weakest point.** The H1 stays out of the tree for the length of D's step, a few agent hours by estimate and
+  not measured; and the pair is taken before a red, a reading of DEC-316 that is the owner's to give. If the owner
+  will not wait, route 5; if the owner holds "no pair without a red", route 2.
+- **What each answer starts.** Any route with D: D's step is filed and done first, S403 gains the Mac clause under
+  (i), and S126's landing is rebased onto it. Route 1 or 5: S126 lands on the answer to this and to the flat-column
+  question, and its two drift points follow the same day.
+
 ## 2026-12-06 15:00: S404 closed, S408 filed, S403 and S405 amended; S407 in its second fast check; S126's landing and S351 still held
 
 - **S404 is closed** (this commit; filler under DEC-171), round two on the fast check and the coordinator's rulings

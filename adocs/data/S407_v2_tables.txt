@@ -1,0 +1,684 @@
+# 2026-12-06 14:32:40 CET python3 adocs/data/S407_v2_tables.py .tuning/s407/v2, on 49af12c's tree (this checkout); the raw outputs of adocs/data/S407_v2.sh, whose consoles are adocs/data/S407_v2_console.txt
+
+==============================================================================
+1. readings: ctest's test_tuner_gradient entry in each CMake build
+==============================================================================
+tree | config | run | factor | gradient | clamp | group | tally | ctest | time s | load before -> after (1-min)
+head | gR | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 4.25 | 2.77 -> 2.87
+head | gR | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 4.36 | 2.87 -> 3.12
+head | gD | 1 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 16.12 | 3.53 -> 3.92
+head | gD | 2 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 14.39 | 3.92 -> 3.80
+head | gP | 1 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 3.71 | 3.24 -> 3.46
+head | gP | 2 | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | exit 8 ***Failed | 3.74 | 3.46 -> 3.46
+head | cR | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.75 | 3.05 -> 3.13
+head | cR | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.71 | 3.13 -> 3.28
+head | cD | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 15.67 | 3.16 -> 2.76
+head | cD | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 15.18 | 2.76 -> 3.29
+head | gB | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.75 | 1.43 -> 1.64
+head | gB | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.67 | 1.64 -> 1.83
+head | gA | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.62 | 1.67 -> 1.67
+head | gA | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 3.92 | 1.67 -> 1.62
+head | gW | 1 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 28.20 | 1.54 -> 1.90
+head | gW | 2 | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | exit 0 Passed | 30.28 | 1.90 -> 2.26
+land | gR | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.47 | 3.12 -> 3.27
+land | gR | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.47 | 3.27 -> 3.27
+land | gD | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 14.68 | 3.07 -> 3.29
+land | gD | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 14.59 | 3.29 -> 3.18
+land | gP | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 3.71 | 2.56 -> 2.56
+land | gP | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | exit 8 ***Failed | 3.73 | 2.56 -> 2.43
+land | cR | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.61 | 2.55 -> 2.83
+land | cR | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.60 | 2.83 -> 2.83
+land | cD | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 14.94 | 3.15 -> 3.65
+land | cD | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 14.88 | 3.65 -> 3.45
+land | gB | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.64 | 2.22 -> 2.12
+land | gB | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.65 | 2.12 -> 2.27
+land | gA | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.61 | 2.22 -> 2.04
+land | gA | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 3.79 | 2.04 -> 1.96
+land | gW | 1 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 32.59 | 1.52 -> 1.67
+land | gW | 2 | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | exit 8 ***Failed | 27.86 | 1.67 -> 1.89
+a3 | gR | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 4.32 | 3.35 -> 3.32
+a3 | gR | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 4.32 | 3.32 -> 3.22
+a3 | gD | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 19.11 | 3.75 -> 4.24
+a3 | gD | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 18.83 | 4.24 -> 5.02
+a3 | gP | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 3.69 | 4.58 -> 4.58
+a3 | gP | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | exit 0 Passed | 3.74 | 4.58 -> 4.29
+a3 | cR | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.54 | 5.05 -> 4.81
+a3 | cR | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.58 | 4.81 -> 4.91
+a3 | cD | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 15.73 | 4.61 -> 4.43
+a3 | cD | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 15.59 | 4.43 -> 4.74
+a3 | gB | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.57 | 1.88 -> 2.05
+a3 | gB | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.61 | 2.05 -> 2.05
+a3 | gA | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.66 | 2.02 -> 2.02
+a3 | gA | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 3.66 | 2.02 -> 1.94
+a3 | gW | 1 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 31.84 | 1.80 -> 4.19
+a3 | gW | 2 | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | exit 0 Passed | 32.65 | 4.19 -> 3.34
+
+the test unit's flags, from each build's compile_commands.json (head; the clones' are the same but for paths):
+  gR: /usr/bin/c++ -O3 -DNDEBUG -std=gnu++20 -march=native
+  gD: /usr/bin/c++ -g -std=gnu++20 -march=native
+  gP: /usr/bin/c++ -O3 -DNDEBUG -std=gnu++20 -march=x86-64-v2
+  cR: /usr/bin/clang++-22 -stdlib=libc++ -O3 -DNDEBUG -std=gnu++20 -march=native
+  cD: /usr/bin/clang++-22 -stdlib=libc++ -g -std=gnu++20 -march=native
+  gB: /usr/bin/c++ -O3 -DNDEBUG -std=gnu++20 -march=x86-64-v3
+  gA: /usr/bin/c++ -O3 -DNDEBUG -std=gnu++20 -march=x86-64-v3 -mno-bmi2
+  gW: /usr/bin/c++ -O2 -g -DNDEBUG -std=gnu++20 -march=native -fsanitize=address -fsanitize=undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer
+
+==============================================================================
+2. variants: the test unit compiled again with a build's own command, edits and flags as named
+==============================================================================
+tree | config | variant | edits | flag | factor | gradient | clamp | group | tally | fma in the test unit's object
+head | gR | all | s1,s2,s3,s4,s5,g,unf | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 71
+head | gR | base | none | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 157
+head | gR | coff | none | -ffp-contract=off | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 0
+head | gR | coff_fma | fma | -ffp-contract=off | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 63855 (0 failed) | 1
+head | gR | fma | fma | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 157
+head | gR | g | g | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 63855 (0 failed) | 150
+head | gR | s1 | s1 | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 142
+head | gR | s1_unf | s1,unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 65325 (0 failed) | 141
+head | gR | s2 | s2 | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 133
+head | gR | s2_unf | s2,unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 65325 (0 failed) | 132
+head | gR | s3 | s3 | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 136
+head | gR | s3_unf | s3,unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 65325 (0 failed) | 135
+head | gR | s4 | s4 | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 142
+head | gR | s4_unf | s4,unf | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 65325 (1 failed) | 141
+head | gR | s5 | s5 | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 148
+head | gR | s5_unf | s5,unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 65325 (0 failed) | 147
+head | gR | sall | s1,s2,s3,s4,s5 | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 79
+head | gR | sall_unf | s1,s2,s3,s4,s5,unf | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 65325 (1 failed) | 78
+head | gR | unf | unf | none | 8.30801e-07 at 435 | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 18/18, assertions 65325 (0 failed) | 156
+head | gD | base | none | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 0
+head | gD | fma | fma | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 63855 (0 failed) | 0
+head | gP | base | none | none | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 0
+head | gP | fma | fma | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 63855 (0 failed) | 0
+head | cR | base | none | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 106
+head | cR | coff | none | -ffp-contract=off | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 0
+head | cR | fma | fma | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 106
+head | cD | base | none | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 36
+head | cD | coff | none | -ffp-contract=off | 6.53854e-06 at 484 RED | 1.26601e-07 at 642 | 1.14734e-07 at 641 | 6.50858e-08 at 1219 | cases 17/18, assertions 63855 (1 failed) | 0
+head | cD | fma | fma | none | 8.30801e-07 at 435 | 8.80624e-08 at 992 | 1.14734e-07 at 641 | 1.17778e-07 at 1217 | cases 18/18, assertions 65325 (0 failed) | 36
+land | gR | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 157
+land | gR | coff | none | -ffp-contract=off | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | gR | coff_fma | fma | -ffp-contract=off | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 1
+land | gR | fma | fma | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 157
+land | gD | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | gD | fma | fma | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | gP | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | gP | fma | fma | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | cR | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 106
+land | cR | coff | none | -ffp-contract=off | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | cR | fma | fma | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 106
+land | cD | base | none | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 36
+land | cD | coff | none | -ffp-contract=off | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 63803 (2 failed) | 0
+land | cD | fma | fma | none | 8.82996e-07 at 655 | 1.18548e-05 at 1132 RED | 6.37971e-06 at 1163 RED | 3.23393e-07 at 1217 | cases 16/18, assertions 65469 (2 failed) | 36
+a3 | gR | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 157
+a3 | gR | coff | none | -ffp-contract=off | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | gR | coff_fma | fma | -ffp-contract=off | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 1
+a3 | gR | fma | fma | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 157
+a3 | gD | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | gD | fma | fma | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | gP | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | gP | fma | fma | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | cR | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 106
+a3 | cR | coff | none | -ffp-contract=off | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | cR | fma | fma | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 106
+a3 | cD | base | none | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 36
+a3 | cD | coff | none | -ffp-contract=off | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 65387 (0 failed) | 0
+a3 | cD | fma | fma | none | 8.82996e-07 at 655 | 2.31683e-07 at 877 | 1.94546e-07 at 891 | 4.03843e-07 at 1217 | cases 18/18, assertions 67053 (0 failed) | 36
+
+==============================================================================
+3. the cause, on head: factor case, column 484 (psqt_eg[knight][h5]), each variant against GCC Debug (gD) and GCC Release (gR)
+==============================================================================
+gD: up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548dp-2 error 6.53854e-06
+gR: up 0x1.2a17d663bf889p-2 down 0x1.2a17d663e548ep-2 error 7.14477e-08
+rows differing from gD's: score at the weights / at +step / at -step, residual at +step / at -step; then from gR's, the same;
+484's means; 484's error; analytic columns differing from gD's and gR's; analytic[484] equal to gD's
+cD-base_col          rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 625 vs gR 162; [484] =gD
+gD-base_col          rows 5721 vs gD 0/0/0/0/0              vs gR 1010/1010/1009/304/304 up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548dp-2 (=gD) error 6.53854e-06  analytic vs gD 0 vs gR 557; [484] =gD
+gD-fma_col           rows 5721 vs gD 0/0/0/0/0              vs gR 1010/1010/1009/304/304 up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 0 vs gR 557; [484] =gD
+gP-base_col          rows 5721 vs gD 0/0/0/0/0              vs gR 1010/1010/1009/304/304 up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548dp-2 (=gD) error 6.53854e-06  analytic vs gD 0 vs gR 557; [484] =gD
+gP-fma_col           rows 5721 vs gD 0/0/0/0/0              vs gR 1010/1010/1009/304/304 up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 0 vs gR 557; [484] =gD
+gR-all               rows 5721 vs gD 0/0/0/0/0              vs gR 1010/1010/1009/304/304 up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548dp-2 (=gD) error 6.53854e-06  analytic vs gD 0 vs gR 557; [484] =gD
+gR-base_col          rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 557 vs gR 0; [484] =gD
+gR-fma_col           rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 557 vs gR 0; [484] =gD
+gR-g                 rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 428 vs gR 286; [484] =gD
+gR-s1                rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 557 vs gR 0; [484] =gD
+gR-s1_unf            rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 557 vs gR 0; [484] =gD
+gR-s2                rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 557 vs gR 0; [484] =gD
+gR-s2_unf            rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 557 vs gR 0; [484] =gD
+gR-s3                rows 5721 vs gD 1004/1004/1003/302/302 vs gR 12/12/12/4/4           up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 547 vs gR 29; [484] =gD
+gR-s3_unf            rows 5721 vs gD 1004/1004/1003/302/302 vs gR 12/12/12/4/4           up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 547 vs gR 29; [484] =gD
+gR-s4                rows 5721 vs gD 647/647/646/135/135    vs gR 489/489/489/194/194    up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 400 vs gR 378; [484] =gD
+gR-s4_unf            rows 5721 vs gD 647/647/646/135/135    vs gR 489/489/489/194/194    up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548dp-2 (=gD) error 6.53854e-06  analytic vs gD 400 vs gR 378; [484] =gD
+gR-s5                rows 5721 vs gD 491/491/491/195/195    vs gR 641/641/640/133/133    up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 523 vs gR 211; [484] =gD
+gR-s5_unf            rows 5721 vs gD 491/491/491/195/195    vs gR 641/641/640/133/133    up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 523 vs gR 211; [484] =gD
+gR-sall              rows 5721 vs gD 0/0/0/0/0              vs gR 1010/1010/1009/304/304 up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 304 vs gR 449; [484] =gD
+gR-sall_unf          rows 5721 vs gD 0/0/0/0/0              vs gR 1010/1010/1009/304/304 up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548dp-2 (=gD) error 6.53854e-06  analytic vs gD 304 vs gR 449; [484] =gD
+gR-unf               rows 5721 vs gD 1010/1010/1009/304/304 vs gR 0/0/0/0/0              up 0x1.2a17d663bf889p-2 (=gD) down 0x1.2a17d663e548ep-2 (=gR) error 7.14477e-08  analytic vs gD 557 vs gR 0; [484] =gD
+
+==============================================================================
+4. D's forms, the floored metric and the resolution, per tree, configuration and case (base variants' probe)
+==============================================================================
+forms: case = error_range() as the build compiles it; wide = long double (v1's reference); quad = __float128;
+D(i) = Neumaier per side rounded to one double mean; D(ii) = the (sum, compensation) pairs differenced
+before the division, squares rounded; D(iii) = the same over exact squares (fma(d, d, -p)).
+dist = relative(numeric of the form, numeric of wide), the largest over the case's columns.
+floored = |numeric - analytic| / max(|numeric|, |analytic|, G), G the case's largest |analytic|.
+Every run's own checks (the reconstruction equals check_differences(), plain sum equals error_range()) passed
+unless the line says FAILED.
+head gR factor (494 columns): case 8.31e-07 at 435; wide 8.41e-08 at 484; quad 8.56e-08 at 484; D(i) 1.41e-07 at 435; D(ii) 8.44e-08 at 484; D(iii) 8.56e-08 at 484; dist D(i) 1.36e-07 at 435, D(ii) 7.57e-10 at 435, D(iii) 1.53e-09 at 484, quad 1.53e-09 at 484; floored 8.53e-10 at 1212 (G 0.001007)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 6.467e-06 at 484 psqt_eg[knight][h5]: case 7.14477e-08 = 0.011 resolutions; wide 8.41e-08; |g| 4.292e-10; floored blind below a relative error of 2.35
+    resolution 5.167e-07 at 527 psqt_eg[bishop][c7]: case 3.62112e-08 = 0.070 resolutions; wide 2.39e-09; |g| 5.372e-09; floored blind below a relative error of 0.187
+    resolution 4.33e-07 at 529 psqt_eg[bishop][e7]: case 1.19908e-08 = 0.028 resolutions; wide 9.88e-09; |g| 6.41e-09; floored blind below a relative error of 0.157
+    resolution 2.299e-07 at 435 psqt_eg[pawn][g3]: case 8.30801e-07 = 3.614 resolutions; wide 5.52e-09; |g| 1.207e-08; floored blind below a relative error of 0.0834
+    resolution 7.77e-09 at 655 psqt_eg[queen][c7]: case 3.78958e-09 = 0.488 resolutions; wide 9.42e-11; |g| 3.572e-07; floored blind below a relative error of 0.00282
+head gR gradient (1214 columns): case 8.81e-08 at 992; wide 1.16e-07 at 992; quad 1.16e-07 at 992; D(i) 1.44e-07 at 992; D(ii) 1.15e-07 at 992; D(iii) 1.16e-07 at 992; dist D(i) 8.49e-08 at 1163, D(ii) 1.84e-09 at 59, D(iii) 7.86e-11 at 141, quad 7.86e-11 at 141; floored 3.48e-10 at 1213 (G 0.0018)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 1.342e-07 at 141 psqt_mg[bishop][a7]: case 3.81165e-08 = 0.284 resolutions; wide 2.27e-10; |g| 2.068e-08; floored blind below a relative error of 0.0871
+    resolution 5.599e-08 at 992 passed_kings[13]: case 8.80624e-08 = 1.573 resolutions; wide 1.16e-07; |g| 8.675e-08; floored blind below a relative error of 0.0207
+head gR clamp (1214 columns): case 1.15e-07 at 641; wide 1.04e-08 at 913; quad 1.03e-08 at 913; D(i) 4.8e-07 at 641; D(ii) 1.19e-08 at 913; D(iii) 1.03e-08 at 913; dist D(i) 4.82e-07 at 641, D(ii) 1.53e-09 at 913, D(iii) 3.28e-10 at 641, quad 3.28e-10 at 641; floored 8.29e-10 at 1213 (G 0.001583)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 5.951e-07 at 641 psqt_eg[rook][e1]: case 1.14734e-07 = 0.193 resolutions; wide 1.99e-09; |g| 9.328e-09; floored blind below a relative error of 0.17
+    resolution 2.685e-07 at 141 psqt_mg[bishop][a7]: case 9.61199e-08 = 0.358 resolutions; wide 2.31e-10; |g| 2.068e-08; floored blind below a relative error of 0.0765
+    resolution 1.057e-07 at 1163 ks_curve[16]: case 1.59389e-08 = 0.151 resolutions; wide 1.71e-10; |g| 5.249e-08; floored blind below a relative error of 0.0301
+head gR group (10 columns): case 1.18e-07 at 1217; wide 2e-09 at 1222; quad 2.01e-09 at 1222; D(i) 3.49e-09 at 1217; D(ii) 2.01e-09 at 1222; D(iii) 2.01e-09 at 1222; dist D(i) 4.1e-09 at 1217, D(ii) 1.96e-10 at 1217, D(iii) 1.47e-11 at 1217, quad 1.47e-11 at 1217; floored 3.43e-09 at 1219 (G 0.000108)
+    resolution 5.714e-08 at 1217 danger[3]: case 1.17778e-07 = 2.061 resolutions; wide 6.1e-10; |g| 1.831e-06; floored blind below a relative error of 5.9e-05
+head gD factor (494 columns): case 6.54e-06 at 484; wide 8.41e-08 at 484; quad 8.56e-08 at 484; D(i) 1.41e-07 at 435; D(ii) 8.44e-08 at 484; D(iii) 8.56e-08 at 484; dist D(i) 1.35e-07 at 435, D(ii) 7.4e-10 at 435, D(iii) 1.53e-09 at 484, quad 1.53e-09 at 484; floored 8.53e-10 at 1212 (G 0.001007)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 6.467e-06 at 484 psqt_eg[knight][h5]: case 6.53854e-06 = 1.011 resolutions; wide 8.41e-08; |g| 4.292e-10; floored blind below a relative error of 2.35
+    resolution 5.167e-07 at 527 psqt_eg[bishop][c7]: case 3.62112e-08 = 0.070 resolutions; wide 3.15e-09; |g| 5.372e-09; floored blind below a relative error of 0.187
+    resolution 4.33e-07 at 529 psqt_eg[bishop][e7]: case 4.44966e-07 = 1.028 resolutions; wide 9.67e-09; |g| 6.41e-09; floored blind below a relative error of 0.157
+    resolution 7.77e-09 at 655 psqt_eg[queen][c7]: case 3.98048e-09 = 0.512 resolutions; wide 9.05e-11; |g| 3.572e-07; floored blind below a relative error of 0.00282
+head gD gradient (1214 columns): case 1.27e-07 at 642; wide 1.16e-07 at 992; quad 1.16e-07 at 992; D(i) 1.44e-07 at 992; D(ii) 1.15e-07 at 992; D(iii) 1.16e-07 at 992; dist D(i) 3.83e-08 at 141, D(ii) 1.81e-09 at 59, D(iii) 3.7e-11 at 181, quad 3.7e-11 at 181; floored 4.47e-10 at 1213 (G 0.0018)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 1.342e-07 at 141 psqt_mg[bishop][a7]: case 3.81165e-08 = 0.284 resolutions; wide 1.62e-10; |g| 2.068e-08; floored blind below a relative error of 0.0871
+    resolution 4.582e-08 at 642 psqt_eg[rook][f1]: case 1.26601e-07 = 2.763 resolutions; wide 3.05e-08; |g| 6.058e-08; floored blind below a relative error of 0.0297
+head gD clamp (1214 columns): case 1.15e-07 at 641; wide 1.13e-08 at 641; quad 1.13e-08 at 641; D(i) 4.8e-07 at 641; D(ii) 1.13e-08 at 913; D(iii) 1.13e-08 at 641; dist D(i) 4.92e-07 at 641, D(ii) 1.48e-09 at 641, D(iii) 6.2e-11 at 1211, quad 6.2e-11 at 1211; floored 7.05e-10 at 1210 (G 0.001583)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 5.951e-07 at 641 psqt_eg[rook][e1]: case 1.14734e-07 = 0.193 resolutions; wide 1.13e-08; |g| 9.328e-09; floored blind below a relative error of 0.17
+    resolution 2.685e-07 at 141 psqt_mg[bishop][a7]: case 9.61199e-08 = 0.358 resolutions; wide 2.31e-10; |g| 2.068e-08; floored blind below a relative error of 0.0765
+    resolution 1.057e-07 at 1163 ks_curve[16]: case 1.59389e-08 = 0.151 resolutions; wide 1.71e-10; |g| 5.249e-08; floored blind below a relative error of 0.0301
+head gD group (10 columns): case 6.51e-08 at 1219; wide 2.01e-09 at 1222; quad 2.02e-09 at 1222; D(i) 3.49e-09 at 1217; D(ii) 2.02e-09 at 1222; D(iii) 2.02e-09 at 1222; dist D(i) 4.16e-09 at 1217, D(ii) 1.72e-10 at 1217, D(iii) 5.22e-11 at 1217, quad 5.22e-11 at 1217; floored 3.43e-09 at 1219 (G 0.000108)
+    resolution 3.941e-09 at 1219 danger[5]: case 6.50858e-08 = 16.514 resolutions; wide 7.03e-11; |g| 5.7e-06; floored blind below a relative error of 1.89e-05
+head gP factor (494 columns): case 6.54e-06 at 484; wide 8.41e-08 at 484; quad 8.56e-08 at 484; D(i) 1.41e-07 at 435; D(ii) 8.44e-08 at 484; D(iii) 8.56e-08 at 484; dist D(i) 1.35e-07 at 435, D(ii) 7.4e-10 at 435, D(iii) 1.53e-09 at 484, quad 1.53e-09 at 484; floored 8.53e-10 at 1212 (G 0.001007)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 6.467e-06 at 484 psqt_eg[knight][h5]: case 6.53854e-06 = 1.011 resolutions; wide 8.41e-08; |g| 4.292e-10; floored blind below a relative error of 2.35
+    resolution 5.167e-07 at 527 psqt_eg[bishop][c7]: case 3.62112e-08 = 0.070 resolutions; wide 3.15e-09; |g| 5.372e-09; floored blind below a relative error of 0.187
+    resolution 4.33e-07 at 529 psqt_eg[bishop][e7]: case 4.44966e-07 = 1.028 resolutions; wide 9.67e-09; |g| 6.41e-09; floored blind below a relative error of 0.157
+    resolution 7.77e-09 at 655 psqt_eg[queen][c7]: case 3.98048e-09 = 0.512 resolutions; wide 9.05e-11; |g| 3.572e-07; floored blind below a relative error of 0.00282
+head gP gradient (1214 columns): case 1.27e-07 at 642; wide 1.16e-07 at 992; quad 1.16e-07 at 992; D(i) 1.44e-07 at 992; D(ii) 1.15e-07 at 992; D(iii) 1.16e-07 at 992; dist D(i) 3.83e-08 at 141, D(ii) 1.81e-09 at 59, D(iii) 3.7e-11 at 181, quad 3.7e-11 at 181; floored 4.47e-10 at 1213 (G 0.0018)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 1.342e-07 at 141 psqt_mg[bishop][a7]: case 3.81165e-08 = 0.284 resolutions; wide 1.62e-10; |g| 2.068e-08; floored blind below a relative error of 0.0871
+    resolution 4.582e-08 at 642 psqt_eg[rook][f1]: case 1.26601e-07 = 2.763 resolutions; wide 3.05e-08; |g| 6.058e-08; floored blind below a relative error of 0.0297
+head gP clamp (1214 columns): case 1.15e-07 at 641; wide 1.13e-08 at 641; quad 1.13e-08 at 641; D(i) 4.8e-07 at 641; D(ii) 1.13e-08 at 913; D(iii) 1.13e-08 at 641; dist D(i) 4.92e-07 at 641, D(ii) 1.48e-09 at 641, D(iii) 6.2e-11 at 1211, quad 6.2e-11 at 1211; floored 7.05e-10 at 1210 (G 0.001583)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 5.951e-07 at 641 psqt_eg[rook][e1]: case 1.14734e-07 = 0.193 resolutions; wide 1.13e-08; |g| 9.328e-09; floored blind below a relative error of 0.17
+    resolution 2.685e-07 at 141 psqt_mg[bishop][a7]: case 9.61199e-08 = 0.358 resolutions; wide 2.31e-10; |g| 2.068e-08; floored blind below a relative error of 0.0765
+    resolution 1.057e-07 at 1163 ks_curve[16]: case 1.59389e-08 = 0.151 resolutions; wide 1.71e-10; |g| 5.249e-08; floored blind below a relative error of 0.0301
+head gP group (10 columns): case 6.51e-08 at 1219; wide 2.01e-09 at 1222; quad 2.02e-09 at 1222; D(i) 3.49e-09 at 1217; D(ii) 2.02e-09 at 1222; D(iii) 2.02e-09 at 1222; dist D(i) 4.16e-09 at 1217, D(ii) 1.72e-10 at 1217, D(iii) 5.22e-11 at 1217, quad 5.22e-11 at 1217; floored 3.43e-09 at 1219 (G 0.000108)
+    resolution 3.941e-09 at 1219 danger[5]: case 6.50858e-08 = 16.514 resolutions; wide 7.03e-11; |g| 5.7e-06; floored blind below a relative error of 1.89e-05
+head cR factor (494 columns): case 8.31e-07 at 435; wide 8.41e-08 at 484; quad 8.56e-08 at 484; D(i) 1.41e-07 at 435; D(ii) 8.44e-08 at 484; D(iii) 8.56e-08 at 484; dist D(i) 1.36e-07 at 435, D(ii) 7.57e-10 at 435, D(iii) 1.53e-09 at 484, quad 1.53e-09 at 484; floored 8.53e-10 at 1212 (G 0.001007)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 6.467e-06 at 484 psqt_eg[knight][h5]: case 7.14477e-08 = 0.011 resolutions; wide 8.41e-08; |g| 4.292e-10; floored blind below a relative error of 2.35
+    resolution 5.167e-07 at 527 psqt_eg[bishop][c7]: case 3.62112e-08 = 0.070 resolutions; wide 2.39e-09; |g| 5.372e-09; floored blind below a relative error of 0.187
+    resolution 4.33e-07 at 529 psqt_eg[bishop][e7]: case 1.19908e-08 = 0.028 resolutions; wide 9.88e-09; |g| 6.41e-09; floored blind below a relative error of 0.157
+    resolution 2.299e-07 at 435 psqt_eg[pawn][g3]: case 8.30801e-07 = 3.614 resolutions; wide 5.52e-09; |g| 1.207e-08; floored blind below a relative error of 0.0834
+    resolution 7.77e-09 at 655 psqt_eg[queen][c7]: case 3.78958e-09 = 0.488 resolutions; wide 9.42e-11; |g| 3.572e-07; floored blind below a relative error of 0.00282
+head cR gradient (1214 columns): case 8.81e-08 at 992; wide 1.16e-07 at 992; quad 1.16e-07 at 992; D(i) 1.44e-07 at 992; D(ii) 1.15e-07 at 992; D(iii) 1.16e-07 at 992; dist D(i) 8.49e-08 at 1163, D(ii) 1.84e-09 at 59, D(iii) 7.86e-11 at 141, quad 7.86e-11 at 141; floored 3.48e-10 at 1213 (G 0.0018)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 1.342e-07 at 141 psqt_mg[bishop][a7]: case 3.81165e-08 = 0.284 resolutions; wide 2.27e-10; |g| 2.068e-08; floored blind below a relative error of 0.0871
+    resolution 5.599e-08 at 992 passed_kings[13]: case 8.80624e-08 = 1.573 resolutions; wide 1.16e-07; |g| 8.675e-08; floored blind below a relative error of 0.0207
+head cR clamp (1214 columns): case 1.15e-07 at 641; wide 1.04e-08 at 913; quad 1.03e-08 at 913; D(i) 4.8e-07 at 641; D(ii) 1.19e-08 at 913; D(iii) 1.03e-08 at 913; dist D(i) 4.82e-07 at 641, D(ii) 1.53e-09 at 913, D(iii) 3.28e-10 at 641, quad 3.28e-10 at 641; floored 8.29e-10 at 1213 (G 0.001583)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 5.951e-07 at 641 psqt_eg[rook][e1]: case 1.14734e-07 = 0.193 resolutions; wide 1.99e-09; |g| 9.328e-09; floored blind below a relative error of 0.17
+    resolution 2.685e-07 at 141 psqt_mg[bishop][a7]: case 9.61199e-08 = 0.358 resolutions; wide 2.31e-10; |g| 2.068e-08; floored blind below a relative error of 0.0765
+    resolution 1.057e-07 at 1163 ks_curve[16]: case 1.59389e-08 = 0.151 resolutions; wide 1.71e-10; |g| 5.249e-08; floored blind below a relative error of 0.0301
+head cR group (10 columns): case 1.18e-07 at 1217; wide 2e-09 at 1222; quad 2.01e-09 at 1222; D(i) 3.49e-09 at 1217; D(ii) 2.01e-09 at 1222; D(iii) 2.01e-09 at 1222; dist D(i) 4.1e-09 at 1217, D(ii) 1.96e-10 at 1217, D(iii) 1.47e-11 at 1217, quad 1.47e-11 at 1217; floored 3.43e-09 at 1219 (G 0.000108)
+    resolution 5.714e-08 at 1217 danger[3]: case 1.17778e-07 = 2.061 resolutions; wide 6.1e-10; |g| 1.831e-06; floored blind below a relative error of 5.9e-05
+head cD factor (494 columns): case 8.31e-07 at 435; wide 8.41e-08 at 484; quad 8.56e-08 at 484; D(i) 1.41e-07 at 435; D(ii) 8.44e-08 at 484; D(iii) 8.56e-08 at 484; dist D(i) 1.36e-07 at 435, D(ii) 7.57e-10 at 435, D(iii) 1.53e-09 at 484, quad 1.53e-09 at 484; floored 8.53e-10 at 1212 (G 0.001007)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 6.467e-06 at 484 psqt_eg[knight][h5]: case 7.14477e-08 = 0.011 resolutions; wide 8.41e-08; |g| 4.292e-10; floored blind below a relative error of 2.35
+    resolution 5.167e-07 at 527 psqt_eg[bishop][c7]: case 3.62112e-08 = 0.070 resolutions; wide 2.39e-09; |g| 5.372e-09; floored blind below a relative error of 0.187
+    resolution 4.33e-07 at 529 psqt_eg[bishop][e7]: case 1.19908e-08 = 0.028 resolutions; wide 9.88e-09; |g| 6.41e-09; floored blind below a relative error of 0.157
+    resolution 2.299e-07 at 435 psqt_eg[pawn][g3]: case 8.30801e-07 = 3.614 resolutions; wide 5.52e-09; |g| 1.207e-08; floored blind below a relative error of 0.0834
+    resolution 7.77e-09 at 655 psqt_eg[queen][c7]: case 3.78958e-09 = 0.488 resolutions; wide 9.42e-11; |g| 3.572e-07; floored blind below a relative error of 0.00282
+head cD gradient (1214 columns): case 8.81e-08 at 992; wide 1.16e-07 at 992; quad 1.16e-07 at 992; D(i) 1.44e-07 at 992; D(ii) 1.15e-07 at 992; D(iii) 1.16e-07 at 992; dist D(i) 8.49e-08 at 1163, D(ii) 1.84e-09 at 59, D(iii) 7.86e-11 at 141, quad 7.86e-11 at 141; floored 3.48e-10 at 1213 (G 0.0018)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 1.342e-07 at 141 psqt_mg[bishop][a7]: case 3.81165e-08 = 0.284 resolutions; wide 2.27e-10; |g| 2.068e-08; floored blind below a relative error of 0.0871
+    resolution 5.599e-08 at 992 passed_kings[13]: case 8.80624e-08 = 1.573 resolutions; wide 1.16e-07; |g| 8.675e-08; floored blind below a relative error of 0.0207
+head cD clamp (1214 columns): case 1.15e-07 at 641; wide 1.04e-08 at 913; quad 1.03e-08 at 913; D(i) 4.8e-07 at 641; D(ii) 1.19e-08 at 913; D(iii) 1.03e-08 at 913; dist D(i) 4.82e-07 at 641, D(ii) 1.53e-09 at 913, D(iii) 3.28e-10 at 641, quad 3.28e-10 at 641; floored 8.29e-10 at 1213 (G 0.001583)
+    397 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 5.951e-07 at 641 psqt_eg[rook][e1]: case 1.14734e-07 = 0.193 resolutions; wide 1.99e-09; |g| 9.328e-09; floored blind below a relative error of 0.17
+    resolution 2.685e-07 at 141 psqt_mg[bishop][a7]: case 9.61199e-08 = 0.358 resolutions; wide 2.31e-10; |g| 2.068e-08; floored blind below a relative error of 0.0765
+    resolution 1.057e-07 at 1163 ks_curve[16]: case 1.59389e-08 = 0.151 resolutions; wide 1.71e-10; |g| 5.249e-08; floored blind below a relative error of 0.0301
+head cD group (10 columns): case 1.18e-07 at 1217; wide 2e-09 at 1222; quad 2.01e-09 at 1222; D(i) 3.49e-09 at 1217; D(ii) 2.01e-09 at 1222; D(iii) 2.01e-09 at 1222; dist D(i) 4.1e-09 at 1217, D(ii) 1.96e-10 at 1217, D(iii) 1.47e-11 at 1217, quad 1.47e-11 at 1217; floored 3.43e-09 at 1219 (G 0.000108)
+    resolution 5.714e-08 at 1217 danger[3]: case 1.17778e-07 = 2.061 resolutions; wide 6.1e-10; |g| 1.831e-06; floored blind below a relative error of 5.9e-05
+land gR factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.78e-07 at 655, D(ii) 6.13e-10 at 655, D(iii) 5.14e-10 at 655, quad 5.14e-10 at 655; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.3e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.25e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.37e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+land gR gradient (1214 columns): case 1.19e-05 at 1132; wide 8.5e-07 at 1132; quad 8.53e-07 at 1132; D(i) 8.77e-07 at 74; D(ii) 7.45e-07 at 1132; D(iii) 8.53e-07 at 1132; dist D(i) 1.35e-06 at 1132, D(ii) 1.05e-07 at 1132, D(iii) 2.71e-09 at 1132, quad 2.71e-09 at 1132; floored 3.09e-10 at 1213 (G 0.001343)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 2.441e-06 at 1163 ks_curve[16]: case 7.18454e-07 = 0.294 resolutions; wide 1.93e-08; |g| 1.137e-09; floored blind below a relative error of 1.18
+    resolution 2.059e-06 at 1132 ks_defenders[1]: case 1.18548e-05 = 5.759 resolutions; wide 8.5e-07; |g| 3.034e-09; floored blind below a relative error of 0.443
+    resolution 1.717e-06 at 74 psqt_mg[knight][f8]: case 8.76857e-07 = 0.511 resolutions; wide 1.16e-10; |g| 1.617e-09; floored blind below a relative error of 0.831
+land gR clamp (1214 columns): case 6.38e-06 at 1163; wide 6.88e-08 at 1163; quad 6.27e-08 at 1163; D(i) 6.38e-06 at 1163; D(ii) 5.77e-08 at 1163; D(iii) 6.27e-08 at 1163; dist D(i) 6.31e-06 at 1163, D(ii) 1.11e-08 at 1163, D(iii) 6.08e-09 at 1163, quad 6.08e-09 at 1163; floored 1.09e-09 at 1213 (G 0.001584)
+    399 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 9.497e-06 at 1163 ks_curve[16]: case 6.37971e-06 = 0.672 resolutions; wide 6.88e-08; |g| 5.845e-10; floored blind below a relative error of 2.71
+    resolution 3.675e-07 at 74 psqt_mg[knight][f8]: case 1.52632e-07 = 0.415 resolutions; wide 4.73e-10; |g| 1.511e-08; floored blind below a relative error of 0.105
+    resolution 2.281e-07 at 141 psqt_mg[bishop][a7]: case 2.49868e-07 = 1.095 resolutions; wide 1.12e-10; |g| 2.433e-08; floored blind below a relative error of 0.0651
+land gR group (10 columns): case 3.23e-07 at 1217; wide 2.19e-09 at 1222; quad 2.18e-09 at 1222; D(i) 1.09e-08 at 1217; D(ii) 2.18e-09 at 1222; D(iii) 2.18e-09 at 1222; dist D(i) 1.06e-08 at 1217, D(ii) 1.01e-10 at 1217, D(iii) 5.47e-11 at 1217, quad 5.47e-11 at 1217; floored 1.46e-08 at 1217 (G 8.985e-05)
+    resolution 2.571e-08 at 1217 danger[3]: case 3.23393e-07 = 12.577 resolutions; wide 2.65e-10; |g| 4.068e-06; floored blind below a relative error of 2.21e-05
+land gD factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.77e-07 at 655, D(ii) 8.58e-10 at 665, D(iii) 6.82e-10 at 665, quad 6.82e-10 at 665; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.7e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.6e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.69e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+land gD gradient (1214 columns): case 1.19e-05 at 1132; wide 8.1e-07 at 1132; quad 8.14e-07 at 1132; D(i) 8.77e-07 at 74; D(ii) 7.13e-07 at 1132; D(iii) 8.14e-07 at 1132; dist D(i) 1.31e-06 at 1132, D(ii) 9.66e-08 at 1132, D(iii) 4.1e-09 at 1132, quad 4.1e-09 at 1132; floored 1.77e-10 at 1213 (G 0.001343)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 2.441e-06 at 1163 ks_curve[16]: case 7.18454e-07 = 0.294 resolutions; wide 1.93e-08; |g| 1.137e-09; floored blind below a relative error of 1.18
+    resolution 2.059e-06 at 1132 ks_defenders[1]: case 1.18548e-05 = 5.759 resolutions; wide 8.1e-07; |g| 3.034e-09; floored blind below a relative error of 0.443
+    resolution 1.717e-06 at 74 psqt_mg[knight][f8]: case 8.76857e-07 = 0.511 resolutions; wide 1.16e-10; |g| 1.617e-09; floored blind below a relative error of 0.831
+land gD clamp (1214 columns): case 6.38e-06 at 1163; wide 6.42e-08 at 1163; quad 6.27e-08 at 1163; D(i) 6.38e-06 at 1163; D(ii) 5.77e-08 at 1163; D(iii) 6.27e-08 at 1163; dist D(i) 6.32e-06 at 1163, D(ii) 6.46e-09 at 1163, D(iii) 1.45e-09 at 1163, quad 1.45e-09 at 1163; floored 8.61e-10 at 1213 (G 0.001584)
+    399 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 9.497e-06 at 1163 ks_curve[16]: case 6.37971e-06 = 0.672 resolutions; wide 6.42e-08; |g| 5.845e-10; floored blind below a relative error of 2.71
+    resolution 3.675e-07 at 74 psqt_mg[knight][f8]: case 1.52632e-07 = 0.415 resolutions; wide 4.73e-10; |g| 1.511e-08; floored blind below a relative error of 0.105
+    resolution 2.281e-07 at 141 psqt_mg[bishop][a7]: case 2.49868e-07 = 1.095 resolutions; wide 1.12e-10; |g| 2.433e-08; floored blind below a relative error of 0.0651
+land gD group (10 columns): case 3.23e-07 at 1217; wide 2.17e-09 at 1222; quad 2.16e-09 at 1222; D(i) 1.09e-08 at 1217; D(ii) 2.16e-09 at 1222; D(iii) 2.16e-09 at 1222; dist D(i) 1.05e-08 at 1217, D(ii) 6.98e-11 at 1217, D(iii) 4.79e-11 at 1217, quad 4.79e-11 at 1217; floored 1.46e-08 at 1217 (G 8.985e-05)
+    resolution 2.571e-08 at 1217 danger[3]: case 3.23393e-07 = 12.577 resolutions; wide 3.53e-10; |g| 4.068e-06; floored blind below a relative error of 2.21e-05
+land gP factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.77e-07 at 655, D(ii) 8.58e-10 at 665, D(iii) 6.82e-10 at 665, quad 6.82e-10 at 665; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.7e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.6e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.69e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+land gP gradient (1214 columns): case 1.19e-05 at 1132; wide 8.1e-07 at 1132; quad 8.14e-07 at 1132; D(i) 8.77e-07 at 74; D(ii) 7.13e-07 at 1132; D(iii) 8.14e-07 at 1132; dist D(i) 1.31e-06 at 1132, D(ii) 9.66e-08 at 1132, D(iii) 4.1e-09 at 1132, quad 4.1e-09 at 1132; floored 1.77e-10 at 1213 (G 0.001343)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 2.441e-06 at 1163 ks_curve[16]: case 7.18454e-07 = 0.294 resolutions; wide 1.93e-08; |g| 1.137e-09; floored blind below a relative error of 1.18
+    resolution 2.059e-06 at 1132 ks_defenders[1]: case 1.18548e-05 = 5.759 resolutions; wide 8.1e-07; |g| 3.034e-09; floored blind below a relative error of 0.443
+    resolution 1.717e-06 at 74 psqt_mg[knight][f8]: case 8.76857e-07 = 0.511 resolutions; wide 1.16e-10; |g| 1.617e-09; floored blind below a relative error of 0.831
+land gP clamp (1214 columns): case 6.38e-06 at 1163; wide 6.42e-08 at 1163; quad 6.27e-08 at 1163; D(i) 6.38e-06 at 1163; D(ii) 5.77e-08 at 1163; D(iii) 6.27e-08 at 1163; dist D(i) 6.32e-06 at 1163, D(ii) 6.46e-09 at 1163, D(iii) 1.45e-09 at 1163, quad 1.45e-09 at 1163; floored 8.61e-10 at 1213 (G 0.001584)
+    399 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 9.497e-06 at 1163 ks_curve[16]: case 6.37971e-06 = 0.672 resolutions; wide 6.42e-08; |g| 5.845e-10; floored blind below a relative error of 2.71
+    resolution 3.675e-07 at 74 psqt_mg[knight][f8]: case 1.52632e-07 = 0.415 resolutions; wide 4.73e-10; |g| 1.511e-08; floored blind below a relative error of 0.105
+    resolution 2.281e-07 at 141 psqt_mg[bishop][a7]: case 2.49868e-07 = 1.095 resolutions; wide 1.12e-10; |g| 2.433e-08; floored blind below a relative error of 0.0651
+land gP group (10 columns): case 3.23e-07 at 1217; wide 2.17e-09 at 1222; quad 2.16e-09 at 1222; D(i) 1.09e-08 at 1217; D(ii) 2.16e-09 at 1222; D(iii) 2.16e-09 at 1222; dist D(i) 1.05e-08 at 1217, D(ii) 6.98e-11 at 1217, D(iii) 4.79e-11 at 1217, quad 4.79e-11 at 1217; floored 1.46e-08 at 1217 (G 8.985e-05)
+    resolution 2.571e-08 at 1217 danger[3]: case 3.23393e-07 = 12.577 resolutions; wide 3.53e-10; |g| 4.068e-06; floored blind below a relative error of 2.21e-05
+land cR factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.78e-07 at 655, D(ii) 6.13e-10 at 655, D(iii) 5.14e-10 at 655, quad 5.14e-10 at 655; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.3e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.25e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.37e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+land cR gradient (1214 columns): case 1.19e-05 at 1132; wide 8.5e-07 at 1132; quad 8.53e-07 at 1132; D(i) 8.77e-07 at 74; D(ii) 7.45e-07 at 1132; D(iii) 8.53e-07 at 1132; dist D(i) 1.35e-06 at 1132, D(ii) 1.05e-07 at 1132, D(iii) 2.71e-09 at 1132, quad 2.71e-09 at 1132; floored 3.09e-10 at 1213 (G 0.001343)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 2.441e-06 at 1163 ks_curve[16]: case 7.18454e-07 = 0.294 resolutions; wide 1.93e-08; |g| 1.137e-09; floored blind below a relative error of 1.18
+    resolution 2.059e-06 at 1132 ks_defenders[1]: case 1.18548e-05 = 5.759 resolutions; wide 8.5e-07; |g| 3.034e-09; floored blind below a relative error of 0.443
+    resolution 1.717e-06 at 74 psqt_mg[knight][f8]: case 8.76857e-07 = 0.511 resolutions; wide 1.16e-10; |g| 1.617e-09; floored blind below a relative error of 0.831
+land cR clamp (1214 columns): case 6.38e-06 at 1163; wide 6.88e-08 at 1163; quad 6.27e-08 at 1163; D(i) 6.38e-06 at 1163; D(ii) 5.77e-08 at 1163; D(iii) 6.27e-08 at 1163; dist D(i) 6.31e-06 at 1163, D(ii) 1.11e-08 at 1163, D(iii) 6.08e-09 at 1163, quad 6.08e-09 at 1163; floored 1.09e-09 at 1213 (G 0.001584)
+    399 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 9.497e-06 at 1163 ks_curve[16]: case 6.37971e-06 = 0.672 resolutions; wide 6.88e-08; |g| 5.845e-10; floored blind below a relative error of 2.71
+    resolution 3.675e-07 at 74 psqt_mg[knight][f8]: case 1.52632e-07 = 0.415 resolutions; wide 4.73e-10; |g| 1.511e-08; floored blind below a relative error of 0.105
+    resolution 2.281e-07 at 141 psqt_mg[bishop][a7]: case 2.49868e-07 = 1.095 resolutions; wide 1.12e-10; |g| 2.433e-08; floored blind below a relative error of 0.0651
+land cR group (10 columns): case 3.23e-07 at 1217; wide 2.19e-09 at 1222; quad 2.18e-09 at 1222; D(i) 1.09e-08 at 1217; D(ii) 2.18e-09 at 1222; D(iii) 2.18e-09 at 1222; dist D(i) 1.06e-08 at 1217, D(ii) 1.01e-10 at 1217, D(iii) 5.47e-11 at 1217, quad 5.47e-11 at 1217; floored 1.46e-08 at 1217 (G 8.985e-05)
+    resolution 2.571e-08 at 1217 danger[3]: case 3.23393e-07 = 12.577 resolutions; wide 2.65e-10; |g| 4.068e-06; floored blind below a relative error of 2.21e-05
+land cD factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.78e-07 at 655, D(ii) 6.13e-10 at 655, D(iii) 5.14e-10 at 655, quad 5.14e-10 at 655; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.3e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.25e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.37e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+land cD gradient (1214 columns): case 1.19e-05 at 1132; wide 8.5e-07 at 1132; quad 8.53e-07 at 1132; D(i) 8.77e-07 at 74; D(ii) 7.45e-07 at 1132; D(iii) 8.53e-07 at 1132; dist D(i) 1.35e-06 at 1132, D(ii) 1.05e-07 at 1132, D(iii) 2.71e-09 at 1132, quad 2.71e-09 at 1132; floored 3.09e-10 at 1213 (G 0.001343)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 2.441e-06 at 1163 ks_curve[16]: case 7.18454e-07 = 0.294 resolutions; wide 1.93e-08; |g| 1.137e-09; floored blind below a relative error of 1.18
+    resolution 2.059e-06 at 1132 ks_defenders[1]: case 1.18548e-05 = 5.759 resolutions; wide 8.5e-07; |g| 3.034e-09; floored blind below a relative error of 0.443
+    resolution 1.717e-06 at 74 psqt_mg[knight][f8]: case 8.76857e-07 = 0.511 resolutions; wide 1.16e-10; |g| 1.617e-09; floored blind below a relative error of 0.831
+land cD clamp (1214 columns): case 6.38e-06 at 1163; wide 6.88e-08 at 1163; quad 6.27e-08 at 1163; D(i) 6.38e-06 at 1163; D(ii) 5.77e-08 at 1163; D(iii) 6.27e-08 at 1163; dist D(i) 6.31e-06 at 1163, D(ii) 1.11e-08 at 1163, D(iii) 6.08e-09 at 1163, quad 6.08e-09 at 1163; floored 1.09e-09 at 1213 (G 0.001584)
+    399 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 9.497e-06 at 1163 ks_curve[16]: case 6.37971e-06 = 0.672 resolutions; wide 6.88e-08; |g| 5.845e-10; floored blind below a relative error of 2.71
+    resolution 3.675e-07 at 74 psqt_mg[knight][f8]: case 1.52632e-07 = 0.415 resolutions; wide 4.73e-10; |g| 1.511e-08; floored blind below a relative error of 0.105
+    resolution 2.281e-07 at 141 psqt_mg[bishop][a7]: case 2.49868e-07 = 1.095 resolutions; wide 1.12e-10; |g| 2.433e-08; floored blind below a relative error of 0.0651
+land cD group (10 columns): case 3.23e-07 at 1217; wide 2.19e-09 at 1222; quad 2.18e-09 at 1222; D(i) 1.09e-08 at 1217; D(ii) 2.18e-09 at 1222; D(iii) 2.18e-09 at 1222; dist D(i) 1.06e-08 at 1217, D(ii) 1.01e-10 at 1217, D(iii) 5.47e-11 at 1217, quad 5.47e-11 at 1217; floored 1.46e-08 at 1217 (G 8.985e-05)
+    resolution 2.571e-08 at 1217 danger[3]: case 3.23393e-07 = 12.577 resolutions; wide 2.65e-10; |g| 4.068e-06; floored blind below a relative error of 2.21e-05
+a3 gR factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.78e-07 at 655, D(ii) 6.13e-10 at 655, D(iii) 5.14e-10 at 655, quad 5.14e-10 at 655; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.3e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.25e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.37e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+a3 gR gradient (1214 columns): case 2.32e-07 at 877; wide 4.06e-08 at 774; quad 4.06e-08 at 774; D(i) 9.27e-08 at 857; D(ii) 4.05e-08 at 774; D(iii) 4.06e-08 at 774; dist D(i) 9.17e-08 at 857, D(ii) 3.84e-10 at 1083, D(iii) 1.07e-10 at 857, quad 1.07e-10 at 857; floored 2.04e-10 at 1213 (G 0.001262)
+    391 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 3.146e-07 at 877 mobility[104]: case 2.31683e-07 = 0.736 resolutions; wide 1.58e-09; |g| 8.823e-09; floored blind below a relative error of 0.143
+    resolution 1.898e-07 at 857 mobility[84]: case 9.26772e-08 = 0.488 resolutions; wide 9.98e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+    resolution 1.898e-07 at 882 mobility[109]: case 9.26772e-08 = 0.488 resolutions; wide 9.98e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+a3 gR clamp (1214 columns): case 1.95e-07 at 891; wide 2.96e-08 at 865; quad 2.96e-08 at 865; D(i) 1.42e-07 at 1015; D(ii) 2.14e-08 at 865; D(iii) 2.96e-08 at 865; dist D(i) 1.34e-07 at 1015, D(ii) 8.2e-09 at 865, D(iii) 9.3e-11 at 1015, quad 9.3e-11 at 1015; floored 2.41e-10 at 1210 (G 0.001622)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 7.07e-07 at 865 mobility[92]: case 7.46433e-08 = 0.106 resolutions; wide 2.96e-08; |g| 7.852e-09; floored blind below a relative error of 0.207
+    resolution 2.764e-07 at 485 psqt_eg[knight][a4]: case 1.11858e-07 = 0.405 resolutions; wide 3.89e-09; |g| 2.008e-08; floored blind below a relative error of 0.0808
+    resolution 2.385e-07 at 141 psqt_mg[bishop][a7]: case 7.35733e-08 = 0.308 resolutions; wide 1.48e-10; |g| 2.327e-08; floored blind below a relative error of 0.0697
+    resolution 2.041e-07 at 891 mobility[118]: case 1.94546e-07 = 0.953 resolutions; wide 1.17e-08; |g| 2.72e-08; floored blind below a relative error of 0.0596
+a3 gR group (10 columns): case 4.04e-07 at 1217; wide 6.43e-09 at 1222; quad 6.42e-09 at 1222; D(i) 1.31e-08 at 1222; D(ii) 6.43e-09 at 1222; D(iii) 6.42e-09 at 1222; dist D(i) 1.3e-08 at 1217, D(ii) 9.73e-11 at 1217, D(iii) 6.38e-11 at 1217, quad 6.38e-11 at 1217; floored 1.67e-08 at 1217 (G 9.072e-05)
+    resolution 2.794e-08 at 1217 danger[3]: case 4.03843e-07 = 14.456 resolutions; wide 2.56e-10; |g| 3.744e-06; floored blind below a relative error of 2.42e-05
+a3 gD factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.77e-07 at 655, D(ii) 8.58e-10 at 665, D(iii) 6.82e-10 at 665, quad 6.82e-10 at 665; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.7e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.6e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.69e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+a3 gD gradient (1214 columns): case 2.32e-07 at 877; wide 4.06e-08 at 774; quad 4.06e-08 at 774; D(i) 9.27e-08 at 857; D(ii) 4.05e-08 at 774; D(iii) 4.06e-08 at 774; dist D(i) 9.18e-08 at 857, D(ii) 3.84e-10 at 1083, D(iii) 4.74e-11 at 877, quad 4.74e-11 at 877; floored 1.96e-10 at 996 (G 0.001262)
+    391 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 3.146e-07 at 877 mobility[104]: case 2.31683e-07 = 0.736 resolutions; wide 1.43e-09; |g| 8.823e-09; floored blind below a relative error of 0.143
+    resolution 1.898e-07 at 857 mobility[84]: case 9.26772e-08 = 0.488 resolutions; wide 9.05e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+    resolution 1.898e-07 at 882 mobility[109]: case 9.26772e-08 = 0.488 resolutions; wide 9.05e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+a3 gD clamp (1214 columns): case 1.95e-07 at 891; wide 3e-08 at 865; quad 2.96e-08 at 865; D(i) 1.42e-07 at 1015; D(ii) 2.14e-08 at 865; D(iii) 2.96e-08 at 865; dist D(i) 1.34e-07 at 1015, D(ii) 8.54e-09 at 865, D(iii) 3.19e-10 at 865, quad 3.19e-10 at 865; floored 2.41e-10 at 1210 (G 0.001622)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 7.07e-07 at 865 mobility[92]: case 7.46433e-08 = 0.106 resolutions; wide 3e-08; |g| 7.852e-09; floored blind below a relative error of 0.207
+    resolution 2.764e-07 at 485 psqt_eg[knight][a4]: case 1.11858e-07 = 0.405 resolutions; wide 3.75e-09; |g| 2.008e-08; floored blind below a relative error of 0.0808
+    resolution 2.385e-07 at 141 psqt_mg[bishop][a7]: case 7.35733e-08 = 0.308 resolutions; wide 3.12e-11; |g| 2.327e-08; floored blind below a relative error of 0.0697
+    resolution 2.041e-07 at 891 mobility[118]: case 1.94546e-07 = 0.953 resolutions; wide 1.07e-08; |g| 2.72e-08; floored blind below a relative error of 0.0596
+a3 gD group (10 columns): case 4.04e-07 at 1217; wide 6.4e-09 at 1222; quad 6.4e-09 at 1222; D(i) 1.31e-08 at 1222; D(ii) 6.41e-09 at 1222; D(iii) 6.4e-09 at 1222; dist D(i) 1.31e-08 at 1217, D(ii) 6.42e-11 at 1217, D(iii) 5.68e-11 at 1217, quad 5.68e-11 at 1217; floored 1.67e-08 at 1217 (G 9.072e-05)
+    resolution 2.794e-08 at 1217 danger[3]: case 4.03843e-07 = 14.456 resolutions; wide 3.51e-10; |g| 3.744e-06; floored blind below a relative error of 2.42e-05
+a3 gP factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.77e-07 at 655, D(ii) 8.58e-10 at 665, D(iii) 6.82e-10 at 665, quad 6.82e-10 at 665; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.7e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.6e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.69e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+a3 gP gradient (1214 columns): case 2.32e-07 at 877; wide 4.06e-08 at 774; quad 4.06e-08 at 774; D(i) 9.27e-08 at 857; D(ii) 4.05e-08 at 774; D(iii) 4.06e-08 at 774; dist D(i) 9.18e-08 at 857, D(ii) 3.84e-10 at 1083, D(iii) 4.74e-11 at 877, quad 4.74e-11 at 877; floored 1.96e-10 at 996 (G 0.001262)
+    391 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 3.146e-07 at 877 mobility[104]: case 2.31683e-07 = 0.736 resolutions; wide 1.43e-09; |g| 8.823e-09; floored blind below a relative error of 0.143
+    resolution 1.898e-07 at 857 mobility[84]: case 9.26772e-08 = 0.488 resolutions; wide 9.05e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+    resolution 1.898e-07 at 882 mobility[109]: case 9.26772e-08 = 0.488 resolutions; wide 9.05e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+a3 gP clamp (1214 columns): case 1.95e-07 at 891; wide 3e-08 at 865; quad 2.96e-08 at 865; D(i) 1.42e-07 at 1015; D(ii) 2.14e-08 at 865; D(iii) 2.96e-08 at 865; dist D(i) 1.34e-07 at 1015, D(ii) 8.54e-09 at 865, D(iii) 3.19e-10 at 865, quad 3.19e-10 at 865; floored 2.41e-10 at 1210 (G 0.001622)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 7.07e-07 at 865 mobility[92]: case 7.46433e-08 = 0.106 resolutions; wide 3e-08; |g| 7.852e-09; floored blind below a relative error of 0.207
+    resolution 2.764e-07 at 485 psqt_eg[knight][a4]: case 1.11858e-07 = 0.405 resolutions; wide 3.75e-09; |g| 2.008e-08; floored blind below a relative error of 0.0808
+    resolution 2.385e-07 at 141 psqt_mg[bishop][a7]: case 7.35733e-08 = 0.308 resolutions; wide 3.12e-11; |g| 2.327e-08; floored blind below a relative error of 0.0697
+    resolution 2.041e-07 at 891 mobility[118]: case 1.94546e-07 = 0.953 resolutions; wide 1.07e-08; |g| 2.72e-08; floored blind below a relative error of 0.0596
+a3 gP group (10 columns): case 4.04e-07 at 1217; wide 6.4e-09 at 1222; quad 6.4e-09 at 1222; D(i) 1.31e-08 at 1222; D(ii) 6.41e-09 at 1222; D(iii) 6.4e-09 at 1222; dist D(i) 1.31e-08 at 1217, D(ii) 6.42e-11 at 1217, D(iii) 5.68e-11 at 1217, quad 5.68e-11 at 1217; floored 1.67e-08 at 1217 (G 9.072e-05)
+    resolution 2.794e-08 at 1217 danger[3]: case 4.03843e-07 = 14.456 resolutions; wide 3.51e-10; |g| 3.744e-06; floored blind below a relative error of 2.42e-05
+a3 cR factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.78e-07 at 655, D(ii) 6.13e-10 at 655, D(iii) 5.14e-10 at 655, quad 5.14e-10 at 655; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.3e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.25e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.37e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+a3 cR gradient (1214 columns): case 2.32e-07 at 877; wide 4.06e-08 at 774; quad 4.06e-08 at 774; D(i) 9.27e-08 at 857; D(ii) 4.05e-08 at 774; D(iii) 4.06e-08 at 774; dist D(i) 9.17e-08 at 857, D(ii) 3.84e-10 at 1083, D(iii) 1.07e-10 at 857, quad 1.07e-10 at 857; floored 2.04e-10 at 1213 (G 0.001262)
+    391 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 3.146e-07 at 877 mobility[104]: case 2.31683e-07 = 0.736 resolutions; wide 1.58e-09; |g| 8.823e-09; floored blind below a relative error of 0.143
+    resolution 1.898e-07 at 857 mobility[84]: case 9.26772e-08 = 0.488 resolutions; wide 9.98e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+    resolution 1.898e-07 at 882 mobility[109]: case 9.26772e-08 = 0.488 resolutions; wide 9.98e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+a3 cR clamp (1214 columns): case 1.95e-07 at 891; wide 2.96e-08 at 865; quad 2.96e-08 at 865; D(i) 1.42e-07 at 1015; D(ii) 2.14e-08 at 865; D(iii) 2.96e-08 at 865; dist D(i) 1.34e-07 at 1015, D(ii) 8.2e-09 at 865, D(iii) 9.3e-11 at 1015, quad 9.3e-11 at 1015; floored 2.41e-10 at 1210 (G 0.001622)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 7.07e-07 at 865 mobility[92]: case 7.46433e-08 = 0.106 resolutions; wide 2.96e-08; |g| 7.852e-09; floored blind below a relative error of 0.207
+    resolution 2.764e-07 at 485 psqt_eg[knight][a4]: case 1.11858e-07 = 0.405 resolutions; wide 3.89e-09; |g| 2.008e-08; floored blind below a relative error of 0.0808
+    resolution 2.385e-07 at 141 psqt_mg[bishop][a7]: case 7.35733e-08 = 0.308 resolutions; wide 1.48e-10; |g| 2.327e-08; floored blind below a relative error of 0.0697
+    resolution 2.041e-07 at 891 mobility[118]: case 1.94546e-07 = 0.953 resolutions; wide 1.17e-08; |g| 2.72e-08; floored blind below a relative error of 0.0596
+a3 cR group (10 columns): case 4.04e-07 at 1217; wide 6.43e-09 at 1222; quad 6.42e-09 at 1222; D(i) 1.31e-08 at 1222; D(ii) 6.43e-09 at 1222; D(iii) 6.42e-09 at 1222; dist D(i) 1.3e-08 at 1217, D(ii) 9.73e-11 at 1217, D(iii) 6.38e-11 at 1217, quad 6.38e-11 at 1217; floored 1.67e-08 at 1217 (G 9.072e-05)
+    resolution 2.794e-08 at 1217 danger[3]: case 4.03843e-07 = 14.456 resolutions; wide 2.56e-10; |g| 3.744e-06; floored blind below a relative error of 2.42e-05
+a3 cD factor (494 columns): case 8.83e-07 at 655; wide 1.05e-08 at 484; quad 1.07e-08 at 484; D(i) 1.79e-07 at 655; D(ii) 1.06e-08 at 484; D(iii) 1.07e-08 at 484; dist D(i) 1.78e-07 at 655, D(ii) 6.13e-10 at 655, D(iii) 5.14e-10 at 655, quad 5.14e-10 at 655; floored 1.95e-09 at 1212 (G 0.001005)
+    19 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 8.279e-07 at 665 psqt_eg[queen][e6]: case 1.26448e-07 = 0.153 resolutions; wide 1.3e-09; |g| 3.352e-09; floored blind below a relative error of 0.3
+    resolution 7.04e-07 at 655 psqt_eg[queen][c7]: case 8.82996e-07 = 1.254 resolutions; wide 1.25e-09; |g| 3.942e-09; floored blind below a relative error of 0.255
+    resolution 6.563e-07 at 686 psqt_eg[queen][b3]: case 3.9213e-08 = 0.060 resolutions; wide 4.37e-09; |g| 4.229e-09; floored blind below a relative error of 0.238
+    resolution 4.682e-07 at 484 psqt_eg[knight][h5]: case 5.63993e-07 = 1.205 resolutions; wide 1.05e-08; |g| 5.928e-09; floored blind below a relative error of 0.17
+a3 cD gradient (1214 columns): case 2.32e-07 at 877; wide 4.06e-08 at 774; quad 4.06e-08 at 774; D(i) 9.27e-08 at 857; D(ii) 4.05e-08 at 774; D(iii) 4.06e-08 at 774; dist D(i) 9.17e-08 at 857, D(ii) 3.84e-10 at 1083, D(iii) 1.07e-10 at 857, quad 1.07e-10 at 857; floored 2.04e-10 at 1213 (G 0.001262)
+    391 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 3.146e-07 at 877 mobility[104]: case 2.31683e-07 = 0.736 resolutions; wide 1.58e-09; |g| 8.823e-09; floored blind below a relative error of 0.143
+    resolution 1.898e-07 at 857 mobility[84]: case 9.26772e-08 = 0.488 resolutions; wide 9.98e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+    resolution 1.898e-07 at 882 mobility[109]: case 9.26772e-08 = 0.488 resolutions; wide 9.98e-10; |g| 1.462e-08; floored blind below a relative error of 0.0863
+a3 cD clamp (1214 columns): case 1.95e-07 at 891; wide 2.96e-08 at 865; quad 2.96e-08 at 865; D(i) 1.42e-07 at 1015; D(ii) 2.14e-08 at 865; D(iii) 2.96e-08 at 865; dist D(i) 1.34e-07 at 1015, D(ii) 8.2e-09 at 865, D(iii) 9.3e-11 at 1015, quad 9.3e-11 at 1015; floored 2.41e-10 at 1210 (G 0.001622)
+    395 columns with a zero analytic gradient; worst absolute error there 0
+    resolution 7.07e-07 at 865 mobility[92]: case 7.46433e-08 = 0.106 resolutions; wide 2.96e-08; |g| 7.852e-09; floored blind below a relative error of 0.207
+    resolution 2.764e-07 at 485 psqt_eg[knight][a4]: case 1.11858e-07 = 0.405 resolutions; wide 3.89e-09; |g| 2.008e-08; floored blind below a relative error of 0.0808
+    resolution 2.385e-07 at 141 psqt_mg[bishop][a7]: case 7.35733e-08 = 0.308 resolutions; wide 1.48e-10; |g| 2.327e-08; floored blind below a relative error of 0.0697
+    resolution 2.041e-07 at 891 mobility[118]: case 1.94546e-07 = 0.953 resolutions; wide 1.17e-08; |g| 2.72e-08; floored blind below a relative error of 0.0596
+a3 cD group (10 columns): case 4.04e-07 at 1217; wide 6.43e-09 at 1222; quad 6.42e-09 at 1222; D(i) 1.31e-08 at 1222; D(ii) 6.43e-09 at 1222; D(iii) 6.42e-09 at 1222; dist D(i) 1.3e-08 at 1217, D(ii) 9.73e-11 at 1217, D(iii) 6.38e-11 at 1217, quad 6.38e-11 at 1217; floored 1.67e-08 at 1217 (G 9.072e-05)
+    resolution 2.794e-08 at 1217 danger[3]: case 4.03843e-07 = 14.456 resolutions; wide 2.56e-10; |g| 3.744e-06; floored blind below a relative error of 2.42e-05
+
+==============================================================================
+5. timing: S407 timing, error_range() over the factor case's 5721 rows, threads 1, ns a row
+==============================================================================
+gP-base              runs 9 median 112.2 min 110.4 max 269.2 (sum of means 0x1.231b475d7b8bdp+8)
+gP-fma               runs 9 median 130.2 min 107.9 max 204.4 (sum of means 0x1.231b475d7b8bdp+8)
+gR-base              runs 9 median 106.4 min 102.0 max 345.6 (sum of means 0x1.231b475d7b8bdp+8)
+gR-fma               runs 9 median 105.3 min 103.3 max 124.2 (sum of means 0x1.231b475d7b8bdp+8)
+gP-base-nofma-cpu    runs 9 median 116.3 min 114.2 max 164.0 (sum of means 0x1.231b475d7b8bdp+8)
+gP-fma-nofma-cpu     runs 9 median 280.3 min 278.2 max 323.1 (sum of means 0x1.231b475d7b8bdp+8)
+1-min load at the runs: 3.10 to 4.17
+
+==============================================================================
+6. tuner: tools/tuner.cpp compiled with the tuner's own command, plain and with std::fma in error_range()'s sum
+==============================================================================
+whole: objdump -dr lines of each object, and how many differ; the build's own object against the plain one.
+floating point: each function's floating-point arithmetic instructions in order, mnemonics only (registers,
+offsets and addresses dropped), and each call to fma() (a relocation naming it); the lines that differ.
+TUNER gR lines plain 32704 fma 32703 differing 2085 build-object-vs-plain 0
+  floating point: plain 241, fma 241, differing 0
+TUNER gD lines plain 83473 fma 83478 differing 157 build-object-vs-plain 0
+  floating point: plain 166, fma 165, differing 3
+    - vmulsd     in tuner_trace::error_range(tuner_trace::model_t const&, tuner_trace::dataset_t const&, double const*, double, st
+    - vaddsd     in tuner_trace::error_range(tuner_trace::model_t const&, tuner_trace::dataset_t const&, double const*, double, st
+    + call fma   in tuner_trace::error_range(tuner_trace::model_t const&, tuner_trace::dataset_t const&, double const*, double, st
+TUNER gP lines plain 31840 fma 31839 differing 4429 build-object-vs-plain 0
+  floating point: plain 273, fma 272, differing 3
+    - mulsd      in std::thread::_State_impl<std::thread::_Invoker<std::tuple<tuner_trace::error_range(tuner_trace::model_t const&
+    - addsd      in std::thread::_State_impl<std::thread::_Invoker<std::tuple<tuner_trace::error_range(tuner_trace::model_t const&
+    + call fma   in std::thread::_State_impl<std::thread::_Invoker<std::tuple<tuner_trace::error_range(tuner_trace::model_t const&
+TUNER cR lines plain 35919 fma 35919 differing 0 build-object-vs-plain 0
+  floating point: plain 262, fma 262, differing 0
+
+==============================================================================
+7. pair: DEC-356's rule run on the columns S407 names (S407_v2_pair.cpp), the case before and after each pick
+==============================================================================
+-- a3-gD
+base: 5719 rows; the case's worst 8.82996e-07 at 655, next 5.63993e-07 at 484
+  column 655: 8.82996e-07, |g| 3.9424e-09, resolution 7.04e-07, 1.254 resolutions
+  column 484: 5.63993e-07, |g| 5.9277e-09, resolution 4.682e-07, 1.205 resolutions
+TARGET 655: base |g| 3.942442e-09, the rule wants 1.182732e-08
+  PICK after 414 eligible pairs (candidate 617 of 11436): |g| 3.562055e-08
+    8/B2K2k1/8/8/8/8/2q5/8 w - - 0 1
+    8/2Q5/8/8/8/8/b2k2K1/8 b - - 0 1
+with the pair: 5721 rows; the case's worst 4.75886e-07 at 602, next 3.8747e-07 at 686
+  column 655: 2.32083e-08, |g| 3.5621e-08, resolution 7.792e-08, 0.298 resolutions
+  column 484: 3.80513e-07, |g| 5.9256e-09, resolution 4.684e-07, 0.812 resolutions
+TARGET 484: base |g| 5.925608e-09, the rule wants 1.777682e-08
+  PICK after 1265 eligible pairs (candidate 2217 of 11436): |g| 1.635295e-07
+    8/4r3/8/7N/3p4/6K1/8/1k6 w - - 0 1
+    1K6/8/6k1/3P4/7n/8/4R3/8 b - - 0 1
+with the pair: 5723 rows; the case's worst 5.97907e-07 at 602, next 5.30646e-07 at 665
+  column 655: 1.85366e-08, |g| 3.5608e-08, resolution 7.795e-08, 0.238 resolutions
+  column 484: 2.35082e-08, |g| 1.6353e-07, resolution 1.697e-08, 1.385 resolutions
+[doctest] Status: SUCCESS!
+-- a3-gR
+base: 5719 rows; the case's worst 8.82996e-07 at 655, next 5.63993e-07 at 484
+  column 655: 8.82996e-07, |g| 3.9424e-09, resolution 7.04e-07, 1.254 resolutions
+  column 484: 5.63993e-07, |g| 5.9277e-09, resolution 4.682e-07, 1.205 resolutions
+TARGET 655: base |g| 3.942442e-09, the rule wants 1.182732e-08
+  PICK after 414 eligible pairs (candidate 617 of 11436): |g| 3.562055e-08
+    8/B2K2k1/8/8/8/8/2q5/8 w - - 0 1
+    8/2Q5/8/8/8/8/b2k2K1/8 b - - 0 1
+with the pair: 5721 rows; the case's worst 4.75886e-07 at 602, next 3.80513e-07 at 484
+  column 655: 2.32083e-08, |g| 3.5621e-08, resolution 7.792e-08, 0.298 resolutions
+  column 484: 3.80513e-07, |g| 5.9256e-09, resolution 4.684e-07, 0.812 resolutions
+TARGET 484: base |g| 5.925608e-09, the rule wants 1.777682e-08
+  PICK after 1265 eligible pairs (candidate 2217 of 11436): |g| 1.635295e-07
+    8/4r3/8/7N/3p4/6K1/8/1k6 w - - 0 1
+    1K6/8/6k1/3P4/7n/8/4R3/8 b - - 0 1
+with the pair: 5723 rows; the case's worst 5.97907e-07 at 602, next 5.30646e-07 at 665
+  column 655: 1.85366e-08, |g| 3.5608e-08, resolution 7.795e-08, 0.238 resolutions
+  column 484: 2.35082e-08, |g| 1.6353e-07, resolution 1.697e-08, 1.385 resolutions
+[doctest] Status: SUCCESS!
+-- head-gD
+base: 5721 rows; the case's worst 6.53854e-06 at 484, next 8.30801e-07 at 435
+  column 484: 6.53854e-06, |g| 4.2918e-10, resolution 6.467e-06, 1.011 resolutions
+  column 435: 8.30801e-07, |g| 1.2073e-08, resolution 2.299e-07, 3.614 resolutions
+  column 711: 1.52355e-07, |g| 9.1387e-08, resolution 3.037e-08, 5.016 resolutions
+TARGET 484: base |g| 4.291817e-10, the rule wants 1.287545e-09
+  PICK after 1519 eligible pairs (candidate 2023 of 11436): |g| 1.230849e-08
+    2k5/8/8/R7/1K5n/8/6P1/8 w - - 0 1
+    8/6p1/8/1k5N/r7/8/8/2K5 b - - 0 1
+with the pair: 5723 rows; the case's worst 1.03176e-06 at 435, next 4.197e-07 at 699
+  column 484: 3.49071e-07, |g| 1.2308e-08, resolution 2.255e-07, 1.548 resolutions
+  column 435: 1.03176e-06, |g| 1.2069e-08, resolution 2.3e-07, 4.486 resolutions
+  column 711: 1.66243e-07, |g| 9.1355e-08, resolution 3.038e-08, 5.472 resolutions
+TARGET 435: base |g| 1.206902e-08, the rule wants 3.620707e-08
+  PICK after 106 eligible pairs (candidate 2150 of 11436): |g| 7.697609e-08
+    2K5/7k/6p1/8/4r3/1N6/8/8 w - - 0 1
+    8/8/1n6/4R3/8/6P1/7K/2k5 b - - 0 1
+with the pair: 5725 rows; the case's worst 5.10049e-06 at 711, next 5.28431e-07 at 484
+  column 484: 5.28431e-07, |g| 1.2304e-08, resolution 2.256e-07, 2.343 resolutions
+  column 435: 1.8441e-07, |g| 7.6976e-08, resolution 3.606e-08, 5.114 resolutions
+  column 711: 5.10049e-06, |g| 2.2825e-09, resolution 1.216e-06, 4.194 resolutions
+TARGET 711: base |g| 2.282482e-09, the rule wants 6.847446e-09
+  PICK after 1 eligible pairs (candidate 2151 of 11436): |g| 1.777643e-07
+    2K5/7k/6p1/8/4r3/1N6/8/8 b - - 0 1
+    8/8/1n6/4R3/8/6P1/7K/2k5 w - - 0 1
+with the pair: 5727 rows; the case's worst 3.53522e-07 at 494, next 3.36444e-07 at 567
+  column 484: 2.75113e-07, |g| 1.2300e-08, resolution 2.257e-07, 1.219 resolutions
+  column 435: 1.68449e-07, |g| 9.8533e-08, resolution 2.817e-08, 5.980 resolutions
+  column 711: 5.79159e-08, |g| 1.7776e-07, resolution 1.561e-08, 3.709 resolutions
+[doctest] Status: SUCCESS!
+-- head-gR
+base: 5721 rows; the case's worst 8.30801e-07 at 435, next 3.76149e-07 at 636
+  column 484: 7.14477e-08, |g| 4.2918e-10, resolution 6.467e-06, 0.011 resolutions
+  column 435: 8.30801e-07, |g| 1.2073e-08, resolution 2.299e-07, 3.614 resolutions
+  column 711: 1.21984e-07, |g| 9.1387e-08, resolution 3.037e-08, 4.016 resolutions
+TARGET 484: base |g| 4.291817e-10, the rule wants 1.287545e-09
+  PICK after 1519 eligible pairs (candidate 2023 of 11436): |g| 1.230849e-08
+    2k5/8/8/R7/1K5n/8/6P1/8 w - - 0 1
+    8/6p1/8/1k5N/r7/8/8/2K5 b - - 0 1
+with the pair: 5723 rows; the case's worst 8.01788e-07 at 435, next 3.30841e-07 at 679
+  column 484: 1.23572e-07, |g| 1.2308e-08, resolution 2.255e-07, 0.548 resolutions
+  column 435: 8.01788e-07, |g| 1.2069e-08, resolution 2.3e-07, 3.486 resolutions
+  column 711: 1.35861e-07, |g| 9.1355e-08, resolution 3.038e-08, 4.472 resolutions
+TARGET 435: base |g| 1.206902e-08, the rule wants 3.620707e-08
+  PICK after 106 eligible pairs (candidate 2150 of 11436): |g| 7.697609e-08
+    2K5/7k/6p1/8/4r3/1N6/8/8 w - - 0 1
+    8/8/1n6/4R3/8/6P1/7K/2k5 b - - 0 1
+with the pair: 5725 rows; the case's worst 3.88447e-06 at 711, next 3.9962e-07 at 567
+  column 484: 3.02852e-07, |g| 1.2304e-08, resolution 2.256e-07, 1.343 resolutions
+  column 435: 1.48353e-07, |g| 7.6976e-08, resolution 3.606e-08, 4.114 resolutions
+  column 711: 3.88447e-06, |g| 2.2825e-09, resolution 1.216e-06, 3.194 resolutions
+TARGET 711: base |g| 2.282482e-09, the rule wants 6.847446e-09
+  PICK after 1 eligible pairs (candidate 2151 of 11436): |g| 1.777643e-07
+    2K5/7k/6p1/8/4r3/1N6/8/8 b - - 0 1
+    8/8/1n6/4R3/8/6P1/7K/2k5 w - - 0 1
+with the pair: 5727 rows; the case's worst 3.53522e-07 at 494, next 3.36444e-07 at 567
+  column 484: 4.94561e-08, |g| 1.2300e-08, resolution 2.257e-07, 0.219 resolutions
+  column 435: 1.68449e-07, |g| 9.8533e-08, resolution 2.817e-08, 5.980 resolutions
+  column 711: 4.23022e-08, |g| 1.7776e-07, resolution 1.561e-08, 2.709 resolutions
+[doctest] Status: SUCCESS!
+
+==============================================================================
+8. section 4 summed up: per tree and case, each form's largest worst over the five configurations it was read in, and the largest distance from wide
+==============================================================================
+form: largest worst (configuration, column); distance from wide (configuration, column); configurations past 1e-6
+head factor (read in gR gD gP cR cD):
+    case    6.54e-06 (gD, 484); past 1e-6: gD gP
+    wide    8.41e-08 (gR, 484); past 1e-6: none
+    quad    8.56e-08 (gR, 484); past 1e-6: none
+    D(i)    1.41e-07 (gR, 435); from wide 1.36e-07 (gR, 435); past 1e-6: none
+    D(ii)   8.44e-08 (gR, 484); from wide 7.57e-10 (gR, 435); past 1e-6: none
+    D(iii)  8.56e-08 (gR, 484); from wide 1.53e-09 (gR, 484); past 1e-6: none
+head gradient (read in gR gD gP cR cD):
+    case    1.27e-07 (gD, 642); past 1e-6: none
+    wide    1.16e-07 (gR, 992); past 1e-6: none
+    quad    1.16e-07 (gD, 992); past 1e-6: none
+    D(i)    1.44e-07 (gR, 992); from wide 8.49e-08 (gR, 1163); past 1e-6: none
+    D(ii)   1.15e-07 (gD, 992); from wide 1.84e-09 (gR, 59); past 1e-6: none
+    D(iii)  1.16e-07 (gD, 992); from wide 7.86e-11 (gR, 141); past 1e-6: none
+head clamp (read in gR gD gP cR cD):
+    case    1.15e-07 (gR, 641); past 1e-6: none
+    wide    1.13e-08 (gD, 641); past 1e-6: none
+    quad    1.13e-08 (gD, 641); past 1e-6: none
+    D(i)    4.8e-07 (gR, 641); from wide 4.92e-07 (gD, 641); past 1e-6: none
+    D(ii)   1.19e-08 (gR, 913); from wide 1.53e-09 (gR, 913); past 1e-6: none
+    D(iii)  1.13e-08 (gD, 641); from wide 3.28e-10 (gR, 641); past 1e-6: none
+head group (read in gR gD gP cR cD):
+    case    1.18e-07 (gR, 1217); past 1e-6: none
+    wide    2.01e-09 (gD, 1222); past 1e-6: none
+    quad    2.02e-09 (gD, 1222); past 1e-6: none
+    D(i)    3.49e-09 (gR, 1217); from wide 4.16e-09 (gD, 1217); past 1e-6: none
+    D(ii)   2.02e-09 (gD, 1222); from wide 1.96e-10 (gR, 1217); past 1e-6: none
+    D(iii)  2.02e-09 (gD, 1222); from wide 5.22e-11 (gD, 1217); past 1e-6: none
+head, over the four cases:
+    case    6.54e-06 (gD, factor case, 484); margin under 1e-6 x0.153
+    wide    1.16e-07 (gR, gradient case, 992); margin under 1e-6 x8.62
+    quad    1.16e-07 (gD, gradient case, 992); margin under 1e-6 x8.62
+    D(i)    4.8e-07 (gR, clamp case, 641); margin under 1e-6 x2.08
+    D(ii)   1.15e-07 (gD, gradient case, 992); margin under 1e-6 x8.67
+    D(iii)  1.16e-07 (gD, gradient case, 992); margin under 1e-6 x8.62
+land factor (read in gR gD gP cR cD):
+    case    8.83e-07 (gR, 655); past 1e-6: none
+    wide    1.05e-08 (gR, 484); past 1e-6: none
+    quad    1.07e-08 (gD, 484); past 1e-6: none
+    D(i)    1.79e-07 (gR, 655); from wide 1.78e-07 (gR, 655); past 1e-6: none
+    D(ii)   1.06e-08 (gR, 484); from wide 8.58e-10 (gD, 665); past 1e-6: none
+    D(iii)  1.07e-08 (gD, 484); from wide 6.82e-10 (gD, 665); past 1e-6: none
+land gradient (read in gR gD gP cR cD):
+    case    1.19e-05 (gR, 1132); past 1e-6: gR gD gP cR cD
+    wide    8.5e-07 (gR, 1132); past 1e-6: none
+    quad    8.53e-07 (gR, 1132); past 1e-6: none
+    D(i)    8.77e-07 (gR, 74); from wide 1.35e-06 (gR, 1132); past 1e-6: none
+    D(ii)   7.45e-07 (gR, 1132); from wide 1.05e-07 (gR, 1132); past 1e-6: none
+    D(iii)  8.53e-07 (gR, 1132); from wide 4.1e-09 (gD, 1132); past 1e-6: none
+land clamp (read in gR gD gP cR cD):
+    case    6.38e-06 (gR, 1163); past 1e-6: gR gD gP cR cD
+    wide    6.88e-08 (gR, 1163); past 1e-6: none
+    quad    6.27e-08 (gR, 1163); past 1e-6: none
+    D(i)    6.38e-06 (gR, 1163); from wide 6.32e-06 (gD, 1163); past 1e-6: gR gD gP cR cD
+    D(ii)   5.77e-08 (gR, 1163); from wide 1.11e-08 (gR, 1163); past 1e-6: none
+    D(iii)  6.27e-08 (gR, 1163); from wide 6.08e-09 (gR, 1163); past 1e-6: none
+land group (read in gR gD gP cR cD):
+    case    3.23e-07 (gR, 1217); past 1e-6: none
+    wide    2.19e-09 (gR, 1222); past 1e-6: none
+    quad    2.18e-09 (gR, 1222); past 1e-6: none
+    D(i)    1.09e-08 (gR, 1217); from wide 1.06e-08 (gR, 1217); past 1e-6: none
+    D(ii)   2.18e-09 (gR, 1222); from wide 1.01e-10 (gR, 1217); past 1e-6: none
+    D(iii)  2.18e-09 (gR, 1222); from wide 5.47e-11 (gR, 1217); past 1e-6: none
+land, over the four cases:
+    case    1.19e-05 (gR, gradient case, 1132); margin under 1e-6 x0.0844
+    wide    8.5e-07 (gR, gradient case, 1132); margin under 1e-6 x1.18
+    quad    8.53e-07 (gR, gradient case, 1132); margin under 1e-6 x1.17
+    D(i)    6.38e-06 (gR, clamp case, 1163); margin under 1e-6 x0.157
+    D(ii)   7.45e-07 (gR, gradient case, 1132); margin under 1e-6 x1.34
+    D(iii)  8.53e-07 (gR, gradient case, 1132); margin under 1e-6 x1.17
+a3 factor (read in gR gD gP cR cD):
+    case    8.83e-07 (gR, 655); past 1e-6: none
+    wide    1.05e-08 (gR, 484); past 1e-6: none
+    quad    1.07e-08 (gD, 484); past 1e-6: none
+    D(i)    1.79e-07 (gR, 655); from wide 1.78e-07 (gR, 655); past 1e-6: none
+    D(ii)   1.06e-08 (gR, 484); from wide 8.58e-10 (gD, 665); past 1e-6: none
+    D(iii)  1.07e-08 (gD, 484); from wide 6.82e-10 (gD, 665); past 1e-6: none
+a3 gradient (read in gR gD gP cR cD):
+    case    2.32e-07 (gR, 877); past 1e-6: none
+    wide    4.06e-08 (gR, 774); past 1e-6: none
+    quad    4.06e-08 (gR, 774); past 1e-6: none
+    D(i)    9.27e-08 (gR, 857); from wide 9.18e-08 (gD, 857); past 1e-6: none
+    D(ii)   4.05e-08 (gR, 774); from wide 3.84e-10 (gR, 1083); past 1e-6: none
+    D(iii)  4.06e-08 (gR, 774); from wide 1.07e-10 (gR, 857); past 1e-6: none
+a3 clamp (read in gR gD gP cR cD):
+    case    1.95e-07 (gR, 891); past 1e-6: none
+    wide    3e-08 (gD, 865); past 1e-6: none
+    quad    2.96e-08 (gR, 865); past 1e-6: none
+    D(i)    1.42e-07 (gR, 1015); from wide 1.34e-07 (gR, 1015); past 1e-6: none
+    D(ii)   2.14e-08 (gR, 865); from wide 8.54e-09 (gD, 865); past 1e-6: none
+    D(iii)  2.96e-08 (gR, 865); from wide 3.19e-10 (gD, 865); past 1e-6: none
+a3 group (read in gR gD gP cR cD):
+    case    4.04e-07 (gR, 1217); past 1e-6: none
+    wide    6.43e-09 (gR, 1222); past 1e-6: none
+    quad    6.42e-09 (gR, 1222); past 1e-6: none
+    D(i)    1.31e-08 (gR, 1222); from wide 1.31e-08 (gD, 1217); past 1e-6: none
+    D(ii)   6.43e-09 (gR, 1222); from wide 9.73e-11 (gR, 1217); past 1e-6: none
+    D(iii)  6.42e-09 (gR, 1222); from wide 6.38e-11 (gR, 1217); past 1e-6: none
+a3, over the four cases:
+    case    8.83e-07 (gR, factor case, 655); margin under 1e-6 x1.13
+    wide    4.06e-08 (gR, gradient case, 774); margin under 1e-6 x24.6
+    quad    4.06e-08 (gR, gradient case, 774); margin under 1e-6 x24.6
+    D(i)    1.79e-07 (gR, factor case, 655); margin under 1e-6 x5.59
+    D(ii)   4.05e-08 (gR, gradient case, 774); margin under 1e-6 x24.7
+    D(iii)  4.06e-08 (gR, gradient case, 774); margin under 1e-6 x24.6

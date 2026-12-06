@@ -1,0 +1,1496 @@
+# 2026-12-06 12:17:25 CET, 49af12cf1565, c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+##### case factor, this checkout: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R0/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/D0/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R1_contract_off/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/D2_O2/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/P1_O2_contract_off/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R4_no_march/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R8_O0/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R13_no_fma/dist_factor.txt
+== head-R0: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 8.30801e-07 at 435 of 494, over 5721 rows
+   past the bound: 0; past bound / 10: 11; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.88e-09, 737 7.06e-09, 709 5.98e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 7.14e-08; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 1.2e-08; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 1.35e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 3.76e-07; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 5.15e-08; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.52e-09
+     2   636 psqt_eg[rook][h2]            9.26e-09 1 3.761e-07 2.997e-07 3.235e-09
+     3   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.696e-09
+     4   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.505e-09
+     5   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.517e-09
+     6   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.092e-10
+     7   699 psqt_eg[queen][g2]           7.098e-09 1 1.349e-07 3.91e-07 4.488e-09
+     8   711 psqt_eg[king][c8]            9.139e-08 1 1.22e-07 3.037e-08 3.004e-09
+     9   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+    10   766 psqt_eg[king][b1]            1.355e-08 1 1.076e-07 2.049e-07 2.472e-09
+    11   746 psqt_eg[king][f4]            1.779e-07 1 1.011e-07 1.56e-08 7.398e-10
+    12   629 psqt_eg[rook][a2]            6.919e-08 1 9.937e-08 4.011e-08 1.381e-09
+    13   647 psqt_eg[queen][c8]           6.112e-08 1 9.831e-08 4.541e-08 1.424e-10
+    14   633 psqt_eg[rook][e2]            2.084e-08 1 8.218e-08 1.332e-07 3.684e-10
+    15   552 psqt_eg[bishop][d4]          7.427e-08 1 7.897e-08 3.737e-08 1.169e-09
+   param 484 (psqt_eg[knight][h5]): rank 18 of 494 by error, 7.145e-08; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 1 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.52e-09
+   param 655 (psqt_eg[queen][c7]): rank 271 of 494 by error, 3.79e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.425e-11
+   error / resolution: under 1 261, 1 to 2 115, 2 to 3 56, 3 or more 62
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 236, 1e-8..: 145, 1e-7..: 11
+== head-D0: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 6.53854e-06 at 484 of 494, over 5721 rows
+   past the bound: 1; past bound / 10: 16; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.67e-09, 737 7.06e-09, 709 5.95e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 6.54e-06; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 4.45e-07; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 5.26e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 7.64e-08; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 2.42e-07; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   484 psqt_eg[knight][h5]          4.292e-10 1 6.539e-06 6.467e-06 8.408e-08
+     2   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.632e-09
+     3   699 psqt_eg[queen][g2]           7.098e-09 1 5.259e-07 3.91e-07 4.869e-09
+     4   529 psqt_eg[bishop][e7]          6.41e-09 1 4.45e-07 4.33e-07 9.665e-09
+     5   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.501e-09
+     6   679 psqt_eg[queen][c4]           9.444e-09 1 2.424e-07 2.939e-07 9.056e-10
+     7   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.577e-09
+     8   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.627e-09
+     9   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.959e-10
+    10   951 piece_placement[12]          2.228e-08 1 1.548e-07 1.246e-07 4.154e-10
+    11   711 psqt_eg[king][c8]            9.139e-08 1 1.524e-07 3.037e-08 3.093e-09
+    12   648 psqt_eg[queen][d8]           3.51e-08 1 1.372e-07 7.907e-08 2.744e-10
+    13   690 psqt_eg[queen][f3]           2.464e-08 1 1.265e-07 1.126e-07 2.51e-10
+    14   691 psqt_eg[queen][g3]           4.111e-08 1 1.122e-07 6.752e-08 3.562e-10
+    15   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+   param 484 (psqt_eg[knight][h5]): rank 1 of 494 by error, 6.539e-06; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 2 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.632e-09
+   param 655 (psqt_eg[queen][c7]): rank 269 of 494 by error, 3.98e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.045e-11
+   error / resolution: under 1 231, 1 to 2 136, 2 to 3 68, 3 or more 59
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 224, 1e-8..: 152, 1e-7..: 15, 1e-6..: 1
+== head-R1_contract_off: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 6.53854e-06 at 484 of 494, over 5721 rows
+   past the bound: 1; past bound / 10: 16; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.67e-09, 737 7.06e-09, 709 5.95e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 6.54e-06; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 4.45e-07; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 5.26e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 7.64e-08; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 2.42e-07; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   484 psqt_eg[knight][h5]          4.292e-10 1 6.539e-06 6.467e-06 8.408e-08
+     2   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.632e-09
+     3   699 psqt_eg[queen][g2]           7.098e-09 1 5.259e-07 3.91e-07 4.869e-09
+     4   529 psqt_eg[bishop][e7]          6.41e-09 1 4.45e-07 4.33e-07 9.665e-09
+     5   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.501e-09
+     6   679 psqt_eg[queen][c4]           9.444e-09 1 2.424e-07 2.939e-07 9.056e-10
+     7   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.577e-09
+     8   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.627e-09
+     9   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.959e-10
+    10   951 piece_placement[12]          2.228e-08 1 1.548e-07 1.246e-07 4.154e-10
+    11   711 psqt_eg[king][c8]            9.139e-08 1 1.524e-07 3.037e-08 3.093e-09
+    12   648 psqt_eg[queen][d8]           3.51e-08 1 1.372e-07 7.907e-08 2.744e-10
+    13   690 psqt_eg[queen][f3]           2.464e-08 1 1.265e-07 1.126e-07 2.51e-10
+    14   691 psqt_eg[queen][g3]           4.111e-08 1 1.122e-07 6.752e-08 3.562e-10
+    15   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+   param 484 (psqt_eg[knight][h5]): rank 1 of 494 by error, 6.539e-06; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 2 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.632e-09
+   param 655 (psqt_eg[queen][c7]): rank 269 of 494 by error, 3.98e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.045e-11
+   error / resolution: under 1 231, 1 to 2 136, 2 to 3 68, 3 or more 59
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 224, 1e-8..: 152, 1e-7..: 15, 1e-6..: 1
+== head-D2_O2: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 8.30801e-07 at 435 of 494, over 5721 rows
+   past the bound: 0; past bound / 10: 11; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.88e-09, 737 7.06e-09, 709 5.98e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 7.14e-08; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 1.2e-08; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 1.35e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 3.76e-07; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 5.15e-08; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.52e-09
+     2   636 psqt_eg[rook][h2]            9.26e-09 1 3.761e-07 2.997e-07 3.235e-09
+     3   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.696e-09
+     4   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.505e-09
+     5   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.517e-09
+     6   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.092e-10
+     7   699 psqt_eg[queen][g2]           7.098e-09 1 1.349e-07 3.91e-07 4.488e-09
+     8   711 psqt_eg[king][c8]            9.139e-08 1 1.22e-07 3.037e-08 3.004e-09
+     9   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+    10   766 psqt_eg[king][b1]            1.355e-08 1 1.076e-07 2.049e-07 2.472e-09
+    11   746 psqt_eg[king][f4]            1.779e-07 1 1.011e-07 1.56e-08 7.398e-10
+    12   629 psqt_eg[rook][a2]            6.919e-08 1 9.937e-08 4.011e-08 1.381e-09
+    13   647 psqt_eg[queen][c8]           6.112e-08 1 9.831e-08 4.541e-08 1.424e-10
+    14   633 psqt_eg[rook][e2]            2.084e-08 1 8.218e-08 1.332e-07 3.684e-10
+    15   552 psqt_eg[bishop][d4]          7.427e-08 1 7.897e-08 3.737e-08 1.169e-09
+   param 484 (psqt_eg[knight][h5]): rank 18 of 494 by error, 7.145e-08; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 1 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.52e-09
+   param 655 (psqt_eg[queen][c7]): rank 271 of 494 by error, 3.79e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.425e-11
+   error / resolution: under 1 261, 1 to 2 115, 2 to 3 56, 3 or more 62
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 236, 1e-8..: 145, 1e-7..: 11
+== head-P1_O2_contract_off: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 6.53854e-06 at 484 of 494, over 5721 rows
+   past the bound: 1; past bound / 10: 16; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.67e-09, 737 7.06e-09, 709 5.95e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 6.54e-06; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 4.45e-07; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 5.26e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 7.64e-08; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 2.42e-07; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   484 psqt_eg[knight][h5]          4.292e-10 1 6.539e-06 6.467e-06 8.408e-08
+     2   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.632e-09
+     3   699 psqt_eg[queen][g2]           7.098e-09 1 5.259e-07 3.91e-07 4.869e-09
+     4   529 psqt_eg[bishop][e7]          6.41e-09 1 4.45e-07 4.33e-07 9.665e-09
+     5   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.501e-09
+     6   679 psqt_eg[queen][c4]           9.444e-09 1 2.424e-07 2.939e-07 9.056e-10
+     7   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.577e-09
+     8   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.627e-09
+     9   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.959e-10
+    10   951 piece_placement[12]          2.228e-08 1 1.548e-07 1.246e-07 4.154e-10
+    11   711 psqt_eg[king][c8]            9.139e-08 1 1.524e-07 3.037e-08 3.093e-09
+    12   648 psqt_eg[queen][d8]           3.51e-08 1 1.372e-07 7.907e-08 2.744e-10
+    13   690 psqt_eg[queen][f3]           2.464e-08 1 1.265e-07 1.126e-07 2.51e-10
+    14   691 psqt_eg[queen][g3]           4.111e-08 1 1.122e-07 6.752e-08 3.562e-10
+    15   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+   param 484 (psqt_eg[knight][h5]): rank 1 of 494 by error, 6.539e-06; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 2 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.632e-09
+   param 655 (psqt_eg[queen][c7]): rank 269 of 494 by error, 3.98e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.045e-11
+   error / resolution: under 1 231, 1 to 2 136, 2 to 3 68, 3 or more 59
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 224, 1e-8..: 152, 1e-7..: 15, 1e-6..: 1
+== head-R4_no_march: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 6.53854e-06 at 484 of 494, over 5721 rows
+   past the bound: 1; past bound / 10: 16; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.67e-09, 737 7.06e-09, 709 5.95e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 6.54e-06; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 4.45e-07; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 5.26e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 7.64e-08; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 2.42e-07; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   484 psqt_eg[knight][h5]          4.292e-10 1 6.539e-06 6.467e-06 8.408e-08
+     2   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.632e-09
+     3   699 psqt_eg[queen][g2]           7.098e-09 1 5.259e-07 3.91e-07 4.869e-09
+     4   529 psqt_eg[bishop][e7]          6.41e-09 1 4.45e-07 4.33e-07 9.665e-09
+     5   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.501e-09
+     6   679 psqt_eg[queen][c4]           9.444e-09 1 2.424e-07 2.939e-07 9.056e-10
+     7   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.577e-09
+     8   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.627e-09
+     9   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.959e-10
+    10   951 piece_placement[12]          2.228e-08 1 1.548e-07 1.246e-07 4.154e-10
+    11   711 psqt_eg[king][c8]            9.139e-08 1 1.524e-07 3.037e-08 3.093e-09
+    12   648 psqt_eg[queen][d8]           3.51e-08 1 1.372e-07 7.907e-08 2.744e-10
+    13   690 psqt_eg[queen][f3]           2.464e-08 1 1.265e-07 1.126e-07 2.51e-10
+    14   691 psqt_eg[queen][g3]           4.111e-08 1 1.122e-07 6.752e-08 3.562e-10
+    15   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+   param 484 (psqt_eg[knight][h5]): rank 1 of 494 by error, 6.539e-06; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 2 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.632e-09
+   param 655 (psqt_eg[queen][c7]): rank 269 of 494 by error, 3.98e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.045e-11
+   error / resolution: under 1 231, 1 to 2 136, 2 to 3 68, 3 or more 59
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 224, 1e-8..: 152, 1e-7..: 15, 1e-6..: 1
+== head-R8_O0: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 6.53854e-06 at 484 of 494, over 5721 rows
+   past the bound: 1; past bound / 10: 16; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.67e-09, 737 7.06e-09, 709 5.95e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 6.54e-06; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 4.45e-07; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 5.26e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 7.64e-08; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 2.42e-07; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   484 psqt_eg[knight][h5]          4.292e-10 1 6.539e-06 6.467e-06 8.408e-08
+     2   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.632e-09
+     3   699 psqt_eg[queen][g2]           7.098e-09 1 5.259e-07 3.91e-07 4.869e-09
+     4   529 psqt_eg[bishop][e7]          6.41e-09 1 4.45e-07 4.33e-07 9.665e-09
+     5   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.501e-09
+     6   679 psqt_eg[queen][c4]           9.444e-09 1 2.424e-07 2.939e-07 9.056e-10
+     7   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.577e-09
+     8   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.627e-09
+     9   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.959e-10
+    10   951 piece_placement[12]          2.228e-08 1 1.548e-07 1.246e-07 4.154e-10
+    11   711 psqt_eg[king][c8]            9.139e-08 1 1.524e-07 3.037e-08 3.093e-09
+    12   648 psqt_eg[queen][d8]           3.51e-08 1 1.372e-07 7.907e-08 2.744e-10
+    13   690 psqt_eg[queen][f3]           2.464e-08 1 1.265e-07 1.126e-07 2.51e-10
+    14   691 psqt_eg[queen][g3]           4.111e-08 1 1.122e-07 6.752e-08 3.562e-10
+    15   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+   param 484 (psqt_eg[knight][h5]): rank 1 of 494 by error, 6.539e-06; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 2 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.632e-09
+   param 655 (psqt_eg[queen][c7]): rank 269 of 494 by error, 3.98e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.045e-11
+   error / resolution: under 1 231, 1 to 2 136, 2 to 3 68, 3 or more 59
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 224, 1e-8..: 152, 1e-7..: 15, 1e-6..: 1
+== head-R13_no_fma: 494 columns; DIST-HEAD case factor rows 5721 h 0.01; DIST-TAIL worst 6.53854e-06 at 484 of 494, over 5721 rows
+   past the bound: 1; past bound / 10: 16; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 8.40788e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 549 1.17e-08, 529 9.67e-09, 737 7.06e-09, 709 5.95e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 17
+   the coarsest ten: 484 psqt_eg[knight][h5] |g| 4.29e-10 res 6.47e-06 err 6.54e-06; 527 psqt_eg[bishop][c7] |g| 5.37e-09 res 5.17e-07 err 3.62e-08; 529 psqt_eg[bishop][e7] |g| 6.41e-09 res 4.33e-07 err 4.45e-07; 699 psqt_eg[queen][g2] |g| 7.1e-09 res 3.91e-07 err 5.26e-07; 636 psqt_eg[rook][h2] |g| 9.26e-09 res 3e-07 err 7.64e-08; 679 psqt_eg[queen][c4] |g| 9.44e-09 res 2.94e-07 err 2.42e-07; 435 psqt_eg[pawn][g3] |g| 1.21e-08 res 2.3e-07 err 8.31e-07; 661 psqt_eg[queen][a6] |g| 1.3e-08 res 2.13e-07 err 1.11e-07; 766 psqt_eg[king][b1] |g| 1.35e-08 res 2.05e-07 err 1.08e-07; 708 psqt_eg[queen][h1] |g| 1.4e-08 res 1.99e-07 err 1.45e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   484 psqt_eg[knight][h5]          4.292e-10 1 6.539e-06 6.467e-06 8.408e-08
+     2   435 psqt_eg[pawn][g3]            1.207e-08 1 8.308e-07 2.299e-07 5.632e-09
+     3   699 psqt_eg[queen][g2]           7.098e-09 1 5.259e-07 3.91e-07 4.869e-09
+     4   529 psqt_eg[bishop][e7]          6.41e-09 1 4.45e-07 4.33e-07 9.665e-09
+     5   567 psqt_eg[bishop][c2]          2.085e-08 1 3.26e-07 1.331e-07 3.501e-09
+     6   679 psqt_eg[queen][c4]           9.444e-09 1 2.424e-07 2.939e-07 9.056e-10
+     7   543 psqt_eg[bishop][c5]          1.893e-08 1 1.796e-07 1.466e-07 4.577e-09
+     8   642 psqt_eg[rook][f1]            2.458e-08 1 1.69e-07 1.129e-07 5.627e-09
+     9   622 psqt_eg[rook][b3]            3.126e-08 1 1.64e-07 8.879e-08 5.959e-10
+    10   951 piece_placement[12]          2.228e-08 1 1.548e-07 1.246e-07 4.154e-10
+    11   711 psqt_eg[king][c8]            9.139e-08 1 1.524e-07 3.037e-08 3.093e-09
+    12   648 psqt_eg[queen][d8]           3.51e-08 1 1.372e-07 7.907e-08 2.744e-10
+    13   690 psqt_eg[queen][f3]           2.464e-08 1 1.265e-07 1.126e-07 2.51e-10
+    14   691 psqt_eg[queen][g3]           4.111e-08 1 1.122e-07 6.752e-08 3.562e-10
+    15   661 psqt_eg[queen][a6]           1.305e-08 1 1.109e-07 2.127e-07 1.649e-09
+   param 484 (psqt_eg[knight][h5]): rank 1 of 494 by error, 6.539e-06; |analytic| 4.292e-10, the 1th smallest of 475; resolution 6.467e-06; with wide sums 8.408e-08
+   param 435 (psqt_eg[pawn][g3]): rank 2 of 494 by error, 8.308e-07; |analytic| 1.207e-08, the 7th smallest of 475; resolution 2.299e-07; with wide sums 5.632e-09
+   param 655 (psqt_eg[queen][c7]): rank 269 of 494 by error, 3.98e-09; |analytic| 3.572e-07, the 198th smallest of 475; resolution 7.77e-09; with wide sums 9.045e-11
+   error / resolution: under 1 231, 1 to 2 136, 2 to 3 68, 3 or more 59
+   decades of error: 1e-99..: 19, 1e-12..: 1, 1e-11..: 6, 1e-10..: 76, 1e-9..: 224, 1e-8..: 152, 1e-7..: 15, 1e-6..: 1
+== head-D0 against head-R0: B1 steps that differ: 17; analytic gradients that differ: 164; central differences that differ: 235 of 494, the two mean errors apart by at most 2 ulps; columns crossing the bound: [484]
+   with wide sums: the largest change of a column's relative error between the two builds 7.57e-10
+   the five that grew most: 484 7.14e-08 -> 6.54e-06; 529 1.2e-08 -> 4.45e-07; 699 1.35e-07 -> 5.26e-07; 679 5.15e-08 -> 2.42e-07; 951 3.02e-08 -> 1.55e-07
+== head-R1_contract_off against head-R0: B1 steps that differ: 17; analytic gradients that differ: 164; central differences that differ: 235 of 494, the two mean errors apart by at most 2 ulps; columns crossing the bound: [484]
+   with wide sums: the largest change of a column's relative error between the two builds 7.57e-10
+   the five that grew most: 484 7.14e-08 -> 6.54e-06; 529 1.2e-08 -> 4.45e-07; 699 1.35e-07 -> 5.26e-07; 679 5.15e-08 -> 2.42e-07; 951 3.02e-08 -> 1.55e-07
+== head-D2_O2 against head-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 494, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 7.35e-10 -> 7.35e-10; 1 4.26e-09 -> 4.26e-09; 2 7.01e-10 -> 7.01e-10; 3 7.78e-10 -> 7.78e-10; 4 5.75e-11 -> 5.75e-11
+== head-P1_O2_contract_off against head-R0: B1 steps that differ: 17; analytic gradients that differ: 164; central differences that differ: 235 of 494, the two mean errors apart by at most 2 ulps; columns crossing the bound: [484]
+   with wide sums: the largest change of a column's relative error between the two builds 7.57e-10
+   the five that grew most: 484 7.14e-08 -> 6.54e-06; 529 1.2e-08 -> 4.45e-07; 699 1.35e-07 -> 5.26e-07; 679 5.15e-08 -> 2.42e-07; 951 3.02e-08 -> 1.55e-07
+== head-R4_no_march against head-R0: B1 steps that differ: 17; analytic gradients that differ: 164; central differences that differ: 235 of 494, the two mean errors apart by at most 2 ulps; columns crossing the bound: [484]
+   with wide sums: the largest change of a column's relative error between the two builds 7.57e-10
+   the five that grew most: 484 7.14e-08 -> 6.54e-06; 529 1.2e-08 -> 4.45e-07; 699 1.35e-07 -> 5.26e-07; 679 5.15e-08 -> 2.42e-07; 951 3.02e-08 -> 1.55e-07
+== head-R8_O0 against head-R0: B1 steps that differ: 17; analytic gradients that differ: 164; central differences that differ: 235 of 494, the two mean errors apart by at most 2 ulps; columns crossing the bound: [484]
+   with wide sums: the largest change of a column's relative error between the two builds 7.57e-10
+   the five that grew most: 484 7.14e-08 -> 6.54e-06; 529 1.2e-08 -> 4.45e-07; 699 1.35e-07 -> 5.26e-07; 679 5.15e-08 -> 2.42e-07; 951 3.02e-08 -> 1.55e-07
+== head-R13_no_fma against head-R0: B1 steps that differ: 17; analytic gradients that differ: 164; central differences that differ: 235 of 494, the two mean errors apart by at most 2 ulps; columns crossing the bound: [484]
+   with wide sums: the largest change of a column's relative error between the two builds 7.57e-10
+   the five that grew most: 484 7.14e-08 -> 6.54e-06; 529 1.2e-08 -> 4.45e-07; 699 1.35e-07 -> 5.26e-07; 679 5.15e-08 -> 2.42e-07; 951 3.02e-08 -> 1.55e-07
+
+##### case factor, tree land: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/R0/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/D0/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/R1_contract_off/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/D2_O2/dist_factor.txt
+== land-R0: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 22; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.68e-09, 602 6.79e-09, 1012 6.22e-09, 456 5.11e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 1.92e-07; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.252e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.788e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.815e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.074e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.758e-09
+     8   462 psqt_eg[knight][b7]          1.159e-08 1 1.919e-07 2.394e-07 4.249e-09
+     9   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.178e-09
+    10   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.626e-09
+    11   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.374e-10
+    12   704 psqt_eg[queen][d1]           3.501e-08 1 1.53e-07 7.927e-08 6.782e-10
+    13   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 7.899e-11
+    14   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 2.963e-09
+    15   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.684e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 303 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.395e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.252e-09
+   error / resolution: under 1 244, 1 to 2 129, 2 to 3 57, 3 or more 64
+   decades of error: 1e-99..: 19, 1e-11..: 12, 1e-10..: 70, 1e-9..: 239, 1e-8..: 132, 1e-7..: 22
+== land-D0: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 20; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.84e-09, 1012 6.37e-09, 602 6.36e-09, 456 5.28e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 4.75e-08; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.596e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.36e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.235e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.134e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.693e-09
+     8   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.345e-09
+     9   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.399e-09
+    10   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.606e-10
+    11   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 1.124e-10
+    12   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 3e-09
+    13   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.843e-09
+    14   665 psqt_eg[queen][e6]           3.352e-09 1 1.264e-07 8.279e-07 1.701e-09
+    15   467 psqt_eg[knight][g7]          2.759e-08 1 1.128e-07 1.006e-07 3.535e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 301 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.401e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.596e-09
+   error / resolution: under 1 246, 1 to 2 124, 2 to 3 63, 3 or more 61
+   decades of error: 1e-99..: 19, 1e-11..: 13, 1e-10..: 72, 1e-9..: 234, 1e-8..: 136, 1e-7..: 20
+== land-R1_contract_off: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 20; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.84e-09, 1012 6.37e-09, 602 6.36e-09, 456 5.28e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 4.75e-08; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.596e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.36e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.235e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.134e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.693e-09
+     8   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.345e-09
+     9   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.399e-09
+    10   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.606e-10
+    11   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 1.124e-10
+    12   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 3e-09
+    13   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.843e-09
+    14   665 psqt_eg[queen][e6]           3.352e-09 1 1.264e-07 8.279e-07 1.701e-09
+    15   467 psqt_eg[knight][g7]          2.759e-08 1 1.128e-07 1.006e-07 3.535e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 301 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.401e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.596e-09
+   error / resolution: under 1 246, 1 to 2 124, 2 to 3 63, 3 or more 61
+   decades of error: 1e-99..: 19, 1e-11..: 13, 1e-10..: 72, 1e-9..: 234, 1e-8..: 136, 1e-7..: 20
+== land-D2_O2: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 22; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.68e-09, 602 6.79e-09, 1012 6.22e-09, 456 5.11e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 1.92e-07; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.252e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.788e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.815e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.074e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.758e-09
+     8   462 psqt_eg[knight][b7]          1.159e-08 1 1.919e-07 2.394e-07 4.249e-09
+     9   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.178e-09
+    10   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.626e-09
+    11   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.374e-10
+    12   704 psqt_eg[queen][d1]           3.501e-08 1 1.53e-07 7.927e-08 6.782e-10
+    13   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 7.899e-11
+    14   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 2.963e-09
+    15   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.684e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 303 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.395e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.252e-09
+   error / resolution: under 1 244, 1 to 2 129, 2 to 3 57, 3 or more 64
+   decades of error: 1e-99..: 19, 1e-11..: 12, 1e-10..: 70, 1e-9..: 239, 1e-8..: 132, 1e-7..: 22
+== land-D0 against land-R0: B1 steps that differ: 17; analytic gradients that differ: 142; central differences that differ: 83 of 494, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 5.81e-10
+   the five that grew most: 679 2e-08 -> 8.8e-08; 663 6.26e-09 -> 5.42e-08; 1012 3e-08 -> 6.65e-08; 649 3.04e-08 -> 5.89e-08; 492 3.53e-09 -> 2.97e-08
+== land-R1_contract_off against land-R0: B1 steps that differ: 17; analytic gradients that differ: 142; central differences that differ: 83 of 494, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 5.81e-10
+   the five that grew most: 679 2e-08 -> 8.8e-08; 663 6.26e-09 -> 5.42e-08; 1012 3e-08 -> 6.65e-08; 649 3.04e-08 -> 5.89e-08; 492 3.53e-09 -> 2.97e-08
+== land-D2_O2 against land-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 494, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 1.51e-10 -> 1.51e-10; 1 4.57e-09 -> 4.57e-09; 2 2.14e-09 -> 2.14e-09; 3 4.56e-10 -> 4.56e-10; 4 1.55e-09 -> 1.55e-09
+
+##### case factor, tree a3: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/R0/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/D0/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/R1_contract_off/dist_factor.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/D2_O2/dist_factor.txt
+== a3-R0: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 22; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.68e-09, 602 6.79e-09, 1012 6.22e-09, 456 5.11e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 1.92e-07; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.252e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.788e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.815e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.074e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.758e-09
+     8   462 psqt_eg[knight][b7]          1.159e-08 1 1.919e-07 2.394e-07 4.249e-09
+     9   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.178e-09
+    10   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.626e-09
+    11   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.374e-10
+    12   704 psqt_eg[queen][d1]           3.501e-08 1 1.53e-07 7.927e-08 6.782e-10
+    13   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 7.899e-11
+    14   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 2.963e-09
+    15   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.684e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 303 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.395e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.252e-09
+   error / resolution: under 1 244, 1 to 2 129, 2 to 3 57, 3 or more 64
+   decades of error: 1e-99..: 19, 1e-11..: 12, 1e-10..: 70, 1e-9..: 239, 1e-8..: 132, 1e-7..: 22
+== a3-D0: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 20; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.84e-09, 1012 6.37e-09, 602 6.36e-09, 456 5.28e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 4.75e-08; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.596e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.36e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.235e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.134e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.693e-09
+     8   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.345e-09
+     9   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.399e-09
+    10   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.606e-10
+    11   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 1.124e-10
+    12   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 3e-09
+    13   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.843e-09
+    14   665 psqt_eg[queen][e6]           3.352e-09 1 1.264e-07 8.279e-07 1.701e-09
+    15   467 psqt_eg[knight][g7]          2.759e-08 1 1.128e-07 1.006e-07 3.535e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 301 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.401e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.596e-09
+   error / resolution: under 1 246, 1 to 2 124, 2 to 3 63, 3 or more 61
+   decades of error: 1e-99..: 19, 1e-11..: 13, 1e-10..: 72, 1e-9..: 234, 1e-8..: 136, 1e-7..: 20
+== a3-R1_contract_off: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 20; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.84e-09, 1012 6.37e-09, 602 6.36e-09, 456 5.28e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 4.75e-08; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.596e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.36e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.235e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.134e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.693e-09
+     8   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.345e-09
+     9   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.399e-09
+    10   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.606e-10
+    11   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 1.124e-10
+    12   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 3e-09
+    13   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.843e-09
+    14   665 psqt_eg[queen][e6]           3.352e-09 1 1.264e-07 8.279e-07 1.701e-09
+    15   467 psqt_eg[knight][g7]          2.759e-08 1 1.128e-07 1.006e-07 3.535e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 301 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.401e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.596e-09
+   error / resolution: under 1 246, 1 to 2 124, 2 to 3 63, 3 or more 61
+   decades of error: 1e-99..: 19, 1e-11..: 13, 1e-10..: 72, 1e-9..: 234, 1e-8..: 136, 1e-7..: 20
+== a3-D2_O2: 494 columns; DIST-HEAD case factor rows 5719 h 0.01; DIST-TAIL worst 8.82996e-07 at 655 of 494, over 5719 rows
+   past the bound: 0; past bound / 10: 22; columns with B1's scale above 1: 86
+   the same difference with its two means summed in long double: worst 1.04768e-08 at 484 (psqt_eg[knight][h5]); past the bound 0, past bound / 10 0; next 769 7.68e-09, 602 6.79e-09, 1012 6.22e-09, 456 5.11e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 19, the largest such error 0
+   of the other 475, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 19
+   the coarsest ten: 665 psqt_eg[queen][e6] |g| 3.35e-09 res 8.28e-07 err 1.26e-07; 655 psqt_eg[queen][c7] |g| 3.94e-09 res 7.04e-07 err 8.83e-07; 686 psqt_eg[queen][b3] |g| 4.23e-09 res 6.56e-07 err 3.92e-08; 484 psqt_eg[knight][h5] |g| 5.93e-09 res 4.68e-07 err 5.64e-07; 630 psqt_eg[rook][b2] |g| 9.34e-09 res 2.97e-07 err 3.42e-07; 689 psqt_eg[queen][e3] |g| 1.05e-08 res 2.64e-07 err 7.79e-08; 505 psqt_eg[knight][e2] |g| 1.15e-08 res 2.41e-07 err 1.08e-07; 462 psqt_eg[knight][b7] |g| 1.16e-08 res 2.39e-07 err 1.92e-07; 602 psqt_eg[rook][f6] |g| 1.27e-08 res 2.19e-07 err 3.79e-07; 951 piece_placement[12] |g| 1.53e-08 res 1.82e-07 err 1.81e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   655 psqt_eg[queen][c7]           3.942e-09 1 8.83e-07 7.04e-07 1.252e-09
+     2   484 psqt_eg[knight][h5]          5.928e-09 1 5.64e-07 4.682e-07 1.048e-08
+     3   602 psqt_eg[rook][f6]            1.265e-08 1 3.789e-07 2.194e-07 6.788e-09
+     4   630 psqt_eg[rook][b2]            9.337e-09 1 3.422e-07 2.973e-07 4.815e-09
+     5   535 psqt_eg[bishop][c6]          2.119e-08 1 2.501e-07 1.31e-07 4.951e-09
+     6   713 psqt_eg[king][e8]            2.237e-08 1 2.229e-07 1.241e-07 4.074e-09
+     7   721 psqt_eg[king][e7]            8.335e-08 1 2.059e-07 3.33e-08 2.758e-09
+     8   462 psqt_eg[knight][b7]          1.159e-08 1 1.919e-07 2.394e-07 4.249e-09
+     9   555 psqt_eg[bishop][g4]          2.425e-08 1 1.774e-07 1.145e-07 2.178e-09
+    10   629 psqt_eg[rook][a2]            2.973e-08 1 1.751e-07 9.335e-08 4.626e-09
+    11   634 psqt_eg[rook][f2]            5.857e-08 1 1.654e-07 4.739e-08 9.374e-10
+    12   704 psqt_eg[queen][d1]           3.501e-08 1 1.53e-07 7.927e-08 6.782e-10
+    13   640 psqt_eg[rook][d1]            4.054e-08 1 1.482e-07 6.846e-08 7.899e-11
+    14   768 psqt_eg[king][d1]            7.196e-08 1 1.457e-07 3.857e-08 2.963e-09
+    15   769 psqt_eg[king][e1]            3.409e-08 1 1.404e-07 8.142e-08 7.684e-09
+   param 484 (psqt_eg[knight][h5]): rank 2 of 494 by error, 5.64e-07; |analytic| 5.928e-09, the 4th smallest of 475; resolution 4.682e-07; with wide sums 1.048e-08
+   param 435 (psqt_eg[pawn][g3]): rank 303 of 494 by error, 2.908e-09; |analytic| 2.066e-06, the 360th smallest of 475; resolution 1.343e-09; with wide sums 1.395e-10
+   param 655 (psqt_eg[queen][c7]): rank 1 of 494 by error, 8.83e-07; |analytic| 3.942e-09, the 2th smallest of 475; resolution 7.04e-07; with wide sums 1.252e-09
+   error / resolution: under 1 244, 1 to 2 129, 2 to 3 57, 3 or more 64
+   decades of error: 1e-99..: 19, 1e-11..: 12, 1e-10..: 70, 1e-9..: 239, 1e-8..: 132, 1e-7..: 22
+== a3-D0 against a3-R0: B1 steps that differ: 17; analytic gradients that differ: 142; central differences that differ: 83 of 494, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 5.81e-10
+   the five that grew most: 679 2e-08 -> 8.8e-08; 663 6.26e-09 -> 5.42e-08; 1012 3e-08 -> 6.65e-08; 649 3.04e-08 -> 5.89e-08; 492 3.53e-09 -> 2.97e-08
+== a3-R1_contract_off against a3-R0: B1 steps that differ: 17; analytic gradients that differ: 142; central differences that differ: 83 of 494, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 5.81e-10
+   the five that grew most: 679 2e-08 -> 8.8e-08; 663 6.26e-09 -> 5.42e-08; 1012 3e-08 -> 6.65e-08; 649 3.04e-08 -> 5.89e-08; 492 3.53e-09 -> 2.97e-08
+== a3-D2_O2 against a3-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 494, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 1.51e-10 -> 1.51e-10; 1 4.57e-09 -> 4.57e-09; 2 2.14e-09 -> 2.14e-09; 3 4.56e-10 -> 4.56e-10; 4 1.55e-09 -> 1.55e-09
+
+##### case gradient, this checkout: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R0/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/D0/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R1_contract_off/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/D2_O2/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/P1_O2_contract_off/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R4_no_march/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R8_O0/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R13_no_fma/dist_gradient.txt
+== head-R0: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 8.80624e-08 at 992 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 0; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.67e-08, 642 3.06e-08, 774 2.97e-08, 76 2.38e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 8.08e-08; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     2    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.666e-08
+     3   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 5.306e-10
+     4   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 5.306e-10
+     5   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 5.306e-10
+     6   642 psqt_eg[rook][f1]            6.058e-08 1 8.078e-08 4.582e-08 3.063e-08
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 2.274e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.323e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 3.036e-08 4.604e-09 2.974e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12   944 piece_placement[5]           7.803e-07 1 2.397e-08 3.557e-09 2.322e-08
+    13  1056 phalanx[7]                   2.138e-07 3 2.348e-08 3.894e-08 1.005e-08
+    14    76 psqt_mg[knight][h8]          7.597e-07 1 2.201e-08 3.654e-09 2.385e-08
+    15  1102 hanging_piece[7]             8.652e-08 1 1.552e-08 3.208e-08 2.193e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 168 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.763e-11
+   param 1132 (ks_defenders[1]): rank 785 of 1214 by error, 2.107e-11; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.616e-10
+   param 1163 (ks_curve[16]): rank 21 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 888, 1 to 2 186, 2 to 3 67, 3 or more 73
+   decades of error: 1e-99..: 397, 1e-12..: 11, 1e-11..: 115, 1e-10..: 491, 1e-9..: 179, 1e-8..: 21
+== head-D0: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.26601e-07 at 642 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.69e-08, 642 3.05e-08, 774 2.99e-08, 76 2.39e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 1.27e-07; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   642 psqt_eg[rook][f1]            6.058e-08 1 1.266e-07 4.582e-08 3.054e-08
+     2   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     3    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.685e-08
+     4   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     5   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     6   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 1.618e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.114e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 2.575e-08 4.604e-09 2.986e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12    94 psqt_mg[knight][b5]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    13   180 psqt_mg[bishop][h3]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    14   325 psqt_mg[king][a8]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    15   361 psqt_mg[king][e4]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 175 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.707e-11
+   param 1132 (ks_defenders[1]): rank 537 of 1214 by error, 2.482e-10; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.624e-10
+   param 1163 (ks_curve[16]): rank 25 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 882, 1 to 2 193, 2 to 3 71, 3 or more 68
+   decades of error: 1e-99..: 397, 1e-12..: 13, 1e-11..: 108, 1e-10..: 485, 1e-9..: 186, 1e-8..: 24, 1e-7..: 1
+== head-R1_contract_off: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.26601e-07 at 642 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.69e-08, 642 3.05e-08, 774 2.99e-08, 76 2.39e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 1.27e-07; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   642 psqt_eg[rook][f1]            6.058e-08 1 1.266e-07 4.582e-08 3.054e-08
+     2   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     3    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.685e-08
+     4   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     5   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     6   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 1.618e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.114e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 2.575e-08 4.604e-09 2.986e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12    94 psqt_mg[knight][b5]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    13   180 psqt_mg[bishop][h3]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    14   325 psqt_mg[king][a8]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    15   361 psqt_mg[king][e4]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 175 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.707e-11
+   param 1132 (ks_defenders[1]): rank 537 of 1214 by error, 2.482e-10; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.624e-10
+   param 1163 (ks_curve[16]): rank 25 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 882, 1 to 2 193, 2 to 3 71, 3 or more 68
+   decades of error: 1e-99..: 397, 1e-12..: 13, 1e-11..: 108, 1e-10..: 485, 1e-9..: 186, 1e-8..: 24, 1e-7..: 1
+== head-D2_O2: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 8.80624e-08 at 992 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 0; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.67e-08, 642 3.06e-08, 774 2.97e-08, 76 2.38e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 8.08e-08; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     2    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.666e-08
+     3   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 5.306e-10
+     4   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 5.306e-10
+     5   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 5.306e-10
+     6   642 psqt_eg[rook][f1]            6.058e-08 1 8.078e-08 4.582e-08 3.063e-08
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 2.274e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.323e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 3.036e-08 4.604e-09 2.974e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12   944 piece_placement[5]           7.803e-07 1 2.397e-08 3.557e-09 2.322e-08
+    13  1056 phalanx[7]                   2.138e-07 3 2.348e-08 3.894e-08 1.005e-08
+    14    76 psqt_mg[knight][h8]          7.597e-07 1 2.201e-08 3.654e-09 2.385e-08
+    15  1102 hanging_piece[7]             8.652e-08 1 1.552e-08 3.208e-08 2.193e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 168 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.763e-11
+   param 1132 (ks_defenders[1]): rank 785 of 1214 by error, 2.107e-11; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.616e-10
+   param 1163 (ks_curve[16]): rank 21 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 888, 1 to 2 186, 2 to 3 67, 3 or more 73
+   decades of error: 1e-99..: 397, 1e-12..: 11, 1e-11..: 115, 1e-10..: 491, 1e-9..: 179, 1e-8..: 21
+== head-P1_O2_contract_off: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.26601e-07 at 642 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.69e-08, 642 3.05e-08, 774 2.99e-08, 76 2.39e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 1.27e-07; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   642 psqt_eg[rook][f1]            6.058e-08 1 1.266e-07 4.582e-08 3.054e-08
+     2   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     3    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.685e-08
+     4   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     5   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     6   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 1.618e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.114e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 2.575e-08 4.604e-09 2.986e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12    94 psqt_mg[knight][b5]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    13   180 psqt_mg[bishop][h3]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    14   325 psqt_mg[king][a8]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    15   361 psqt_mg[king][e4]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 175 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.707e-11
+   param 1132 (ks_defenders[1]): rank 537 of 1214 by error, 2.482e-10; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.624e-10
+   param 1163 (ks_curve[16]): rank 25 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 882, 1 to 2 193, 2 to 3 71, 3 or more 68
+   decades of error: 1e-99..: 397, 1e-12..: 13, 1e-11..: 108, 1e-10..: 485, 1e-9..: 186, 1e-8..: 24, 1e-7..: 1
+== head-R4_no_march: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.26601e-07 at 642 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.69e-08, 642 3.05e-08, 774 2.99e-08, 76 2.39e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 1.27e-07; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   642 psqt_eg[rook][f1]            6.058e-08 1 1.266e-07 4.582e-08 3.054e-08
+     2   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     3    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.685e-08
+     4   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     5   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     6   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 1.618e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.114e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 2.575e-08 4.604e-09 2.986e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12    94 psqt_mg[knight][b5]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    13   180 psqt_mg[bishop][h3]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    14   325 psqt_mg[king][a8]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    15   361 psqt_mg[king][e4]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 175 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.707e-11
+   param 1132 (ks_defenders[1]): rank 537 of 1214 by error, 2.482e-10; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.624e-10
+   param 1163 (ks_curve[16]): rank 25 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 882, 1 to 2 193, 2 to 3 71, 3 or more 68
+   decades of error: 1e-99..: 397, 1e-12..: 13, 1e-11..: 108, 1e-10..: 485, 1e-9..: 186, 1e-8..: 24, 1e-7..: 1
+== head-R8_O0: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.26601e-07 at 642 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.69e-08, 642 3.05e-08, 774 2.99e-08, 76 2.39e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 1.27e-07; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   642 psqt_eg[rook][f1]            6.058e-08 1 1.266e-07 4.582e-08 3.054e-08
+     2   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     3    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.685e-08
+     4   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     5   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     6   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 1.618e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.114e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 2.575e-08 4.604e-09 2.986e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12    94 psqt_mg[knight][b5]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    13   180 psqt_mg[bishop][h3]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    14   325 psqt_mg[king][a8]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    15   361 psqt_mg[king][e4]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 175 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.707e-11
+   param 1132 (ks_defenders[1]): rank 537 of 1214 by error, 2.482e-10; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.624e-10
+   param 1163 (ks_curve[16]): rank 25 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 882, 1 to 2 193, 2 to 3 71, 3 or more 68
+   decades of error: 1e-99..: 397, 1e-12..: 13, 1e-11..: 108, 1e-10..: 485, 1e-9..: 186, 1e-8..: 24, 1e-7..: 1
+== head-R13_no_fma: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.26601e-07 at 642 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 123
+   the same difference with its two means summed in long double: worst 1.15976e-07 at 992 (passed_kings[13]); past the bound 0, past bound / 10 1; next 59 5.69e-08, 642 3.05e-08, 774 2.99e-08, 76 2.39e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 1
+   the coarsest ten: 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 1.34e-07 err 3.81e-08; 1163 ks_curve[16] |g| 2.93e-08 res 9.48e-08 err 1.01e-08; 181 psqt_mg[bishop][a2] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 292 psqt_mg[queen][h5] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 828 mobility[55] |g| 3.67e-08 res 7.55e-08 err 8.71e-08; 992 passed_kings[13] |g| 8.67e-08 res 5.6e-08 err 8.81e-08; 642 psqt_eg[rook][f1] |g| 6.06e-08 res 4.58e-08 err 1.27e-07; 59 psqt_mg[pawn][g2] |g| 6.93e-08 res 4.01e-08 err 8.72e-08; 1056 phalanx[7] |g| 2.14e-07 res 3.89e-08 err 2.35e-08; 878 mobility[105] |g| 7.29e-08 res 3.81e-08 err 3.08e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   642 psqt_eg[rook][f1]            6.058e-08 1 1.266e-07 4.582e-08 3.054e-08
+     2   992 passed_kings[13]             8.675e-08 1.75 8.806e-08 5.599e-08 1.16e-07
+     3    59 psqt_mg[pawn][g2]            6.929e-08 1 8.723e-08 4.006e-08 5.685e-08
+     4   181 psqt_mg[bishop][a2]          3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     5   292 psqt_mg[queen][h5]           3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     6   828 mobility[55]                 3.674e-08 1 8.71e-08 7.554e-08 4.938e-10
+     7   141 psqt_mg[bishop][a7]          2.068e-08 1 3.812e-08 1.342e-07 1.618e-10
+     8   877 mobility[104]                7.786e-08 1 3.785e-08 3.565e-08 1.114e-10
+     9   878 mobility[105]                7.287e-08 1 3.081e-08 3.809e-08 3.214e-11
+    10   774 mobility[1]                  6.028e-07 1 2.575e-08 4.604e-09 2.986e-08
+    11   353 psqt_mg[king][e5]            1.958e-07 1 2.559e-08 1.417e-08 1.166e-10
+    12    94 psqt_mg[knight][b5]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    13   180 psqt_mg[bishop][h3]          1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    14   325 psqt_mg[king][a8]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+    15   361 psqt_mg[king][e4]            1.473e-07 1 2.521e-08 1.884e-08 7.02e-10
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 77 of 1214 by error, 3.214e-09; |analytic| 3.824e-06, the 305th smallest of 817; resolution 7.258e-10; with wide sums 1.747e-09
+   param 655 (psqt_eg[queen][c7]): rank 175 of 1214 by error, 1.24e-09; |analytic| 2.392e-06, the 228th smallest of 817; resolution 1.16e-09; with wide sums 3.707e-11
+   param 1132 (ks_defenders[1]): rank 537 of 1214 by error, 2.482e-10; |analytic| 2.319e-05, the 710th smallest of 817; resolution 2.693e-10; with wide sums 1.624e-10
+   param 1163 (ks_curve[16]): rank 25 of 1214 by error, 1.013e-08; |analytic| 2.928e-08, the 2th smallest of 817; resolution 9.48e-08; with wide sums 2.28e-10
+   error / resolution: under 1 882, 1 to 2 193, 2 to 3 71, 3 or more 68
+   decades of error: 1e-99..: 397, 1e-12..: 13, 1e-11..: 108, 1e-10..: 485, 1e-9..: 186, 1e-8..: 24, 1e-7..: 1
+== head-D0 against head-R0: B1 steps that differ: 20; analytic gradients that differ: 244; central differences that differ: 135 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.82e-10
+   the five that grew most: 642 8.08e-08 -> 1.27e-07; 94 6.37e-09 -> 2.52e-08; 180 6.37e-09 -> 2.52e-08; 325 6.37e-09 -> 2.52e-08; 361 6.37e-09 -> 2.52e-08
+== head-R1_contract_off against head-R0: B1 steps that differ: 20; analytic gradients that differ: 244; central differences that differ: 135 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.82e-10
+   the five that grew most: 642 8.08e-08 -> 1.27e-07; 94 6.37e-09 -> 2.52e-08; 180 6.37e-09 -> 2.52e-08; 325 6.37e-09 -> 2.52e-08; 361 6.37e-09 -> 2.52e-08
+== head-D2_O2 against head-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 1214, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 8.18e-11 -> 8.18e-11; 1 2.05e-09 -> 2.05e-09; 2 4.18e-10 -> 4.18e-10; 3 3.29e-10 -> 3.29e-10; 4 1.05e-09 -> 1.05e-09
+== head-P1_O2_contract_off against head-R0: B1 steps that differ: 20; analytic gradients that differ: 244; central differences that differ: 135 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.82e-10
+   the five that grew most: 642 8.08e-08 -> 1.27e-07; 94 6.37e-09 -> 2.52e-08; 180 6.37e-09 -> 2.52e-08; 325 6.37e-09 -> 2.52e-08; 361 6.37e-09 -> 2.52e-08
+== head-R4_no_march against head-R0: B1 steps that differ: 20; analytic gradients that differ: 244; central differences that differ: 135 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.82e-10
+   the five that grew most: 642 8.08e-08 -> 1.27e-07; 94 6.37e-09 -> 2.52e-08; 180 6.37e-09 -> 2.52e-08; 325 6.37e-09 -> 2.52e-08; 361 6.37e-09 -> 2.52e-08
+== head-R8_O0 against head-R0: B1 steps that differ: 20; analytic gradients that differ: 244; central differences that differ: 135 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.82e-10
+   the five that grew most: 642 8.08e-08 -> 1.27e-07; 94 6.37e-09 -> 2.52e-08; 180 6.37e-09 -> 2.52e-08; 325 6.37e-09 -> 2.52e-08; 361 6.37e-09 -> 2.52e-08
+== head-R13_no_fma against head-R0: B1 steps that differ: 20; analytic gradients that differ: 244; central differences that differ: 135 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.82e-10
+   the five that grew most: 642 8.08e-08 -> 1.27e-07; 94 6.37e-09 -> 2.52e-08; 180 6.37e-09 -> 2.52e-08; 325 6.37e-09 -> 2.52e-08; 361 6.37e-09 -> 2.52e-08
+
+##### case gradient, tree land: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/R0/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/D0/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/R1_contract_off/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/D2_O2/dist_gradient.txt
+== land-R0: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.18548e-05 at 1132 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 7; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 8.49881e-07 at 1132 (ks_defenders[1]); past the bound 0, past bound / 10 1; next 774 4.06e-08, 811 3.84e-08, 966 2.86e-08, 791 2.32e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 3; past bound / 10: 8
+   the coarsest ten: 1163 ks_curve[16] |g| 1.14e-09 res 2.44e-06 err 7.18e-07; 1132 ks_defenders[1] |g| 3.03e-09 res 2.06e-06 err 1.19e-05; 74 psqt_mg[knight][f8] |g| 1.62e-09 res 1.72e-06 err 8.77e-07; 877 mobility[104] |g| 9.22e-09 res 3.01e-07 err 4.64e-07; 857 mobility[84] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 882 mobility[109] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 458 psqt_eg[knight][f8] |g| 1.78e-08 res 1.56e-07 err 9.66e-08; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 1.14e-07 err 9.24e-08; 878 mobility[105] |g| 2.78e-08 res 9.98e-08 err 3.15e-08; 181 psqt_mg[bishop][a2] |g| 4.56e-08 res 6.08e-08 err 1.87e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1132 ks_defenders[1]              3.034e-09 2.25 1.185e-05 2.059e-06 8.499e-07
+     2    74 psqt_mg[knight][f8]          1.617e-09 1 8.769e-07 1.717e-06 1.161e-10
+     3  1163 ks_curve[16]                 1.137e-09 1 7.185e-07 2.441e-06 1.927e-08
+     4   877 mobility[104]                9.224e-09 1 4.642e-07 3.009e-07 1.531e-09
+     5     0 material[pawn]               5.344e-07 8 2.09e-07 4.155e-08 7.075e-10
+     6   857 mobility[84]                 1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     7   882 mobility[109]                1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     8   458 psqt_eg[knight][f8]          1.779e-08 1 9.658e-08 1.561e-07 1.713e-09
+     9   141 psqt_mg[bishop][a7]          2.433e-08 1 9.235e-08 1.141e-07 5.483e-11
+    10   774 mobility[1]                  5.451e-07 1 3.892e-08 5.092e-09 4.057e-08
+    11   966 passed_advance[11]           1.328e-07 1 3.348e-08 2.091e-08 2.859e-08
+    12   878 mobility[105]                2.781e-08 1 3.147e-08 9.982e-08 8.155e-11
+    13   791 mobility[18]                 1.681e-07 1 2.664e-08 1.651e-08 2.324e-08
+    14   811 mobility[38]                 1.015e-07 1 2.652e-08 2.735e-08 3.845e-08
+    15   944 piece_placement[5]           1.008e-06 1 2.378e-08 2.754e-09 2.249e-08
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 106 of 1214 by error, 2.8e-09; |analytic| 4.95e-06, the 374th smallest of 819; resolution 5.608e-10; with wide sums 1.335e-09
+   param 655 (psqt_eg[queen][c7]): rank 464 of 1214 by error, 3.471e-10; |analytic| 3.089e-06, the 286th smallest of 819; resolution 8.986e-10; with wide sums 6.888e-11
+   param 1132 (ks_defenders[1]): rank 1 of 1214 by error, 1.185e-05; |analytic| 3.034e-09, the 3th smallest of 819; resolution 2.059e-06; with wide sums 8.499e-07
+   param 1163 (ks_curve[16]): rank 3 of 1214 by error, 7.185e-07; |analytic| 1.137e-09, the 1th smallest of 819; resolution 2.441e-06; with wide sums 1.927e-08
+   error / resolution: under 1 879, 1 to 2 200, 2 to 3 67, 3 or more 68
+   decades of error: 1e-99..: 395, 1e-12..: 6, 1e-11..: 111, 1e-10..: 465, 1e-9..: 199, 1e-8..: 31, 1e-7..: 6, 1e-5..: 1
+== land-D0: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.18548e-05 at 1132 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 7; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 8.09673e-07 at 1132 (ks_defenders[1]); past the bound 0, past bound / 10 1; next 774 4.06e-08, 811 3.84e-08, 966 2.86e-08, 791 2.33e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 3; past bound / 10: 8
+   the coarsest ten: 1163 ks_curve[16] |g| 1.14e-09 res 2.44e-06 err 7.18e-07; 1132 ks_defenders[1] |g| 3.03e-09 res 2.06e-06 err 1.19e-05; 74 psqt_mg[knight][f8] |g| 1.62e-09 res 1.72e-06 err 8.77e-07; 877 mobility[104] |g| 9.22e-09 res 3.01e-07 err 4.64e-07; 857 mobility[84] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 882 mobility[109] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 458 psqt_eg[knight][f8] |g| 1.78e-08 res 1.56e-07 err 9.66e-08; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 1.14e-07 err 9.24e-08; 878 mobility[105] |g| 2.78e-08 res 9.98e-08 err 3.15e-08; 181 psqt_mg[bishop][a2] |g| 4.56e-08 res 6.08e-08 err 1.87e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1132 ks_defenders[1]              3.034e-09 2.25 1.185e-05 2.059e-06 8.097e-07
+     2    74 psqt_mg[knight][f8]          1.617e-09 1 8.769e-07 1.717e-06 1.161e-10
+     3  1163 ks_curve[16]                 1.137e-09 1 7.185e-07 2.441e-06 1.927e-08
+     4   877 mobility[104]                9.224e-09 1 4.642e-07 3.009e-07 1.531e-09
+     5     0 material[pawn]               5.344e-07 8 2.09e-07 4.155e-08 7.481e-10
+     6   857 mobility[84]                 1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     7   882 mobility[109]                1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     8   458 psqt_eg[knight][f8]          1.779e-08 1 9.658e-08 1.561e-07 1.713e-09
+     9   141 psqt_mg[bishop][a7]          2.433e-08 1 9.235e-08 1.141e-07 5.483e-11
+    10   774 mobility[1]                  5.451e-07 1 4.401e-08 5.092e-09 4.057e-08
+    11   966 passed_advance[11]           1.328e-07 1 3.348e-08 2.091e-08 2.859e-08
+    12   878 mobility[105]                2.781e-08 1 3.147e-08 9.982e-08 8.155e-11
+    13   791 mobility[18]                 1.681e-07 1 2.664e-08 1.651e-08 2.331e-08
+    14   944 piece_placement[5]           1.008e-06 1 2.653e-08 2.754e-09 2.249e-08
+    15   811 mobility[38]                 1.015e-07 1 2.652e-08 2.735e-08 3.845e-08
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 105 of 1214 by error, 2.8e-09; |analytic| 4.95e-06, the 374th smallest of 819; resolution 5.608e-10; with wide sums 1.335e-09
+   param 655 (psqt_eg[queen][c7]): rank 461 of 1214 by error, 3.471e-10; |analytic| 3.089e-06, the 286th smallest of 819; resolution 8.986e-10; with wide sums 6.888e-11
+   param 1132 (ks_defenders[1]): rank 1 of 1214 by error, 1.185e-05; |analytic| 3.034e-09, the 3th smallest of 819; resolution 2.059e-06; with wide sums 8.097e-07
+   param 1163 (ks_curve[16]): rank 3 of 1214 by error, 7.185e-07; |analytic| 1.137e-09, the 1th smallest of 819; resolution 2.441e-06; with wide sums 1.927e-08
+   error / resolution: under 1 881, 1 to 2 200, 2 to 3 64, 3 or more 69
+   decades of error: 1e-99..: 395, 1e-12..: 7, 1e-11..: 108, 1e-10..: 466, 1e-9..: 201, 1e-8..: 30, 1e-7..: 6, 1e-5..: 1
+== land-R1_contract_off: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.18548e-05 at 1132 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 7; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 8.09673e-07 at 1132 (ks_defenders[1]); past the bound 0, past bound / 10 1; next 774 4.06e-08, 811 3.84e-08, 966 2.86e-08, 791 2.33e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 3; past bound / 10: 8
+   the coarsest ten: 1163 ks_curve[16] |g| 1.14e-09 res 2.44e-06 err 7.18e-07; 1132 ks_defenders[1] |g| 3.03e-09 res 2.06e-06 err 1.19e-05; 74 psqt_mg[knight][f8] |g| 1.62e-09 res 1.72e-06 err 8.77e-07; 877 mobility[104] |g| 9.22e-09 res 3.01e-07 err 4.64e-07; 857 mobility[84] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 882 mobility[109] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 458 psqt_eg[knight][f8] |g| 1.78e-08 res 1.56e-07 err 9.66e-08; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 1.14e-07 err 9.24e-08; 878 mobility[105] |g| 2.78e-08 res 9.98e-08 err 3.15e-08; 181 psqt_mg[bishop][a2] |g| 4.56e-08 res 6.08e-08 err 1.87e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1132 ks_defenders[1]              3.034e-09 2.25 1.185e-05 2.059e-06 8.097e-07
+     2    74 psqt_mg[knight][f8]          1.617e-09 1 8.769e-07 1.717e-06 1.161e-10
+     3  1163 ks_curve[16]                 1.137e-09 1 7.185e-07 2.441e-06 1.927e-08
+     4   877 mobility[104]                9.224e-09 1 4.642e-07 3.009e-07 1.531e-09
+     5     0 material[pawn]               5.344e-07 8 2.09e-07 4.155e-08 7.481e-10
+     6   857 mobility[84]                 1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     7   882 mobility[109]                1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     8   458 psqt_eg[knight][f8]          1.779e-08 1 9.658e-08 1.561e-07 1.713e-09
+     9   141 psqt_mg[bishop][a7]          2.433e-08 1 9.235e-08 1.141e-07 5.483e-11
+    10   774 mobility[1]                  5.451e-07 1 4.401e-08 5.092e-09 4.057e-08
+    11   966 passed_advance[11]           1.328e-07 1 3.348e-08 2.091e-08 2.859e-08
+    12   878 mobility[105]                2.781e-08 1 3.147e-08 9.982e-08 8.155e-11
+    13   791 mobility[18]                 1.681e-07 1 2.664e-08 1.651e-08 2.331e-08
+    14   944 piece_placement[5]           1.008e-06 1 2.653e-08 2.754e-09 2.249e-08
+    15   811 mobility[38]                 1.015e-07 1 2.652e-08 2.735e-08 3.845e-08
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 105 of 1214 by error, 2.8e-09; |analytic| 4.95e-06, the 374th smallest of 819; resolution 5.608e-10; with wide sums 1.335e-09
+   param 655 (psqt_eg[queen][c7]): rank 461 of 1214 by error, 3.471e-10; |analytic| 3.089e-06, the 286th smallest of 819; resolution 8.986e-10; with wide sums 6.888e-11
+   param 1132 (ks_defenders[1]): rank 1 of 1214 by error, 1.185e-05; |analytic| 3.034e-09, the 3th smallest of 819; resolution 2.059e-06; with wide sums 8.097e-07
+   param 1163 (ks_curve[16]): rank 3 of 1214 by error, 7.185e-07; |analytic| 1.137e-09, the 1th smallest of 819; resolution 2.441e-06; with wide sums 1.927e-08
+   error / resolution: under 1 881, 1 to 2 200, 2 to 3 64, 3 or more 69
+   decades of error: 1e-99..: 395, 1e-12..: 7, 1e-11..: 108, 1e-10..: 466, 1e-9..: 201, 1e-8..: 30, 1e-7..: 6, 1e-5..: 1
+== land-D2_O2: 1214 columns; DIST-HEAD case gradient rows 132 h 0.01; DIST-TAIL worst 1.18548e-05 at 1132 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 7; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 8.49881e-07 at 1132 (ks_defenders[1]); past the bound 0, past bound / 10 1; next 774 4.06e-08, 811 3.84e-08, 966 2.86e-08, 791 2.32e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 3; past bound / 10: 8
+   the coarsest ten: 1163 ks_curve[16] |g| 1.14e-09 res 2.44e-06 err 7.18e-07; 1132 ks_defenders[1] |g| 3.03e-09 res 2.06e-06 err 1.19e-05; 74 psqt_mg[knight][f8] |g| 1.62e-09 res 1.72e-06 err 8.77e-07; 877 mobility[104] |g| 9.22e-09 res 3.01e-07 err 4.64e-07; 857 mobility[84] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 882 mobility[109] |g| 1.53e-08 res 1.82e-07 err 1.26e-07; 458 psqt_eg[knight][f8] |g| 1.78e-08 res 1.56e-07 err 9.66e-08; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 1.14e-07 err 9.24e-08; 878 mobility[105] |g| 2.78e-08 res 9.98e-08 err 3.15e-08; 181 psqt_mg[bishop][a2] |g| 4.56e-08 res 6.08e-08 err 1.87e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1132 ks_defenders[1]              3.034e-09 2.25 1.185e-05 2.059e-06 8.499e-07
+     2    74 psqt_mg[knight][f8]          1.617e-09 1 8.769e-07 1.717e-06 1.161e-10
+     3  1163 ks_curve[16]                 1.137e-09 1 7.185e-07 2.441e-06 1.927e-08
+     4   877 mobility[104]                9.224e-09 1 4.642e-07 3.009e-07 1.531e-09
+     5     0 material[pawn]               5.344e-07 8 2.09e-07 4.155e-08 7.075e-10
+     6   857 mobility[84]                 1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     7   882 mobility[109]                1.528e-08 1 1.257e-07 1.816e-07 9.375e-10
+     8   458 psqt_eg[knight][f8]          1.779e-08 1 9.658e-08 1.561e-07 1.713e-09
+     9   141 psqt_mg[bishop][a7]          2.433e-08 1 9.235e-08 1.141e-07 5.483e-11
+    10   774 mobility[1]                  5.451e-07 1 3.892e-08 5.092e-09 4.057e-08
+    11   966 passed_advance[11]           1.328e-07 1 3.348e-08 2.091e-08 2.859e-08
+    12   878 mobility[105]                2.781e-08 1 3.147e-08 9.982e-08 8.155e-11
+    13   791 mobility[18]                 1.681e-07 1 2.664e-08 1.651e-08 2.324e-08
+    14   811 mobility[38]                 1.015e-07 1 2.652e-08 2.735e-08 3.845e-08
+    15   944 piece_placement[5]           1.008e-06 1 2.378e-08 2.754e-09 2.249e-08
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 106 of 1214 by error, 2.8e-09; |analytic| 4.95e-06, the 374th smallest of 819; resolution 5.608e-10; with wide sums 1.335e-09
+   param 655 (psqt_eg[queen][c7]): rank 464 of 1214 by error, 3.471e-10; |analytic| 3.089e-06, the 286th smallest of 819; resolution 8.986e-10; with wide sums 6.888e-11
+   param 1132 (ks_defenders[1]): rank 1 of 1214 by error, 1.185e-05; |analytic| 3.034e-09, the 3th smallest of 819; resolution 2.059e-06; with wide sums 8.499e-07
+   param 1163 (ks_curve[16]): rank 3 of 1214 by error, 7.185e-07; |analytic| 1.137e-09, the 1th smallest of 819; resolution 2.441e-06; with wide sums 1.927e-08
+   error / resolution: under 1 879, 1 to 2 200, 2 to 3 67, 3 or more 68
+   decades of error: 1e-99..: 395, 1e-12..: 6, 1e-11..: 111, 1e-10..: 465, 1e-9..: 199, 1e-8..: 31, 1e-7..: 6, 1e-5..: 1
+== land-D0 against land-R0: B1 steps that differ: 12; analytic gradients that differ: 213; central differences that differ: 79 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.02e-08
+   the five that grew most: 774 3.89e-08 -> 4.4e-08; 944 2.38e-08 -> 2.65e-08; 131 8.41e-10 -> 2e-09; 817 1.58e-10 -> 8.64e-10; 185 5.2e-09 -> 5.86e-09
+== land-R1_contract_off against land-R0: B1 steps that differ: 12; analytic gradients that differ: 213; central differences that differ: 79 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.02e-08
+   the five that grew most: 774 3.89e-08 -> 4.4e-08; 944 2.38e-08 -> 2.65e-08; 131 8.41e-10 -> 2e-09; 817 1.58e-10 -> 8.64e-10; 185 5.2e-09 -> 5.86e-09
+== land-D2_O2 against land-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 1214, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 2.09e-07 -> 2.09e-07; 1 4.02e-11 -> 4.02e-11; 2 5.14e-11 -> 5.14e-11; 3 2.34e-10 -> 2.34e-10; 4 2.33e-10 -> 2.33e-10
+
+##### case gradient, tree a3: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/R0/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/D0/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/R1_contract_off/dist_gradient.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/D2_O2/dist_gradient.txt
+== a3-R0: 1214 columns; DIST-HEAD case gradient rows 138 h 0.01; DIST-TAIL worst 2.31683e-07 at 877 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 4.05756e-08 at 774 (mobility[1]); past the bound 0, past bound / 10 0; next 811 3.84e-08, 761 3.3e-08, 966 2.86e-08, 791 2.32e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 391, the largest such error 0
+   of the other 823, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 877 mobility[104] |g| 8.82e-09 res 3.15e-07 err 2.32e-07; 857 mobility[84] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 882 mobility[109] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 1.19e-07 err 4.57e-08; 878 mobility[105] |g| 2.66e-08 res 1.04e-07 err 5.42e-08; 181 psqt_mg[bishop][a2] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 292 psqt_mg[queen][h5] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 828 mobility[55] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 1163 ks_curve[16] |g| 4.6e-08 res 6.03e-08 err 3.77e-08; 761 psqt_eg[king][e2] |g| 5.35e-08 res 5.19e-08 err 4.57e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   877 mobility[104]                8.823e-09 1 2.317e-07 3.146e-07 1.584e-09
+     2     0 material[pawn]               1.212e-06 8 9.528e-08 1.832e-08 4.017e-10
+     3   857 mobility[84]                 1.462e-08 1 9.268e-08 1.898e-07 9.98e-10
+     4   882 mobility[109]                1.462e-08 1 9.268e-08 1.898e-07 9.98e-10
+     5   878 mobility[105]                2.66e-08 1 5.416e-08 1.044e-07 9.263e-11
+     6   761 psqt_eg[king][e2]            5.347e-08 1 4.574e-08 5.191e-08 3.297e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 4.568e-08 1.193e-07 2.698e-11
+     8   774 mobility[1]                  5.214e-07 1 3.822e-08 5.323e-09 4.058e-08
+     9  1163 ks_curve[16]                 4.603e-08 1 3.766e-08 6.03e-08 9.707e-10
+    10   864 mobility[91]                 8.865e-08 1 3.731e-08 3.131e-08 7.021e-09
+    11   966 passed_advance[11]           1.27e-07 1 3.538e-08 2.186e-08 2.859e-08
+    12   181 psqt_mg[bishop][a2]          4.363e-08 1 2.972e-08 6.361e-08 1.178e-09
+    13   292 psqt_mg[queen][h5]           4.363e-08 1 2.972e-08 6.361e-08 1.178e-09
+    14   828 mobility[55]                 4.363e-08 1 2.972e-08 6.361e-08 1.178e-09
+    15   485 psqt_eg[knight][a4]          1.395e-07 1 2.467e-08 1.99e-08 4.45e-10
+   param 484 (psqt_eg[knight][h5]): rank 1058 of 1214 by error, 0; |analytic| 0, the 0th smallest of 823; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 81 of 1214 by error, 3.532e-09; |analytic| 3.586e-06, the 326th smallest of 823; resolution 7.741e-10; with wide sums 1.765e-09
+   param 655 (psqt_eg[queen][c7]): rank 243 of 1214 by error, 8.78e-10; |analytic| 2.955e-06, the 288th smallest of 823; resolution 9.394e-10; with wide sums 6.918e-11
+   param 1132 (ks_defenders[1]): rank 235 of 1214 by error, 9.365e-10; |analytic| 2.998e-05, the 746th smallest of 823; resolution 2.083e-10; with wide sums 7.017e-11
+   param 1163 (ks_curve[16]): rank 9 of 1214 by error, 3.766e-08; |analytic| 4.603e-08, the 9th smallest of 823; resolution 6.03e-08; with wide sums 9.707e-10
+   error / resolution: under 1 917, 1 to 2 161, 2 to 3 66, 3 or more 70
+   decades of error: 1e-99..: 391, 1e-13..: 2, 1e-12..: 6, 1e-11..: 100, 1e-10..: 488, 1e-9..: 198, 1e-8..: 28, 1e-7..: 1
+== a3-D0: 1214 columns; DIST-HEAD case gradient rows 138 h 0.01; DIST-TAIL worst 2.31683e-07 at 877 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 4.0573e-08 at 774 (mobility[1]); past the bound 0, past bound / 10 0; next 811 3.84e-08, 761 3.29e-08, 966 2.86e-08, 791 2.33e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 391, the largest such error 0
+   of the other 823, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 877 mobility[104] |g| 8.82e-09 res 3.15e-07 err 2.32e-07; 857 mobility[84] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 882 mobility[109] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 1.19e-07 err 4.57e-08; 878 mobility[105] |g| 2.66e-08 res 1.04e-07 err 5.42e-08; 181 psqt_mg[bishop][a2] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 292 psqt_mg[queen][h5] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 828 mobility[55] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 1163 ks_curve[16] |g| 4.6e-08 res 6.03e-08 err 3.77e-08; 761 psqt_eg[king][e2] |g| 5.35e-08 res 5.19e-08 err 4.57e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   877 mobility[104]                8.823e-09 1 2.317e-07 3.146e-07 1.431e-09
+     2     0 material[pawn]               1.212e-06 8 9.528e-08 1.832e-08 4.196e-10
+     3   857 mobility[84]                 1.462e-08 1 9.268e-08 1.898e-07 9.053e-10
+     4   882 mobility[109]                1.462e-08 1 9.268e-08 1.898e-07 9.053e-10
+     5   878 mobility[105]                2.66e-08 1 5.416e-08 1.044e-07 9.263e-11
+     6   761 psqt_eg[king][e2]            5.347e-08 1 4.574e-08 5.191e-08 3.289e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 4.568e-08 1.193e-07 8.521e-11
+     8   774 mobility[1]                  5.214e-07 1 4.355e-08 5.323e-09 4.057e-08
+     9  1163 ks_curve[16]                 4.603e-08 1 3.766e-08 6.03e-08 9.707e-10
+    10   864 mobility[91]                 8.865e-08 1 3.731e-08 3.131e-08 6.364e-09
+    11   966 passed_advance[11]           1.27e-07 1 3.538e-08 2.186e-08 2.859e-08
+    12   181 psqt_mg[bishop][a2]          4.363e-08 1 2.972e-08 6.361e-08 1.147e-09
+    13   292 psqt_mg[queen][h5]           4.363e-08 1 2.972e-08 6.361e-08 1.147e-09
+    14   828 mobility[55]                 4.363e-08 1 2.972e-08 6.361e-08 1.147e-09
+    15   944 piece_placement[5]           9.64e-07 1 2.528e-08 2.879e-09 2.249e-08
+   param 484 (psqt_eg[knight][h5]): rank 1058 of 1214 by error, 0; |analytic| 0, the 0th smallest of 823; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 79 of 1214 by error, 3.532e-09; |analytic| 3.586e-06, the 326th smallest of 823; resolution 7.741e-10; with wide sums 1.765e-09
+   param 655 (psqt_eg[queen][c7]): rank 243 of 1214 by error, 8.78e-10; |analytic| 2.955e-06, the 288th smallest of 823; resolution 9.394e-10; with wide sums 6.872e-11
+   param 1132 (ks_defenders[1]): rank 235 of 1214 by error, 9.365e-10; |analytic| 2.998e-05, the 746th smallest of 823; resolution 2.083e-10; with wide sums 7.394e-11
+   param 1163 (ks_curve[16]): rank 9 of 1214 by error, 3.766e-08; |analytic| 4.603e-08, the 9th smallest of 823; resolution 6.03e-08; with wide sums 9.707e-10
+   error / resolution: under 1 916, 1 to 2 166, 2 to 3 61, 3 or more 71
+   decades of error: 1e-99..: 391, 1e-13..: 2, 1e-12..: 6, 1e-11..: 100, 1e-10..: 489, 1e-9..: 198, 1e-8..: 27, 1e-7..: 1
+== a3-R1_contract_off: 1214 columns; DIST-HEAD case gradient rows 138 h 0.01; DIST-TAIL worst 2.31683e-07 at 877 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 4.0573e-08 at 774 (mobility[1]); past the bound 0, past bound / 10 0; next 811 3.84e-08, 761 3.29e-08, 966 2.86e-08, 791 2.33e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 391, the largest such error 0
+   of the other 823, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 877 mobility[104] |g| 8.82e-09 res 3.15e-07 err 2.32e-07; 857 mobility[84] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 882 mobility[109] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 1.19e-07 err 4.57e-08; 878 mobility[105] |g| 2.66e-08 res 1.04e-07 err 5.42e-08; 181 psqt_mg[bishop][a2] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 292 psqt_mg[queen][h5] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 828 mobility[55] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 1163 ks_curve[16] |g| 4.6e-08 res 6.03e-08 err 3.77e-08; 761 psqt_eg[king][e2] |g| 5.35e-08 res 5.19e-08 err 4.57e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   877 mobility[104]                8.823e-09 1 2.317e-07 3.146e-07 1.431e-09
+     2     0 material[pawn]               1.212e-06 8 9.528e-08 1.832e-08 4.196e-10
+     3   857 mobility[84]                 1.462e-08 1 9.268e-08 1.898e-07 9.053e-10
+     4   882 mobility[109]                1.462e-08 1 9.268e-08 1.898e-07 9.053e-10
+     5   878 mobility[105]                2.66e-08 1 5.416e-08 1.044e-07 9.263e-11
+     6   761 psqt_eg[king][e2]            5.347e-08 1 4.574e-08 5.191e-08 3.289e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 4.568e-08 1.193e-07 8.521e-11
+     8   774 mobility[1]                  5.214e-07 1 4.355e-08 5.323e-09 4.057e-08
+     9  1163 ks_curve[16]                 4.603e-08 1 3.766e-08 6.03e-08 9.707e-10
+    10   864 mobility[91]                 8.865e-08 1 3.731e-08 3.131e-08 6.364e-09
+    11   966 passed_advance[11]           1.27e-07 1 3.538e-08 2.186e-08 2.859e-08
+    12   181 psqt_mg[bishop][a2]          4.363e-08 1 2.972e-08 6.361e-08 1.147e-09
+    13   292 psqt_mg[queen][h5]           4.363e-08 1 2.972e-08 6.361e-08 1.147e-09
+    14   828 mobility[55]                 4.363e-08 1 2.972e-08 6.361e-08 1.147e-09
+    15   944 piece_placement[5]           9.64e-07 1 2.528e-08 2.879e-09 2.249e-08
+   param 484 (psqt_eg[knight][h5]): rank 1058 of 1214 by error, 0; |analytic| 0, the 0th smallest of 823; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 79 of 1214 by error, 3.532e-09; |analytic| 3.586e-06, the 326th smallest of 823; resolution 7.741e-10; with wide sums 1.765e-09
+   param 655 (psqt_eg[queen][c7]): rank 243 of 1214 by error, 8.78e-10; |analytic| 2.955e-06, the 288th smallest of 823; resolution 9.394e-10; with wide sums 6.872e-11
+   param 1132 (ks_defenders[1]): rank 235 of 1214 by error, 9.365e-10; |analytic| 2.998e-05, the 746th smallest of 823; resolution 2.083e-10; with wide sums 7.394e-11
+   param 1163 (ks_curve[16]): rank 9 of 1214 by error, 3.766e-08; |analytic| 4.603e-08, the 9th smallest of 823; resolution 6.03e-08; with wide sums 9.707e-10
+   error / resolution: under 1 916, 1 to 2 166, 2 to 3 61, 3 or more 71
+   decades of error: 1e-99..: 391, 1e-13..: 2, 1e-12..: 6, 1e-11..: 100, 1e-10..: 489, 1e-9..: 198, 1e-8..: 27, 1e-7..: 1
+== a3-D2_O2: 1214 columns; DIST-HEAD case gradient rows 138 h 0.01; DIST-TAIL worst 2.31683e-07 at 877 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 4.05756e-08 at 774 (mobility[1]); past the bound 0, past bound / 10 0; next 811 3.84e-08, 761 3.3e-08, 966 2.86e-08, 791 2.32e-08
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 391, the largest such error 0
+   of the other 823, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 877 mobility[104] |g| 8.82e-09 res 3.15e-07 err 2.32e-07; 857 mobility[84] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 882 mobility[109] |g| 1.46e-08 res 1.9e-07 err 9.27e-08; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 1.19e-07 err 4.57e-08; 878 mobility[105] |g| 2.66e-08 res 1.04e-07 err 5.42e-08; 181 psqt_mg[bishop][a2] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 292 psqt_mg[queen][h5] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 828 mobility[55] |g| 4.36e-08 res 6.36e-08 err 2.97e-08; 1163 ks_curve[16] |g| 4.6e-08 res 6.03e-08 err 3.77e-08; 761 psqt_eg[king][e2] |g| 5.35e-08 res 5.19e-08 err 4.57e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   877 mobility[104]                8.823e-09 1 2.317e-07 3.146e-07 1.584e-09
+     2     0 material[pawn]               1.212e-06 8 9.528e-08 1.832e-08 4.017e-10
+     3   857 mobility[84]                 1.462e-08 1 9.268e-08 1.898e-07 9.98e-10
+     4   882 mobility[109]                1.462e-08 1 9.268e-08 1.898e-07 9.98e-10
+     5   878 mobility[105]                2.66e-08 1 5.416e-08 1.044e-07 9.263e-11
+     6   761 psqt_eg[king][e2]            5.347e-08 1 4.574e-08 5.191e-08 3.297e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 4.568e-08 1.193e-07 2.698e-11
+     8   774 mobility[1]                  5.214e-07 1 3.822e-08 5.323e-09 4.058e-08
+     9  1163 ks_curve[16]                 4.603e-08 1 3.766e-08 6.03e-08 9.707e-10
+    10   864 mobility[91]                 8.865e-08 1 3.731e-08 3.131e-08 7.021e-09
+    11   966 passed_advance[11]           1.27e-07 1 3.538e-08 2.186e-08 2.859e-08
+    12   181 psqt_mg[bishop][a2]          4.363e-08 1 2.972e-08 6.361e-08 1.178e-09
+    13   292 psqt_mg[queen][h5]           4.363e-08 1 2.972e-08 6.361e-08 1.178e-09
+    14   828 mobility[55]                 4.363e-08 1 2.972e-08 6.361e-08 1.178e-09
+    15   485 psqt_eg[knight][a4]          1.395e-07 1 2.467e-08 1.99e-08 4.45e-10
+   param 484 (psqt_eg[knight][h5]): rank 1058 of 1214 by error, 0; |analytic| 0, the 0th smallest of 823; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 81 of 1214 by error, 3.532e-09; |analytic| 3.586e-06, the 326th smallest of 823; resolution 7.741e-10; with wide sums 1.765e-09
+   param 655 (psqt_eg[queen][c7]): rank 243 of 1214 by error, 8.78e-10; |analytic| 2.955e-06, the 288th smallest of 823; resolution 9.394e-10; with wide sums 6.918e-11
+   param 1132 (ks_defenders[1]): rank 235 of 1214 by error, 9.365e-10; |analytic| 2.998e-05, the 746th smallest of 823; resolution 2.083e-10; with wide sums 7.017e-11
+   param 1163 (ks_curve[16]): rank 9 of 1214 by error, 3.766e-08; |analytic| 4.603e-08, the 9th smallest of 823; resolution 6.03e-08; with wide sums 9.707e-10
+   error / resolution: under 1 917, 1 to 2 161, 2 to 3 66, 3 or more 70
+   decades of error: 1e-99..: 391, 1e-13..: 2, 1e-12..: 6, 1e-11..: 100, 1e-10..: 488, 1e-9..: 198, 1e-8..: 28, 1e-7..: 1
+== a3-D0 against a3-R0: B1 steps that differ: 12; analytic gradients that differ: 198; central differences that differ: 77 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 6.57e-10
+   the five that grew most: 774 3.82e-08 -> 4.35e-08; 944 2.24e-08 -> 2.53e-08; 131 4.72e-10 -> 1.68e-09; 663 5.47e-11 -> 1.16e-09; 185 5.02e-09 -> 5.71e-09
+== a3-R1_contract_off against a3-R0: B1 steps that differ: 12; analytic gradients that differ: 198; central differences that differ: 77 of 1214, the two mean errors apart by at most 1 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 6.57e-10
+   the five that grew most: 774 3.82e-08 -> 4.35e-08; 944 2.24e-08 -> 2.53e-08; 131 4.72e-10 -> 1.68e-09; 663 5.47e-11 -> 1.16e-09; 185 5.02e-09 -> 5.71e-09
+== a3-D2_O2 against a3-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 1214, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 9.53e-08 -> 9.53e-08; 1 1.95e-10 -> 1.95e-10; 2 9.45e-11 -> 9.45e-11; 3 1.4e-10 -> 1.4e-10; 4 2.33e-10 -> 2.33e-10
+
+##### case clamp, this checkout: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R0/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/D0/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R1_contract_off/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/D2_O2/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/P1_O2_contract_off/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R4_no_march/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R8_O0/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-head/R13_no_fma/dist_clamp.txt
+== head-R0: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.03619e-08 at 913 (king_safety[8]); past the bound 0, past bound / 10 0; next 177 8.1e-09, 1211 6.69e-09, 778 6.41e-09, 1156 3.89e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 5.65e-08; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.993e-09
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3    52 psqt_mg[pawn][h3]            2.129e-07 1 6.31e-08 2.607e-08 3.238e-09
+     4   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.211e-10
+     5   177 psqt_mg[bishop][e3]          1.165e-07 1 5.649e-08 4.767e-08 8.101e-09
+     6  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.306e-09
+     7   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.036e-08
+     8  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 6.693e-09
+     9   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.175e-09
+    10   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    11   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 1.067e-10
+    12   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+    13   882 mobility[109]                1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+    14   920 king_safety[15]              2.598e-06 3 1.89e-08 6.409e-09 3.884e-10
+    15  1121 ks_checks[0]                 4.964e-07 1 1.754e-08 1.118e-08 1.384e-09
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 627 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.178e-11
+   param 655 (psqt_eg[queen][c7]): rank 716 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 1.639e-11
+   param 1163 (ks_curve[16]): rank 16 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1050, 1 to 2 131, 2 to 3 26, 3 or more 7
+   decades of error: 1e-99..: 397, 1e-16..: 1, 1e-12..: 7, 1e-11..: 130, 1e-10..: 426, 1e-9..: 222, 1e-8..: 30, 1e-7..: 1
+== head-D0: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.12912e-08 at 641 (psqt_eg[rook][e1]); past the bound 0, past bound / 10 0; next 913 1.02e-08, 177 8.08e-09, 1211 5.84e-09, 1156 4.26e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 8.82e-09; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.129e-08
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.901e-10
+     4  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.318e-09
+     5    52 psqt_mg[pawn][h3]            2.129e-07 1 3.703e-08 2.607e-08 3.251e-09
+     6   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.017e-08
+     7  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 5.837e-09
+     8   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.304e-09
+     9   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    10   236 psqt_mg[rook][h4]            1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    11  1105 threat_king[0]               1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    12   378 psqt_mg[king][f2]            3.821e-07 1 2.403e-08 1.453e-08 2.925e-10
+    13   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 2.766e-10
+    14  1156 ks_curve[9]                  2.043e-07 1.046 2.21e-08 2.841e-08 4.263e-09
+    15   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 633 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.769e-11
+   param 655 (psqt_eg[queen][c7]): rank 719 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 2.119e-11
+   param 1163 (ks_curve[16]): rank 18 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1038, 1 to 2 138, 2 to 3 30, 3 or more 8
+   decades of error: 1e-99..: 397, 1e-15..: 1, 1e-12..: 8, 1e-11..: 123, 1e-10..: 432, 1e-9..: 214, 1e-8..: 38, 1e-7..: 1
+== head-R1_contract_off: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.12912e-08 at 641 (psqt_eg[rook][e1]); past the bound 0, past bound / 10 0; next 913 1.02e-08, 177 8.08e-09, 1211 5.84e-09, 1156 4.26e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 8.82e-09; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.129e-08
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.901e-10
+     4  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.318e-09
+     5    52 psqt_mg[pawn][h3]            2.129e-07 1 3.703e-08 2.607e-08 3.251e-09
+     6   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.017e-08
+     7  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 5.837e-09
+     8   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.304e-09
+     9   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    10   236 psqt_mg[rook][h4]            1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    11  1105 threat_king[0]               1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    12   378 psqt_mg[king][f2]            3.821e-07 1 2.403e-08 1.453e-08 2.925e-10
+    13   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 2.766e-10
+    14  1156 ks_curve[9]                  2.043e-07 1.046 2.21e-08 2.841e-08 4.263e-09
+    15   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 633 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.769e-11
+   param 655 (psqt_eg[queen][c7]): rank 719 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 2.119e-11
+   param 1163 (ks_curve[16]): rank 18 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1038, 1 to 2 138, 2 to 3 30, 3 or more 8
+   decades of error: 1e-99..: 397, 1e-15..: 1, 1e-12..: 8, 1e-11..: 123, 1e-10..: 432, 1e-9..: 214, 1e-8..: 38, 1e-7..: 1
+== head-D2_O2: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.03619e-08 at 913 (king_safety[8]); past the bound 0, past bound / 10 0; next 177 8.1e-09, 1211 6.69e-09, 778 6.41e-09, 1156 3.89e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 5.65e-08; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.993e-09
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3    52 psqt_mg[pawn][h3]            2.129e-07 1 6.31e-08 2.607e-08 3.238e-09
+     4   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.211e-10
+     5   177 psqt_mg[bishop][e3]          1.165e-07 1 5.649e-08 4.767e-08 8.101e-09
+     6  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.306e-09
+     7   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.036e-08
+     8  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 6.693e-09
+     9   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.175e-09
+    10   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    11   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 1.067e-10
+    12   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+    13   882 mobility[109]                1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+    14   920 king_safety[15]              2.598e-06 3 1.89e-08 6.409e-09 3.884e-10
+    15  1121 ks_checks[0]                 4.964e-07 1 1.754e-08 1.118e-08 1.384e-09
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 627 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.178e-11
+   param 655 (psqt_eg[queen][c7]): rank 716 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 1.639e-11
+   param 1163 (ks_curve[16]): rank 16 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1050, 1 to 2 131, 2 to 3 26, 3 or more 7
+   decades of error: 1e-99..: 397, 1e-16..: 1, 1e-12..: 7, 1e-11..: 130, 1e-10..: 426, 1e-9..: 222, 1e-8..: 30, 1e-7..: 1
+== head-P1_O2_contract_off: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.12912e-08 at 641 (psqt_eg[rook][e1]); past the bound 0, past bound / 10 0; next 913 1.02e-08, 177 8.08e-09, 1211 5.84e-09, 1156 4.26e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 8.82e-09; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.129e-08
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.901e-10
+     4  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.318e-09
+     5    52 psqt_mg[pawn][h3]            2.129e-07 1 3.703e-08 2.607e-08 3.251e-09
+     6   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.017e-08
+     7  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 5.837e-09
+     8   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.304e-09
+     9   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    10   236 psqt_mg[rook][h4]            1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    11  1105 threat_king[0]               1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    12   378 psqt_mg[king][f2]            3.821e-07 1 2.403e-08 1.453e-08 2.925e-10
+    13   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 2.766e-10
+    14  1156 ks_curve[9]                  2.043e-07 1.046 2.21e-08 2.841e-08 4.263e-09
+    15   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 633 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.769e-11
+   param 655 (psqt_eg[queen][c7]): rank 719 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 2.119e-11
+   param 1163 (ks_curve[16]): rank 18 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1038, 1 to 2 138, 2 to 3 30, 3 or more 8
+   decades of error: 1e-99..: 397, 1e-15..: 1, 1e-12..: 8, 1e-11..: 123, 1e-10..: 432, 1e-9..: 214, 1e-8..: 38, 1e-7..: 1
+== head-R4_no_march: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.12912e-08 at 641 (psqt_eg[rook][e1]); past the bound 0, past bound / 10 0; next 913 1.02e-08, 177 8.08e-09, 1211 5.84e-09, 1156 4.26e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 8.82e-09; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.129e-08
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.901e-10
+     4  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.318e-09
+     5    52 psqt_mg[pawn][h3]            2.129e-07 1 3.703e-08 2.607e-08 3.251e-09
+     6   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.017e-08
+     7  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 5.837e-09
+     8   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.304e-09
+     9   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    10   236 psqt_mg[rook][h4]            1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    11  1105 threat_king[0]               1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    12   378 psqt_mg[king][f2]            3.821e-07 1 2.403e-08 1.453e-08 2.925e-10
+    13   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 2.766e-10
+    14  1156 ks_curve[9]                  2.043e-07 1.046 2.21e-08 2.841e-08 4.263e-09
+    15   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 633 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.769e-11
+   param 655 (psqt_eg[queen][c7]): rank 719 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 2.119e-11
+   param 1163 (ks_curve[16]): rank 18 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1038, 1 to 2 138, 2 to 3 30, 3 or more 8
+   decades of error: 1e-99..: 397, 1e-15..: 1, 1e-12..: 8, 1e-11..: 123, 1e-10..: 432, 1e-9..: 214, 1e-8..: 38, 1e-7..: 1
+== head-R8_O0: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.12912e-08 at 641 (psqt_eg[rook][e1]); past the bound 0, past bound / 10 0; next 913 1.02e-08, 177 8.08e-09, 1211 5.84e-09, 1156 4.26e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 8.82e-09; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.129e-08
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.901e-10
+     4  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.318e-09
+     5    52 psqt_mg[pawn][h3]            2.129e-07 1 3.703e-08 2.607e-08 3.251e-09
+     6   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.017e-08
+     7  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 5.837e-09
+     8   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.304e-09
+     9   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    10   236 psqt_mg[rook][h4]            1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    11  1105 threat_king[0]               1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    12   378 psqt_mg[king][f2]            3.821e-07 1 2.403e-08 1.453e-08 2.925e-10
+    13   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 2.766e-10
+    14  1156 ks_curve[9]                  2.043e-07 1.046 2.21e-08 2.841e-08 4.263e-09
+    15   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 633 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.769e-11
+   param 655 (psqt_eg[queen][c7]): rank 719 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 2.119e-11
+   param 1163 (ks_curve[16]): rank 18 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1038, 1 to 2 138, 2 to 3 30, 3 or more 8
+   decades of error: 1e-99..: 397, 1e-15..: 1, 1e-12..: 8, 1e-11..: 123, 1e-10..: 432, 1e-9..: 214, 1e-8..: 38, 1e-7..: 1
+== head-R13_no_fma: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 1.14734e-07 at 641 of 1214, over 132 rows
+   past the bound: 0; past bound / 10: 1; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 1.12912e-08 at 641 (psqt_eg[rook][e1]); past the bound 0, past bound / 10 0; next 913 1.02e-08, 177 8.08e-09, 1211 5.84e-09, 1156 4.26e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 397, the largest such error 0
+   of the other 817, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 3
+   the coarsest ten: 641 psqt_eg[rook][e1] |g| 9.33e-09 res 5.95e-07 err 1.15e-07; 141 psqt_mg[bishop][a7] |g| 2.07e-08 res 2.68e-07 err 9.61e-08; 1163 ks_curve[16] |g| 5.25e-08 res 1.06e-07 err 1.59e-08; 525 psqt_eg[bishop][a7] |g| 7.86e-08 res 7.07e-08 err 5.93e-08; 177 psqt_mg[bishop][e3] |g| 1.16e-07 res 4.77e-08 err 8.82e-09; 1211 space[3] |g| 1.61e-06 res 4.49e-08 err 3.11e-08; 913 king_safety[8] |g| 1.89e-07 res 4.41e-08 err 3.4e-08; 353 psqt_mg[king][e5] |g| 1.27e-07 res 4.38e-08 err 4.25e-09; 485 psqt_eg[knight][a4] |g| 1.38e-07 res 4.03e-08 err 8.4e-09; 181 psqt_mg[bishop][a2] |g| 1.52e-07 res 3.65e-08 err 3.41e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   641 psqt_eg[rook][e1]            9.328e-09 1 1.147e-07 5.951e-07 1.129e-08
+     2   141 psqt_mg[bishop][a7]          2.068e-08 1 9.612e-08 2.685e-07 2.314e-10
+     3   525 psqt_eg[bishop][a7]          7.857e-08 1 5.931e-08 7.065e-08 3.901e-10
+     4  1206 outposts[16]                 2.296e-07 1 4.437e-08 2.417e-08 1.318e-09
+     5    52 psqt_mg[pawn][h3]            2.129e-07 1 3.703e-08 2.607e-08 3.251e-09
+     6   913 king_safety[8]               1.889e-07 1.5 3.4e-08 4.408e-08 1.017e-08
+     7  1211 space[3]                     1.606e-06 13 3.106e-08 4.492e-08 5.837e-09
+     8   862 mobility[89]                 2.103e-07 1 2.552e-08 2.64e-08 2.304e-09
+     9   413 psqt_eg[pawn][a5]            3.317e-07 1 2.447e-08 1.674e-08 1.603e-09
+    10   236 psqt_mg[rook][h4]            1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    11  1105 threat_king[0]               1.985e-07 1 2.42e-08 2.796e-08 6.265e-11
+    12   378 psqt_mg[king][f2]            3.821e-07 1 2.403e-08 1.453e-08 2.925e-10
+    13   877 mobility[104]                1.595e-07 1 2.39e-08 3.48e-08 2.766e-10
+    14  1156 ks_curve[9]                  2.043e-07 1.046 2.21e-08 2.841e-08 4.263e-09
+    15   857 mobility[84]                 1.731e-07 1 1.904e-08 3.206e-08 6.382e-11
+   param 484 (psqt_eg[knight][h5]): rank 1056 of 1214 by error, 0; |analytic| 0, the 0th smallest of 817; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 633 of 1214 by error, 1.62e-10; |analytic| 1.374e-05, the 572th smallest of 817; resolution 4.04e-10; with wide sums 1.769e-11
+   param 655 (psqt_eg[queen][c7]): rank 719 of 1214 by error, 6.151e-11; |analytic| 7.877e-06, the 436th smallest of 817; resolution 7.048e-10; with wide sums 1.196e-11
+   param 1132 (ks_defenders[1]): rank 242 of 1214 by error, 1.065e-09; |analytic| 2.538e-05, the 707th smallest of 817; resolution 4.921e-10; with wide sums 2.119e-11
+   param 1163 (ks_curve[16]): rank 18 of 1214 by error, 1.594e-08; |analytic| 5.249e-08, the 3th smallest of 817; resolution 1.057e-07; with wide sums 1.708e-10
+   error / resolution: under 1 1038, 1 to 2 138, 2 to 3 30, 3 or more 8
+   decades of error: 1e-99..: 397, 1e-15..: 1, 1e-12..: 8, 1e-11..: 123, 1e-10..: 432, 1e-9..: 214, 1e-8..: 38, 1e-7..: 1
+== head-D0 against head-R0: B1 steps that differ: 13; analytic gradients that differ: 180; central differences that differ: 203 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 9.3e-09
+   the five that grew most: 236 3.76e-09 -> 2.42e-08; 1105 3.76e-09 -> 2.42e-08; 1156 6.31e-09 -> 2.21e-08; 378 9.5e-09 -> 2.4e-08; 424 1.72e-09 -> 1.47e-08
+== head-R1_contract_off against head-R0: B1 steps that differ: 13; analytic gradients that differ: 180; central differences that differ: 203 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 9.3e-09
+   the five that grew most: 236 3.76e-09 -> 2.42e-08; 1105 3.76e-09 -> 2.42e-08; 1156 6.31e-09 -> 2.21e-08; 378 9.5e-09 -> 2.4e-08; 424 1.72e-09 -> 1.47e-08
+== head-D2_O2 against head-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 1214, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 6.53e-11 -> 6.53e-11; 1 4.98e-09 -> 4.98e-09; 2 4.28e-10 -> 4.28e-10; 3 1.73e-12 -> 1.73e-12; 4 1.33e-10 -> 1.33e-10
+== head-P1_O2_contract_off against head-R0: B1 steps that differ: 13; analytic gradients that differ: 180; central differences that differ: 203 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 9.3e-09
+   the five that grew most: 236 3.76e-09 -> 2.42e-08; 1105 3.76e-09 -> 2.42e-08; 1156 6.31e-09 -> 2.21e-08; 378 9.5e-09 -> 2.4e-08; 424 1.72e-09 -> 1.47e-08
+== head-R4_no_march against head-R0: B1 steps that differ: 13; analytic gradients that differ: 180; central differences that differ: 203 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 9.3e-09
+   the five that grew most: 236 3.76e-09 -> 2.42e-08; 1105 3.76e-09 -> 2.42e-08; 1156 6.31e-09 -> 2.21e-08; 378 9.5e-09 -> 2.4e-08; 424 1.72e-09 -> 1.47e-08
+== head-R8_O0 against head-R0: B1 steps that differ: 13; analytic gradients that differ: 180; central differences that differ: 203 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 9.3e-09
+   the five that grew most: 236 3.76e-09 -> 2.42e-08; 1105 3.76e-09 -> 2.42e-08; 1156 6.31e-09 -> 2.21e-08; 378 9.5e-09 -> 2.4e-08; 424 1.72e-09 -> 1.47e-08
+== head-R13_no_fma against head-R0: B1 steps that differ: 13; analytic gradients that differ: 180; central differences that differ: 203 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 9.3e-09
+   the five that grew most: 236 3.76e-09 -> 2.42e-08; 1105 3.76e-09 -> 2.42e-08; 1156 6.31e-09 -> 2.21e-08; 378 9.5e-09 -> 2.4e-08; 424 1.72e-09 -> 1.47e-08
+
+##### case clamp, tree land: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/R0/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/D0/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/R1_contract_off/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-land/D2_O2/dist_clamp.txt
+== land-R0: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 6.37971e-06 at 1163 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 3; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 6.88091e-08 at 1163 (ks_curve[16]); past the bound 0, past bound / 10 0; next 437 1.82e-08, 58 5.45e-09, 862 2.69e-09, 1156 2.33e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 399, the largest such error 0
+   of the other 815, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 4
+   the coarsest ten: 1163 ks_curve[16] |g| 5.85e-10 res 9.5e-06 err 6.38e-06; 74 psqt_mg[knight][f8] |g| 1.51e-08 res 3.67e-07 err 1.53e-07; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 2.28e-07 err 2.5e-07; 437 psqt_eg[pawn][a2] |g| 3.11e-08 res 1.79e-07 err 8.77e-08; 14 psqt_mg[pawn][b7] |g| 6.58e-08 res 8.44e-08 err 8.2e-08; 878 mobility[105] |g| 7.9e-08 res 7.03e-08 err 1.31e-09; 857 mobility[84] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 882 mobility[109] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 877 mobility[104] |g| 9.16e-08 res 6.06e-08 err 2.37e-08; 525 psqt_eg[bishop][a7] |g| 9.25e-08 res 6e-08 err 3.37e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1163 ks_curve[16]                 5.845e-10 1 6.38e-06 9.497e-06 6.881e-08
+     2   141 psqt_mg[bishop][a7]          2.433e-08 1 2.499e-07 2.281e-07 1.123e-10
+     3    74 psqt_mg[knight][f8]          1.511e-08 1 1.526e-07 3.675e-07 4.727e-10
+     4   437 psqt_eg[pawn][a2]            3.105e-08 1 8.773e-08 1.788e-07 1.823e-08
+     5    14 psqt_mg[pawn][b7]            6.579e-08 1 8.202e-08 8.438e-08 3.967e-10
+     6   800 mobility[27]                 2.056e-07 1 5.724e-08 2.7e-08 1.609e-09
+     7   525 psqt_eg[bishop][a7]          9.246e-08 1 3.373e-08 6.004e-08 3.685e-10
+     8   353 psqt_mg[king][e5]            1.604e-07 1 2.661e-08 3.461e-08 6.181e-10
+     9   877 mobility[104]                9.163e-08 1 2.367e-08 6.058e-08 3.249e-10
+    10   836 mobility[63]                 2.107e-07 1 2.366e-08 2.635e-08 2.368e-10
+    11   219 psqt_mg[rook][g6]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    12   373 psqt_mg[king][a2]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    13  1032 doubled_files[3]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    14  1034 doubled_files[5]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    15  1044 backward_ranks[1]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+   param 484 (psqt_eg[knight][h5]): rank 1052 of 1214 by error, 0; |analytic| 0, the 0th smallest of 815; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 347 of 1214 by error, 7.128e-10; |analytic| 1.284e-05, the 574th smallest of 815; resolution 4.323e-10; with wide sums 4.638e-11
+   param 655 (psqt_eg[queen][c7]): rank 550 of 1214 by error, 2.876e-10; |analytic| 7.246e-06, the 446th smallest of 815; resolution 7.661e-10; with wide sums 1.356e-11
+   param 1132 (ks_defenders[1]): rank 60 of 1214 by error, 7.212e-09; |analytic| 4.691e-06, the 340th smallest of 815; resolution 2.663e-09; with wide sums 4.334e-10
+   param 1163 (ks_curve[16]): rank 1 of 1214 by error, 6.38e-06; |analytic| 5.845e-10, the 1th smallest of 815; resolution 9.497e-06; with wide sums 6.881e-08
+   error / resolution: under 1 996, 1 to 2 181, 2 to 3 26, 3 or more 11
+   decades of error: 1e-99..: 399, 1e-12..: 8, 1e-11..: 108, 1e-10..: 401, 1e-9..: 256, 1e-8..: 39, 1e-7..: 2, 1e-6..: 1
+== land-D0: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 6.37971e-06 at 1163 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 3; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 6.41721e-08 at 1163 (ks_curve[16]); past the bound 0, past bound / 10 0; next 437 1.38e-08, 58 5.39e-09, 862 2.69e-09, 177 2.32e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 399, the largest such error 0
+   of the other 815, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 4
+   the coarsest ten: 1163 ks_curve[16] |g| 5.85e-10 res 9.5e-06 err 6.38e-06; 74 psqt_mg[knight][f8] |g| 1.51e-08 res 3.67e-07 err 1.53e-07; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 2.28e-07 err 2.5e-07; 437 psqt_eg[pawn][a2] |g| 3.11e-08 res 1.79e-07 err 8.77e-08; 14 psqt_mg[pawn][b7] |g| 6.58e-08 res 8.44e-08 err 8.2e-08; 878 mobility[105] |g| 7.9e-08 res 7.03e-08 err 1.31e-09; 857 mobility[84] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 882 mobility[109] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 877 mobility[104] |g| 9.16e-08 res 6.06e-08 err 2.37e-08; 525 psqt_eg[bishop][a7] |g| 9.25e-08 res 6e-08 err 3.37e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1163 ks_curve[16]                 5.845e-10 1 6.38e-06 9.497e-06 6.417e-08
+     2   141 psqt_mg[bishop][a7]          2.433e-08 1 2.499e-07 2.281e-07 1.123e-10
+     3    74 psqt_mg[knight][f8]          1.511e-08 1 1.526e-07 3.675e-07 4.727e-10
+     4   437 psqt_eg[pawn][a2]            3.105e-08 1 8.773e-08 1.788e-07 1.378e-08
+     5    14 psqt_mg[pawn][b7]            6.579e-08 1 8.202e-08 8.438e-08 3.967e-10
+     6   800 mobility[27]                 2.056e-07 1 5.724e-08 2.7e-08 1.635e-09
+     7   525 psqt_eg[bishop][a7]          9.246e-08 1 3.373e-08 6.004e-08 3.685e-10
+     8   353 psqt_mg[king][e5]            1.604e-07 1 2.661e-08 3.461e-08 6.181e-10
+     9   877 mobility[104]                9.163e-08 1 2.367e-08 6.058e-08 3.249e-10
+    10   836 mobility[63]                 2.107e-07 1 2.366e-08 2.635e-08 2.368e-10
+    11   219 psqt_mg[rook][g6]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    12   373 psqt_mg[king][a2]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    13  1032 doubled_files[3]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    14  1034 doubled_files[5]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    15  1044 backward_ranks[1]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+   param 484 (psqt_eg[knight][h5]): rank 1052 of 1214 by error, 0; |analytic| 0, the 0th smallest of 815; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 346 of 1214 by error, 7.128e-10; |analytic| 1.284e-05, the 574th smallest of 815; resolution 4.323e-10; with wide sums 4.638e-11
+   param 655 (psqt_eg[queen][c7]): rank 535 of 1214 by error, 2.876e-10; |analytic| 7.246e-06, the 446th smallest of 815; resolution 7.661e-10; with wide sums 1.356e-11
+   param 1132 (ks_defenders[1]): rank 62 of 1214 by error, 7.212e-09; |analytic| 4.691e-06, the 340th smallest of 815; resolution 2.663e-09; with wide sums 3.385e-10
+   param 1163 (ks_curve[16]): rank 1 of 1214 by error, 6.38e-06; |analytic| 5.845e-10, the 1th smallest of 815; resolution 9.497e-06; with wide sums 6.417e-08
+   error / resolution: under 1 1002, 1 to 2 179, 2 to 3 21, 3 or more 12
+   decades of error: 1e-99..: 399, 1e-13..: 1, 1e-12..: 9, 1e-11..: 109, 1e-10..: 400, 1e-9..: 252, 1e-8..: 41, 1e-7..: 2, 1e-6..: 1
+== land-R1_contract_off: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 6.37971e-06 at 1163 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 3; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 6.41721e-08 at 1163 (ks_curve[16]); past the bound 0, past bound / 10 0; next 437 1.38e-08, 58 5.39e-09, 862 2.69e-09, 177 2.32e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 399, the largest such error 0
+   of the other 815, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 4
+   the coarsest ten: 1163 ks_curve[16] |g| 5.85e-10 res 9.5e-06 err 6.38e-06; 74 psqt_mg[knight][f8] |g| 1.51e-08 res 3.67e-07 err 1.53e-07; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 2.28e-07 err 2.5e-07; 437 psqt_eg[pawn][a2] |g| 3.11e-08 res 1.79e-07 err 8.77e-08; 14 psqt_mg[pawn][b7] |g| 6.58e-08 res 8.44e-08 err 8.2e-08; 878 mobility[105] |g| 7.9e-08 res 7.03e-08 err 1.31e-09; 857 mobility[84] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 882 mobility[109] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 877 mobility[104] |g| 9.16e-08 res 6.06e-08 err 2.37e-08; 525 psqt_eg[bishop][a7] |g| 9.25e-08 res 6e-08 err 3.37e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1163 ks_curve[16]                 5.845e-10 1 6.38e-06 9.497e-06 6.417e-08
+     2   141 psqt_mg[bishop][a7]          2.433e-08 1 2.499e-07 2.281e-07 1.123e-10
+     3    74 psqt_mg[knight][f8]          1.511e-08 1 1.526e-07 3.675e-07 4.727e-10
+     4   437 psqt_eg[pawn][a2]            3.105e-08 1 8.773e-08 1.788e-07 1.378e-08
+     5    14 psqt_mg[pawn][b7]            6.579e-08 1 8.202e-08 8.438e-08 3.967e-10
+     6   800 mobility[27]                 2.056e-07 1 5.724e-08 2.7e-08 1.635e-09
+     7   525 psqt_eg[bishop][a7]          9.246e-08 1 3.373e-08 6.004e-08 3.685e-10
+     8   353 psqt_mg[king][e5]            1.604e-07 1 2.661e-08 3.461e-08 6.181e-10
+     9   877 mobility[104]                9.163e-08 1 2.367e-08 6.058e-08 3.249e-10
+    10   836 mobility[63]                 2.107e-07 1 2.366e-08 2.635e-08 2.368e-10
+    11   219 psqt_mg[rook][g6]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    12   373 psqt_mg[king][a2]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    13  1032 doubled_files[3]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    14  1034 doubled_files[5]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    15  1044 backward_ranks[1]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+   param 484 (psqt_eg[knight][h5]): rank 1052 of 1214 by error, 0; |analytic| 0, the 0th smallest of 815; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 346 of 1214 by error, 7.128e-10; |analytic| 1.284e-05, the 574th smallest of 815; resolution 4.323e-10; with wide sums 4.638e-11
+   param 655 (psqt_eg[queen][c7]): rank 535 of 1214 by error, 2.876e-10; |analytic| 7.246e-06, the 446th smallest of 815; resolution 7.661e-10; with wide sums 1.356e-11
+   param 1132 (ks_defenders[1]): rank 62 of 1214 by error, 7.212e-09; |analytic| 4.691e-06, the 340th smallest of 815; resolution 2.663e-09; with wide sums 3.385e-10
+   param 1163 (ks_curve[16]): rank 1 of 1214 by error, 6.38e-06; |analytic| 5.845e-10, the 1th smallest of 815; resolution 9.497e-06; with wide sums 6.417e-08
+   error / resolution: under 1 1002, 1 to 2 179, 2 to 3 21, 3 or more 12
+   decades of error: 1e-99..: 399, 1e-13..: 1, 1e-12..: 9, 1e-11..: 109, 1e-10..: 400, 1e-9..: 252, 1e-8..: 41, 1e-7..: 2, 1e-6..: 1
+== land-D2_O2: 1214 columns; DIST-HEAD case clamp rows 132 h 0.005; DIST-TAIL worst 6.37971e-06 at 1163 of 1214, over 132 rows
+   past the bound: 1; past bound / 10: 3; columns with B1's scale above 1: 129
+   the same difference with its two means summed in long double: worst 6.88091e-08 at 1163 (ks_curve[16]); past the bound 0, past bound / 10 0; next 437 1.82e-08, 58 5.45e-09, 862 2.69e-09, 1156 2.33e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 399, the largest such error 0
+   of the other 815, resolution (one ulp of the mean error in the relative error) at or past the bound: 1; past bound / 10: 4
+   the coarsest ten: 1163 ks_curve[16] |g| 5.85e-10 res 9.5e-06 err 6.38e-06; 74 psqt_mg[knight][f8] |g| 1.51e-08 res 3.67e-07 err 1.53e-07; 141 psqt_mg[bishop][a7] |g| 2.43e-08 res 2.28e-07 err 2.5e-07; 437 psqt_eg[pawn][a2] |g| 3.11e-08 res 1.79e-07 err 8.77e-08; 14 psqt_mg[pawn][b7] |g| 6.58e-08 res 8.44e-08 err 8.2e-08; 878 mobility[105] |g| 7.9e-08 res 7.03e-08 err 1.31e-09; 857 mobility[84] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 882 mobility[109] |g| 8.75e-08 res 6.34e-08 err 1.79e-08; 877 mobility[104] |g| 9.16e-08 res 6.06e-08 err 2.37e-08; 525 psqt_eg[bishop][a7] |g| 9.25e-08 res 6e-08 err 3.37e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1  1163 ks_curve[16]                 5.845e-10 1 6.38e-06 9.497e-06 6.881e-08
+     2   141 psqt_mg[bishop][a7]          2.433e-08 1 2.499e-07 2.281e-07 1.123e-10
+     3    74 psqt_mg[knight][f8]          1.511e-08 1 1.526e-07 3.675e-07 4.727e-10
+     4   437 psqt_eg[pawn][a2]            3.105e-08 1 8.773e-08 1.788e-07 1.823e-08
+     5    14 psqt_mg[pawn][b7]            6.579e-08 1 8.202e-08 8.438e-08 3.967e-10
+     6   800 mobility[27]                 2.056e-07 1 5.724e-08 2.7e-08 1.609e-09
+     7   525 psqt_eg[bishop][a7]          9.246e-08 1 3.373e-08 6.004e-08 3.685e-10
+     8   353 psqt_mg[king][e5]            1.604e-07 1 2.661e-08 3.461e-08 6.181e-10
+     9   877 mobility[104]                9.163e-08 1 2.367e-08 6.058e-08 3.249e-10
+    10   836 mobility[63]                 2.107e-07 1 2.366e-08 2.635e-08 2.368e-10
+    11   219 psqt_mg[rook][g6]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    12   373 psqt_mg[king][a2]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    13  1032 doubled_files[3]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    14  1034 doubled_files[5]             2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+    15  1044 backward_ranks[1]            2.956e-07 1 2.091e-08 1.878e-08 6.592e-11
+   param 484 (psqt_eg[knight][h5]): rank 1052 of 1214 by error, 0; |analytic| 0, the 0th smallest of 815; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 347 of 1214 by error, 7.128e-10; |analytic| 1.284e-05, the 574th smallest of 815; resolution 4.323e-10; with wide sums 4.638e-11
+   param 655 (psqt_eg[queen][c7]): rank 550 of 1214 by error, 2.876e-10; |analytic| 7.246e-06, the 446th smallest of 815; resolution 7.661e-10; with wide sums 1.356e-11
+   param 1132 (ks_defenders[1]): rank 60 of 1214 by error, 7.212e-09; |analytic| 4.691e-06, the 340th smallest of 815; resolution 2.663e-09; with wide sums 4.334e-10
+   param 1163 (ks_curve[16]): rank 1 of 1214 by error, 6.38e-06; |analytic| 5.845e-10, the 1th smallest of 815; resolution 9.497e-06; with wide sums 6.881e-08
+   error / resolution: under 1 996, 1 to 2 181, 2 to 3 26, 3 or more 11
+   decades of error: 1e-99..: 399, 1e-12..: 8, 1e-11..: 108, 1e-10..: 401, 1e-9..: 256, 1e-8..: 39, 1e-7..: 2, 1e-6..: 1
+== land-D0 against land-R0: B1 steps that differ: 17; analytic gradients that differ: 195; central differences that differ: 121 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.64e-09
+   the five that grew most: 565 3.79e-10 -> 1.07e-08; 676 3.79e-10 -> 1.07e-08; 894 3.79e-10 -> 1.07e-08; 1150 1.58e-09 -> 7.63e-09; 80 2.14e-09 -> 7.01e-09
+== land-R1_contract_off against land-R0: B1 steps that differ: 17; analytic gradients that differ: 195; central differences that differ: 121 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 4.64e-09
+   the five that grew most: 565 3.79e-10 -> 1.07e-08; 676 3.79e-10 -> 1.07e-08; 894 3.79e-10 -> 1.07e-08; 1150 1.58e-09 -> 7.63e-09; 80 2.14e-09 -> 7.01e-09
+== land-D2_O2 against land-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 1214, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 2.11e-10 -> 2.11e-10; 1 4.96e-10 -> 4.96e-10; 2 3.03e-10 -> 3.03e-10; 3 1.86e-10 -> 1.86e-10; 4 1.12e-09 -> 1.12e-09
+
+##### case clamp, tree a3: adocs/data/S407_distribution.py /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/R0/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/D0/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/R1_contract_off/dist_clamp.txt /home/max/ws/chesso-s407/.tuning/s407/all/flags-a3/D2_O2/dist_clamp.txt
+== a3-R0: 1214 columns; DIST-HEAD case clamp rows 138 h 0.005; DIST-TAIL worst 1.94546e-07 at 891 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 3; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 2.96107e-08 at 865 (mobility[92]); past the bound 0, past bound / 10 0; next 1168 1.4e-08, 891 1.17e-08, 751 9.16e-09, 58 8.36e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 865 mobility[92] |g| 7.85e-09 res 7.07e-07 err 7.46e-08; 485 psqt_eg[knight][a4] |g| 2.01e-08 res 2.76e-07 err 1.12e-07; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 2.39e-07 err 7.36e-08; 891 mobility[118] |g| 2.72e-08 res 2.04e-07 err 1.95e-07; 1015 isolated_files[0] |g| 3.01e-08 res 1.85e-07 err 1.42e-07; 1121 ks_checks[0] |g| 6.46e-08 res 8.59e-08 err 7.52e-08; 751 psqt_eg[king][c3] |g| 8.11e-08 res 6.84e-08 err 7.31e-08; 42 psqt_mg[pawn][f4] |g| 8.17e-08 res 6.79e-08 err 8.37e-08; 525 psqt_eg[bishop][a7] |g| 8.84e-08 res 6.28e-08 err 1.75e-09; 284 psqt_mg[queen][h6] |g| 9.75e-08 res 5.69e-08 err 7.04e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   891 mobility[118]                2.72e-08 1 1.945e-07 2.041e-07 1.173e-08
+     2  1015 isolated_files[0]            3.007e-08 1 1.422e-07 1.846e-07 7.713e-09
+     3   485 psqt_eg[knight][a4]          2.008e-08 1 1.119e-07 2.764e-07 3.89e-09
+     4    42 psqt_mg[pawn][f4]            8.173e-08 1 8.369e-08 6.792e-08 5.35e-09
+     5  1121 ks_checks[0]                 6.463e-08 1 7.519e-08 8.589e-08 7.626e-09
+     6   865 mobility[92]                 7.852e-09 1 7.464e-08 7.07e-07 2.961e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 7.357e-08 2.385e-07 1.477e-10
+     8   751 psqt_eg[king][c3]            8.114e-08 1 7.306e-08 6.841e-08 9.158e-09
+     9   353 psqt_mg[king][e5]            1.233e-07 1 3.762e-08 4.502e-08 2.774e-10
+    10    58 psqt_mg[pawn][f2]            5.705e-07 1 3.608e-08 9.73e-09 8.364e-09
+    11   498 psqt_eg[knight][f3]          1.306e-07 1 3.477e-08 4.25e-08 1.052e-09
+    12  1060 phalanx[11]                  1.04e-06 5.333 2.906e-08 2.847e-08 2.424e-09
+    13   855 mobility[82]                 6.941e-07 1 2.633e-08 7.998e-09 7.049e-10
+    14   878 mobility[105]                1.128e-07 1 2.591e-08 4.922e-08 2.903e-10
+    15   877 mobility[104]                1.223e-07 1 2.397e-08 4.54e-08 2.197e-10
+   param 484 (psqt_eg[knight][h5]): rank 1054 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 464 of 1214 by error, 3.979e-10; |analytic| 2.045e-05, the 678th smallest of 819; resolution 2.714e-10; with wide sums 8.695e-12
+   param 655 (psqt_eg[queen][c7]): rank 578 of 1214 by error, 2.298e-10; |analytic| 8.185e-06, the 473th smallest of 819; resolution 6.782e-10; with wide sums 3.265e-12
+   param 1132 (ks_defenders[1]): rank 662 of 1214 by error, 1.395e-10; |analytic| 2.327e-05, the 700th smallest of 819; resolution 5.367e-10; with wide sums 8.897e-11
+   param 1163 (ks_curve[16]): rank 79 of 1214 by error, 5.106e-09; |analytic| 1.673e-07, the 21th smallest of 819; resolution 3.318e-08; with wide sums 1.865e-11
+   error / resolution: under 1 1034, 1 to 2 145, 2 to 3 24, 3 or more 11
+   decades of error: 1e-99..: 395, 1e-13..: 1, 1e-12..: 7, 1e-11..: 116, 1e-10..: 432, 1e-9..: 237, 1e-8..: 23, 1e-7..: 3
+== a3-D0: 1214 columns; DIST-HEAD case clamp rows 138 h 0.005; DIST-TAIL worst 1.94546e-07 at 891 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 3; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 2.9956e-08 at 865 (mobility[92]); past the bound 0, past bound / 10 0; next 1168 1.41e-08, 891 1.07e-08, 751 9.19e-09, 58 8.37e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 865 mobility[92] |g| 7.85e-09 res 7.07e-07 err 7.46e-08; 485 psqt_eg[knight][a4] |g| 2.01e-08 res 2.76e-07 err 1.12e-07; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 2.39e-07 err 7.36e-08; 891 mobility[118] |g| 2.72e-08 res 2.04e-07 err 1.95e-07; 1015 isolated_files[0] |g| 3.01e-08 res 1.85e-07 err 1.42e-07; 1121 ks_checks[0] |g| 6.46e-08 res 8.59e-08 err 7.52e-08; 751 psqt_eg[king][c3] |g| 8.11e-08 res 6.84e-08 err 7.31e-08; 42 psqt_mg[pawn][f4] |g| 8.17e-08 res 6.79e-08 err 8.37e-08; 525 psqt_eg[bishop][a7] |g| 8.84e-08 res 6.28e-08 err 1.75e-09; 284 psqt_mg[queen][h6] |g| 9.75e-08 res 5.69e-08 err 4.99e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   891 mobility[118]                2.72e-08 1 1.945e-07 2.041e-07 1.074e-08
+     2  1015 isolated_files[0]            3.007e-08 1 1.422e-07 1.846e-07 7.713e-09
+     3   485 psqt_eg[knight][a4]          2.008e-08 1 1.119e-07 2.764e-07 3.755e-09
+     4    42 psqt_mg[pawn][f4]            8.173e-08 1 8.369e-08 6.792e-08 5.383e-09
+     5  1121 ks_checks[0]                 6.463e-08 1 7.519e-08 8.589e-08 7.542e-09
+     6   865 mobility[92]                 7.852e-09 1 7.464e-08 7.07e-07 2.996e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 7.357e-08 2.385e-07 3.125e-11
+     8   751 psqt_eg[king][c3]            8.114e-08 1 7.306e-08 6.841e-08 9.192e-09
+     9   284 psqt_mg[queen][h6]           9.753e-08 1 4.988e-08 5.692e-08 3.428e-10
+    10   353 psqt_mg[king][e5]            1.233e-07 1 3.762e-08 4.502e-08 2.555e-10
+    11    58 psqt_mg[pawn][f2]            5.705e-07 1 3.608e-08 9.73e-09 8.369e-09
+    12   498 psqt_eg[knight][f3]          1.306e-07 1 3.477e-08 4.25e-08 1.031e-09
+    13  1060 phalanx[11]                  1.04e-06 5.333 2.907e-08 2.847e-08 8.633e-10
+    14   855 mobility[82]                 6.941e-07 1 2.633e-08 7.998e-09 8.69e-10
+    15   878 mobility[105]                1.128e-07 1 2.591e-08 4.922e-08 2.663e-10
+   param 484 (psqt_eg[knight][h5]): rank 1054 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 465 of 1214 by error, 3.979e-10; |analytic| 2.045e-05, the 678th smallest of 819; resolution 2.714e-10; with wide sums 7.37e-12
+   param 655 (psqt_eg[queen][c7]): rank 580 of 1214 by error, 2.298e-10; |analytic| 8.185e-06, the 473th smallest of 819; resolution 6.782e-10; with wide sums 3.596e-12
+   param 1132 (ks_defenders[1]): rank 466 of 1214 by error, 3.972e-10; |analytic| 2.327e-05, the 700th smallest of 819; resolution 5.367e-10; with wide sums 7.377e-11
+   param 1163 (ks_curve[16]): rank 80 of 1214 by error, 5.106e-09; |analytic| 1.673e-07, the 21th smallest of 819; resolution 3.318e-08; with wide sums 1.483e-10
+   error / resolution: under 1 1032, 1 to 2 146, 2 to 3 25, 3 or more 11
+   decades of error: 1e-99..: 395, 1e-13..: 1, 1e-12..: 8, 1e-11..: 114, 1e-10..: 432, 1e-9..: 236, 1e-8..: 25, 1e-7..: 3
+== a3-R1_contract_off: 1214 columns; DIST-HEAD case clamp rows 138 h 0.005; DIST-TAIL worst 1.94546e-07 at 891 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 3; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 2.9956e-08 at 865 (mobility[92]); past the bound 0, past bound / 10 0; next 1168 1.41e-08, 891 1.07e-08, 751 9.19e-09, 58 8.37e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 865 mobility[92] |g| 7.85e-09 res 7.07e-07 err 7.46e-08; 485 psqt_eg[knight][a4] |g| 2.01e-08 res 2.76e-07 err 1.12e-07; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 2.39e-07 err 7.36e-08; 891 mobility[118] |g| 2.72e-08 res 2.04e-07 err 1.95e-07; 1015 isolated_files[0] |g| 3.01e-08 res 1.85e-07 err 1.42e-07; 1121 ks_checks[0] |g| 6.46e-08 res 8.59e-08 err 7.52e-08; 751 psqt_eg[king][c3] |g| 8.11e-08 res 6.84e-08 err 7.31e-08; 42 psqt_mg[pawn][f4] |g| 8.17e-08 res 6.79e-08 err 8.37e-08; 525 psqt_eg[bishop][a7] |g| 8.84e-08 res 6.28e-08 err 1.75e-09; 284 psqt_mg[queen][h6] |g| 9.75e-08 res 5.69e-08 err 4.99e-08
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   891 mobility[118]                2.72e-08 1 1.945e-07 2.041e-07 1.074e-08
+     2  1015 isolated_files[0]            3.007e-08 1 1.422e-07 1.846e-07 7.713e-09
+     3   485 psqt_eg[knight][a4]          2.008e-08 1 1.119e-07 2.764e-07 3.755e-09
+     4    42 psqt_mg[pawn][f4]            8.173e-08 1 8.369e-08 6.792e-08 5.383e-09
+     5  1121 ks_checks[0]                 6.463e-08 1 7.519e-08 8.589e-08 7.542e-09
+     6   865 mobility[92]                 7.852e-09 1 7.464e-08 7.07e-07 2.996e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 7.357e-08 2.385e-07 3.125e-11
+     8   751 psqt_eg[king][c3]            8.114e-08 1 7.306e-08 6.841e-08 9.192e-09
+     9   284 psqt_mg[queen][h6]           9.753e-08 1 4.988e-08 5.692e-08 3.428e-10
+    10   353 psqt_mg[king][e5]            1.233e-07 1 3.762e-08 4.502e-08 2.555e-10
+    11    58 psqt_mg[pawn][f2]            5.705e-07 1 3.608e-08 9.73e-09 8.369e-09
+    12   498 psqt_eg[knight][f3]          1.306e-07 1 3.477e-08 4.25e-08 1.031e-09
+    13  1060 phalanx[11]                  1.04e-06 5.333 2.907e-08 2.847e-08 8.633e-10
+    14   855 mobility[82]                 6.941e-07 1 2.633e-08 7.998e-09 8.69e-10
+    15   878 mobility[105]                1.128e-07 1 2.591e-08 4.922e-08 2.663e-10
+   param 484 (psqt_eg[knight][h5]): rank 1054 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 465 of 1214 by error, 3.979e-10; |analytic| 2.045e-05, the 678th smallest of 819; resolution 2.714e-10; with wide sums 7.37e-12
+   param 655 (psqt_eg[queen][c7]): rank 580 of 1214 by error, 2.298e-10; |analytic| 8.185e-06, the 473th smallest of 819; resolution 6.782e-10; with wide sums 3.596e-12
+   param 1132 (ks_defenders[1]): rank 466 of 1214 by error, 3.972e-10; |analytic| 2.327e-05, the 700th smallest of 819; resolution 5.367e-10; with wide sums 7.377e-11
+   param 1163 (ks_curve[16]): rank 80 of 1214 by error, 5.106e-09; |analytic| 1.673e-07, the 21th smallest of 819; resolution 3.318e-08; with wide sums 1.483e-10
+   error / resolution: under 1 1032, 1 to 2 146, 2 to 3 25, 3 or more 11
+   decades of error: 1e-99..: 395, 1e-13..: 1, 1e-12..: 8, 1e-11..: 114, 1e-10..: 432, 1e-9..: 236, 1e-8..: 25, 1e-7..: 3
+== a3-D2_O2: 1214 columns; DIST-HEAD case clamp rows 138 h 0.005; DIST-TAIL worst 1.94546e-07 at 891 of 1214, over 138 rows
+   past the bound: 0; past bound / 10: 3; columns with B1's scale above 1: 120
+   the same difference with its two means summed in long double: worst 2.96107e-08 at 865 (mobility[92]); past the bound 0, past bound / 10 0; next 1168 1.4e-08, 891 1.17e-08, 751 9.16e-09, 58 8.36e-09
+   columns whose analytic gradient is exactly 0 (no row reads them; their error is |numeric|): 395, the largest such error 0
+   of the other 819, resolution (one ulp of the mean error in the relative error) at or past the bound: 0; past bound / 10: 5
+   the coarsest ten: 865 mobility[92] |g| 7.85e-09 res 7.07e-07 err 7.46e-08; 485 psqt_eg[knight][a4] |g| 2.01e-08 res 2.76e-07 err 1.12e-07; 141 psqt_mg[bishop][a7] |g| 2.33e-08 res 2.39e-07 err 7.36e-08; 891 mobility[118] |g| 2.72e-08 res 2.04e-07 err 1.95e-07; 1015 isolated_files[0] |g| 3.01e-08 res 1.85e-07 err 1.42e-07; 1121 ks_checks[0] |g| 6.46e-08 res 8.59e-08 err 7.52e-08; 751 psqt_eg[king][c3] |g| 8.11e-08 res 6.84e-08 err 7.31e-08; 42 psqt_mg[pawn][f4] |g| 8.17e-08 res 6.79e-08 err 8.37e-08; 525 psqt_eg[bishop][a7] |g| 8.84e-08 res 6.28e-08 err 1.75e-09; 284 psqt_mg[queen][h6] |g| 9.75e-08 res 5.69e-08 err 7.04e-09
+   the 15 worst: rank param name |analytic| scale error resolution error-with-wide-sums
+     1   891 mobility[118]                2.72e-08 1 1.945e-07 2.041e-07 1.173e-08
+     2  1015 isolated_files[0]            3.007e-08 1 1.422e-07 1.846e-07 7.713e-09
+     3   485 psqt_eg[knight][a4]          2.008e-08 1 1.119e-07 2.764e-07 3.89e-09
+     4    42 psqt_mg[pawn][f4]            8.173e-08 1 8.369e-08 6.792e-08 5.35e-09
+     5  1121 ks_checks[0]                 6.463e-08 1 7.519e-08 8.589e-08 7.626e-09
+     6   865 mobility[92]                 7.852e-09 1 7.464e-08 7.07e-07 2.961e-08
+     7   141 psqt_mg[bishop][a7]          2.327e-08 1 7.357e-08 2.385e-07 1.477e-10
+     8   751 psqt_eg[king][c3]            8.114e-08 1 7.306e-08 6.841e-08 9.158e-09
+     9   353 psqt_mg[king][e5]            1.233e-07 1 3.762e-08 4.502e-08 2.774e-10
+    10    58 psqt_mg[pawn][f2]            5.705e-07 1 3.608e-08 9.73e-09 8.364e-09
+    11   498 psqt_eg[knight][f3]          1.306e-07 1 3.477e-08 4.25e-08 1.052e-09
+    12  1060 phalanx[11]                  1.04e-06 5.333 2.906e-08 2.847e-08 2.424e-09
+    13   855 mobility[82]                 6.941e-07 1 2.633e-08 7.998e-09 7.049e-10
+    14   878 mobility[105]                1.128e-07 1 2.591e-08 4.922e-08 2.903e-10
+    15   877 mobility[104]                1.223e-07 1 2.397e-08 4.54e-08 2.197e-10
+   param 484 (psqt_eg[knight][h5]): rank 1054 of 1214 by error, 0; |analytic| 0, the 0th smallest of 819; resolution inf; with wide sums 0
+   param 435 (psqt_eg[pawn][g3]): rank 464 of 1214 by error, 3.979e-10; |analytic| 2.045e-05, the 678th smallest of 819; resolution 2.714e-10; with wide sums 8.695e-12
+   param 655 (psqt_eg[queen][c7]): rank 578 of 1214 by error, 2.298e-10; |analytic| 8.185e-06, the 473th smallest of 819; resolution 6.782e-10; with wide sums 3.265e-12
+   param 1132 (ks_defenders[1]): rank 662 of 1214 by error, 1.395e-10; |analytic| 2.327e-05, the 700th smallest of 819; resolution 5.367e-10; with wide sums 8.897e-11
+   param 1163 (ks_curve[16]): rank 79 of 1214 by error, 5.106e-09; |analytic| 1.673e-07, the 21th smallest of 819; resolution 3.318e-08; with wide sums 1.865e-11
+   error / resolution: under 1 1034, 1 to 2 145, 2 to 3 24, 3 or more 11
+   decades of error: 1e-99..: 395, 1e-13..: 1, 1e-12..: 7, 1e-11..: 116, 1e-10..: 432, 1e-9..: 237, 1e-8..: 23, 1e-7..: 3
+== a3-D0 against a3-R0: B1 steps that differ: 19; analytic gradients that differ: 250; central differences that differ: 91 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 1.56e-09
+   the five that grew most: 284 7.04e-09 -> 4.99e-08; 960 1.43e-09 -> 1.31e-08; 1168 4.02e-09 -> 8.98e-09; 15 1.8e-09 -> 4.74e-09; 959 7.17e-10 -> 3.65e-09
+== a3-R1_contract_off against a3-R0: B1 steps that differ: 19; analytic gradients that differ: 250; central differences that differ: 91 of 1214, the two mean errors apart by at most 2 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 1.56e-09
+   the five that grew most: 284 7.04e-09 -> 4.99e-08; 960 1.43e-09 -> 1.31e-08; 1168 4.02e-09 -> 8.98e-09; 15 1.8e-09 -> 4.74e-09; 959 7.17e-10 -> 3.65e-09
+== a3-D2_O2 against a3-R0: B1 steps that differ: 0; analytic gradients that differ: 0; central differences that differ: 0 of 1214, the two mean errors apart by at most 0 ulps; columns crossing the bound: []
+   with wide sums: the largest change of a column's relative error between the two builds 0
+   the five that grew most: 0 1.87e-09 -> 1.87e-09; 1 6.64e-10 -> 6.64e-10; 2 3.81e-11 -> 3.81e-11; 3 4.55e-10 -> 4.55e-10; 4 7.38e-10 -> 7.38e-10

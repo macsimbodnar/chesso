@@ -1,0 +1,457 @@
+# 2026-12-06 12:17:16 CET, 49af12cf1565, c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# adocs/data/S407_mechanism.sh /home/max/ws/chesso-s407 /home/max/ws/chesso-s407/.tuning/s407/all/flags-head 484 435
+=== column 484 (S407_CASE factor, S407_CLAMP_PUSH 50): adocs/data/S407_column.py, A = R0 (Release flags), B = D0 (Debug flags)
+column 484 psqt_eg[knight][h5], case factor, 5721 rows; step 0.01 (h 0.01, scale 1); the weight -41.0, at -40.99 and -41.01
+
+1. the two builds
+   A: analytic -4.2918172085096559e-10  up 0x1.2a17d663bf889p-2  down 0x1.2a17d663e548ep-2  numeric -4.2918169018690833e-10  error 7.14477e-08
+   B: analytic -4.2918172085096559e-10  up 0x1.2a17d663bf889p-2  down 0x1.2a17d663e548dp-2  numeric -4.2917891462934676e-10  error 6.53854e-06
+   ulp of the mean error 5.55112e-17; one ulp in either side moves the difference by 2.77556e-15, which is 6.46709e-06 of |analytic|
+   B - A: analytic +0 ulps, up +0 ulps, down -1 ulps
+
+2. row quantities that differ between the builds
+   mid         1010 of 5721 rows differ, by at most 92 ulps
+   up          1010 of 5721 rows differ, by at most 92 ulps
+   down        1009 of 5721 rows differ, by at most 92 ulps
+   diff_up      304 of 5721 rows differ, by at most 64 ulps
+   diff_down    304 of 5721 rows differ, by at most 64 ulps
+   outer        326 of 5721 rows differ, by at most 750 ulps
+   slope1         3 of 5721 rows differ, by at most 32768 ulps
+   slope_half     3 of 5721 rows differ, by at most 65536 ulps
+
+3. the sums, replayed from each build's own residuals
+   A up  : build 0x1.2a17d663bf889p-2  two roundings 0x1.2a17d663bf889p-2 (equal)  fused 0x1.2a17d663bf889p-2 (equal)
+   A down: build 0x1.2a17d663e548ep-2  two roundings 0x1.2a17d663e548ep-2 (equal)  fused 0x1.2a17d663e548ep-2 (equal)
+   B up  : build 0x1.2a17d663bf889p-2  two roundings 0x1.2a17d663bf889p-2 (equal)  fused 0x1.2a17d663bf889p-2 (equal)
+   B down: build 0x1.2a17d663e548dp-2  two roundings 0x1.2a17d663e548dp-2 (equal)  fused 0x1.2a17d663e548ep-2 (differs)
+
+4. the exact reference
+   grid check: largest distance of score x 49152 from an integer 1.49e-08
+   grid check: largest distance of slope (at 2^-6) x 3072 from an integer 8.38e-09
+   grid check: largest distance of slope (at 2^-7) x 3072 from an integer 1.68e-08
+   rows whose slopes at 2^-6 and 2^-7 disagree (a pick, a clamp or the curve's kink within 2^-6 of the weight; the linear reference is not exact on them): 0
+   exact mean errors: up 2.9110655769171234405652422e-1  down 2.9110655770029597768920628e-1
+   exact central difference -4.29181681634102919168e-10
+   exact derivative         -4.29181720851065353053e-10
+   truncation, difference against derivative: 9.13761e-8 relative
+   A: analytic against the exact derivative 2.32444e-13 relative; numeric against the exact difference 1.99282e-8; up +10.964 ulps, down +10.968 ulps from exact
+      up  : scores' rounding -0.002 ulps, residuals' rounding +0.003, the sum's rounding +10.964
+      down: scores' rounding -0.002 ulps, residuals' rounding +0.004, the sum's rounding +10.966
+      the case's relative error with this build's analytic and the exact difference: 9.13759e-8
+   B: analytic against the exact derivative 2.32444e-13 relative; numeric against the exact difference 0.00000644716; up +10.964 ulps, down +9.968 ulps from exact
+      up  : scores' rounding -0.003 ulps, residuals' rounding +0.004, the sum's rounding +10.964
+      down: scores' rounding -0.003 ulps, residuals' rounding +0.004, the sum's rounding +9.966
+      the case's relative error with this build's analytic and the exact difference: 9.13759e-8
+
+5. the sweep in h (each build's own lines)
+   A h 0.2  b1  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d66242a11p-2  down 0x1.2a17d66535a05p-2  numeric -0x1.d7df88p-32 -4.2916614706456357e-10  error 3.62872e-05
+   A h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d66242a11p-2  down 0x1.2a17d66535a05p-2  numeric -0x1.d7df88p-32 -4.2916614706456357e-10  error 3.62872e-05
+   A h 0.1  b1  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d66310204p-2  down 0x1.2a17d66489a29p-2  numeric -0x1.d7e2e4p-32 -4.2917808196207829e-10  error 8.47867e-06
+   A h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d66310204p-2  down 0x1.2a17d66489a29p-2  numeric -0x1.d7e2e4p-32 -4.2917808196207829e-10  error 8.47867e-06
+   A h 0.05  b1  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66372b0ep-2  down 0x1.2a17d6642f725p-2  numeric -0x1.d7e398p-32 -4.291805799638837e-10  error 2.65828e-06
+   A h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66372b0ep-2  down 0x1.2a17d6642f725p-2  numeric -0x1.d7e398p-32 -4.291805799638837e-10  error 2.65828e-06
+   A h 0.02  b1  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d663ac7d9p-2  down 0x1.2a17d663f7fe3p-2  numeric -0x1.d7e3e8p-32 -4.2918169018690833e-10  error 7.14477e-08
+   A h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d663ac7d9p-2  down 0x1.2a17d663f7fe3p-2  numeric -0x1.d7e3e8p-32 -4.2918169018690833e-10  error 7.14477e-08
+   A h 0.01  b1  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d663bf889p-2  down 0x1.2a17d663e548ep-2  numeric -0x1.d7e3e8p-32 -4.2918169018690833e-10  error 7.14477e-08
+   A h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d663bf889p-2  down 0x1.2a17d663e548ep-2  numeric -0x1.d7e3e8p-32 -4.2918169018690833e-10  error 7.14477e-08
+   A h 0.005  b1  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d663c9036p-2  down 0x1.2a17d663dbe39p-2  numeric -0x1.d7e4bp-32 -4.2918446574446989e-10  error 6.3956e-06
+   A h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d663c9036p-2  down 0x1.2a17d663dbe39p-2  numeric -0x1.d7e4bp-32 -4.2918446574446989e-10  error 6.3956e-06
+   A h 0.002  b1  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d663ceb01p-2  down 0x1.2a17d663d63cdp-2  numeric -0x1.d7dcep-32 -4.2915671016885426e-10  error 5.82753e-05
+   A h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d663ceb01p-2  down 0x1.2a17d663d63cdp-2  numeric -0x1.d7dcep-32 -4.2915671016885426e-10  error 5.82753e-05
+   A h 0.001  b1  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d663d093bp-2  down 0x1.2a17d663d45a1p-2  numeric -0x1.d7dcep-32 -4.2915671016885426e-10  error 5.82753e-05
+   A h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d663d093bp-2  down 0x1.2a17d663d45a1p-2  numeric -0x1.d7dcep-32 -4.2915671016885426e-10  error 5.82753e-05
+   B h 0.2  b1  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d66242a11p-2  down 0x1.2a17d66535a04p-2  numeric -0x1.d7df7ep-32 -4.291660082866855e-10  error 3.66105e-05
+   B h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d66242a11p-2  down 0x1.2a17d66535a04p-2  numeric -0x1.d7df7ep-32 -4.291660082866855e-10  error 3.66105e-05
+   B h 0.1  b1  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d66310205p-2  down 0x1.2a17d66489a28p-2  numeric -0x1.d7e2bcp-32 -4.2917752685056598e-10  error 9.77209e-06
+   B h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d66310205p-2  down 0x1.2a17d66489a28p-2  numeric -0x1.d7e2bcp-32 -4.2917752685056598e-10  error 9.77209e-06
+   B h 0.05  b1  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66372b0dp-2  down 0x1.2a17d6642f725p-2  numeric -0x1.d7e3cp-32 -4.2918113507539601e-10  error 1.36487e-06
+   B h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66372b0dp-2  down 0x1.2a17d6642f725p-2  numeric -0x1.d7e3cp-32 -4.2918113507539601e-10  error 1.36487e-06
+   B h 0.02  b1  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d663ac7d8p-2  down 0x1.2a17d663f7fe2p-2  numeric -0x1.d7e3e8p-32 -4.2918169018690833e-10  error 7.14477e-08
+   B h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d663ac7d8p-2  down 0x1.2a17d663f7fe2p-2  numeric -0x1.d7e3e8p-32 -4.2918169018690833e-10  error 7.14477e-08
+   B h 0.01  b1  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d663bf889p-2  down 0x1.2a17d663e548dp-2  numeric -0x1.d7e32p-32 -4.2917891462934676e-10  error 6.53854e-06
+   B h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d663bf889p-2  down 0x1.2a17d663e548dp-2  numeric -0x1.d7e32p-32 -4.2917891462934676e-10  error 6.53854e-06
+   B h 0.005  b1  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d663c9036p-2  down 0x1.2a17d663dbe39p-2  numeric -0x1.d7e4bp-32 -4.2918446574446989e-10  error 6.3956e-06
+   B h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d663c9036p-2  down 0x1.2a17d663dbe39p-2  numeric -0x1.d7e4bp-32 -4.2918446574446989e-10  error 6.3956e-06
+   B h 0.002  b1  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d663ceb01p-2  down 0x1.2a17d663d63cdp-2  numeric -0x1.d7dcep-32 -4.2915671016885426e-10  error 5.82753e-05
+   B h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d663ceb01p-2  down 0x1.2a17d663d63cdp-2  numeric -0x1.d7dcep-32 -4.2915671016885426e-10  error 5.82753e-05
+   B h 0.001  b1  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d663d093ap-2  down 0x1.2a17d663d45a1p-2  numeric -0x1.d7e4bp-32 -4.2918446574446989e-10  error 6.3956e-06
+   B h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d663d093ap-2  down 0x1.2a17d663d45a1p-2  numeric -0x1.d7e4bp-32 -4.2918446574446989e-10  error 6.3956e-06
+=== column 435 (S407_CASE factor, S407_CLAMP_PUSH 50): adocs/data/S407_column.py, A = R0 (Release flags), B = D0 (Debug flags)
+column 435 psqt_eg[pawn][g3], case factor, 5721 rows; step 0.01 (h 0.01, scale 1); the weight 6.0, at 6.01 and 5.99
+
+1. the two builds
+   A: analytic 1.207324410960423e-08  up 0x1.2a17d665e6cd8p-2  down 0x1.2a17d661c0d47p-2  numeric 1.2073234079146289e-08  error 8.30801e-07
+   B: analytic 1.2073244109604497e-08  up 0x1.2a17d665e6cd8p-2  down 0x1.2a17d661c0d47p-2  numeric 1.2073234079146289e-08  error 8.30801e-07
+   ulp of the mean error 5.55112e-17; one ulp in either side moves the difference by 2.77556e-15, which is 2.29893e-07 of |analytic|
+   B - A: analytic +161 ulps, up +0 ulps, down +0 ulps
+
+2. row quantities that differ between the builds
+   mid         1010 of 5721 rows differ, by at most 92 ulps
+   up          1013 of 5721 rows differ, by at most 92 ulps
+   down        1014 of 5721 rows differ, by at most 92 ulps
+   diff_up      303 of 5721 rows differ, by at most 64 ulps
+   diff_down    308 of 5721 rows differ, by at most 64 ulps
+   outer        326 of 5721 rows differ, by at most 750 ulps
+   slope1        53 of 5721 rows differ, by at most 114688 ulps
+   slope_half    53 of 5721 rows differ, by at most 229376 ulps
+
+3. the sums, replayed from each build's own residuals
+   A up  : build 0x1.2a17d665e6cd8p-2  two roundings 0x1.2a17d665e6cd8p-2 (equal)  fused 0x1.2a17d665e6cd8p-2 (equal)
+   A down: build 0x1.2a17d661c0d47p-2  two roundings 0x1.2a17d661c0d47p-2 (equal)  fused 0x1.2a17d661c0d47p-2 (equal)
+   B up  : build 0x1.2a17d665e6cd8p-2  two roundings 0x1.2a17d665e6cd8p-2 (equal)  fused 0x1.2a17d665e6cd8p-2 (equal)
+   B down: build 0x1.2a17d661c0d47p-2  two roundings 0x1.2a17d661c0d47p-2 (equal)  fused 0x1.2a17d661c0d47p-2 (equal)
+
+4. the exact reference
+   grid check: largest distance of score x 49152 from an integer 1.49e-08
+   grid check: largest distance of slope (at 2^-6) x 3072 from an integer 9.31e-09
+   grid check: largest distance of slope (at 2^-7) x 3072 from an integer 1.86e-08
+   rows whose slopes at 2^-6 and 2^-7 disagree (a pick, a clamp or the curve's kink within 2^-6 of the weight; the linear reference is not exact on them): 0
+   exact mean errors: up 2.9110655781705653941546099e-1  down 2.9110655757559165848304900e-1
+   exact central difference 1.20732440466205992560e-8
+   exact derivative         1.20732441096043915781e-8
+   truncation, difference against derivative: 5.21681e-9 relative
+   A: analytic against the exact derivative 1.33545e-14 relative; numeric against the exact difference 8.25584e-7; up +9.678 ulps, down +13.270 ulps from exact
+      up  : scores' rounding -0.002 ulps, residuals' rounding +0.005, the sum's rounding +9.676
+      down: scores' rounding -0.002 ulps, residuals' rounding +0.004, the sum's rounding +13.268
+      the case's relative error with this build's analytic and the exact difference: 5.21679e-9
+   B: analytic against the exact derivative 8.70686e-15 relative; numeric against the exact difference 8.25584e-7; up +9.678 ulps, down +13.270 ulps from exact
+      up  : scores' rounding -0.003 ulps, residuals' rounding +0.005, the sum's rounding +9.676
+      down: scores' rounding -0.002 ulps, residuals' rounding +0.005, the sum's rounding +13.267
+      the case's relative error with this build's analytic and the exact difference: 5.21682e-9
+
+5. the sweep in h (each build's own lines)
+   A h 0.2  b1  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d68f6aaf1p-2  down 0x1.2a17d63c7340cp-2  numeric 0x1.9ed5279p-27 1.2073218674801822e-08  error 2.10671e-06
+   A h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d68f6aaf1p-2  down 0x1.2a17d63c7340cp-2  numeric 0x1.9ed5279p-27 1.2073218674801822e-08  error 2.10671e-06
+   A h 0.1  b1  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d6791774dp-2  down 0x1.2a17d64f9bb96p-2  numeric 0x1.9ed5526p-27 1.2073237687371119e-08  error 5.31939e-07
+   A h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d6791774dp-2  down 0x1.2a17d64f9bb96p-2  numeric 0x1.9ed5526p-27 1.2073237687371119e-08  error 5.31939e-07
+   A h 0.05  b1  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66e532e2p-2  down 0x1.2a17d65995501p-2  numeric 0x1.9ed5594p-27 1.2073240740484437e-08  error 2.79057e-07
+   A h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66e532e2p-2  down 0x1.2a17d65995501p-2  numeric 0x1.9ed5594p-27 1.2073240740484437e-08  error 2.79057e-07
+   A h 0.02  b1  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d667fdd7dp-2  down 0x1.2a17d65fb1e57p-2  numeric 0x1.9ed556cp-27 1.2073239630261412e-08  error 3.71014e-07
+   A h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d667fdd7dp-2  down 0x1.2a17d65fb1e57p-2  numeric 0x1.9ed556cp-27 1.2073239630261412e-08  error 3.71014e-07
+   A h 0.01  b1  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d665e6cd8p-2  down 0x1.2a17d661c0d47p-2  numeric 0x1.9ed54a4p-27 1.2073234079146289e-08  error 8.30801e-07
+   A h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d665e6cd8p-2  down 0x1.2a17d661c0d47p-2  numeric 0x1.9ed54a4p-27 1.2073234079146289e-08  error 8.30801e-07
+   A h 0.005  b1  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d664dc4bcp-2  down 0x1.2a17d662c94f4p-2  numeric 0x1.9ed544p-27 1.2073231303588727e-08  error 1.06069e-06
+   A h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d664dc4bcp-2  down 0x1.2a17d662c94f4p-2  numeric 0x1.9ed544p-27 1.2073231303588727e-08  error 1.06069e-06
+   A h 0.002  b1  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d6643cb77p-2  down 0x1.2a17d66368527p-2  numeric 0x1.9ed544p-27 1.2073231303588727e-08  error 1.06069e-06
+   A h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d6643cb77p-2  down 0x1.2a17d66368527p-2  numeric 0x1.9ed544p-27 1.2073231303588727e-08  error 1.06069e-06
+   A h 0.001  b1  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d6640793bp-2  down 0x1.2a17d6639d613p-2  numeric 0x1.9ed544p-27 1.2073231303588727e-08  error 1.06069e-06
+   A h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d6640793bp-2  down 0x1.2a17d6639d613p-2  numeric 0x1.9ed544p-27 1.2073231303588727e-08  error 1.06069e-06
+   B h 0.2  b1  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d68f6aaf1p-2  down 0x1.2a17d63c7340bp-2  numeric 0x1.9ed527ep-27 1.20732188135797e-08  error 2.09521e-06
+   B h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.2a17d68f6aaf1p-2  down 0x1.2a17d63c7340bp-2  numeric 0x1.9ed527ep-27 1.20732188135797e-08  error 2.09521e-06
+   B h 0.1  b1  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d6791774dp-2  down 0x1.2a17d64f9bb97p-2  numeric 0x1.9ed551cp-27 1.2073237409815363e-08  error 5.54929e-07
+   B h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.2a17d6791774dp-2  down 0x1.2a17d64f9bb97p-2  numeric 0x1.9ed551cp-27 1.2073237409815363e-08  error 5.54929e-07
+   B h 0.05  b1  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66e532e1p-2  down 0x1.2a17d65995501p-2  numeric 0x1.9ed558p-27 1.2073240185372924e-08  error 3.25035e-07
+   B h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.2a17d66e532e1p-2  down 0x1.2a17d65995501p-2  numeric 0x1.9ed558p-27 1.2073240185372924e-08  error 3.25035e-07
+   B h 0.02  b1  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d667fdd7dp-2  down 0x1.2a17d65fb1e56p-2  numeric 0x1.9ed559ep-27 1.2073241018040193e-08  error 2.56067e-07
+   B h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2a17d667fdd7dp-2  down 0x1.2a17d65fb1e56p-2  numeric 0x1.9ed559ep-27 1.2073241018040193e-08  error 2.56067e-07
+   B h 0.01  b1  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d665e6cd8p-2  down 0x1.2a17d661c0d47p-2  numeric 0x1.9ed54a4p-27 1.2073234079146289e-08  error 8.30801e-07
+   B h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2a17d665e6cd8p-2  down 0x1.2a17d661c0d47p-2  numeric 0x1.9ed54a4p-27 1.2073234079146289e-08  error 8.30801e-07
+   B h 0.005  b1  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d664dc4bdp-2  down 0x1.2a17d662c94f4p-2  numeric 0x1.9ed5508p-27 1.207323685470385e-08  error 6.00907e-07
+   B h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2a17d664dc4bdp-2  down 0x1.2a17d662c94f4p-2  numeric 0x1.9ed5508p-27 1.207323685470385e-08  error 6.00907e-07
+   B h 0.002  b1  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d6643cb77p-2  down 0x1.2a17d66368526p-2  numeric 0x1.9ed5634p-27 1.2073245181376535e-08  error 8.87725e-08
+   B h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2a17d6643cb77p-2  down 0x1.2a17d66368526p-2  numeric 0x1.9ed5634p-27 1.2073245181376535e-08  error 8.87725e-08
+   B h 0.001  b1  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d6640793cp-2  down 0x1.2a17d6639d613p-2  numeric 0x1.9ed5828p-27 1.2073259059164343e-08  error 1.23824e-06
+   B h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2a17d6640793cp-2  down 0x1.2a17d6639d613p-2  numeric 0x1.9ed5828p-27 1.2073259059164343e-08  error 1.23824e-06
+
+=== the generated code: floating-point arithmetic in error_range()'s and gradient()'s workers and in smooth()
+--- R0
+    error_range worker (the sum of diff * diff): vaddsd             1
+    error_range worker (the sum of diff * diff): vdivsd             1
+    error_range worker (the sum of diff * diff): vfmadd231sd        1
+    error_range worker (the sum of diff * diff): vmulsd             2
+    error_range worker (the sum of diff * diff): vsubsd             1
+    gradient worker: vaddsd                                         6
+    gradient worker: vdivsd                                         7
+    gradient worker: vfmadd132sd                                    4
+    gradient worker: vfmadd213sd                                    6
+    gradient worker: vmulsd                                        19
+    gradient worker: vsubsd                                         4
+    smooth (the score of a row): vaddsd                            12
+    smooth (the score of a row): vdivsd                            32
+    smooth (the score of a row): vfmadd132sd                       16
+    smooth (the score of a row): vfmadd213sd                        6
+    smooth (the score of a row): vfmadd231sd                        9
+    smooth (the score of a row): vmulsd                            20
+    smooth (the score of a row): vsubsd                            15
+--- D0
+    error_range worker (the sum of diff * diff): vaddsd             1
+    error_range worker (the sum of diff * diff): vmulsd             1
+    error_range worker (the sum of diff * diff): vsubsd             1
+    gradient worker: vaddsd                                         7
+    gradient worker: vdivsd                                         4
+    gradient worker: vmulsd                                        20
+    gradient worker: vsubsd                                         4
+    group_sums (the sums of a group): vaddsd                        2
+    group_sums (the sums of a group): vmulsd                        2
+    smooth (the score of a row): vaddsd                            16
+    smooth (the score of a row): vdivsd                             3
+    smooth (the score of a row): vmulsd                            12
+    smooth (the score of a row): vsubsd                             4
+
+=== x87 or SSE: the compiler's own answer, for the flags of each baseline
+  -O3 -DNDEBUG -march=native: -mfpmath= sse; #define __FLT_EVAL_METHOD__ 0 #define __FP_FAST_FMA 1
+  -g -march=native: -mfpmath= sse; #define __FLT_EVAL_METHOD__ 0 #define __FP_FAST_FMA 1
+  R0: x87 arithmetic instructions in the test binary: 0
+  D0: x87 arithmetic instructions in the test binary: 0
+
+=== the clamp case's curve loop: rows heard only through a rounding residue
+  unbound rows read: 132 (R0), 132 (D0)
+  rows with a curve input's gradient non-zero: R0 131, D0 113
+  heard in R0 alone: 18 rows; their loudest |gradient| in R0 at most 6.78e-20, the inputs [1147, 1158, 1159]
+  heard in both: 113 rows; their loudest |gradient| at least 4.08e-07 (D0)
+  heard in D0 alone: 0
+S407-MECHANISM-DONE
+
+# S407_CASE=gradient S407_CLAMP_PUSH=40 adocs/data/S407_mechanism.sh /home/max/ws/chesso-s407/.tuning/s407/all/trees/land /home/max/ws/chesso-s407/.tuning/s407/all/flags-land 1132
+=== column 1132 (S407_CASE gradient, S407_CLAMP_PUSH 40): adocs/data/S407_column.py, A = R0 (Release flags), B = D0 (Debug flags)
+column 1132 ks_defenders[1], case gradient, 132 rows; step 0.0044444444444444444 (h 0.01, scale 2.25); the weight 0.0, at 0.0044444444444444444 and -0.0044444444444444444
+
+1. the two builds
+   A: analytic 3.0335593945535846e-09  up 0x1.2176c0a9fad27p-2  down 0x1.2176c0a9843afp-2  numeric 3.0335234324496696e-09  error 1.18548e-05
+   B: analytic 3.0335593945535846e-09  up 0x1.2176c0a9fad27p-2  down 0x1.2176c0a9843afp-2  numeric 3.0335234324496696e-09  error 1.18548e-05
+   ulp of the mean error 5.55112e-17; one ulp in either side moves the difference by 6.245e-15, which is 2.05864e-06 of |analytic|
+   B - A: analytic +0 ulps, up +0 ulps, down +0 ulps
+
+2. row quantities that differ between the builds
+   mid           22 of 132 rows differ, by at most 64 ulps
+   up            23 of 132 rows differ, by at most 64 ulps
+   down          21 of 132 rows differ, by at most 64 ulps
+   diff_up        5 of 132 rows differ, by at most 4 ulps
+   diff_down      6 of 132 rows differ, by at most 64 ulps
+   outer          4 of 132 rows differ, by at most 15 ulps
+   slope1         4 of 132 rows differ, by at most 32768 ulps
+   slope_half     4 of 132 rows differ, by at most 65536 ulps
+
+3. the sums, replayed from each build's own residuals
+   A up  : build 0x1.2176c0a9fad27p-2  two roundings 0x1.2176c0a9fad27p-2 (equal)  fused 0x1.2176c0a9fad27p-2 (equal)
+   A down: build 0x1.2176c0a9843afp-2  two roundings 0x1.2176c0a9843afp-2 (equal)  fused 0x1.2176c0a9843afp-2 (equal)
+   B up  : build 0x1.2176c0a9fad27p-2  two roundings 0x1.2176c0a9fad27p-2 (equal)  fused 0x1.2176c0a9fad27p-2 (equal)
+   B down: build 0x1.2176c0a9843afp-2  two roundings 0x1.2176c0a9843afp-2 (equal)  fused 0x1.2176c0a9843afp-2 (equal)
+
+4. the exact reference
+   grid check: largest distance of score x 49152 from an integer 1.49e-08
+   grid check: largest distance of slope (at 2^-6) x 3072 from an integer 7.45e-09
+   grid check: largest distance of slope (at 2^-7) x 3072 from an integer 1.49e-08
+   rows whose slopes at 2^-6 and 2^-7 disagree (a pick, a clamp or the curve's kink within 2^-6 of the weight; the linear reference is not exact on them): 0
+   exact mean errors: up 2.8267956769441811425029560e-1  down 2.8267956766745316464607763e-1
+   exact central difference 3.03355683047452115940e-9
+   exact derivative         3.03355939454918668930e-9
+   truncation, difference against derivative: 8.45236e-7 relative
+   A: analytic against the exact derivative 1.44975e-12 relative; numeric against the exact difference 0.0000110095; up -2.274 ulps, down +3.074 ulps from exact
+      up  : scores' rounding -0.050 ulps, residuals' rounding +0.000, the sum's rounding -2.223
+      down: scores' rounding -0.036 ulps, residuals' rounding -0.011, the sum's rounding +3.121
+      the case's relative error with this build's analytic and the exact difference: 8.45238e-7
+   B: analytic against the exact derivative 1.44975e-12 relative; numeric against the exact difference 0.0000110095; up -2.274 ulps, down +3.074 ulps from exact
+      up  : scores' rounding -0.056 ulps, residuals' rounding +0.048, the sum's rounding -2.265
+      down: scores' rounding -0.041 ulps, residuals' rounding +0.017, the sum's rounding +3.098
+      the case's relative error with this build's analytic and the exact difference: 8.45238e-7
+
+5. the sweep in h (each build's own lines)
+   A h 0.2  b1  scale 2.25  step 0x1.6c16c16c16c17p-4  up 0x1.2176c0b30acf7p-2  down 0x1.2176c0a9c7bf9p-2  numeric 0x1.a0c9ca6p-29 3.0325335992342772e-09  error 0.000338149
+   A h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.2176c0cbced8bp-2  down 0x1.2176c0b6ff492p-2  numeric 0x1.a037374p-29 3.0283676955011885e-09  error 0.00171142
+   A h 0.1  b1  scale 2.25  step 0x1.6c16c16c16c17p-5  up 0x1.2176c0ad38a2ep-2  down 0x1.2176c0a896cdfp-2  numeric 0x1.a0e4dc6p-29 3.0333029837903425e-09  error 8.45247e-05
+   A h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.2176c0b4dcc4dp-2  down 0x1.2176c0aa71901p-2  numeric 0x1.a0c03ep-29 3.0322622190936954e-09  error 0.000427608
+   A h 0.05  b1  scale 2.25  step 0x1.6c16c16c16c17p-6  up 0x1.2176c0ab2fceep-2  down 0x1.2176c0a8dedaap-2  numeric 0x1.a0ebbdp-29 3.0334984524316155e-09  error 2.00893e-05
+   A h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.2176c0add235p-2  down 0x1.2176c0a89c2d3p-2  numeric 0x1.a0e271p-29 3.0332342193517547e-09  error 0.000107193
+   A h 0.02  b1  scale 2.25  step 0x1.23456789abcdfp-7  up 0x1.2176c0aa3f181p-2  down 0x1.2176c0a951e8cp-2  numeric 0x1.a0ed2aap-29 3.0335390449609534e-09  error 6.70816e-06
+   A h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2176c0ab03f33p-2  down 0x1.2176c0a8ee4ap-2  numeric 0x1.a0ec2d8p-29 3.0335109424406426e-09  error 1.5972e-05
+   A h 0.01  b1  scale 2.25  step 0x1.23456789abcdfp-8  up 0x1.2176c0a9fad27p-2  down 0x1.2176c0a9843afp-2  numeric 0x1.a0ec9ep-29 3.0335234324496696e-09  error 1.18548e-05
+   A h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2176c0aa5118cp-2  down 0x1.2176c0a946439p-2  numeric 0x1.a0ed1bp-29 3.0335373102374774e-09  error 7.28e-06
+   A h 0.005  b1  scale 2.25  step 0x1.23456789abcdfp-9  up 0x1.2176c0a9daee3p-2  down 0x1.2176c0a99fa24p-2  numeric 0x1.a0edef8p-29 3.0335609024767507e-09  error 4.9708e-07
+   A h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2176c0aa03079p-2  down 0x1.2176c0a97d9cep-2  numeric 0x1.a0ed66p-29 3.0335456369101621e-09  error 4.53515e-06
+   A h 0.002  b1  scale 2.25  step 0x1.d208a5a912e32p-11  up 0x1.2176c0a9c8835p-2  down 0x1.2176c0a9b0cb6p-2  numeric 0x1.a0ed46cp-29 3.0335421674632101e-09  error 5.67884e-06
+   A h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2176c0a9d7d2fp-2  down 0x1.2176c0a9a274fp-2  numeric 0x1.a0ee6p-29 3.0335733924857777e-09  error 4.61434e-06
+   A h 0.001  b1  scale 2.25  step 0x1.d208a5a912e32p-12  up 0x1.2176c0a9c27e8p-2  down 0x1.2176c0a9b6a28p-2  numeric 0x1.a0ee6p-29 3.0335733924857777e-09  error 4.61434e-06
+   A h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2176c0a9ca07p-2  down 0x1.2176c0a9af582p-2  numeric 0x1.a0ec6cp-29 3.0335178813345465e-09  error 1.36847e-05
+   B h 0.2  b1  scale 2.25  step 0x1.6c16c16c16c17p-4  up 0x1.2176c0b30acf7p-2  down 0x1.2176c0a9c7bf9p-2  numeric 0x1.a0c9ca6p-29 3.0325335992342772e-09  error 0.000338149
+   B h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.2176c0cbced8bp-2  down 0x1.2176c0b6ff492p-2  numeric 0x1.a037374p-29 3.0283676955011885e-09  error 0.00171142
+   B h 0.1  b1  scale 2.25  step 0x1.6c16c16c16c17p-5  up 0x1.2176c0ad38a2dp-2  down 0x1.2176c0a896cdfp-2  numeric 0x1.a0e4d6cp-29 3.0333023592898911e-09  error 8.47306e-05
+   B h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.2176c0b4dcc4dp-2  down 0x1.2176c0aa719p-2  numeric 0x1.a0c0408p-29 3.0322624966494516e-09  error 0.000427517
+   B h 0.05  b1  scale 2.25  step 0x1.6c16c16c16c17p-6  up 0x1.2176c0ab2fceep-2  down 0x1.2176c0a8dedaap-2  numeric 0x1.a0ebbdp-29 3.0334984524316155e-09  error 2.00893e-05
+   B h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.2176c0add235p-2  down 0x1.2176c0a89c2d3p-2  numeric 0x1.a0e271p-29 3.0332342193517547e-09  error 0.000107193
+   B h 0.02  b1  scale 2.25  step 0x1.23456789abcdfp-7  up 0x1.2176c0aa3f183p-2  down 0x1.2176c0a951e8cp-2  numeric 0x1.a0ed62ep-29 3.0335452899654669e-09  error 4.64952e-06
+   B h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.2176c0ab03f32p-2  down 0x1.2176c0a8ee4ap-2  numeric 0x1.a0ec21p-29 3.0335095546618618e-09  error 1.64295e-05
+   B h 0.01  b1  scale 2.25  step 0x1.23456789abcdfp-8  up 0x1.2176c0a9fad27p-2  down 0x1.2176c0a9843afp-2  numeric 0x1.a0ec9ep-29 3.0335234324496696e-09  error 1.18548e-05
+   B h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.2176c0aa5118cp-2  down 0x1.2176c0a946439p-2  numeric 0x1.a0ed1bp-29 3.0335373102374774e-09  error 7.28e-06
+   B h 0.005  b1  scale 2.25  step 0x1.23456789abcdfp-9  up 0x1.2176c0a9daee3p-2  down 0x1.2176c0a99fa24p-2  numeric 0x1.a0edef8p-29 3.0335609024767507e-09  error 4.9708e-07
+   B h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.2176c0aa03079p-2  down 0x1.2176c0a97d9cdp-2  numeric 0x1.a0ed98p-29 3.0335511880252852e-09  error 2.70525e-06
+   B h 0.002  b1  scale 2.25  step 0x1.d208a5a912e32p-11  up 0x1.2176c0a9c8835p-2  down 0x1.2176c0a9b0cb6p-2  numeric 0x1.a0ed46cp-29 3.0335421674632101e-09  error 5.67884e-06
+   B h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.2176c0a9d7d2fp-2  down 0x1.2176c0a9a274fp-2  numeric 0x1.a0ee6p-29 3.0335733924857777e-09  error 4.61434e-06
+   B h 0.001  b1  scale 2.25  step 0x1.d208a5a912e32p-12  up 0x1.2176c0a9c27eap-2  down 0x1.2176c0a9b6a28p-2  numeric 0x1.a0f2c5p-29 3.0336982925760481e-09  error 4.5785e-05
+   B h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.2176c0a9ca07p-2  down 0x1.2176c0a9af582p-2  numeric 0x1.a0ec6cp-29 3.0335178813345465e-09  error 1.36847e-05
+
+=== the generated code: floating-point arithmetic in error_range()'s and gradient()'s workers and in smooth()
+--- R0
+    error_range worker (the sum of diff * diff): vaddsd             1
+    error_range worker (the sum of diff * diff): vdivsd             1
+    error_range worker (the sum of diff * diff): vfmadd231sd        1
+    error_range worker (the sum of diff * diff): vmulsd             2
+    error_range worker (the sum of diff * diff): vsubsd             1
+    gradient worker: vaddsd                                         6
+    gradient worker: vdivsd                                         7
+    gradient worker: vfmadd132sd                                    4
+    gradient worker: vfmadd213sd                                    6
+    gradient worker: vmulsd                                        19
+    gradient worker: vsubsd                                         4
+    smooth (the score of a row): vaddsd                            12
+    smooth (the score of a row): vdivsd                            32
+    smooth (the score of a row): vfmadd132sd                       16
+    smooth (the score of a row): vfmadd213sd                        6
+    smooth (the score of a row): vfmadd231sd                        9
+    smooth (the score of a row): vmulsd                            20
+    smooth (the score of a row): vsubsd                            15
+--- D0
+    error_range worker (the sum of diff * diff): vaddsd             1
+    error_range worker (the sum of diff * diff): vmulsd             1
+    error_range worker (the sum of diff * diff): vsubsd             1
+    gradient worker: vaddsd                                         7
+    gradient worker: vdivsd                                         4
+    gradient worker: vmulsd                                        20
+    gradient worker: vsubsd                                         4
+    group_sums (the sums of a group): vaddsd                        2
+    group_sums (the sums of a group): vmulsd                        2
+    smooth (the score of a row): vaddsd                            16
+    smooth (the score of a row): vdivsd                             3
+    smooth (the score of a row): vmulsd                            12
+    smooth (the score of a row): vsubsd                             4
+
+=== x87 or SSE: the compiler's own answer, for the flags of each baseline
+  -O3 -DNDEBUG -march=native: -mfpmath= sse; #define __FLT_EVAL_METHOD__ 0 #define __FP_FAST_FMA 1
+  -g -march=native: -mfpmath= sse; #define __FLT_EVAL_METHOD__ 0 #define __FP_FAST_FMA 1
+  R0: x87 arithmetic instructions in the test binary: 0
+  D0: x87 arithmetic instructions in the test binary: 0
+
+=== the clamp case's curve loop: rows heard only through a rounding residue
+  unbound rows read: 132 (R0), 132 (D0)
+  rows with a curve input's gradient non-zero: R0 131, D0 111
+  heard in R0 alone: 20 rows; their loudest |gradient| in R0 at most 2.37e-20, the inputs [1147, 1158, 1159]
+  heard in both: 111 rows; their loudest |gradient| at least 6.79e-07 (D0)
+  heard in D0 alone: 0
+S407-MECHANISM-DONE
+
+# S407_CASE=clamp S407_CLAMP_PUSH=40 adocs/data/S407_mechanism.sh /home/max/ws/chesso-s407/.tuning/s407/all/trees/land /home/max/ws/chesso-s407/.tuning/s407/all/flags-land 1163
+=== column 1163 (S407_CASE clamp, S407_CLAMP_PUSH 40): adocs/data/S407_column.py, A = R0 (Release flags), B = D0 (Debug flags)
+column 1163 ks_curve[16], case clamp, 132 rows; step 0.005 (h 0.005, scale 1); the weight -546.0, at -545.995 and -546.005
+
+1. the two builds
+   A: analytic -5.8453979547586382e-10  up 0x1.1d60ba1de9cb7p-2  down 0x1.1d60ba1e0380dp-2  numeric -5.8454352469539117e-10  error 6.37971e-06
+   B: analytic -5.8453979547586382e-10  up 0x1.1d60ba1de9cb7p-2  down 0x1.1d60ba1e0380dp-2  numeric -5.8454352469539117e-10  error 6.37971e-06
+   ulp of the mean error 5.55112e-17; one ulp in either side moves the difference by 5.55112e-15, which is 9.49656e-06 of |analytic|
+   B - A: analytic +0 ulps, up +0 ulps, down +0 ulps
+
+2. row quantities that differ between the builds
+   mid           14 of 132 rows differ, by at most 2 ulps
+   up            14 of 132 rows differ, by at most 2 ulps
+   down          14 of 132 rows differ, by at most 2 ulps
+   diff_up        3 of 132 rows differ, by at most 4 ulps
+   diff_down      3 of 132 rows differ, by at most 4 ulps
+   outer          5 of 132 rows differ, by at most 8 ulps
+   slope1         0 of 132 rows differ, by at most 0 ulps
+   slope_half     0 of 132 rows differ, by at most 0 ulps
+
+3. the sums, replayed from each build's own residuals
+   A up  : build 0x1.1d60ba1de9cb7p-2  two roundings 0x1.1d60ba1de9cb7p-2 (equal)  fused 0x1.1d60ba1de9cb7p-2 (equal)
+   A down: build 0x1.1d60ba1e0380dp-2  two roundings 0x1.1d60ba1e0380dp-2 (equal)  fused 0x1.1d60ba1e0380dp-2 (equal)
+   B up  : build 0x1.1d60ba1de9cb7p-2  two roundings 0x1.1d60ba1de9cb7p-2 (equal)  fused 0x1.1d60ba1de9cb7p-2 (equal)
+   B down: build 0x1.1d60ba1e0380dp-2  two roundings 0x1.1d60ba1e0380dp-2 (equal)  fused 0x1.1d60ba1e0380dp-2 (equal)
+
+4. the exact reference
+   grid check: largest distance of score x 49152 from an integer 1.12e-08
+   grid check: largest distance of slope (at 2^-6) x 3072 from an integer 9.31e-10
+   grid check: largest distance of slope (at 2^-7) x 3072 from an integer 1.86e-09
+   rows whose slopes at 2^-6 and 2^-7 disagree (a pick, a clamp or the curve's kink within 2^-6 of the weight; the linear reference is not exact on them): 0
+   exact mean errors: up 2.7868929679467038632435842e-1  down 2.7868929680051578427911173e-1
+   exact central difference -5.84539795475331389851e-10
+   exact derivative         -5.84539795475863367670e-10
+   truncation, difference against derivative: 9.10080e-13 relative
+   A: analytic against the exact derivative 7.73253e-16 relative; numeric against the exact difference 0.00000637975; up -133.469 ulps, down -132.797 ulps from exact
+      up  : scores' rounding -131.651 ulps, residuals' rounding +0.121, the sum's rounding -1.938
+      down: scores' rounding -131.651 ulps, residuals' rounding +0.127, the sum's rounding -1.273
+      the case's relative error with this build's analytic and the exact difference: 9.10853e-13
+   B: analytic against the exact derivative 7.73253e-16 relative; numeric against the exact difference 0.00000637975; up -133.469 ulps, down -132.797 ulps from exact
+      up  : scores' rounding -131.638 ulps, residuals' rounding +0.127, the sum's rounding -1.957
+      down: scores' rounding -131.638 ulps, residuals' rounding +0.133, the sum's rounding -1.292
+      the case's relative error with this build's analytic and the exact difference: 9.10853e-13
+
+5. the sweep in h (each build's own lines)
+   A h 0.2  b1  scale 1  step 0x1.999999999999ap-3  up 0x1.1d60ba1bc1195p-2  down 0x1.1d60ba1fc56e9p-2  numeric -0x1.415aa4p-31 -5.8453963891480498e-10  error 2.67836e-07
+   A h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.1d60ba1bc1195p-2  down 0x1.1d60ba1fc56e9p-2  numeric -0x1.415aa4p-31 -5.8453963891480498e-10  error 2.67836e-07
+   A h 0.1  b1  scale 1  step 0x1.999999999999ap-4  up 0x1.1d60ba1ce8be7p-2  down 0x1.1d60ba1eeae9p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   A h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.1d60ba1ce8be7p-2  down 0x1.1d60ba1eeae9p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   A h 0.05  b1  scale 1  step 0x1.999999999999ap-5  up 0x1.1d60ba1d72edp-2  down 0x1.1d60ba1e74026p-2  numeric -0x1.415ab8p-31 -5.8454019402631729e-10  error 6.81819e-07
+   A h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.1d60ba1d72edp-2  down 0x1.1d60ba1e74026p-2  numeric -0x1.415ab8p-31 -5.8454019402631729e-10  error 6.81819e-07
+   A h 0.02  b1  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.1d60ba1dc2c01p-2  down 0x1.1d60ba1e29956p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   A h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.1d60ba1dc2c01p-2  down 0x1.1d60ba1e29956p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   A h 0.01  b1  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.1d60ba1ddcd82p-2  down 0x1.1d60ba1e1042dp-2  numeric -0x1.415accp-31 -5.8454074913782961e-10  error 1.63147e-06
+   A h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.1d60ba1ddcd82p-2  down 0x1.1d60ba1e1042dp-2  numeric -0x1.415accp-31 -5.8454074913782961e-10  error 1.63147e-06
+   A h 0.005  b1  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.1d60ba1de9cb7p-2  down 0x1.1d60ba1e0380dp-2  numeric -0x1.415b3p-31 -5.8454352469539117e-10  error 6.37971e-06
+   A h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.1d60ba1de9cb7p-2  down 0x1.1d60ba1e0380dp-2  numeric -0x1.415b3p-31 -5.8454352469539117e-10  error 6.37971e-06
+   A h 0.002  b1  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.1d60ba1df188dp-2  down 0x1.1d60ba1dfbd15p-2  numeric -0x1.4159ap-31 -5.8453242246514492e-10  error 1.26134e-05
+   A h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.1d60ba1df188dp-2  down 0x1.1d60ba1dfbd15p-2  numeric -0x1.4159ap-31 -5.8453242246514492e-10  error 1.26134e-05
+   A h 0.001  b1  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.1d60ba1df41bep-2  down 0x1.1d60ba1df9403p-2  numeric -0x1.415d88p-31 -5.8456017804076055e-10  error 3.48682e-05
+   A h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.1d60ba1df41bep-2  down 0x1.1d60ba1df9403p-2  numeric -0x1.415d88p-31 -5.8456017804076055e-10  error 3.48682e-05
+   B h 0.2  b1  scale 1  step 0x1.999999999999ap-3  up 0x1.1d60ba1bc1195p-2  down 0x1.1d60ba1fc56e9p-2  numeric -0x1.415aa4p-31 -5.8453963891480498e-10  error 2.67836e-07
+   B h 0.2  plain  scale 1  step 0x1.999999999999ap-3  up 0x1.1d60ba1bc1195p-2  down 0x1.1d60ba1fc56e9p-2  numeric -0x1.415aa4p-31 -5.8453963891480498e-10  error 2.67836e-07
+   B h 0.1  b1  scale 1  step 0x1.999999999999ap-4  up 0x1.1d60ba1ce8be7p-2  down 0x1.1d60ba1eeae9p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   B h 0.1  plain  scale 1  step 0x1.999999999999ap-4  up 0x1.1d60ba1ce8be7p-2  down 0x1.1d60ba1eeae9p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   B h 0.05  b1  scale 1  step 0x1.999999999999ap-5  up 0x1.1d60ba1d72edp-2  down 0x1.1d60ba1e74026p-2  numeric -0x1.415ab8p-31 -5.8454019402631729e-10  error 6.81819e-07
+   B h 0.05  plain  scale 1  step 0x1.999999999999ap-5  up 0x1.1d60ba1d72edp-2  down 0x1.1d60ba1e74026p-2  numeric -0x1.415ab8p-31 -5.8454019402631729e-10  error 6.81819e-07
+   B h 0.02  b1  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.1d60ba1dc2c01p-2  down 0x1.1d60ba1e29956p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   B h 0.02  plain  scale 1  step 0x1.47ae147ae147bp-6  up 0x1.1d60ba1dc2c01p-2  down 0x1.1d60ba1e29956p-2  numeric -0x1.415a9ap-31 -5.8453936135904883e-10  error 7.42664e-07
+   B h 0.01  b1  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.1d60ba1ddcd82p-2  down 0x1.1d60ba1e1042dp-2  numeric -0x1.415accp-31 -5.8454074913782961e-10  error 1.63147e-06
+   B h 0.01  plain  scale 1  step 0x1.47ae147ae147bp-7  up 0x1.1d60ba1ddcd82p-2  down 0x1.1d60ba1e1042dp-2  numeric -0x1.415accp-31 -5.8454074913782961e-10  error 1.63147e-06
+   B h 0.005  b1  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.1d60ba1de9cb7p-2  down 0x1.1d60ba1e0380dp-2  numeric -0x1.415b3p-31 -5.8454352469539117e-10  error 6.37971e-06
+   B h 0.005  plain  scale 1  step 0x1.47ae147ae147bp-8  up 0x1.1d60ba1de9cb7p-2  down 0x1.1d60ba1e0380dp-2  numeric -0x1.415b3p-31 -5.8454352469539117e-10  error 6.37971e-06
+   B h 0.002  b1  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.1d60ba1df188dp-2  down 0x1.1d60ba1dfbd15p-2  numeric -0x1.4159ap-31 -5.8453242246514492e-10  error 1.26134e-05
+   B h 0.002  plain  scale 1  step 0x1.0624dd2f1a9fcp-9  up 0x1.1d60ba1df188dp-2  down 0x1.1d60ba1dfbd15p-2  numeric -0x1.4159ap-31 -5.8453242246514492e-10  error 1.26134e-05
+   B h 0.001  b1  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.1d60ba1df41bep-2  down 0x1.1d60ba1df9403p-2  numeric -0x1.415d88p-31 -5.8456017804076055e-10  error 3.48682e-05
+   B h 0.001  plain  scale 1  step 0x1.0624dd2f1a9fcp-10  up 0x1.1d60ba1df41bep-2  down 0x1.1d60ba1df9403p-2  numeric -0x1.415d88p-31 -5.8456017804076055e-10  error 3.48682e-05
+
+=== the generated code: floating-point arithmetic in error_range()'s and gradient()'s workers and in smooth()
+--- R0
+    error_range worker (the sum of diff * diff): vaddsd             1
+    error_range worker (the sum of diff * diff): vdivsd             1
+    error_range worker (the sum of diff * diff): vfmadd231sd        1
+    error_range worker (the sum of diff * diff): vmulsd             2
+    error_range worker (the sum of diff * diff): vsubsd             1
+    gradient worker: vaddsd                                         6
+    gradient worker: vdivsd                                         7
+    gradient worker: vfmadd132sd                                    4
+    gradient worker: vfmadd213sd                                    6
+    gradient worker: vmulsd                                        19
+    gradient worker: vsubsd                                         4
+    smooth (the score of a row): vaddsd                            12
+    smooth (the score of a row): vdivsd                            32
+    smooth (the score of a row): vfmadd132sd                       16
+    smooth (the score of a row): vfmadd213sd                        6
+    smooth (the score of a row): vfmadd231sd                        9
+    smooth (the score of a row): vmulsd                            20
+    smooth (the score of a row): vsubsd                            15
+--- D0
+    error_range worker (the sum of diff * diff): vaddsd             1
+    error_range worker (the sum of diff * diff): vmulsd             1
+    error_range worker (the sum of diff * diff): vsubsd             1
+    gradient worker: vaddsd                                         7
+    gradient worker: vdivsd                                         4
+    gradient worker: vmulsd                                        20
+    gradient worker: vsubsd                                         4
+    group_sums (the sums of a group): vaddsd                        2
+    group_sums (the sums of a group): vmulsd                        2
+    smooth (the score of a row): vaddsd                            16
+    smooth (the score of a row): vdivsd                             3
+    smooth (the score of a row): vmulsd                            12
+    smooth (the score of a row): vsubsd                             4
+
+=== x87 or SSE: the compiler's own answer, for the flags of each baseline
+  -O3 -DNDEBUG -march=native: -mfpmath= sse; #define __FLT_EVAL_METHOD__ 0 #define __FP_FAST_FMA 1
+  -g -march=native: -mfpmath= sse; #define __FLT_EVAL_METHOD__ 0 #define __FP_FAST_FMA 1
+  R0: x87 arithmetic instructions in the test binary: 0
+  D0: x87 arithmetic instructions in the test binary: 0
+
+=== the clamp case's curve loop: rows heard only through a rounding residue
+  unbound rows read: 132 (R0), 132 (D0)
+  rows with a curve input's gradient non-zero: R0 131, D0 111
+  heard in R0 alone: 20 rows; their loudest |gradient| in R0 at most 2.37e-20, the inputs [1147, 1158, 1159]
+  heard in both: 111 rows; their loudest |gradient| at least 6.79e-07 (D0)
+  heard in D0 alone: 0
+S407-MECHANISM-DONE

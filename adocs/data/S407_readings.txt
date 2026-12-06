@@ -1,0 +1,374 @@
+# 2026-12-06 12:00:57 CET, 49af12cf1565, c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# adocs/data/S407_readings.sh /home/max/ws/chesso-s407 /home/max/ws/chesso-s407/.tuning/s407/all/head
+tree /home/max/ws/chesso-s407
+head 49af12cf1565
+compiler c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== Release: cmake -S /home/max/ws/chesso-s407 -B /home/max/ws/chesso-s407/.tuning/s407/all/head/Release -DCMAKE_BUILD_TYPE=Release
+flags -DCHESSO_SOURCE_DIR=\"/home/max/ws/chesso-s407\" -DCHESSO_TRACE -O3 -DNDEBUG -std=gnu++20 -march=native -Wa,-mbranches-within-32B-boundaries -Wall -Wextra -Werror
+-- Release run 1: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 65325 | 65325 passed | 0 failed |
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 8.80624e-08 at parameter 992
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000177912: 3.52496e-09 clean, 1.00034e-05 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 3.81165e-08 clean, 9.96178e-06 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.30801e-07 at parameter 435 of 494, over 5721 rows
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1260: MESSAGE: clamp case: worst relative error 1.14734e-07 at parameter 641
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adam hold: runs apart 6.82121e-13, travelled 1642.41
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adagrad hold: runs apart 6.25278e-13, travelled 1329.32
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2069: MESSAGE: level hold: smallest plain walk 0.255912 a column, largest held sum 4.68958e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2131: MESSAGE: level hold: 88 of 136 rows clear of the clamp at both ends, apart 2.27374e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2302: MESSAGE: tie order: largest held level sum 2.75691e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2950: MESSAGE: group: worst relative error 1.17778e-07 at parameter 1217
+-- Release run 2: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 65325 | 65325 passed | 0 failed |
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 8.80624e-08 at parameter 992
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000177912: 3.52496e-09 clean, 1.00034e-05 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 3.81165e-08 clean, 9.96178e-06 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.30801e-07 at parameter 435 of 494, over 5721 rows
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1260: MESSAGE: clamp case: worst relative error 1.14734e-07 at parameter 641
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adam hold: runs apart 6.82121e-13, travelled 1642.41
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adagrad hold: runs apart 6.25278e-13, travelled 1329.32
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2069: MESSAGE: level hold: smallest plain walk 0.255912 a column, largest held sum 4.68958e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2131: MESSAGE: level hold: 88 of 136 rows clear of the clamp at both ends, apart 2.27374e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2302: MESSAGE: tie order: largest held level sum 2.75691e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2950: MESSAGE: group: worst relative error 1.17778e-07 at parameter 1217
+-- Release run 3: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 65325 | 65325 passed | 0 failed |
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 8.80624e-08 at parameter 992
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000177912: 3.52496e-09 clean, 1.00034e-05 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 3.81165e-08 clean, 9.96178e-06 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.30801e-07 at parameter 435 of 494, over 5721 rows
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1260: MESSAGE: clamp case: worst relative error 1.14734e-07 at parameter 641
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adam hold: runs apart 6.82121e-13, travelled 1642.41
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adagrad hold: runs apart 6.25278e-13, travelled 1329.32
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2069: MESSAGE: level hold: smallest plain walk 0.255912 a column, largest held sum 4.68958e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2131: MESSAGE: level hold: 88 of 136 rows clear of the clamp at both ends, apart 2.27374e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2302: MESSAGE: tie order: largest held level sum 2.75691e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2950: MESSAGE: group: worst relative error 1.17778e-07 at parameter 1217
+== Debug: cmake -S /home/max/ws/chesso-s407 -B /home/max/ws/chesso-s407/.tuning/s407/all/head/Debug -DCMAKE_BUILD_TYPE=Debug
+flags -DCHESSO_SOURCE_DIR=\"/home/max/ws/chesso-s407\" -DCHESSO_TRACE -g -std=gnu++20 -march=native -Wa,-mbranches-within-32B-boundaries -Wall -Wextra -Werror -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter
+-- Debug run 1: ctest exit 8
+[doctest] test cases:    18 |    17 passed | 1 failed | 6 skipped
+[doctest] assertions: 63855 | 63854 passed | 1 failed |
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.26601e-07 at parameter 642
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000177912: 4.5234e-09 clean, 1.00044e-05 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 3.81165e-08 clean, 9.96178e-06 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 6.53854e-06 at parameter 484 of 494, over 5721 rows
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1260: MESSAGE: clamp case: worst relative error 1.14734e-07 at parameter 641
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adam hold: runs apart 6.25278e-13, travelled 1642.41
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adagrad hold: runs apart 1.0516e-12, travelled 1329.32
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2069: MESSAGE: level hold: smallest plain walk 0.255912 a column, largest held sum 2.33058e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2131: MESSAGE: level hold: 88 of 136 rows clear of the clamp at both ends, apart 7.38964e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2302: MESSAGE: tie order: largest held level sum 2.30216e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2950: MESSAGE: group: worst relative error 6.50858e-08 at parameter 1219
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:994: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.53854e-06 <  1e-06 )
+  logged: check.worst := 6.53854e-06
+          check.worst_param := 484
+-- Debug run 2: ctest exit 8
+[doctest] test cases:    18 |    17 passed | 1 failed | 6 skipped
+[doctest] assertions: 63855 | 63854 passed | 1 failed |
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.26601e-07 at parameter 642
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000177912: 4.5234e-09 clean, 1.00044e-05 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 3.81165e-08 clean, 9.96178e-06 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 6.53854e-06 at parameter 484 of 494, over 5721 rows
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1260: MESSAGE: clamp case: worst relative error 1.14734e-07 at parameter 641
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adam hold: runs apart 6.25278e-13, travelled 1642.41
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adagrad hold: runs apart 1.0516e-12, travelled 1329.32
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2069: MESSAGE: level hold: smallest plain walk 0.255912 a column, largest held sum 2.33058e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2131: MESSAGE: level hold: 88 of 136 rows clear of the clamp at both ends, apart 7.38964e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2302: MESSAGE: tie order: largest held level sum 2.30216e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2950: MESSAGE: group: worst relative error 6.50858e-08 at parameter 1219
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:994: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.53854e-06 <  1e-06 )
+  logged: check.worst := 6.53854e-06
+          check.worst_param := 484
+-- Debug run 3: ctest exit 8
+[doctest] test cases:    18 |    17 passed | 1 failed | 6 skipped
+[doctest] assertions: 63855 | 63854 passed | 1 failed |
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.26601e-07 at parameter 642
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000177912: 4.5234e-09 clean, 1.00044e-05 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 141, scale 1, |g| 2.06766e-08: 3.81165e-08 clean, 9.96178e-06 planted
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 6.53854e-06 at parameter 484 of 494, over 5721 rows
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1260: MESSAGE: clamp case: worst relative error 1.14734e-07 at parameter 641
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adam hold: runs apart 6.25278e-13, travelled 1642.41
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:1901: MESSAGE: adagrad hold: runs apart 1.0516e-12, travelled 1329.32
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2069: MESSAGE: level hold: smallest plain walk 0.255912 a column, largest held sum 2.33058e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2131: MESSAGE: level hold: 88 of 136 rows clear of the clamp at both ends, apart 7.38964e-13
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2302: MESSAGE: tie order: largest held level sum 2.30216e-12
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:2950: MESSAGE: group: worst relative error 6.50858e-08 at parameter 1219
+/home/max/ws/chesso-s407/tests/test_tuner_gradient.cpp:994: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.53854e-06 <  1e-06 )
+  logged: check.worst := 6.53854e-06
+          check.worst_param := 484
+S407-READINGS-DONE
+
+# the base: git diff --stat f77fd16 HEAD -- src tests/test_tuner_gradient.cpp 'tools/tuner*' (empty when equal)
+# rc 0 ; the rest of tests/ and tools/ that differ (scripts and their registration, read by no C++ test):
+ tests/CMakeLists.txt                   |   80 +-
+ tests/test_audit_spsa_run_directory.py |    9 +-
+ tests/test_gate_extra_script.sh        |   44 +-
+ tests/test_gate_script.sh              | 1645 +++++++++++++++++++++++++++++++-
+ tests/test_ledger.py                   |  431 ++++++++-
+ tests/test_s380_stage.py               |   29 +-
+ tests/test_sprt_tools.py               |  960 +++++++++++++++++++
+ tests/test_spsa_driver.py              |  731 ++++++++++++++
+ tools/gate.sh                          |  419 +++++++-
+ tools/gate_extra.sh                    |    8 +
+ tools/ledger.py                        |  453 +++++++--
+ tools/sprt_replay.py                   |  507 ++++++++++
+ tools/sprt_sim.py                      |  922 ++++++++++++++++++
+ tools/spsa_driver.py                   |  212 +++-
+ 14 files changed, 6298 insertions(+), 152 deletions(-)
+# the diffs, sha256:
+f9f62ed73817679748d080ff8ae20988506ebacb0b089c5f41743cb889452b39  S126_landing.diff
+31e5006397017fd093794d4bd4ad9b32baf77b19f2eaf2ed98eee022fb94b39d  S126_option_a3.diff
+885db9d3454ea0c9491079df76466317ea055089e89cca3877fd1714e596aa39  S126_flat_scope.diff
+
+# tree land: f77fd16 with S126_landing.diff applied whole (git apply --index, no conflict); src/ tests/ tools/ diff sha256:
+8b47931bc509a0d449165cd00be88ae50ac72bf11b9a1b2e254b68ecfe260780  -
+# adocs/data/S407_readings.sh /home/max/ws/chesso-s407/.tuning/s407/all/trees/land /home/max/ws/chesso-s407/.tuning/s407/all/land
+tree /home/max/ws/chesso-s407/.tuning/s407/all/trees/land
+head f77fd16a2430
+compiler c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== Release: cmake -S /home/max/ws/chesso-s407/.tuning/s407/all/trees/land -B /home/max/ws/chesso-s407/.tuning/s407/all/land/Release -DCMAKE_BUILD_TYPE=Release
+flags -DCHESSO_SOURCE_DIR=\"/home/max/ws/chesso-s407/.tuning/s407/all/trees/land\" -DCHESSO_TRACE -O3 -DNDEBUG -std=gnu++20 -march=native -Wa,-mbranches-within-32B-boundaries -Wall -Wextra -Werror
+-- Release run 1: ctest exit 8
+[doctest] test cases:    18 |    16 passed | 2 failed | 6 skipped
+[doctest] assertions: 65469 | 65467 passed | 2 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.18548e-05 at parameter 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000315411: 1.31494e-09 clean, 9.99859e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1163, scale 1, |g| 1.13715e-09: 7.18454e-07 clean, 9.28145e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1264: MESSAGE: clamp case: worst relative error 6.37971e-06 at parameter 1163
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adam hold: runs apart 1.13687e-12, travelled 1662.86
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adagrad hold: runs apart 8.6402e-12, travelled 1166.41
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2073: MESSAGE: level hold: smallest plain walk 0.170277 a column, largest held sum 1.7053e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2135: MESSAGE: level hold: 105 of 136 rows clear of the clamp at both ends, apart 2.27374e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2306: MESSAGE: tie order: largest held level sum 3.41061e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2959: MESSAGE: group: worst relative error 3.23393e-07 at parameter 1217
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:754: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 1.18548e-05 <  1e-06 )
+  logged: check.worst := 1.18548e-05
+          check.worst_param := 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1266: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.37971e-06 <  1e-06 )
+  logged: binding.size() := 4
+          check.worst := 6.37971e-06
+          check.worst_param := 1163
+-- Release run 2: ctest exit 8
+[doctest] test cases:    18 |    16 passed | 2 failed | 6 skipped
+[doctest] assertions: 65469 | 65467 passed | 2 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.18548e-05 at parameter 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000315411: 1.31494e-09 clean, 9.99859e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1163, scale 1, |g| 1.13715e-09: 7.18454e-07 clean, 9.28145e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1264: MESSAGE: clamp case: worst relative error 6.37971e-06 at parameter 1163
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adam hold: runs apart 1.13687e-12, travelled 1662.86
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adagrad hold: runs apart 8.6402e-12, travelled 1166.41
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2073: MESSAGE: level hold: smallest plain walk 0.170277 a column, largest held sum 1.7053e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2135: MESSAGE: level hold: 105 of 136 rows clear of the clamp at both ends, apart 2.27374e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2306: MESSAGE: tie order: largest held level sum 3.41061e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2959: MESSAGE: group: worst relative error 3.23393e-07 at parameter 1217
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:754: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 1.18548e-05 <  1e-06 )
+  logged: check.worst := 1.18548e-05
+          check.worst_param := 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1266: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.37971e-06 <  1e-06 )
+  logged: binding.size() := 4
+          check.worst := 6.37971e-06
+          check.worst_param := 1163
+-- Release run 3: ctest exit 8
+[doctest] test cases:    18 |    16 passed | 2 failed | 6 skipped
+[doctest] assertions: 65469 | 65467 passed | 2 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.18548e-05 at parameter 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000315411: 1.31494e-09 clean, 9.99859e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1163, scale 1, |g| 1.13715e-09: 7.18454e-07 clean, 9.28145e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1264: MESSAGE: clamp case: worst relative error 6.37971e-06 at parameter 1163
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adam hold: runs apart 1.13687e-12, travelled 1662.86
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adagrad hold: runs apart 8.6402e-12, travelled 1166.41
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2073: MESSAGE: level hold: smallest plain walk 0.170277 a column, largest held sum 1.7053e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2135: MESSAGE: level hold: 105 of 136 rows clear of the clamp at both ends, apart 2.27374e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2306: MESSAGE: tie order: largest held level sum 3.41061e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2959: MESSAGE: group: worst relative error 3.23393e-07 at parameter 1217
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:754: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 1.18548e-05 <  1e-06 )
+  logged: check.worst := 1.18548e-05
+          check.worst_param := 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1266: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.37971e-06 <  1e-06 )
+  logged: binding.size() := 4
+          check.worst := 6.37971e-06
+          check.worst_param := 1163
+== Debug: cmake -S /home/max/ws/chesso-s407/.tuning/s407/all/trees/land -B /home/max/ws/chesso-s407/.tuning/s407/all/land/Debug -DCMAKE_BUILD_TYPE=Debug
+flags -DCHESSO_SOURCE_DIR=\"/home/max/ws/chesso-s407/.tuning/s407/all/trees/land\" -DCHESSO_TRACE -g -std=gnu++20 -march=native -Wa,-mbranches-within-32B-boundaries -Wall -Wextra -Werror -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter
+-- Debug run 1: ctest exit 8
+[doctest] test cases:    18 |    16 passed | 2 failed | 6 skipped
+[doctest] assertions: 63803 | 63801 passed | 2 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.18548e-05 at parameter 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000315411: 7.51757e-10 clean, 9.99915e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1163, scale 1, |g| 1.13715e-09: 7.18454e-07 clean, 9.28145e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1264: MESSAGE: clamp case: worst relative error 6.37971e-06 at parameter 1163
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adam hold: runs apart 2.04636e-12, travelled 1662.86
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adagrad hold: runs apart 1.00044e-11, travelled 1166.41
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2073: MESSAGE: level hold: smallest plain walk 0.170277 a column, largest held sum 2.72848e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2135: MESSAGE: level hold: 105 of 136 rows clear of the clamp at both ends, apart 1.02318e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2306: MESSAGE: tie order: largest held level sum 5.11591e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2959: MESSAGE: group: worst relative error 3.23393e-07 at parameter 1217
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:754: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 1.18548e-05 <  1e-06 )
+  logged: check.worst := 1.18548e-05
+          check.worst_param := 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1266: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.37971e-06 <  1e-06 )
+  logged: binding.size() := 4
+          check.worst := 6.37971e-06
+          check.worst_param := 1163
+-- Debug run 2: ctest exit 8
+[doctest] test cases:    18 |    16 passed | 2 failed | 6 skipped
+[doctest] assertions: 63803 | 63801 passed | 2 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.18548e-05 at parameter 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000315411: 7.51757e-10 clean, 9.99915e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1163, scale 1, |g| 1.13715e-09: 7.18454e-07 clean, 9.28145e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1264: MESSAGE: clamp case: worst relative error 6.37971e-06 at parameter 1163
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adam hold: runs apart 2.04636e-12, travelled 1662.86
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adagrad hold: runs apart 1.00044e-11, travelled 1166.41
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2073: MESSAGE: level hold: smallest plain walk 0.170277 a column, largest held sum 2.72848e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2135: MESSAGE: level hold: 105 of 136 rows clear of the clamp at both ends, apart 1.02318e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2306: MESSAGE: tie order: largest held level sum 5.11591e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2959: MESSAGE: group: worst relative error 3.23393e-07 at parameter 1217
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:754: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 1.18548e-05 <  1e-06 )
+  logged: check.worst := 1.18548e-05
+          check.worst_param := 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1266: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.37971e-06 <  1e-06 )
+  logged: binding.size() := 4
+          check.worst := 6.37971e-06
+          check.worst_param := 1163
+-- Debug run 3: ctest exit 8
+[doctest] test cases:    18 |    16 passed | 2 failed | 6 skipped
+[doctest] assertions: 63803 | 63801 passed | 2 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 1.18548e-05 at parameter 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000315411: 7.51757e-10 clean, 9.99915e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1163, scale 1, |g| 1.13715e-09: 7.18454e-07 clean, 9.28145e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1264: MESSAGE: clamp case: worst relative error 6.37971e-06 at parameter 1163
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adam hold: runs apart 2.04636e-12, travelled 1662.86
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1905: MESSAGE: adagrad hold: runs apart 1.00044e-11, travelled 1166.41
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2073: MESSAGE: level hold: smallest plain walk 0.170277 a column, largest held sum 2.72848e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2135: MESSAGE: level hold: 105 of 136 rows clear of the clamp at both ends, apart 1.02318e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2306: MESSAGE: tie order: largest held level sum 5.11591e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:2959: MESSAGE: group: worst relative error 3.23393e-07 at parameter 1217
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:754: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 1.18548e-05 <  1e-06 )
+  logged: check.worst := 1.18548e-05
+          check.worst_param := 1132
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/land/tests/test_tuner_gradient.cpp:1266: ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+  values: CHECK( 6.37971e-06 <  1e-06 )
+  logged: binding.size() := 4
+          check.worst := 6.37971e-06
+          check.worst_param := 1163
+S407-READINGS-DONE
+
+# tree a3: f77fd16 with S126_landing.diff S126_option_a3.diff S126_flat_scope.diff applied whole (git apply --index, no conflict); src/ tests/ tools/ diff sha256:
+a53e22545247f8f0cd17f80b85cc6016e076e77a8d56cbdca45b289bc79899e9  -
+# adocs/data/S407_readings.sh /home/max/ws/chesso-s407/.tuning/s407/all/trees/a3 /home/max/ws/chesso-s407/.tuning/s407/all/a3
+tree /home/max/ws/chesso-s407/.tuning/s407/all/trees/a3
+head f77fd16a2430
+compiler c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+== Release: cmake -S /home/max/ws/chesso-s407/.tuning/s407/all/trees/a3 -B /home/max/ws/chesso-s407/.tuning/s407/all/a3/Release -DCMAKE_BUILD_TYPE=Release
+flags -DCHESSO_SOURCE_DIR=\"/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3\" -DCHESSO_TRACE -O3 -DNDEBUG -std=gnu++20 -march=native -Wa,-mbranches-within-32B-boundaries -Wall -Wextra -Werror
+-- Release run 1: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 67053 | 67053 passed | 0 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 2.31683e-07 at parameter 877
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000279237: 9.23625e-10 clean, 9.99898e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 877, scale 1, |g| 8.82302e-09: 2.31683e-07 clean, 9.76822e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1270: MESSAGE: clamp case: worst relative error 1.94546e-07 at parameter 891
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adam hold: runs apart 9.09495e-13, travelled 1597.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adagrad hold: runs apart 1.59162e-12, travelled 1127.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2079: MESSAGE: level hold: smallest plain walk 0.474886 a column, largest held sum 3.97904e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2141: MESSAGE: level hold: 114 of 142 rows clear of the clamp at both ends, apart 6.82121e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2312: MESSAGE: tie order: largest held level sum 1.25056e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2965: MESSAGE: group: worst relative error 4.03843e-07 at parameter 1217
+-- Release run 2: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 67053 | 67053 passed | 0 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 2.31683e-07 at parameter 877
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000279237: 9.23625e-10 clean, 9.99898e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 877, scale 1, |g| 8.82302e-09: 2.31683e-07 clean, 9.76822e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1270: MESSAGE: clamp case: worst relative error 1.94546e-07 at parameter 891
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adam hold: runs apart 9.09495e-13, travelled 1597.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adagrad hold: runs apart 1.59162e-12, travelled 1127.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2079: MESSAGE: level hold: smallest plain walk 0.474886 a column, largest held sum 3.97904e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2141: MESSAGE: level hold: 114 of 142 rows clear of the clamp at both ends, apart 6.82121e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2312: MESSAGE: tie order: largest held level sum 1.25056e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2965: MESSAGE: group: worst relative error 4.03843e-07 at parameter 1217
+-- Release run 3: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 67053 | 67053 passed | 0 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 2.31683e-07 at parameter 877
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000279237: 9.23625e-10 clean, 9.99898e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 877, scale 1, |g| 8.82302e-09: 2.31683e-07 clean, 9.76822e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1270: MESSAGE: clamp case: worst relative error 1.94546e-07 at parameter 891
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adam hold: runs apart 9.09495e-13, travelled 1597.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adagrad hold: runs apart 1.59162e-12, travelled 1127.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2079: MESSAGE: level hold: smallest plain walk 0.474886 a column, largest held sum 3.97904e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2141: MESSAGE: level hold: 114 of 142 rows clear of the clamp at both ends, apart 6.82121e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2312: MESSAGE: tie order: largest held level sum 1.25056e-12
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2965: MESSAGE: group: worst relative error 4.03843e-07 at parameter 1217
+== Debug: cmake -S /home/max/ws/chesso-s407/.tuning/s407/all/trees/a3 -B /home/max/ws/chesso-s407/.tuning/s407/all/a3/Debug -DCMAKE_BUILD_TYPE=Debug
+flags -DCHESSO_SOURCE_DIR=\"/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3\" -DCHESSO_TRACE -g -std=gnu++20 -march=native -Wa,-mbranches-within-32B-boundaries -Wall -Wextra -Werror -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter
+-- Debug run 1: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 65387 | 65387 passed | 0 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 2.31683e-07 at parameter 877
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000279237: 2.87479e-10 clean, 9.99961e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 877, scale 1, |g| 8.82302e-09: 2.31683e-07 clean, 9.76822e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1270: MESSAGE: clamp case: worst relative error 1.94546e-07 at parameter 891
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adam hold: runs apart 1.25056e-12, travelled 1597.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adagrad hold: runs apart 1.13687e-12, travelled 1127.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2079: MESSAGE: level hold: smallest plain walk 0.474886 a column, largest held sum 4.54747e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2141: MESSAGE: level hold: 114 of 142 rows clear of the clamp at both ends, apart 4.54747e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2312: MESSAGE: tie order: largest held level sum 6.39488e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2965: MESSAGE: group: worst relative error 4.03843e-07 at parameter 1217
+-- Debug run 2: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 65387 | 65387 passed | 0 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 2.31683e-07 at parameter 877
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000279237: 2.87479e-10 clean, 9.99961e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 877, scale 1, |g| 8.82302e-09: 2.31683e-07 clean, 9.76822e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1270: MESSAGE: clamp case: worst relative error 1.94546e-07 at parameter 891
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adam hold: runs apart 1.25056e-12, travelled 1597.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adagrad hold: runs apart 1.13687e-12, travelled 1127.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2079: MESSAGE: level hold: smallest plain walk 0.474886 a column, largest held sum 4.54747e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2141: MESSAGE: level hold: 114 of 142 rows clear of the clamp at both ends, apart 4.54747e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2312: MESSAGE: tie order: largest held level sum 6.39488e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2965: MESSAGE: group: worst relative error 4.03843e-07 at parameter 1217
+-- Debug run 3: ctest exit 0
+[doctest] test cases:    18 |    18 passed | 0 failed | 6 skipped
+[doctest] assertions: 65387 | 65387 passed | 0 failed |
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:751: MESSAGE: worst relative error 2.31683e-07 at parameter 877
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 1213, scale 64, |g| 0.000279237: 2.87479e-10 clean, 9.99961e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:873: MESSAGE: planted at 877, scale 1, |g| 8.82302e-09: 2.31683e-07 clean, 9.76822e-06 planted
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:990: MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1270: MESSAGE: clamp case: worst relative error 1.94546e-07 at parameter 891
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adam hold: runs apart 1.25056e-12, travelled 1597.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:1911: MESSAGE: adagrad hold: runs apart 1.13687e-12, travelled 1127.22
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2079: MESSAGE: level hold: smallest plain walk 0.474886 a column, largest held sum 4.54747e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2141: MESSAGE: level hold: 114 of 142 rows clear of the clamp at both ends, apart 4.54747e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2312: MESSAGE: tie order: largest held level sum 6.39488e-13
+/home/max/ws/chesso-s407/.tuning/s407/all/trees/a3/tests/test_tuner_gradient.cpp:2965: MESSAGE: group: worst relative error 4.03843e-07 at parameter 1217
+S407-READINGS-DONE
