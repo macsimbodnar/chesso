@@ -14,9 +14,9 @@ So: the four figures and the row count over the seed file are goldens, and
 every refusal the parser owes is a case. No build, no engine, and no git call
 on this repository -- the figures run with `--no-git` so they stay put as
 commits land, the parser cases feed `parse_block` synthetic messages
-directly, and the two cases that have to read commits (S256's working-tree
-diff, S334's override keyed by a full sha) build a throwaway repository each.
-Under a second.
+directly, and the cases that have to read commits (S256's working-tree diff,
+S334's override keyed by a full sha, S359's `--rev` and `--pending`) build a
+throwaway repository each. A few seconds, nearly all of it git.
 """
 
 import contextlib
@@ -699,6 +699,431 @@ class OverrideRunRule(unittest.TestCase):
                                    {SHA_A: self.override("the deeper path",
                                                          "S098 v3 leg 2")})
         self.assertIn("already reads out", str(caught.exception))
+
+
+class LedgerAtRevision(unittest.TestCase):
+    """`--rev <commit>`: the ledger as it stood at that commit, and `--stamp`,
+    the stamp plan.md's standing and cost sections carry. S359.
+
+    `tools/gate.sh` reads the ledger at the parent of the commit it judges,
+    which is HEAD only in `--message` mode; by ref it is `<ref>^`, and the
+    plain run reads `git log` from HEAD and both files from the working tree.
+    So `--rev` reads all three out of the commit. A throwaway repository holds
+    a copy of the script, which finds its repository from its own path, the
+    seed and an override file, over five commits: the script and the seed
+    alone; the override file added, header only; a verdict closed on a subject
+    the rule garbles; a second verdict on a clean subject; an override row
+    correcting the first. No git call on this repository.
+    """
+
+    FIRST = "Ship S997's first rule on its H1 (S997, DEC-998)"
+    FIRST_GARBLED = "Ship 's first rule on its H1 (S997, DEC-998)"
+    SECOND = "Record S996's H0 for the second rule"
+    PAIR_1 = ("SPRT | cand 1111111 vs ref 2222222, 8+0.08, Hash=16, "
+              "noob_3moves.epd, {0, 5} nElo")
+    PAIR_2 = ("SPRT | cand 3333333 vs ref 4444444, 8+0.08, Hash=16, "
+              "noob_3moves.epd, {0, 5} nElo")
+
+    def setUp(self):
+        import shutil
+        self.repo = tempfile.mkdtemp(prefix="chesso-ledger-rev-")
+        self.addCleanup(shutil.rmtree, self.repo)
+        os.makedirs(os.path.join(self.repo, "tools"))
+        os.makedirs(os.path.join(self.repo, "adocs", "data"))
+        self.script = os.path.join(self.repo, "tools", "ledger.py")
+        self.seed = os.path.join(self.repo, "adocs", "data", "ledger_seed.tsv")
+        self.overrides = os.path.join(self.repo, "tools", "ledger_overrides.tsv")
+        shutil.copy(SCRIPT, self.script)
+        shutil.copy(SEED, self.seed)
+        self.git("init", "-q")
+        self.git("config", "user.email", "smoke@example.invalid")
+        self.git("config", "user.name", "smoke")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "Start S998 with the seed alone")
+        self.bare = self.head()
+        self.write(self.overrides, overrides_tsv(header=RUN_HEADER))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "Add S998's override file")
+        self.base = self.head()
+        self.first = self.verdict(self.FIRST, self.PAIR_1)
+        self.second = self.verdict(self.SECOND, self.PAIR_2)
+        self.write(self.overrides, overrides_tsv(
+            (self.first, "the first rule", "S359"), header=RUN_HEADER))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "Correct S997's ledger row (S359)")
+        self.corrected = self.head()
+        self.seed_rows = len(ledger.read_seed(SEED))
+
+    def git(self, *args):
+        return subprocess.run(["git", "-C", self.repo] + list(args),
+                              stdout=subprocess.PIPE, check=True,
+                              universal_newlines=True).stdout
+
+    def head(self):
+        return self.git("rev-parse", "HEAD").strip()
+
+    def write(self, path, text):
+        with open(path, "w") as handle:
+            handle.write(text)
+
+    def verdict(self, subject, pair):
+        self.git("commit", "-q", "--allow-empty", "-m", subject, "-m",
+                 body(bend=pair))
+        return self.head()
+
+    def run_script(self, *args):
+        return subprocess.run([sys.executable, self.script] + list(args),
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              universal_newlines=True)
+
+    def printed(self, *args):
+        done = self.run_script(*args)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stdout
+
+    def rows(self, *args):
+        return self.printed(*(args + ("--table",))).rstrip("\n").split("\n")[2:]
+
+    def test_each_commit_prints_the_ledger_as_it_stood_there(self):
+        # git log read from the commit: no row closed after it. The override
+        # file read from it: the first verdict garbled until the commit that
+        # corrects it, and corrected from there on.
+        self.assertEqual(len(self.rows("--rev", self.base)), self.seed_rows)
+        at_first = self.rows("--rev", self.first)
+        self.assertEqual(len(at_first), self.seed_rows + 1)
+        self.assertTrue(at_first[-1].startswith(
+            "| S997 | %s |" % self.FIRST_GARBLED), at_first[-1])
+        at_second = self.rows("--rev", self.second)
+        self.assertEqual(len(at_second), self.seed_rows + 2)
+        self.assertEqual(at_second[-2], at_first[-1])
+        self.assertTrue(at_second[-1].startswith("| S996 | the second rule |"))
+        at_corrected = self.rows("--rev", self.corrected)
+        self.assertEqual(len(at_corrected), self.seed_rows + 2)
+        self.assertTrue(at_corrected[-2].startswith("| S997 | the first rule |"))
+        self.assertEqual(at_corrected[-1], at_second[-1])
+        # A revision is any name git resolves, a parent among them.
+        self.assertEqual(self.rows("--rev", self.corrected + "^"), at_second)
+        self.assertEqual(self.rows("--rev", self.second[:7]), at_second)
+
+    def test_at_head_it_prints_byte_for_byte_what_the_plain_run_prints(self):
+        for extra in ((), ("--table",), ("--figures",), ("--no-git",),
+                      ("--audit-seed-class",), ("--stamp",)):
+            self.assertEqual(self.printed("--rev", "HEAD", *extra),
+                             self.printed(*extra), extra)
+        self.assertEqual(self.printed("--rev", "HEAD"),
+                         self.printed("--rev", self.corrected))
+
+    def test_it_reads_the_two_files_as_committed_not_as_the_working_tree(self):
+        # The override row taken out and the seed broken, neither committed:
+        # the plain run reads both, `--rev HEAD` neither.
+        committed = self.printed("--rev", "HEAD")
+        self.write(self.overrides, overrides_tsv(header=RUN_HEADER))
+        self.assertIn("| S997 | %s |" % self.FIRST_GARBLED, self.printed())
+        self.assertEqual(self.printed("--rev", "HEAD"), committed)
+        with open(self.seed, "a") as handle:
+            handle.write("S995\ta row with too few cells\n")
+        self.assertEqual(self.run_script().returncode, 2)
+        self.assertEqual(self.printed("--rev", "HEAD"), committed)
+
+    def test_a_revision_that_is_no_commit_is_refused(self):
+        for args in (("--rev", "no-such-revision"), ("--rev",),
+                     ("--rev", self.git("rev-parse", "HEAD^{tree}").strip())):
+            done = self.run_script(*args)
+            self.assertEqual(done.returncode, 2, args)
+            self.assertIn("--rev", done.stderr, args)
+            self.assertIn("commit", done.stderr, args)
+            self.assertEqual(done.stdout, "", args)
+
+    def test_a_commit_whose_tree_lacks_a_file_is_refused_by_name(self):
+        # The plain run refuses a missing override file; so does `--rev` at a
+        # commit whose tree holds none. `--no-git` reads no override.
+        done = self.run_script("--rev", self.bare)
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("tools/ledger_overrides.tsv", done.stderr)
+        self.assertIn(self.bare[:7], done.stderr)
+        self.assertEqual(len(self.rows("--rev", self.bare, "--no-git")),
+                         self.seed_rows)
+
+    def test_the_stamp_names_the_rows_the_last_run_and_its_commit(self):
+        self.assertEqual(
+            self.printed("--rev", self.first, "--stamp"),
+            "from the ledger at %d rows, the last S997 (`%s`)\n"
+            % (self.seed_rows + 1, self.first[:7]))
+        self.assertEqual(
+            self.printed("--rev", self.corrected, "--stamp"),
+            "from the ledger at %d rows, the last S996 (`%s`)\n"
+            % (self.seed_rows + 2, self.second[:7]))
+
+    def test_a_stamp_over_the_seed_alone_is_refused(self):
+        # A stamp names the commit its last row was closed in, and a seed row
+        # was closed in none.
+        for args in (("--stamp", "--no-git"), ("--rev", self.base, "--stamp")):
+            done = self.run_script(*args)
+            self.assertEqual(done.returncode, 2, args)
+            self.assertIn("--stamp", done.stderr, args)
+            self.assertIn("seed", done.stderr, args)
+            self.assertEqual(done.stdout, "", args)
+
+
+class LedgerOfThePendingCommit(unittest.TestCase):
+    """`--pending <message file>`: the ledger the commit about to be made
+    leaves. S359, after its fast check (F1).
+
+    `tools/gate.sh --message` held plan.md to the ledger at HEAD alone, so a
+    commit bringing an input no ledger prints -- an override row that
+    corrects nothing, a block whose subject names no step -- passed, and
+    every commit after it was refused. So the gate asks for the ledger the
+    commit itself leaves: `git log` from HEAD, the seed and the override file
+    as staged, and the row the message's own block adds, read as `git commit
+    -F` records it, with nothing written into the repository. The throwaway
+    repository is LedgerAtRevision's, its five commits ending at the
+    correction; the messages are written outside it.
+    """
+
+    FIRST = LedgerAtRevision.FIRST
+    FIRST_GARBLED = LedgerAtRevision.FIRST_GARBLED
+    SECOND = LedgerAtRevision.SECOND
+    PAIR_1 = LedgerAtRevision.PAIR_1
+    PAIR_2 = LedgerAtRevision.PAIR_2
+    PAIR_3 = ("SPRT | cand 5555555 vs ref 6666666, 8+0.08, Hash=16, "
+              "noob_3moves.epd, {0, 5} nElo")
+    PENDING_SUBJECT = "Record S995's H1 for the pending rule"
+
+    git = LedgerAtRevision.git
+    head = LedgerAtRevision.head
+    write = LedgerAtRevision.write
+    verdict = LedgerAtRevision.verdict
+    run_script = LedgerAtRevision.run_script
+    printed = LedgerAtRevision.printed
+    rows = LedgerAtRevision.rows
+
+    def setUp(self):
+        import shutil
+        LedgerAtRevision.setUp(self)
+        self.messages = tempfile.mkdtemp(prefix="chesso-ledger-message-")
+        self.addCleanup(shutil.rmtree, self.messages)
+
+    def message(self, text, name="message.txt"):
+        path = os.path.join(self.messages, name)
+        self.write(path, text)
+        return path
+
+    def verdict_message(self, subject=PENDING_SUBJECT, pair=PAIR_3):
+        return self.message("%s\n\n%s\n" % (subject, body(bend=pair)))
+
+    def test_with_nothing_staged_and_no_block_it_prints_what_rev_head_prints(self):
+        plain = self.message("A documentation commit\n\nNo functional change\n")
+        for extra in ((), ("--table",), ("--figures",), ("--no-git",),
+                      ("--audit-seed-class",), ("--stamp",)):
+            self.assertEqual(self.printed("--pending", plain, *extra),
+                             self.printed("--rev", "HEAD", *extra), extra)
+
+    def test_it_reads_both_files_as_staged_not_from_head_or_the_working_tree(self):
+        # The correction taken out of the override file and staged, then put
+        # back in the working tree alone: the index garbles the first verdict
+        # again, HEAD's file and the working tree's correct it.
+        plain = self.message("Take the correction out\n")
+        self.write(self.overrides, overrides_tsv(header=RUN_HEADER))
+        self.git("add", "-A")
+        self.write(self.overrides, overrides_tsv(
+            (self.first, "the first rule", "S359"), header=RUN_HEADER))
+        self.assertTrue(self.rows("--pending", plain)[-2].startswith(
+            "| S997 | %s |" % self.FIRST_GARBLED))
+        self.assertTrue(self.rows("--rev", "HEAD")[-2].startswith(
+            "| S997 | the first rule |"))
+        self.assertTrue(self.rows()[-2].startswith("| S997 | the first rule |"))
+        # The seed's last row taken out and staged, then a broken row in the
+        # working tree alone, which the plain run refuses.
+        with open(self.seed) as handle:
+            lines = handle.readlines()
+        self.assertFalse(lines[-1].startswith("#"))
+        self.write(self.seed, "".join(lines[:-1]))
+        self.git("add", "-A")
+        with open(self.seed, "a") as handle:
+            handle.write("S995\ta row with too few cells\n")
+        self.assertEqual(len(self.rows("--pending", plain)), self.seed_rows + 1)
+        self.assertEqual(len(self.rows("--rev", "HEAD")), self.seed_rows + 2)
+        self.assertEqual(self.run_script().returncode, 2)
+
+    def test_a_staged_override_closing_no_verdict_is_refused_naming_the_index(self):
+        self.write(self.overrides, overrides_tsv(
+            (self.first, "the first rule", "S359"),
+            (self.base, "a commit that carries no block", "S359"),
+            header=RUN_HEADER))
+        self.git("add", "-A")
+        done = self.run_script("--pending", self.message("Add a row\n"))
+        self.assertEqual(done.returncode, 2)
+        self.assertIn(":tools/ledger_overrides.tsv:", done.stderr)
+        self.assertIn("%s closes no verdict" % self.base, done.stderr)
+        self.assertEqual(done.stdout, "")
+        # The row is in the index alone: the ledger at HEAD still prints.
+        self.printed("--rev", "HEAD")
+
+    def test_the_message_block_adds_its_row_last(self):
+        before = self.rows("--rev", "HEAD")
+        after = self.rows("--pending", self.verdict_message())
+        self.assertEqual(after[:-1], before)
+        self.assertTrue(after[-1].startswith("| S995 | the pending rule |"),
+                        after[-1])
+
+    def test_it_is_the_row_git_log_gives_once_the_commit_is_made(self):
+        # Blank lines before the subject, a first paragraph over two lines,
+        # trailing blanks: `git commit -F` drops the blanks and git's `%s`
+        # joins the paragraph, and so does `--pending`.
+        path = self.message("\n\nRecord S995's H1\nfor the pending rule   \n\n%s\n\n\n"
+                            % body(bend=self.PAIR_3))
+        pending = self.printed("--pending", path)
+        self.assertIn("| S995 | the pending rule |", pending)
+        self.git("commit", "-q", "--allow-empty", "-F", path)
+        self.assertEqual(self.printed("--rev", "HEAD"), pending)
+
+    def test_a_subject_naming_no_step_is_refused(self):
+        done = self.run_script("--pending", self.verdict_message(
+            subject="Record the H1 for the pending rule"))
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("carries no S<nnn> run id", done.stderr)
+        self.assertEqual(done.stdout, "")
+
+    def test_a_line_of_blanks_ends_the_subject_as_it_does_for_git(self):
+        # S359's second fast check, G1: `git commit -F` strips a line holding
+        # only blanks to an empty one, which ends git's `%s` there, so a step
+        # named after it is not in the subject. `--pending` refuses the
+        # message exactly as the ledger of the commit made from it does.
+        # Without that line the step joins the subject and the message passes.
+        block = body(bend=self.PAIR_3)
+        joined = self.message("Record the H1 for the pending rule\n(S995)\n\n%s\n"
+                              % block, "joined.txt")
+        self.assertIn("| S995 |", self.printed("--pending", joined))
+        path = self.message("Record the H1 for the pending rule\n \t \n(S995)\n\n%s\n"
+                            % block)
+        pending = self.run_script("--pending", path)
+        self.assertEqual(pending.returncode, 2, pending.stdout)
+        self.assertIn("subject [Record the H1 for the pending rule] carries no "
+                      "S<nnn> run id", pending.stderr)
+        self.git("commit", "-q", "--allow-empty", "-F", path)
+        committed = self.run_script("--rev", "HEAD")
+        self.assertEqual(
+            (committed.returncode, committed.stdout, committed.stderr),
+            (pending.returncode, pending.stdout, pending.stderr))
+
+    def test_a_hash_line_in_a_verdicts_first_paragraph_is_refused(self):
+        # S359's second fast check, G2: `git commit -F` keeps a line led by
+        # `#` and `commit.cleanup=strip` drops it, so the two give this
+        # message two subjects, one naming the step and one not, and two
+        # ledgers -- which `--pending` cannot tell apart, so it refuses.
+        path = self.message("Record the H1 for the pending rule\n# S995\n\n%s\n"
+                            % body(bend=self.PAIR_3))
+        self.git("commit", "-q", "--allow-empty", "-F", path)
+        self.assertEqual(self.git("log", "-1", "--format=%s").strip(),
+                         "Record the H1 for the pending rule # S995")
+        self.assertEqual(self.run_script("--rev", "HEAD").returncode, 0)
+        self.git("reset", "-q", "--soft", "HEAD^")
+        self.git("-c", "commit.cleanup=strip", "commit", "-q", "--allow-empty",
+                 "-F", path)
+        self.assertEqual(self.git("log", "-1", "--format=%s").strip(),
+                         "Record the H1 for the pending rule")
+        self.assertEqual(self.run_script("--rev", "HEAD").returncode, 2)
+        self.git("reset", "-q", "--soft", "HEAD^")
+        done = self.run_script("--pending", path)
+        self.assertEqual(done.returncode, 2, done.stdout)
+        self.assertIn("first paragraph holds a line led by `#`, [# S995]",
+                      done.stderr)
+        self.assertIn("git's default cleanup for `git commit -F`", done.stderr)
+        self.assertEqual(done.stdout, "")
+
+    def test_a_hash_line_past_the_first_paragraph_passes_under_either_cleanup(self):
+        # G2's twin: the same line in the body. `git commit -F` keeps it and
+        # `commit.cleanup=strip` drops it; the subject and the block are the
+        # same either way, and so is the ledger, which `--pending` prints.
+        path = self.message("%s\n\n# a note an editor would drop\n\n%s\n"
+                            % (self.PENDING_SUBJECT, body(bend=self.PAIR_3)))
+        pending = self.printed("--pending", path)
+        self.assertIn("| S995 | the pending rule |", pending)
+        self.git("commit", "-q", "--allow-empty", "-F", path)
+        self.assertIn("\n# a note", self.git("log", "-1", "--format=%B"))
+        self.assertEqual(self.printed("--rev", "HEAD"), pending)
+        self.git("reset", "-q", "--soft", "HEAD^")
+        self.git("-c", "commit.cleanup=strip", "commit", "-q", "--allow-empty",
+                 "-F", path)
+        self.assertNotIn("# a note", self.git("log", "-1", "--format=%B"))
+        self.assertEqual(self.printed("--rev", "HEAD"), pending)
+
+    def test_a_hash_line_in_a_message_with_no_block_is_not_refused(self):
+        # G2's refusal is about the row a block adds; with no block there is
+        # no row, and the message is read as `--rev HEAD` reads the tree.
+        path = self.message("Take a note\n# kept by git commit -F\n\n"
+                            "No functional change\n")
+        self.assertEqual(self.printed("--pending", path),
+                         self.printed("--rev", "HEAD"))
+
+    def test_a_verdict_carried_again_adds_no_row(self):
+        # The second verdict's block again, as a removal may carry it: the
+        # first commit to carry a pair and log is the row (S235).
+        path = self.verdict_message(
+            subject="Remove S996's second rule, its H0 carried again",
+            pair=self.PAIR_2)
+        self.assertEqual(self.printed("--pending", path),
+                         self.printed("--rev", "HEAD"))
+
+    def test_a_working_tree_candidate_needs_its_diff_in_the_index(self):
+        # S256's diff token, held to the tree the commit will hold.
+        name = "adocs/data/S995_candidate.diff"
+        self.write(os.path.join(self.repo, *name.split("/")),
+                   "diff --git a/src/x.cpp b/src/x.cpp\n")
+        blob = self.git("hash-object", "--no-filters", name).strip()
+        path = self.verdict_message(pair=(
+            "SPRT | cand 5555555+%s vs ref 6666666, 8+0.08, Hash=16, "
+            "noob_3moves.epd, {0, 5} nElo" % blob[:12]))
+        for staged in (False, True, False):
+            if staged:
+                self.git("add", name)
+            done = self.run_script("--pending", path)
+            if staged:
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertIn("| S995 | the pending rule |", done.stdout)
+                # Committed, then out of the index: the next pass refuses it.
+                self.git("commit", "-q", "-m", "Add S995's diff")
+                self.git("rm", "-q", "--cached", name)
+            else:
+                self.assertEqual(done.returncode, 2, done.stdout)
+                self.assertIn(blob[:12], done.stderr)
+                self.assertIn("index", done.stderr)
+
+    def test_a_stamp_over_the_pending_row_is_refused(self):
+        done = self.run_script("--pending", self.verdict_message(), "--stamp")
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("--stamp", done.stderr)
+        self.assertIn("has no sha until it is made", done.stderr)
+        self.assertEqual(done.stdout, "")
+
+    def test_pending_needs_one_readable_message_file_and_no_rev(self):
+        path = self.message("A documentation commit\n")
+        for args in (("--pending",), ("--pending", "--table"),
+                     ("--pending", path, "--rev", "HEAD"),
+                     ("--pending", path, "--pending", path),
+                     ("--pending", os.path.join(self.messages, "absent.txt"))):
+            done = self.run_script(*args)
+            self.assertEqual(done.returncode, 2, args)
+            self.assertIn("--pending", done.stderr, args)
+            self.assertEqual(done.stdout, "", args)
+
+    def test_it_writes_nothing_into_the_repository(self):
+        # No commit-tree, no hash-object -w (S359's fast check ruled both
+        # out): the object store and the index are byte for byte as they were.
+        git_dir = os.path.join(self.repo, ".git")
+
+        def state():
+            found = []
+            for top, _, files in os.walk(os.path.join(git_dir, "objects")):
+                found += [os.path.join(top, name) for name in files]
+            with open(os.path.join(git_dir, "index"), "rb") as handle:
+                return sorted(found), handle.read()
+
+        before = state()
+        for path in (self.verdict_message(), self.message("Docs\n", "docs.txt")):
+            for extra in ((), ("--table",), ("--figures",)):
+                self.printed("--pending", path, *extra)
+        self.assertEqual(state(), before)
 
 
 class WallParsing(unittest.TestCase):

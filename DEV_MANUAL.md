@@ -1035,7 +1035,8 @@ It prints `GATE-DONE <total>` or `GATE-FAILED: <reason>` as its last line,
 success and failure both, so a detached run can be watched (WATCHERS rule).
 What it does, in order: refuses a file over 20 MB that the commit adds
 (DEC-235); reads the two caches; by ref, refuses a checkout that is not the
-ref's tree (S350, below); `cmake --build build` and the `fast` suite,
+ref's tree (S350, below); holds `plan.md`'s standing, cost and ledger to the
+ledger at the parent (S359, below); `cmake --build build` and the `fast` suite,
 the same two for `build-tune`, `./clang-format.sh --check`; then the bench, the
 result block if there is one, and the signature. Any red in the chain is
 `GATE-FAILED: TESTS rule command failed`, and the chain stops there: no bench is
@@ -1248,6 +1249,148 @@ ledger, and `tools/ledger.py` regenerates `plan.md`'s ledger table from it
 41 and 42 of `tests/test_gate_script.sh`, and cases 3 and 4 of
 `tests/test_audit_gate_script.sh`, are the gate half of that.
 
+**The fourth thing it enforces is DEC-136's re-derivation, from S359**
+(2026-12-01_plan_adversarial-F10). `adocs/plan.md`'s "Where chesso stands" and
+"What this costs" are derived by hand from the ledger and re-derived at every
+verdict, and the table and figures under "The ledger" are `tools/ledger.py`'s
+output; until S359 nothing failed when the ledger moved and the prose did not,
+and the cost section stood unmoved through 23 verdicts. Each of the two
+sections carries one stamp, the one `python3 tools/ledger.py --stamp` prints --
+the row count, the last row's run and the first seven hex digits of the commit
+that closed it:
+
+```
+from the ledger at 68 rows, the last S369 (`b5948dd`)
+```
+
+The gate holds the commit under test to the ledger at its parent, `HEAD` with
+`--message` and `<ref>^` by ref, through `tools/ledger.py --rev`, which reads
+that commit's `git log`, seed and override file whatever the working tree
+holds ("The ledger, `tools/ledger.py`", under "What a verdict costs, measured").
+What it reads of
+`plan.md` is the tree under test, as the other rules read it: the staged index
+with `--message`, `<ref>`'s tree by ref.
+
+- **Each section's stamp is the ledger's.** Exactly one stamp per section, read
+  as markdown reads a paragraph, line breaks as spaces, so a stamp a re-wrap
+  splits is still one; it must be what `--rev <parent> --stamp` prints. A stamp
+  behind is refused as behind, with the stamp the section owes; one ahead, or
+  naming another run or commit, is refused as not the ledger's, since a ledger
+  the parent does not have is no derivation. A missing section, no stamp, two
+  stamps and a malformed one (no backticks, a leading zero, a sha of other than
+  seven hex digits) are each refused by name. A section ends at the next
+  heading of any level, so "### Priced by class", which quotes the form, is no
+  stamp.
+- **The table and the figures paragraph are the ledger's output.** The lines
+  under `### The ledger: `, from the table's `| run | what it measured |` header
+  to the paragraph starting `**The ledger holds `, must be `--rev <parent>`'s
+  output line for line: a row added, dropped or edited by hand, or a figure, is
+  refused with the table's row count and the ledger's.
+
+- **The ledger the commit itself leaves prints** (S359's fast check, F1).
+  Held to its parent alone, a commit bringing an input no ledger prints -- an
+  override row whose 40-hex sha closes no verdict, a verdict whose subject
+  names no step -- passed its own gate, and every commit after it was refused,
+  the one removing it among them, since each reads it back out of its parent.
+  So the gate also runs `tools/ledger.py --pending <message file>` with
+  `--message` -- `git log` from HEAD, the seed and the override file as
+  staged, and the row the message's own block adds, nothing written into the
+  repository -- and `--rev <ref>` by ref. A refusal is `GATE-FAILED: the ledger
+  this commit leaves does not print, so it is refused before the suite, as
+  every commit after it would be (S359): tools/ledger.py --pending <file> says
+  [ledger.py: ...]`, ledger.py's own words in the brackets. Such an input
+  committed with the gate bypassed is still refused by name by ref on its own
+  commit (cases 51 and 52), and every commit after it stops at `tools/ledger.py
+  --rev <parent> failed`, so getting out takes a change to `tools/ledger.py` or
+  the gate, not another commit.
+
+Every problem with `plan.md` goes in one line, `GATE-FAILED: plan.md is not at
+the ledger at <parent>, "<stamp>" (DEC-136, S359); ...`, before the suite
+runs; the table's names the command that prints what it is held to, `run
+python3 tools/ledger.py --rev <parent> and replace both, whole`. On success
+the gate prints `Standing checked: "Where chesso stands", "What this costs"
+and "The ledger" are at the ledger at <parent>, "<stamp>"`. The three
+`ledger.py` runs, the block and the stamp at the parent and the commit's own
+ledger, cost about 0.26 s on this repository (`hyperfine -N`, 30 runs each,
+2026-12-06 near idle: 86.7, 86.4 and 85.3 ms, against 82.0 ms for the plain
+run).
+
+**What it does to a verdict.** The commit that records an SPRT result passes
+when its parent is at its own ledger: the parent's ledger does not yet hold
+the row the recording commit's block adds. The commit after it is refused,
+naming both sections and the table, until all three are at the ledger that
+now holds the row:
+
+```bash
+python3 tools/ledger.py --rev HEAD           # replace the table and the figures paragraph with it, whole
+python3 tools/ledger.py --rev HEAD --stamp   # re-derive both sections, then stamp each with this line
+tools/gate.sh --message <file>               # then the gate, as for any commit
+```
+
+`--rev HEAD` is what the gate compares against, and it equals the plain run
+whenever nothing in the seed or the override file is staged. Two recording
+commits in a row: the second also carries the first's re-derivation, since its
+parent's ledger holds the first's row (case 49).
+
+**A verdict whose subject reads out garbled costs two commits after it.** The
+rule reads the subject (`split_run_and_what`, below), and a subject outside
+its form takes an override row keyed by the recording commit's full sha, which
+the recording commit cannot carry. The gate holds `plan.md` to the ledger at
+the parent, whose override file has no row yet, so:
+
+1. V records the verdict, `plan.md` untouched: passes.
+2. C adds the override row and re-derives `plan.md` at `python3
+   tools/ledger.py --rev HEAD`, V's ledger, the row still garbled, with the
+   stamps `--rev HEAD --stamp` prints. The plain run's table, which reads the
+   staged row, is refused here.
+3. C+1 regenerates the table at `--rev HEAD`, now C's ledger, the row
+   corrected. The stamps do not move unless the row's `run` cell changes the
+   run.
+
+Case 53 of `tests/test_gate_script.sh` walks the three. One commit after V
+is possible: hold `plan.md` to the parent's history read with the commit's own
+seed and override file, which differs from the rule only when one of the two is
+staged, and then toward the file the commit carries. It is not the rule S359
+was accepted on, the ledger at the parent, so the two stand until that is
+ruled.
+
+**What it cannot hold.** A figure no ledger row moves -- the gauntlet, the
+drift point, the 32+0.32 reading, an Open-order decision, a step file's price
+-- and a stamp moved without its section re-derived: the gate sees the stamp,
+never the derivation. Those stay with the step that takes the reading and with
+the fast check over it (DEC-375).
+
+**From `d6eaeb0` on, in DEC-140's form.** `d6eaeb0`, which restructured
+`plan.md` for the close of phase one (DEC-394), is the first commit to carry
+both stamps in this form at its parent's ledger; its parent, `162777c`, read
+"the last S124's F1", which is not the form. The rule binds a commit that is
+`d6eaeb0` or a descendant of it -- the staged commit when HEAD is, `<ref>` when
+it is -- and passes any other with `Standing not checked: <ref> is not
+d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's
+rule starts`, the value tested printed whole, so `tools/gate.sh <ref>` on an
+older commit is not refused for want of a stamp. By ref, every commit from
+`d6eaeb0` to `83d4637` passes, its own ledger printing, and `b5948dd`,
+`631bd6a`, `19bc864`, `00433ae` and `162777c` are not bound; with the start
+removed all five are refused (S359's step file).
+
+The value is a golden (DEC-142): case 50 of `tests/test_gate_script.sh` reads
+`standing_start` from the gate under test and holds it to this repository --
+the full sha of one commit, an ancestor of HEAD, subjected "Restructure the
+plan for the close of phase one (DEC-394)" -- since every sandbox replaces the
+line and `git merge-base --is-ancestor` exits 128 on a name that is no commit,
+which the gate reads as "not bound". So the test needs the git checkout. That
+exit is not a refusal: a start no sandbox holds is what cases 1 to 43 and
+`test_audit_gate_script` run on, and a gate refusing it fails 102 of their
+assertions over 33 cases and two of the audit test's, whose six gate copies
+would each need a start of their own.
+
+A heading is looked up in `plan.md` with a here-string, never `printf ... |
+grep -q`: under `pipefail` grep exits on its first match, printf takes SIGPIPE
+on the rest of a file as large as `plan.md` (60605 bytes at `08afa89`), and the
+pipeline reads as no match. That sweep found it, every section of the real file
+reading as missing while the test's small one passed; the test's `plan.md` is
+now padded past a pipe's size.
+
 **The gate's own tests fail when the gate stops running the suite** (S362,
 2026-12-01_tools_methods-F03). Until S362 `test_gate_script`'s stubs for
 `cmake`, `ctest` and `clang-format.sh` were a bare `exit 0`, and it printed `ok`
@@ -1292,16 +1435,66 @@ without, 2.5 s apart on the means. The set is
 S362's 35, read from its file, with G13 at the line S350 moved it to -- S362's
 script alone now stops there, its anchor gone -- and S350's G36 to G57 over
 what S350 added, G52 to G57 the fast check's; 57 of 57 killed
-(`adocs/data/S350_script_mutants.txt`). Run
-them after any edit to `gate.sh`:
+(`adocs/data/S350_script_mutants.txt`). S359's set, below, holds all 57.
+
+**Since S359 the set is `adocs/data/S359_script_mutants.py`.** Cases 44 to 56
+are S359's, in a sixth scratch repository holding copies of `tools/ledger.py`
+and its seed and the override file's header, with `python3` linked into the
+stub `PATH`, and the sandbox gate's `standing_start` replaced by the sandbox's
+own start commit (asserted). 44 is the commit after a verdict, `plan.md`
+untouched, refused naming both sections and the table, then twelve stamps bent
+one way each and refused naming their section alone, `plan.md` gone from the
+index and a ledger that does not print; 45 the recording commit, staged and by
+ref; 46 a re-derived commit through the whole chain, and the staged `plan.md`
+the one read; 47 a ledger row, a figure, a dropped and a doubled row each
+edited by hand, and the section gone; 48 a commit before the start passes and
+the start is judged at its parent; 49 `<ref>` against a HEAD two rows past it,
+judged at `<ref>^`. After S359's fast check: 50 the production start, a golden
+held to the real history (above); 51 an override row closing no verdict and 52
+a verdict whose subject names no step, each refused staged and by ref, before
+the suite and in ledger.py's words, and 52's block under a subject naming its
+step passing both ways; 53 the garbled verdict's three commits (above); 54 and
+55 by ref with HEAD on another commit and the checkout the ref's tree, so
+`plan.md` and the binding are the ref's and not HEAD's; 56 the table's header
+line bent past its first two cells, refused naming `--rev HEAD`, and by ref
+`--rev <ref>^`. The sandbox's `plan.md` is padded past a pipe's size so a
+heading looked up through `printf ... | grep -q` fails there as on the real
+file (above). The gate at `08afa89` reads 48 failures in them, every case 44
+to 56 among them, and none in cases 1 to 43; S359's first gate reads 10, in 48
+and 55 (the start printed by seven digits), 51, 52, 53 and 56.
+
+**Two `ctest` entries run the file**, both `fast` with the 60 s limit:
+`test_gate_script` passes `base`, cases 1 to 43 as before S359, and
+`test_gate_standing` passes `standing`, the shared sandbox and cases 44 on,
+with the three helpers they borrow -- `write_log`, `called`, `whole_chain` --
+defined in both; no argument, `all`, runs every case, as the mutant set does.
+In one entry the file read 34.5 to 36.5 s by hand at load 1.0 to 1.4 and 35.8
+and 34.2 s under `ctest` in S359's first gate run, more than half the limit
+before cases 50 to 56. Split, near idle on the workstation (2026-12-06, load
+0.7 to 1.5), `test_gate_script` reads 20.2 to 29.3 s under `ctest` over four
+runs in the two builds and `test_gate_standing` 13.1 to 15.1 s; the file
+before S359, by hand, 25.1 and 29.1 s. Under another step's niced load the same
+entries read 13.4 to 16.0 s and 10.7 to 10.9 s; near idle is the larger here,
+so it is the figure to hold against the limit.
+
+The set is S350's 57, read from its file with every anchor where S350 left
+it; S359's G58 to G90 over the fourth rule and G91 to G102 over what the fast
+check added, the reviewer's surviving cuts among them (the start one digit
+off, another commit, plan.md read from HEAD by ref, the binding asked of HEAD,
+the header line uncompared); and 30 over `tools/ledger.py`'s `--rev`,
+`--stamp` and `--pending`, L01 to L32 without the reviewer's two equivalent
+cuts, L10 and L12 -- L28 to L32 from the second fast check, the line of
+blanks and the `#` line -- which run in clones of this repository, since both
+tests read the script beside them. All 132 are killed, in 12 minutes at six
+jobs; each of S350's 57 is still red on every case S350's table names, and
+each of G91 to G102 and L28 to L32 on the case written for it
+(`adocs/data/S359_script_mutants.txt`, which the script writes whole). The guard on `--stamp`'s output in the gate
+has no cut: it is reached only by a ledger whose last row has no commit. Run
+them after any edit to `gate.sh` or `ledger.py`:
 
 ```bash
-python3 adocs/data/S350_script_mutants.py .tuning/gate_mutants
-for m in .tuning/gate_mutants/*.sh; do
-    bash tests/test_gate_script.sh "$m" > /dev/null 2>&1 \
-        && bash tests/test_audit_gate_script.sh "$m" > /dev/null 2>&1 \
-        && echo "SURVIVED $m"
-done
+python3 adocs/data/S359_script_mutants.py .tuning/gate_mutants --run 6 \
+    > adocs/data/S359_script_mutants.txt
 ```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position
@@ -5212,6 +5405,10 @@ python3 tools/ledger.py --table             # the table alone
 python3 tools/ledger.py --figures           # the figures paragraph alone
 python3 tools/ledger.py --no-git            # the seed rows only, no git call
 python3 tools/ledger.py --audit-seed-class  # the seed's class column vs the rule
+python3 tools/ledger.py --stamp             # the stamp plan.md's two sections carry (S359)
+python3 tools/ledger.py --rev <commit> ...  # any of the above, as at <commit> (S359)
+python3 tools/ledger.py --pending <file> ... # any of the above, as the commit about to
+                                            # be made with that message leaves it (S359)
 ```
 
 The first command prints the markdown table in the ledger's own column order
@@ -5263,6 +5460,63 @@ Durations print truncated to the whole minute, hours to two decimals and games
 an hour to one. `tests/test_ledger.py` holds the four figures and the row count
 as goldens with the command that re-derives them (DEC-142) and covers every
 refusal the parser and the override file owe.
+
+**`--rev <commit>` prints the ledger as at that commit, since S359.** It reads
+`git log <commit>` and the seed and the override file out of that commit's
+tree (`git cat-file blob <commit>:<path>`), never the working tree's, and
+combines with any option above; at a clean HEAD it prints byte for byte what
+the plain run prints. A name that is no commit is refused (`--rev [<name>]
+names no commit in this repository`), and so is a commit whose tree lacks a
+file it reads, by name (`--no-git` reads the seed alone): the override file
+arrived with S334, so the ledger reads back to S334's commit and no further. The gate's fourth rule runs it at the
+parent of the commit under test ("The gate" above).
+
+**`--stamp` prints the line `plan.md`'s "Where chesso stands" and "What this
+costs" each carry**, `from the ledger at <n> rows, the last <run> (`<sha>`)`:
+the row count, the last row's run and the first seven hex digits of the commit
+that closed it. A ledger whose last row is a seed row -- `--no-git`'s always,
+the real one's never since its first block commit -- has no such commit and is
+refused. `--stamp` takes
+precedence over `--table` and `--figures`, `--audit-seed-class` over it.
+`tests/test_ledger.py`'s `LedgerAtRevision` holds both over a throwaway
+repository: each commit's ledger, HEAD byte for byte the plain run in every
+mode, the files read as committed, and the refusals.
+
+**`--pending <message file>` prints the ledger the commit about to be made
+leaves, since S359's fast check.** It reads `git log` from HEAD, the seed and
+the override file as staged (`git cat-file blob :<path>`, which a refusal
+names as `:tools/ledger_overrides.tsv:<line>`), and the row the message's own
+block adds, read as `git commit -F` records the message: blank lines before
+the subject dropped, the subject the first paragraph joined by spaces, as
+git's `%s` gives it, so the row is the one `git log` will give. A message with
+no `SPRT |` line adds no row, and a block carried again adds none, as for any
+later carrier. A working-tree candidate's diff (`+<hex>`) is looked for in the
+index. It combines with any option above but `--rev`; `--stamp` over the
+pending row is refused, since the row has no sha until the commit is made, and
+no override can name it. It writes nothing into the repository -- no
+`commit-tree`, no `hash-object -w`. The gate runs it before the suite with
+`--message` ("The gate" above). `LedgerOfThePendingCommit` holds it over the
+same throwaway repository: equal to `--rev HEAD` when nothing is staged, both
+files read from the index and not from HEAD or the working tree, a staged row
+closing no verdict refused, the message's row last and equal to the one `git
+log` gives once it is committed, a subject naming no step refused, a block
+carried again adding nothing, the diff held to the index, the object store and
+the index unchanged.
+
+**A verdict's message is committed with plain `git commit -F <file>`**, with
+`commit.cleanup` unset or `whitespace`, `scissors`, `default` or `verbatim`:
+under `-F` each of those keeps the lines led by `#` and gives git's `%s` the
+same subject, while `strip`, `--cleanup=strip` and `-e` drop those lines (git
+2.43.0, tried in a scratch repository), and `--pending` reads the message as
+the first set records it. A line of blanks ends the subject, as it does for
+`%s` under all of them. A message carrying a block whose first paragraph holds
+a line led by `#` is refused, since its subject, and the run id in it, would
+differ between the two sets (S359's second fast check, G2); a `#` line further
+down passes, the subject and the block being the same either way, and so does
+one in a message with no block. The four cases after
+`test_a_subject_naming_no_step_is_refused` hold this, the first three against
+a real `git commit -F` and the two with a block and a `#` line under
+`commit.cleanup=strip` as well.
 
 
 ### Detach the run, and arm a watcher that outlives the turn

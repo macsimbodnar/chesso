@@ -166,12 +166,82 @@
 #                                                             the answer, not
 #                                                             benched
 #
-# Usage: test_gate_script.sh <gate.sh>
+# The standing and the cost at the ledger, S359 (DEC-136), over copies of
+# tools/ledger.py, the seed and the override file's header, python3 linked
+# into the stub PATH:
+#
+#  44. a staged commit after a verdict whose stamps are a row behind the
+#      ledger at HEAD; each section behind alone, a stamp missing, malformed,
+#      twice, ahead, naming another run or commit, a section gone; plan.md
+#      gone; a parent whose ledger does not print   -> GATE-FAILED naming
+#                                                             the section or
+#                                                             the file, nothing
+#                                                             called
+#  45. the commit that records a verdict, staged and then by ref
+#                                                          -> GATE-DONE, the
+#                                                             standing checked
+#                                                             at its parent
+#  46. a re-derived commit, both stamps at the ledger at HEAD -> GATE-DONE; read
+#      from the index, so an unstaged stale copy does not pass it and an
+#      unstaged right copy does not save a stale staged one
+#  47. a ledger row edited by hand, the figures edited, a row dropped, a row
+#      typed in, the section renamed away                  -> GATE-FAILED naming
+#                                                             "The ledger"
+#  48. a commit before the rule's start, by ref            -> GATE-DONE, the
+#                                                             standing not
+#                                                             checked; the start
+#                                                             itself checked
+#  49. <ref> where HEAD holds the ref's tree and two rows more -> judged at
+#      <ref>^, GATE-DONE; HEAD itself judged at HEAD^, GATE-FAILED
+#
+# And after S359's fast check:
+#
+#  50. the production `standing_start`, read from the gate under test: one
+#      commit of this repository, an ancestor of HEAD, the DEC-394
+#      restructure                                         -> a golden
+#  51. an override row whose sha closes no verdict, staged, then committed and
+#      by ref                                              -> GATE-FAILED each in
+#                                                             ledger.py's words,
+#                                                             nothing called
+#  52. a verdict whose subject names no step, staged, then by ref
+#                                                          -> GATE-FAILED each;
+#      the same block naming its step, staged and by ref   -> GATE-DONE
+#  53. a verdict whose subject reads out garbled, and its override row: the
+#      verdict, the row with plan.md at `--rev HEAD`, then the corrected
+#      table                                               -> GATE-DONE each;
+#      the plain run's table with the row, the next commit before the table is
+#      corrected                                           -> GATE-FAILED naming
+#                                                             `--rev HEAD`
+#  54. by ref with HEAD on another commit, the checkout the ref's tree
+#                                                          -> plan.md read from
+#                                                             the ref, GATE-DONE
+#  55. by ref on a commit before the start, HEAD after it  -> not bound,
+#                                                             GATE-DONE
+#  56. the table's header line bent past its first two cells, staged and by
+#      ref                                                 -> GATE-FAILED naming
+#                                                             `--rev <parent>`
+#
+# Usage: test_gate_script.sh <gate.sh> [all|base|standing]
+#
+# Two ctest entries share this file, each under the fast label's 60 s limit:
+# `base` runs cases 1 to 43, `standing` the shared sandbox and cases 44 on,
+# with the helpers they borrow from the cases before them -- `write_log`,
+# `called` and `whole_chain` -- defined in both. `all`, the default, runs every
+# case, as the mutant sets do.
 
 set -uo pipefail
 
 gate_script="${1:?path to gate.sh}"
+part="${2:-all}"
 failures=0
+
+case "$part" in
+  all | base | standing) ;;
+  *)
+    echo "FAIL: part [$part] is none of all, base, standing" >&2
+    exit 1
+    ;;
+esac
 
 fail()
 {
@@ -192,9 +262,10 @@ mkdir -p "$tmp/stub" "$tmp/repo/tools" "$tmp/repo/src" "$tmp/repo/build/src" \
 
 # The utilities the gate reaches for, linked in by name. git is real: the gate
 # reads a commit's message and its touched paths, which is the half of its
-# logic a stub would hide.
+# logic a stub would hide. python3 is real too, since S359: the gate runs
+# tools/ledger.py, and cases 44 to 49 hold plan.md to what it prints.
 for util in bash sh dirname basename mkdir rm cat chmod grep sed cut head tail \
-            printf git env tr wc; do
+            printf git env tr wc python3; do
   path="$(command -v "$util")" || { echo "FAIL: no $util on this machine" >&2; exit 1; }
   ln -s "$path" "$tmp/stub/$util"
 done
@@ -333,6 +404,10 @@ commit "root
 
 Bench: 12345
 Co-Authored-By: nobody <nobody@example.invalid>" src/a.cpp
+
+# Cases 1 to 43 run under `all` and `base`, and the helpers among them that
+# cases 44 on borrow are defined outside these `if`s, under every part.
+if [[ "$part" != standing ]]; then
 
 # 1. A matching Bench line over a src/ change.
 commit "a functional change
@@ -516,6 +591,8 @@ if grep -q 'GATE-FAILED: exited' "$tmp/out.txt"; then
   fail "10: the trap's generic marker won over the specific one"; show
 fi
 
+fi
+
 # --- DEC-220's result block, cases 11 to 17 (S233) -------------------------
 #
 # The evidence a block is checked against: a fastchess log, tracked, whose
@@ -598,6 +675,8 @@ block()
   [[ -n "$extra" ]] && echo "$extra"
   echo "Co-Authored-By: nobody <nobody@example.invalid>"
 }
+
+if [[ "$part" != standing ]]; then
 
 # 11. The whole block over its own log. The commit touches no src/, so the
 #     `Bench:` half is not owed and the block check is the only thing between
@@ -830,6 +909,8 @@ fi
 line_SPRT="SPRT | cand 1a2b3c4 vs ref 5d6e7f8, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo"
 line_Log="Log | adocs/data/S999_sprt.log"
 
+fi
+
 # --- The suite itself, cases 25 to 28 (S362, F03) ---------------------------
 #
 # What the gate called, one token per line of calls.log: `build:<dir>` for
@@ -862,6 +943,8 @@ called()
   echo "${out# }"
 }
 whole_chain="build:build test:build build:build-tune test:build-tune format bench"
+
+if [[ "$part" != standing ]]; then
 
 # 25. The TESTS rule's chain, whole and in order, then the signature: both
 #     directories built, both tested under the fast label with
@@ -1608,6 +1691,555 @@ STUB
   fi
 done
 rm -rf "$tmp/repo5"
+fi
+
+if [[ "$part" != base ]]; then
+
+# --- The standing and the cost at the ledger, cases 44 to 56 (S359, DEC-136) -
+#
+# plan.md's "Where chesso stands" and "What this costs" each carry one stamp,
+# "from the ledger at <n> rows, the last <run> (`<sha>`)", and the table and
+# figures under "The ledger" are tools/ledger.py's output; the gate holds the
+# three to the ledger at the parent of the commit it judges, HEAD in message
+# mode and <ref>^ by ref. A scratch repository of its own with copies of the
+# script, the seed and the override file -- its header alone, since each row of
+# the real one names a commit no sandbox holds, and the script refuses an
+# override that corrects nothing. Its history: R0, whose plan.md carries no
+# stamp; V1, recording a first verdict; S0, stamping both sections at V1's
+# ledger, the rule's start here; V2, recording a second verdict; C1,
+# re-derived at V2's ledger. The sandbox's gate is the gate under test with
+# `standing_start` set to S0: the one line no sandbox can share with the real
+# history. The plan writer wraps the cost stamp across a line break, as a
+# re-wrap leaves it, follows the ledger with "Priced by class" quoting the
+# stamp's form, which no section reads as a stamp, and pads the file past what
+# a pipe holds.
+src_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+mkdir -p "$tmp/repo6/tools" "$tmp/repo6/build/src" "$tmp/repo6/adocs/data" "$tmp/repo6/docs"
+cp "$src_root/tools/ledger.py" "$tmp/repo6/tools/ledger.py"
+cp "$src_root/adocs/data/ledger_seed.tsv" "$tmp/repo6/adocs/data/ledger_seed.tsv"
+grep -E $'^(#|sha\t)' "$src_root/tools/ledger_overrides.tsv" > "$tmp/repo6/tools/ledger_overrides.tsv"
+cp "$tmp/repo/clang-format.sh" "$tmp/repo6/clang-format.sh"
+cp "$tmp/repo/build/src/chesso" "$tmp/repo6/build/src/chesso"
+set_cache "$tmp/repo6" build Release OFF
+set_cache "$tmp/repo6" build-tune Release ON
+r6()
+{
+  git -C "$tmp/repo6" "$@"
+}
+ledger6()
+{
+  python3 "$tmp/repo6/tools/ledger.py" "$@"
+}
+nl=$'\n'
+# A plan.md as large as the real one and larger -- 60605 bytes at 08afa89 --
+# so a `printf ... | grep -q` under pipefail, whose printf takes SIGPIPE when
+# grep exits on its first match, fails here as it did on the real file
+# (S359's own sweep, before its fix): a small file is written whole before
+# grep can exit, and passes.
+# printf reuses its format for each of the 2000 arguments, which %.0s prints
+# as nothing: built in, where appending in a loop took 3.3 s.
+printf -v pad6 'Order lives here and nowhere else; a line of padding that makes plan.md larger than a pipe holds.\n%.0s' {1..2000}
+plan6()
+{
+  # plan6 <where stamp> <costs stamp> <ledger block>; `-` for no stamp
+  local where="$1" costs="$2"
+  {
+    printf '# Plan\n\n## Where chesso stands, the sandbox\n\n'
+    if [[ "$where" == "-" ]]; then
+      printf '**Derived from nothing yet.**\n'
+    else
+      printf '**Re-derived for the sandbox, %s, and from a reading.**\n' "$where"
+    fi
+    printf '\n## What this costs\n\n'
+    if [[ "$costs" == "-" ]]; then
+      printf '**Priced from nothing yet.**\n'
+    else
+      printf '**Re-derived for the sandbox, %s, from the\nthroughputs.**\n' "${costs/ rows, / rows,$nl}"
+    fi
+    printf '\n### What the formula says before a run, DEC-143\n\nNo stamp is read here.\n'
+    printf '\n### The ledger: every SPRT verdict since the S105 regime\n\n**Generated, not typed.**\n\n'
+    printf '%s\n' "$3"
+    printf '\n### Priced by class\n\n'
+    printf 'Both carry their stamp, "from the ledger at <n> rows, the last <run> (`<sha>`)", in the form S359 gates.\n'
+    printf '\n## How this file works\n\n%s' "$pad6"
+  } > "$tmp/repo6/adocs/plan.md"
+}
+block6()
+{
+  # block6 <subject> <cand> <log>: a recording commit's message over a log
+  # write_log wrote
+  printf '%s\n\n' "$1"
+  printf 'SPRT | cand %s vs ref 5d6e7f8, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo\n' "$2"
+  printf '%s\n' "Elo | 5.75 +/- 4.37, nElo 7.44 +/- 5.65" "LLR | 2.97 (-2.94, 2.94) -> H1" \
+    "Games | N: 14510 W: 4559 L: 4319 D: 5632, Ptnml [603, 1695, 2522, 1729, 706]" \
+    "Wall | 6 h 49 m, 2129.6 games/h, forfeits 0" "Log | $3" \
+    "Co-Authored-By: nobody <nobody@example.invalid>"
+}
+stage6()
+{
+  r6 add adocs docs tools/ledger.py tools/ledger_overrides.tsv
+}
+r6 init -q
+r6 config user.email smoke@example.invalid
+r6 config user.name smoke
+plan6 - - "No ledger here yet."
+echo r0 > "$tmp/repo6/docs/notes.md"
+stage6
+r6 commit -q -m "R0, the root, its plan.md unstamped"
+write_log "$tmp/repo6/adocs/data/S990_sprt.log" 9a9a9a9
+stage6
+r6 commit -q -m "$(block6 "Record S990's H1 for the first sandbox verdict" 9a9a9a9 adocs/data/S990_sprt.log)"
+v1="$(r6 rev-parse --short HEAD)"
+stamp_v1="$(ledger6 --rev HEAD --stamp)"
+plan6 "$stamp_v1" "$stamp_v1" "$(ledger6 --rev HEAD)"
+stage6
+r6 commit -q -m "S0, both sections stamped at V1's ledger, the rule's start here"
+s0="$(r6 rev-parse --short HEAD)"
+s0_full="$(r6 rev-parse HEAD)"
+branch6="$(r6 symbolic-ref --short HEAD)"
+sed "s/^standing_start=[0-9a-f]*\$/standing_start=$s0_full/" "$gate_script" > "$tmp/repo6/tools/gate.sh"
+chmod +x "$tmp/repo6/tools/gate.sh"
+seed_rows6="$(ledger6 --no-git --table | tail -n +3 | wc -l | tr -d ' ')"
+if [[ "$(grep -c "^standing_start=$s0_full\$" "$tmp/repo6/tools/gate.sh")" -ne 1 ]] \
+   || [[ "$stamp_v1" != "from the ledger at $((seed_rows6 + 1)) rows, the last S990 (\`${v1:0:7}\`)" ]]; then
+  fail "44-49 precondition: the sandbox's gate does not start at S0, or V1's stamp is [$stamp_v1]"
+fi
+standing6()
+{
+  # standing6 <parent as the gate names it> <stamp>: the line a pass prints
+  printf 'Standing checked: "Where chesso stands", "What this costs" and "The ledger" are at the ledger at %s, "%s"' "$1" "$2"
+}
+
+# 48. A commit before the start, by ref: V1, whose plan.md carries no stamp,
+#     is not refused for want of one, and says the rule did not bind. S0, the
+#     start, is bound and judged at its parent V1, whose ledger its stamps are
+#     at -- the precondition that the line is the start's doing.
+r6 checkout -q --detach "$v1"
+status="$(run_gate_in "$tmp/repo6" "$v1")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "Standing not checked: $v1 is not $s0_full or a descendant of it" "$tmp/out.txt" \
+   || grep -q '^Standing checked' "$tmp/out.txt"; then
+  fail "48: V1, before the start, was refused or did not say the rule does not bind it, exit $status"; show
+fi
+r6 checkout -q --detach "$s0"
+status="$(run_gate_in "$tmp/repo6" "$s0")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "$(standing6 "$s0^" "$stamp_v1")" "$tmp/out.txt"; then
+  fail "48: S0, the start, was not judged at its parent and passed, exit $status"; show
+fi
+r6 checkout -q "$branch6"
+
+# 45. The commit that records a verdict: its block adds a row its parent's
+#     ledger does not hold, and its plan.md is still at that ledger. Staged, it
+#     passes at HEAD; committed, by ref, at HEAD^.
+write_log "$tmp/repo6/adocs/data/S991_sprt.log" 8b8b8b8
+echo v2 >> "$tmp/repo6/docs/notes.md"
+stage6
+block6 "Record S991's H1 for the second sandbox verdict" 8b8b8b8 adocs/data/S991_sprt.log > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "$(standing6 HEAD "$stamp_v1")" "$tmp/out.txt" \
+   || ! grep -q 'SPRT block checked: cand 8b8b8b8 vs ref 5d6e7f8' "$tmp/out.txt"; then
+  fail "45: the recording commit, staged, did not pass at HEAD's ledger, exit $status: [$(called)]"; show
+fi
+r6 commit -q -F "$tmp/message.txt"
+v2="$(r6 rev-parse --short HEAD)"
+status="$(run_gate_in "$tmp/repo6")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "$(standing6 'HEAD^' "$stamp_v1")" "$tmp/out.txt"; then
+  fail "45: the recording commit, by ref, did not pass at HEAD^'s ledger, exit $status"; show
+fi
+stamp_v2="$(ledger6 --rev HEAD --stamp)"
+block_v2="$(ledger6 --rev HEAD)"
+if [[ "$stamp_v2" != "from the ledger at $((seed_rows6 + 2)) rows, the last S991 (\`${v2:0:7}\`)" ]]; then
+  fail "45 precondition: V2's ledger stamps [$stamp_v2]"
+fi
+
+# 44. The commit after the verdict, plan.md untouched: both stamps and the
+#     table a row behind the ledger at HEAD. Refused naming all three, before
+#     the suite. Then each bent alone over a plan otherwise at V2's ledger --
+#     `<section>|<stamp or ->|<what the marker says>` -- and refused naming
+#     that section and not the other: one behind; missing; malformed (no
+#     backticks, a leading zero, eight hex digits); twice; ahead; another run;
+#     another commit; and a section renamed away. Then plan.md taken out of
+#     the index, refused for the file.
+echo after >> "$tmp/repo6/docs/notes.md"
+stage6
+printf 'A documentation commit after the verdict\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "\"Where chesso stands\" is stamped at $((seed_rows6 + 1)) rows, behind the $((seed_rows6 + 2)) the ledger at HEAD holds" "$tmp/out.txt" \
+   || ! grep -qF "\"What this costs\" is stamped at $((seed_rows6 + 1)) rows, behind" "$tmp/out.txt" \
+   || ! grep -qF "the table and figures under \"The ledger\" are not tools/ledger.py's output at HEAD (the table holds $((seed_rows6 + 1)) rows, the ledger $((seed_rows6 + 2)))" "$tmp/out.txt"; then
+  fail "44: a commit a row behind the ledger at HEAD was not refused naming both sections and the table, exit $status: [$(called)]"; show
+fi
+behind_v2="${stamp_v2/ $((seed_rows6 + 2)) rows/ $((seed_rows6 + 1)) rows}"
+for row in "Where chesso stands|$stamp_v1|is stamped at $((seed_rows6 + 1)) rows, behind the $((seed_rows6 + 2))" \
+           "What this costs|$stamp_v1|is stamped at $((seed_rows6 + 1)) rows, behind the $((seed_rows6 + 2))" \
+           "Where chesso stands|-|carries no stamp, and owes \"$stamp_v2\"" \
+           "What this costs|-|carries no stamp" \
+           "Where chesso stands|${stamp_v2//\`/}|'s stamp is malformed" \
+           "Where chesso stands|${stamp_v2/ at / at 0}|'s stamp is malformed" \
+           "What this costs|${stamp_v2/\`)/0\`)}|'s stamp is malformed" \
+           "Where chesso stands|$stamp_v2, and again $stamp_v2|carries 2 stamps" \
+           "What this costs|${stamp_v2/ $((seed_rows6 + 2)) rows/ $((seed_rows6 + 3)) rows}|is stamped \"from the ledger at $((seed_rows6 + 3)) rows" \
+           "Where chesso stands|${stamp_v2/S991/S990}|is stamped \"" \
+           "What this costs|${stamp_v2/${v2:0:7}/0000000}|is stamped \"" \
+           "What this costs|renamed|has no \"What this costs\" section"; do
+  IFS='|' read -r section bent says <<< "$row"
+  where="$stamp_v2" costs="$stamp_v2"
+  [[ "$bent" == "renamed" ]] || if [[ "$section" == "Where chesso stands" ]]; then where="$bent"; else costs="$bent"; fi
+  plan6 "$where" "$costs" "$block_v2"
+  if [[ "$bent" == "renamed" ]]; then
+    sed -i.bak 's/^## What this costs$/## What it costs/' "$tmp/repo6/adocs/plan.md"
+    rm -f "$tmp/repo6/adocs/plan.md.bak"
+  fi
+  stage6
+  status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+  [[ "$section" == "Where chesso stands" ]] && other="What this costs" || other="Where chesso stands"
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+     || ! grep -qF "$section" "$tmp/out.txt" || ! grep -qF -- "$says" "$tmp/out.txt" \
+     || grep -qF "\"$other\"" "$tmp/out.txt" || grep -qF '"The ledger"' "$tmp/out.txt"; then
+    fail "44/$section [$bent]: not refused naming $section alone and saying [$says], exit $status: [$(called)]"; show
+  fi
+done
+r6 rm -q --cached adocs/plan.md
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+r6 reset -q --hard
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF 'GATE-FAILED: adocs/plan.md is not in the tree under test' "$tmp/out.txt"; then
+  fail "44/plan.md gone: a staged commit without plan.md was not refused for it, exit $status: [$(called)]"; show
+fi
+# And a ledger that does not print at the parent -- a block in its history
+# the script cannot parse -- is a refusal naming the script, its own message
+# above the marker, on a branch of its own.
+r6 checkout -q -b broken6
+r6 commit -q --allow-empty -m "Record S993's H1 for a block that does not parse
+
+SPRT | cand 6d6d6d6 vs ref 5d6e7f8"
+printf 'A commit over a ledger that does not print\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+r6 checkout -q "$branch6"
+r6 branch -q -D broken6
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF 'GATE-FAILED: tools/ledger.py --rev HEAD failed, so plan.md cannot be held to the ledger at HEAD' "$tmp/out.txt" \
+   || ! grep -q '^ledger.py: .*SPRT' "$tmp/out.txt"; then
+  fail "44/no ledger: a parent whose ledger does not print was not refused naming tools/ledger.py, exit $status: [$(called)]"; show
+fi
+
+# 46. Both sections re-derived and stamped at V2's ledger, the table
+#     regenerated: staged, it passes through the whole chain. plan.md is read
+#     from the index, the tree the commit will hold: the right copy staged and
+#     a stale one left unstaged passes the standing, and the gate's own
+#     refusal of an unstaged edit is what stops it, after the suite; a stale
+#     copy staged under a right one is refused for the standing, before it.
+plan6 "$stamp_v2" "$stamp_v2" "$block_v2"
+stage6
+printf 'Re-derive the standing and the cost at the second verdict\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "$(standing6 HEAD "$stamp_v2")" "$tmp/out.txt"; then
+  fail "46: both sections and the table at the ledger at HEAD did not pass, exit $status: [$(called)]"; show
+fi
+plan6 "$stamp_v1" "$stamp_v1" "$(ledger6 --rev "$v1")"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "$(standing6 HEAD "$stamp_v2")" "$tmp/out.txt" \
+   || ! grep -q 'GATE-FAILED: working tree has unstaged changes' "$tmp/out.txt"; then
+  fail "46/unstaged stale: the staged plan.md was not the one read, exit $status: [$(called)]"; show
+fi
+stage6
+plan6 "$stamp_v2" "$stamp_v2" "$block_v2"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "\"What this costs\" is stamped at $((seed_rows6 + 1)) rows" "$tmp/out.txt"; then
+  fail "46/staged stale: a stale plan.md staged under a right one passed the standing, exit $status: [$(called)]"; show
+fi
+stage6
+r6 commit -q -F "$tmp/message.txt"
+c1="$(r6 rev-parse --short HEAD)"
+status="$(run_gate_in "$tmp/repo6")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "$(standing6 'HEAD^' "$stamp_v2")" "$tmp/out.txt"; then
+  fail "46: the re-derived commit, by ref, did not pass at HEAD^'s ledger, exit $status"; show
+fi
+
+# 47. The table or the figures edited by hand, staged over C1: a row's games, a
+#     figure of the paragraph, a row dropped, a row typed in as the next
+#     verdict's would be -- refused naming "The ledger" and the two counts,
+#     with both stamps right, before the suite; and the section's heading
+#     renamed away, refused for the section.
+printf 'An edit to the ledger by hand\n' > "$tmp/message.txt"
+for edit in "/^| S991 |/s/| 14510 |/| 14511 |/|$((seed_rows6 + 2))" \
+            "s/^\\*\\*The ledger holds [a-z-]*:/**The ledger holds ten:/|$((seed_rows6 + 2))" \
+            "/^| S990 |/d|$((seed_rows6 + 1))" \
+            "/^| S991 |/p|$((seed_rows6 + 3))"; do
+  script="${edit%|*}"
+  rows="${edit##*|}"
+  sed -i.bak "$script" "$tmp/repo6/adocs/plan.md"
+  rm -f "$tmp/repo6/adocs/plan.md.bak"
+  stage6
+  if r6 diff --cached --quiet; then
+    fail "47 precondition: [$script] changed nothing in plan.md"
+  fi
+  status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+  r6 reset -q --hard
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+     || ! grep -qF "the table and figures under \"The ledger\" are not tools/ledger.py's output at HEAD (the table holds $rows rows, the ledger $((seed_rows6 + 2)))" "$tmp/out.txt" \
+     || grep -qF '"Where chesso stands"' "$tmp/out.txt"; then
+    fail "47 [$script]: a ledger edited by hand was not refused naming \"The ledger\" alone, exit $status: [$(called)]"; show
+  fi
+done
+sed -i.bak 's/^### The ledger: /### The table: /' "$tmp/repo6/adocs/plan.md"
+rm -f "$tmp/repo6/adocs/plan.md.bak"
+stage6
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+r6 reset -q --hard
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF 'plan.md has no "The ledger" section' "$tmp/out.txt"; then
+  fail "47/section gone: a plan.md whose ledger section is renamed away was not refused for it, exit $status: [$(called)]"; show
+fi
+
+# 49. <ref> where HEAD holds the ref's tree and two rows more: T, on a side
+#     branch from V2, records a third verdict and changes no file, so a
+#     checkout of T is V2's tree (the precondition) and the ledger at T holds
+#     two rows more than at V2^. V2 by ref is judged at V2^ and passes; T,
+#     HEAD, is judged at T^ = V2, a row past its stamps, and refused.
+r6 checkout -q -b side6 "$v2"
+r6 commit -q --allow-empty -m "$(block6 "Record S992's H1 for the third sandbox verdict" 7c7c7c7 adocs/data/S990_sprt.log)"
+if [[ "$(r6 rev-parse 'HEAD^{tree}')" != "$(r6 rev-parse "$v2^{tree}")" ]] \
+   || [[ "$(ledger6 --rev HEAD --stamp)" != "from the ledger at $((seed_rows6 + 3)) rows, the last S992 ("* ]]; then
+  fail "49 precondition: T is not V2's tree with a ledger two rows past V2^'s"
+fi
+status="$(run_gate_in "$tmp/repo6" "$v2")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "$(standing6 "$v2^" "$stamp_v1")" "$tmp/out.txt"; then
+  fail "49: V2 by ref, HEAD two rows past it, was not judged at V2^ and passed, exit $status"; show
+fi
+status="$(run_gate_in "$tmp/repo6")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "\"Where chesso stands\" is stamped at $((seed_rows6 + 1)) rows, behind the $((seed_rows6 + 2)) the ledger at HEAD^ holds" "$tmp/out.txt"; then
+  fail "49: T, HEAD, was not judged at T^ and refused, exit $status: [$(called)]"; show
+fi
+r6 checkout -q "$branch6"
+
+# 50. The production start, a golden (DEC-142). Every sandbox runs the gate
+#     with `standing_start` replaced -- by S0 here, and before case 44 by a
+#     value no sandbox holds -- so no case above reads the value the real
+#     history meets, and a digit off or another commit would leave the rule
+#     never binding: the gate reads the exit 128 of a name that is no commit as
+#     "not bound" (S359's fast check, F2). Read from the gate under test and
+#     held to this repository: the full sha of one commit, an ancestor of HEAD,
+#     whose subject is the golden below. Re-derived by `git log -1
+#     --format=%s <standing_start>`; the start itself by S359's by-ref sweep
+#     of the history, which chose it.
+golden_start_subject="Restructure the plan for the close of phase one (DEC-394)"
+start50="$(sed -n 's/^standing_start=//p' "$gate_script")"
+if [[ "$(grep -c '^standing_start=' "$gate_script")" -ne 1 ]] \
+   || [[ "$(git -C "$src_root" rev-parse --verify -q "$start50^{commit}")" != "$start50" ]] \
+   || ! git -C "$src_root" merge-base --is-ancestor "$start50" HEAD 2> /dev/null \
+   || [[ "$(git -C "$src_root" log -1 --format=%s "$start50" 2> /dev/null)" != "$golden_start_subject" ]]; then
+  fail "50: standing_start [$start50] is not the full sha of a commit of $src_root, an ancestor of HEAD, subjected [$golden_start_subject]"
+fi
+
+# 51. An override row whose 40-hex sha closes no verdict -- S0's, a commit
+#     with no block, standing in for a typo -- staged over C1, plan.md at C1's
+#     ledger (S359's fast check, F1). Held to its parent alone it passed, and
+#     every commit after it was refused, the one removing it among them.
+#     Refused before the suite, in ledger.py's own words naming the row in the
+#     index; committed past the gate, refused by ref, naming it in the commit.
+override6()
+{
+  # override6 <full sha> <what>: one row more in the sandbox's override file
+  printf '%s\t%s\tS359\n' "$1" "$2" >> "$tmp/repo6/tools/ledger_overrides.tsv"
+}
+override6 "$s0_full" "the start, which closes no verdict"
+stage6
+printf 'Correct a ledger row no verdict closed\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "GATE-FAILED: the ledger this commit leaves does not print, so it is refused before the suite" "$tmp/out.txt" \
+   || ! grep -qF "tools/ledger.py --pending $tmp/message.txt says [ledger.py: :tools/ledger_overrides.tsv:" "$tmp/out.txt" \
+   || ! grep -qF "$s0_full closes no verdict the ledger prints" "$tmp/out.txt"; then
+  fail "51: a staged override row closing no verdict was not refused before the suite in ledger.py's words, exit $status: [$(called)]"; show
+fi
+r6 commit -q -F "$tmp/message.txt"
+b51="$(r6 rev-parse HEAD)"
+status="$(run_gate_in "$tmp/repo6" "$b51")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "tools/ledger.py --rev $b51 says [ledger.py: ${b51:0:7}:tools/ledger_overrides.tsv:" "$tmp/out.txt" \
+   || ! grep -qF "$s0_full closes no verdict the ledger prints" "$tmp/out.txt"; then
+  fail "51: the row, committed past the gate, passed by ref, exit $status: [$(called)]"; show
+fi
+r6 reset -q --hard "$c1"
+
+# 52. A verdict whose subject names no step: the block whole over its log,
+#     under "Record the H1 for a demo rule, step id left out". DEC-220's check
+#     reads no subject and the parent's ledger holds no row of it, so it passed,
+#     and no override row could rescue the commits after it, since the parser
+#     refuses the subject before any override is applied (F1). Refused before
+#     the suite, staged and by ref; the same block under a subject naming its
+#     step, S995, passes staged and by ref.
+write_log "$tmp/repo6/adocs/data/S995_sprt.log" 5f5f5f5
+stage6
+block6 "Record the H1 for a demo rule, step id left out" 5f5f5f5 adocs/data/S995_sprt.log > "$tmp/message.txt"
+block6 "Record S995's H1 for a demo rule" 5f5f5f5 adocs/data/S995_sprt.log > "$tmp/message52.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "GATE-FAILED: the ledger this commit leaves does not print, so it is refused before the suite" "$tmp/out.txt" \
+   || ! grep -qF "tools/ledger.py --pending $tmp/message.txt says [ledger.py: subject [Record the H1 for a demo rule, step id left out] carries no S<nnn> run id" "$tmp/out.txt"; then
+  fail "52: a staged verdict whose subject names no step was not refused before the suite in ledger.py's words, exit $status: [$(called)]"; show
+fi
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message52.txt")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "$(standing6 HEAD "$stamp_v2")" "$tmp/out.txt"; then
+  fail "52: the same block under a subject naming its step did not pass staged, exit $status: [$(called)]"; show
+fi
+r6 commit -q -F "$tmp/message.txt"
+n52="$(r6 rev-parse HEAD)"
+status="$(run_gate_in "$tmp/repo6" "$n52")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "tools/ledger.py --rev $n52 says [ledger.py: subject [Record the H1 for a demo rule, step id left out] carries no S<nnn> run id" "$tmp/out.txt"; then
+  fail "52: the verdict naming no step, committed past the gate, passed by ref, exit $status: [$(called)]"; show
+fi
+r6 reset -q --hard "$c1"
+write_log "$tmp/repo6/adocs/data/S995_sprt.log" 5f5f5f5
+stage6
+r6 commit -q -F "$tmp/message52.txt"
+g52="$(r6 rev-parse HEAD)"
+status="$(run_gate_in "$tmp/repo6" "$g52")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "$(standing6 "$g52^" "$stamp_v2")" "$tmp/out.txt"; then
+  fail "52: the verdict naming its step did not pass by ref, exit $status"; show
+fi
+r6 reset -q --hard "$c1"
+
+# 53. A verdict whose subject names its step and reads out garbled, and the
+#     commits its correction costs. V3, "Ship S994's demo rule on its H1
+#     (S994)", passes as any recording commit does. C carries the override
+#     row and plan.md at `tools/ledger.py --rev HEAD`, V3's ledger with the row
+#     still garbled, since plan.md is held to the ledger at the parent and the
+#     parent holds no row: it passes staged and by ref, and the plain run's
+#     table, which reads the staged row, is refused naming `--rev HEAD`. C+1 is
+#     refused until plan.md is at `--rev HEAD` again, the row corrected; the
+#     stamps do not move, the row's run being the subject's. Two commits after
+#     the verdict, the count DEV_MANUAL.md gives.
+write_log "$tmp/repo6/adocs/data/S994_sprt.log" 4e4e4e4
+stage6
+block6 "Ship S994's demo rule on its H1 (S994)" 4e4e4e4 adocs/data/S994_sprt.log > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "$(standing6 HEAD "$stamp_v2")" "$tmp/out.txt"; then
+  fail "53: V3, recording a verdict on a garbled subject, did not pass, exit $status: [$(called)]"; show
+fi
+r6 commit -q -F "$tmp/message.txt"
+v3="$(r6 rev-parse HEAD)"
+stamp_v3="$(ledger6 --rev HEAD --stamp)"
+block_v3="$(ledger6 --rev HEAD)"
+if [[ "$block_v3" != *"| S994 | Ship 's demo rule on its H1 (S994) |"* ]] \
+   || [[ "$stamp_v3" != "from the ledger at $((seed_rows6 + 3)) rows, the last S994 (\`${v3:0:7}\`)" ]]; then
+  fail "53 precondition: V3's row does not read out garbled, or its stamp is [$stamp_v3]"
+fi
+override6 "$v3" "the demo rule"
+plan6 "$stamp_v3" "$stamp_v3" "$(ledger6)"
+stage6
+printf 'Correct the S994 row and re-derive at its verdict\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "not tools/ledger.py's output at HEAD (the table holds $((seed_rows6 + 3)) rows, the ledger $((seed_rows6 + 3))): run python3 tools/ledger.py --rev HEAD and replace both, whole" "$tmp/out.txt"; then
+  fail "53: C with the plain run's table was not refused naming --rev HEAD, exit $status: [$(called)]"; show
+fi
+plan6 "$stamp_v3" "$stamp_v3" "$block_v3"
+stage6
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "$(standing6 HEAD "$stamp_v3")" "$tmp/out.txt"; then
+  fail "53: C, the row with plan.md at --rev HEAD, did not pass staged, exit $status: [$(called)]"; show
+fi
+r6 commit -q -F "$tmp/message.txt"
+c53="$(r6 rev-parse HEAD)"
+status="$(run_gate_in "$tmp/repo6" "$c53")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "$(standing6 "$c53^" "$stamp_v3")" "$tmp/out.txt"; then
+  fail "53: C did not pass by ref at its parent, exit $status"; show
+fi
+echo c2 >> "$tmp/repo6/docs/notes.md"
+stage6
+printf 'A documentation commit after the correction\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "not tools/ledger.py's output at HEAD (the table holds $((seed_rows6 + 3)) rows, the ledger $((seed_rows6 + 3))): run python3 tools/ledger.py --rev HEAD and replace both, whole" "$tmp/out.txt"; then
+  fail "53: C+1 over the uncorrected table was not refused, exit $status: [$(called)]"; show
+fi
+if [[ "$(ledger6 --rev HEAD --stamp)" != "$stamp_v3" ]] \
+   || [[ "$(ledger6 --rev HEAD)" != *"| S994 | the demo rule |"* ]]; then
+  fail "53 precondition: the ledger at C is not the corrected row under V3's stamp"
+fi
+plan6 "$stamp_v3" "$stamp_v3" "$(ledger6 --rev HEAD)"
+stage6
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "$(standing6 HEAD "$stamp_v3")" "$tmp/out.txt"; then
+  fail "53: C+1 with the corrected table did not pass, exit $status: [$(called)]"; show
+fi
+r6 reset -q --hard "$c1"
+
+# 54. By ref with HEAD on another commit (S359's fast check, F4): HEAD
+#     detached at V2, whose plan.md is stamped at V1, and the index and the
+#     working tree read to C1's tree, the checkout S350's tree check accepts for
+#     C1. C1 by ref is read from C1 and not from HEAD, and passes at C1^.
+r6 checkout -q --detach "$v2"
+r6 read-tree --reset -u "$c1"
+if r6 diff --quiet HEAD "$c1" -- adocs/plan.md || ! r6 diff --quiet "$c1" --; then
+  fail "54 precondition: HEAD's plan.md is C1's, or the checkout is not C1's tree"
+fi
+status="$(run_gate_in "$tmp/repo6" "$c1")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "$(standing6 "$c1^" "$stamp_v2")" "$tmp/out.txt"; then
+  fail "54: C1 by ref, HEAD at V2, was not read from C1 and passed at C1^, exit $status"; show
+fi
+
+# 55. The other way about: HEAD at C1, after the start, and the checkout V1's
+#     tree, before it. It is the ref the rule asks about, not HEAD: V1 by ref
+#     is not bound, and passes.
+r6 checkout -q -f --detach "$c1"
+r6 read-tree --reset -u "$v1"
+if ! r6 diff --quiet "$v1" --; then
+  fail "55 precondition: the checkout is not V1's tree"
+fi
+status="$(run_gate_in "$tmp/repo6" "$v1")"
+if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
+   || ! grep -qF "Standing not checked: $v1 is not $s0_full or a descendant of it" "$tmp/out.txt"; then
+  fail "55: V1 by ref, HEAD at C1, was bound or refused, exit $status"; show
+fi
+r6 checkout -q -f "$branch6"
+
+# 56. The table's header line is compared with the rest (R14 of S359's fast
+#     check): a seventh column on it, past the two cells the table's range
+#     starts on, staged over C1 with both stamps right, is refused naming "The
+#     ledger" and the command that prints what it is held to, `--rev HEAD`
+#     (F3); committed past the gate, by ref, the command names `--rev <ref>^`.
+plan6 "$stamp_v2" "$stamp_v2" "${block_v2/| bounds | verdict |/| bounds | verdict | note |}"
+stage6
+printf 'A seventh column on the ledger by hand\n' > "$tmp/message.txt"
+status="$(run_gate_in "$tmp/repo6" --message "$tmp/message.txt")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "the table and figures under \"The ledger\" are not tools/ledger.py's output at HEAD (the table holds $((seed_rows6 + 2)) rows, the ledger $((seed_rows6 + 2))): run python3 tools/ledger.py --rev HEAD and replace both, whole" "$tmp/out.txt" \
+   || grep -qF '"Where chesso stands"' "$tmp/out.txt"; then
+  fail "56: a header line bent past its first two cells was not refused naming \"The ledger\" and --rev HEAD, exit $status: [$(called)]"; show
+fi
+r6 commit -q -F "$tmp/message.txt"
+h56="$(r6 rev-parse HEAD)"
+status="$(run_gate_in "$tmp/repo6" "$h56")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+   || ! grep -qF "not tools/ledger.py's output at $h56^ (the table holds $((seed_rows6 + 2)) rows, the ledger $((seed_rows6 + 2))): run python3 tools/ledger.py --rev $h56^ and replace both, whole" "$tmp/out.txt"; then
+  fail "56: the bent header, committed past the gate, was not refused by ref naming --rev <ref>^, exit $status: [$(called)]"; show
+fi
+r6 reset -q --hard "$c1"
+rm -rf "$tmp/repo6"
+fi
+
+if [[ "$part" != standing ]]; then
 
 # 9. Static. bash 3.2 on the MacBook has none of these (S167, S177), and the
 #    comments in the script name no such form, so the whole file is searched.
@@ -1621,6 +2253,8 @@ for form in 'mapfile' 'readarray' 'declare -A' '&>>' '\$(nproc)' '\btimeout '; d
 done
 if grep -qE '\$\{[A-Za-z_]+,,\}' "$gate_script"; then
   fail "9: gate.sh uses \${x,,}, which bash 3.2 does not have"
+fi
+
 fi
 
 if [[ $failures -ne 0 ]]; then

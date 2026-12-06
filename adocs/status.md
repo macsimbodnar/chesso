@@ -5,7 +5,49 @@ state. The filesystem beats this file: on disagreement, `plan_current/` wins.
 Nothing generates it since moltke v1 (DEC-109), so a stale line here is a
 missed edit and not a tool's opinion.
 
-Updated: 2026-12-05, by hand.
+Updated: 2026-12-06, by hand.
+
+## 2026-12-06 02:45: S359 closed (DEC-398); S126's landing and S351 still held; S373 in its fast check's round
+
+- **S359 is closed** (this commit). `tools/gate.sh` has a fourth rule (DEC-136): from `d6eaeb0` on, `plan.md`'s
+  "Where chesso stands" and "What this costs" each carry the stamp `python3 tools/ledger.py --rev <parent> --stamp`
+  prints, and the table and figures under "The ledger" are `--rev <parent>`'s output, the parent `HEAD` under
+  `--message` and `<ref>^` by ref; and the ledger the commit itself leaves must print -- `--pending <message file>`
+  under `--message`, `--rev <ref>` by ref -- so a bad override row or a verdict subject naming no step is refused in
+  the commit that brings it, before the suite, in ledger.py's words (the fast check's F1); `--pending` ends the
+  subject at a line of blanks as git's `%s` does, and refuses a block under a first paragraph holding a `#`-led
+  line, which `git commit -F` keeps and `commit.cleanup=strip` or `-e` drop (the second fast check's G1, G2). The
+  recording commit of a verdict passes when its parent is at its own ledger; the commit after it is refused until
+  the table is regenerated and both sections re-derived and stamped at `--rev HEAD`. A verdict whose subject reads
+  out garbled costs two commits after it (the override row with `plan.md` at `--rev HEAD`, then the corrected
+  table). `tools/ledger.py` gained `--rev <commit>`, `--stamp` and `--pending <file>`. `plan.md`'s stamps and table
+  are unchanged. Cases 44 to 56, in their own ctest entry `test_gate_standing` (`test_gate_script` keeps cases 1 to
+  43 as before): red first, 48 failures on `08afa89`'s gate and 10 on S359's first gate, none in cases 1 to 43,
+  which pass on both; `tests/test_ledger.py`'s 15 new `--pending` cases. 132 of 132 mutants killed
+  (`adocs/data/S359_script_mutants.py`: S350's 57, G58 to G102 over the gate, 30 over `tools/ledger.py`). Every
+  commit `d6eaeb0..08afa89`, and `83d4637`, passes by ref; `162777c` and older are not bound. `--message` adds one
+  line and about 0.26 s; calls and exit identical on a documents-only, a `Bench:`, a `No functional change` and
+  S126's a3 landing commit. Near idle under `ctest`, `test_gate_script` 20.2 to 29.3 s and `test_gate_standing`
+  13.1 to 15.1 s, of 60. No `src/` change. 80 fast tests in each build from this commit on:
+  `test_gate_standing` beside S364's 79.
+- **Ruled by the coordinator, shown to the owner (DEC-398):** strict equality of stamp and table; the
+  re-derivation DEC-136 asks lands in the commit after the recording one; the commit's own ledger must print; a
+  verdict is committed with plain `git commit -F <file>`; a garbled verdict stays at two commits; a
+  `standing_start` naming no commit reads "not bound" and case 50 pins the production value. The workstation has no
+  `commit.cleanup`; **the Mac's git config is unchecked**.
+- **At S126's landing** the recording commit passes as prepared (`Standing checked` at 68 rows, the block checked,
+  `GATE-DONE 4299093`). **The commit after it owes the table and both stamps at 69 rows**: `python3 tools/ledger.py
+  --rev HEAD` for the table and figures, `--rev HEAD --stamp` for the two stamps, both sections re-derived
+  (DEC-136); until then every commit is refused before the suite. `S126_landing.diff` conflicts with `08afa89`
+  itself in `DEV_MANUAL.md`'s goldens table (it predates S350's case-43 row): keep S126's four rows, then S350's.
+  The decision that records the owner's two rulings is now DEC-399 at the earliest.
+- **S373 (the stopping rule priced)** is written and reviewed ("fit to commit"), nothing committed: no candidate
+  rule clears accept (5)'s first branch, and its implementer is adding the test cases the fast check asked for
+  (17 of the reviewer's 33 mutants survived the fast test). Choice (a), the false-accept rate, is the owner's and
+  open; at 0.05 the second branch reads zero as well.
+- **Unchanged since the entries below:** S126's landing is prepared and held for the owner's two rulings; S351 is
+  written and reviewed and lands after it.
+- **Next:** S373's close; then S400, S345, S358 in the Open list's order.
 
 ## 2026-12-05 23:10: S364 closed; S126's landing and S351 still held; S359 in progress
 

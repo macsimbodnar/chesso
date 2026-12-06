@@ -19468,3 +19468,54 @@ Consequences: S379 is closed: its archive `chesso_S379_frames_2026-12-05.tar.xz`
               `sha256sum -c` OK there at 2026-12-05 13:14:28. The adjudication disputes' rates per pairing (A:
               Leorik 2.1, Leorik 2.4, Puffin 5.0; B: Nawito-22.07, Puffin 5.0; one of 30 each) stand in the
               readings beside S377's count; S380 closed on its own method and does not take them.
+
+## DEC-398  2026-12-06  The gate holds `plan.md` to the ledger at the parent, and the re-derivation DEC-136 asks lands in the commit after the one that records the verdict
+Tags:         gate, ledger, planning, dec-136, dec-140, dec-220, dec-375, s359, s346
+Context:      S359 built the check S346's accept (4) asked for: `tools/gate.sh` refuses the commit after a
+              verdict until `plan.md`'s standing and cost sections are stamped at the ledger that verdict moved.
+              Building it and two fast checks settled five things the step file left open. A stamp names the
+              recording commit's sha, and `tools/ledger.py` reads that commit's row out of `git log`, so neither
+              can stand in the recording commit itself. The first fast check found that a bad ledger input (an
+              override row closing no verdict, a verdict subject naming no step) passed its own gate and then
+              stopped every later commit, the repairing one among them, since the rule read the ledger only at
+              the parent and history is never rewritten here (F1). The second found that what `--pending` reads
+              as the subject depends on how the commit is made: `commit.cleanup=strip`, `--cleanup=strip` and
+              `-e` drop a `#`-led line that plain `git commit -F` keeps (G2).
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner. DEC-136 is the
+              owner's and stands as written; this entry records where its re-derivation lands and what the gate
+              holds.
+              (1) **Strict equality, from `d6eaeb0` on.** Each of "Where chesso stands" and "What this costs"
+              carries exactly one stamp, equal to `python3 tools/ledger.py --rev <parent> --stamp`, and the
+              table and figures under "The ledger" equal `--rev <parent>`'s output; the parent is `HEAD` under
+              `--message` and `<ref>^` by ref. A stamp ahead of the ledger, or naming another run or commit, is
+              refused like one behind it.
+              (2) **The re-derivation lands in the commit after the recording one.** A verdict's recording
+              commit passes when its parent is at its own ledger; every commit after it is refused before the
+              suite until the table is regenerated and both sections re-derived and stamped. Where a step's
+              recording commit is also its completing commit, one further commit carries the re-derivation. Two
+              verdicts in a row: the second's recording commit carries the first's re-derivation.
+              (3) **The commit's own ledger must print**: `--pending <message file>` under `--message`, `--rev
+              <ref>` by ref. A bad ledger input is refused in the commit that brings it, in `ledger.py`'s words.
+              (4) **A verdict is committed with plain `git commit -F <file>`.** `--pending` refuses a block
+              under a first paragraph holding a `#`-led line, so the row does not depend on `commit.cleanup`.
+              (5) **A verdict whose subject reads out garbled costs two commits after it**: the override row
+              with `plan.md` at the uncorrected ledger, then the corrected table.
+              (6) **A `standing_start` naming no commit reads "not bound"**, and `test_gate_standing`'s case 50
+              holds the production value to the real history (it resolves, it is an ancestor of `HEAD`, its
+              subject is DEC-394's restructure).
+Why:          A commit cannot carry its own sha, so "at the parent" is the only ledger a gate can hold a commit
+              to before it exists; and a rule that can stop every later commit must refuse its bad input where
+              it enters.
+Rejected:     Reading the ledger with the commit's own staged seed and override file, which would make (5) one
+              commit: it is not accept (3)'s "at the parent", and the plain run then differs from what the gate
+              compares. A gate check of `git config commit.cleanup`: it would refuse safe commits and cannot
+              see `-e` or `--cleanup` on the command line. Refusing a start that names no commit: it fails 102
+              assertions over 33 of `test_gate_script`'s cases 1 to 43 and two of the audit test's, whose gate
+              copies hold no such commit, and making them pass edits existing cases. "Fewer rows" alone, as
+              accept (3) words it: a stamp naming the wrong run at the right count would pass.
+Consequences: S359 is closed. S126's recording commit passes as prepared and the commit after it owes the table
+              and both stamps at 69 rows; `DEV_MANUAL.md` has the commands. A commit made with the gate bypassed
+              that brings a bad ledger input is refused by name by ref and needs a change to `tools/ledger.py`
+              or the gate to get past. The Mac's `git config commit.cleanup` is unchecked; the workstation's is
+              unset. What the rule cannot see stays with the step and its fast check: a reading no ledger row
+              records, and a stamp moved without a re-derivation.

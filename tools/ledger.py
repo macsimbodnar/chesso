@@ -7,6 +7,13 @@
     python3 tools/ledger.py --no-git     # the seed rows alone, no git call
     python3 tools/ledger.py --audit-seed-class   # the seed's class column
                                                  # against the rule below
+    python3 tools/ledger.py --stamp      # the stamp plan.md's standing and
+                                         # cost sections carry (S359)
+    python3 tools/ledger.py --rev <commit> [any of the above]
+                                         # the ledger as at that commit
+    python3 tools/ledger.py --pending <message file> [any of the above]
+                                         # the ledger the commit about to be
+                                         # made leaves (S359)
 
 That first command is what regenerates `adocs/plan.md`'s "What this costs"
 ledger: its output replaces the table under "### The ledger" and the figures
@@ -14,6 +21,42 @@ paragraph after it, whole, at every verdict (DEC-136, DEC-220). Nothing in
 that section is typed by hand any more -- the eight "With X the ledger holds
 N" paragraphs it replaces were re-typed at every verdict and are the class of
 number the 2026-09-04 plan review found stale (its F03).
+
+AT A REVISION, S359. `--rev <commit>` reads `git log` from that commit and
+both files, the seed and the override file, out of its tree, so it prints
+the ledger as it stood there whatever the working tree and HEAD hold; at a
+clean HEAD it prints byte for byte what the plain run prints. `tools/gate.sh`
+reads the ledger at the parent of the commit it judges, which is HEAD in
+`--message` mode and `<ref>^` by ref, and holds plan.md to it. A commit whose
+tree lacks a file the run reads is refused by name, as the plain run refuses a
+missing file (`--no-git` reads the seed alone), so it reads back to S334's
+commit, which added the override file.
+
+THE PENDING COMMIT, S359. `--pending <message file>` prints the ledger the
+commit about to be made leaves: `git log` from HEAD, both files as staged in
+the index (git's `:<path>`, which a refusal names), and the row the message's
+own block adds, read as `git commit -F` records the message -- trailing blanks
+dropped, the subject the first paragraph joined by spaces, as git's `%s`
+gives it. A message with no `SPRT |` line adds no row, and a staged seed or
+override change is read all the same. Nothing is written into the
+repository. `tools/gate.sh --message` asks it before the suite, as it asks
+`--rev <ref>` by ref, so an input no later ledger could print -- an override
+row that corrects nothing, a block whose subject names no step -- is refused
+in the commit that brings it, rather than in every commit after it, the one
+that would remove it among them (S359's fast check, F1). The pending row has
+no sha until the commit is made, so no override can name it and `--stamp`
+over it is refused. A message whose block comes under a first paragraph
+holding a line led by `#` is refused: `git commit -F` keeps that line, under
+git's default cleanup for `-F`, and `commit.cleanup=strip`, `--cleanup=strip`
+or `-e` drop it, so the subject, and the run id read from it, would depend
+on how the commit is made (S359's second fast check, G2).
+
+`--stamp` prints "from the ledger at <n> rows, the last <run> (`<sha>`)":
+the row count, the last row's run, and the first seven hex digits of the
+commit that closed it -- the stamp "Where chesso stands" and "What this
+costs" carry, which the gate holds to the ledger at the parent. A seed row
+was closed in no commit, so a ledger whose last row is the seed's has no
+stamp and is refused.
 
 WHERE THE ROWS COME FROM. Two sources, in this order:
 
@@ -111,14 +154,21 @@ and games an hour to one. Stdlib only, no build, no engine, runs in under a
 second.
 """
 
+import io
 import os
 import re
 import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SEED = os.path.join(REPO, "adocs", "data", "ledger_seed.tsv")
-OVERRIDES = os.path.join(REPO, "tools", "ledger_overrides.tsv")
+SEED_PATH = "adocs/data/ledger_seed.tsv"
+OVERRIDES_PATH = "tools/ledger_overrides.tsv"
+SEED = os.path.join(REPO, *SEED_PATH.split("/"))
+OVERRIDES = os.path.join(REPO, *OVERRIDES_PATH.split("/"))
+# The first seven hex digits of the commit a stamp names: every stamp plan.md
+# has carried is seven, and a fixed width keeps the stamp one string on every
+# clone, where `%h` widens with the object count.
+STAMP_SHA = 7
 
 COLUMNS = ("run", "what", "wall", "games", "bounds", "verdict", "elo", "nelo",
            "class", "source")
@@ -209,37 +259,43 @@ def parse_nelo(text):
 
 
 def read_seed(path):
-    rows = []
     with open(path) as handle:
-        header = None
-        for number, line in enumerate(handle, 1):
-            if line.startswith("#") or not line.strip():
-                continue
-            cells = line.rstrip("\n").split("\t")
-            if header is None:
-                header = cells
-                if tuple(header) != COLUMNS:
-                    die("%s:%d: header is %s, expected %s"
-                        % (path, number, header, list(COLUMNS)))
-                continue
-            if len(cells) != len(COLUMNS):
-                die("%s:%d: %d columns, expected %d"
-                    % (path, number, len(cells), len(COLUMNS)))
-            row = dict(zip(COLUMNS, cells))
-            try:
-                row["seconds"] = wall_seconds(row["wall"])
-                row["games_n"] = int(row["games"])
-                parse_bounds(row["bounds"])
-                parse_nelo(row["nelo"])
-            except (LedgerError, ValueError) as error:
-                die("%s:%d: %s" % (path, number, error))
-            if row["class"] not in ("fast", "slow"):
-                die("%s:%d: class is [%s], expected fast or slow"
-                    % (path, number, row["class"]))
-            row["origin"] = "%s:%d" % (os.path.relpath(path, REPO), number)
-            rows.append(row)
+        return parse_seed(handle, path, os.path.relpath(path, REPO))
+
+
+def parse_seed(lines, where, origin):
+    """The seed's rows from its lines: a file's, or a commit's blob under
+    `--rev`. `where` names the file in a refusal, `origin` in each row."""
+    rows = []
+    header = None
+    for number, line in enumerate(lines, 1):
+        if line.startswith("#") or not line.strip():
+            continue
+        cells = line.rstrip("\n").split("\t")
+        if header is None:
+            header = cells
+            if tuple(header) != COLUMNS:
+                die("%s:%d: header is %s, expected %s"
+                    % (where, number, header, list(COLUMNS)))
+            continue
+        if len(cells) != len(COLUMNS):
+            die("%s:%d: %d columns, expected %d"
+                % (where, number, len(cells), len(COLUMNS)))
+        row = dict(zip(COLUMNS, cells))
+        try:
+            row["seconds"] = wall_seconds(row["wall"])
+            row["games_n"] = int(row["games"])
+            parse_bounds(row["bounds"])
+            parse_nelo(row["nelo"])
+        except (LedgerError, ValueError) as error:
+            die("%s:%d: %s" % (where, number, error))
+        if row["class"] not in ("fast", "slow"):
+            die("%s:%d: class is [%s], expected fast or slow"
+                % (where, number, row["class"]))
+        row["origin"] = "%s:%d" % (origin, number)
+        rows.append(row)
     if header is None:
-        die("%s: no header row" % path)
+        die("%s: no header row" % where)
     return rows
 
 
@@ -280,65 +336,71 @@ def read_overrides(path):
     a LedgerError naming the line; "run" is None where the row has no `run`
     cell. S334, S337; WHEN A SUBJECT BREAKS THE RULE above says why each
     refusal is there."""
-    overrides = {}
     try:
         handle = open(path)
     except OSError as error:
         raise LedgerError("the override file cannot be read: %s" % error)
     with handle:
-        header = None
-        for number, line in enumerate(handle, 1):
-            if line.startswith("#") or not line.strip():
-                continue
-            where = "%s:%d" % (os.path.relpath(path, REPO), number)
-            cells = line.rstrip("\n").split("\t")
-            if header is None:
-                header = cells
-                if tuple(header) not in (OVERRIDE_COLUMNS[:OVERRIDE_REQUIRED],
-                                         OVERRIDE_COLUMNS):
-                    raise LedgerError(
-                        "%s: header is %s, expected %s, or %s with the "
-                        "optional run column"
-                        % (where, header,
-                           list(OVERRIDE_COLUMNS[:OVERRIDE_REQUIRED]),
-                           list(OVERRIDE_COLUMNS)))
-                continue
-            if not OVERRIDE_REQUIRED <= len(cells) <= len(header):
+        return parse_overrides(handle, os.path.relpath(path, REPO))
+
+
+def parse_overrides(lines, label):
+    """`read_overrides`'s reading of the file's lines: a file's, or a
+    commit's blob under `--rev`. `label` names the file in a refusal."""
+    overrides = {}
+    header = None
+    for number, line in enumerate(lines, 1):
+        if line.startswith("#") or not line.strip():
+            continue
+        where = "%s:%d" % (label, number)
+        cells = line.rstrip("\n").split("\t")
+        if header is None:
+            header = cells
+            if tuple(header) not in (OVERRIDE_COLUMNS[:OVERRIDE_REQUIRED],
+                                     OVERRIDE_COLUMNS):
                 raise LedgerError(
-                    "%s: %d columns, expected %s" % (
-                        where, len(cells),
-                        OVERRIDE_REQUIRED if len(header) == OVERRIDE_REQUIRED
-                        else "%d or %d" % (OVERRIDE_REQUIRED, len(header))))
-            sha, what, by = cells[:OVERRIDE_REQUIRED]
-            run = (cells[OVERRIDE_REQUIRED] if len(cells) > OVERRIDE_REQUIRED
-                   else None)
-            if not re.match(r"^[0-9a-f]{40}$", sha):
-                raise LedgerError(
-                    "%s: [%s] is not a full sha; the key is the 40-hex sha "
-                    "`git log --format=%%H` prints, since an abbreviation is "
-                    "unique only in the history it was taken from"
-                    % (where, sha))
-            if sha in overrides:
-                raise LedgerError("%s: %s is listed twice, first at %s; one "
-                                  "commit takes one description"
-                                  % (where, sha, overrides[sha]["origin"]))
-            if not what.strip() or "|" in what:
-                raise LedgerError("%s: `what` is [%s]; it is a table cell, "
-                                  "so it is not empty and carries no `|`"
-                                  % (where, what))
-            if not re.match(r"^(?:S\d{3}|DEC-\d{3})$", by):
-                raise LedgerError("%s: `by` is [%s], expected the step or "
-                                  "decision that recorded the row, S<nnn> or "
-                                  "DEC-<nnn>" % (where, by))
-            if run is not None and not RUN_RE.fullmatch(run):
-                raise LedgerError(
-                    "%s: `run` is [%s], not a run id the subject rule reads: "
-                    "S<nnn> and any ` v<n>`, ` leg <n>` or ` F<nn>` after it; "
-                    "leave the cell out to keep the subject's" % (where, run))
-            overrides[sha] = {"what": what, "by": by, "run": run,
-                              "origin": where}
+                    "%s: header is %s, expected %s, or %s with the "
+                    "optional run column"
+                    % (where, header,
+                       list(OVERRIDE_COLUMNS[:OVERRIDE_REQUIRED]),
+                       list(OVERRIDE_COLUMNS)))
+            continue
+        if not OVERRIDE_REQUIRED <= len(cells) <= len(header):
+            raise LedgerError(
+                "%s: %d columns, expected %s" % (
+                    where, len(cells),
+                    OVERRIDE_REQUIRED if len(header) == OVERRIDE_REQUIRED
+                    else "%d or %d" % (OVERRIDE_REQUIRED, len(header))))
+        sha, what, by = cells[:OVERRIDE_REQUIRED]
+        run = (cells[OVERRIDE_REQUIRED] if len(cells) > OVERRIDE_REQUIRED
+               else None)
+        if not re.match(r"^[0-9a-f]{40}$", sha):
+            raise LedgerError(
+                "%s: [%s] is not a full sha; the key is the 40-hex sha "
+                "`git log --format=%%H` prints, since an abbreviation is "
+                "unique only in the history it was taken from"
+                % (where, sha))
+        if sha in overrides:
+            raise LedgerError("%s: %s is listed twice, first at %s; one "
+                              "commit takes one description"
+                              % (where, sha, overrides[sha]["origin"]))
+        if not what.strip() or "|" in what:
+            raise LedgerError("%s: `what` is [%s]; it is a table cell, "
+                              "so it is not empty and carries no `|`"
+                              % (where, what))
+        if not re.match(r"^(?:S\d{3}|DEC-\d{3})$", by):
+            raise LedgerError("%s: `by` is [%s], expected the step or "
+                              "decision that recorded the row, S<nnn> or "
+                              "DEC-<nnn>" % (where, by))
+        if run is not None and not RUN_RE.fullmatch(run):
+            raise LedgerError(
+                "%s: `run` is [%s], not a run id the subject rule reads: "
+                "S<nnn> and any ` v<n>`, ` leg <n>` or ` F<nn>` after it; "
+                "leave the cell out to keep the subject's" % (where, run))
+        overrides[sha] = {"what": what, "by": by, "run": run,
+                          "origin": where}
     if header is None:
-        raise LedgerError("%s: no header row" % os.path.relpath(path, REPO))
+        raise LedgerError("%s: no header row" % label)
     return overrides
 
 
@@ -465,15 +527,21 @@ def drop_repeated_verdicts(rows):
     return kept
 
 
-def read_commits(repo=REPO, overrides_path=OVERRIDES):
+def read_commits(repo=REPO, overrides_path=OVERRIDES, rev=None,
+                 overrides=None, pending=None):
     """Every commit carrying an `SPRT |` line, oldest first, with the
-    override file's descriptions applied."""
+    override file's descriptions applied: `git log` from HEAD, or from `rev`
+    under `--rev`, and the overrides read from `overrides_path` unless they
+    are given already read, as `--rev` reads them out of the commit.
+    `pending`, under `--pending`, is the row the commit about to be made adds,
+    last, so a verdict it carries again is dropped as any later carrier is."""
     separator = "\x1e"
+    command = ["git", "-C", repo, "log", "--reverse",
+               "--format=%s" % (separator + "%H%n%h%n%s%n%B")]
+    if rev is not None:
+        command += [rev, "--"]
     try:
-        log = subprocess.check_output(
-            ["git", "-C", repo, "log", "--reverse",
-             "--format=%s" % (separator + "%H%n%h%n%s%n%B")],
-            universal_newlines=True)
+        log = subprocess.check_output(command, universal_newlines=True)
     except (subprocess.CalledProcessError, OSError) as error:
         die("git log failed: %s" % error)
 
@@ -493,11 +561,147 @@ def read_commits(repo=REPO, overrides_path=OVERRIDES):
             rows.append(row)
         except LedgerError as error:
             die(str(error))
+    if pending is not None:
+        rows.append(pending)
     try:
-        return apply_overrides(drop_repeated_verdicts(rows),
-                               read_overrides(overrides_path))
+        if overrides is None:
+            overrides = read_overrides(overrides_path)
+        return apply_overrides(drop_repeated_verdicts(rows), overrides)
     except LedgerError as error:
         die(str(error))
+
+
+def resolve_commit(rev, repo=REPO):
+    """The full sha of the commit `rev` names, or a refusal: `--rev` reads a
+    commit's history and tree, so a tree, a blob or nothing is no answer."""
+    try:
+        return subprocess.check_output(
+            ["git", "-C", repo, "rev-parse", "--verify", "-q",
+             "%s^{commit}" % rev],
+            universal_newlines=True, stderr=subprocess.DEVNULL).strip()
+    except (subprocess.CalledProcessError, OSError):
+        die("--rev [%s] names no commit in this repository" % rev)
+
+
+def commit_file(sha, path, repo=REPO):
+    """The text of `path` in commit `sha`'s tree, or a refusal naming both:
+    the plain run refuses a missing file, and so does `--rev`."""
+    try:
+        return subprocess.check_output(
+            ["git", "-C", repo, "cat-file", "blob", "%s:%s" % (sha, path)],
+            universal_newlines=True, stderr=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, OSError):
+        die("--rev %s: the commit's tree holds no %s, which the ledger at a "
+            "revision reads from there" % (sha[:STAMP_SHA], path))
+
+
+def read_at(sha, git_rows):
+    """`--rev`'s sources: the seed out of commit `sha`'s tree and, unless
+    `git_rows` is false, `git log` from it with the override file out of the
+    same tree."""
+    label = "%s:%s" % (sha[:STAMP_SHA], SEED_PATH)
+    rows = parse_seed(io.StringIO(commit_file(sha, SEED_PATH)), label, label)
+    if not git_rows:
+        return rows
+    text = commit_file(sha, OVERRIDES_PATH)
+    try:
+        overrides = parse_overrides(
+            io.StringIO(text), "%s:%s" % (sha[:STAMP_SHA], OVERRIDES_PATH))
+    except LedgerError as error:
+        die(str(error))
+    return rows + read_commits(rev=sha, overrides=overrides)
+
+
+def staged_file(path, repo=REPO):
+    """The text of `path` as the index stages it, or a refusal naming it:
+    `--pending` reads the tree the commit will hold, as `--rev` reads a
+    commit's."""
+    try:
+        return subprocess.check_output(
+            ["git", "-C", repo, "cat-file", "blob", ":%s" % path],
+            universal_newlines=True, stderr=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, OSError):
+        die("--pending: the index holds no %s, which the ledger of the "
+            "pending commit reads from there" % path)
+
+
+def diff_in_index(label, diff_blob, repo=REPO):
+    """`diff_in_commit` for the pending commit, which has no tree yet: the
+    path under adocs/data/ in the index whose blob id starts with
+    `diff_blob`, or a LedgerError."""
+    try:
+        listing = subprocess.check_output(
+            ["git", "-C", repo, "ls-files", "-s", "--", "adocs/data"],
+            universal_newlines=True)
+    except (subprocess.CalledProcessError, OSError) as error:
+        raise LedgerError("%s: git ls-files failed: %s" % (label, error))
+    for line in listing.splitlines():
+        meta, _, path = line.partition("\t")
+        if meta.split()[1].startswith(diff_blob):
+            return path
+    raise LedgerError("%s: the candidate was played from a working tree and "
+                      "no file under adocs/data/ in the index has the blob id "
+                      "%s, so nothing the commit holds rebuilds it"
+                      % (label, diff_blob))
+
+
+PENDING = "the pending commit"
+
+
+def pending_row(message_path, repo=REPO):
+    """The row the pending commit's message adds, or None for a message with
+    no `SPRT |` line. Read as `git commit -F` records the message, trailing
+    blanks dropped, and with git's `%s` for the subject, the first paragraph
+    joined by spaces: the row is the one `git log` gives once it is made. A
+    line of blanks ends that paragraph, as it does for git once stripped. A
+    `#` line in it is refused (the header says why)."""
+    try:
+        with open(message_path) as handle:
+            text = handle.read()
+    except OSError as error:
+        die("--pending: the message file cannot be read: %s" % error)
+    lines = [line.rstrip() for line in text.split("\n")]
+    while lines and not lines[0]:
+        lines.pop(0)
+    message = "\n".join(lines)
+    if not re.search(r"^SPRT \|", message, re.M):
+        return None
+    first = lines[:lines.index("")] if "" in lines else lines
+    hashed = [line for line in first if line.startswith("#")]
+    if hashed:
+        die("--pending: the message carries a result block and its first "
+            "paragraph holds a line led by `#`, [%s]; it stays in the subject "
+            "only under git's default cleanup for `git commit -F`, and "
+            "`commit.cleanup=strip`, `--cleanup=strip` or `-e` drop it, so the "
+            "run id the ledger reads would depend on how the commit is made: "
+            "move the line out of the first paragraph" % hashed[0])
+    subject = " ".join(first)
+    try:
+        row = parse_block(PENDING, subject, message)
+        if row["diff_blob"]:
+            diff_in_index(PENDING, row["diff_blob"], repo)
+    except LedgerError as error:
+        die(str(error))
+    row["origin"] = PENDING
+    row["pending"] = True
+    return row
+
+
+def read_pending(message_path, git_rows):
+    """`--pending`'s sources: the seed as staged and, unless `git_rows` is
+    false, `git log` from HEAD with the override file as staged and the
+    message's own row after it."""
+    label = ":" + SEED_PATH
+    rows = parse_seed(io.StringIO(staged_file(SEED_PATH)), label, label)
+    if not git_rows:
+        return rows
+    text = staged_file(OVERRIDES_PATH)
+    try:
+        overrides = parse_overrides(io.StringIO(text), ":" + OVERRIDES_PATH)
+    except LedgerError as error:
+        die(str(error))
+    return rows + read_commits(rev="HEAD", overrides=overrides,
+                               pending=pending_row(message_path))
 
 
 def figures(rows):
@@ -550,6 +754,22 @@ def render_figures(rows):
                word(f["slow"][0]), hm(f["slow"][1])))
 
 
+def render_stamp(rows):
+    """The stamp "Where chesso stands" and "What this costs" carry, S359: the
+    row count, the last row's run and the commit that closed it."""
+    last = rows[-1] if rows else None
+    if last is not None and last.get("pending"):
+        die("--stamp names the commit that closed the ledger's last row, and "
+            "the last row here is %s's own, %s, which has no sha until it is "
+            "made" % (PENDING, last["run"]))
+    if last is None or not last.get("commit"):
+        die("--stamp names the commit that closed the ledger's last row, and "
+            "the last row here is the seed's%s, which no commit closed"
+            % ((", %s at %s" % (last["run"], last["origin"])) if last else ""))
+    return ("from the ledger at %d rows, the last %s (`%s`)"
+            % (len(rows), last["run"], last["commit"][:STAMP_SHA]))
+
+
 def audit_seed_class(rows):
     """The seed's recorded class against what the rule would say. Evidence, not a gate."""
     out = ["%-14s %-17s %-6s %-6s %s"
@@ -564,19 +784,54 @@ def audit_seed_class(rows):
     return "\n".join(out)
 
 
-def main(argv):
-    want = set(argv[1:])
-    unknown = want - {"--table", "--figures", "--no-git", "--audit-seed-class"}
-    if unknown:
-        die("unknown option(s) %s; see the header for the four"
-            % ", ".join(sorted(unknown)))
+OPTIONS = ("--table", "--figures", "--no-git", "--audit-seed-class",
+           "--stamp")
 
-    rows = read_seed(SEED)
-    if "--no-git" not in want and "--audit-seed-class" not in want:
-        rows = rows + read_commits()
+
+def main(argv):
+    want, rev, pending, args = set(), None, None, list(argv[1:])
+    while args:
+        arg = args.pop(0)
+        if arg == "--pending":
+            if not args or args[0].startswith("-"):
+                die("--pending needs a message file: --pending <file>")
+            if pending is not None:
+                die("--pending given twice, [%s] and [%s]; one commit is "
+                    "pending" % (pending, args[0]))
+            pending = args.pop(0)
+            continue
+        if arg != "--rev":
+            want.add(arg)
+            continue
+        if not args or args[0].startswith("-"):
+            die("--rev needs a commit: --rev <commit>")
+        if rev is not None:
+            die("--rev given twice, [%s] and [%s]; the ledger is read at one "
+                "commit" % (rev, args[0]))
+        rev = args.pop(0)
+    unknown = want - set(OPTIONS)
+    if unknown:
+        die("unknown option(s) %s; see the header for %s, --rev and --pending"
+            % (", ".join(sorted(unknown)), ", ".join(OPTIONS)))
+    if rev is not None and pending is not None:
+        die("--rev and --pending are exclusive: the ledger is read at a "
+            "commit, or as the pending commit leaves it")
+
+    git_rows = "--no-git" not in want and "--audit-seed-class" not in want
+    if rev is not None:
+        rows = read_at(resolve_commit(rev), git_rows)
+    elif pending is not None:
+        rows = read_pending(pending, git_rows)
+    else:
+        rows = read_seed(SEED)
+        if git_rows:
+            rows = rows + read_commits()
 
     if "--audit-seed-class" in want:
         print(audit_seed_class(rows))
+        return 0
+    if "--stamp" in want:
+        print(render_stamp(rows))
         return 0
     if "--table" in want:
         print(render_table(rows))

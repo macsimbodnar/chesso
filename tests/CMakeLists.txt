@@ -530,11 +530,24 @@ set_tests_properties(test_rating_script PROPERTIES LABELS "fast" TIMEOUT 60)
 # by rename (F07) and every number of DEC-220's block (F08). Since S350 a binary
 # that benches what the checkout holds covers the tree a ref is judged on, a
 # cached --build-parent binary and a block's log by ref
-# (2026-12-01_adversarial-F04).
+# (2026-12-01_adversarial-F04). Cases 1 to 43 here, the `base` part; S359's
+# cases 44 on are the next entry's.
 add_test(NAME test_gate_script
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
-                      ${CMAKE_SOURCE_DIR}/tools/gate.sh)
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh base)
 set_tests_properties(test_gate_script PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S359, DEC-136: the same file's `standing` part, cases 44 to 56 -- plan.md's
+# standing, cost and ledger held to the ledger at the parent, the ledger the
+# commit itself leaves (--pending, or --rev <ref>), and the production
+# standing_start held to this repository's history as a golden, which is why
+# it needs the git checkout. An entry of its own because the two parts in one
+# ran 35 to 38 s of the 60 s limit near idle before the cases after S359's fast
+# check were added, and neither limit is raised.
+add_test(NAME test_gate_standing
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh standing)
+set_tests_properties(test_gate_standing PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S362: 2026-12-01_tools_methods wrote this file and observed cases 2 and 4 red
 # at bbe2cec -- a file renamed and grown past 20 MB passed --message (F07), and
@@ -733,8 +746,10 @@ set_tests_properties(test_mutant_anchors PROPERTIES LABELS "fast;mutant_list" TI
 # verdict dropped from the ledger rather than a refusal. The four figures and
 # the row count are goldens with the command that re-derives them (DEC-142),
 # taken with --no-git so they do not move as commits land, and every refusal
-# the parser owes is a case. 19 cases, ~0.1 s, stdlib only, nothing built and
-# no git call.
+# the parser owes is a case. Stdlib only and nothing built; no git call on this
+# repository, but the cases that read commits -- S256's diff, S334's and
+# S337's overrides, S359's --rev and --pending -- each build a throwaway one.
+# 81 cases since S359, 4 to 10 s here, nearly all of it git.
 add_test(NAME test_ledger
          COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_ledger.py)
 set_tests_properties(test_ledger PROPERTIES LABELS "fast" TIMEOUT 60)

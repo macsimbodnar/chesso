@@ -65,6 +65,15 @@ set -euo pipefail
 # a report trimmed to it. Checked before the suite, on the same tree the
 # signature is read from.
 #
+# THE FOURTH RULE, DEC-136 and S359. From d6eaeb0 on, plan.md's "Where chesso
+# stands" and "What this costs" each carry the stamp `tools/ledger.py --stamp`
+# prints at the parent of the commit under test, and the table and figures
+# under "The ledger" are its output there, so the commit after a verdict is
+# refused until both sections are re-derived and the table regenerated. And
+# the ledger the commit itself leaves must print, so a bad ledger input is
+# refused in the commit that brings it. Checked before the suite; its comment
+# below says what it reads and what it cannot hold.
+#
 # AND WHAT IT BUILDS, S362. Before the suite the two caches are read: `build`
 # must be Release with CHESSO_TUNE off and `build-tune` Release with it on, both
 # configured from this checkout, or "both builds" is not the two programs
@@ -248,6 +257,146 @@ if [[ -z "$message_file" ]]; then
   strays="$(git ls-files --others --exclude-standard -- src/)"
   [[ -z "$strays" ]] \
     || fail "untracked under src/, which src/CMakeLists.txt's glob compiles and $ref does not hold: [${strays//$'\n'/, }]; remove them or run the gate from a checkout of $ref"
+fi
+
+# THE FOURTH RULE, DEC-136 and S359: THE STANDING AND THE COST ARE AT THE
+# LEDGER. plan.md's "Where chesso stands" and "What this costs" are derived by
+# hand from the ledger and re-derived at every verdict (DEC-136); the table and
+# figures under "The ledger" are tools/ledger.py's output. Nothing failed when
+# the ledger moved and the prose did not, and the cost section stood unmoved
+# through 23 verdicts (2026-12-01_plan_adversarial-F10, the class of
+# 2026-09-04_plan_review-F03 and -F04). Each of the two sections carries one
+# stamp, "from the ledger at <n> rows, the last <run> (`<sha>`)", and the
+# commit is held to the ledger at its parent -- HEAD in message mode, <ref>^ by
+# ref -- through `tools/ledger.py --rev`, which reads that commit's `git log`,
+# seed and override file whatever the working tree holds: both stamps must be
+# the stamp `--stamp` prints there, and the table and figures paragraph must be
+# its output, line for line. The commit that records a verdict passes, its
+# parent's ledger not yet holding the row its own block adds; the commit after
+# it is refused until the table is regenerated and both sections are re-derived
+# and stamped. A stamp behind is refused as behind, and one ahead of the
+# ledger, or naming another run or commit, as not the ledger's: the stamp says
+# which ledger the section was derived from, and a ledger the parent does not
+# have is no derivation. What it reads is the tree under test, as the rules
+# above read it: the staged index in message mode, the commit by ref.
+#
+# THE LEDGER THE COMMIT LEAVES (S359's fast check, F1). Held only to its
+# parent, a commit bringing an input no ledger can print -- an override row
+# whose sha closes no verdict, a block whose subject names no step -- passed,
+# and every commit after it was refused, the one removing it among them, since
+# each reads the input back out of its parent and history is not rewritten.
+# So the commit's own ledger must print as well, once the parent's has:
+# `tools/ledger.py --rev <ref>` by ref, and in message mode `--pending
+# <message file>`, `git log` from HEAD with the seed and override file as
+# staged and the message's own block, which writes nothing into the
+# repository. The refusal is in ledger.py's own words.
+#
+# What it cannot hold, plainly (DEV_MANUAL.md, "The gate"): a figure no ledger
+# row moves -- a gauntlet, a drift point, a 32+0.32 reading, an Open-order
+# decision, a step file's price -- and a stamp moved without the section
+# re-derived. Those stay with the step that takes the reading and the fast
+# check over it.
+#
+# FROM d6eaeb0 ON, in DEC-140's form: the commit that restructured plan.md for
+# the close of phase one (DEC-394) is the first to carry both stamps in this
+# form, at the ledger of its parent, and every commit after it to S359's has.
+# The rule binds a commit at or after it -- the staged commit when HEAD is, a
+# ref when it is -- and passes any other with a line saying so, so `<ref>` on
+# an older commit is not refused for want of a stamp. The value is a golden of
+# tests/test_gate_script.sh, case 50, held to the real repository; a value that
+# names no commit reads as not binding, and that line prints it whole.
+standing_start=d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb
+if [[ -n "$message_file" ]]; then
+  standing_tip="HEAD"
+  standing_parent="HEAD"
+  standing_tree=":"
+  standing_own="--pending"
+  standing_own_of="$message_file"
+else
+  standing_tip="$ref"
+  standing_parent="$ref^"
+  standing_tree="$ref:"
+  standing_own="--rev"
+  standing_own_of="$ref"
+fi
+if git merge-base --is-ancestor "$standing_start" "$standing_tip" 2> /dev/null; then
+  standing_plan="$(git cat-file blob "${standing_tree}adocs/plan.md" 2> /dev/null)" \
+    || fail "adocs/plan.md is not in the tree under test, and S359's rule holds its standing and cost to the ledger"
+  # Two runs, the block and the stamp: neither prints the other. Their own
+  # message, on a refusal, is on stderr above the marker.
+  ledger_block="$(python3 tools/ledger.py --rev "$standing_parent")" \
+    || fail "tools/ledger.py --rev $standing_parent failed, so plan.md cannot be held to the ledger at $standing_parent"
+  ledger_stamp="$(python3 tools/ledger.py --rev "$standing_parent" --stamp)" \
+    || fail "tools/ledger.py --rev $standing_parent --stamp failed, so plan.md cannot be held to the ledger at $standing_parent"
+  # The run is the subject rule's (tools/ledger.py, RUN_RE): S<nnn> and its
+  # qualifiers. The count starts at 1, so a leading zero, which (( )) would
+  # read as octal, is malformed. Bracket expressions, no backslashes: the
+  # convention of the block's regexes above.
+  re_stamp='from the ledger at ([1-9][0-9]*) rows, the last (S[0-9]{3}(( v[0-9]+)|( leg [0-9]+)|( F[0-9]+))*) [(]`([0-9a-f]{7})`[)]'
+  [[ "$ledger_stamp" =~ ^$re_stamp$ ]] \
+    || fail "tools/ledger.py --rev $standing_parent --stamp printed [$ledger_stamp], not a stamp"
+  ledger_rows="${BASH_REMATCH[1]}"
+  # The ledger the commit leaves, once the parent's has printed: a parent whose
+  # own does not is named as such above.
+  standing_own_error="$(python3 tools/ledger.py "$standing_own" "$standing_own_of" 2>&1 > /dev/null)" \
+    || fail "the ledger this commit leaves does not print, so it is refused before the suite, as every commit after it would be (S359): tools/ledger.py $standing_own $standing_own_of says [${standing_own_error}]"
+  standing_problems=""
+  # section_of <heading>: the lines under the heading, to the next heading of
+  # any level. A subsection is not its parent's: "What this costs" ends where
+  # its "### What the formula says" begins, and "Priced by class", below it,
+  # quotes the stamp's form, which is not a stamp.
+  section_of()
+  {
+    printf '%s\n' "$standing_plan" | sed -n "/^$1/,/^#/p" | grep -v '^#' || true
+  }
+  # stamp_check <heading> <name>: the section's one stamp against the ledger's.
+  # Read as markdown reads a paragraph, line breaks as spaces, so a stamp a
+  # re-wrap splits across two lines is still the one stamp. A heading is looked
+  # for in a here-string and never through `printf ... | grep -q`: grep exits on
+  # its first match, printf takes SIGPIPE on the rest of a file as large as
+  # plan.md, and pipefail reads that as no match -- every section of the real
+  # plan.md read as missing until S359's own sweep of the history found it.
+  stamp_check()
+  {
+    local text found
+    if ! grep -q "^$1" <<< "$standing_plan"; then
+      standing_problems="$standing_problems; plan.md has no \"$2\" section"
+      return 0
+    fi
+    text="$(section_of "$1" | tr '\n' ' ' | tr -s ' ')"
+    found="$(printf '%s\n' "$text" | grep -o 'from the ledger at' | wc -l | tr -d ' ' || true)"
+    if ((found == 0)); then
+      standing_problems="$standing_problems; \"$2\" carries no stamp, and owes \"$ledger_stamp\""
+    elif ((found != 1)); then
+      standing_problems="$standing_problems; \"$2\" carries $found stamps, and owes one"
+    elif ! [[ "$text" =~ $re_stamp ]]; then
+      standing_problems="$standing_problems; \"$2\"'s stamp is malformed: [$(printf '%s\n' "$text" | grep -oE 'from the ledger at .{0,60}' | head -n 1 || true)], not \"from the ledger at <n> rows, the last <run> (\`<sha>\`)\""
+    elif ((BASH_REMATCH[1] < ledger_rows)); then
+      standing_problems="$standing_problems; \"$2\" is stamped at ${BASH_REMATCH[1]} rows, behind the $ledger_rows the ledger at $standing_parent holds: re-derive it (DEC-136) and stamp it \"$ledger_stamp\""
+    elif [[ "${BASH_REMATCH[0]}" != "$ledger_stamp" ]]; then
+      standing_problems="$standing_problems; \"$2\" is stamped \"${BASH_REMATCH[0]}\", and the ledger at $standing_parent stamps \"$ledger_stamp\""
+    fi
+  }
+  stamp_check '## Where chesso stands' 'Where chesso stands'
+  stamp_check '## What this costs' 'What this costs'
+  # The table and the figures paragraph, from the table's header line to the
+  # paragraph's first line, against the output whole: a row added, dropped or
+  # edited by hand, or a figure, is a difference.
+  ledger_heading='### The ledger: '
+  if ! grep -q "^$ledger_heading" <<< "$standing_plan"; then
+    standing_problems="$standing_problems; plan.md has no \"The ledger\" section"
+  else
+    plan_block="$(section_of "$ledger_heading" | sed -n '/^| run | what it measured |/,/^[*][*]The ledger holds /p')"
+    if [[ "$plan_block" != "$ledger_block" ]]; then
+      plan_rows="$(printf '%s\n' "$plan_block" | grep -c '^| ' || true)"
+      standing_problems="$standing_problems; the table and figures under \"The ledger\" are not tools/ledger.py's output at $standing_parent (the table holds $((plan_rows > 0 ? plan_rows - 1 : 0)) rows, the ledger $ledger_rows): run python3 tools/ledger.py --rev $standing_parent and replace both, whole"
+    fi
+  fi
+  [[ -z "$standing_problems" ]] \
+    || fail "plan.md is not at the ledger at $standing_parent, \"$ledger_stamp\" (DEC-136, S359)${standing_problems}"
+  echo "Standing checked: \"Where chesso stands\", \"What this costs\" and \"The ledger\" are at the ledger at $standing_parent, \"$ledger_stamp\""
+else
+  echo "Standing not checked: $standing_tip is not $standing_start or a descendant of it, where S359's rule starts"
 fi
 
 # THE SUITE FIRST. The TESTS rule's command, read as one status: piping ctest
