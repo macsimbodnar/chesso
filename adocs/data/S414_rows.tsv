@@ -1,0 +1,92 @@
+# S414: the backing of each row S414 added to README.md. "l." is a line of the file named, at 15a29c9; step files under plan_done/ and the files in adocs/data/ are not edited, so the lines hold. "step file" is the second column's file.
+file	step file read	backing
+S024_pair_stats.py	adocs/plan_done/S024_continuation_history.md	step file l.721-722 ("generic PGN pair-statistics tooling"); file header l.1-29 (validated against fastchess, 1138 rounds); git show e525bc0 (S256 adds is_candidate)
+S024_sprt.sh	adocs/plan_done/S024_continuation_history.md	step file l.708-720 ("already exists and is not this pre-registration"); file header l.3-12 (STALE SINCE 2026-08-30), l.65 (BOUNDS elo0=0 elo1=5)
+S055_candidate.diff	adocs/plan_done/S055_taper_stage_two_once.md	step file l.15 (done: "kept whole as adocs/data/S055_candidate.diff", against 4a7e8ce); file: 9 `diff --git` headers
+S055_sprt.log	adocs/plan_done/S055_taper_stage_two_once.md	step file l.15 (H0 figures); file l.1-11 banner, l.27329-27337 final block; git show e525bc0 message (H0 appended to ledger_seed.tsv)
+S055_sweep_s170.txt	adocs/plan_done/S055_taper_stage_two_once.md	step file l.252-258 (budgets A,C,D,E,F; "The grid is adocs/data/S055_sweep_s170.txt"); file l.1 header (bench 3562703, rule)
+S075_lambda_sweep.sh	adocs/plan_done/S075_tuner_score_wdl_blend.md	step file l.206-211 (rule 3); file l.3-40 rules, l.67 lambda list, out= S075_fits
+S075_lambda_sweep.log	adocs/plan_done/S075_tuner_score_wdl_blend.md	step file l.153-158 (six lambdas, K 0.7595 in all twelve); file l.2 started, tail finished 17:40:29 + S075_SWEEP_DONE
+S075_fits/	adocs/plan_done/S075_tuner_score_wdl_blend.md	README's S075 section (the emitted constants, one .hpp per lambda); S075_lambda_sweep.sh out=; S075_fit_l0_5.hpp header l.1-11
+S075_lambda_fine_grid.sh	adocs/plan_done/S075_tuner_score_wdl_blend.md	step file l.154-155; file header l.3-40 (why, --report 5 --epochs 200, not shipping candidates); commit a5924d7 subject
+S075_lambda_fine_grid.log	adocs/plan_done/S075_tuner_score_wdl_blend.md	file l.1-3 (started 17:40:38, engine a5924d7-dirty), tail (finished 17:54:26, S075_FINE_DONE)
+S075_fits_fine/	adocs/plan_done/S075_tuner_score_wdl_blend.md	S075_lambda_fine_grid.sh l.49 out=; README's S075 section
+S075_sprt.sh	adocs/plan_done/S075_tuner_score_wdl_blend.md	step file l.204-212 ("committed unrun"); file l.1-19, l.32 REF, l.51 book, l.53 sprt bounds
+S085_spsa_trajectory.tsv	adocs/plan_done/S085_spsa_first_run.md	step file l.662-665 (1250 iterations, 30000 pairs, 60000 games, 8 h 21 m, 0 forfeits, archived to this file); file header row and last row (k 1249, pairs 30000)
+S085_spsa_run.json	adocs/plan_done/S085_spsa_first_run.md	step file l.665; file config keys (iterations 1250, pairs_per_iter 24, seed 85, tc 2+0.02, book); S212 step file l.193-196; DEC l.11549
+S093_sprt_v1.sh	adocs/plan_done/S093_history_malus_and_ageing.md	step file l.518-530 (launch, log path, H1 figures); file l.3-16, l.96-100
+S093_sprt_v2.sh	adocs/plan_done/S093_history_malus_and_ageing.md	step file l.678-700 (launch, ref 40f5b56, H0 figures, revert); file l.3-14, l.89-93
+S108_node_reach.py	adocs/plan_done/S108_static_eval_at_every_node.md	step file l.360-367 ("the instrument and its docstring carries both readings"); file docstring l.1-24
+S108_sprt.sh	adocs/plan_done/S108_static_eval_at_every_node.md	step file l.398-402 ("written before the first game"); file l.3-4 (ref bbbd9f4), l.32-50 measured, l.56 BOUNDS --nonreg
+S108_sprt.log	adocs/plan_done/S108_static_eval_at_every_node.md	file l.8-13 banner (cand 3b39e5a + uncommitted, ref bbbd9f4), l.35562-35570 final block. Step file does not name the log
+S109_lmp_census.py	adocs/plan_done/S109_shallow_depth_pruning_block.md	step file l.656-669 (300 positions of S018_raw.tsv, depth 10, caps off; wrong table recorded in the script), l.690 (sweep); file docstring l.1-20
+S109_lmp_census.tsv	adocs/plan_done/S109_shallow_depth_pruning_block.md	step file l.658 (904472, "is the census"); file l.1-3 columns; cut -f1 kinds
+S109_lmp_census_fit.txt	adocs/plan_done/S109_shallow_depth_pruning_block.md	step file l.658-666 ("_fit.txt the reading", p95, lines); file l.1-24 and tail (LmpMaxLmrDepth 8, midpoint)
+S109_sweep_block.txt	adocs/plan_done/S109_shallow_depth_pruning_block.md	step file l.797-801 (108 cells, ceilings D E F rise); file header l.1-4
+S117_timing.txt	adocs/plan_done/S117_swar_packed_eval_score.md	step file l.365-372 ("Readings in adocs/data/S117_timing.txt"); file l.1-3 header, A/A and A/B blocks
+S119_timing.txt	adocs/plan_done/S119_tt_cluster_layout.md	step file l.110-118 (session 1 disturbed, session 2 read, kept as corroboration); file header l.1-24
+S119_sprt.sh	adocs/plan_done/S119_tt_cluster_layout.md	step file l.404 ("in the shape of S238's"), l.534; file l.3-20, l.90 BOUNDS, l.173-174 REF/CAND
+S119_sprt.log	adocs/plan_done/S119_tt_cluster_layout.md	step file l.11 (done: H1 figures), l.552 (Log line), l.556 (23:13 to 06:56); file l.17-27 banner, l.38754-38762
+S130_sprt.sh	adocs/plan_done/S130_quiescence_tt_score_stand_pat.md	step file l.515-522 (bounds, readings, 8000 games); file header l.3-20 (RUN 2, run 1 killed, DEC-102)
+S130_sprt.log	adocs/plan_done/S130_quiescence_tt_score_stand_pat.md	step file l.11 (NO VERDICT figures, DEC-103), l.738 ("the run's own output"); file l.1-7 banner, l.47515-47519
+S130_sprt_run1.log	adocs/plan_done/S130_quiescence_tt_score_stand_pat.md	S130_sprt.sh l.8-11 (run 1 killed at 103 games, /tmp/chesso_sprt_s130_20260822_074255); step file l.561-566 (117 started, 103 finished); file l.9-15 banner (same out dir), 117 Started and 105 Finished lines (games 1-103, 105, 109), last Finished line game 103, last Games: 98, last line Started game 117
+S145_rfp_sweep.log	adocs/plan_done/S145_mate_safety_test_set.md; adocs/plan_done/S148_rfp_ceiling_against_deep_mates.md	README's S145 section ("S145_rfp_sweep.log, the full table"); S148 step l.15, l.431; file header l.1-18, sweep blocks l.21-36
+S144_paths.py	adocs/plan_done/S144_citation_paths_are_explicit.md	step file l.31-38 (told it: 77 + 48; blame --ignore-rev fe25f46); file docstring l.1-20 (propose/detail/apply), l.195 and l.197 (two overrides to tools/eval_model.hpp), l.511 (relocates at HEAD); S276 step l.289-290; tools/eval_model.hpp absent at 15a29c9
+S144_pathings.tsv	adocs/plan_done/S144_citation_paths_are_explicit.md	step file l.38-49 (318/4/58, 380 rows, 343 identical, 37 HAND); file header row
+S149_sprt.sh	adocs/plan_done/S149_killer_slot_dedupe.md	step file l.118 (mirroring fastchess.sh's engine block), l.169; file l.3-20 (guard, F01), l.34-45 bounds and readings
+S149_sprt.log	adocs/plan_done/S149_killer_slot_dedupe.md	step file l.160-175 (final block, PGN uncommitted, H0 clause says revert); file l.1-7 banner, l.7567-7575; S159 step l.418-419
+S155_motif_census.py	adocs/plan_done/S155_mate_set_motif_breadth.md	step file l.11 (done), l.23-36 (reads the tracked TSV only, census table); file docstring l.1-20, --moves l.45-55
+S156_mined_floor_sweep.py	adocs/plan_done/S156_mined_set_floor.md	step file l.91-97; S192 step l.200, l.462 (golden script); S083 step l.499; file docstring l.1-20
+S156_mined_floor_sweep.log	adocs/plan_done/S156_mined_set_floor.md	step file l.92-93 ("output kept at"); file l.1-21 (b72f683, 145/145/141/141, floor 143, RED)
+S162_clock_census.py	adocs/plan_done/S162_fifty_move_mate_precedence.md	step file l.34-44 (DEC-107, "is the count and it is reusable"); file docstring l.1-20
+S162_clock_census.log	adocs/plan_done/S162_fifty_move_mate_precedence.md	step file l.34-40 (ea9ba2c vs ecd735e killed at 3304 games, 102 of 3356, 0 at >=100); file l.1-5. Log does not name its PGN; the step file's figures match it
+S169_recite.py	adocs/plan_done/S169_recite_pending_citations.md	step file l.17-28 (methods and counts); file docstring l.1-20 (generator not a gate, DEC-119)
+S169_recitations.tsv	adocs/plan_done/S169_recite_pending_citations.md	step file l.31-38 (97 rows, 83 identical, no BLOCK differs); file header; cut -f7 counts 72/6/16/3
+S169_citations_before.txt	adocs/plan_done/S169_recite_pending_citations.md	step file l.11-12 (97 flagged, 72 DRIFT 25 ANCHOR), l.39-41 (pre-repair run); file header l.1-3
+S175_book_conformance.py	adocs/plan_done/S175_polyglot_key_edge_file.md	step file l.11 (missing 7 extra 7 / 0 0 0), l.54-55; S178 step l.199, S200 step l.108; file docstring l.1-20
+S187_citations_before.txt	adocs/plan_done/S187_symbol_citations.md	step file l.11 (census at 2b198f6 banked in this file: 558/14/0/52/66), l.159; file header l.1-7
+S187_symbolise.py	adocs/plan_done/S187_symbol_citations.md	step file l.292-300 (generator, shape of S169's, one-shot); file docstring l.1-20
+S187_symbols.tsv	adocs/plan_done/S187_symbol_citations.md	step file l.11 (572 converted; method counts), l.292-296 (columns); file header; cut -f5 counts; S329 step l.3
+S190_walk_census.py	adocs/plan_done/S190_invariants_in_release_gate.md	step file l.125-133 (floors, measured counts, re-derived by this script); file docstring l.1-18
+S191_mutants.py	adocs/plan_done/S191_pruning_guard_tests.md	step file l.24 (six homeless mutants went into it), l.609 (folded by S196); S196 step l.241; file docstring l.1-14; 6 m( calls
+S203_case_sweep.sh	adocs/plan_done/S203_zobrist_keys_project_generator.md	step file l.4 touches; file header l.1-20 (DEC-156, the rule, --ceilings); S192 step l.199, l.461
+S203_mine_cases.py	adocs/plan_done/S203_zobrist_keys_project_generator.md	step file l.4 touches; file docstring l.1-20; S256 step l.124-130 (engines from Started game lines)
+S204_sweep_head.txt	adocs/plan_done/S204_mate_carry_knife_edge_guard.md	step file l.3 (accepts: the two sweeps this step is created with, at c982f9d), l.88; S192 step l.199; git log: added in 99000c1 (S159's commit); 108 data lines
+S204_sweep_killer_iter_clear.txt	adocs/plan_done/S204_mate_carry_knife_edge_guard.md	step file l.3, l.170-177 (--at prints A (15, 1) .. F (4, 0), every cell identical to this file); S203_case_sweep.sh l.30 (--at: every case at its TSV setting, six cells); file stride-1 1000000 cell of A reads 15 1
+S204_class_census.py	adocs/plan_done/S204_mate_carry_knife_edge_guard.md	step file l.4 touches amendment, l.159-165 (428/39/0, 453/25/0, all 90 cells); file docstring l.1-20
+S204_class_census_head.txt	adocs/plan_done/S204_mate_carry_knife_edge_guard.md	file docstring of S204_class_census.py l.17-19 ("recorded as ..._head.txt"); file TOTAL line 428/39/0
+S204_class_census_clear.txt	adocs/plan_done/S204_mate_carry_knife_edge_guard.md	step file l.161 (453, 25, 0 with S159's clear); awk sum of the file 453/25/0
+S205_check_columns.py	adocs/plan_done/S205_perft_check_columns.md	step file l.11 (census 42/30/30/42, 58 layers, 22 of 29), l.60-69, l.134 (--max-nodes); file docstring l.1-16
+S206_truncation_drift.sh	adocs/plan_done/S206_truncation_scan_drift.md	step file l.11 (two commits, classification (a)), l.66 (re-derives all eight rows); file header l.1-20; README's S276 section, the bullet on this script
+S206_truncation_drift.log	adocs/plan_done/S206_truncation_scan_drift.md	step file l.11 (77d7450 135399/99/30, HEAD 138331/105/33); file l.1-13. Step file does not name the log
+S207_sprt.sh	adocs/plan_done/S207_repetition_before_root.md	step file l.11 (done: H1 figures), l.241-246 (launch, ae4eed4); file l.3-20, l.68 BOUNDS, l.86 readings
+S234_remine.log	adocs/plan_done/S234_tt_bounded_static_estimate.md	step file l.273-280 (re-mined, depth 8, "Evidence and the sweep numbers: adocs/data/S234_remine.log"); file header l.1-20, l.36-60
+S253_timing.txt	adocs/plan_done/S253_bitboard_unit_inlining.md	step file l.11 (INV-6), l.100-107 ("Every reading is in"); file l.1-3 header, section heads l.5-39, l.43 pkg speed-up
+S261_sprt.log	adocs/plan_done/S261_search_block_spsa_lane.md	step file l.1010-1020 (figures, archive name); file l.17-27 banner, l.2410-2418
+S261_drift.log	adocs/plan_done/S261_search_block_spsa_lane.md	step file l.1077-1081 (drift point figures, first row of S267_drift.tsv, log); file l.1-14 banner incl. load warning, l.4722-4728
+S261_ltc.log	adocs/plan_done/S261_search_block_spsa_lane.md	step file l.1082-1084 (32+0.32 figures, 3 h 42 m); file l.1-9 banner, l.4717-4723
+S268_timing.txt	adocs/plan_done/S268_gives_check_before_make.md	step file l.11 (INV-6), l.183-198 (table, "readings in adocs/data/S268_timing.txt"); file header l.1-10, h_cand l.73
+S269_timing.txt	adocs/plan_done/S269_no_rule_tests_after_late_move_pruning.md	step file l.180-198 (table, +2.09 %); file header l.1-13, l.52, l.72, l.90
+S270_lto.diff	adocs/plan_done/S270_link_time_optimization.md	step file l.11 (LTO slower, reverted), l.36, l.104; file l.1-20
+S270_inline.diff	adocs/plan_done/S270_link_time_optimization.md	step file l.11 (inline figures, padded zero), l.155; file l.1-20; S273_timing.txt l.11 (inl perturbation)
+S270_timing.txt	adocs/plan_done/S270_link_time_optimization.md	step file l.11, l.35, l.225-226; file header l.1-14 (two sessions, sides)
+S273_timing.txt	adocs/plan_done/S273_branch_padding.md	step file l.11 (done: figures, KEPT), l.197; file header l.1-15, Summary l.42
+S271_replay.md	adocs/plan_done/S271_table_survives_a_new_base.md	step file l.4 touches, l.16, l.284, l.328; file l.1-28 (what was run), l.29-47 (Reading table), section heads l.84 (2026-10-10), l.108 (2026-10-11 S272)
+S271_replay.py	adocs/plan_done/S271_table_survives_a_new_base.md	step file l.184, l.270; file docstring l.1-14, l.101-108 (records nodes, best; json.dump)
+S271_replay_read.py	adocs/plan_done/S271_table_survives_a_new_base.md	file docstring l.1-7, l.17-19 (depths 12, 14; hash 16, 128); S271_replay.md l.22-23 (usage). Step file names it only in accepts context
+S271_keep_table.diff	adocs/plan_done/S271_table_survives_a_new_base.md	file l.1-12; S271_replay.md l.19 (k_bare = 29348c5 + S271_keep_table.diff), l.77. Step file does not name it
+S271_table_probe.py	adocs/plan_done/S271_table_survives_a_new_base.md	file docstring l.1-2, l.20-34; S271_replay.md l.66-81. Step file does not name it
+S271_B_written_flag.diff	adocs/plan_done/S271_table_survives_a_new_base.md	step file l.11, l.43-46, l.360-363; file header l.1-3
+S272_relay_session.py	adocs/plan_done/S272_bare_fen_validation_match.md	step file l.4 touches, l.186; file docstring l.1-20
+S272_relay_latency.py	adocs/plan_done/S272_bare_fen_validation_match.md	step file l.122-127; file docstring l.1-20
+S272_relay_latency.txt	adocs/plan_done/S272_bare_fen_validation_match.md	step file l.123; file l.1-23 (two blocks, clocked excess 48.0/275.9 and 17.2/2358.0)
+S272_aa.sh	adocs/plan_done/S272_bare_fen_validation_match.md	step file l.266-290 (A/A, markers, aa_reading.txt); file header l.3-20
+S272_aa.log	adocs/plan_done/S272_bare_fen_validation_match.md	step file l.287, l.452-468 (figures, pair variance outside band); file l.1-20 banner, l.2380-2386
+S272_sprt.sh	adocs/plan_done/S272_bare_fen_validation_match.md	step file l.296-331; file header l.3-20
+S272_sprt.log	adocs/plan_done/S272_bare_fen_validation_match.md	step file l.11 (H1 figures), l.322, l.486, l.589 (Log line); file l.1-17 banner incl. load warning, l.1761-1769
+S298_script_mutants.py	adocs/plan_done/S298_gate_extra_clang_stage.md	step file l.173-179 (sixteen cuts, each naming the case); file docstring l.1-20
+S298_mutants.txt	adocs/plan_done/S298_gate_extra_clang_stage.md	step file l.11 (32 of 32 cuts killed, this file); file header l.1-3, 32 "killed" lines, 0 other
+S310_adagrad_step.cpp	adocs/plan_done/S310_gradient_case_gaps.md	step file l.88-97 (the rule is the header's, golden 2); S369 step l.88; file header l.1-20
+S310_adagrad_step.txt	adocs/plan_done/S310_gradient_case_gaps.md	step file l.101, l.167; file l.1-3, section heads l.6/24/42, l.60 (onset 5 ... picks 2)
+S414_index_check.py	adocs/plan_done/S414_every_data_file_has_an_index_row.md	this step's done stamp (runs at 15a29c9, 7f54092 and on the result, and the plants); file docstring
+S414_rows.tsv	adocs/plan_done/S414_every_data_file_has_an_index_row.md	this step; the file itself

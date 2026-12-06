@@ -5,7 +5,13 @@ state. The filesystem beats this file: on disagreement, `plan_current/` wins.
 Nothing generates it since moltke v1 (DEC-109), so a stale line here is a
 missed edit and not a tool's opinion.
 
-Updated: 2026-12-06, by hand.
+Updated: 2026-12-07, by hand.
+
+## 2026-12-07 00:01: S414 closed, the data index is whole; the three steps S385 filed outside `src/` are done
+
+- **S414 is closed** (this commit), in two rounds after one fast check that read all 89 rows of the first round against their files and step files (88 held, one clause re-worded); the second round's delta was read by the coordinator. The step's own worktree ran what needs no compile; the coordinator's gate on the commit ran both builds and the format check. `adocs/data/S414_index_check.py` (stdlib, reads a commit or the index, never the working tree) found 98 unnamed files on `15a29c9`, the same 98 on `7f54092`. S385's 106 are those 98 and 8 files the README names only by a `_suffix` abbreviation (`S087_rated1.pgn`, `_h2h.txt`, `_report.txt` and the like). Read literally, the same tables give S385's 107 with `README.md`. 90 rows were added, only added lines: after the step's last row for S024, S109, S145, S234 and S261, otherwise at the end in step order. Two more added lines put `| file | what it is |` and `|---|---|` over the block that starts at the `S230_r01_sweep.tsv` row: it followed a blank line with no header, so about 200 rows rendered as a paragraph. It was the only such block. One added line under the S276 bullet on `S206_truncation_drift.sh` says it now has a row. The check exits 1 on an unnamed file or a name matching no file. On the staged tree it reads 0 of each, exit 0. `adocs/data/S414_rows.tsv` holds each row's sources. `S385_provenance.py` on a scratch commit: every path covered, exit 0. `plan_prose_check` in all five modes and `test_plan_citations` are green. The check is not registered in the suite (the step's excludes). Builds, suite and format check not run: the coordinator's gate.
+- **Of S385's findings**, F6, F7 and F13 are closed by S412, S413 and S414. F16 and F17 wait in S411 behind S126's landing, F14 in S386, and the rest on the owner's seven questions and five proposed decisions (the 22:08 section). S385's own count for F13, 106, reads 98 by S414's check: eight files are named in the index by a `_suffix` shorthand.
+- **Next for an implementer:** S408 (the gate's reading of `adocs/`, with the five items S405's check left), which owes a mutant table run of about an hour and a half. S126's landing and S351 are still held behind the owner's two questions of the 17:47 section.
 
 ## 2026-12-06 23:46: S405 closed (DEC-404); S408 amended with what its check left; S414 in its second round
 
