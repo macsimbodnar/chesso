@@ -183,7 +183,9 @@ file_row(
     party='doctest (Viktor Kirilov)',
     version='v2.4.11, commit ae7a13539fb7 (the tag ref at api.github.com, read '
             '2026-12-06)',
-    source='git@github.com:doctest/doctest.git (.gitmodules, an SSH URL)',
+    source='https://github.com/doctest/doctest.git (.gitmodules since S413; read '
+           '2026-12-06: its tag v2.4.11 listed there with no key, commit ae7a135; until '
+           'S413 the SSH URL git@github.com:doctest/doctest.git, F7)',
     licence='MIT: the submodule\'s LICENSE.txt, "Copyright (c) 2016-2023 Viktor '
             'Kirilov", byte-identical to upstream\'s at that commit; doctest.h says the '
             'library "is heavily influenced by Catch" (BSL-1.0) and "The expression '

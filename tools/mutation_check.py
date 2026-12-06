@@ -55,13 +55,17 @@ fails on doctest.h and the run refuses at "the unmutated worktree does not
 build". The line's `-c protocol.file.allow=always` is there because this
 clone's .git/config points submodule.tests/doctest.url at the main tree's own
 tests/doctest, a local path -- S254 pointed it there, because the .gitmodules
-URL, git@github.com:, had no ssh key here to answer it -- and git refuses a
-submodule clone over that `file` transport by default since the CVE-2022-39253
-fix (2.30.6, and every maintenance release that merged it, 2.38.1 among them),
-so without it the line fails at "transport 'file' not allowed". Given on the
-command and not in any config file, it lifts the refusal for this one command
-and nothing else; on a clone that keeps the .gitmodules URL it changes nothing,
-and the line needs an ssh key instead (S280). Remove the fixture after with
+URL of the day, git@github.com:, had no ssh key here to answer it -- and git
+refuses a submodule clone over that `file` transport by default since the
+CVE-2022-39253 fix (2.30.6, and every maintenance release that merged it,
+2.38.1 among them), so without it the line fails at "transport 'file' not
+allowed". Given on the command and not in any config file, it lifts the
+refusal for this one command and nothing else; on a clone whose configured URL
+is a network one, or that has none yet, it changes nothing, and the line goes
+to GitHub instead (S280): to the https URL .gitmodules names since S413, which
+lists its tags to a client with no key, or, on a clone that initialised the
+submodule before S413 and has not run `git submodule sync`, to the SSH one,
+which needs an ssh key. Remove the fixture after with
 
     git worktree remove --force .ref-builds/mut
 

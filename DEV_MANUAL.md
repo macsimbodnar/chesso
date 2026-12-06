@@ -46,6 +46,26 @@ and `CMAKE_C_COMPILER=gcc-14` into it against the g++ 13.3 DEC-049 pins.
 cmake --build build -j12
 ```
 
+**The tests build against `tests/doctest`, a submodule**, which a clone checks
+out with `git submodule update --init`; without it the test build stops at the
+missing `doctest.h` (GCC: `fatal error: doctest.h: No such file or directory`).
+`.gitmodules` names it by `https://github.com/doctest/doctest.git`, and
+`git submodule update --init` in a clone with no URL configured takes that one.
+S413 showed that the host lists the tag at the pinned commit to a client with
+no key (`git ls-remote`), and ran no fetch over that URL. A clone that
+initialised the submodule before S413 keeps the old
+`git@github.com:doctest/doctest.git` in its `.git/config` when the change
+arrives; one that never initialised it has no URL there, before or after. To
+follow the change, the first runs `git submodule sync`, which rewrites that URL
+and the checked-out submodule's `origin` to the https one, then
+`git submodule update --init` as usual; for the second, sync changes nothing and
+`git submodule update --init` alone takes the https URL. A clone that already
+holds the submodule needs neither to keep building: the build reads the
+checked-out files, and by default the pull fetches nothing into a submodule
+whose commit did not move. On the workstation `git submodule sync` would also
+replace the local path S254 configured, and the submodule line under "Mutation
+check" below would then ask GitHub for doctest.
+
 Configure a directory that does not exist yet, with ccache:
 
 ```bash
@@ -3443,19 +3463,22 @@ tool refuses the run with "the unmutated worktree does not build". The
 line's `-c protocol.file.allow=always` is there because this clone's
 `.git/config` points `submodule.tests/doctest.url` at the main tree's own
 `tests/doctest`, a local path -- S254 pointed it there, because the
-`.gitmodules` URL, `git@github.com:`, had no ssh key here to answer it -- and
-git refuses a submodule clone over that `file` transport by default since the
-CVE-2022-39253 fix (2.30.6, and every maintenance release that merged it,
-2.38.1 among them), so without it the line fails at "transport 'file' not
+`.gitmodules` URL of the day, `git@github.com:`, had no ssh key here to answer
+it -- and git refuses a submodule clone over that `file` transport by default
+since the CVE-2022-39253 fix (2.30.6, and every maintenance release that merged
+it, 2.38.1 among them), so without it the line fails at "transport 'file' not
 allowed". Given on the command and not in any config file, it lifts the
-refusal for this one command and nothing else; on a clone that keeps the
-`.gitmodules` URL it changes nothing, and the line needs an ssh key instead
-(S280). The teardown takes `--force` because a plain `git worktree remove`
-refuses a worktree containing a submodule. The `CLANG_FORMAT_MAJOR` export is
-the same override the gate needs here: without it `test_clang_format_script`
-is red on the unmutated tree and the run refuses before the first mutant,
-which is the guard working — a suite already red cannot say whether it saw the
-mutant.
+refusal for this one command and nothing else; on a clone whose configured URL
+is a network one, or that has none yet, it changes nothing, and the line goes
+to GitHub instead (S280): to the https URL `.gitmodules` names since S413, which
+lists its tags to a client with no key, or, on a clone that initialised the
+submodule before S413 and has not run `git submodule sync`, to the SSH one,
+which needs an ssh key ("Build" above). The teardown takes `--force` because a
+plain `git worktree remove` refuses a worktree containing a submodule. The
+`CLANG_FORMAT_MAJOR` export is the same override the gate needs here: without
+it `test_clang_format_script` is red on the unmutated tree and the run refuses
+before the first mutant, which is the guard working — a suite already red
+cannot say whether it saw the mutant.
 
 **The fixture has to be the tree its header names, and the baseline has to
 have run something.** Two refusals, S239, both from what S097 verdict 2 walked
