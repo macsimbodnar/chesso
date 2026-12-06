@@ -23,3 +23,14 @@ inventory is taken on the tree the release ships; before S387, so that the versi
 Machine: bench and `tools/search_bench.py` in a compile window, minutes (S368's INV-6 proof ran so); a timing, if one
 is claimed, 30 to 60 minutes with its perturbations (DEC-266). Agent work about one to two days (the triage's figure
 of 2026-12-02, an estimate).
+
+## Amendment, 2026-12-06 (S385's findings F14 and F17, by the coordinator)
+
+Two false statements join the inventory accept (1) starts from; nothing above is changed.
+
+- `books/fetch_book.sh` says "the repository bundles nothing whose licence is unstated". S385 read files in the
+  tree whose source states no terms (its F1, F3, F4 and F6). The sentence is reworded to what holds once the owner
+  has answered S385's questions, or removed.
+- `src/bb_tables.hpp`'s header, written by S211, says every table that is not a magic is derived and not typed;
+  five are typed (S385's F16). S411 makes the sentence true. If S411 has not landed when this step runs, the header
+  is reworded here instead.
