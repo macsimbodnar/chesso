@@ -767,6 +767,22 @@ add_test(NAME test_s198_pairs
          COMMAND python3 ${CMAKE_SOURCE_DIR}/adocs/data/S198_pairs.py --self-test)
 set_tests_properties(test_s198_pairs PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S373: tools/sprt_replay.py and tools/sprt_sim.py, which price the SPRT's
+# stopping rules on the committed logs and on a simulation of the latest A/A.
+# The GSPRT LLR against values derived by hand and against fastchess's own
+# printed blocks; every rule on fixture paths whose decision is known by
+# construction; the simulation's screened path held to the brute-force exact
+# path; the two prior forms on data with a known answer; the prior's assembly,
+# the error bars and the frontier's flags by hand; the replay's command line
+# in a subprocess; the calls into tools/ledger.py with read_commits mocked. The
+# full simulation that writes adocs/data/S373_stopping_rules.txt is a tool
+# run, not this test. adocs/data/S373_mutants.py runs this file against
+# single-line mutants of the two tools. 66 cases, ~2 s, stdlib only, nothing
+# built, no git call.
+add_test(NAME test_sprt_tools
+         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_sprt_tools.py)
+set_tests_properties(test_sprt_tools PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S258, DEC-171: adocs/data/S105_pairs.py's own command line, the post-SPRT
 # pairs reading. It passed `chesso-a`, S105's calibration name, to every PGN:
 # ten SPRT readings were scored from Black's side with exit 0, and since S257

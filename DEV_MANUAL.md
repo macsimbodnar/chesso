@@ -5082,6 +5082,31 @@ committed argument list, `-sprt elo0=-5 elo1=5` included.
 its point estimate is biased upward and is never reported as the effect size.
 S068's pooled estimate fell from +12.18 to +5.02 on that correction.
 
+**What the stopping rule costs is priced by two tools, and neither changes
+it.** `tools/sprt_replay.py` reads every `adocs/data/S*_sprt.log` (`--logs DIR`
+for another directory). From each printed 20-game pentanomial it recomputes the
+GSPRT LLR in normalized Elo and holds it to the printed two decimals. A log it
+cannot hold is named with its first disagreeing block, and the exit is 1. On
+the `{0, 5}` logs it then replays six rules: today's; the cap decided by the
+last LLR's sign; sign cuts at 12000, 16000 and 20000 games; and a 2-SPRT. It
+prints games, hours at `--rate` games an hour (default 2110) and decisions, per
+run and per rule. `--check-only` stops after the check. `tools/sprt_sim.py`
+draws pairs from the latest A/A's pentanomial shifted by a true effect. It
+prints each rule's P(H1) and mean games with their own error, the Wald test
+without a cap against DEC-143's formula, and each rule's expected true Elo
+shipped per machine-hour under a prior fitted to the `{0, 5}` rows. Defaults:
+`--paths 20000` per named truth, `--grid-paths 4000` per other grid point,
+`--jobs 4` (1 to 4), `--seed 20261206`. `--calibrate-2sprt` re-derives the
+2-SPRT's boundary. Both tools print to standard output and write no file. The
+simulation gives the same output for any `--jobs`. The reading is
+`adocs/data/S373_stopping_rules.txt`, and S373 reads it. No rule clears the
+first branch of S373's accept (5): in the same simulation, each of the five
+accepts a true zero more often than today's. The second branch's frontier waits
+on the owner's false-accept rate. Every candidate's P(H1) at a true zero is
+above 0.05 (the lowest, the 2-SPRT's, 0.0522 +/- 0.0016), so at a rate of 0.05
+that branch reads zero as well. `fastchess.sh`'s bounds and `SPRT_ROUNDS`'s
+20000-round cap stay as they are until the owner rules (DEC-143).
+
 #### The longer control, once per block
 
 **A verdict that moves a pruning or reduction parameter has its class's

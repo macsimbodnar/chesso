@@ -1,0 +1,247 @@
+S373_stopping_rules.txt -- S373 reading, written by tools/sprt_replay.py and tools/sprt_sim.py
+written 2026-12-06 01:05 CET on S373 working tree over 83d4637 (src/ unchanged), by:
+    python3 tools/sprt_replay.py
+    python3 tools/sprt_sim.py --calibrate-2sprt
+    python3 tools/sprt_sim.py --jobs 4
+each under nice -n 19, in that order; the sections below are their outputs, verbatim
+
+######## python3 tools/sprt_replay.py
+sprt_replay.py: 64 logs under adocs/data
+== The LLR check: every block of every log, recomputed from its pentanomial ==
+log                bounds         blocks    games  holds to the printed two decimals
+S021               {-5, 5}            42      824  yes
+S022_v1            {-5, 0}            46      900  yes
+S022_v2            {0, 5}           2001    40000  yes
+S023               {0, 5}            467     9330  yes
+S039               {-5, 0}           256     5116  yes
+S055               {-5, 0}           569    11372  yes
+S076               {-5, 5}            53     1044  yes
+S083               {0, 5}             29      568  yes
+S091               {0, 5}             69     1360  yes
+S095               {0, 5}            713    14252  yes
+S097_v1            {0, 5}           1005    20080  yes
+S097_v2            {0, 5}            524    10470  yes
+S098_v1_leg2       {0, 5}            655    13078  yes
+S098_v1            {0, 5}            577    11524  yes
+S098_v2            {0, 5}            100     1990  yes
+S098_v3_leg1       {0, 5}            726    14510  yes
+S098_v3            {0, 5}            225     4496  yes
+S099               {0, 5}            496     9916  yes
+S101               {0, 5}             82     1636  yes
+S108               {-5, 0}           639    12774  yes
+S109               {0, 5}              1     1364  yes
+S110               {0, 10}           183     3644  yes
+S111               {0, 10}           275     5484  yes
+S112               {0, 5}           2000    40000  yes
+S113               {0, 5}            483     9654  yes
+S114               {0, 5}            137     2720  yes
+S114_v2            {0, 5}           2000    40000  yes
+S115               {0, 5}           1164    23276  yes
+S116               {0, 5}            412     8234  yes
+S119               {0, 5}            807    16128  yes
+S121               {0, 5}            159     3160  yes
+S122               {0, 5}            147     2916  yes
+S123               {0, 5}             59     1166  yes
+S124_partA         {0, 5}           1239    24760  yes
+S124_partB         {0, 5}            568    11358  yes
+S124               {0, 5}            166     3310  yes
+S125               {0, 5}            126     2508  yes
+S130               {0, 5}            839    16784  yes
+S131               {0, 5}            171     3412  yes
+S132_confirm       {0, 5}            161     3208  yes
+S132               {0, 5}            192     3822  yes
+S135               {0, 5}            671    13406  yes
+S136               {0, 5}           1051    21014  yes
+S148               {-5, 0}           741    14808  yes
+S149               {-5, 5}           126     2522  yes
+S165               {-5, 0}           931    18598  yes
+S188               {0, 5}            178     3542  yes
+S210_f22           {-5, 0}             1    28598  yes
+S222               {0, 5}            315     6278  yes
+S231               {0, 5}            604    12070  yes
+S234               {0, 5}           1004    20062  yes
+S235               {0, 5}            599    11978  yes
+S236               {0, 5}            784    15658  yes
+S236_v2            {0, 5}           2000    40000  yes
+S237               {0, 5}            404     8072  yes
+S238               {0, 5}           1629    32574  yes
+S261               {0, 5}             50      986  yes
+S272               {0, 5}             37      716  yes
+S283               {0, 10}           237     4738  yes
+S289               {-5, 0}           436     8716  yes
+S292               {-5, 0}          1191    23802  yes
+S293               {-5, 0}           549    10954  yes
+S296               {-5, 0}           926    18512  yes
+S369               {-5, 0}           985    19696  yes
+logs 64, blocks 36012; logs that cannot be held: none
+the printed percentage, one decimal, disagrees on 1 of 36012 blocks:
+  S131 line 87, 20 games, [1, 4, 3, 2, 0]: printed -3.0 %, recomputed -3.0579 % (LLR -0.09004, printed -0.09)
+
+== The rules on the {0, 5} logs: games, hours at 2110 an hour, decisions ==
+rules: today, cap_sign, cut12000, cut16000, cut20000, two_sprt; 2-SPRT at e* = 2.5, A = 2.29865, horizon 44400 pairs (88800 games), checked at each printed block
+'cens' is censored: the log ends before the rule decides, the decision is unknown and the games are the log's, a lower bound
+run              today           cap_sign        cut12000        cut16000        cut20000        two_sprt       
+S022_v2          none  40000     H1    40000     H0    12000     H0    16000     H0    20000     cens  40000+   
+S023             H0     9330     H0     9330     H0     9330     H0     9330     H0     9330     cens   9330+   
+S083             H1      568     H1      568     H1      568     H1      568     H1      568     cens    568+   
+S091             H1     1360     H1     1360     H1     1360     H1     1360     H1     1360     cens   1360+   
+S095             H1    14252     H1    14252     H1    12000     H1    14252     H1    14252     cens  14252+   
+S097_v1          H0    20080     H0    20080     H0    12000     H0    16000     H0    20000     cens  20080+   
+S097_v2          H1    10470     H1    10470     H1    10470     H1    10470     H1    10470     cens  10470+   
+S098_v1_leg2     H0    13078     H0    13078     H0    12000     H0    13078     H0    13078     cens  13078+   
+S098_v1          H0    11524     H0    11524     H0    11524     H0    11524     H0    11524     cens  11524+   
+S098_v2          H1     1990     H1     1990     H1     1990     H1     1990     H1     1990     cens   1990+   
+S098_v3_leg1     H1    14510     H1    14510     H1    12000     H1    14510     H1    14510     cens  14510+   
+S098_v3          H0     4496     H0     4496     H0     4496     H0     4496     H0     4496     cens   4496+   
+S099             H0     9916     H0     9916     H0     9916     H0     9916     H0     9916     cens   9916+   
+S101             H1     1636     H1     1636     H1     1636     H1     1636     H1     1636     cens   1636+   
+S109             H1     1364     H1     1364     H1     1364     H1     1364     H1     1364     cens   1364+   
+S112             none  40000     H1    40000     H1    12000     H1    16000     H1    20000     cens  40000+   
+S113             H1     9654     H1     9654     H1     9654     H1     9654     H1     9654     cens   9654+   
+S114             H0     2720     H0     2720     H0     2720     H0     2720     H0     2720     cens   2720+   
+S114_v2          none  40000     H0    40000     H0    12000     H0    16000     H0    20000     cens  40000+   
+S115             H1    23276     H1    23276     H1    12000     H1    16000     H1    20000     cens  23276+   
+S116             H1     8234     H1     8234     H1     8234     H1     8234     H1     8234     cens   8234+   
+S119             H1    16128     H1    16128     H1    12000     H1    16000     H1    16128     cens  16128+   
+S121             H1     3160     H1     3160     H1     3160     H1     3160     H1     3160     cens   3160+   
+S122             H1     2916     H1     2916     H1     2916     H1     2916     H1     2916     cens   2916+   
+S123             H1     1166     H1     1166     H1     1166     H1     1166     H1     1166     cens   1166+   
+S124_partA       H0    24760     H0    24760     H1    12000     H1    16000     H0    20000     cens  24760+   
+S124_partB       H0    11358     H0    11358     H0    11358     H0    11358     H0    11358     cens  11358+   
+S124             H0     3310     H0     3310     H0     3310     H0     3310     H0     3310     cens   3310+   
+S125             H1     2508     H1     2508     H1     2508     H1     2508     H1     2508     cens   2508+   
+S130             none  16784     cens  16784+    H0    12000     H0    16000     cens  16784+    cens  16784+   
+S131             H1     3412     H1     3412     H1     3412     H1     3412     H1     3412     cens   3412+   
+S132_confirm     H1     3208     H1     3208     H1     3208     H1     3208     H1     3208     cens   3208+   
+S132             H1     3822     H1     3822     H1     3822     H1     3822     H1     3822     cens   3822+   
+S135             H1    13406     H1    13406     H1    12000     H1    13406     H1    13406     cens  13406+   
+S136             H0    21014     H0    21014     H0    12000     H0    16000     H0    20000     cens  21014+   
+S188             H0     3542     H0     3542     H0     3542     H0     3542     H0     3542     cens   3542+   
+S222             H1     6278     H1     6278     H1     6278     H1     6278     H1     6278     cens   6278+   
+S231             H0    12070     H0    12070     H0    12000     H0    12070     H0    12070     cens  12070+   
+S234             H1    20062     H1    20062     H1    12000     H1    16000     H1    20000     cens  20062+   
+S235             H0    11978     H0    11978     H0    11978     H0    11978     H0    11978     cens  11978+   
+S236             H0    15658     H0    15658     H0    12000     H0    15658     H0    15658     cens  15658+   
+S236_v2          none  40000     H1    40000     H1    12000     H0    16000     H1    20000     cens  40000+   
+S237             H0     8072     H0     8072     H0     8072     H0     8072     H0     8072     cens   8072+   
+S238             H0    32574     H0    32574     H0    12000     H1    16000     H0    20000     H0    32574    
+S261             H1      986     H1      986     H1      986     H1      986     H1      986     cens    986+   
+S272             H1      716     H1      716     H1      716     H1      716     H1      716     cens    716+   
+
+per rule, over 46 runs:
+today     games  557346 ,  264.1 h, saved against today       0 games (  0.0 h,  0.0 %); censored runs 0
+cap_sign  games  557346+,  264.1 h, saved against today       0 games (  0.0 h,  0.0 %); censored runs 1
+          decided runs that change: none
+          no-verdict runs decided: S022_v2 H1; S112 H1; S114_v2 H0; S236_v2 H1
+cut12000  games  355694 ,  168.6 h, saved against today  201652 games ( 95.6 h, 36.2 %); censored runs 0
+          decided runs that change: S124_partA H0 to H1
+          no-verdict runs decided: S022_v2 H0; S112 H1; S114_v2 H0; S130 H0; S236_v2 H1
+cut16000  games  414668 ,  196.5 h, saved against today  142678 games ( 67.6 h, 25.6 %); censored runs 0
+          decided runs that change: S124_partA H0 to H1; S238 H0 to H1
+          no-verdict runs decided: S022_v2 H0; S112 H1; S114_v2 H0; S130 H0; S236_v2 H0
+cut20000  games  455580+,  215.9 h, saved against today  101766 games ( 48.2 h, 18.3 %); censored runs 1
+          decided runs that change: none
+          no-verdict runs decided: S022_v2 H0; S112 H1; S114_v2 H0; S236_v2 H1
+two_sprt  games  557346+,  264.1 h, saved against today       0 games (  0.0 h,  0.0 %); censored runs 45
+          decided runs that change: none
+          no-verdict runs decided: none
+
+######## python3 tools/sprt_sim.py --calibrate-2sprt
+2-SPRT calibration, normal model, e* = 2.5, checks every 10 pairs, 200000 paths at e = 0, seed 20261206
+A = 2.29865: P(H1) 0.05000 (target 0.05, simulation error 0.00049); dP/dA -0.0483, so A's error is about 0.0101
+for reference: P(H1) at A = ln(1/alpha) = 2.9957, Lorden's conservative boundary, is 0.02457
+horizon at A: 44400 pairs, 88800 games
+
+######## python3 tools/sprt_sim.py --jobs 4
+sprt_sim.py: seed 20261206, 20000 paths at each named truth, 4000 at each other grid point, 10 batches, 4 jobs
+
+== The model: the A/A's pentanomial, shifted ==
+A/A counts [33, 118, 192, 122, 35] (adocs/data/S124_aa_20261112.txt), 500 pairs
+shift: at e nElo, the maximum-likelihood pentanomial with nElo exactly e given the A/A's counts (the GSPRT's own constrained fit)
+       e  p(0, 1/4, 1/2, 3/4, 1)                           nElo  log. Elo  draws*
+   -2.50  [0.06953, 0.24216, 0.38395, 0.23783, 0.06654]   -2.500    -1.789  0.3839
+    0.00  [0.06813, 0.23975, 0.38400, 0.24025, 0.06788]    0.000    -0.000  0.3840
+    2.50  [0.06675, 0.23734, 0.38401, 0.24266, 0.06924]    2.500     1.789  0.3840
+    5.00  [0.06540, 0.23492, 0.38398, 0.24508, 0.07062]    5.000     3.577  0.3840
+(* the share of pairs scoring 1/2, which holds both drawn pairs and split pairs; the A/A's own read 0.3840)
+
+== The rules at four true effects ==
+rules checked: today, cap_sign, cut12000, cut16000, cut20000, two_sprt (A = 2.29865, horizon 44400 pairs), wald_nocap (no cap; the check against DEC-143)
+rule        e = -2.5: P(H1), mean games         e = +0.0: P(H1), mean games         e = +2.5: P(H1), mean games         e = +5.0: P(H1), mean games       
+today       0.0029 +/- 0.0004,  14052 +/-  55   0.0434 +/- 0.0014,  22555 +/-  81   0.3026 +/- 0.0032,  28641 +/-  83   0.7849 +/- 0.0029,  22632 +/-  81 
+cap_sign    0.0043 +/- 0.0005,  14052 +/-  55   0.0865 +/- 0.0020,  22555 +/-  81   0.4965 +/- 0.0035,  28641 +/-  83   0.9179 +/- 0.0019,  22632 +/-  81 
+cut12000    0.0551 +/- 0.0016,  10138 +/-  17   0.2172 +/- 0.0029,  11249 +/-  12   0.4990 +/- 0.0035,  11612 +/-   9   0.7851 +/- 0.0029,  11248 +/-  12 
+cut16000    0.0339 +/- 0.0013,  11761 +/-  28   0.1810 +/- 0.0027,  14068 +/-  23   0.4985 +/- 0.0035,  14955 +/-  18   0.8198 +/- 0.0027,  14077 +/-  23 
+cut20000    0.0211 +/- 0.0010,  12745 +/-  36   0.1557 +/- 0.0026,  16357 +/-  34   0.4991 +/- 0.0035,  17953 +/-  28   0.8475 +/- 0.0025,  16373 +/-  34 
+two_sprt    0.0008 +/- 0.0002,  17858 +/-  52   0.0522 +/- 0.0016,  28160 +/-  90   0.4964 +/- 0.0035,  37586 +/- 106   0.9512 +/- 0.0015,  28175 +/-  90 
+wald_nocap  0.0029 +/- 0.0004,  14139 +/-  57   0.0522 +/- 0.0016,  25701 +/- 132   0.4974 +/- 0.0035,  42290 +/- 244   0.9502 +/- 0.0015,  25748 +/- 132 
+
+P(H1) against today's on the same paths (paired difference +/- its error), and mean games saved against today:
+cap_sign    +0.0014 +/- 0.0003,     -0 +/-   0  +0.0431 +/- 0.0014,     -0 +/-   0  +0.1938 +/- 0.0028,     -0 +/-   0  +0.1330 +/- 0.0024,     -0 +/-   0
+cut12000    +0.0522 +/- 0.0016,  +3914 +/-  44  +0.1739 +/- 0.0028, +11306 +/-  75  +0.1963 +/- 0.0036, +17028 +/-  78  +0.0002 +/- 0.0031, +11384 +/-  75
+cut16000    +0.0311 +/- 0.0012,  +2291 +/-  35  +0.1376 +/- 0.0025,  +8487 +/-  66  +0.1958 +/- 0.0033, +13685 +/-  72  +0.0349 +/- 0.0028,  +8555 +/-  66
+cut20000    +0.0183 +/- 0.0010,  +1307 +/-  26  +0.1123 +/- 0.0023,  +6198 +/-  56  +0.1965 +/- 0.0032, +10688 +/-  63  +0.0626 +/- 0.0026,  +6259 +/-  56
+two_sprt    -0.0021 +/- 0.0003,  -3806 +/-  27  +0.0089 +/- 0.0014,  -5605 +/-  55  +0.1938 +/- 0.0031,  -8946 +/-  77  +0.1663 +/- 0.0027,  -5543 +/-  55
+
+Wald with no cap against DEC-143's formula figures:
+  expected games at e = 0         25701 +/-  132 against 25591: +0.4 %, +0.8 errors
+  expected games at e = 2.5       42290 +/-  244 against 41861: +1.0 %, +1.8 errors
+  P(H1) at e = 0                 0.0522 +/- 0.0016 against 0.05: +1.4 errors
+  P(H1) at e = 5                 0.9502 +/- 0.0015 against 0.95: +0.1 errors
+  uncapped paths stopped at the 1000000-pair safety limit: 0
+the screen's largest error against its envelope over every exact evaluation: 0.154 of the envelope (guard 0.80)
+
+== The prior: the {0, 5} rows' estimates, deconvolved ==
+49 rows from tools/ledger.py (seed and git log), each nElo x_i with s_i = its printed half-width / 1.96
+  S093 v1 +13.63 +/- 8.50; S093 v2 -2.14 +/- 5.49; S130 +1.48 +/- 5.26; S024 v1 -5.48 +/- 7.20; S109 +56.76 +/- 18.44; S091 +56.38 +/- 18.47; S222 +13.87 +/- 8.59; S098 v1 -3.70 +/- 6.34; S098 v1 leg 2 -2.94 +/- 5.95; S098 v2 +38.70 +/- 15.26; S098 v3 -13.40 +/- 10.16; S098 v3 leg 1 +7.44 +/- 5.65; S231 -3.40 +/- 6.20; S095 +7.51 +/- 5.70; S097 v1 -1.06 +/- 4.81; S132 +21.21 +/- 11.01; S097 v2 +9.31 +/- 6.66; S188 -17.71 +/- 11.44; S132 v2 +24.91 +/- 12.02; S236 -2.05 +/- 5.44; S236 v2 +3.38 +/- 3.40; S234 +6.09 +/- 4.81; S235 -3.45 +/- 6.22; S237 -6.34 +/- 7.58; S238 +0.31 +/- 3.77; S112 +2.54 +/- 3.40; S113 +9.87 +/- 6.93; S131 +23.59 +/- 11.66; S022 v2 +3.03 +/- 3.40; S114 v1 -23.81 +/- 13.06; S115 +5.58 +/- 4.46; S114 v2 +1.40 +/- 3.40; S116 +11.16 +/- 7.50; S272 +118.29 +/- 25.45; S119 +6.92 +/- 5.36; S261 +80.09 +/- 21.69; S099 -4.71 +/- 6.84; S023 v1 -5.17 +/- 7.05; S083 +153.75 +/- 28.57; S135 +7.86 +/- 5.88; S136 -0.90 +/- 4.70; S121 +25.18 +/- 12.11; S123 +66.07 +/- 19.94; S125 +31.16 +/- 13.60; S101 +46.57 +/- 16.84; S122 +27.11 +/- 12.61; S124 -19.03 +/- 11.84; S124 -0.39 +/- 4.33; S124 -3.84 +/- 6.39
+form B, the reading: w 0.6540 at N(1.378, 5.904^2), 0.3460 at N(41.414, 41.065^2); log-likelihood -216.746
+form A, the sensitivity: 0.7213 at 0, 0.2787 at 39.436; log-likelihood -296.290
+form B's mass below 0: 0.3208, in [0, 5): 0.2216, at 5 or more: 0.4575; beyond the grid's ends: 2.36e-03
+the integrals run over [-451.4, 700.0] nElo in steps of 0.05; form B's mass outside it: 0.00e+00
+
+== Expected true Elo shipped per machine-hour, at 2110 games an hour ==
+each rule's E[e 1{H1}] / E[games] under the prior, times the rate; +/- is the batch-means error over 10 batches; 'vs today' is paired
+form B:
+rule            nElo per hour       Elo per hour      games  nElo/cand          nElo/h vs today
+today          2.8594 +/- 0.0043     2.0358 +/- 0.0031      12680     17.183      +0.0000 +/- 0.0000
+cap_sign       2.8799 +/- 0.0042     2.0506 +/- 0.0030      12680     17.306      +0.0205 +/- 0.0002
+cut12000       4.8093 +/- 0.0049     3.4242 +/- 0.0035       7542     17.190      +1.9499 +/- 0.0043
+cut16000       4.1058 +/- 0.0050     2.9234 +/- 0.0035       8857     17.234      +1.2464 +/- 0.0037
+cut20000       3.6881 +/- 0.0045     2.6260 +/- 0.0032       9873     17.257      +0.8287 +/- 0.0028
+two_sprt       2.2268 +/- 0.0024     1.5855 +/- 0.0017      16417     17.326      -0.6326 +/- 0.0029
+cut8000        6.2558 +/- 0.0047     4.4541 +/- 0.0034       5775     17.123      +3.3964 +/- 0.0049
+cut24000       3.4142 +/- 0.0041     2.4309 +/- 0.0029      10676     17.275      +0.5547 +/- 0.0017
+cut28000       3.2202 +/- 0.0040     2.2928 +/- 0.0029      11327     17.286      +0.3607 +/- 0.0012
+cut32000       3.0765 +/- 0.0041     2.1905 +/- 0.0029      11861     17.294      +0.2170 +/- 0.0007
+cut36000       2.9663 +/- 0.0042     2.1120 +/- 0.0030      12307     17.301      +0.1068 +/- 0.0004
+form A:
+rule            nElo per hour       Elo per hour      games  nElo/cand          nElo/h vs today
+today          1.3791 +/- 0.0049     0.9865 +/- 0.0035      16817     10.992      +0.0000 +/- 0.0000
+cap_sign       1.3791 +/- 0.0049     0.9865 +/- 0.0035      16817     10.992      +0.0000 +/- 0.0000
+cut12000       2.6774 +/- 0.0017     1.9153 +/- 0.0012       8662     10.992      +1.2983 +/- 0.0041
+cut16000       2.1684 +/- 0.0029     1.5511 +/- 0.0021      10696     10.992      +0.7893 +/- 0.0034
+cut20000       1.8785 +/- 0.0033     1.3437 +/- 0.0023      12347     10.992      +0.4994 +/- 0.0024
+two_sprt       1.0969 +/- 0.0037     0.7847 +/- 0.0026      21143     10.992      -0.2822 +/- 0.0048
+cut8000        3.7304 +/- 0.0016     2.6684 +/- 0.0011       6217     10.992      +2.3512 +/- 0.0052
+cut24000       1.6968 +/- 0.0036     1.2138 +/- 0.0026      13669     10.992      +0.3177 +/- 0.0017
+cut28000       1.5747 +/- 0.0040     1.1264 +/- 0.0028      14729     10.992      +0.1955 +/- 0.0013
+cut32000       1.4886 +/- 0.0043     1.0649 +/- 0.0031      15580     10.992      +0.1095 +/- 0.0009
+cut36000       1.4260 +/- 0.0046     1.0201 +/- 0.0033      16264     10.992      +0.0469 +/- 0.0005
+
+== The frontier for the second branch of accept (5): UNREAD ==
+choice (a), the false-accept rate, is the owner's and was not answered when the step ran, so this table is printed and not read (S373)
+rule           P(H1) at e = 0     nElo/h, form B     nElo/h, form A on form B's frontier
+today          0.0434 +/- 0.0014     2.8594 +/- 0.0043     1.3791 +/- 0.0049 yes
+cap_sign       0.0865 +/- 0.0020     2.8799 +/- 0.0042     1.3791 +/- 0.0049 yes
+cut12000       0.2172 +/- 0.0029     4.8093 +/- 0.0049     2.6774 +/- 0.0017 yes
+cut16000       0.1810 +/- 0.0027     4.1058 +/- 0.0050     2.1684 +/- 0.0029 yes
+cut20000       0.1557 +/- 0.0026     3.6881 +/- 0.0045     1.8785 +/- 0.0033 yes
+two_sprt       0.0522 +/- 0.0016     2.2268 +/- 0.0024     1.0969 +/- 0.0037 no
+cut8000        0.2618 +/- 0.0031     6.2558 +/- 0.0047     3.7304 +/- 0.0016 yes
+cut24000       0.1339 +/- 0.0024     3.4142 +/- 0.0041     1.6968 +/- 0.0036 yes
+cut28000       0.1190 +/- 0.0023     3.2202 +/- 0.0040     1.5747 +/- 0.0040 yes
+cut32000       0.1075 +/- 0.0022     3.0765 +/- 0.0041     1.4886 +/- 0.0043 yes
+cut36000       0.0964 +/- 0.0021     2.9663 +/- 0.0042     1.4260 +/- 0.0046 yes
+(P(H1) at e = 0 for cut8000 and the 24000 to 36000 cuts is read on the named truth's paths; those cuts are frontier support, not candidates)
+the screen's largest error against its envelope, all points: 0.418 (guard 0.80)
+SPRT-SIM-DONE
