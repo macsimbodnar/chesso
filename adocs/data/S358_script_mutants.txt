@@ -1,0 +1,174 @@
+# S358: adocs/data/S358_script_mutants.py's 166 cuts of adocs/data/S358_archive_table.py
+# script sha256 9c24a404fa149296c3617bb471878d9ea30f5992302ab527bffca009a92b6524, python 3.12.3
+# a cut is killed when its --self-test exits non-zero; "git N": the git processes its test started;
+# each ran in a decoy repository of its own, its working directory and TMPDIR inside it, with HOME
+# and an inherited GIT_DIR, GIT_INDEX_FILE and GIT_WORK_TREE of its own; the uncut test passed so,
+# git 23, nothing moved; the last column is the first check that failed, or the words the test
+# died with
+M01 split threshold not strict                                     killed   git 23 FAIL split threshold is strict
+M02 top-level threshold not strict                                 killed   git 23 FAIL units
+M03 no split                                                       killed   git  8 dies: KeyError
+M04 .tuning/ prefix kept                                           killed   git 13 dies: ValueError
+M05 content match for short files                                  killed   git 23 FAIL s901 by content
+M06 no content match                                               killed   git 13 dies: ValueError
+M07 size only, no digest                                           killed   git 23 FAIL s900 held
+M08 sidecar name unchecked                                         killed   git 23 FAIL sidecar path
+M09 sidecar digest unchecked                                       killed   git 23 FAIL sidecar digest
+M10 missing sidecar passes                                         killed   git 23 FAIL sidecar missing
+M11/R22 bare right edge allows .ext                                killed   git 23 FAIL near misses and own output
+M12 bare left edge dropped                                         killed   git 23 FAIL near misses and own output
+M13 path ancestors without slash                                   killed   git 23 FAIL near misses and own output
+M14 trailing period kept                                           killed   git 23 FAIL trailing period, short name
+M15 bare glob names all                                            killed   git 23 FAIL trailing period, short name
+M16 no alias                                                       killed   git 23 FAIL alias
+M17 alias over a real folder                                       killed   git 23 FAIL glob inside a unit, no alias over a real folder
+M18 own output counted                                             killed   git 23 FAIL near misses and own output
+M19 commits not read                                               killed   git 23 FAIL coord records
+M20 hold sibling prefix                                            killed   git 23 FAIL hold sibling
+M21 hold within ignored                                            killed   git 23 FAIL hold within
+M22 hold not first                                                 killed   git 23 FAIL a read through a data file holds
+M23/R23 open plan_todo ignored                                     killed   git 23 FAIL coord open
+M24 marker ignored                                                 killed   git 23 FAIL marker
+M25 sidecar status ignored                                         killed   git 23 FAIL one failing archive among two
+M26 step state todo as done                                        killed   git 23 FAIL step not started
+M27 tree by CMakeLists alone                                       killed   git 23 FAIL manifest takes
+M28 no .git tree                                                   killed   git 23 FAIL manifest takes
+M29 binary magic ar dropped                                        killed   git 23 FAIL manifest takes
+M30 manifest takes held                                            killed   git 23 FAIL manifest takes
+M31 manifest hold ignored                                          killed   git 23 FAIL manifest hold
+M32 step regex any digits                                          killed   git 23 FAIL step in name
+M33 disk usage counts hard links twice                             killed   git 23 FAIL units
+M34 normalise not normpath                                         killed   git 23 FAIL normalise
+R01 top-level threshold on apparent size                           killed   git 23 FAIL units
+R02 split children share no inode set                              killed   git 23 FAIL units
+R03 split remainder drops the directory's own blocks               killed   git 23 FAIL split remainder
+R04 split follows a symlinked directory                            killed   git 23 FAIL split directory as a symlink
+R05 same path and size, digest ignored                             killed   git 23 FAIL changed in place, same path and size
+R06 an empty file is never held                                    killed   git 13 dies: ValueError
+R07 content floor 1024 not inclusive                               killed   git 13 dies: ValueError
+R08 loose file looked up as unit/                                  killed   git 23 FAIL small loose file held at its own path
+R09 symlinked file read as a regular file                          killed   git  8 dies: FileNotFoundError
+R10 sidecar of several lines judged by its first                   killed   git 23 FAIL sidecar of two lines
+R11 sidecar digest compared on 16 hex                              killed   git 23 FAIL sidecar digest, last digit
+R12 one failing archive among several passes                       killed   git 23 FAIL one failing archive among two
+R13 hold only when nothing is archived                             killed   git 23 FAIL held and archived
+R14 open only when nothing is archived                             killed   git 23 FAIL open and archived
+R15 marker only when nothing is archived                           killed   git 23 FAIL marker and archived
+R16 hold that contains: prefix without slash                       killed   git 23 FAIL hold within, sibling
+R17 not archived needs a file                                      killed   git 23 FAIL no regular file
+R18 bare names from four characters                                killed   git 23 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
+R19 bare names from eleven characters                              killed   git 23 FAIL ten-character bare name
+R20 S358 step file counted as a record                             killed   git 23 FAIL near misses and own output
+R21 a path without its dot                                         killed   git 23 FAIL near misses and own output
+R24 table prints unit MB as held MB                                killed   git 23 FAIL render, held MB apart from MB
+R25 --manifest ignores the hold list                               killed   git 23 FAIL main, manifest with the hold list
+N01 shell comment lines read as code                               killed   git 23 FAIL shell comment only mentions
+N02 docstrings read as code                                        killed   git 23 FAIL docstring and comment only mention
+N03 literals of a line not joined                                  killed   git  0 dies: IndentationError
+N04 no read through an output                                      killed   git 23 FAIL read through its output
+N05 relative paths in an output ignored                            killed   git 23 FAIL read through its output
+N06 a script in any directory                                      killed   git 23 FAIL script outside the script directories
+N07 no top-level script                                            killed   git 23 FAIL script places
+N08 a read holds nothing                                           killed   git 23 FAIL a read through a data file holds
+N09 a link holds nothing                                           killed   git 23 FAIL linked into, absolute
+N10 a relative link read from TUNING                               killed   git 23 FAIL linked into, relative
+N11 a link inside its own entry holds it                           killed   git 23 FAIL a symlink is not a file and not held
+N12 verify refuses a renamed copy                                  killed   git 23 FAIL verify whole
+N13 verify: changed and differing swapped                          killed   git 23 FAIL verify changed and differing
+N14 verify ignores --allow-binaries                                killed   git 23 FAIL verify binary
+N15 verify passes a symlink                                        killed   git 23 FAIL verify symlink
+N16 verify trusts a failing sidecar                                killed   git 23 FAIL verify failing sidecar only
+N17 verify always exits 0                                          killed   git 23 FAIL main, verify
+N18 a symlink does not make a unit partial                         killed   git 23 FAIL a symlink is not a file and not held
+N19 binaries make a unit partial                                   killed   git 13 dies: ValueError
+N20 any console is a run                                           killed   git 23 FAIL runs and hand-back material
+N21 a console read whole                                           killed   git 23 FAIL a console is read for its first 64 KiB
+N22 no `not a run`                                                 killed   git 23 FAIL a link inside its own entry or out of TUNING holds nothing
+N23 candidates: A1 takes the binaries                              killed   git 23 FAIL main, candidates, the checks before removal
+N24 split entries under the threshold dropped                      killed   git  8 dies: KeyError
+N25 top-level entries under the threshold dropped                  killed   git  8 dies: KeyError
+N26 empty directories not reported                                 killed   git 23 FAIL no regular file
+N27 a loose symlink entry is no odd entry                          killed   git 23 FAIL a loose symlink entry
+N28 the A2 check without --allow-binaries                          killed   git 23 FAIL main, candidates, the checks before removal
+N29 S358's own scripts read                                        killed   git 23 FAIL no record
+N30 verify: a binary counted as missing                            killed   git 23 FAIL verify binary
+N31 consoles beside a script read                                  killed   git 23 FAIL shell comment only mentions
+N32 a PGN symlink is a run                                         killed   git 23 FAIL runs and hand-back material
+N33 verify: empty directories fail                                 killed   git 23 FAIL verify empty directories
+N34 candidates take an in-part unit                                killed   git 23 FAIL main, candidates, the checks before removal
+N35 an entry under the threshold can be a candidate                killed   git 23 FAIL main, candidates, the checks before removal
+N36 the gate prefix ignored                                        killed   git 23 FAIL runs and hand-back material
+N37 top level: matches only                                        killed   git 23 FAIL runs and hand-back material
+N38 coord: any log a run                                           killed   git 23 FAIL runs and hand-back material
+N39 a symlinked log at the top level is a run                      killed   git 23 FAIL a link inside its own entry or out of TUNING holds nothing
+F09 verify: a changed file is no loss                              killed   git 23 FAIL verify, changed and nothing else
+F11 verify: short files matched by content                         killed   git 23 FAIL verify, a short file held only at another path
+F15 f-string text not read                                         killed   git 23 FAIL read through an f-string path
+T01 list join: f-string text after a field not a suffix            killed   git 23 FAIL read through a data file a fixed list and an f-string name
+T02 list join: a literal after + not a suffix                      killed   git 23 FAIL read through a fixed list joined by +, and by a %s template
+T03 list join: a %s template not a suffix                          killed   git 23 FAIL read through a fixed list joined by +, and by a %s template
+T04 list join: a list holding a name is fixed                      killed   git 23 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T05 list join: any literal an element                              killed   git 23 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T06 list join: any literal a suffix                                killed   git 23 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T07 a made name tied in any directory                              killed   git 23 FAIL no read: a name the list does not make, the made name in another directory
+T08 a whole literal ties its file                                  killed   git 23 FAIL no read: a whole literal names a file (its own output), shell is not joined
+T09 a test's literals joined                                       killed   git 23 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
+T10 a test reads nothing                                           killed   git 23 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
+T11 list join: adjacent literals not one element                   killed   git 23 FAIL list joins
+T12 list join: a bracketed literal without a comma is a list       killed   git 23 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T13 f-string text before the first field a suffix                  killed   git 23 FAIL f-string parts before Python 3.12
+T14 restore: a .tuning/ root restored under -C .tuning             killed   git 23 FAIL restore commands
+T15 restore: several roots, the first taken                        killed   git 23 FAIL restore commands
+T16 archive roots not taken from the names                         killed   git 23 FAIL archive roots
+T17 candidates: no restore line                                    killed   git 23 FAIL main, candidates, who names a unit and its restore
+T18 a unit kept as spelled                                         killed   git 23 FAIL main, verify: ./unit, unit/ and unit are one
+T19 a path out of TUNING accepted                                  killed   git 23 FAIL main, verify: a path out of TUNING is refused
+T20 the self-test's git reads a global configuration               killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_GLOBAL
+T21 the self-test's git environment keeps the caller's variables   killed   git  0 dies: self-test: refused to run git with a variable not planted
+C01 list join: a nested display does not spoil its parent          killed   git 23 FAIL a nested display spoils its list: the inner one ties, the outer does not
+C02 a made name only in the script's own directory                 killed   git 23 FAIL a tools/ script ties a name it makes in adocs/data/
+C03 list join: a {} literal not a suffix                           killed   git 23 FAIL a literal starting {} is a suffix
+C04 list join: f-string text anywhere a suffix                     killed   git 23 FAIL f-string text before its first field is no suffix
+C05 restore: only a bare .tuning/ root names its members whole     killed   git 23 FAIL candidates, an archive named from ./.tuning/: its members named as it names them
+C06 candidates: a restore for the first archive only               killed   git 23 FAIL candidates, a unit held across two archives: a restore from each
+C07 the self-test's git reads the planted home's configuration     killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_GLOBAL
+C08 a unit: a trailing .. not normalised                           killed   git 23 FAIL main, verify: a unit spelt with a trailing x/.. is the unit
+U01 the self-test's HOME not planted                               killed   git  0 dies: self-test: refused to run git with HOME
+U02 the self-test's XDG_CONFIG_HOME not planted                    killed   git  0 dies: self-test: refused to run git with XDG_CONFIG_HOME
+U03 the self-test's GIT_CONFIG_SYSTEM not planted                  killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_SYSTEM
+U04 the self-test's GIT_CONFIG_NOSYSTEM not planted                killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_NOSYSTEM
+U05 the self-test's GIT_ATTR_NOSYSTEM not planted                  killed   git  0 dies: self-test: refused to run git with GIT_ATTR_NOSYSTEM
+U06 the write guard lets anything through                          killed   git 23 FAIL the self-test writes only under its temporary directory
+U07 the write guard reads the path as written only                 killed   git 23 FAIL the self-test writes only under its temporary directory
+U08 a unit's real path not checked                                 killed   git 23 FAIL main: a unit whose real path leaves TUNING is refused
+U09 a unit's real path read without its links                      killed   git 23 FAIL main: a unit whose real path leaves TUNING is refused
+U10 the archives read before the units are refused                 killed   git 23 FAIL main, verify: a unit under TUNING, its archives read
+U11 candidates end with a blank line                               killed   git 23 FAIL main, candidates: one newline ends the output, no blank line
+K07 the self-test's git environment drops GIT_CONFIG* alone        killed   git  0 dies: self-test: refused to run git with a variable not planted
+V01 a unit: a link to TUNING, or one inside it, taken              killed   git 23 FAIL main: a unit through a link that stays in TUNING, or a link to TUNING, is refused
+V02 a unit: TUNING's own path not resolved                         killed   git 23 FAIL main, verify: TUNING reached through a link of its own takes its units
+V04 candidates: every restore by the first archive's roots         killed   git 23 FAIL candidates, a unit across a top-rooted and a ./.tuning/-rooted archive: each by its own roots
+W01 a unit: a link that stays in TUNING taken (round four's rule)  killed   git 23 FAIL main: a unit through a link that stays in TUNING, or a link to TUNING, is refused
+W02 the git guard lets a variable not planted through              killed   git 28 FAIL the git guard: a variable not planted stops git, the planted environment runs it
+W03 the test's own git calls unguarded                             killed   git 31 FAIL the git guard: a variable not planted stops git, the planted environment runs it
+W04 a hard link's source not checked                               killed   git 23 FAIL the self-test hard-links only from under its temporary directory
+W05 the plan's shared views read as records                        killed   git 23 FAIL near misses and own output
+D1 the test's first add loses its -C                               killed   git  2 dies: subprocess.CalledProcessError
+D2 the test's first commit loses its -C                            killed   git  3 dies: subprocess.CalledProcessError
+D3 the test's first git init dropped                               killed   git  1 dies: subprocess.CalledProcessError
+F2 the views' exclusion unanchored at its end                      killed   git 23 FAIL the plan, status and decisions views are no record
+F3 the self-test's PATH not the caller's                           killed   git  0 dies: self-test: refused to run git with PATH
+X01 the test's git run in the process's working directory          killed   git 23 FAIL git runs in the temporary directory, whatever the working directory
+X02 the test's git: a path outside let through                     killed   git 27 FAIL git refuses a path outside its temporary directory, as written or through a link
+X03 the test's git: an absolute path not read                      killed   git 25 FAIL git refuses a path outside its temporary directory, as written or through a link
+X04 the test's git: a path after --option= not read                killed   git 24 FAIL git refuses a path outside its temporary directory, as written or through a link
+X05 the test's git: a climbing path not read                       killed   git 24 FAIL git refuses a path outside its temporary directory, as written or through a link
+X06 the test's git: an existing name not resolved                  killed   git 24 FAIL git refuses a path outside its temporary directory, as written or through a link
+X07 the self-test's ceiling not planted                            killed   git  0 dies: self-test: refused to run git with GIT_CEILING_DIRECTORIES
+X08 the git guard's ceiling check dropped                          killed   git 25 FAIL the git guard: a ceiling other than the temporary directory's parent, or a PATH other than the caller's, stops git
+X09 the git guard's PATH check dropped                             killed   git 24 FAIL the git guard: a ceiling other than the temporary directory's parent, or a PATH other than the caller's, stops git
+X10 the test's working directory left the caller's                 killed   git 23 FAIL the test runs in its temporary directory
+X11 the script's ls-files loses its -C                             killed   git  7 dies: subprocess.CalledProcessError
+X12 the script's log loses its -C                                  killed   git  8 dies: subprocess.CalledProcessError
+X13 the script's HEAD read loses its -C                            killed   git 11 dies: subprocess.CalledProcessError
+S358-MUTANTS 166/166 killed; no cut moved its home, its trap or its decoy

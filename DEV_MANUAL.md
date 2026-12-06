@@ -17,6 +17,7 @@ are in `CLAUDE.md`.
 | `adocs/data/` | raw output of runs a decision rests on, kept because regenerating it costs hours of reference search. `adocs/data/README.md` says what each file is |
 | `books/` | opening books for match play. `8moves_v3.pgn` is committed and is what `rating.sh` plays; the unbalanced book `fastchess.sh` plays is 175 MB, gitignored, and fetched by `books/fetch_book.sh` against a pinned digest. Every book here comes from `official-stockfish/books` (CC0-1.0) and every one of them, committed or fetched, is pinned by both digests in that script |
 | `.ref-builds/` | git worktrees created by `fastchess.sh`, gitignored |
+| `.tuning/` | every run's outputs while the run is worked (`OUT` defaults here, DEC-235), gitignored but for the `.py` files `.gitignore` keeps (`!.tuning/*.py`); a finished run goes to the owner's archive, "Archive a finished run" below |
 | tool config | tracked when it describes the project, ignored when it describes a machine. `CLAUDE.md` and `.cursor/rules/moltke.mdc` are the two agent pointers at `AGENTS.md`, `.vscode/` is the editor setup; `.claude/settings.local.json` is the one exception and is gitignored. DEC-051 |
 
 Four build directories, all with `ccache` wired in: `build` (Release, the one
@@ -6320,6 +6321,226 @@ When you take a run's result, also check nothing is still watching it:
 ```bash
 ps -eo pid,etime,cmd | grep '[t]ail -f'
 ```
+
+## Archive a finished run, and what may then leave the disk
+
+A run's console, PGN and log stay under `.tuning/` while it is worked, the tree
+takes the reading, and a run worth keeping goes to the owner's archive as a
+`tar.xz` with a `.sha256` sidecar (DEC-235). The folder is machine-local:
+`.moltke.local.md`, "The owner's archive on this machine", names it here; on a
+machine without that file, ask the owner. **Nothing leaves the working disk
+before its archive is verified and the owner has ruled on a list** (DEC-386 (6)).
+An archive holds regular files: an empty directory or a symlink is not
+restored from it.
+
+**The table, `adocs/data/S358_archive_table.py`** (S358). Stdlib, no build. MB
+in its output is 1000000 bytes:
+
+```bash
+python3 -I adocs/data/S358_archive_table.py .tuning "$ARCHIVE" \
+    --hold adocs/data/S358_hold.tsv --cache .tuning/archive_index.json > table.txt
+```
+
+An entry is a top-level entry of `.tuning/`, directory or loose file, except
+`coord/`, whose own entries are entries instead (`--split`). Its size is du's:
+allocated blocks, each inode once, no symlink followed, which is what removing
+it frees. An entry over 100000000 bytes (`--min-bytes`) is a unit, in the
+table's first section; every other entry is in the second, and only a unit can
+be a removal candidate. For each the table gives the step in its name and its
+plan state; the records naming it, a tracked file or a commit message holding
+`.tuning/<entry>`, a path under it, a glob over it
+(`.tuning/coord/S<nnn>_debug_selfplay*`; `.tuning/*` names nothing), its own
+name as a token when ten characters or more, and, for `coord/S<nnn>_files`, the
+`.tuning/coord/S<nnn>/` its records were written with in a worktree; the
+tracked scripts that read it; which archives hold its files, a regular member of
+the same size and sha256 at the same path under a `.tuning/` or bare root, or at
+any path from 1024 bytes up, since some archives hold a renamed copy and short
+files recur; whether each such archive's sidecar is one line naming the file
+bare with its digest, so that `sha256sum -c` passes inside the folder; and a
+status, the first that applies:
+
+| status | when |
+|---|---|
+| `hold` | on `--hold`, read by a tracked script, or linked into by a symlink elsewhere under `.tuning/` |
+| `open` | the step in the name is not done, or a step file in `plan_current/` or `plan_todo/` names it |
+| `marker` | a `RUNNING.md` or `NO_COMPILE` inside |
+| `not a run` | second section only. Under `coord/`, the coordinator's hand-back area, it neither is nor holds a `.pgn` or a console fastchess wrote (`Started game`, `Finished game` or `fastchess --- ` in its first 64 KiB): diffs, reviews, binaries, gate, suite, bench and mutation logs. At the top level it holds no `.pgn`, `.log`, `.console` or `.out`, or its name starts `gate` or `mutation` |
+| `no record` | nothing names it |
+| `not archived` | no file of it is held |
+| `sidecar fails` | an archive that holds its files fails its check |
+| `archived in part` | a regular file no archive holds that is not a binary, or a symlink or special file |
+| `archived whole` | every regular file held, binaries apart (an executable or library by its first bytes: ELF, Mach-O, `!<arch>`) |
+
+**A read is code, a mention is prose.** A tracked `*.py` or `*.sh` at the top
+level or under `adocs/data/`, `tools/` or `tests/` reads an entry when its code
+names it by the record's rules: in Python every string literal outside a
+docstring or another statement made of strings alone, each alone and those of
+one logical line joined by `/`, so `os.path.join(root, '.tuning', 's380',
+'ledger.tsv')` names `s380`; in shell every line that is not a comment line. A
+test under `tests/` joins its paths under a planted root, so there a literal
+names an entry only alone (`tests/test_s380_stage.py` does not read the real
+`s380`). A script also reads what a tracked `.txt`, `.tsv`, `.md`, `.csv` or
+`.json` tied to it by name names, by those rules or as a relative path through
+the entry. Two ties, and only two: the file beside it with its stem, its
+output (`S347_machine_hours.txt` names `coord/S263_files/run_s263`,
+`S124_adjudication.txt` the PGNs `S124_adjudication.py` was given); and, in
+Python, a name it makes by joining an element of a fixed list of string
+literals to a suffix written after an f-string field, after `+` or after a
+leading `%s` or `{}`, in its own directory or directly in `adocs/data/`:
+`S258_reread.py`'s `RUNS` and `f'{run}_sprt_pairs.txt'` make
+`S097_v1_sprt_pairs.txt`, whose `out` line it opens. A file one whole literal
+names is not tied (a script names its own output so, to skip it). A `.log` or
+`.out` beside a script is the console of the run it started, whose banner names
+the directory it wrote, so it is not a read. The search does not see a path
+given at run time, as an argument (`S380_causes.py --run`, `S105_pairs.py`'s
+PGN, `S267_bins.py`), from the environment or from a walk whose output is not
+tied to the script, nor a script elsewhere (`.tuning/*.py`,
+`books/fetch_book.sh`), in another language or untracked. For those the
+candidates file lists, per unit, the tracked files that name it.
+
+Each unit's section gives every hold reason, its records and readers in full,
+what each archive holds of it, the binaries no archive holds, the other files
+no archive holds (how many, their bytes and the largest eight), how many
+symlinks or special files it holds (the first five named) and how many empty
+directories. The first run reads every archive whole: 2 min 47 s
+over 70 archives, 1286.6 MB, at a load of 1.1, and 3 min 30 s over 135,
+1553.9 MB, at 4.1 to 5.0 (S358). `--cache` keeps each archive's members under
+the archive's sha256, which is taken afresh on every run; a rerun over the 2344
+entries took 64 s over 70 archives at a load of 0.6, 87 s over 70 at 7.0, and
+90 to 94 s over 135 at 3.8 to 6.5. It moves and deletes nothing and writes only
+the cache.
+`adocs/data/S358_hold.tsv` is the hold list, `path<TAB>reason` relative to
+`.tuning/`: the corpora and pools (DEC-372 (4)) and what an open step keeps; an
+entry that is, lies under or contains a held path is held. `.tuning/` is
+gitignored except the `.py` files `.gitignore` keeps (`!.tuning/*.py`). After
+any edit to the script, `python3 -I adocs/data/S358_script_mutants.py >
+adocs/data/S358_script_mutants.txt` runs the uncut test and then its 166
+single-site cuts against `--self-test`, each in a temporary copy inside a decoy
+repository of its own (a commit, a staged and an unstaged change), its working
+directory and `TMPDIR` inside that decoy, with a home and an inherited
+`GIT_DIR`, index and work tree of its own; it exits 0 only when the uncut test
+passes having started git, every cut dies, and no home, trap or decoy moved.
+The self-test's own helpers write only under its temporary directory: each
+path, a hard link's source included, is checked there first. The test's
+working directory is that temporary directory while it runs. Its git, its own
+calls and the script's, runs in an environment built from nothing: the
+caller's `PATH`, the planted home, the switches that shut the user's and the
+system's git configuration out, and `GIT_CEILING_DIRECTORIES` at the temporary
+directory's parent, so git's search for a repository stops at the temporary
+directory. A guard, run before the first git call and again before each of the
+test's own, stops the test if any other variable is set or a planted value
+differs; the test plants `GIT_DIR`, `GIT_INDEX_FILE`,
+`GIT_WORK_TREE` and command-line configuration first and checks that none
+reaches git. The test's own git calls run in the temporary directory whatever
+the process's working directory, and refuse a path argument outside it in four
+forms: absolute, after `--option=`, climbing with `..`, or an existing name
+such as a link. A new name under the test's link `up`, such as `up/x`, gets
+through: only an added call can make one, no cut can, and it reaches TMPDIR's
+top, where `up` points. What none of this holds: two cuts together, such as the
+environment's clearing with the guard (git then takes a caller's
+`GIT_OBJECT_DIRECTORY` or `GIT_TEMPLATE_DIR` and writes or runs hooks there),
+and a write that does not go through the test's helpers.
+
+**One archive per run set**: a run directory with its console, or, for runs
+under the threshold, the runs of one step (the step in the name, else the step
+of the entry's first record under `adocs/plan_*`). From the checkout's root,
+`$ARCHIVE` the folder:
+
+```bash
+mkdir -p .tuning/archive_build
+python3 -I adocs/data/S358_archive_table.py .tuning "$ARCHIVE" --hold adocs/data/S358_hold.tsv \
+    --cache .tuning/archive_index.json --manifest <entry>... > .tuning/archive_build/list.txt
+tar -C .tuning --no-recursion --verbatim-files-from -cf - -T .tuning/archive_build/list.txt \
+    | nice -n 19 xz -T6 -c > .tuning/archive_build/NAME.tar.xz
+cd .tuning/archive_build
+xz -t NAME.tar.xz
+sha256sum NAME.tar.xz > NAME.tar.xz.sha256     # the file named bare
+sha256sum -c NAME.tar.xz.sha256
+tar -tJf NAME.tar.xz | diff - list.txt         # the members are the list, in order
+```
+
+then extract one member with `tar -xJOf` and compare its sha256 with the file
+on disk, `mv` the archive and then its sidecar into the folder, and run
+`sha256sum -c NAME.tar.xz.sha256` from inside it. **Never build in the folder**:
+the Synckeeper daemon syncs a file while `tar` still writes it and splits it
+into conflict copies (`.moltke.local.md`, S292); the build directory and the
+folder are on one filesystem here, so each `mv` is one rename. The name is
+`chesso_S<nnn>_<what>_<date>.tar.xz`; the date is the start stamp in the run's
+name (`sprt_s236_v2_20260923_180311` is 2026-09-23), the earliest of a step's
+runs, or, for a folder or file whose name has none, the last write of its
+files. An archive already in the folder is never rewritten; one that fails its
+check is reported.
+
+`--manifest <entry>...` prints, relative to `.tuning/`, every regular file of
+the entry that no archive holds yet, that is under no hold-list path, that lies
+outside a source or build tree (a directory holding `.git`, `CMakeCache.txt`, or
+`CMakeLists.txt` beside `src`: a checkout, a `git archive` export or a build),
+and that is not an executable or a library by its first bytes; stderr says what
+it leaves, files and bytes per kind, and each tree's root. A tree's files are
+left out and stay unheld, so a unit with a tree reads `archived in part` and is
+no candidate: S358 found a clone in one whose `HEAD`, a scratch commit, is in
+no other repository. Name the run's console in the same `--manifest` as its
+directory. Then the table again.
+
+**The candidates.** `--candidates` prints, instead of the table, the units that
+read `archived whole`: A1, every regular file held, and A2, held but for their
+binaries, each with its bytes, its archives and their sha256, the units over the
+threshold that are not candidates and why, the check to run before a removal,
+and per unit the tracked files that name it and its restore command. S358's is
+`adocs/data/S358_removal_candidates.txt`, and its question to the owner is in
+S358's step file.
+
+**A restore** is one command per unit and archive, from the checkout's root,
+`$ARCHIVE` the folder; the candidates file prints it for each:
+
+```bash
+tar -xJf "$ARCHIVE/NAME.tar.xz" -C .tuning <unit>     # members named from .tuning/'s top
+tar -xJf "$ARCHIVE/NAME.tar.xz" .tuning/<unit>        # members named .tuning/...
+```
+
+`members_of` reads which of the two an archive uses from its member names: every
+archive this procedure builds is the first (`tar -C .tuning`), six older ones in
+the folder are the second, and one, the `selfplay_v2` corpus's, mixes both, for
+which the candidates file prints no command but says so. An archive that names
+its members `./.tuning/...` gets `./.tuning/<unit>`, and a unit held across
+several archives gets one command from each, by that archive's own form. GNU
+tar takes a directory's name for every member under it, so `<unit>` restores
+the whole unit (S358 tried both forms in list mode and restored
+`sprt_s234_20260924_160533` byte for byte). **An archive restores files only**:
+this procedure archives regular files (`--no-recursion` over the manifest), so
+an empty directory or a symlink was never in it, and a file an archive holds at
+another path (`content` in `--verify`) comes back at that path. Once a unit is
+removed, any reading of it, whether a script the table found or one given the
+run as an argument, needs the unit restored first.
+
+**Just before a removal: `--verify`**, on exactly the units to be removed,
+without `--cache` (`./<unit>` and `<unit>/` name the same unit; a path out of
+`.tuning/`, or one that passes through a symlink at all, is refused with exit 2,
+as by `--manifest`, before any archive is read: removing `B/sub`, `B` a link to
+`A`, would delete part of `A`):
+
+```bash
+python3 -I adocs/data/S358_archive_table.py .tuning "$ARCHIVE" --verify <unit>...
+python3 -I adocs/data/S358_archive_table.py .tuning "$ARCHIVE" --allow-binaries --verify <unit>...   # A2
+```
+
+It reads every archive whole, keeps only those whose sidecar passes, hashes
+every file of each unit, and prints per unit how many files an archive holds at
+their path (`path`), at another path (`content`), with other bytes (`differing`,
+or `changed` when the file is newer than the archive), not at all (`missing`,
+`binary`), the symlinks and special files (`odd`) and the empty directories,
+then `VERIFY-OK` or `VERIFY-FAILED`; it exits 1 on anything but an empty
+directory, and on a binary unless `--allow-binaries`. "Still reads `archived
+whole`" is not this check: the table is a reading taken earlier, through
+`--cache` and with binaries allowed, while `--verify` reads every archive and
+every file at the moment of the removal and passes only what it names.
+
+**What may then leave the disk is the owner's.** A candidate is a candidate and
+no more. The list goes to the owner as a question in DEC-265's form, with the
+bytes each unit frees, the archive and sha256 that hold it, and the risk read
+first: until another machine holds the archive, the folder and the run sit on
+one filesystem. No corpus or pool is on it (DEC-372 (4)), nor an entry an open
+step keeps, a tracked script reads, a symlink points into or a marker holds.
 
 ## Regenerate the magic numbers and the Zobrist keys
 

@@ -1,0 +1,23 @@
+# S358's hold list for S358_archive_table.py --hold: what is never archived by S358 nor put on a removal list.
+# One line each, `path<TAB>reason`, the path relative to `.tuning/`; a unit is held when it is such a path,
+# lies under one, or contains one. Corpora and pools by DEC-372 (4); what an open step reads by S358's
+# accept (3) and the coordinator's brief of 2026-12-06. An open step's folder that its name ties to the step
+# (`coord/S404`) needs no line: the table reads it `open`. Reads by tracked scripts and links are found by the
+# script itself, not listed here.
+s122	S122's corpus, the one S126 trains on (DEC-371 (1)); DEC-372 (4): no corpus archived, moved or listed
+s082	S082's pool (`pool.tsv.*`, its train and validation views); DEC-372 (4)
+s083	S083's corpus and its candidates (`curve/s0/cand_*.tsv`), which the screens of S121 to S136 sampled; DEC-372 (4)
+selfplay_v2.tsv	S065's corpus (DEC-372 (4)); in the archive since 2026-09-11, listed for removal by no step
+selfplay_v2_dedup.tsv	the deduplicated view of S065's corpus (S076); DEC-372 (4)
+s121/samples	quarter samples of S083's corpus that S121's screen fitted on; corpus rows, DEC-372 (4)
+s123/samples	the same for S123's screen; DEC-372 (4)
+s125/samples	the same for S125's screen; DEC-372 (4)
+s135/screen	S135's screen: quarter samples of S083's corpus beside its fits; DEC-372 (4)
+s136/screen	S136's screen: quarter samples of S083's corpus beside its fits; DEC-372 (4)
+s126	S126 is in progress, its landing prepared and held (status.md, 2026-12-06)
+coord/S126	S126 is in progress; its hand-backs and the landing's material
+coord/S351	S351 is written and held for S126
+coord/S358	this step's own folder
+coord/NO_COMPILE	the machine's lock while a rated match plays
+coord/S124/keep/s124p2/screen/guard	S124's screen guard rows (`guard.tsv`, 17 MB of labelled positions in the tuner's row format); corpus rows, DEC-372 (4)
+coord/S152/anchors	the anchor engines' downloads, unpacked binaries and provenance, from which `/home/max/ws/engines/` was filled; S389 plays them, and the owner keeps the engines (DEC-392 (6))

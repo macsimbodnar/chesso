@@ -7,6 +7,166 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-06, by hand.
 
+## 2026-12-06 14:44: S358 closed, S406 filed, nothing removed; the Debug reading of `test_tuner_gradient` is the owner's; S404 in review, S407 in progress; S126's landing and S351 still held
+
+- **S358 is closed** (this commit), in seven rounds after six fast checks. The sixth (`S358_review6.md`) read round six fit to commit, no
+  finding, four notes, and round seven, wording only, takes notes 1, 3 and 4; round six answered the fifth
+  (`S358_review5.md`, which read round five not fit to commit on one finding: a cut of one test git call's `-C` acted on
+  the repository holding the working directory). `adocs/data/S358_archive_table.py` finds the entries a tracked script
+  reads and those a symlink points into, and holds them. A script also reads what a tracked data file tied to it by name
+  records: the output beside it with its stem, or a file it names by joining a fixed list of literals to a suffix. That is
+  how `S258_reread.py` opens each run's `out`, and two round-two candidates, `sprt_s097_v1_20260921_045106` and
+  `sprt_s236_v2_20260923_180311`, are held. The plan's three shared views, `plan.md`, `status.md` and `decisions.md`, are
+  no record. A reading given its run as an argument is beyond any search: the candidates file lists, per unit, the tracked
+  files that name it and the `tar -xJf` that restores it, one per archive, by that archive's form, and the question says a
+  re-run over a removed unit needs the restore first. `--verify` (the byte check that exits 1 on anything no archive
+  holds) and `--manifest` refuse with exit 2 a unit whose path leaves `.tuning/` or passes through a symlink at all,
+  before any archive is read. The self-test has 148 checks. Every write of its own helpers, a hard link's source included,
+  is checked to lie in its temporary directory, which is also its working directory while it runs. Its git, its own calls
+  and the script's, runs in an environment built from nothing, its search for a repository stopped at the temporary
+  directory, and a guard stops the test before git runs if any other variable is set or a planted value differs; the
+  test's own git calls run in the temporary directory and refuse a path argument outside it in four forms (absolute, after
+  `--option=`, climbing, an existing name), while a new name under the test's link `up` gets through, which only an added
+  call can make, no cut, and which reaches TMPDIR's top. Round five's test let a single cut, a git call that lost its
+  `-C`, act on whatever repository held the working directory, and ctest and the mutant runner both start the test inside
+  the checkout. All 166 single-site cuts in `adocs/data/S358_script_mutants.py` die against it (table in
+  `S358_script_mutants.txt`), each run inside a decoy repository of its own, its working directory and TMPDIR inside the
+  decoy, with a home and an inherited repository of its own; none moved, and the uncut test is first seen to start git
+  through the runner's counter. 81 archives were added to the owner's folder in the step, 635579244 bytes; the folder
+  holds 135, every sidecar passing. Nothing was deleted except the step's own build folder. The owner's question, in the
+  step file's section (3) and whole below, lists the units with the bytes each frees and the archive and sha256 that hold
+  each; the same list is in `adocs/data/S358_removal_candidates.txt`, read at 13:05 with the table, one reading of the
+  commit's tree (rounds six and seven changed nothing it reads). A1 is 10 units, 1419927552 bytes in 8 archives; A2 adds
+  three SPSA lanes, 513224704 bytes. The recommendation is to remove nothing now. Once the owner has confirmed the
+  archives on a second machine, remove A1, after `--verify` passes on those units just before the removal. S406 is filed
+  for what S358 leaves held or unnamed: the trees in `coord/S119_files` (which reads `open` while S406 names it) and
+  `coord/S101`, the 15 units held only by a read or a link, and the 51 runs no record names. `coord/S267/RUNNING.md`, a
+  stale marker of the finished S267, still names both `s267_gauntlet_*` folders as running state. Disk: 68463259648 bytes
+  free of 481576673280 at 13:00.
+- **Six fast checks.** The first read the list as holding units four tracked scripts still read, and "archived"
+  as "at least one byte held". The second found `adocs/data/S258_reread.py` reading two listed units through a
+  tracked list of paths. The third compared all 99 files of the 13 listed units with the archives (96 held at their
+  own path, the three not held the A2 engine snapshots, as stated) and found the self-test writing a planted
+  `.gitconfig` through `HOME`. The fourth found that an inherited `GIT_DIR` still took the test's git outside its
+  temporary directory once a cut dropped the scrub loop, and asked for one reading true of the commit's tree.
+  The fifth found that the test's git was guarded by its variables and not by where it runs: a cut dropping one
+  `-C` would have made it act on the repository holding the caller's working directory, the owner's checkout when
+  run from its root (shown on a decoy only; the checkout read clean at `49af12c` before and after every round). The
+  sixth reads round six fit to commit with no finding: the one reading reproduces, A1 and A2 identical, `--verify`
+  without a cache passed at 13:21 to 13:23 (A1 10 of 10; A2 3 of 3 with `--allow-binaries`), 166 of 166 cuts.
+- **The user's `~/.gitconfig` was never written.** Its sha256 is unchanged across the step, and no other tracked
+  test or script writes through `HOME` (searched `tests/`, `tools/`, `adocs/data/`: reads only). The self-test as
+  shipped in each round was safe; what rounds four and five closed is an edit of it that would not have been.
+- **Ruled by the coordinator, shown to the owner (DEC-401):** what makes a unit a candidate (archived whole, named
+  by no open step, read by no tracked script, linked into by no held unit); a removal rests on `--verify` just
+  before it; every finished run a record names is archived, whatever its size; the removal itself stays the
+  owner's, asked below; S406 takes what the list leaves held or unnamed.
+- **Until the owner rules, nothing is removed from `.tuning/`**, by the owner either: the candidates file is a
+  dated reading, and `--verify` on the units named is the check just before any removal.
+- **`coord/S267/RUNNING.md`** is left as it is: nothing under `.tuning/` is edited or removed without the owner's
+  word.
+- **Found by S404, the owner's to rule (DEC-371 (9)): `test_tuner_gradient` reads red outside the gate's builds.**
+  On `49af12c` one case of eighteen, "the endgame factor's gradient is the derivative, chain rule in", reads
+  6.53854e-6 against its 1e-6 bound at parameter 484 in a GCC Debug build and in a Release build with
+  `CHESSO_ARCH=portable`; the Release builds the gate runs read 8.30801e-7, and no scripted path runs the test in
+  either red configuration. No bound, step or fixture was touched. S407 measured it (its numbers reproduced bit for
+  bit by its fast check, its text sent back for a second round): the difference is whether the compiler fuses a
+  multiply-add, x86 clang reads Debug as Release, and S126's prepared tree with the three fixture pairs reads green
+  in every build measured, with two columns within 1.25 roundings of the bound. The question, whole and with every
+  option measured, comes with S407's close; nothing about S126's first question is decided by this.
+- **In review:** S404 (the gate asks the build inputs outside `src/`), in its second fast check: the walk above
+  the checkout is replaced by a tracked, pattern-free root `.clang-format-ignore`, on the coordinator's ruling.
+  S407, in its second round.
+- **Open for the owner, unchanged:** the two answers S126's landing waits on, S389's anchors, the three `AGENTS.md`
+  changes, S373's choice (a), S129's route and S030's retirement for phase three; each stands whole in the sections
+  below and in the step files they name. S403 is still owed on the MacBook before its next gated commit.
+- **Next:** S404's close, S407's close and its question, then S405. S126's landing and S351 stay held on the
+  owner's answers.
+
+**The question for the owner: what may leave the working disk now?** (DEC-265's form; the list is
+`adocs/data/S358_removal_candidates.txt`, read 2026-12-06 13:05 with the table it draws on, one reading of this
+commit's tree.)
+
+*Why it is asked.* DEC-386 (6) and DEC-372 (4): nothing leaves the working disk before its archive is verified and
+the owner has ruled on a list. The disk had 68463259648 bytes free of 481576673280 at 13:00, as the reading began.
+S358 has archived and verified; a removal is a one-way door, and the one fact it rests on is not in the repository or
+on this machine: whether the archives also exist somewhere else.
+
+*The risk, read before the options.* **The only verified copy of each archive is on the same filesystem as the run it
+holds, and nobody has checked that Synckeeper carried the new archives to another machine.** The archive folder and
+`.tuning/` are both on `/dev/mapper/data-root`. Five of the eight archives behind A1 and all three behind A2 were
+written today by S358.
+
+*What is not on any list.* The 29 units held: the corpora and pools (DEC-372 (4): `s122`, `s082`, `s083`,
+`selfplay_v2.tsv`, `selfplay_v2_dedup.tsv`, and the screens' samples in `s121`, `s123`, `s125`, `s135`, `s136`), the
+open steps' folders (S126's `s126` and `coord/S126`; at 13:05 no other folder held anything over the threshold),
+`coord/S124`'s guard rows, `coord/S152`'s anchor engines (DEC-392 (6)), and 15 units, 3351924736 bytes, that a tracked
+script reads or a symlink points into (the step file names each and its reader; `S258_reread.py`'s two,
+`sprt_s097_v1_20260921_045106` and `sprt_s236_v2_20260923_180311`, were on round two's list). `coord/S119_files`,
+828.1 MB, reads `open`: S406, filed with this commit, names it; its source trees are in no archive, so it would read
+`archived in part` and be no candidate either. Every entry under 100 MB (2301, 5381.3 MB): never a candidate.
+
+**(1) Remove A1: 10 units, 1419927552 bytes freed, every regular file held by one of 8 archives.**
+
+| unit | bytes | archive |
+|---|---:|---|
+| `sprt_s238_20260926_145434` | 189169664 | `chesso_S238_sprt_2026-09-26.tar.xz` (S358) |
+| `sprt_s210_f22_20260913_205758` | 158867456 | `chesso_S210_f22_sprt_2026-09-13.tar.xz` (S358) |
+| `coord/s210_debug_selfplay40.log` | 157741056 | `chesso_S210_debug_selfplay_2026-09-13.tar.xz` (S358) |
+| `s375_ext_30_0.6_20261203_204017` | 156594176 | `chesso_S375_extension_2026-12-04.tar.xz` |
+| `coord/s210b_debug_selfplay80.log` | 147345408 | `chesso_S210_debug_selfplay_2026-09-13.tar.xz` (S358) |
+| `rating_S240r2_20260927_093311` | 133726208 | `chesso_S240_rating_runs_2026-09-27.tar.xz` |
+| `rating_S240_20260927_062718` | 129507328 | `chesso_S240_rating_runs_2026-09-27.tar.xz` |
+| `sprt_s369_20261201_232531` | 122114048 | `chesso_S369_sprt_2026-12-01.tar.xz` (S358) |
+| `sprt_s234_20260924_160533` | 116785152 | `chesso_S234_sprt_2026-09-24.tar.xz` (S358) |
+| `s267_gauntlet_20261201_025232` | 108077056 | `chesso_S267_reading_2026-12-01.tar.xz` |
+
+Each archive's sha256 is in the candidates file, with each unit's restore command. *Changes*: 1.42 GB more free.
+*Costs*: reading one of these runs again means restoring it first, one `tar -xJf` per unit. *Risks*: **the only
+verified copy of each of these archives is on the same filesystem as the run it holds, and nobody has checked that
+Synckeeper carried the new archives to another machine**; a disk loss after the removal loses the run.
+`coord/S267/RUNNING.md`, a stale marker of the finished S267, names `s267_gauntlet_*` as running state; it stays and
+points at a removed folder. *Leaves unmeasured*: whether a script outside the search (untracked, in another language)
+reads one of these paths; and every reading that is given its run as an argument, which no search of the tree can
+find. Once a unit is removed, a re-run of any reading over it needs the unit restored from its archive first. The
+candidates file lists, per unit, the tracked files that name its path, which is where those readings show:
+`s375_ext_30_0.6_20261203_204017` is `S380_causes.py --run pooled30`'s input, recorded by sha256 in `S380_zero.txt`
+and `S380_o.txt`; the pair readings of `sprt_s238_20260926_145434`, `sprt_s234_20260924_160533` and
+`sprt_s210_f22_20260913_205758` name them in their `*_sprt_pairs.txt` (`S238_sprt_pairs.txt`,
+`S234_sprt_pairs.txt`, `S210_f22_sprt_pairs.txt`), `S267_bins.py`'s of `sprt_s369_20261201_232531` in
+`S369_bins.txt`, and `S267_forfeit_signatures.py`'s of `s267_gauntlet_20261201_025232` in
+`S267_gauntlet_forfeit_signatures.txt`.
+
+**(2) Remove A1 and A2: 13 units, 1933152256 bytes freed.** A2 adds three SPSA lanes, 513224704 bytes, each held by
+its own archive (all three written by S358) but for its `engine.snapshot`, the engine binary the lane ran, which no
+archive holds (9321104 bytes in all):
+
+| unit | bytes | archive | not held |
+|---|---:|---|---|
+| `spsa_s231_20260919_184156` | 172498944 | `chesso_S231_spsa_lane_2026-09-19.tar.xz` | `engine.snapshot` 3110088 |
+| `spsa_s098v1_20260915_114938` | 170663936 | `chesso_S098_v1_spsa_lane_2026-09-15.tar.xz` | `engine.snapshot` 3105520 |
+| `spsa_s222_20260914_180558` | 170061824 | `chesso_S222_spsa_lane_2026-09-14.tar.xz` | `engine.snapshot` 3105496 |
+
+*Changes*: 1.93 GB more free. *Costs*: as (1), and the three snapshots are gone; a lane is then replayed only by
+rebuilding its engine from the commit the lane's log names. *Risks*: as (1): **the only verified copy of each of these
+archives is on the same filesystem as the run it holds, and nobody has checked that Synckeeper carried the new
+archives to another machine**; and a rebuild may not reproduce the snapshot byte for byte. *Leaves unmeasured*: as
+(1), the restore first included, and whether a rebuilt engine plays as the snapshot did.
+
+**(3) Remove nothing now.** *Changes*: nothing; 68.5 GB stays free. *Costs*: the 1.93 GB stay on the disk.
+*Risks*: none new; the runs and their archives stay two copies on one disk. *Leaves unmeasured*: nothing.
+
+*Either removing option, just before the removal*: `--verify` on exactly the units to be removed, without `--cache`
+(the commands are in the candidates file; A2 with `--allow-binaries`). It passed today on all 13 (A1 at 10:24:57 to
+10:26:57, `VERIFY-OK 10 of 10 units`, every file at its own path; A2 at 10:26:57 to 10:28:57 with
+`--allow-binaries`, `VERIFY-OK 3 of 3 units`; both again at 13:06 with round five's script, from its cache); a pass
+today does not cover a later day.
+
+*Recommendation*: **(3) now; (1) once you have confirmed on your other machine that the eight archives behind A1 are
+there with the sha256 the candidates file lists, and `--verify` has passed on the ten units just before the
+removal.** Then every file removed is held byte for byte in a second place. A2 only if the three engine snapshots
+are not wanted; S358 cannot tell whether they are.
+
 ## 2026-12-06 07:22: S345 closed, S401 and S402 filed for phase three; S126's landing and S351 still held; S358 in progress
 
 - **S345 is closed** (this commit; `2026-12-01_plan_adversarial-F12`). Its first two fast checks read "not fit to

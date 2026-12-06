@@ -19594,3 +19594,48 @@ Consequences: The Open list holds 50 entries. S388's entry and file carry the re
               S032's entry no longer reads "about 1 %, under DEC-266's 2 % floor": DEC-266's floor is the
               session's own A/A bound, 0.14 to 0.78 % over the six sessions on this machine, and 2 % is the
               threshold under which its stricter protocol applies. `2026-12-01_plan_adversarial-F12` is closed.
+
+## DEC-401  2026-12-06  What S358's removal list holds back, and what a removal from `.tuning/` rests on
+Tags:         archive, disk, tuning, removal, s358, s406, dec-235, dec-372, dec-386, dec-392, dec-265
+Context:      S358 archived the finished runs under `.tuning/` and was to list what may then leave the working
+              disk. DEC-386 (6) and DEC-372 (4) make any removal the owner's ruling on a verified list. Three
+              fast checks moved what the list may hold: the first found four tracked scripts reading listed
+              units and a status "archived" that meant "at least one byte held"; the second found
+              `adocs/data/S258_reread.py` reading two listed units through a tracked list of paths; the third
+              found the self-test writing a planted `.gitconfig` through `HOME`, so that an edit dropping the
+              planted `HOME` would have overwritten the user's own file (it was intact; no other tracked test
+              or script writes through `HOME`, by search).
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **A unit is a removal candidate only when all four hold**: every regular file in it is held
+              byte for byte by an archive whose sidecar passes (`archived whole`; anything less is `archived in
+              part` and no candidate); no open step's record names it; no tracked script reads it, by a
+              literal in its code or through a tracked data file tied to it by stem or by a join of a fixed
+              list of literals; no held unit links into it. Binaries are the one exclusion class, and a unit
+              whole but for a binary is listed apart (A2).
+              (2) **A removal rests on `--verify` run just before it**, on exactly the units to be removed and
+              without a cache; a pass on an earlier day covers nothing. `--verify` and `--manifest` refuse a
+              unit whose path or real path leaves `.tuning/`, before any archive is read.
+              (3) **Accept (2) is read without a size bound**: every finished run a record names is archived,
+              the 65 under 100 MB one archive per step. Coordination scratch is not a run.
+              (4) **The removal stays the owner's**, asked in DEC-265's form in the step file and in
+              `status.md`'s section of this date. The recommendation is to remove nothing until the owner has
+              confirmed on a second machine that the archives behind A1 are there with their sha256: until
+              then each archive and the run it holds are two copies on one filesystem.
+              (5) **A reading given its run as an argument is beyond any search of the tree**; the candidates
+              file names, per unit, the tracked files that name it and the command that restores it, and a
+              re-run over a removed unit restores it first.
+              (6) **What the list leaves held or unnamed is S406's**: the source trees in `coord/S119_files`
+              and `coord/S101`, the 15 units held only by a read or a link, the 51 runs no record names.
+              (7) **S358's self-test writes only inside its temporary directory**: every write goes through
+              one check of the path as written and resolved, and its git calls refuse to run outside a
+              planted home and configuration.
+Why:          A removal is the one step of an archive pass that cannot be taken back, so the list errs to
+              holding: a unit wrongly held costs disk, a unit wrongly removed costs a reading or a run.
+Rejected:     Listing every unit an archive touches: it listed units a tracked script still reads. Tying a
+              script to every data file that names a path: measured, it gave 106 more entries a reader on no
+              real read. Removing A1 on today's `--verify` alone: the only verified copy of each archive is on
+              the disk the removal is meant to relieve. Leaving runs under 100 MB loose: accept (2) names every
+              run a record names.
+Consequences: Nothing left `.tuning/` in S358 but the step's own build folder. The owner's folder holds 135
+              archives, 81 of them S358's. S406 takes S358's place in the Open list, before S392's cut. A
+              committed table and candidates file are dated readings: S406 re-derives both.
