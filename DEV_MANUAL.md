@@ -1341,6 +1341,92 @@ S400 a KILL to the gate's group took it; one still printing dies of SIGPIPE
 once its reader is gone (S400's fast check, its F4). The binary's stdin is
 `<command>` and `quit`, as before, and its stderr is the gate's.
 
+**A gate stopped by a signal says which, since S405.** Until S405 none of INT,
+TERM and HUP was trapped and bash ran the exit trap with `$?` read as 0, so a
+stopped gate printed `GATE-FAILED: exited 0` while its status was 130, 143 or
+129, and a watcher reading the marker reported a clean exit. Each is trapped
+now: the last line is `GATE-FAILED: stopped by SIGINT, exit 130` (`SIGTERM,
+exit 143`, `SIGHUP, exit 129`), the binary's group is killed as before, and
+the gate then kills itself with the same signal, so whatever ran it sees it
+die of that signal -- a script that runs the gate stops on a Ctrl-C, since
+bash carries on after a command that exited 130 and stops after one that died
+of SIGINT. When it acts depends on who gets the signal. A Ctrl-C at the
+terminal, or a hangup, reaches the whole foreground process group, the suite
+command the gate is waiting on with it, and the gate ends at once; so does
+`kill -TERM -- -<pgid>`, the group being the gate's own PID when an
+interactive shell or `setsid` started it -- the way to stop a detached gate
+at once. Sent to the gate's PID alone, as a bare `kill <pid>` sends TERM, it
+is acted on when the running suite command ends -- bash runs a trap only
+between commands, so a build or a `ctest` run finishes first -- and nothing
+after that command runs; at once again while the gate waits on a probed
+binary, whose read the signal interrupts. Before S405 such a TERM or HUP
+ended the gate at once and left the suite command running on its own, and an
+INT sent to the PID alone was not acted on at all: bash took it for the
+command's own and carried on. Case 72 holds the three by group, TERM by PID,
+and the caller stopped by the INT; observed on bash 5.2, and the Mac's bash
+3.2 is S403's. With its stderr closed the exit trap's `echo` fails under
+`set -e` and the gate exits 1 instead of dying of the signal, where the gate
+before S405 died of it; no marker is written either way (each gate's trap
+block run alone with TERM, HUP and INT, S405's checks).
+
+**A signal ignored when the gate started stays ignored (S405's checks).**
+bash cannot trap a signal that was ignored when the shell started: the
+`trap` is accepted in silence and does nothing. A command started as a
+background job of a non-interactive shell (`./tools/gate.sh &` in a script or
+a `bash -c`) starts with SIGINT and SIGQUIT ignored, `nohup` ignores SIGHUP,
+and `nohup ... &` or `setsid nohup ... &` from a script leaves all three;
+`set -m` in the script ignores none (`SigIgn` low bits 0x6, 0x1, 0x7 and 0x0,
+read on the workstation). A gate started so keeps the old behaviour for that
+signal: an INT, or under `nohup` a HUP, does not stop it, prints no "stopped
+by" marker, and the suite runs on to the verdict; TERM, which none of these
+launchers ignores, stops it as above. Case 72 run that way showed it: its INT
+row, and under `nohup` its HUP row too, saw the gate run on to its bench and
+exit 0, 20 s after the signal, while its TERM rows passed. `ctest` restores the
+default for each test it starts (3.28.3 here: `test_gate_stops` and
+`test_gate_tree` green under `bash -c 'ctest ... &'` and under `nohup`), so
+the gate's own suite is not hit; a gate test script run directly and detached
+is, and cases 64 and 72 then fail by name. To check a shell, `trap -p INT HUP`
+in it prints `trap -- '' SIG<name>` for each signal it started with ignored
+and nothing otherwise. A detached gate is stopped by TERM to its group, as above.
+
+**What the deadline cannot reach, recorded, not handled (S405).** Two edges
+of the binary's process group, each observed with a stub on the workstation
+(S405's checks), neither reachable by chesso, whose `src/` starts no process
+-- no `fork`, `exec`, `posix_spawn`, `popen`, `system` or `setsid` -- and
+whose Release build writes nothing to stderr, the `LOG_*` macros compiling
+out under `NDEBUG` (`src/log.hpp`). A child that leaves the group with
+`setsid` is not killed at the deadline or by the trap and runs on, and one
+that kept printing to the pipe it inherited held the gate's read after the
+kill for as long as it printed, 8 s of a 3 s deadline in the experiment; and
+a child left behind by a binary that ended normally is never killed. A binary
+that starts processes would need its own answer, and **`test_src_starts_no_process`
+holds the premise** (`fast`, about 1 s): it is red when a C or C++ source git
+tracks under `src/` (suffixes `.c`, `.cc`, `.cpp`, `.cxx`, `.h`, `.hh`,
+`.hpp`, `.hxx`, `.inl`, `.ipp`, `.S`) calls one of `fork`, `vfork`, `execl`,
+`execlp`, `execle`, `execv`, `execvp`, `execvpe`, `execve`, `fexecve`,
+`execveat`, `posix_spawn`, `posix_spawnp`, `popen`, `system`, `setsid`,
+`daemon`, `clone` or `clone3` by name followed by `(`, comments and literals
+blanked first and members (`obj.system(`) not counted, each name first shown
+found when planted in a sandbox copy of `src/` and each non-call form shown
+passing; `std::thread` is not a process. It does not see, each planted in a
+tracked copy of `src/` and passed (S405's fast check, its F5): a call through
+a macro or a function pointer, a name in parentheses (`(fork)()`), a
+backslash-newline between the name and `(`, `syscall`, the calls that start a
+process under other names -- `forkpty`, macOS's `execvP` (an exec on the Mac
+the list misses), `pidfd_spawn`, `pidfd_spawnp`, `wordexp`, Windows'
+`_popen` -- and a source with another suffix, such as `.inc`; nor an
+assembler `call fork` in the `.S` file. Its two current word matches are prose in
+comments, a chess fork (`src/evaluation.hpp`) and the memory system
+(`src/transposition_table.hpp`). And **`stty tostop`**: the
+binary runs in a background process group, so with `tostop` set on the
+terminal the binary, or the `sh` that runs it printing a crash message,
+stops on its first write to the terminal (SIGTTOU), and the gate reports
+`did not end 'bench' within the gate's 60 s deadline`. Under a pty with
+`tostop` the gate's own probe refused a stub writing one line to stderr and
+one crashing, and read both normally without `tostop` or with the gate's
+stderr in a file. The remedy: `stty -tostop`, or run the gate with its
+stderr redirected, as a detached run already is (`> gate.log 2>&1`).
+
 Both `ctest` calls in the gate carry `--no-tests=error`, so a `fast` label that
 selects nothing in either directory is red; without it ctest prints `No tests
 were found!!!` and exits 0 (F10). The TESTS rule's copy of the command in
@@ -1440,7 +1526,17 @@ component or an empty one inside it, `adocs/data/./x.log` or
 either as the tracked `adocs/data/x.log` while ref mode's `<ref>:<path>`
 found no such entry, so one message was green staged and red by ref on the
 commit it made. Every `Log |` line in `git log` at S400's parent, 48 over 47
-paths, is spelt as git names the file. What the block is held to is the
+paths, is spelt as git names the file. **Since S405 it must not be a
+symbolic link** in the tree under test: the index's entry at that path with
+`--message`, `<ref>`'s by ref, mode 120000, is refused in both modes in the
+same words -- `the 'Log |' line names [<path>], which <the staged tree or
+the ref> holds as a symbolic link, not a file` -- before either reads it.
+Until S405 `--message` followed the link to the file it names and read that
+log, and by ref `<ref>:<path>` is the link's own blob, the path it points at,
+so a link to a log passed staged and was refused by ref as no run log, and a
+link to a file outside the tree passed staged too. Commit the log itself. No
+`Log |` line in `git log` at S405's parent, 48 in 48 commits, names a link,
+and no tracked path is one. What the block is held to is the
 log's **last result**: from its last `Results of` line to its end, the block
 fastchess prints when the run ends, every earlier one being progress. Its
 `Results of cand-<sha> vs ref-<sha>` line must carry the `SPRT |` line's two
@@ -1764,6 +1860,8 @@ loops (0.6 rising to 9.5). It read 12.5 to 16.5 s by hand before the fast
 check's rows. Under `ctest` in S400's second gate run (about 0.9 and 0.8 just
 after each) `test_gate_tree` read 27.4 and 24.6 s in the two builds,
 `test_gate_standing` 14.5 and 14.0 s and `test_gate_script` 29.3 and 31.6 s.
+Since S405 the entry runs cases 57 to 59, 62 to 64 and 71, and cases 60 and
+61 are `test_gate_probe`'s (below).
 That last is S400's cost to every gate
 run, about 25 ms -- the two `git ls-files` calls, 4 ms, and the job control
 `set -m` starts in the probe, 5 ms, among it -- over the base part's 108 runs:
@@ -1887,6 +1985,116 @@ root's `.clang-format-ignore`, with `CLANG_FORMAT_MAJOR` set as for the gate:
 ```bash
 python3 adocs/data/S404_script_mutants.py .tuning/gate_mutants --run 4 \
     > adocs/data/S404_script_mutants.txt
+```
+
+That command is S404's and stays its evidence; since S405 the set to run is
+the next one.
+
+**Cases 71 to 73 are S405's**, in the seventh sandbox after case 64: 71 a
+`Log |` path the tree holds as a symbolic link -- to S999's log, and to no
+file -- staged under `--message` and committed by ref, each refused in its
+mode's words after the whole suite, and a tracked directory named by the line
+whose first entry is a link refused as before S405, as no file under
+`--message` and as not tracked by ref; 72 the gate sent INT, TERM or HUP
+while the suite's last command, the sandbox's `clang-format.sh`, sleeps, to
+the gate's process group, and TERM to the gate alone: each ends 128 + n
+within 5 s of the signal (the stub's 2 s more for the PID alone), with one
+marker naming the signal and the status and nothing called after the format
+check, and the INT row's caller, a `bash -c` printing a line after the gate,
+stopped by it; 73 `--build-parent` by ref with no cached parent, the cmake
+stub's parent build taking 4 s, past the 3 s deadline, between the bench and
+the parent's bench, passing `GATE-DONE 12345 (no functional change)`, and a
+binary answering 5 s into its bench refused naming the deadline in under
+10 s. **Case 64's gate waits 30 s since S405**, not the sandbox's 3, and the
+case fails by name when a deadline and not the INT ended the run: the INT is
+sent once a 0.1 s poll has seen the stub's two PIDs, and when that took past
+3 s under load the deadline killed the group first and the trap's kill went
+untested, which is how S400's G128 survived S404's runs. The gate at
+`86098fd` reads 8 failures in them: 71's four link rows (the link to the log
+passing `--message` to `GATE-DONE` and refused by ref as no run log, the
+dangling link no file under `--message` and no run log by ref) and 72's four,
+each `GATE-FAILED: exited 0` at the right status. 73 and 71's directory row
+pass there, as they must: `86098fd` counts the clock right and refused the
+directory already, and those rows are held red by the cuts written for them
+(G252, G253, G240). Cases 64 and 72 also ask first whether the signals they
+send can reach the gate, and fail by name when not: a shell started under
+`nohup` inherits SIGHUP ignored, one started as a background command of a
+script without job control SIGINT, bash cannot trap a signal ignored at its
+entry, and `trap -p INT` then reads `trap -- '' SIGINT`. `ctest` restores both
+for each test (3.28 here, `bash -c 'ctest ... &'` and under `nohup` both
+green), so this bites only a test script run directly, detached.
+
+**Two more `ctest` entries since S405, `test_gate_probe` and
+`test_gate_stops`**, each `fast` with the 60 s limit, and the `tree` part
+split. Measured on the workstation 2026-12-06 by `ctest -R`, five runs each,
+the one-minute load beside each in S405's checks: S400's `tree` part, cases
+57 to 64, read 21.6 to 22.8 s with other agents' work alongside (load 7.4 to
+9.1), 28.7 to 30.2 s under 12 busy loops at nice 0 with `ctest` at nice 0,
+45.0 to 53.7 s with `ctest` at nice 10 (load 20 to 21), and timed out five
+times in five at nice 19 -- within 15 s of its limit. Since S405 `tree` runs
+cases 57 to 59, 62 to 64 and 71, `probe` cases 60 and 61, `stops` S405's 72
+and 73, each part building the seventh sandbox for itself and keeping its
+cases' order, and `all` runs every case in the order it did. Read the same
+way after the split (load 2.3 to 3.0 near idle, 5.5 to 19.6 under the
+loops):
+
+| part | near idle | loops, nice 0 | loops, nice 10 | loops, nice 19 |
+|---|---|---|---|---|
+| `tree` | 4.5 to 4.9 s | 12.7 to 13.3 s | 32.6 to 34.1 s | timed out, 5 of 5 |
+| `probe` | 17.4 to 18.0 s | 19.1 to 19.6 s | 23.8 to 24.7 s | timed out, 5 of 5 |
+| `stops` | 12.1 to 12.2 s | 14.0 to 14.4 s | 19.3 to 19.5 s | 57.1 to 57.9 s |
+
+S405's fast check read `tree` at 10.7 to 12.0 s near idle in its own shell,
+against 4.5 to 4.9 s here, in a shell it measured at 2.4 ms of mostly system
+time per fork-exec, with the part fork-bound; its `probe` and `stops`
+readings, 18.0 to 18.6 and 12.8 s, were within a second of these. Every part holds under half its limit near idle, and the worst at nice 10
+beside a nice-0 load that fills the machine is 34.1 s, against 53.7 s before
+the split; a TESTS run at nice 19 beside such a load does not hold the
+limits -- `tree`, under 5 s near idle, still timed out, so it is the
+scheduler's weight and not a part's size -- and the gate is not run that way.
+A gate test part killed at its limit leaves its `/tmp/chesso-gate-smoke.*`
+directory behind, since the kill skips the script's exit trap: remove it by
+hand.
+
+**Since S405 the set is `adocs/data/S405_script_mutants.py`**: S404's 288, read
+from its file with every anchor where S404 left it -- S405's lines sit beside
+S400's and S404's without moving any -- S405's G235 to G257 over every line
+S405 added to the gate (G235 to G243 and G257 the link, G244 to G251 and G254
+to G256 the signals, G252 and G253 the probe's clock), and P01 to P33 over
+`tests/test_src_starts_no_process.py`, each run against this tree: each of its
+19 names dropped, and its reading -- the word, member and arrow guards, the
+blank before `(`, each kind of comment and literal read as code, the digit
+separator read as a quote, headers unread, untracked files read, the line
+number, the blanking dropped. All 344 are killed, in 91 minutes at four jobs (load 0.3 rising to 5.5, nothing else of S405's alongside), each S405 gate cut by the case written for it -- G235 to G243 and G257 by 71, G244 to G251, G255 and G256 by 72, G252 and G253 by 73, G254 by most cases -- each P cut by the guard's test written for it, S400's G128 by case 64 alone, and every row of S404's table still red on the cases and tests it names (`adocs/data/S405_script_mutants.txt`, which the script writes whole). A run started with SIGINT or SIGHUP
+ignored passes it to every test, for the reason above, and cases 64 and 72
+then read red on every cut: S405's first table, its runner a background
+command of a script, read 64 and 72 on all 277 gate rows and was discarded,
+and a second, under `nohup`, was stopped once its tests showed SIGHUP ignored;
+the script restores both since. Not cut, as the docstring says why: the
+signal marker's `marked == 0`, the status after the shell's kill of itself,
+the probe's first read doubled, and the guard's assertion on this tree, its
+count of sources and its sandbox's index; and every cut S404's table names as
+not cut. S405's fast check made fifteen cuts of its own, eleven to the gate
+and four to the guard, and nine were killed; six survive. K01, the by-ref
+link check reading HEAD's tree instead of `<ref>`'s, matters only by ref with
+HEAD elsewhere, where the link is still refused by the existence checks and
+only the words differ; K06, the signal marker on stdout, passes because case
+72 reads stdout and stderr together, and a watcher of a merged log is not
+affected; K08, the deadline taken at one and a half times, passes because
+case 73's answer at 5 s against the 3 s deadline bounds it only below 5/3,
+while accept (6) asked for the doubled cut, G253, which dies; K24, the guard
+reading only `.cpp` and `.hpp`, passes because test 1 plants only those two,
+and `src/` holds only those and one `.S` today. K05, the exit trap left set
+when the gate re-raises, is equivalent on bash 5.2, which does not re-run an
+exit trap already running, and K10, the mode read by prefix, is equivalent by
+construction. S408 holds K01, K06, K08 and K24, with the next table run.
+Run them after any edit to `gate.sh`, `ledger.py`, the root's
+`.clang-format-ignore` or the guard, with `CLANG_FORMAT_MAJOR` set as for the
+gate:
+
+```bash
+CLANG_FORMAT_MAJOR=22 python3 adocs/data/S405_script_mutants.py .tuning/gate_mutants --run 4 \
+    > adocs/data/S405_script_mutants.txt
 ```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position

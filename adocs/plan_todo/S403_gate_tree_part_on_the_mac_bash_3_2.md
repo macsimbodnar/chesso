@@ -36,3 +36,24 @@ One item added; nothing above is changed.
   clang-format that does not read a `.clang-format-ignore` in an ancestor directory, or reads a `#` line as a
   pattern -- is recorded and brought back to the coordinator before the Mac's next gated commit, as (4) does for a
   red outcome.
+
+## Amendment, 2026-12-06 (S405, by the coordinator's ruling)
+
+One item added; nothing above is changed.
+
+- (7) Since S405 the gate test's `tree` part no longer holds cases 60 and 61: they are the `probe` part's, and
+  S405's cases 72 and 73 are a `stops` part's (two new fast entries). The same session also runs
+  `bash tests/test_gate_script.sh tools/gate.sh probe` and `... stops` with `/bin/bash`, as in (1), each output
+  and exit recorded under `adocs/data/` beside the others and named in the step file; (1)'s `all` run passes
+  through the same cases. And it checks S405's traps on bash 3.2, each by a run of its own: (a) a trapped
+  signal interrupts the probe's whole-second `read -t` -- case 64 sends INT to the gate's PID while a binary
+  hangs, its gate's deadline 30 s, and the gate must end within 5 s; (b) the exit trap prints `GATE-FAILED:
+  stopped by SIG<name>, exit <128+n>` and the gate's status is 128 + n -- case 72's rows, by group and by PID;
+  (c) the re-raise, `trap - EXIT <sig>; kill -<sig> $$` inside the exit trap, makes the gate die of the signal,
+  so a calling bash script stops after a Ctrl-C -- case 72's INT row; (d) the preconditions of cases 64 and 72,
+  which read `trap -p INT` and `trap -p HUP` as `trap -- '' SIGINT` when the signal was ignored at the shell's
+  entry: `nohup bash tests/test_gate_script.sh tools/gate.sh stops &` once, and the 72/INT and 72/HUP
+  precondition lines must print; if 3.2 prints nothing for a signal ignored at entry, the preconditions are
+  silent there, never wrong, and that is recorded. Seen on bash 5.2 on the workstation; 3.2's `read` builtin
+  and trap handling were never run. A red outcome is brought back to the coordinator before the Mac's next
+  gated commit, as (4) does.

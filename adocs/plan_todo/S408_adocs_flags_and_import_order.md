@@ -24,3 +24,22 @@ worktree carries. Filler under DEC-171: none reaches play, the UCI surface or a 
 
 After S404; a test, a handful of one-line `sys.path` and `-I` edits, a gate rule in S404's form, a sweep of
 minutes.
+
+## Amendment, 2026-12-06 (S405's fast check and second round, by the coordinator's ruling, DEC-404 (5))
+
+Five items added, held by the mutant table run this step already owes; nothing above is changed. The first four are
+cuts S405's fast check made that survive today's tests; the fifth is a defect S405's second round found. Each is
+observed red first, and the cuts join this step's mutant script.
+
+- (S405-a) Case 71 gains a by-ref row with HEAD on another commit than `<ref>`, in case 54's form, so that a gate
+  reading the link's entry from HEAD and not from `<ref>` is red. The check's cut K01 survives: the link is still
+  refused there, by the existence and result-line checks, in other words.
+- (S405-b) One row of case 72 reads the gate's stderr apart from its stdout and finds the `stopped by` marker there.
+  K06, which drops the redirection, survives because the case reads both merged.
+- (S405-c) Case 73's "twice" row states the bound it holds or holds a tighter one: a deadline stretched by half
+  passes today (K08); the doubled one is killed (G253).
+- (S405-d) The guard test `tests/test_src_starts_no_process.py` plants a `.c` and a `.h` beside its `.cpp` and
+  `.hpp`, so that a guard reading only those two suffixes is red (K24).
+- (S405-e) With its stderr closed, the exit trap's `echo` fails under `set -e` and the gate exits 1 instead of
+  dying of the signal, where the gate before S405 died of it. The trap's two `echo`s get `|| true`, and a row of
+  case 72 run with stderr closed sees the gate die of the signal.

@@ -92,6 +92,10 @@ set -euo pipefail
 # flag hiding an edit in any of those or in a file at the root. Each comment
 # below says why.
 #
+# AND SINCE S405: a `Log |` path git holds as a symbolic link is refused in
+# both modes, which read the link two ways; and INT, TERM or HUP ends the gate
+# with a marker naming the signal and its status, 128 + n, not `exited 0`.
+#
 # ON THIS MACHINE: `clang-format.sh` pins major 23 and the workstation has 22,
 # so `export CLANG_FORMAT_MAJOR=22` before running this (`.moltke.local.md`,
 # DEC-146). The pin is not overridden here: a gate that silences its own
@@ -109,9 +113,22 @@ set -euo pipefail
 # (probe_of, below), empty when none is. That group is not the gate's, so a
 # Ctrl-C at the terminal does not reach it: the trap kills it on the way out,
 # whatever the way out is (S400).
+#
+# `stopped_by` names the signal that stopped the gate, INT, TERM or HUP, empty
+# while none has (S405). Until S405 none of the three was trapped, and bash ran
+# the exit trap with `$?` read as 0, so a stopped gate printed `GATE-FAILED:
+# exited 0` while it ended 130, 143 or 129, and a watcher reading the marker
+# reported the wrong thing. Each now exits 128 + its number, and the exit trap
+# names it; then the gate kills itself with that signal, so what ran it sees it
+# die of the signal, as before S405: bash carries on after a command that
+# exited 130 on a Ctrl-C, and stops after one that died of SIGINT. A trap runs
+# between commands, so a signal sent to the gate alone while a suite command
+# runs is acted on when that command ends; a Ctrl-C or a hangup reaches the
+# whole process group, the command with it, and the gate at once.
 marked=0
 completed=0
 probe_pgid=""
+stopped_by=""
 fail()
 {
   marked=1
@@ -122,10 +139,21 @@ fail()
 trap 'status=$?
       [[ -z "$probe_pgid" ]] || kill -KILL -- "-$probe_pgid" 2> /dev/null || true
       if ((marked == 0 && (status != 0 || completed == 0))); then
-        echo "GATE-FAILED: exited $status" >&2
-        ((status != 0)) || status=1
+        if [[ -n "$stopped_by" ]]; then
+          echo "GATE-FAILED: stopped by SIG$stopped_by, exit $status" >&2
+        else
+          echo "GATE-FAILED: exited $status" >&2
+          ((status != 0)) || status=1
+        fi
+      fi
+      if [[ -n "$stopped_by" ]]; then
+        trap - EXIT "$stopped_by"
+        kill -"$stopped_by" $$
       fi
       exit $status' EXIT
+trap 'stopped_by=INT; exit 130' INT
+trap 'stopped_by=TERM; exit 143' TERM
+trap 'stopped_by=HUP; exit 129' HUP
 
 # Anchored to the script and not to the caller, so a run from inside another
 # checkout reads this repository -- the bug S160 fixed in fastchess.sh, avoided
@@ -781,6 +809,26 @@ if ((sprt_lines != 0)); then
   re_log_unspelt='/[.][.]?/|//'
   ! [[ "$log_path" =~ $re_log_unspelt ]] \
     || fail "the 'Log |' line names [$log_path], which is not the path git names a file by: no '.' or '..' component, no empty one; write it as 'git ls-files adocs/data' prints it"
+
+  # A LOG GIT HOLDS AS A LINK, S405 (S400's fast check). A tracked symbolic
+  # link answered both modes' questions below and was read two ways: under
+  # --message `[[ -f ]]` and the read follow it to the file it names, and by
+  # ref `<ref>:<path>` is the link's own blob, the path it points at -- so a
+  # link to a log, inside the tree or outside it, passed --message, and the
+  # commit it made was refused by ref as no run log. Refused in both modes,
+  # before either reads it, from the entry at exactly that path: the index's
+  # under --message, <ref>'s tree by ref. A log is evidence the commit carries,
+  # and a link carries only a path. No `Log |` line in `git log` at S405's
+  # parent, 48 of them, names a link, and no tracked path is one. A directory
+  # the line names is its own entry by ref and its files' under --message, so
+  # the path must be the entry's: each mode's question below refuses it.
+  if [[ -n "$message_file" ]]; then
+    log_entry="$(git ls-files -s -- "$log_path")"
+  else
+    log_entry="$(git ls-tree "$ref" -- "$log_path")"
+  fi
+  [[ "${log_entry%% *}" != 120000 || "${log_entry#*$'\t'}" != "$log_path" ]] \
+    || fail "the 'Log |' line names [$log_path], which $src_holder holds as a symbolic link, not a file; commit the log itself at that path"
 
   # THE LOG AS THE TREE UNDER TEST HOLDS IT, S350. In message mode that is the
   # working tree's file, which the unstaged refusal above makes the staged one,

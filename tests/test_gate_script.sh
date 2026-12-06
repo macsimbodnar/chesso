@@ -261,9 +261,12 @@
 #      spelt as git names it, each place                   -> GATE-DONE each way
 #  63. the production `probe_deadline`, read from the gate under test
 #                                                          -> a golden
-#  64. the gate sent SIGINT while a binary hangs           -> red inside 5 s, the
+#  64. the gate sent SIGINT while a binary hangs, its deadline 30 s
+#                                                          -> red inside 5 s, the
 #                                                             stub and its child
-#                                                             gone by PID
+#                                                             gone by PID, the
+#                                                             deadline not what
+#                                                             ended it
 #
 # What the build and the suite read outside src/, S404, in an eighth sandbox
 # carrying this repository's .gitignore, each planted file shown read first by
@@ -318,14 +321,35 @@
 #                                                             repository's file
 #                                                             is at its root
 #
-# Usage: test_gate_script.sh <gate.sh> [all|base|standing|tree|inputs]
+# The small remainders of S400, S405, in the seventh sandbox after case 64:
 #
-# Four ctest entries share this file, each under the fast label's 60 s limit:
+#  71. a `Log |` path git holds as a symbolic link, to the log and to no file,
+#      --message and by ref                                -> GATE-FAILED each in
+#                                                             each mode's words;
+#      a directory whose first entry is a link             -> GATE-FAILED as
+#                                                             before S405
+#  72. the gate sent INT, TERM or HUP mid-suite, to its process group, and
+#      TERM to it alone                                    -> its status 128 + n,
+#                                                             one marker naming
+#                                                             the signal, no
+#                                                             bench; a caller
+#                                                             stopped by the INT
+#  73. the parent built for --build-parent past the deadline between two
+#      probes                                              -> GATE-DONE; a binary
+#      answering after the deadline and before twice it    -> GATE-FAILED naming
+#                                                             the deadline
+#
+# Usage: test_gate_script.sh <gate.sh> [all|base|standing|tree|probe|stops|inputs]
+#
+# Six ctest entries share this file, each under the fast label's 60 s limit:
 # `base` runs cases 1 to 43, `standing` the shared sandbox and cases 44 to 56,
-# `tree` cases 57 to 64, `inputs` cases 65 to 70, with the helpers they borrow
-# from the cases before them -- `write_log`, `block`, `called` and
-# `whole_chain` -- defined in all four. `all`, the default, runs every case,
-# as the mutant sets do. An unknown part is refused.
+# `tree` cases 57 to 59, 62 to 64 and 71, `probe` cases 60 and 61 (S405 split
+# them from `tree`, each part keeping its cases' order), `stops` cases 72 and
+# 73, `inputs` cases 65 to 70, with the helpers they borrow from the cases
+# before them -- `write_log`, `block`, `called` and `whole_chain` -- defined in
+# all six.
+# `all`, the default, runs every case, as the mutant sets do. An unknown part
+# is refused.
 
 set -uo pipefail
 
@@ -334,9 +358,9 @@ part="${2:-all}"
 failures=0
 
 case "$part" in
-  all | base | standing | tree | inputs) ;;
+  all | base | standing | tree | probe | stops | inputs) ;;
   *)
-    echo "FAIL: part [$part] is none of all, base, standing, tree, inputs" >&2
+    echo "FAIL: part [$part] is none of all, base, standing, tree, probe, stops, inputs" >&2
     exit 1
     ;;
 esac
@@ -2337,10 +2361,16 @@ r6 reset -q --hard "$c1"
 rm -rf "$tmp/repo6"
 fi
 
-if [[ "$part" == all || "$part" == tree ]]; then
+if [[ "$part" == all || "$part" == tree || "$part" == probe || "$part" == stops ]]; then
 
 # --- The tree a commit holds and a binary that never answers, cases 57 to 64
 # (S400) ---------------------------------------------------------------------
+#
+# Since S405 two parts run them, each in its cases' order, the sandbox built
+# for both and for a third: `probe` cases 60 and 61, `tree` the rest and
+# S405's 71, `stops` S405's 72 and 73. One part read 45 to 54 s of its 60 at
+# nice 10 under a full nice-0 load, and timed out at nice 19 (DEV_MANUAL.md,
+# "The gate").
 #
 # A seventh scratch repository carrying this repository's own .gitignore, so
 # `build-*`, `build` and `.ref-builds` are ignored there as here. Its gate is
@@ -2422,6 +2452,9 @@ if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]] || ! grep -q '^GATE-DO
   fail "57-64 precondition: the sandbox's root, clean, did not pass the whole chain, exit $status: [$(called)]"; show
 fi
 printf 'A documentation change\n' > "$tmp/message_docs.txt"
+fi
+
+if [[ "$part" == all || "$part" == tree ]]; then
 
 # 57. A staged change that left a new source unadded (S400's (a)): src/a.cpp
 #     edited and staged, src/new.cpp written and never added. Until S400
@@ -2596,6 +2629,9 @@ r7 checkout -q -- docs/notes.md
 if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
   fail "59/elsewhere: a flagged file outside src/ was refused, exit $status: [$(called)]"; show
 fi
+fi
+
+if [[ "$part" == all || "$part" == probe ]]; then
 
 # 60. A binary that never answers (S400's (d)): hang7's stub, which waits on
 #     a 20 s sleep it started, against the sandbox's 3 s deadline. Rows
@@ -2735,6 +2771,9 @@ stub7 "$tmp/repo7/build/src/chesso" "$bench7"
 if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]] || ! grep -q '^GATE-DONE 12345 (no functional change)$' "$tmp/out.txt"; then
   fail "61/no newline: a signature on an unterminated last line was not read, exit $status: [$(called)]"; show
 fi
+fi
+
+if [[ "$part" == all || "$part" == tree ]]; then
 
 # 62. A `Log |` path not spelt as git names the file (S400's (e)): S999's
 #     log, tracked, named as `adocs/data/./`, `adocs/data//` and
@@ -2848,7 +2887,26 @@ fi
 #     `build/src/chesso`, and sent SIGINT once the stub has recorded itself
 #     and its sleep: the gate ends within 5 s of the signal, red, with one
 #     marker, and the stub and its sleep are gone. Until S400 the gate waited
-#     the stub out.
+#     the stub out. Since S405 (its (8)) the gate here waits 30 s, not the
+#     sandbox's 3, and a run its deadline ended fails by name: the INT is sent
+#     only once the poll every 0.1 s has seen both PIDs, and when that took
+#     past the 3 s deadline under load, the deadline killed the group and the
+#     trap's kill was never what was tested (S400's G128 survived so, S404).
+#     30 s is past the poll's 15 s and inside the stub's 20 s sleep, so with
+#     no kill from the trap the sleep outlives the gate. And the INT must be
+#     able to reach the gate: a shell started as a background command of a
+#     script without job control inherits SIGINT ignored, bash cannot trap a
+#     signal ignored at entry, and the gate then ignores the INT (S405's first
+#     mutant table, launched so, read 64 and 72 red on every cut; ctest 3.28
+#     restores the default for each test).
+deadline64=30
+sed "s/^probe_deadline=[0-9]*\$/probe_deadline=$deadline64/" "$gate_script" > "$tmp/repo7/tools/gate.sh"
+if [[ "$(grep -c "^probe_deadline=$deadline64\$" "$tmp/repo7/tools/gate.sh")" -ne 1 ]]; then
+  fail "64 precondition: the sandbox's gate does not carry a $deadline64 s deadline"
+fi
+if [[ "$(trap -p INT)" == "trap -- '' "*INT ]]; then
+  fail "64 precondition: SIGINT is ignored in this shell, as in a background command of a script without job control, so no INT reaches the gate; run the suite in the foreground or through ctest"
+fi
 rm -f "$tmp/hang7.pids"
 stub7 "$tmp/repo7/build/src/chesso" "cat > /dev/null
 $(hang7 'chesso bench')"
@@ -2879,6 +2937,243 @@ if [[ "$(wc -l < "$tmp/hang7.pids" 2> /dev/null | tr -d ' ')" != 2 ]]; then
 elif [[ -n "$alive7" ]]; then
   fail "64: the stub or its sleep outlived the interrupted gate: [${alive7//$'\n'/ }]"
 fi
+if grep -qF "within the gate's $deadline64 s deadline" "$tmp/out.txt"; then
+  fail "64: the gate's $deadline64 s deadline ended the run, not the INT, so the trap's kill was not tested"; show
+fi
+sed "s/^probe_deadline=[0-9]*\$/probe_deadline=$deadline7/" "$gate_script" > "$tmp/repo7/tools/gate.sh"
+
+# 71. A `Log |` path git holds as a symbolic link (S405's (1)). Rows
+#     `<link>|<what it names>`: adocs/data/S999_link.log naming S999's log,
+#     committed by case 62, and adocs/data/S999_dangling.log naming no file.
+#     Until S405 the two modes read different text for one block: under
+#     --message `[[ -f ]]` and the read follow the link, so a link to the log
+#     passed and a dangling one was no file; by ref `HEAD:<path>` is the
+#     link's own blob, the path it names, which is no run log (the
+#     precondition reads both). Each is now refused in both modes before
+#     either reads it, in each mode's words, after the suite: the link staged
+#     and not committed under --message, `the staged tree`; committed, `HEAD`
+#     by ref. And the question is the entry's at that very path: a tracked
+#     directory whose first entry is a link, named by the line, is refused as
+#     before S405, as no file under --message and as no blob of HEAD's by ref.
+for row in "S999_link.log|S999_sprt.log" "S999_dangling.log|S999_gone.log"; do
+  IFS='|' read -r link names <<< "$row"
+  ln -s "$names" "$tmp/repo7/adocs/data/$link"
+  r7 add "adocs/data/$link"
+  line_Log="Log | adocs/data/$link"
+  block > "$tmp/message71.txt"
+  if [[ "$(r7 ls-files -s -- "adocs/data/$link" | cut -d' ' -f1)" != 120000 ]] \
+     || { [[ "$names" == S999_sprt.log ]] && [[ ! -f "$tmp/repo7/adocs/data/$link" ]]; }; then
+    fail "71/$link precondition: the index does not hold a link, or the link does not reach the log"
+  fi
+  for how in message ref; do
+    if [[ "$how" == ref ]]; then
+      r7 commit -q -F "$tmp/message71.txt"
+      if [[ "$(r7 cat-file blob "HEAD:adocs/data/$link")" != "$names" ]]; then
+        fail "71/$link precondition: HEAD's blob for the link is not the path it names"
+      fi
+      status="$(run_gate_in "$tmp/repo7")"
+      holder71="HEAD"
+      r7 reset -q --hard HEAD^
+    else
+      status="$(run_gate_in "$tmp/repo7" --message "$tmp/message71.txt")"
+      holder71="the staged tree"
+    fi
+    if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+       || ! grep -qF "GATE-FAILED: the 'Log |' line names [adocs/data/$link], which $holder71 holds as a symbolic link, not a file" "$tmp/out.txt"; then
+      fail "71/$link/$how: a log path git holds as a link was not refused as one in its mode's words, exit $status: [$(called)]"; show
+    fi
+  done
+  r7 reset -q --hard
+  rm -f "$tmp/repo7/adocs/data/$link"
+done
+mkdir -p "$tmp/repo7/adocs/data/S999_links"
+ln -s ../S999_sprt.log "$tmp/repo7/adocs/data/S999_links/a.log"
+cp "$tmp/repo7/adocs/data/S999_sprt.log" "$tmp/repo7/adocs/data/S999_links/b.log"
+r7 add adocs/data/S999_links
+r7 commit -q -m "a directory of logs, its first entry a link"
+line_Log="Log | adocs/data/S999_links"
+block > "$tmp/message71.txt"
+if [[ "$(r7 ls-files -s -- adocs/data/S999_links | head -n 1 | cut -d' ' -f1)" != 120000 ]]; then
+  fail "71/directory precondition: the directory's first entry is not a link"
+fi
+for how in message ref; do
+  if [[ "$how" == ref ]]; then
+    r7 commit -q --allow-empty -F "$tmp/message71.txt"
+    status="$(run_gate_in "$tmp/repo7")"
+    words71="GATE-FAILED: the log [adocs/data/S999_links] is not tracked in HEAD's tree"
+    r7 reset -q --hard HEAD^
+  else
+    echo 71 >> "$tmp/repo7/docs/notes.md"
+    r7 add docs/notes.md
+    status="$(run_gate_in "$tmp/repo7" --message "$tmp/message71.txt")"
+    words71="GATE-FAILED: the 'Log |' line names [adocs/data/S999_links], which is not a file in this repository"
+    r7 reset -q --hard
+  fi
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] || ! grep -qF "$words71" "$tmp/out.txt"; then
+    fail "71/directory/$how: a directory named by the line, its first entry a link, was not refused as before S405, exit $status: [$(called)]"; show
+  fi
+done
+r7 reset -q --hard HEAD^
+rm -rf "$tmp/repo7/adocs/data/S999_links"
+line_Log="Log | adocs/data/S999_sprt.log"
+fi
+
+if [[ "$part" == all || "$part" == stops ]]; then
+
+# 72. The gate stopped by a signal mid-suite (S405's (2)). Until S405 bash ran
+#     the exit trap with `$?` read as 0 after INT, TERM or HUP (S167's form,
+#     seen by S400's fast check), so the gate printed `GATE-FAILED: exited 0`
+#     while it ended 130, 143 or 129. Rows `<signal>|<status>|<sent to>|<the
+#     stub's sleep>`: the sandbox's clang-format.sh, the suite's last call,
+#     records itself and the sleep it waits on in hang7.pids, and once it has,
+#     the signal is sent. To the gate's process group, as a Ctrl-C or a
+#     hangup sends it, which reaches the stub too: the gate ends within 5 s,
+#     its status the shell's 128 + n, one marker naming the signal and the
+#     status, nothing called after the format check. A Ctrl-C reaches a script
+#     that runs the gate as well, and bash carries on after a command that
+#     exited 130 and stops after one that died of SIGINT: so the INT row runs
+#     the gate from a caller that prints a line after it, which must not be
+#     printed. And TERM sent to the gate alone, as `kill <pid>` sends it: bash
+#     runs a trap between commands, so the gate acts once the running suite
+#     command ends, the stub's 2 s here, in the same words and status. The
+#     INT row needs SIGINT not ignored here, as case 64 does, for its reason,
+#     and the HUP row SIGHUP, which `nohup` sets ignored.
+for signal in INT HUP; do
+  if [[ "$(trap -p "$signal")" == "trap -- '' "*"$signal" ]]; then
+    fail "72/$signal precondition: SIG$signal is ignored in this shell, as under nohup or in a background command of a script without job control, so no $signal reaches the gate; run the suite in the foreground or through ctest"
+  fi
+done
+for row in "INT|130|group|20" "TERM|143|group|20" "HUP|129|group|20" "TERM|143|alone|2"; do
+  IFS='|' read -r signal code target nap <<< "$row"
+  rm -f "$tmp/hang7.pids"
+  cat > "$tmp/repo7/clang-format.sh" << STUB
+#!/bin/sh
+echo "clang-format.sh \$*" >> "$calls"
+echo \$\$ > "$tmp/hang7.pids"
+'$sleep_bin' $nap &
+echo \$! >> "$tmp/hang7.pids"
+wait
+exit 0
+STUB
+  : > "$calls"
+  (
+    set -m
+    cd "$tmp/repo7" || exit 127
+    if [[ "$signal" == INT ]]; then
+      PATH="$tmp/stub" bash -c './tools/gate.sh; echo "the caller went on after the gate, status $?"' > "$tmp/out.txt" 2>&1 &
+    else
+      PATH="$tmp/stub" ./tools/gate.sh > "$tmp/out.txt" 2>&1 &
+    fi
+    job72=$!
+    tries=0
+    while ((tries < 150)) && [[ "$(wc -l < "$tmp/hang7.pids" 2> /dev/null | tr -d ' ')" != 2 ]]; do
+      "$sleep_bin" 0.1
+      tries=$((tries + 1))
+    done
+    echo "$SECONDS" > "$tmp/signal72.at"
+    if [[ "$target" == group ]]; then
+      kill -"$signal" -- "-$job72"
+    else
+      kill -"$signal" "$job72"
+    fi
+    wait "$job72"
+  ) > /dev/null 2>&1
+  status=$?
+  elapsed72=$((SECONDS - $(cat "$tmp/signal72.at")))
+  limit72=5
+  [[ "$target" == group ]] || limit72=$((nap + 5))
+  pids72="$(wc -l < "$tmp/hang7.pids" 2> /dev/null | tr -d ' ')"
+  gone7 > /dev/null
+  if [[ "$pids72" != 2 ]]; then
+    fail "72/$signal/$target precondition: the suite's stub did not record itself and its sleep"
+  fi
+  if [[ "$status" -ne "$code" || "$(failed_markers)" -ne 1 ]] \
+     || ! grep -qxF "GATE-FAILED: stopped by SIG$signal, exit $code" "$tmp/out.txt" \
+     || [[ "$(called)" != "build:build test:build build:build-tune test:build-tune format" ]]; then
+    fail "72/$signal/$target: the gate stopped by SIG$signal mid-suite did not end $code with one marker naming the signal and nothing called after the suite's, exit $status: [$(called)]"; show
+  fi
+  if grep -qF 'the caller went on after the gate' "$tmp/out.txt"; then
+    fail "72/$signal/$target: the script that ran the gate went on after the Ctrl-C, so the gate did not die of SIG$signal"; show
+  fi
+  if ((elapsed72 >= limit72)); then
+    fail "72/$signal/$target: the gate took $elapsed72 s after SIG$signal, the suite's stub sleeping $nap s"
+  fi
+done
+cp "$tmp/repo/clang-format.sh" "$tmp/repo7/clang-format.sh"
+
+# 73. The probe's clock (S405's (5) and (6), the two cuts S400's second fast
+#     check found surviving S400's rows). The deadline counts from each
+#     probe's own start, not the gate's first: P73, a documentation commit,
+#     and S73 over it claiming `No functional change`, by ref with
+#     --build-parent and no cached parent, so the gate builds the parent
+#     between the bench and the parent's bench -- minutes in a real run, here
+#     the cmake stub's 4 s past the 3 s deadline -- and the parent's bench is
+#     read whole, GATE-DONE (no functional change); the precondition that the
+#     parent was built between the two benches and that the gate ran past the
+#     deadline. And the deadline is the deadline, not twice it, which case
+#     60's 10 s allows for load: a binary that answers 5 s into its bench,
+#     past the 3 s deadline and before 6 s, is refused naming the deadline,
+#     inside those 10 s.
+echo 73 >> "$tmp/repo7/docs/notes.md"
+r7 add docs/notes.md
+r7 commit -q -m "P73, a documentation change"
+p73="$(r7 rev-parse --short HEAD)"
+echo s73 >> "$tmp/repo7/src/a.cpp"
+r7 add src/a.cpp
+r7 commit -q -m "S73, a src change that claims no functional change
+
+No functional change"
+stub7 "$tmp/parent73" "$bench7"
+cat "$tmp/stub/cmake" > "$tmp/cmake73.saved"
+cat > "$tmp/stub/cmake" << STUB
+#!/bin/sh
+echo "cmake \$*" >> "$calls"
+case "\$1 \$2" in
+  "--build "*/.ref-builds/*)
+    '$sleep_bin' 4
+    mkdir -p "\$2/src"
+    cat '$tmp/parent73' > "\$2/src/chesso"
+    chmod +x "\$2/src/chesso"
+    ;;
+esac
+exit 0
+STUB
+rm -rf "$tmp/repo7/.ref-builds"
+started7=$SECONDS
+status="$(run_gate_in "$tmp/repo7" --build-parent)"
+elapsed7=$((SECONDS - started7))
+calls73="$(called)"
+cat "$tmp/cmake73.saved" > "$tmp/stub/cmake"
+r7 worktree remove --force ".ref-builds/$p73" > /dev/null 2>&1
+rm -rf "$tmp/repo7/.ref-builds"
+r7 worktree prune
+if [[ "$calls73" != "$whole_chain [cmake -S "*"/.ref-builds/$p73 -B "*"/.ref-builds/$p73/build -DCMAKE_BUILD_TYPE=Release] [cmake --build "*"/.ref-builds/$p73/build --target chesso -j8]"* ]] \
+   || ((elapsed7 <= deadline7)); then
+  fail "73/fresh parent precondition: the parent was not built after the bench, or the gate did not run past the $deadline7 s deadline ($elapsed7 s): [$calls73]"; show
+fi
+if [[ "$status" -ne 0 || "$calls73" != *"/build --target chesso -j8] bench" ]] \
+   || ! grep -q '^GATE-DONE 12345 (no functional change)$' "$tmp/out.txt"; then
+  fail "73/fresh parent: the parent's bench after a build longer than the $deadline7 s deadline was not read whole, exit $status after $elapsed7 s: [$calls73]"; show
+fi
+stub7 "$tmp/repo7/build/src/chesso" "cat > /dev/null
+echo 'chesso bench' >> '$calls'
+'$sleep_bin' 5
+echo 'bestmove e2e4'
+echo '12345 nodes 999 nps'"
+started7=$SECONDS
+status="$(run_gate_in "$tmp/repo7")"
+elapsed7=$((SECONDS - started7))
+stub7 "$tmp/repo7/build/src/chesso" "$bench7"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "GATE-FAILED: [build/src/chesso] did not end 'bench' within the gate's $deadline7 s deadline" "$tmp/out.txt"; then
+  fail "73/twice: a binary answering 5 s into its bench, past the $deadline7 s deadline and before twice it, was not refused naming the deadline, exit $status after $elapsed7 s: [$(called)]"; show
+fi
+if ((elapsed7 >= 10)); then
+  fail "73/twice: the gate took $elapsed7 s over a binary answering 5 s into its bench, with a $deadline7 s deadline"
+fi
+fi
+
+if [[ "$part" == all || "$part" == tree || "$part" == probe || "$part" == stops ]]; then
 rm -rf "$tmp/repo7"
 fi
 

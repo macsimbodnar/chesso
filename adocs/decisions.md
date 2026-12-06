@@ -19714,3 +19714,46 @@ Rejected:     A marker inside a step file that tells the table not to read it: a
 Consequences: The self-test stays at 149 checks, one of them widened; `S358_script_mutants.txt` reads 171 of
               171. A ruling on a reading (the owner's question of S406) is not this rule: it takes effect
               through a tracked list the table reads, in the step filed on the owner's answer.
+
+## DEC-404  2026-12-06  The gate owes nothing to a probed binary's child, a signal ignored at its start stays ignored, and what S405's check left goes to S408
+Tags:         gate, signals, probe, tests, mutants, s405, s403, s408, dec-171, dec-141
+Context:      S405's accept (3) asks for a handler with a case, or a decision. Its implementer showed four things
+              with the gate's own probe and its fast check reproduced them: a child of a probed binary that
+              leaves the binary's process group is not killed at the deadline or by the exit trap; with `stty
+              tostop` a probed binary writing to the terminal is stopped and the gate reports the deadline; bash
+              runs a trap only between commands, so a signal sent to the gate's PID alone waits for the running
+              suite command; and bash cannot trap a signal that was ignored when the shell started, so a gate
+              started as a background job of a script keeps SIGINT ignored and one under `nohup` SIGHUP. The
+              last voided S405's first two mutant tables. The fast check made fifteen cuts of its own: four
+              survive today's tests (K01, K06, K08, K24), and it found the guard test blind to more than its
+              text said. S405's second round found that with stderr closed the exit trap's `echo` fails under
+              `set -e` and the gate exits 1 where the gate before S405 died of the signal.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **The gate does not follow a probed binary's children.** `src/` starts no process, and
+              `tests/test_src_starts_no_process.py` holds that premise for the names and suffixes
+              `DEV_MANUAL.md` lists, with what it does not see listed beside them. Revisit when the engine
+              starts a process.
+              (2) **`stty tostop` is documented with its remedy, not handled.**
+              (3) **A signal to the gate's PID alone acts when the running suite command ends; to its group, at
+              once.** The group form is the documented way to stop a gate.
+              (4) **A signal ignored when the gate started stays ignored, and the gate says nothing about it at
+              its start.** A detached gate is stopped by TERM to its group. Cases 64 and 72 fail by name when
+              they are started that way, and the mutant script restores both handlers.
+              (5) **The four surviving cuts and the closed-stderr exit go to S408**, by an amendment to its step
+              file, where the next mutant table run is: a by-ref link row with HEAD elsewhere, the marker read
+              on stderr apart, case 73's bound, the guard's other suffixes, and `|| true` on the trap's two
+              `echo`s with a row that sees the gate die of the signal with stderr closed.
+Why:          Each handler would cost platform-specific code in a script that also runs on bash 3.2, for a case
+              the engine cannot produce today, while the documented stop already works at once.
+Rejected:     Tracking a binary's descendants: bash 3.2 and macOS give no cgroup and no subreaper, and a `ps`
+              walk races the reparenting. Routing the binary's stderr through the gate, or probing in the
+              terminal's foreground group: the first reorders the probe's output, the second loses the group
+              kill S400 built. Running every suite command in the background and waiting on it: it moves the
+              risk into seven call sites to save a wait the group form avoids. A note at the gate's start when
+              INT or HUP is ignored: the coordinator's gates run in the background, so it would print on
+              nearly every run. Fixing the four survivors and the closed-stderr exit inside S405: each edits
+              `tools/gate.sh` or its test and so owes the 91-minute mutant table again, which S408 already
+              owes.
+Consequences: S403's step file gains item (7), the `probe` and `stops` parts and S405's traps on bash 3.2.
+              S408's step file gains items (S405-a) to (S405-e). Until S408 lands, a gate stopped by a signal
+              with its stderr closed exits 1 and prints no marker; nothing here runs a gate that way.

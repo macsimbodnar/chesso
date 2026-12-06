@@ -556,11 +556,45 @@ set_tests_properties(test_gate_standing PROPERTIES LABELS "fast" TIMEOUT 60)
 # spelt as git names the file; and the production deadline as a golden. It
 # copies this repository's .gitignore, so it reads the source tree. An entry
 # of its own because cases 1 to 43 already read 20 to 29 s of their 60 near
-# idle, and these wait out three 3 s deadlines.
+# idle, and these wait out three 3 s deadlines. Since S405 cases 60 and 61 are
+# the next entry's, and S405's 71 is here, a `Log |` path that is a link.
 add_test(NAME test_gate_tree
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh tree)
 set_tests_properties(test_gate_tree PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S405: the same file's `probe` part, cases 60 and 61 -- a binary that never
+# answers, its output cut short -- split from `tree`, in the same sandbox and
+# their own order, because that part read 45 to 54 s of its 60 at nice 10
+# under 12 busy loops at nice 0, and timed out at nice 19; case 60 waits out
+# four 3 s deadlines, a 1 s answer and a 4 s suite.
+add_test(NAME test_gate_probe
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh probe)
+set_tests_properties(test_gate_probe PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S405: the same file's `stops` part, cases 72 and 73 -- the gate stopped by
+# INT, TERM or HUP mid-suite, ending 128 + n with a marker naming the signal;
+# and the probe's clock, counted from each probe's start and not doubled --
+# in the same sandbox. An entry of its own so that neither entry above takes
+# S405's waits.
+add_test(NAME test_gate_stops
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh stops)
+set_tests_properties(test_gate_stops PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S405: the engine starts no process -- no fork, exec, posix_spawn, popen,
+# system, setsid, daemon or clone call in the C and C++ sources git tracks
+# under src/, comments and literals blanked first. The gate's probe kills a
+# binary's process group and nothing outside it, and S405 recorded that rather
+# than handled it on this premise, so a call added under src/ turns this red
+# and the decision is revisited. Each name is first shown found when planted
+# in a sandbox copy of src/, and each non-call form shown passing. About 1 s,
+# stdlib only, nothing built.
+add_test(NAME test_src_starts_no_process
+         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_src_starts_no_process.py
+                 ${CMAKE_SOURCE_DIR})
+set_tests_properties(test_src_starts_no_process PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S404: the same file's `inputs` part, cases 65 to 70 -- an untracked file
 # under tests/, tools/ or cmake/, inside the doctest submodule, or at the root
