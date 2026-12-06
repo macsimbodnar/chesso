@@ -19686,3 +19686,31 @@ Consequences: `test_gate_inputs` is the fourth gate entry; 84 fast tests in each
               (it survived twice, at six jobs near load 7 and at four jobs at nice 10): S405's amendment owns
               it, and S404's table reads 288 of 288 at its own run's load. S403 also runs the `inputs` part on
               the MacBook and records its clang-format version.
+
+## DEC-403  2026-12-06  A step that settles named entries is no record for the archive table
+Tags:         archive, tuning, records, exclude, s358, s406, dec-235, dec-386, dec-401
+Context:      `adocs/data/S358_archive_table.py` reads tracked text and commit messages as records: an entry of
+              `.tuning/` a done step's record names is a finished run, and one an open step's record names is
+              held (`named by open S<nnn>`). S406 settles the units S358 left held or unnamed, so its step
+              file names thirteen of them. Read as a record it would hold them while open and name them as its
+              own runs once done, the opposite of what the step is for. S358's own files are read as no record
+              for the same reason (`EXCLUDE`, DEC-401).
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **`EXCLUDE` reads S406's step file as no record, in every plan state**, as it reads S358's.
+              (2) **Nothing else of S406 is excluded**: its files under `adocs/data/` (the trees' rebuild
+              record, the proposed rulings, the list of the 51 runs) stay records, and so does every other
+              step's file. The self-test holds both ends: the case is red without the rule, and another step's
+              file, one before it and one after (S405, S407), still reads as a record (S406's cuts Y01 to Y05).
+              (3) **The rule is by name, one step at a time.** A later step that settles named entries adds its
+              own name with its own self-test case and cut; no pattern over step ids is taken.
+Why:          A step whose subject is the list would otherwise change the list by being written, and a
+              pattern wide enough to spare the next such step would silence an open step's hold on its own
+              runs, which is the hold that keeps unfinished work on the disk.
+Rejected:     A marker inside a step file that tells the table not to read it: any step could then take its
+              runs off the hold by a line of text. Keeping S406's file a record and listing its thirteen units
+              in `S358_hold.tsv` by hand: a second list to keep true. A pattern over ids (`S40[0-9]_`): it
+              passes the self-test S406's first round shipped, and would have read open S405's file as no
+              record.
+Consequences: The self-test stays at 149 checks, one of them widened; `S358_script_mutants.txt` reads 171 of
+              171. A ruling on a reading (the owner's question of S406) is not this rule: it takes effect
+              through a tracked list the table reads, in the step filed on the owner's answer.

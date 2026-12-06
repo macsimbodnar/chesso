@@ -1,5 +1,5 @@
-# S358: adocs/data/S358_script_mutants.py's 166 cuts of adocs/data/S358_archive_table.py
-# script sha256 9c24a404fa149296c3617bb471878d9ea30f5992302ab527bffca009a92b6524, python 3.12.3
+# S358: adocs/data/S358_script_mutants.py's 171 cuts of adocs/data/S358_archive_table.py
+# script sha256 79fe2c20f577ff99d6c7f1d3c28d8637cd3ffd0d7023cac104fc53156c13e47f, python 3.12.3
 # a cut is killed when its --self-test exits non-zero; "git N": the git processes its test started;
 # each ran in a decoy repository of its own, its working directory and TMPDIR inside it, with HOME
 # and an inherited GIT_DIR, GIT_INDEX_FILE and GIT_WORK_TREE of its own; the uncut test passed so,
@@ -171,4 +171,9 @@ X10 the test's working directory left the caller's                 killed   git 
 X11 the script's ls-files loses its -C                             killed   git  7 dies: subprocess.CalledProcessError
 X12 the script's log loses its -C                                  killed   git  8 dies: subprocess.CalledProcessError
 X13 the script's HEAD read loses its -C                            killed   git 11 dies: subprocess.CalledProcessError
-S358-MUTANTS 166/166 killed; no cut moved its home, its trap or its decoy
+Y01 S406's step file read as a record                              killed   git 23 FAIL near misses and own output
+Y02 S406's data files read as no record                            killed   git 23 FAIL S406's step file is no record, its data files and near names are
+Y03 S406's exclusion unanchored at its start                       killed   git 23 FAIL S406's step file is no record, its data files and near names are
+Y04 S406's exclusion without its underscore                        killed   git 23 FAIL S406's step file is no record, its data files and near names are
+Y05 S406's exclusion widened to its sibling steps                  killed   git 23 FAIL S406's step file is no record, its data files and near names are
+S358-MUTANTS 171/171 killed; no cut moved its home, its trap or its decoy

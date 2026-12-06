@@ -7,6 +7,129 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-06, by hand.
 
+## 2026-12-06 19:29: S406 closed, nothing deleted, two questions for the owner on what it settled; DEC-403; S405 in progress; S126's landing and S351 still held
+
+- **S406 is closed** (this commit), in two rounds after two fast checks; the coordinator's gate on the commit ran both builds and the format check, the step's own worktree having run only what needs no compile. Nothing deleted from `.tuning/` or the owner's folder; 27 archives added, each built under `.tuning/coord/S406/build/`, `xz -t` and `sha256sum -c` passed there, members held to the manifest, moved then sidecar, `sha256sum -c` again in the folder; the folder listing before and after differs only by those 54 names. (a) Five of the seven trees in `coord/S119_files` and `coord/S101` rebuild from commits and read TREE-SAME (`adocs/data/S406_trees_rebuilt.md`); `guards_clone` (scratch `f19b29f`) and `costtree` are archived as sources, extracted whole and compared; neither unit becomes a candidate (the table holds by archive; 33.5 MB and 317.4 MB of files that are not binaries stay unheld, mostly `guards_clone/.git`, whose only commit missing from the main repository is `f19b29f`, a 74865-byte bundle). (b) Rulings proposed, none decided (`adocs/data/S406_rulings.md`): all final but `S124_adjudication.py` (S126 runs it), the five links proposed final; **the owner's question is below**; if ruled, at most thirteen units become candidates and `coord/S101` only loses its hold; `--verify` passes on the thirteen (2026-12-06 18:55 and 18:56); nothing makes the table read a ruling yet (proposed step). (c) The 51 unnamed runs named and archived, none scratch (`adocs/data/S406_unnamed_runs.tsv`; the six held by content name their members). The table reads S406's step file as no record and another step's file as a record (self-test 149, red first; cuts 171 of 171). Re-derived 19:26 on `ed693f8` with S406 done: the 51 `archived whole`, no `no record` left, `coord/S119_files` `archived in part`, `coord/S406` `not a run` (the fast check's `rv/` is down to 2.2 MB), A1 and A2 S358's line for line; `--verify` OK on the 51 and on S358's thirteen candidates at 18:35 and 18:37. Against round one's 18:09 reading only S407's landing and S406's close moved anything: `coord/S126` has six more records (S407's), still `hold`; `coord/S407` is named by S407's done file and still reads `not a run`, as the table's rules want for a closed step's coordination folder with no match in it.
+- **DEC-403 is the coordinator's ruling at this close, shown to the owner**: the archive table reads S406's step
+  file as no record, by name, as it reads S358's; nothing else of S406 and no other step's file is excluded.
+- **Two steps wait for the owner's answers below and are not filed**: the table reads the owner's rulings from a
+  tracked list (on the first question, unless the answer is "keep every read"), and the two tree units brought to a
+  candidate or ruled kept (on the second).
+- **S405 is in progress** in `/home/max/ws/chesso-s405`; its mutant table (344 cuts) was still running at this
+  close, expected to end about 20:30. **S126's landing and S351 are still held** on the owner's two answers of the
+  section below (S407's question in its final form, and the flat-column question).
+
+**First question for the owner, from S406.** **Do you rule final the readings S406 proposes final? Fourteen units would lose every hold; thirteen of them could
+then become removal candidates once the table reads the ruling, and `coord/S101` would only lose its hold.**
+
+*Why it is needed.* S358 found fifteen units in `.tuning/`, 3351924736 bytes, held only by a tracked script's read
+or by links into one. Of the 25 hold reasons, 16 run through a text file tied to the script that names the unit
+(`S347_machine_hours.txt`, S258's pair lists, the mate-PV and gauntlet readings' outputs), 8 are a literal in the
+script's code, and one is `coord/S152`'s five links. Twelve units are already held whole by archives and
+`coord/S263_files` whole but for 15 binaries. `coord/S101` is not: 9782 files that are not binaries, 317431319
+bytes, `guards_clone/.git` the bulk, are in no archive, so no ruling here makes it a candidate (proposed step 2 is
+about it). Whether a reading is finished is a judgement about the project's future work, not something the files
+show, and a release is the owner's (DEC-386 (6)). S392's cut would otherwise meet them undecided.
+
+*The proposal* (`adocs/data/S406_rulings.md` has each reason). Final: `S347_machine_hours.py`, `S258_reread.py`,
+`S379_census.py`, `S152_gauntlet_reading.py`, `S375_reading.sh`, `S380_causes.py`, `S380_stage.sh`,
+`S335_findings.sh`, `S336_records.sh`, `S124_partA_segments.py`, `S121_sprt_mate_pvs.py`, `S296_sprt_mate_pvs.py`,
+`S267_gauntlet_reading.py`, and the five links in `coord/S152` (S152's smoke fixtures). Kept: `S124_adjudication.py`,
+which S126, open, runs against part A's run. Each final reading's step is done and its output committed; only S126
+and S372 among the open steps cite any of these scripts, and S372 takes S347's method and committed table, not its
+inputs.
+
+The units, by name with bytes on disk, and what each would read if you rule as proposed:
+
+| unit | bytes | held by | would read |
+|---|---:|---|---|
+| `spsa_s261_20261013_123913` | 183042048 | S347 | A1 |
+| `sprt_s136_20261028_003559` | 128708608 | S347 | A1 |
+| `sprt_s292_20261022_232728` | 145539072 | S347 | A1 |
+| `sprt_s296_20261027_000443` | 113258496 | S347, S121's and S296's mate-PV readings | A1 |
+| `sprt_s097_v1_20260921_045106` | 115494912 | S258 | A1 |
+| `sprt_s236_v2_20260923_180311` | 234119168 | S258 | A1 |
+| `s152_second_20261202_175610` | 234065920 | S379 | A1 |
+| `s375_ext_10_0.2_20261203_125817` | 142233600 | S379 | A1 |
+| `s152_gauntlet_20261202_133616` | 185393152 | S379, S152's reading, S375's reading | A1 |
+| `s380` | 229273600 | S380's causes and stages | A1 |
+| `s335` | 146374656 | S335's findings, S336's records | A1 |
+| `s267_gauntlet_20261201_070037` | 101142528 | S267's reading, five links | A1 |
+| `coord/S263_files` | 196071424 | S347 | A2 (15 binaries, 20496472 bytes, in no archive) |
+| `coord/S101` | 1043001344 | S347 | `archived in part`, no candidate: loses its hold only (317431319 bytes not binaries in no archive) |
+| `sprt_s124_20261112_060554` | 154206208 | S124's two readings, one kept | held |
+
+*What each answer implies.*
+
+- **A. Rule as proposed** (recommended). Thirteen units can become candidates, twelve A1 (1958645760 bytes) and
+  `coord/S263_files` A2 under `--allow-binaries`, but only after the step that teaches the table to read rulings
+  (proposed; until then nothing moves), and removal stays a second ruling on the re-derived list. `coord/S101`
+  loses its hold and stays `archived in part`. Cost: that step, agent work and minutes of machine. Risk: re-running
+  any of these readings later needs its unit restored first, one `tar` command each (the candidates file prints
+  it); until another machine holds the archive, the folder and the runs sit on one filesystem (DEC-401 (4)). A
+  re-run that forgets the restore does not always fail: `S347_machine_hours.py` finds `coord/S263_files` and
+  `coord/S101` by walking `.tuning/` for pid files, so after a removal it silently drops their rows (it stops only
+  on `spsa_s261`, its one literal, and its three SPRT rows come from `git log`).
+  Unmeasured: no unit has been removed and restored. `--verify`, every archive read whole, was run on the thirteen
+  on 2026-12-06 and passed: the twelve at 18:55:00, `coord/S263_files` under `--allow-binaries` at 18:56:57. DEC-401
+  (2) asks for it again just before any removal, so today's pass covers nothing then.
+- **B. Rule some final, unit by unit.** A unit becomes a candidate only when every one of its holders is ruled final;
+  `sprt_s296` and `s152_gauntlet` have three holders each, `s335` and `s380` two scripts, `s267_gauntlet` a script
+  and the links. Cost: as A. Risk: a partial ruling can release fewer units than it seems to, since one kept holder
+  keeps the unit; each ruling has to be read against the unit's hold lines in the table. Unmeasured: how many units
+  and bytes a given subset releases is not computed here; the table gives it once it reads the list. `--verify` as
+  in A, for the units released.
+- **C. Keep every read.** Nothing moves; 3351924736 bytes stay on the disk, 2154717184 of them (the thirteen)
+  otherwise candidates. Cost: nothing now. Risk: S392's cut meets them held and has to find its space elsewhere or
+  ask again; the question comes back at every cut. Unmeasured: whether S392's cut needs these 2.15 GB; S406 did not
+  measure the disk's need.
+
+Recommendation: A. Every proposed-final reading has its output committed and no open step re-runs it over the raw
+run; the one read an open step needs, S124's adjudication for S126, is kept. Its weakest point: "no open step
+re-runs it" is a search for each script's and unit's name over the open steps. Nine of the thirteen proposed-final
+scripts take the run they read as an argument (S152's and S267's gauntlet readings, S121's and S296's mate-PV
+readings, `S124_partA_segments.py`, `S380_causes.py` and `S380_stage.sh`, `S375_reading.sh`, `S335_findings.sh`
+through its `DIR`), and DEC-401 (5) puts such a reading beyond any search of the tree. A step not yet written, or a
+re-run by hand, could give one of them its run without naming it. By the committed outputs and done files, seven of
+the twelve A1 units were given to one of the nine that way: `sprt_s136` (`S296_sprt_mate_pvs.py`,
+`S136_sprt_mate_pvs.txt` lines 47, 70, 89, 127), `sprt_s296` (`S296_sprt_mate_pvs.py`, `S296_sprt_mate_pvs.txt`
+line 42 on; `S121_sprt_mate_pvs.py`, `S121_sprt_mate_pvs.txt` line 465), `s152_second` (`S375_reading.sh`, S375's
+done file lines 526 and 801; `S152_gauntlet_reading.py` as `--beside`, `S152_second_reading.txt` line 1;
+`S380_causes.py`, `S380_zero.txt` line 18), `s375_ext_10` (`S375_reading.sh`, `S375_ext_10_reading.txt` line 1;
+`S380_causes.py`, `S380_zero.txt` line 19), `s152_gauntlet` (`S152_gauntlet_reading.py`, `S152_gauntlet_reading.txt`
+line 1; `S380_causes.py`, `S380_zero.txt` line 17), `s380` (`S380_stage.sh` and `S380_causes.py`, `S380_ledger.tsv`)
+and `s335` (`S335_findings.sh`, `S335_findings.txt` lines 11, 64, 117). The table credits `s152_second` and
+`s375_ext_10` to `S379_census.py`'s literals alone and `sprt_s136` to S347 alone. The class reaches past the thirteen
+scripts too: `S152_reading.sh` took `s152_second` and `s152_gauntlet` as arguments (`S152_second_reading.txt` and
+`S152_gauntlet_reading.txt`, line 1 each) and is outside any ruling, because no hold line names it for them; so is
+`S267_gauntlet_solve.sh`, given `s267_gauntlet` (`S267_gauntlet_reading.txt` line 7). If such a re-run happens, the
+cost is a restore before it, which DEC-401 (5) already requires; S347 shows that a re-run without one can also pass
+quietly with rows missing. `S258_reread.py` and `S379_census.py` find their runs by fixed lists and stop on a missing
+PGN; S347 walks `.tuning/` and `git log` and has one literal.
+
+**Second question for the owner, from S406: what becomes of the two tree units?**
+
+- **Why it is asked.** `coord/S119_files` (828116992 bytes) and `coord/S101` (1043001344 bytes) hold files that are
+  not binaries and that no archive holds: 4782 files, 33543446 bytes, and 9782 files, 317431319 bytes, of which
+  `guards_clone/.git` is 310484008. So neither can become a removal candidate whatever is ruled on the readings,
+  and S392's cut meets them undecided. Five of their seven source trees rebuild from commits the repository holds
+  (`adocs/data/S406_trees_rebuilt.md`); the other two have their sources archived. Whether a scratch clone's
+  repository is worth keeping is not the agent's to settle.
+- **(i) Keep both on the disk.** Nothing changes; 1.87 GB stay, and the question returns at the cut.
+- **(ii) Archive the files that are not binaries, by S358's procedure** (recommended). About 351 MB more in the
+  owner's folder; each unit then reads archived whole but for its binaries and can become a candidate under
+  `--allow-binaries` on a later ruling. No rule of the table changes. Leaves unmeasured: nothing beyond what
+  `--verify` reads.
+- **(iii) The table learns that a tree rebuilt from a commit counts as held.** A new rule with its self-test and
+  cuts; nothing more is archived for the five rebuilt trees. Risk: the table then trusts a recipe and a digest
+  where today it trusts bytes in an archive.
+- **(iv) The scratch commit kept as a bundle in place of `guards_clone/.git`.** Of that clone's 1228 commits only
+  its head `f19b29f` is missing from the main repository, counting what its refs reach; a bundle of it is 74865
+  bytes. 23 more commits are reachable only from its reflog and are not in the bundle. By itself it leaves the
+  unit `archived in part`: it needs (iii), or a ruling that the bundle stands for the `.git`, with it.
+- **Recommendation: (ii).** It is the procedure already proved 27 times in this step and adds no rule. Its weakest
+  point: 310 MB of archive for a `.git` whose only content the main repository lacks is one commit.
+
 ## 2026-12-06 17:47: S407 closed, the owner's question on `test_tuner_gradient` put in its final form; S409 and S410 filed; S405 and S406 in progress; S126's landing and S351 still held
 
 - **S407 is closed** (this commit), rounds two to four on three checks; round four, text only, on the third check's

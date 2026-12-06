@@ -879,7 +879,7 @@ set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # a file changed in place and on a short file held at another path, a unit's
 # spelling and its real path, a unit through any symlink, the restore commands,
 # and `main()` and `render()` driven end to end on the planted folders.
-# 148 checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
+# 149 checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
 # helpers checked to lie in its temporary directory, which is its working
 # directory while it runs; git, the test's and the script's, in an environment
 # built from nothing (the caller's PATH, a planted home, the user's and the

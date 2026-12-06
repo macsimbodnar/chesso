@@ -74,6 +74,10 @@ The sets:
     directory left the caller's (X10); each of the script's own git calls
     without its `-C` (X11 to X13), which the working directory and the
     ceiling stop.
+  Y01 to Y05: S406's rule, its step file read as no record: the exclusion
+    dropped (Y01), widened to its data files (Y02), unanchored at its start
+    (Y03), without the underscore that ends the step's id (Y04), and widened
+    to its sibling steps' files (Y05).
 
 Not cut, and why:
   - the git guard's call where the planted environment is set up, and its
@@ -617,6 +621,21 @@ MUTANTS = [
     ("X13 the script's HEAD read loses its -C",
      "    head = subprocess.run(['git', '-C', args.repo, 'rev-parse'",
      "    head = subprocess.run(['git', 'rev-parse'"),
+    ("Y01 S406's step file read as a record",
+     "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)",
+     "EXCLUDE += ()"),
+    ("Y02 S406's data files read as no record",
+     "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)",
+     "EXCLUDE += (re.compile(r'^adocs/(plan_[a-z]+|data)/S406_'),)"),
+    ("Y03 S406's exclusion unanchored at its start",
+     "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)",
+     "EXCLUDE += (re.compile(r'adocs/plan_[a-z]+/S406_'),)"),
+    ("Y04 S406's exclusion without its underscore",
+     "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)",
+     "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406'),)"),
+    ("Y05 S406's exclusion widened to its sibling steps",
+     "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)",
+     "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S40[0-9]_'),)"),
 ]
 
 

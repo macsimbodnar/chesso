@@ -3,25 +3,28 @@
 Written by `adocs/data/S358_archive_table.py`; nothing moved or deleted. MB is 1000000 bytes.
 TUNING  /home/max/ws/chesso/.tuning
 ARCHIVE /home/max/Synckeeper/Chesso Archive
-repo    /tmp/claude-1000/s/457670063225/scratchpad/v6/read/r1/clone at 49af12c
+repo    /home/max/ws/chesso-s406 at ed693f8
 hold    adocs/data/S358_hold.tsv
 split   coord; threshold 100000000 bytes
-read    2026-12-06 13:05 CET
+read    2026-12-06 19:26 CET
 
-## The archive folder: 135 archives, 1553.9 MB
+## The archive folder: 162 archives, 1625.1 MB
 
 | archive | MB | members | sidecar | sha256 |
 |---|---:|---:|---|---|
 | chesso_S020_small_runs_2026-10-04.tar.xz | 1.0 | 71 | ok | 4ce7e28e0ce176c00d7bc0dbe7daff9292b83a753326e6478246d70dcfd29fef |
 | chesso_S022_small_runs_2026-09-29.tar.xz | 2.0 | 8 | ok | f47404df63a58ea8a46b9f2ac3104ca002317949561f65a4ced3ea24c1b11169 |
+| chesso_S022_small_runs_2_2026-09-29.tar.xz | 0.8 | 4 | ok | 5e7512e4616c4a81817b7d8f1712291de90ce0483fa2266d328a9ccbf8385ef1 |
 | chesso_S022_v1_sprt_run_2026-09-29.tar.xz | 2.4 | 196 | ok | 04f0bb63a6d90b5cdf922aa0f1f3dc0ecd8a396d31d22606788da3e634cd4cf2 |
 | chesso_S022_v2_sprt_run_2026-09-29.tar.xz | 55.6 | 2 | ok | e618e60cf6779416cca2a556ec74036fdef648a18a9e41c3ada048dc6146beca |
 | chesso_S023_sprt_2026-10-15.tar.xz | 13.4 | 4 | ok | fede6bef0ebd9d69d9ad0f08e932badf36bfab73ea9c9da510887663f721990e |
 | chesso_S024_small_runs_2026-09-12.tar.xz | 11.7 | 3 | ok | 7441f101c0e37b4545e21a8f7bc290a6ffe920fd9611895eaf63a47ca42816ba |
 | chesso_S033_small_runs_2026-08-16.tar.xz | 0.0 | 1 | ok | 38d69b2e7e59a1914457ddb99e9c69b0ed0997fdcf37d40fdf11635387b2d3db |
+| chesso_S033_small_runs_2_2026-08-16.tar.xz | 0.0 | 1 | ok | 4a7107a68668b2073f53e4aa30c7faa72fec6a0316334925f322b0e6844500f7 |
 | chesso_S039_small_runs_2026-10-14.tar.xz | 1.7 | 319 | ok | 0e452c48438bcf2da950e3a142bf7e1125b922a19c337e47a444b64f57f49f10 |
 | chesso_S039_sprt_2026-10-15.tar.xz | 7.3 | 4 | ok | f6c593095c9714b7496932e271e3f72007cdf548f1dcad6aa432156c62fbc027 |
 | chesso_S042_small_runs_2026-09-12.tar.xz | 7.6 | 6 | ok | 90ae75fe20c317d72be9672636c620b495e1887f9e475880a352490163a80286 |
+| chesso_S042_small_runs_2_2026-09-12.tar.xz | 0.1 | 3 | ok | a83933be54a23cb002bf9afa5d77a32e7eb12d015153dc1060d14caad46753e3 |
 | chesso_S055_small_runs_2026-10-05.tar.xz | 0.4 | 53 | ok | f5fe578e5db31c8684bee4a054c24fd879e16334de4a93f15448f759fccb9971 |
 | chesso_S055_sprt_nonreg_2026-10-05.tar.xz | 16.1 | 4 | ok | a470d38b2b50fe1b07108fed76a1e01f6781f6841175679f3abd82caba4e1a0d |
 | chesso_S065_small_runs_2026-08-14.tar.xz | 0.0 | 1 | ok | 2ee8fd4678ff0270577d9383fa1447988c20936b0cf531c49d0833a1c9be55fc |
@@ -37,13 +40,19 @@ read    2026-12-06 13:05 CET
 | chesso_S097_v1_sprt_2026-09-21.tar.xz | 26.7 | 2 | ok | e680dd47199c61c7257be2025fdde5c8e0a8d2ef785d19ace8436f0c50cbea69 |
 | chesso_S098_small_runs_2026-09-15.tar.xz | 60.9 | 16 | ok | 41e8007cd5a0bed341d467fcf3f1c9b5ddb50abdb348eeb2b2ac446568317e98 |
 | chesso_S098_small_runs_2_2026-09-15.tar.xz | 0.0 | 1 | ok | f52b5a31a30842feb3ae01a3498c8f6a9f3adab1f31b116e297886df3b9423c5 |
+| chesso_S098_small_runs_3_2026-09-15.tar.xz | 7.9 | 52 | ok | c386cd2da466000ae9f7f9519c2ac014c9d80bd4932badf9f4613ba7b9c91bfe |
 | chesso_S098_v1_spsa_lane_2026-09-15.tar.xz | 33.5 | 6 | ok | 67ce8fbfd8c1863cdcd26a857bd1171cb35851760724ea4685069f71c3444572 |
 | chesso_S099_ltc_2026-10-14.tar.xz | 3.2 | 3 | ok | 9eb92ef4d5e7891527acc93ce5eb132ffccffcdcbf92481cee77618d547c11ef |
 | chesso_S099_sprt_2026-10-14.tar.xz | 14.1 | 3 | ok | a4640dafb93246eca3024bac1f2a4150be8832a13c183ba9ab65f8dbe747dccd |
 | chesso_S100_small_runs_2026-08-14.tar.xz | 0.0 | 2 | ok | e97a9c4dba8bc30683807f5ddedc7e6349a1814c7115e2f46a1516a88092f58a |
+| chesso_S100_small_runs_2026-08-20.tar.xz | 0.0 | 9 | ok | dae8816584c8ffa58c7d67c513f0431377b0dc334e7caa1f8b859a0129bb26c4 |
 | chesso_S101_coord_2026-11-01.tar.xz | 2.1 | 1059 | ok | 7b90498383c0c3b5d34f9a0740507f78166907f8e29121639e40194a7f797096 |
+| chesso_S101_costtree_sources_2026-11-01.tar.xz | 25.9 | 1293 | ok | e8fa233c777c59f3f97341daea236619961a40b069d901db81b5cad829195521 |
+| chesso_S101_guards_clone_sources_2026-11-01.tar.xz | 25.9 | 1296 | ok | 95633ac75f3e3867dff96b0bfd3db102d21423e79a237404e20d51af24ff0217 |
 | chesso_S101_screen_cost_2026-11-01.tar.xz | 0.3 | 1657 | ok | 21dd9d443195cee9fbb074b0bc5e120b08bb0e845a581836bba1a8898875dec6 |
+| chesso_S101_small_runs_2026-11-01.tar.xz | 0.0 | 1 | ok | a1a96db7717ffd7e0634ac9ebbaa736fcb92a782885665af339ea35e450a4214 |
 | chesso_S101_sprt_2026-11-01.tar.xz | 2.4 | 4 | ok | ba7f090686d61ae8ccbcdfed4308f3f2c2a117e45db227c8401b5a771a5bed8c |
+| chesso_S107_small_runs_2026-08-20.tar.xz | 0.0 | 1 | ok | 43c16bebd79eefe370efb0e00f0149cd4712827b57f36cef5a85e6e2bd26c7de |
 | chesso_S108_small_runs_2026-08-23.tar.xz | 0.1 | 1 | ok | fbdbd1f8eb4a568bb35f141c77bfa72149e2ae1b9071cfdf5a84698e346e6438 |
 | chesso_S109_small_runs_2026-09-13.tar.xz | 4.7 | 7 | ok | 1635887f902724c606a98b84100cef9aec25fa96443ad33ca312f948f22a902e |
 | chesso_S110_sprt_2026-10-21.tar.xz | 5.9 | 3 | ok | 47d025e38f6d07d64f46f811ced4f640d0135fea32bfce980e7aafeda19a552d |
@@ -51,22 +60,27 @@ read    2026-12-06 13:05 CET
 | chesso_S112_sprt_run_2026-09-27.tar.xz | 56.2 | 44 | ok | 671feb44c544f468d3327e0d78ed35ec61023a8194ca7385352285643bd5eb28 |
 | chesso_S113_sprt_run_2026-09-28.tar.xz | 14.3 | 99 | ok | 5fc9a03b77e69e5cd49a70743e817ee143e62a96cf4353b38782bea71b9ca169 |
 | chesso_S114_small_runs_2026-09-30.tar.xz | 2.9 | 12 | ok | ea80646f75ccbf88db887ec47f183b1aa96393db14dd71a9ad845a1ab9a31df8 |
+| chesso_S114_small_runs_2026-10-01.tar.xz | 0.8 | 4 | ok | 33298a0c418eb17c696073015a04fd2a76873ab94fe7d38372557399f3346c1b |
 | chesso_S114_v1_sprt_run_2026-09-30.tar.xz | 3.8 | 2 | ok | f5f2ad2ebf4f499e7f27247b945697343e88099c02d90227f6ed87ae59314794 |
 | chesso_S114_v2_sprt_run_2026-10-01.tar.xz | 56.2 | 3 | ok | 3c33c3b36fe8504984887a150c32af3907830a2f07d0e73c9bb8d79b7313e178 |
 | chesso_S115_small_runs_2026-09-30.tar.xz | 0.7 | 4 | ok | e6139c84067d9382de7796f96393834110bb3e6bce0392b97205dce6bc8130a5 |
 | chesso_S115_sprt_run_2026-09-30.tar.xz | 32.8 | 4 | ok | bad6290ecb49b51dc3d47edbe329fc12cfbe3dfa1d98d3f8e622e9d7434604a8 |
+| chesso_S116_small_runs_2026-10-02.tar.xz | 0.9 | 4 | ok | 85b0c9c08ed47c75b372bef7bd167e9ff372c4a8c9e71df2905b99ccb8488807 |
 | chesso_S116_sprt_run_2026-10-02.tar.xz | 11.6 | 3 | ok | a2723834600bf41898b4cf01daf71dde25bbc4475f6b58be94fe2dbac562a242 |
 | chesso_S117_small_runs_2026-10-05.tar.xz | 1.0 | 56 | ok | 502ac1f462019e2f39cb9bf8f8f3c4aa445a35062776be0406acb08b711ab612 |
 | chesso_S118_close_runs_2026-10-31.tar.xz | 1.2 | 9 | ok | b3642b2b439fd120c5589b8d08259827c9e97861c173fc22d8a49a582423d159 |
 | chesso_S118_cost_2026-10-31.tar.xz | 0.2 | 1369 | ok | 3637aa30e1c570d4bdaa4e7d08a4375a766033211effca27020b61edfff8f00b |
 | chesso_S118_drift_2026-11-01.tar.xz | 2.6 | 3 | ok | b4531ccd2cd19349baffbdd767e3af1cac4fcb41a3d6b6e5c63b350b281ec73b |
+| chesso_S118_small_runs_2026-11-01.tar.xz | 0.0 | 1 | ok | 0392041ee115d2e04eeb5d63d5e4020c6f2ae38cee1d7ad6fbe7f148b218a5c4 |
 | chesso_S119_files_2026-10-12.tar.xz | 0.6 | 2667 | ok | 56ac5b0ef8cb31ca2282d0901ccc3bb76179e9da73ddfd3cce01ac8283e8fe72 |
+| chesso_S119_small_runs_2026-10-12.tar.xz | 1.7 | 25 | ok | 5bba50c725295a122d2834dceffd0f351e2471040363a346920fed655b0586a4 |
 | chesso_S119_sprt_2026-10-13.tar.xz | 23.0 | 3 | ok | 83875495da9ac7fa95551940f4150180cfa5564208f84b024d8d655a01de38d8 |
 | chesso_S120_small_runs_2026-10-05.tar.xz | 1.2 | 194 | ok | 8eae86abcf6ec0c6aa378459bdf79259944ca7368e9c46da78bff057db333c5e |
 | chesso_S121_screen_cost_2026-10-29.tar.xz | 1.6 | 1194 | ok | df88c046ff46a7555e994294b4a28d78512f0beb42254d84db2cfcc497d3e565 |
 | chesso_S121_small_runs_2026-10-27.tar.xz | 7.7 | 44 | ok | 6a5b59e3a64e45ad67f4b3e180f89a9d4fa1c984efbe67b233ec2239d7dfe9b4 |
 | chesso_S121_sprt_2026-10-29.tar.xz | 4.7 | 3 | ok | 6f9da5b41f095ec19c90c6abec7357d8581c7c0987ad5e2ec6b2d2987ec826eb |
 | chesso_S122_small_runs_2026-11-04.tar.xz | 0.0 | 4 | ok | 0f22f8e1a8a3e5bdcc14ddf4b2b9acb2f383dae4ee3fb2ba1fb704ecab3ccbf8 |
+| chesso_S122_small_runs_2026-11-05.tar.xz | 0.0 | 1 | ok | 161c14f2592509d61261376b68f81b7b90d6b66d3add0be8a4b121034534bdfc |
 | chesso_S122_sprt_2026-11-05.tar.xz | 4.3 | 4 | ok | 80a8e125136ae4b9c04167424caacb51286a013065255d40a1ff8c9634d43db8 |
 | chesso_S123_screen_cost_2026-10-30.tar.xz | 0.2 | 1009 | ok | f5ff915db3010136ce2169fcf050c0659a4df9475625b8d71e2c8badbe69f255 |
 | chesso_S123_small_runs_2026-10-30.tar.xz | 3.0 | 43 | ok | 844b7df4158eefa60cd89ec94f79e18bf6262903ad60832a88dc32c995833575 |
@@ -80,20 +94,26 @@ read    2026-12-06 13:05 CET
 | chesso_S130_small_runs_2026-08-22.tar.xz | 0.0 | 1 | ok | 1f6b0508d66ddcecca745605578e1009e86f38301789799d07ce56cae0c09c5e |
 | chesso_S131_sprt_run_2026-09-28.tar.xz | 5.5 | 343 | ok | 5277203631c09399332ac3b8f1f4705500d72470f965a5557660e82cb121ae18 |
 | chesso_S132_small_runs_2026-09-21.tar.xz | 11.2 | 10 | ok | b13a6f8892f4ed32b2948a8a3c353874c0e776927b6d2fe8bcd6f69840dc515e |
+| chesso_S132_small_runs_2026-09-22.tar.xz | 0.4 | 5 | ok | 9adceaf595f85a2e9b901774d691b928cb01dfc26a447762fbe98e323cdca58d |
 | chesso_S135_small_runs_2026-10-25.tar.xz | 0.0 | 11 | ok | 75cc35f19dcd5cd963b6f618d528ebb1713c6d763c71da129eead420faa9bac0 |
+| chesso_S135_small_runs_2_2026-10-25.tar.xz | 0.0 | 1 | ok | 2b6207bb89a7a94ba80da9e2d301c52a51ab6d928f9a4c67fc7f76937e96a7f9 |
 | chesso_S135_sprt_2026-10-26.tar.xz | 19.4 | 3 | ok | ab99bc8b46cb84a33026bca84bfa51b5f4f8a71193b1b95a964d2e81b93d8833 |
 | chesso_S136_sprt_2026-10-28.tar.xz | 39.5 | 8 | ok | b0a0777de6e92227432c36d17a9d58ea5f59b115ed5bf34f99fedc4fda4d0ac5 |
 | chesso_S148_small_runs_2026-09-08.tar.xz | 0.2 | 4 | ok | 02652f6e0352451ec105ac0d25dde9c7752453a5b035d804458bfde75847b8d9 |
+| chesso_S148_small_runs_2_2026-09-08.tar.xz | 0.0 | 1 | ok | 33dab1057a4fff8e10822ae7af81e996d4038c16d946ba1527bc1e234a19ce08 |
 | chesso_S151_small_runs_2026-09-12.tar.xz | 2.8 | 3 | ok | 2ad3767bd6b61af734e1e7e8ce1aadf3fbc7b693165af363d09ed06582f40146 |
 | chesso_S152_claim_2026-12-03.tar.xz | 57.4 | 599 | ok | 1e6b69ebe85c41ed82fc018fbd2d335558dc7a3338aa89634bdaa71069f2badb |
 | chesso_S152_coord_rest_2026-12-03.tar.xz | 0.0 | 9 | ok | ba81b694ef7e4246d3d120e249b891570f5cfa1a00c530a25538b2e00c743b52 |
+| chesso_S162_small_runs_2026-08-23.tar.xz | 0.0 | 1 | ok | c22b58e9c57c9a0955f9647f345ab87428ef908b4d0434495ef5b20a8187b9a9 |
 | chesso_S165_small_runs_2026-08-23.tar.xz | 0.2 | 1 | ok | 57e7cbcfe143e9dbff5c8f6cf64aeef8b6fd7e313b97b3b815164bb42155bbf3 |
 | chesso_S171_small_runs_2026-09-07.tar.xz | 0.1 | 2 | ok | 475d74e075af00124ce30ef7b1ef1dbfe89ae4a158d077c7e99dfb867d489ff8 |
 | chesso_S188_small_runs_2026-09-22.tar.xz | 5.5 | 7 | ok | a1316bba86a1b34b7588c4aa74f7c8708e7974b3c1610f677a5a99518ff4d266 |
 | chesso_S190_small_runs_2026-09-16.tar.xz | 1.1 | 3 | ok | feb77ea5484e2a0c70efadaf944d157d6695b0a7fc8115abff8e04590f0b5e16 |
+| chesso_S192_small_runs_2026-09-10.tar.xz | 0.0 | 3 | ok | c7a4baef4de8df14a06ed3a0544b66439cc599af0e0a6ee7aaf0a338c0fc3aaa |
 | chesso_S198_small_runs_2026-09-08.tar.xz | 0.0 | 1 | ok | 525eed952d51cef6cdab475fe06cd694f2c4f0b1075bdc7c59cfdd6f1ceeac31 |
 | chesso_S199_small_runs_2026-09-13.tar.xz | 2.5 | 7 | ok | e12c48c44ee356786536288dffe3ed08cc063228cb025ed8a199019fa3045fee |
 | chesso_S202_census_run_2026-10-04.tar.xz | 4.2 | 3 | ok | 7841602e39549ed5e24b1536d7232c1f1f5e23a48e00d77751b647dbc5a2beb2 |
+| chesso_S202_small_runs_2026-10-04.tar.xz | 0.9 | 4 | ok | 83c5c80d54475e3e080ec0f8974bc1b113c5ae7019e4f2e51acf37faf989580f |
 | chesso_S207_small_runs_2026-09-11.tar.xz | 0.1 | 1 | ok | c92a11e2e2e3b13dd9e0af87ce52ef5a593c4e833e918b73fa90f4b2c283c4e9 |
 | chesso_S210_debug_selfplay_2026-09-13.tar.xz | 20.1 | 12 | ok | 0b5eb2d11b3595da6a93de402c075fbf8fafdaee13759effc7b7612b85e9d089 |
 | chesso_S210_f22_sprt_2026-09-13.tar.xz | 36.4 | 4 | ok | 18a368c293c8ab5c1cedbc33c105dba5b3d9d8443cd021ef72df0249a691a55c |
@@ -101,6 +121,7 @@ read    2026-12-06 13:05 CET
 | chesso_S219_small_runs_2026-09-12.tar.xz | 1.3 | 2 | ok | 7bd53cc8889767b731ba016a0e496bc7b6b78c11cdbf509026a3b0d23358be3f |
 | chesso_S222_small_runs_2026-09-15.tar.xz | 8.2 | 3 | ok | 2c4b40850fde8ba75827dec9fc027768e6ce28f3085a4703378fb8f9433b8edb |
 | chesso_S222_small_runs_2_2026-09-15.tar.xz | 0.0 | 1 | ok | 7f2fa7785463dbec12f7c16b93554ab00c1f2c73fba4799c815f5ffd71348b91 |
+| chesso_S222_small_runs_3_2026-09-15.tar.xz | 1.0 | 11 | ok | e814e6c6e6d97b8453fee50ea2dd38614d60748a5904a3938945d6ec1d45f6f6 |
 | chesso_S222_spsa_lane_2026-09-14.tar.xz | 33.2 | 5 | ok | c4bb67c3385f6017851f3309a91ce55c4504993b0f7fce495eda06714520d6fb |
 | chesso_S223_small_runs_2026-09-13.tar.xz | 0.8 | 7 | ok | 464796aac705b95c27bb4d583ccbb600b5df168ad504a3a2fb8eb1d22dd6e2d2 |
 | chesso_S231_small_runs_2026-09-20.tar.xz | 16.6 | 7 | ok | 5095f734f933fe1ac9649016e60492d5a0ab65e21e159dbf5804f541e1d9fe46 |
@@ -109,17 +130,22 @@ read    2026-12-06 13:05 CET
 | chesso_S234_small_runs_2026-09-24.tar.xz | 1.0 | 5 | ok | c8451bc4bfbd69450254abe339b225eb1072ccdd9fd58e4b19588eb731ed95d0 |
 | chesso_S234_sprt_2026-09-24.tar.xz | 27.4 | 2 | ok | 9073a132d16c11ca25288d8d0c8bebf2df494b2521cd83221a9ec09657a31d97 |
 | chesso_S235_small_runs_2026-09-25.tar.xz | 17.6 | 7 | ok | 337ae57d76199db0d94e706ae2b0e214e3b5a1ffed5564d1945364eb83f6e55f |
+| chesso_S235_small_runs_2_2026-09-25.tar.xz | 0.8 | 3 | ok | 29d8770f588d60b64382557551888391ba69219166b8d20b5fa0054b322194db |
 | chesso_S236_small_runs_2026-09-23.tar.xz | 24.6 | 16 | ok | 699879edbda1047091bd4aa44dc4777e941ed774de8d040d761ae9c03fe5e9cc |
 | chesso_S236_v2_sprt_2026-09-23.tar.xz | 54.8 | 2 | ok | 2e0ba6258063687a087ccdb615462d4686e7d02ba4d3264371893af09d19fa7b |
 | chesso_S237_small_runs_2026-09-25.tar.xz | 11.6 | 5 | ok | 9073e53feb4e1bad5c1f99f54b3e413158acc47231fc8630ef76df7750591fd8 |
+| chesso_S237_small_runs_2026-09-26.tar.xz | 0.9 | 3 | ok | 64ad50c9ecba5ec767ebd52c089da669b422ce0a400240b6b61c662e90bb3145 |
 | chesso_S238_small_runs_2026-09-26.tar.xz | 0.8 | 3 | ok | ad217a30618650ce2021272ec37c31a8bc801e46e55c296fde3bc21151ca0dc1 |
+| chesso_S238_small_runs_2026-09-27.tar.xz | 0.8 | 3 | ok | fa29da64baa7dd6ce8f4bd0ec64d62163839afaedc3f49db3e18d1ff33c663ac |
 | chesso_S238_sprt_2026-09-26.tar.xz | 44.3 | 2 | ok | 1b86965d09263102fd0d77d4d3c01b575a7e7c9056a49621ca960ca281945269 |
 | chesso_S240_rating_runs_2026-09-27.tar.xz | 9.4 | 15 | ok | 98525c70286a0bcef8257573001fb0a0f572d2139dbab178d50cab7b9135ca55 |
+| chesso_S240_small_runs_2026-09-27.tar.xz | 2.2 | 2 | ok | 12d7c05e430c387d227ab3b9b44116c32ba3dba05afa9d2e350cd4e898771157 |
 | chesso_S253_small_runs_2026-10-05.tar.xz | 0.8 | 181 | ok | d235c360288d9585d9b7b53060b67f6cd5e61736d843151dd4f95a2bbba03985 |
 | chesso_S254_small_runs_2026-10-05.tar.xz | 0.0 | 20 | ok | 6e4764b8d3a1b17af90e96a4c5869e361aa9dcd01d8b678d15cac49b28e51772 |
 | chesso_S261_drift_2026-10-14.tar.xz | 2.7 | 3 | ok | 0478510be513251b9e08e14abf1128a3bd9d3d2274e8bcf2bb983a47266a2a45 |
 | chesso_S261_ltc_2026-10-14.tar.xz | 3.2 | 4 | ok | de76fc390a4b1a1492b621211a91dde6bc924e8a3131cdeedff7c6b7a0877d0d |
 | chesso_S261_small_runs_2026-10-13.tar.xz | 0.1 | 120 | ok | af9c4cbd8418b3f5ca24ef0f8bea45af8bd6cac4b26b8062e765f6511d9da051 |
+| chesso_S261_small_runs_2026-10-14.tar.xz | 0.0 | 1 | ok | ea03a95c1466cca58c9d96ac5efaaafdf33c1bde6796eeeff2f1a731ef974350 |
 | chesso_S261_sprt_2026-10-14.tar.xz | 1.4 | 3 | ok | 5b4d5050ef338a4a4d509e9ec8cc2567e75fd43fac330a61f5ea4d390c2c827d |
 | chesso_S261_spsa_lane_2026-10-13.tar.xz | 37.8 | 8 | ok | 69082449e911997dcd3ac5be30eba18c33dc40315be87b2bd1e1b9291e64c9ec |
 | chesso_S263_files_2026-10-13.tar.xz | 25.5 | 429 | ok | cd0d793e6e2f2d62257f8bd60437460166870c404755357604e2d0e9bc4eed8e |
@@ -137,6 +163,7 @@ read    2026-12-06 13:05 CET
 | chesso_S294_small_runs_2026-10-26.tar.xz | 0.3 | 177 | ok | ee8f1799f24ca7d8f81a591d61032c40d44af168aa26b2c0a202dbdd1e09a3f1 |
 | chesso_S296_small_runs_2026-10-26.tar.xz | 1.7 | 168 | ok | 0164a5b7a7e65a6e9bbdebd628d38fbcdc8e95b3a8b56fd3bd31e85659bd4f86 |
 | chesso_S296_sprt_2026-10-27.tar.xz | 26.1 | 3 | ok | bc34c13e30af3f08af9d3ab81f97a8e0f07099f2b898c074b94eb31503fa3979 |
+| chesso_S331_small_runs_2026-11-03.tar.xz | 0.0 | 1 | ok | c19ac4ea70f221c23181aa23fa8382515195fae6f8ddcb72afd4ebb9e2efac1e |
 | chesso_S335_smoke_2026-11-06.tar.xz | 1.7 | 851 | ok | 3599476163f898ab9f7a395d720e3764300c28948e18f8248436e5240b25ed04 |
 | chesso_S337_small_runs_2026-11-06.tar.xz | 0.1 | 25 | ok | fa1cf511272232cd5efc8dec93448641c110d2ee866f3f5f1d0a8dac3a3eca19 |
 | chesso_S345_profile_run_2026-12-06.tar.xz | 0.3 | 25 | ok | ae2d20c50d4c0b53129c33659dc3b8259d722d186a09a9a5db1753c450805226 |
@@ -155,13 +182,13 @@ Sidecars that fail: none
 
 | unit | MB | files | step | state | records | read by | held MB | archives | status |
 |---|---:|---:|---|---|---:|---:|---:|---|---|
-| s122 | 15576.5 | 13937 | S122 | done | 75 | 29 | 274.3 | chesso_S022_v1_sprt_run_2026-09-29.tar.xz, chesso_S023_sprt_2026-10-15.tar.xz, chesso_S039_small_runs_2026-10-14.tar.xz, chesso_S039_sprt_2026-10-15.tar.xz, chesso_S082_validation_and_logs_2026-10-21.tar.xz, chesso_S083_sprt_2026-10-23.tar.xz, chesso_S091_small_runs_2026-09-14.tar.xz, chesso_S095_small_runs_2026-09-20.tar.xz, chesso_S097_small_runs_2026-09-21.tar.xz, chesso_S098_small_runs_2026-09-15.tar.xz, chesso_S098_v1_spsa_lane_2026-09-15.tar.xz, chesso_S101_coord_2026-11-01.tar.xz, chesso_S101_screen_cost_2026-11-01.tar.xz, chesso_S101_sprt_2026-11-01.tar.xz, chesso_S108_small_runs_2026-08-23.tar.xz, chesso_S111_sprt_2026-10-22.tar.xz, chesso_S112_sprt_run_2026-09-27.tar.xz, chesso_S113_sprt_run_2026-09-28.tar.xz, chesso_S114_v2_sprt_run_2026-10-01.tar.xz, chesso_S115_sprt_run_2026-09-30.tar.xz, chesso_S116_sprt_run_2026-10-02.tar.xz, chesso_S120_small_runs_2026-10-05.tar.xz, chesso_S123_screen_cost_2026-10-30.tar.xz, chesso_S125_small_runs_2026-10-30.tar.xz, chesso_S130_small_runs_2026-08-22.tar.xz, chesso_S131_sprt_run_2026-09-28.tar.xz, chesso_S132_small_runs_2026-09-21.tar.xz, chesso_S136_sprt_2026-10-28.tar.xz, chesso_S148_small_runs_2026-09-08.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S165_small_runs_2026-08-23.tar.xz, chesso_S188_small_runs_2026-09-22.tar.xz, chesso_S198_small_runs_2026-09-08.tar.xz, chesso_S202_census_run_2026-10-04.tar.xz, chesso_S219_small_runs_2026-09-12.tar.xz, chesso_S222_small_runs_2026-09-15.tar.xz, chesso_S222_small_runs_2_2026-09-15.tar.xz, chesso_S222_spsa_lane_2026-09-14.tar.xz, chesso_S231_small_runs_2026-09-20.tar.xz, chesso_S231_small_runs_2_2026-09-20.tar.xz, chesso_S231_spsa_lane_2026-09-19.tar.xz, chesso_S234_small_runs_2026-09-24.tar.xz, chesso_S235_small_runs_2026-09-25.tar.xz, chesso_S236_small_runs_2026-09-23.tar.xz, chesso_S261_spsa_lane_2026-10-13.tar.xz, chesso_S283_sprt_2026-10-15.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | hold |
-| s082 | 9835.5 | 102 | S082 | done | 28 | 12 | 235.1 | chesso_S082_validation_and_logs_2026-10-21.tar.xz | hold |
+| s122 | 15576.5 | 13937 | S122 | done | 75 | 29 | 985.8 | chesso_S022_v1_sprt_run_2026-09-29.tar.xz, chesso_S023_sprt_2026-10-15.tar.xz, chesso_S039_small_runs_2026-10-14.tar.xz, chesso_S039_sprt_2026-10-15.tar.xz, chesso_S082_validation_and_logs_2026-10-21.tar.xz, chesso_S083_sprt_2026-10-23.tar.xz, chesso_S091_small_runs_2026-09-14.tar.xz, chesso_S095_small_runs_2026-09-20.tar.xz, chesso_S097_small_runs_2026-09-21.tar.xz, chesso_S098_small_runs_2026-09-15.tar.xz, chesso_S098_v1_spsa_lane_2026-09-15.tar.xz, chesso_S101_coord_2026-11-01.tar.xz, chesso_S101_costtree_sources_2026-11-01.tar.xz, chesso_S101_guards_clone_sources_2026-11-01.tar.xz, chesso_S101_screen_cost_2026-11-01.tar.xz, chesso_S101_sprt_2026-11-01.tar.xz, chesso_S108_small_runs_2026-08-23.tar.xz, chesso_S111_sprt_2026-10-22.tar.xz, chesso_S112_sprt_run_2026-09-27.tar.xz, chesso_S113_sprt_run_2026-09-28.tar.xz, chesso_S114_v2_sprt_run_2026-10-01.tar.xz, chesso_S115_sprt_run_2026-09-30.tar.xz, chesso_S116_sprt_run_2026-10-02.tar.xz, chesso_S120_small_runs_2026-10-05.tar.xz, chesso_S123_screen_cost_2026-10-30.tar.xz, chesso_S125_small_runs_2026-10-30.tar.xz, chesso_S130_small_runs_2026-08-22.tar.xz, chesso_S131_sprt_run_2026-09-28.tar.xz, chesso_S132_small_runs_2026-09-21.tar.xz, chesso_S136_sprt_2026-10-28.tar.xz, chesso_S148_small_runs_2026-09-08.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S165_small_runs_2026-08-23.tar.xz, chesso_S188_small_runs_2026-09-22.tar.xz, chesso_S198_small_runs_2026-09-08.tar.xz, chesso_S202_census_run_2026-10-04.tar.xz, chesso_S219_small_runs_2026-09-12.tar.xz, chesso_S222_small_runs_2026-09-15.tar.xz, chesso_S222_small_runs_2_2026-09-15.tar.xz, chesso_S222_spsa_lane_2026-09-14.tar.xz, chesso_S231_small_runs_2026-09-20.tar.xz, chesso_S231_small_runs_2_2026-09-20.tar.xz, chesso_S231_spsa_lane_2026-09-19.tar.xz, chesso_S234_small_runs_2026-09-24.tar.xz, chesso_S235_small_runs_2026-09-25.tar.xz, chesso_S236_small_runs_2026-09-23.tar.xz, chesso_S261_spsa_lane_2026-10-13.tar.xz, chesso_S283_sprt_2026-10-15.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | hold |
+| s082 | 9835.5 | 102 | S082 | done | 28 | 12 | 235.1 | chesso_S082_validation_and_logs_2026-10-21.tar.xz, chesso_S101_costtree_sources_2026-11-01.tar.xz, chesso_S101_guards_clone_sources_2026-11-01.tar.xz | hold |
 | s126 | 2403.5 | 340 | S126 | current | 32 | 8 | 0.0 | - | hold |
 | s083 | 2365.4 | 58 | S083 | done | 64 | 19 | 0.0 | - | hold |
-| coord/S126 | 1952.1 | 2810 | S126 | current | 18 | 3 | 0.1 | chesso_S113_sprt_run_2026-09-28.tar.xz, chesso_S131_sprt_run_2026-09-28.tar.xz, chesso_S152_claim_2026-12-03.tar.xz | hold |
-| coord/S101 | 1043.0 | 13941 | S101 | done | 5 | 1 | 173.5 | chesso_S022_v1_sprt_run_2026-09-29.tar.xz, chesso_S023_sprt_2026-10-15.tar.xz, chesso_S039_small_runs_2026-10-14.tar.xz, chesso_S039_sprt_2026-10-15.tar.xz, chesso_S082_validation_and_logs_2026-10-21.tar.xz, chesso_S083_sprt_2026-10-23.tar.xz, chesso_S091_small_runs_2026-09-14.tar.xz, chesso_S095_small_runs_2026-09-20.tar.xz, chesso_S097_small_runs_2026-09-21.tar.xz, chesso_S098_small_runs_2026-09-15.tar.xz, chesso_S098_v1_spsa_lane_2026-09-15.tar.xz, chesso_S101_coord_2026-11-01.tar.xz, chesso_S101_screen_cost_2026-11-01.tar.xz, chesso_S108_small_runs_2026-08-23.tar.xz, chesso_S111_sprt_2026-10-22.tar.xz, chesso_S112_sprt_run_2026-09-27.tar.xz, chesso_S113_sprt_run_2026-09-28.tar.xz, chesso_S114_v2_sprt_run_2026-10-01.tar.xz, chesso_S115_sprt_run_2026-09-30.tar.xz, chesso_S116_sprt_run_2026-10-02.tar.xz, chesso_S118_cost_2026-10-31.tar.xz, chesso_S120_small_runs_2026-10-05.tar.xz, chesso_S121_screen_cost_2026-10-29.tar.xz, chesso_S123_screen_cost_2026-10-30.tar.xz, chesso_S125_screen_cost_2026-10-31.tar.xz, chesso_S125_small_runs_2026-10-30.tar.xz, chesso_S130_small_runs_2026-08-22.tar.xz, chesso_S131_sprt_run_2026-09-28.tar.xz, chesso_S132_small_runs_2026-09-21.tar.xz, chesso_S136_sprt_2026-10-28.tar.xz, chesso_S148_small_runs_2026-09-08.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S165_small_runs_2026-08-23.tar.xz, chesso_S188_small_runs_2026-09-22.tar.xz, chesso_S198_small_runs_2026-09-08.tar.xz, chesso_S202_census_run_2026-10-04.tar.xz, chesso_S219_small_runs_2026-09-12.tar.xz, chesso_S222_small_runs_2026-09-15.tar.xz, chesso_S222_small_runs_2_2026-09-15.tar.xz, chesso_S222_spsa_lane_2026-09-14.tar.xz, chesso_S231_small_runs_2026-09-20.tar.xz, chesso_S231_small_runs_2_2026-09-20.tar.xz, chesso_S231_spsa_lane_2026-09-19.tar.xz, chesso_S234_small_runs_2026-09-24.tar.xz, chesso_S235_small_runs_2026-09-25.tar.xz, chesso_S236_small_runs_2026-09-23.tar.xz, chesso_S261_spsa_lane_2026-10-13.tar.xz, chesso_S283_sprt_2026-10-15.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | hold |
-| coord/S119_files | 828.1 | 9940 | S119 | done | 5 | 0 | 211.4 | chesso_S022_v1_sprt_run_2026-09-29.tar.xz, chesso_S091_small_runs_2026-09-14.tar.xz, chesso_S095_small_runs_2026-09-20.tar.xz, chesso_S097_small_runs_2026-09-21.tar.xz, chesso_S098_small_runs_2026-09-15.tar.xz, chesso_S098_v1_spsa_lane_2026-09-15.tar.xz, chesso_S108_small_runs_2026-08-23.tar.xz, chesso_S112_sprt_run_2026-09-27.tar.xz, chesso_S113_sprt_run_2026-09-28.tar.xz, chesso_S114_v2_sprt_run_2026-10-01.tar.xz, chesso_S115_sprt_run_2026-09-30.tar.xz, chesso_S116_sprt_run_2026-10-02.tar.xz, chesso_S119_files_2026-10-12.tar.xz, chesso_S120_small_runs_2026-10-05.tar.xz, chesso_S130_small_runs_2026-08-22.tar.xz, chesso_S131_sprt_run_2026-09-28.tar.xz, chesso_S132_small_runs_2026-09-21.tar.xz, chesso_S148_small_runs_2026-09-08.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S165_small_runs_2026-08-23.tar.xz, chesso_S188_small_runs_2026-09-22.tar.xz, chesso_S198_small_runs_2026-09-08.tar.xz, chesso_S202_census_run_2026-10-04.tar.xz, chesso_S219_small_runs_2026-09-12.tar.xz, chesso_S222_small_runs_2026-09-15.tar.xz, chesso_S222_small_runs_2_2026-09-15.tar.xz, chesso_S222_spsa_lane_2026-09-14.tar.xz, chesso_S231_small_runs_2026-09-20.tar.xz, chesso_S231_small_runs_2_2026-09-20.tar.xz, chesso_S231_spsa_lane_2026-09-19.tar.xz, chesso_S234_small_runs_2026-09-24.tar.xz, chesso_S235_small_runs_2026-09-25.tar.xz, chesso_S236_small_runs_2026-09-23.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | open |
+| coord/S126 | 1952.1 | 2810 | S126 | current | 24 | 3 | 7.9 | chesso_S101_costtree_sources_2026-11-01.tar.xz, chesso_S101_guards_clone_sources_2026-11-01.tar.xz, chesso_S113_sprt_run_2026-09-28.tar.xz, chesso_S131_sprt_run_2026-09-28.tar.xz, chesso_S152_claim_2026-12-03.tar.xz | hold |
+| coord/S101 | 1043.0 | 13941 | S101 | done | 7 | 1 | 561.6 | chesso_S101_coord_2026-11-01.tar.xz, chesso_S101_costtree_sources_2026-11-01.tar.xz, chesso_S101_guards_clone_sources_2026-11-01.tar.xz, chesso_S101_screen_cost_2026-11-01.tar.xz, chesso_S118_cost_2026-10-31.tar.xz, chesso_S121_screen_cost_2026-10-29.tar.xz, chesso_S123_screen_cost_2026-10-30.tar.xz, chesso_S125_screen_cost_2026-10-31.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | hold |
+| coord/S119_files | 828.1 | 9940 | S119 | done | 5 | 0 | 638.4 | chesso_S022_v1_sprt_run_2026-09-29.tar.xz, chesso_S091_small_runs_2026-09-14.tar.xz, chesso_S095_small_runs_2026-09-20.tar.xz, chesso_S097_small_runs_2026-09-21.tar.xz, chesso_S098_small_runs_2026-09-15.tar.xz, chesso_S098_v1_spsa_lane_2026-09-15.tar.xz, chesso_S101_costtree_sources_2026-11-01.tar.xz, chesso_S101_guards_clone_sources_2026-11-01.tar.xz, chesso_S108_small_runs_2026-08-23.tar.xz, chesso_S112_sprt_run_2026-09-27.tar.xz, chesso_S113_sprt_run_2026-09-28.tar.xz, chesso_S114_v2_sprt_run_2026-10-01.tar.xz, chesso_S115_sprt_run_2026-09-30.tar.xz, chesso_S116_sprt_run_2026-10-02.tar.xz, chesso_S119_files_2026-10-12.tar.xz, chesso_S120_small_runs_2026-10-05.tar.xz, chesso_S130_small_runs_2026-08-22.tar.xz, chesso_S131_sprt_run_2026-09-28.tar.xz, chesso_S132_small_runs_2026-09-21.tar.xz, chesso_S148_small_runs_2026-09-08.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S165_small_runs_2026-08-23.tar.xz, chesso_S188_small_runs_2026-09-22.tar.xz, chesso_S198_small_runs_2026-09-08.tar.xz, chesso_S202_census_run_2026-10-04.tar.xz, chesso_S219_small_runs_2026-09-12.tar.xz, chesso_S222_small_runs_2026-09-15.tar.xz, chesso_S222_small_runs_2_2026-09-15.tar.xz, chesso_S222_spsa_lane_2026-09-14.tar.xz, chesso_S231_small_runs_2026-09-20.tar.xz, chesso_S231_small_runs_2_2026-09-20.tar.xz, chesso_S231_spsa_lane_2026-09-19.tar.xz, chesso_S234_small_runs_2026-09-24.tar.xz, chesso_S235_small_runs_2026-09-25.tar.xz, chesso_S236_small_runs_2026-09-23.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | archived in part |
 | selfplay_v2.tsv | 715.4 | 1 | - | - | 62 | 4 | 715.4 | chesso_selfplay_v2_corpus_2026-09-11.tar.xz | hold |
 | selfplay_v2_dedup.tsv | 706.1 | 1 | - | - | 45 | 2 | 0.0 | - | hold |
 | s136 | 683.5 | 53 | S136 | done | 6 | 2 | 0.2 | chesso_S101_screen_cost_2026-11-01.tar.xz, chesso_S121_screen_cost_2026-10-29.tar.xz, chesso_S123_screen_cost_2026-10-30.tar.xz, chesso_S125_screen_cost_2026-10-31.tar.xz | hold |
@@ -169,11 +196,11 @@ Sidecars that fail: none
 | s125 | 620.7 | 203 | S125 | done | 10 | 3 | 2.2 | chesso_S125_screen_cost_2026-10-31.tar.xz | hold |
 | s121 | 619.2 | 151 | S121 | done | 9 | 4 | 1.4 | chesso_S121_screen_cost_2026-10-29.tar.xz | hold |
 | s123 | 619.2 | 108 | S123 | done | 9 | 4 | 0.9 | chesso_S123_screen_cost_2026-10-30.tar.xz | hold |
-| coord/S124 | 278.1 | 3572 | S124 | done | 15 | 4 | 15.2 | chesso_S124_partA_sprt_2026-11-13.tar.xz, chesso_S124_partB_sprt_2026-12-01.tar.xz, chesso_S124_sprt_2026-11-12.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | hold |
+| coord/S124 | 278.1 | 3572 | S124 | done | 15 | 4 | 37.1 | chesso_S101_costtree_sources_2026-11-01.tar.xz, chesso_S101_guards_clone_sources_2026-11-01.tar.xz, chesso_S124_partA_sprt_2026-11-13.tar.xz, chesso_S124_partB_sprt_2026-12-01.tar.xz, chesso_S124_sprt_2026-11-12.tar.xz, chesso_S152_claim_2026-12-03.tar.xz, chesso_S286_small_runs_2026-10-15.tar.xz, chesso_S370_small_runs_2026-12-03.tar.xz | hold |
 | sprt_s236_v2_20260923_180311 | 234.1 | 2 | S236 | done | 6 | 1 | 234.1 | chesso_S236_v2_sprt_2026-09-23.tar.xz | hold |
 | s152_second_20261202_175610 | 234.1 | 21 | S152 | done | 16 | 1 | 234.0 | chesso_S152_claim_2026-12-03.tar.xz | hold |
-| s380 | 229.3 | 75 | S380 | done | 12 | 2 | 228.9 | chesso_S380_runs_2026-12-05.tar.xz | hold |
-| coord/S152 | 200.8 | 530 | S152 | done | 10 | 1 | 198.8 | chesso_S152_claim_2026-12-03.tar.xz, chesso_S152_coord_rest_2026-12-03.tar.xz, chesso_S375_extension_2026-12-04.tar.xz | hold |
+| s380 | 229.3 | 75 | S380 | done | 13 | 2 | 228.9 | chesso_S380_runs_2026-12-05.tar.xz | hold |
+| coord/S152 | 200.8 | 530 | S152 | done | 11 | 1 | 198.8 | chesso_S152_claim_2026-12-03.tar.xz, chesso_S152_coord_rest_2026-12-03.tar.xz, chesso_S375_extension_2026-12-04.tar.xz | hold |
 | coord/S263_files | 196.1 | 444 | S263 | done | 4 | 1 | 174.0 | chesso_S263_files_2026-10-13.tar.xz | hold |
 | sprt_s238_20260926_145434 | 189.2 | 2 | S238 | done | 2 | 0 | 189.2 | chesso_S238_sprt_2026-09-26.tar.xz | archived whole |
 | s152_gauntlet_20261202_133616 | 185.4 | 21 | S152 | done | 20 | 3 | 185.3 | chesso_S152_claim_2026-12-03.tar.xz | hold |
@@ -186,7 +213,7 @@ Sidecars that fail: none
 | s375_ext_30_0.6_20261203_204017 | 156.6 | 46 | S375 | done | 7 | 0 | 156.4 | chesso_S375_extension_2026-12-04.tar.xz | archived whole |
 | sprt_s124_20261112_060554 | 154.2 | 3 | S124 | done | 6 | 2 | 154.2 | chesso_S124_partA_sprt_2026-11-13.tar.xz | hold |
 | coord/s210b_debug_selfplay80.log | 147.3 | 1 | S210 | done | 1 | 0 | 147.3 | chesso_S210_debug_selfplay_2026-09-13.tar.xz | archived whole |
-| s335 | 146.4 | 851 | S335 | done | 5 | 3 | 143.5 | chesso_S335_smoke_2026-11-06.tar.xz | hold |
+| s335 | 146.4 | 851 | S335 | done | 6 | 3 | 143.5 | chesso_S335_smoke_2026-11-06.tar.xz | hold |
 | sprt_s292_20261022_232728 | 145.5 | 2 | S292 | done | 3 | 1 | 145.5 | chesso_S292_sprt_2026-10-23.tar.xz | hold |
 | s375_ext_10_0.2_20261203_125817 | 142.2 | 45 | S375 | done | 13 | 1 | 142.1 | chesso_S375_extension_2026-12-04.tar.xz | hold |
 | rating_S240r2_20260927_093311 | 133.7 | 11 | S240 | done | 4 | 0 | 133.7 | chesso_S240_rating_runs_2026-09-27.tar.xz | archived whole |
@@ -198,9 +225,9 @@ Sidecars that fail: none
 | sprt_s296_20261027_000443 | 113.3 | 2 | S296 | done | 7 | 3 | 113.2 | chesso_S296_sprt_2026-10-27.tar.xz | hold |
 | s267_gauntlet_20261201_025232 | 108.1 | 9 | S267 | done | 5 | 0 | 108.0 | chesso_S267_reading_2026-12-01.tar.xz | archived whole |
 | s267_gauntlet_20261201_070037 | 101.1 | 9 | S267 | done | 9 | 1 | 101.1 | chesso_S267_reading_2026-12-01.tar.xz | hold |
-| coord/ under the threshold, in section 2 | 2334.8 | | | | | | | | |
+| coord/ under the threshold, in section 2 | 2348.0 | | | | | | | | |
 
-By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
+By status: archived in part 1, 828.1 MB; archived whole 13, 1933.2 MB; hold 29, 40595.2 MB
 
 ### Each unit
 
@@ -254,6 +281,8 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - held in chesso_S098_small_runs_2026-09-15.tar.xz: 14.0 MB (sidecar ok)
 - held in chesso_S098_v1_spsa_lane_2026-09-15.tar.xz: 0.3 MB (sidecar ok)
 - held in chesso_S101_coord_2026-11-01.tar.xz: 1.0 MB (sidecar ok)
+- held in chesso_S101_costtree_sources_2026-11-01.tar.xz: 983.7 MB (sidecar ok)
+- held in chesso_S101_guards_clone_sources_2026-11-01.tar.xz: 983.8 MB (sidecar ok)
 - held in chesso_S101_screen_cost_2026-11-01.tar.xz: 0.0 MB (sidecar ok)
 - held in chesso_S101_sprt_2026-11-01.tar.xz: 1.0 MB (sidecar ok)
 - held in chesso_S108_small_runs_2026-08-23.tar.xz: 10.8 MB (sidecar ok)
@@ -290,9 +319,9 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - held in chesso_S283_sprt_2026-10-15.tar.xz: 0.1 MB (sidecar ok)
 - held in chesso_S286_small_runs_2026-10-15.tar.xz: 0.1 MB (sidecar ok)
 - held in chesso_S370_small_runs_2026-12-03.tar.xz: 0.0 MB (sidecar ok)
-- held 254 of 13937 regular files, 274323303 of 15549954918 apparent bytes
+- held 4858 of 13937 regular files, 985794801 of 15549954918 apparent bytes
 - binaries no archive holds: 191 files, 110364036 bytes
-- other files no archive holds, 13492, 15165267579 bytes; the largest 8: corpus/pool.tsv.root 1399913781, corpus/pool.tsv.qs 1388569152, prepared/pool.tsv.root 1301453163, corpus/pool.tsv.pv 1298162386, prepared/pool.tsv.qs 1290903653, prepared/pool.tsv.pv 1203138723, prepared/pool.tsv.root.train 1196973941, prepared/pool.tsv.qs.train 1187269093
+- other files no archive holds, 8888, 14453796081 bytes; the largest 8: corpus/pool.tsv.root 1399913781, corpus/pool.tsv.qs 1388569152, prepared/pool.tsv.root 1301453163, corpus/pool.tsv.pv 1298162386, prepared/pool.tsv.qs 1290903653, prepared/pool.tsv.pv 1203138723, prepared/pool.tsv.root.train 1196973941, prepared/pool.tsv.qs.train 1187269093
 - empty directories, which an archive of files does not restore: 58
 
 #### s082
@@ -314,6 +343,8 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - open: named by open S126
 - records (28): adocs/plan_current/S126_full_refit_after_search.md, adocs/plan_done/S082_datagen_qsearch_leaf_labels.md, adocs/plan_done/S083_corpus_scale_fifty_million.md, adocs/data/README.md, adocs/data/S082_compare.log, adocs/data/S082_pool.log, adocs/data/S082_recipe.sh, adocs/data/S082_recipe_read.py, adocs/data/S083_corpus.sh, adocs/data/S083_sprt.sh, adocs/data/S101_screen.sh, adocs/data/S102_counts_check.txt, adocs/data/S102_rebase_goldens.txt, adocs/data/S121_screen.sh, adocs/data/S122_census.sh, adocs/data/S122_census.txt, adocs/data/S123_screen.sh, adocs/data/S124_cells_check.txt, adocs/data/S125_close_inv6.txt, adocs/data/S125_screen.sh, adocs/data/S135_preconditions.txt, adocs/data/S135_screen.sh, adocs/data/S136_candidate.diff, adocs/data/S136_goldens.txt, adocs/data/S136_guard_forecast.txt, adocs/data/S136_screen.sh, adocs/data/S352_count.txt, DEV_MANUAL.md
 - held in chesso_S082_validation_and_logs_2026-10-21.tar.xz: 235.1 MB (sidecar ok)
+- held in chesso_S101_costtree_sources_2026-11-01.tar.xz: 0.0 MB (sidecar ok)
+- held in chesso_S101_guards_clone_sources_2026-11-01.tar.xz: 0.0 MB (sidecar ok)
 - held 62 of 102 regular files, 235139704 of 9835134207 apparent bytes
 - other files no archive holds, 40, 9599994503 bytes; the largest 8: pool.tsv.root 1003236530, pool.tsv.qs 994682567, pool.tsv.pv 941347794, pool.tsv.root.train 923057254, pool.tsv.qs.train 915188299, pool.tsv.pv.train 866197214, part1/pool.tsv.root 817041408, part1/pool.tsv.qs 810041344
 
@@ -365,20 +396,22 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 #### coord/S126
 
-- 1952055296 bytes on disk, 2810 regular files; step S126 (current); status **hold**
+- 1952075776 bytes on disk, 2810 regular files; step S126 (current); status **hold**
 - hold: S126 is in progress; its hand-backs and the landing's material
 - hold: read by adocs/data/S126_l2_filter.py (through adocs/data/S126_l2_filter.txt)
 - hold: read by adocs/data/S126_phase5_fit.py (through adocs/data/S126_phase5_fit.txt)
 - hold: read by adocs/data/S126_ties.py (through adocs/data/S126_ties.txt)
 - open: S126 is current; named by open S126
 - marker: RUNNING.md
-- records (18): adocs/plan_current/S126_full_refit_after_search.md, adocs/plan_done/S369_engine_wins_the_elementary_won_endings.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/S126_k_head.log, adocs/data/S126_ks_r2.txt, adocs/data/S126_l2_filter.txt, adocs/data/S126_l2_mopup.txt, adocs/data/S126_paste_headroom.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_phase3_smoke.txt, adocs/data/S126_phase4_smoke.txt, adocs/data/S126_phase5_fit.txt, adocs/data/S126_phase5_games.txt, adocs/data/S126_sample_smoke.txt, adocs/data/S126_ties.txt, adocs/data/S369_candidate.diff
+- records (24): adocs/plan_current/S126_full_refit_after_search.md, adocs/plan_done/S369_engine_wins_the_elementary_won_endings.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/plan_done/S407_debug_reading_of_tuner_gradient.md, adocs/data/README.md, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/S126_k_head.log, adocs/data/S126_ks_r2.txt, adocs/data/S126_l2_filter.txt, adocs/data/S126_l2_mopup.txt, adocs/data/S126_paste_headroom.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_phase3_smoke.txt, adocs/data/S126_phase4_smoke.txt, adocs/data/S126_phase5_fit.txt, adocs/data/S126_phase5_games.txt, adocs/data/S126_sample_smoke.txt, adocs/data/S126_ties.txt, adocs/data/S369_candidate.diff, adocs/data/S407_all.sh, adocs/data/S407_v2.sh, adocs/data/S407_v2_console.txt, adocs/data/S407_v3_console.txt
+- held in chesso_S101_costtree_sources_2026-11-01.tar.xz: 7.8 MB (sidecar ok)
+- held in chesso_S101_guards_clone_sources_2026-11-01.tar.xz: 7.8 MB (sidecar ok)
 - held in chesso_S113_sprt_run_2026-09-28.tar.xz: 0.0 MB (sidecar ok)
 - held in chesso_S131_sprt_run_2026-09-28.tar.xz: 0.0 MB (sidecar ok)
 - held in chesso_S152_claim_2026-12-03.tar.xz: 0.1 MB (sidecar ok)
-- held 6 of 2810 regular files, 87907 of 1942599743 apparent bytes
+- held 227 of 2810 regular files, 7856149 of 1942616806 apparent bytes
 - binaries no archive holds: 57 files, 41507898 bytes
-- other files no archive holds, 2747, 1901003938 bytes; the largest 8: phase5/train.classes 146400842, phase5/fixed_pool_qs.tsv 111423190, phase4/feasible_smoke_fit/fitE/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialB/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialC/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialD/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialE/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialF/guard/fixed/sample.tsv 103634560
+- other files no archive holds, 2526, 1893252759 bytes; the largest 8: phase5/train.classes 146400842, phase5/fixed_pool_qs.tsv 111423190, phase4/feasible_smoke_fit/fitE/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialB/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialC/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialD/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialE/guard/fixed/sample.tsv 103634560, phase4/sprt_smoke/trialF/guard/fixed/sample.tsv 103634560
 - symlinks or special files, which no archive holds: 1 (restart/smoke/corpus_real_form/corpus.tsv)
 - empty directories, which an archive of files does not restore: 4
 
@@ -386,73 +419,35 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 - 1043001344 bytes on disk, 13941 regular files; step S101 (done); status **hold**
 - hold: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- records (5): adocs/plan_done/S101_threat_terms.md, adocs/data/S101_candidate.diff, adocs/data/S101_goldens.txt, adocs/data/S101_phase2_pause.diff, adocs/data/S101_sprt.sh
-- held in chesso_S022_v1_sprt_run_2026-09-29.tar.xz: 0.3 MB (sidecar ok)
-- held in chesso_S023_sprt_2026-10-15.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S039_small_runs_2026-10-14.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S039_sprt_2026-10-15.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S082_validation_and_logs_2026-10-21.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S083_sprt_2026-10-23.tar.xz: 0.6 MB (sidecar ok)
-- held in chesso_S091_small_runs_2026-09-14.tar.xz: 0.4 MB (sidecar ok)
-- held in chesso_S095_small_runs_2026-09-20.tar.xz: 4.7 MB (sidecar ok)
-- held in chesso_S097_small_runs_2026-09-21.tar.xz: 10.1 MB (sidecar ok)
-- held in chesso_S098_small_runs_2026-09-15.tar.xz: 7.0 MB (sidecar ok)
-- held in chesso_S098_v1_spsa_lane_2026-09-15.tar.xz: 0.2 MB (sidecar ok)
-- held in chesso_S101_coord_2026-11-01.tar.xz: 37.0 MB (sidecar ok)
+- records (7): adocs/plan_done/S101_threat_terms.md, adocs/data/S101_candidate.diff, adocs/data/S101_goldens.txt, adocs/data/S101_phase2_pause.diff, adocs/data/S101_sprt.sh, adocs/data/S406_rulings.md, adocs/data/S406_trees_rebuilt.md
+- held in chesso_S101_coord_2026-11-01.tar.xz: 36.9 MB (sidecar ok)
+- held in chesso_S101_costtree_sources_2026-11-01.tar.xz: 274.9 MB (sidecar ok)
+- held in chesso_S101_guards_clone_sources_2026-11-01.tar.xz: 275.0 MB (sidecar ok)
 - held in chesso_S101_screen_cost_2026-11-01.tar.xz: 0.3 MB (sidecar ok)
-- held in chesso_S108_small_runs_2026-08-23.tar.xz: 5.4 MB (sidecar ok)
-- held in chesso_S111_sprt_2026-10-22.tar.xz: 0.5 MB (sidecar ok)
-- held in chesso_S112_sprt_run_2026-09-27.tar.xz: 13.4 MB (sidecar ok)
-- held in chesso_S113_sprt_run_2026-09-28.tar.xz: 3.2 MB (sidecar ok)
-- held in chesso_S114_v2_sprt_run_2026-10-01.tar.xz: 13.3 MB (sidecar ok)
-- held in chesso_S115_sprt_run_2026-09-30.tar.xz: 7.7 MB (sidecar ok)
-- held in chesso_S116_sprt_run_2026-10-02.tar.xz: 2.7 MB (sidecar ok)
 - held in chesso_S118_cost_2026-10-31.tar.xz: 0.1 MB (sidecar ok)
-- held in chesso_S120_small_runs_2026-10-05.tar.xz: 0.1 MB (sidecar ok)
 - held in chesso_S121_screen_cost_2026-10-29.tar.xz: 0.2 MB (sidecar ok)
 - held in chesso_S123_screen_cost_2026-10-30.tar.xz: 0.2 MB (sidecar ok)
 - held in chesso_S125_screen_cost_2026-10-31.tar.xz: 0.2 MB (sidecar ok)
-- held in chesso_S125_small_runs_2026-10-30.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S130_small_runs_2026-08-22.tar.xz: 0.1 MB (sidecar ok)
-- held in chesso_S131_sprt_run_2026-09-28.tar.xz: 1.1 MB (sidecar ok)
-- held in chesso_S132_small_runs_2026-09-21.tar.xz: 2.3 MB (sidecar ok)
-- held in chesso_S136_sprt_2026-10-28.tar.xz: 0.6 MB (sidecar ok)
-- held in chesso_S148_small_runs_2026-09-08.tar.xz: 4.7 MB (sidecar ok)
 - held in chesso_S152_claim_2026-12-03.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S165_small_runs_2026-08-23.tar.xz: 7.8 MB (sidecar ok)
-- held in chesso_S188_small_runs_2026-09-22.tar.xz: 1.2 MB (sidecar ok)
-- held in chesso_S198_small_runs_2026-09-08.tar.xz: 0.3 MB (sidecar ok)
-- held in chesso_S202_census_run_2026-10-04.tar.xz: 1.0 MB (sidecar ok)
-- held in chesso_S219_small_runs_2026-09-12.tar.xz: 11.2 MB (sidecar ok)
-- held in chesso_S222_small_runs_2026-09-15.tar.xz: 2.1 MB (sidecar ok)
-- held in chesso_S222_small_runs_2_2026-09-15.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S222_spsa_lane_2026-09-14.tar.xz: 0.2 MB (sidecar ok)
-- held in chesso_S231_small_runs_2026-09-20.tar.xz: 4.0 MB (sidecar ok)
-- held in chesso_S231_small_runs_2_2026-09-20.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S231_spsa_lane_2026-09-19.tar.xz: 0.2 MB (sidecar ok)
-- held in chesso_S234_small_runs_2026-09-24.tar.xz: 6.7 MB (sidecar ok)
-- held in chesso_S235_small_runs_2026-09-25.tar.xz: 4.0 MB (sidecar ok)
-- held in chesso_S236_small_runs_2026-09-23.tar.xz: 18.5 MB (sidecar ok)
-- held in chesso_S261_spsa_lane_2026-10-13.tar.xz: 0.4 MB (sidecar ok)
-- held in chesso_S283_sprt_2026-10-15.tar.xz: 0.0 MB (sidecar ok)
-- held in chesso_S286_small_runs_2026-10-15.tar.xz: 0.1 MB (sidecar ok)
+- held in chesso_S286_small_runs_2026-10-15.tar.xz: 0.0 MB (sidecar ok)
 - held in chesso_S370_small_runs_2026-12-03.tar.xz: 0.0 MB (sidecar ok)
-- held 1201 of 13941 regular files, 173478359 of 1002779976 apparent bytes
+- held 4046 of 13941 regular files, 561575651 of 1002779976 apparent bytes
 - binaries no archive holds: 113 files, 123773006 bytes
-- other files no archive holds, 12627, 705528611 bytes; the largest 8: guards_clone/.git/objects/pack/pack-ddfd591b984076c1010b6df84f0bd871bcca9344.pack 40078374, costtree/adocs/data/S087_rated2_report.txt 18860862, guards_clone/adocs/data/S087_rated2_report.txt 18860862, costtree/adocs/data/S087_rated1_report.txt 15888572, guards_clone/adocs/data/S087_rated1_report.txt 15888572, costtree/adocs/data/S088_rated_c6.pgn 10050175, guards_clone/adocs/data/S088_rated_c6.pgn 10050175, costtree/adocs/data/S088_rated_c12_INVALID.pgn 9702210
+- other files no archive holds, 9782, 317431319 bytes; the largest 8: guards_clone/.git/objects/pack/pack-ddfd591b984076c1010b6df84f0bd871bcca9344.pack 40078374, guards_clone/.git/objects/8e/1a082d1b4b10f09ccdbb9446189163af10eaa1 2580539, guards_clone/.git/objects/a9/e62a52f931b1bf2339cf9ce55cac2b671cbd79 2544697, guards_clone/.git/objects/pack/pack-f4e96eb3be823e8391cb7b6ba90187c38986eb46.pack 1134211, guards_clone/.git/objects/a7/10cbd50cefdce1551f87eb9f38c4e3dca222ea 550335, guards_clone/.git/objects/5b/2e1422bfc46f56eec7ac415e4e8558c9a47dd2 545123, guards_clone/.git/objects/c3/86dd3a93cae22f6007849e2badc619673d59d1 545070, guards_clone/.git/objects/34/a060241fb031ed8cb03cc289f95d701c63a45f 540470
 - empty directories, which an archive of files does not restore: 27
 
 #### coord/S119_files
 
-- 828116992 bytes on disk, 9940 regular files; step S119 (done); status **open**
-- open: named by open S406
-- records (5): adocs/plan_done/S119_tt_cluster_layout.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/README.md, adocs/data/S119_sprt.sh, adocs/data/S119_timing.txt
+- 828116992 bytes on disk, 9940 regular files; step S119 (done); status **archived in part**
+- records (5): adocs/plan_done/S119_tt_cluster_layout.md, adocs/data/README.md, adocs/data/S119_sprt.sh, adocs/data/S119_timing.txt, adocs/data/S406_trees_rebuilt.md
 - held in chesso_S022_v1_sprt_run_2026-09-29.tar.xz: 0.4 MB (sidecar ok)
 - held in chesso_S091_small_runs_2026-09-14.tar.xz: 0.7 MB (sidecar ok)
 - held in chesso_S095_small_runs_2026-09-20.tar.xz: 7.1 MB (sidecar ok)
 - held in chesso_S097_small_runs_2026-09-21.tar.xz: 15.2 MB (sidecar ok)
 - held in chesso_S098_small_runs_2026-09-15.tar.xz: 10.5 MB (sidecar ok)
 - held in chesso_S098_v1_spsa_lane_2026-09-15.tar.xz: 0.2 MB (sidecar ok)
+- held in chesso_S101_costtree_sources_2026-11-01.tar.xz: 627.8 MB (sidecar ok)
+- held in chesso_S101_guards_clone_sources_2026-11-01.tar.xz: 627.8 MB (sidecar ok)
 - held in chesso_S108_small_runs_2026-08-23.tar.xz: 8.1 MB (sidecar ok)
 - held in chesso_S112_sprt_run_2026-09-27.tar.xz: 20.0 MB (sidecar ok)
 - held in chesso_S113_sprt_run_2026-09-28.tar.xz: 4.7 MB (sidecar ok)
@@ -482,9 +477,9 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - held in chesso_S236_small_runs_2026-09-23.tar.xz: 27.8 MB (sidecar ok)
 - held in chesso_S286_small_runs_2026-10-15.tar.xz: 0.2 MB (sidecar ok)
 - held in chesso_S370_small_runs_2026-12-03.tar.xz: 0.0 MB (sidecar ok)
-- held 2820 of 9940 regular files, 211364766 of 794313624 apparent bytes
+- held 5016 of 9940 regular files, 638392394 of 794313624 apparent bytes
 - binaries no archive holds: 142 files, 122377784 bytes
-- other files no archive holds, 6978, 460571074 bytes; the largest 8: src_A/adocs/data/S087_rated2_report.txt 18860862, src_AB/adocs/data/S087_rated2_report.txt 18860862, src_parent/adocs/data/S087_rated2_report.txt 18860862, src_A/adocs/data/S087_rated1_report.txt 15888572, src_AB/adocs/data/S087_rated1_report.txt 15888572, src_parent/adocs/data/S087_rated1_report.txt 15888572, src_A/adocs/data/S088_rated_c6.pgn 10050175, src_AB/adocs/data/S088_rated_c6.pgn 10050175
+- other files no archive holds, 4782, 33543446 bytes; the largest 8: src_A/tests/doctest/scripts/data/youtube-cppcon-talk-thumbnail.png 1078012, src_AB/tests/doctest/scripts/data/youtube-cppcon-talk-thumbnail.png 1078012, src_parent/tests/doctest/scripts/data/youtube-cppcon-talk-thumbnail.png 1078012, src_A/adocs/decisions.md 977779, src_AB/adocs/decisions.md 977779, src_parent/adocs/decisions.md 977779, src_A/tests/test_search.cpp 568769, src_AB/tests/test_search.cpp 568769
 - empty directories, which an archive of files does not restore: 40
 
 #### selfplay_v2.tsv
@@ -589,23 +584,24 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - hold: read by adocs/data/S124_partB_segments.py (through adocs/data/S124_partB_segments.txt)
 - hold: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
 - records (15): adocs/plan_done/S124_endgame_scaling_factors.md, adocs/plan_done/S341_fixture_populations_independent_of_the_standard_library.md, adocs/data/S124_adjudication.txt, adocs/data/S124_candidate.diff, adocs/data/S124_partA_candidate.diff, adocs/data/S124_partA_segments.txt, adocs/data/S124_partA_sprt.sh, adocs/data/S124_partA_sprt_mate_pvs.txt, adocs/data/S124_partB_candidate.diff, adocs/data/S124_partB_segments.txt, adocs/data/S124_partB_sprt.sh, adocs/data/S124_partB_sprt_mate_pvs.txt, adocs/data/S124_sprt.sh, adocs/data/S124_sprt_mate_pvs.txt, commit a35340f
+- held in chesso_S101_costtree_sources_2026-11-01.tar.xz: 22.0 MB (sidecar ok)
+- held in chesso_S101_guards_clone_sources_2026-11-01.tar.xz: 22.0 MB (sidecar ok)
 - held in chesso_S124_partA_sprt_2026-11-13.tar.xz: 5.6 MB (sidecar ok)
 - held in chesso_S124_partB_sprt_2026-12-01.tar.xz: 8.4 MB (sidecar ok)
 - held in chesso_S124_sprt_2026-11-12.tar.xz: 1.1 MB (sidecar ok)
 - held in chesso_S152_claim_2026-12-03.tar.xz: 0.0 MB (sidecar ok)
 - held in chesso_S286_small_runs_2026-10-15.tar.xz: 0.1 MB (sidecar ok)
 - held in chesso_S370_small_runs_2026-12-03.tar.xz: 0.0 MB (sidecar ok)
-- held 34 of 3572 regular files, 15185493 of 265519769 apparent bytes
+- held 528 of 3572 regular files, 37111545 of 265519769 apparent bytes
 - binaries no archive holds: 86 files, 72090076 bytes
-- other files no archive holds, 3452, 178244200 bytes; the largest 8: gate_extra_cand/01_debug.log 33603710, debug_selfplay_partB/trace.log 26466910, debug_selfplay/trace.log 18476899, keep/s124p2/screen/guard/guard.tsv 16949948, debug_selfplay_partA/trace.log 14530037, keep/s124spsa/p1/scratch/final/src/openings.bin 2755712, keep/s124spsa/p1/scratch/head/src/openings.bin 2755712, keep/s124spsa/p1/scratch/minus/src/openings.bin 2755712
+- other files no archive holds, 2958, 156318148 bytes; the largest 8: gate_extra_cand/01_debug.log 33603710, debug_selfplay_partB/trace.log 26466910, debug_selfplay/trace.log 18476899, keep/s124p2/screen/guard/guard.tsv 16949948, debug_selfplay_partA/trace.log 14530037, partB_record/t1 1926831, partB_record/finals_A.tsv 1101089, S124_family_wt_head.diff 1071661
 - empty directories, which an archive of files does not restore: 25
 
 #### sprt_s236_v2_20260923_180311
 
 - 234119168 bytes on disk, 2 regular files; step S236 (done); status **hold**
 - hold: read by adocs/data/S258_reread.py (through adocs/data/S236_v2_sprt_pairs.txt)
-- open: named by open S406
-- records (6): adocs/plan_done/S236_fixed_point_lmr_block.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S236_v2_sprt.log, adocs/data/S236_v2_sprt_pairs.txt, adocs/data/S258_reread_pairs.txt, DEV_MANUAL.md
+- records (6): adocs/plan_done/S236_fixed_point_lmr_block.md, adocs/data/S236_v2_sprt.log, adocs/data/S236_v2_sprt_pairs.txt, adocs/data/S258_reread_pairs.txt, adocs/data/S406_rulings.md, DEV_MANUAL.md
 - held in chesso_S236_v2_sprt_2026-09-23.tar.xz: 234.1 MB (sidecar ok)
 - held 2 of 2 regular files, 234100745 of 234100745 apparent bytes
 
@@ -613,8 +609,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 - 234065920 bytes on disk, 21 regular files; step S152 (done); status **hold**
 - hold: read by adocs/data/S379_census.py
-- open: named by open S406
-- records (16): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/plan_done/S376_census_covers_the_run_or_refuses.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/README.md, adocs/data/S152_second_preflight.txt, adocs/data/S152_second_reading.txt, adocs/data/S152_second_report.txt, adocs/data/S375_ext_30_pooled_report.txt, adocs/data/S375_ext_30_preflight.txt, adocs/data/S379_census.py, adocs/data/S380_ledger.tsv, adocs/data/S380_o.txt, adocs/data/S380_zero.txt, adocs/audit/2026-12-03_claim.md
+- records (16): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/plan_done/S376_census_covers_the_run_or_refuses.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/data/README.md, adocs/data/S152_second_preflight.txt, adocs/data/S152_second_reading.txt, adocs/data/S152_second_report.txt, adocs/data/S375_ext_30_pooled_report.txt, adocs/data/S375_ext_30_preflight.txt, adocs/data/S379_census.py, adocs/data/S380_ledger.tsv, adocs/data/S380_o.txt, adocs/data/S380_zero.txt, adocs/data/S406_rulings.md, adocs/audit/2026-12-03_claim.md
 - held in chesso_S152_claim_2026-12-03.tar.xz: 234.0 MB (sidecar ok)
 - held 21 of 21 regular files, 233977601 of 233977601 apparent bytes
 
@@ -623,7 +618,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - 229273600 bytes on disk, 75 regular files; step S380 (done); status **hold**
 - hold: read by adocs/data/S380_causes.py
 - hold: read by adocs/data/S380_stage.sh
-- records (12): adocs/plan_done/S380_why_the_anchors_disagree.md, adocs/plan_done/S381_gate_extra_out_reaches_the_stages.md, adocs/plan_done/S397_s380_count_checks_its_scripts_and_writes_the_ledger.md, adocs/data/README.md, adocs/data/S380_causes.py, adocs/data/S380_count.txt, adocs/data/S380_e1_nine.txt, adocs/data/S380_e1_sixteen.txt, adocs/data/S380_e2.txt, adocs/data/S380_ledger.tsv, adocs/data/S380_o.txt, adocs/data/S380_stage.sh
+- records (13): adocs/plan_done/S380_why_the_anchors_disagree.md, adocs/plan_done/S381_gate_extra_out_reaches_the_stages.md, adocs/plan_done/S397_s380_count_checks_its_scripts_and_writes_the_ledger.md, adocs/data/README.md, adocs/data/S380_causes.py, adocs/data/S380_count.txt, adocs/data/S380_e1_nine.txt, adocs/data/S380_e1_sixteen.txt, adocs/data/S380_e2.txt, adocs/data/S380_ledger.tsv, adocs/data/S380_o.txt, adocs/data/S380_stage.sh, adocs/data/S406_rulings.md
 - held in chesso_S380_runs_2026-12-05.tar.xz: 228.9 MB (sidecar ok)
 - held 75 of 75 regular files, 228870753 of 228870753 apparent bytes
 
@@ -632,7 +627,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - 200790016 bytes on disk, 530 regular files; step S152 (done); status **hold**
 - hold: holds coord/S152/anchors: the anchor engines' downloads, unpacked binaries and provenance, from which `/home/max/ws/engines/` was filled; S389 plays them, and the owner keeps the engines (DEC-392 (6))
 - hold: read by adocs/data/S152_reading.sh
-- records (10): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S370_rating_identify_asks_safely.md, adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/data/README.md, adocs/data/S152_gauntlet_preflight.txt, adocs/data/S152_load_baseline.txt, adocs/data/S152_reading.sh, adocs/data/S152_second_preflight.txt, DEV_MANUAL.md, adocs/audit/2026-12-03_claim.md
+- records (11): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S370_rating_identify_asks_safely.md, adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/data/README.md, adocs/data/S152_gauntlet_preflight.txt, adocs/data/S152_load_baseline.txt, adocs/data/S152_reading.sh, adocs/data/S152_second_preflight.txt, adocs/data/S406_rulings.md, DEV_MANUAL.md, adocs/audit/2026-12-03_claim.md
 - held in chesso_S152_claim_2026-12-03.tar.xz: 166.8 MB (sidecar ok)
 - held in chesso_S152_coord_rest_2026-12-03.tar.xz: 0.0 MB (sidecar ok)
 - held in chesso_S375_extension_2026-12-04.tar.xz: 32.0 MB (sidecar ok)
@@ -643,8 +638,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 - 196071424 bytes on disk, 444 regular files; step S263 (done); status **hold**
 - hold: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- open: named by open S406
-- records (4): adocs/plan_done/S263_shared_attack_sets.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S347_machine_hours.txt, DEV_MANUAL.md
+- records (4): adocs/plan_done/S263_shared_attack_sets.md, adocs/data/S347_machine_hours.txt, adocs/data/S406_rulings.md, DEV_MANUAL.md
 - held in chesso_S263_files_2026-10-13.tar.xz: 174.0 MB (sidecar ok)
 - held 429 of 444 regular files, 174000884 of 194497356 apparent bytes
 - binaries no archive holds: 15 files, 20496472 bytes
@@ -662,8 +656,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - hold: read by adocs/data/S152_gauntlet_reading.py (through adocs/data/S152_gauntlet_reading.txt)
 - hold: read by adocs/data/S375_reading.sh
 - hold: read by adocs/data/S379_census.py
-- open: named by open S406
-- records (20): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/README.md, adocs/data/S152_gauntlet_preflight.txt, adocs/data/S152_gauntlet_reading.txt, adocs/data/S152_gauntlet_report.txt, adocs/data/S152_second_preflight.txt, adocs/data/S152_second_reading.txt, adocs/data/S375_ext_10_pooled_report.txt, adocs/data/S375_ext_10_preflight.txt, adocs/data/S375_reading.sh, adocs/data/S379_census.py, adocs/data/S380_e1_nine.txt, adocs/data/S380_e2.txt, adocs/data/S380_ledger.tsv, adocs/data/S380_o.txt, adocs/data/S380_zero.txt, adocs/audit/2026-12-03_claim.md
+- records (20): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/data/README.md, adocs/data/S152_gauntlet_preflight.txt, adocs/data/S152_gauntlet_reading.txt, adocs/data/S152_gauntlet_report.txt, adocs/data/S152_second_preflight.txt, adocs/data/S152_second_reading.txt, adocs/data/S375_ext_10_pooled_report.txt, adocs/data/S375_ext_10_preflight.txt, adocs/data/S375_reading.sh, adocs/data/S379_census.py, adocs/data/S380_e1_nine.txt, adocs/data/S380_e2.txt, adocs/data/S380_ledger.tsv, adocs/data/S380_o.txt, adocs/data/S380_zero.txt, adocs/data/S406_rulings.md, adocs/audit/2026-12-03_claim.md
 - held in chesso_S152_claim_2026-12-03.tar.xz: 185.3 MB (sidecar ok)
 - held 21 of 21 regular files, 185308624 of 185308624 apparent bytes
 
@@ -672,8 +665,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - 183042048 bytes on disk, 6 regular files; step S261 (done); status **hold**
 - hold: read by adocs/data/S347_machine_hours.py
 - hold: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- open: named by open S406
-- records (7): adocs/plan_done/S261_search_block_spsa_lane.md, adocs/plan_done/S364_spsa_driver_refuses_a_used_directory_and_always_ends_on_a_marker.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S261_sprt.sh, adocs/data/S261_spsa.log, adocs/data/S347_machine_hours.py, adocs/data/S347_machine_hours.txt
+- records (7): adocs/plan_done/S261_search_block_spsa_lane.md, adocs/plan_done/S364_spsa_driver_refuses_a_used_directory_and_always_ends_on_a_marker.md, adocs/data/S261_sprt.sh, adocs/data/S261_spsa.log, adocs/data/S347_machine_hours.py, adocs/data/S347_machine_hours.txt, adocs/data/S406_rulings.md
 - held in chesso_S261_spsa_lane_2026-10-13.tar.xz: 183.0 MB (sidecar ok)
 - held 6 of 6 regular files, 183020153 of 183020153 apparent bytes
 
@@ -727,8 +719,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - 154206208 bytes on disk, 3 regular files; step S124 (done); status **hold**
 - hold: read by adocs/data/S124_adjudication.py (through adocs/data/S124_adjudication.txt)
 - hold: read by adocs/data/S124_partA_segments.py (through adocs/data/S124_partA_segments.txt)
-- open: named by open S406
-- records (6): adocs/plan_done/S124_endgame_scaling_factors.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S124_adjudication.txt, adocs/data/S124_partA_segments.txt, adocs/data/S124_partA_sprt.log, adocs/data/S124_partA_sprt_mate_pvs.txt
+- records (6): adocs/plan_done/S124_endgame_scaling_factors.md, adocs/data/S124_adjudication.txt, adocs/data/S124_partA_segments.txt, adocs/data/S124_partA_sprt.log, adocs/data/S124_partA_sprt_mate_pvs.txt, adocs/data/S406_rulings.md
 - held in chesso_S124_partA_sprt_2026-11-13.tar.xz: 154.2 MB (sidecar ok)
 - held 3 of 3 regular files, 154192436 of 154192436 apparent bytes
 
@@ -745,7 +736,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - hold: read by adocs/data/S335_findings.sh
 - hold: read by adocs/data/S335_findings.sh (through adocs/data/S335_findings.txt)
 - hold: read by adocs/data/S336_records.sh (through adocs/data/S336_records.txt)
-- records (5): adocs/plan_done/S335_merge_reader_low_findings.md, adocs/plan_done/S336_prepared_records_and_seeds.md, adocs/data/S335_findings.sh, adocs/data/S335_findings.txt, adocs/data/S336_records.txt
+- records (6): adocs/plan_done/S335_merge_reader_low_findings.md, adocs/plan_done/S336_prepared_records_and_seeds.md, adocs/data/S335_findings.sh, adocs/data/S335_findings.txt, adocs/data/S336_records.txt, adocs/data/S406_rulings.md
 - held in chesso_S335_smoke_2026-11-06.tar.xz: 143.5 MB (sidecar ok)
 - held 851 of 851 regular files, 143524168 of 143524168 apparent bytes
 - empty directories, which an archive of files does not restore: 22
@@ -754,8 +745,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 - 145539072 bytes on disk, 2 regular files; step S292 (done); status **hold**
 - hold: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- open: named by open S406
-- records (3): adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S292_sprt.log, adocs/data/S347_machine_hours.txt
+- records (3): adocs/data/S292_sprt.log, adocs/data/S347_machine_hours.txt, adocs/data/S406_rulings.md
 - held in chesso_S292_sprt_2026-10-23.tar.xz: 145.5 MB (sidecar ok)
 - held 2 of 2 regular files, 145528310 of 145528310 apparent bytes
 
@@ -763,8 +753,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 - 142233600 bytes on disk, 45 regular files; step S375 (done); status **hold**
 - hold: read by adocs/data/S379_census.py
-- open: named by open S406
-- records (13): adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/README.md, adocs/data/S375_ext_10_pooled_report.txt, adocs/data/S375_ext_10_preflight.txt, adocs/data/S375_ext_10_reading.txt, adocs/data/S375_ext_10_report.txt, adocs/data/S375_ext_30_preflight.txt, adocs/data/S379_census.py, adocs/data/S380_e1_sixteen.txt, adocs/data/S380_o.txt, adocs/data/S380_zero.txt
+- records (13): adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md, adocs/plan_done/S379_where_the_gauntlet_games_are_lost.md, adocs/data/README.md, adocs/data/S375_ext_10_pooled_report.txt, adocs/data/S375_ext_10_preflight.txt, adocs/data/S375_ext_10_reading.txt, adocs/data/S375_ext_10_report.txt, adocs/data/S375_ext_30_preflight.txt, adocs/data/S379_census.py, adocs/data/S380_e1_sixteen.txt, adocs/data/S380_o.txt, adocs/data/S380_zero.txt, adocs/data/S406_rulings.md
 - held in chesso_S375_extension_2026-12-04.tar.xz: 142.1 MB (sidecar ok)
 - held 45 of 45 regular files, 142072306 of 142072306 apparent bytes
 
@@ -786,8 +775,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 - 128708608 bytes on disk, 3 regular files; step S136 (done); status **hold**
 - hold: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- open: named by open S406
-- records (5): adocs/plan_done/S136_unfreeze_tempo.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S136_sprt.log, adocs/data/S136_sprt_mate_pvs.txt, adocs/data/S347_machine_hours.txt
+- records (5): adocs/plan_done/S136_unfreeze_tempo.md, adocs/data/S136_sprt.log, adocs/data/S136_sprt_mate_pvs.txt, adocs/data/S347_machine_hours.txt, adocs/data/S406_rulings.md
 - held in chesso_S136_sprt_2026-10-28.tar.xz: 128.7 MB (sidecar ok)
 - held 3 of 3 regular files, 128693365 of 128693365 apparent bytes
 
@@ -809,8 +797,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 
 - 115494912 bytes on disk, 2 regular files; step S097 (done); status **hold**
 - hold: read by adocs/data/S258_reread.py (through adocs/data/S097_v1_sprt_pairs.txt)
-- open: named by open S406
-- records (5): adocs/plan_done/S097_singular_extensions.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S097_v1_sprt.log, adocs/data/S097_v1_sprt_pairs.txt, adocs/data/S258_reread_pairs.txt
+- records (5): adocs/plan_done/S097_singular_extensions.md, adocs/data/S097_v1_sprt.log, adocs/data/S097_v1_sprt_pairs.txt, adocs/data/S258_reread_pairs.txt, adocs/data/S406_rulings.md
 - held in chesso_S097_v1_sprt_2026-09-21.tar.xz: 115.5 MB (sidecar ok)
 - held 2 of 2 regular files, 115477719 of 115477719 apparent bytes
 
@@ -820,8 +807,7 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - hold: read by adocs/data/S121_sprt_mate_pvs.py (through adocs/data/S121_sprt_mate_pvs.txt)
 - hold: read by adocs/data/S296_sprt_mate_pvs.py (through adocs/data/S296_sprt_mate_pvs.txt)
 - hold: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- open: named by open S406
-- records (7): adocs/plan_done/S296_mated_fail_soft_after_skipped_moves.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S121_sprt_mate_pvs.txt, adocs/data/S124_sprt_mate_pvs.txt, adocs/data/S296_sprt.log, adocs/data/S296_sprt_mate_pvs.txt, adocs/data/S347_machine_hours.txt
+- records (7): adocs/plan_done/S296_mated_fail_soft_after_skipped_moves.md, adocs/data/S121_sprt_mate_pvs.txt, adocs/data/S124_sprt_mate_pvs.txt, adocs/data/S296_sprt.log, adocs/data/S296_sprt_mate_pvs.txt, adocs/data/S347_machine_hours.txt, adocs/data/S406_rulings.md
 - held in chesso_S296_sprt_2026-10-27.tar.xz: 113.2 MB (sidecar ok)
 - held 2 of 2 regular files, 113246261 of 113246261 apparent bytes
 
@@ -837,12 +823,11 @@ By status: archived whole 13, 1933.2 MB; hold 29, 40595.1 MB; open 1, 828.1 MB
 - 101142528 bytes on disk, 9 regular files; step S267 (done); status **hold**
 - hold: read by adocs/data/S267_gauntlet_reading.py (through adocs/data/S267_gauntlet_reading.txt)
 - hold: linked into from coord/S152 (5 links)
-- open: named by open S406
-- records (9): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S267_evaluation_block_checkpoint.md, adocs/plan_done/S347_measurement_capacity_priced.md, adocs/plan_todo/S406_what_s358_left_held_or_unnamed_is_settled.md, adocs/data/S152_anchor_ratings_2026-11-28.tsv, adocs/data/S267_gauntlet_forfeit_signatures.txt, adocs/data/S267_gauntlet_preflight.txt, adocs/data/S267_gauntlet_reading.txt, adocs/data/S267_gauntlet_report.txt
+- records (9): adocs/plan_done/S152_rating_checkpoint_after_search_block.md, adocs/plan_done/S267_evaluation_block_checkpoint.md, adocs/plan_done/S347_measurement_capacity_priced.md, adocs/data/S152_anchor_ratings_2026-11-28.tsv, adocs/data/S267_gauntlet_forfeit_signatures.txt, adocs/data/S267_gauntlet_preflight.txt, adocs/data/S267_gauntlet_reading.txt, adocs/data/S267_gauntlet_report.txt, adocs/data/S406_rulings.md
 - held in chesso_S267_reading_2026-12-01.tar.xz: 101.1 MB (sidecar ok)
 - held 9 of 9 regular files, 101104349 of 101104349 apparent bytes
 
-## Section 2, the entries under the threshold: 2301, 5381.3 MB
+## Section 2, the entries under the threshold: 2303, 5394.5 MB
 
 Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastchess console (hand-back material); at the top level no `.pgn` or log, or a gate or mutation log.
 
@@ -855,7 +840,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S083 | 90.6 | 929 | S083 | done | 35 | adocs/plan_current/S126_full_refit_after_search.md | 3 | 0.1 | hold |
 | s122p2 | 84.0 | 490 | S122 | done | 4 | adocs/plan_done/S122_king_safety_rebuild.md | 2 | 0.0 | hold |
 | sprt_s098_v3_leg1_20260917_173422 | 83.1 | 2 | S098 | done | 2 | adocs/data/S098_v3_leg1_sprt.log | 0 | 83.0 | archived whole |
-| coord/S098 | 82.9 | 40 | S098 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S098 | 82.9 | 40 | S098 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 82.8 | archived whole |
 | sprt_s135_20261026_005214 | 82.7 | 2 | S135 | done | 5 | adocs/plan_done/S135_unfreeze_piece_placement.md | 2 | 82.7 | hold |
 | s295 | 82.3 | 162 | S295 | done | 7 | adocs/plan_done/S295_aborted_line_beside_completed_mate.md | 1 | 0.0 | hold |
 | sprt_s095_20260920_185845 | 81.2 | 2 | S095 | done | 3 | adocs/data/S095_sprt.log | 1 | 81.2 | hold |
@@ -864,7 +849,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | sprt_s235_20260925_033903 | 69.9 | 2 | S235 | done | 3 | adocs/plan_done/S235_fail_middle_rfp.md | 0 | 69.9 | archived whole |
 | sprt_s231_20260920_044538 | 68.4 | 2 | S231 | done | 6 | adocs/plan_done/S231_two_ply_continuation_history.md | 1 | 68.4 | hold |
 | sprt_s055_20261005_031458 | 68.4 | 2 | S055 | done | 2 | adocs/data/S055_sprt.log | 0 | 68.4 | archived whole |
-| s369 | 67.2 | 2062 | S369 | done | 7 | adocs/plan_done/S369_engine_wins_the_elementary_won_endings.md | 1 | 0.0 | hold |
+| s369 | 67.2 | 2062 | S369 | done | 7 | adocs/plan_done/S369_engine_wins_the_elementary_won_endings.md | 1 | 10.8 | hold |
 | sprt_s293_20261023_152229 | 67.0 | 2 | S293 | done | 2 | adocs/data/S293_sprt.log | 1 | 67.0 | hold |
 | sprt_s098_v1_20260915_211910 | 64.6 | 2 | S098 | done | 2 | adocs/data/S098_v1_sprt.log | 0 | 64.6 | archived whole |
 | s331 | 64.1 | 6 | S331 | done | 13 | adocs/plan_done/S331_datagen_threefold.md | 5 | 0.0 | hold |
@@ -873,10 +858,10 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | sprt_s097_v2_20260921_204832 | 60.3 | 2 | S097 | done | 4 | adocs/plan_done/S097_singular_extensions.md | 1 | 60.2 | hold |
 | sprt_s099_20261014_131040 | 60.2 | 2 | S099 | done | 2 | adocs/data/S099_sprt.log | 1 | 60.2 | hold |
 | coord/S273_files | 59.5 | 1800 | S273 | done | 3 | adocs/plan_done/S273_branch_padding.md | 1 | 0.2 | hold |
-| coord/S240r2_rating.log | 59.1 | 1 | S240 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S240r2_rating.log | 59.1 | 1 | S240 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 59.1 | archived whole |
 | s296 | 58.6 | 172 | S296 | done | 4 | adocs/plan_done/S296_mated_fail_soft_after_skipped_moves.md | 0 | 45.3 | archived whole |
-| coord/S240_rating.log | 58.1 | 1 | S240 | done | 0 | - | 0 | 0.0 | no record |
-| coord/S110 | 57.5 | 312 | S110 | done | 6 | adocs/plan_done/S110_correction_history_non_pawn.md | 2 | 0.1 | hold |
+| coord/S240_rating.log | 58.1 | 1 | S240 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 58.1 | archived whole |
+| coord/S110 | 57.5 | 312 | S110 | done | 6 | adocs/plan_done/S110_correction_history_non_pawn.md | 2 | 0.7 | hold |
 | sprt_s023_20261015_011035 | 56.9 | 2 | S023 | done | 2 | adocs/data/S023_sprt.log | 1 | 56.9 | hold |
 | coord/S120_files | 53.8 | 212 | S120 | done | 4 | adocs/plan_done/S120_eval_cache.md | 0 | 15.4 | archived whole |
 | sprt_s289_20261022_155029 | 52.9 | 2 | S289 | done | 5 | adocs/plan_done/S292_narrower_null_move_mate_guard.md | 1 | 52.9 | hold |
@@ -891,7 +876,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s152_probe_Bread_Engine_1.6.0_20261203_120028 | 40.9 | 12 | S152 | done | 8 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 40.9 | archived whole |
 | coord/S286 | 40.5 | 291 | S286 | done | 2 | adocs/plan_done/S286_s099_reland.md | 0 | 30.4 | archived whole |
 | sprt_s136_20261027_131508 | 40.1 | 3 | S136 | done | 5 | adocs/plan_done/S136_unfreeze_tempo.md | 2 | 40.1 | hold |
-| coord/v3 | 38.4 | 9 | - | - | 0 | - | 0 | 0.0 | no record |
+| coord/v3 | 38.4 | 9 | - | - | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 38.3 | archived whole |
 | coord/S270_files | 37.5 | 875 | S270 | done | 4 | adocs/plan_done/S270_link_time_optimization.md | 1 | 0.1 | hold |
 | coord/S253_files | 36.8 | 202 | S253 | done | 2 | adocs/plan_done/S253_bitboard_unit_inlining.md | 0 | 14.1 | archived whole |
 | sprt_s111_20261022_001112 | 35.8 | 3 | S111 | done | 2 | adocs/data/S111_sprt.log | 1 | 35.8 | hold |
@@ -946,7 +931,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/s235_debug_selfplay | 18.2 | 4 | S235 | done | 1 | adocs/plan_done/S235_fail_middle_rfp.md | 0 | 18.2 | archived whole |
 | s152_second.census | 18.2 | 1 | S152 | done | 5 | adocs/plan_done/S152_rating_checkpoint_after_search_block.md | 0 | 18.2 | not a run |
 | coord/S022_v1_debug_selfplay | 18.0 | 4 | S022 | done | 1 | adocs/plan_done/S022_delta_pruning_quiescence.md | 0 | 18.0 | archived whole |
-| coord/s222p3 | 18.0 | 11 | S222 | done | 0 | - | 0 | 0.0 | no record |
+| coord/s222p3 | 18.0 | 11 | S222 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 17.9 | archived whole |
 | coord/S114b_logs | 17.7 | 176 | S114 | done | 13 | adocs/plan_done/S114_null_move_refinements.md | 0 | 0.0 | not a run |
 | coord/S020_files | 17.4 | 72 | S020 | done | 2 | adocs/plan_done/S020_single_check_computation.md | 0 | 17.2 | archived whole |
 | sprt_s272_20261011_024745 | 17.3 | 3 | S272 | done | 3 | adocs/plan_done/S272_bare_fen_validation_match.md | 1 | 17.3 | hold |
@@ -956,33 +941,33 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s152_second.console | 16.5 | 1 | S152 | done | 3 | adocs/plan_done/S152_rating_checkpoint_after_search_block.md | 0 | 16.5 | archived whole |
 | coord/S293 | 16.5 | 20 | S293 | done | 1 | adocs/plan_done/S293_reverse_futility_whole_search_mated.md | 0 | 16.4 | archived whole |
 | coord/S289 | 16.0 | 31 | S289 | done | 3 | adocs/plan_done/S289_mate_hidden_under_s083_paste.md | 0 | 16.0 | archived whole |
-| coord/S119_tier_C | 15.9 | 11 | S119 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S119_tier_C | 15.9 | 11 | S119 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 15.9 | archived whole |
 | sprt_s125_20261031_075221 | 15.9 | 2 | S125 | done | 4 | adocs/plan_done/S125_pawn_structure_completion.md | 2 | 15.9 | hold |
-| coord/S098v3_leg1_debug_selfplay.log | 15.8 | 1 | S098 | done | 0 | - | 0 | 0.0 | no record |
-| coord/S237rm_selfplay | 15.7 | 3 | S237 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S098v3_leg1_debug_selfplay.log | 15.8 | 1 | S098 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 15.8 | archived whole |
+| coord/S237rm_selfplay | 15.7 | 3 | S237 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 15.7 | archived whole |
 | s375_ext_30.census | 15.7 | 1 | S375 | done | 2 | adocs/data/S375_ext_30_LOAD.txt | 0 | 15.7 | not a run |
 | coord/S114rm_debug_selfplay | 15.5 | 4 | S114 | done | 1 | adocs/plan_done/S114_null_move_refinements.md | 0 | 15.5 | archived whole |
 | coord/S114_debug_selfplay | 15.3 | 4 | S114 | done | 1 | adocs/plan_done/S114_null_move_refinements.md | 0 | 15.3 | archived whole |
 | coord/s234_debug_selfplay | 15.2 | 4 | S234 | done | 1 | adocs/plan_done/S234_tt_bounded_static_estimate.md | 0 | 15.2 | archived whole |
 | coord/S116 | 15.2 | 198 | S116 | done | 13 | adocs/plan_done/S116_razoring_depth_one.md | 0 | 0.0 | not a run |
-| coord/S116_debug_selfplay | 15.1 | 4 | S116 | done | 0 | - | 0 | 0.0 | no record |
-| coord/S202_debug_selfplay | 15.1 | 4 | S202 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S116_debug_selfplay | 15.1 | 4 | S116 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 15.1 | archived whole |
+| coord/S202_debug_selfplay | 15.1 | 4 | S202 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 15.1 | archived whole |
 | coord/s236_debug_selfplay | 14.8 | 4 | S236 | done | 1 | adocs/plan_done/S236_fixed_point_lmr_block.md | 0 | 14.7 | archived whole |
 | coord/S022rm_S244_debug_selfplay | 14.0 | 4 | S022 | done | 3 | adocs/plan_done/S022_delta_pruning_quiescence.md | 0 | 14.0 | archived whole |
 | coord/S238_selfplay | 14.0 | 3 | S238 | done | 1 | adocs/plan_done/S238_cutoff_count_reduction.md | 0 | 14.0 | archived whole |
 | coord/s210_debug_selfplay.log | 13.9 | 1 | S210 | done | 1 | adocs/plan_done/S210_protocol_and_rules_edge_cases.md | 0 | 13.9 | archived whole |
 | coord/S113_debug_selfplay | 13.8 | 4 | S113 | done | 1 | adocs/plan_done/S113_probcut.md | 0 | 13.8 | archived whole |
-| coord/S238rm_selfplay | 13.6 | 3 | S238 | done | 0 | - | 0 | 0.0 | no record |
-| coord/S235rm_selfplay | 13.5 | 3 | S235 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S238rm_selfplay | 13.6 | 3 | S238 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 13.6 | archived whole |
+| coord/S235rm_selfplay | 13.5 | 3 | S235 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 13.5 | archived whole |
 | coord/S098v3_removal | 13.4 | 3 | S098 | done | 1 | adocs/plan_done/S098_reduction_refinement.md | 0 | 13.4 | archived whole |
 | s152_probe_Drofa_3.1.0_20261203_103321 | 13.3 | 12 | S152 | done | 8 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 13.2 | archived whole |
 | s152_probe_Monolith_2_20261203_122234 | 13.2 | 12 | S152 | done | 3 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 13.2 | archived whole |
-| coord/S022_v1rv_debug_selfplay | 13.2 | 4 | S022 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S022_v1rv_debug_selfplay | 13.2 | 4 | S022 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 13.2 | archived whole |
 | coord/S223 | 13.1 | 7 | S223 | done | 1 | adocs/plan_done/S223_position_fen_legality_boundary.md | 0 | 13.1 | archived whole |
 | s099_ltc_20261014_175838 | 12.9 | 2 | S099 | done | 3 | adocs/data/S099_ltc.log | 2 | 12.9 | hold |
-| coord/S119_tier_AB | 12.9 | 15 | S119 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S119_tier_AB | 12.9 | 15 | S119 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 12.8 | archived whole |
 | s272_sprt.log | 12.7 | 1 | S272 | done | 2 | adocs/plan_done/S272_bare_fen_validation_match.md | 0 | 12.7 | archived whole |
-| coord/S114v2rm_debug_selfplay | 12.6 | 4 | S114 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S114v2rm_debug_selfplay | 12.6 | 4 | S114 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 12.6 | archived whole |
 | s261_ltc_20261014_052930 | 12.5 | 2 | S261 | done | 3 | adocs/data/S261_ltc.log | 2 | 12.5 | hold |
 | coord/s095_debug_selfplay | 12.2 | 4 | S095 | done | 1 | adocs/plan_done/S095_internal_iterative_reduction.md | 0 | 12.2 | archived whole |
 | coord/S131_debug_selfplay | 11.9 | 4 | S131 | done | 1 | adocs/plan_done/S131_quiescence_promotions.md | 0 | 11.9 | archived whole |
@@ -1011,17 +996,19 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S114_rm | 6.7 | 90 | S114 | done | 12 | adocs/plan_done/S114_null_move_refinements.md | 0 | 0.0 | not a run |
 | coord/S112_sprt.log | 6.7 | 1 | S112 | done | 6 | adocs/plan_done/S112_quiescence_move_futility.md | 1 | 6.7 | hold |
 | coord/S114_v2_sprt.log | 6.7 | 1 | S114 | done | 6 | adocs/plan_done/S114_null_move_refinements.md | 1 | 6.7 | hold |
-| coord/S022_v2_sprt.log | 6.7 | 1 | S022 | done | 6 | adocs/plan_done/S022_delta_pruning_quiescence.md | 1 | 0.0 | hold |
+| coord/S022_v2_sprt.log | 6.7 | 1 | S022 | done | 6 | adocs/plan_done/S022_delta_pruning_quiescence.md | 1 | 6.7 | hold |
 | sprt_s236_v2.log | 6.7 | 1 | S236 | done | 1 | adocs/data/S236_v2_sprt.sh | 0 | 6.7 | archived whole |
+| coord/S358 | 6.5 | 59 | S358 | done | 0 | - | 0 | 0.0 | hold |
 | coord/S251 | 6.4 | 27 | S251 | done | 1 | adocs/plan_done/S251_razoring_ply_floor_range.md | 0 | 0.0 | not a run |
 | coord/S380 | 6.4 | 76 | S380 | done | 3 | adocs/plan_done/S380_why_the_anchors_disagree.md | 1 | 0.1 | hold |
 | aa_s124_20261112 | 6.3 | 2 | S124 | done | 3 | adocs/plan_done/S124_endgame_scaling_factors.md | 0 | 6.3 | archived whole |
 | sprt_s261_20261014_034859 | 6.2 | 3 | S261 | done | 2 | adocs/data/S261_sprt.log | 1 | 6.2 | hold |
+| coord/S407 | 6.0 | 92 | S407 | done | 1 | adocs/plan_done/S407_debug_reading_of_tuner_gradient.md | 0 | 0.0 | not a run |
 | s152_gauntlet.census | 6.0 | 1 | S152 | done | 6 | adocs/plan_done/S152_rating_checkpoint_after_search_block.md | 1 | 5.9 | hold |
 | s219_aa_20260912_005458 | 5.9 | 2 | S219 | done | 2 | adocs/data/S219_aa_calibration.log | 0 | 5.9 | archived whole |
 | coord/S102 | 5.8 | 32 | S102 | todo | 1 | adocs/plan_todo/S102_outposts_and_space.md | 0 | 0.0 | open |
 | s212_aa_20260913_041730 | 5.5 | 2 | S212 | done | 2 | adocs/data/S212_aa.log | 0 | 5.5 | archived whole |
-| coord/S238_sprt.log | 5.4 | 1 | S238 | done | 6 | adocs/plan_done/S238_cutoff_count_reduction.md | 1 | 0.0 | hold |
+| coord/S238_sprt.log | 5.4 | 1 | S238 | done | 6 | adocs/plan_done/S238_cutoff_count_reduction.md | 1 | 5.4 | hold |
 | S055 | 5.4 | 56 | S055 | done | 2 | adocs/plan_done/S055_taper_stage_two_once.md | 0 | 1.9 | archived whole |
 | s375_ext_10.census | 5.2 | 1 | S375 | done | 3 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 5.2 | not a run |
 | coord/S244_reach2 | 5.1 | 36 | S244 | done | 1 | adocs/plan_done/S244_probcut_preliminary_dead_child.md | 0 | 0.0 | not a run |
@@ -1029,7 +1016,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | sprt_s210_f22.log | 4.8 | 1 | S210 | done | 2 | adocs/data/S210_f22_sprt.log | 0 | 4.7 | archived whole |
 | s380_e1s.census | 4.7 | 1 | S380 | done | 1 | adocs/plan_done/S380_why_the_anchors_disagree.md | 0 | 4.7 | not a run |
 | coord/S115b_logs | 4.4 | 108 | S115 | done | 3 | adocs/plan_done/S115_aspiration_refinements.md | 0 | 0.0 | not a run |
-| sprt_s130_v2.log | 4.4 | 1 | S130 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s130_v2.log | 4.4 | 1 | S130 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 4.4 | archived whole |
 | s380_e2.census | 4.3 | 1 | S380 | done | 1 | adocs/plan_done/S380_why_the_anchors_disagree.md | 0 | 4.3 | not a run |
 | coord/S122 | 4.3 | 102 | S122 | done | 4 | adocs/plan_done/S122_king_safety_rebuild.md | 1 | 0.0 | hold |
 | coord/S362 | 4.2 | 165 | S362 | done | 1 | adocs/plan_done/S362_gate_is_held_by_its_own_test.md | 0 | 0.0 | not a run |
@@ -1045,7 +1032,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S202 | 3.9 | 73 | S202 | done | 1 | adocs/plan_done/S202_shallow_inherited_mate_score.md | 0 | 0.0 | not a run |
 | sprt_s083_20261023_213108 | 3.8 | 3 | S083 | done | 2 | adocs/data/S083_sprt.log | 1 | 3.8 | hold |
 | s369_sprt.console | 3.8 | 1 | S369 | done | 5 | adocs/plan_done/S369_engine_wins_the_elementary_won_endings.md | 0 | 3.8 | archived whole |
-| coord/S358 | 3.8 | 30 | S358 | done | 0 | - | 0 | 0.0 | hold |
+| coord/S406 | 3.7 | 87 | S406 | done | 0 | - | 0 | 0.0 | not a run |
 | smoke_v2.tsv | 3.6 | 1 | - | - | 2 | adocs/plan_done/S065_corpus_regen_loosened_filter.md | 0 | 0.0 | not a run |
 | coord/S135 | 3.6 | 41 | S135 | done | 1 | adocs/plan_done/S135_unfreeze_piece_placement.md | 0 | 0.0 | not a run |
 | sprt_s097_v1.log | 3.3 | 1 | S097 | done | 1 | adocs/data/S097_v1_sprt.sh | 0 | 3.3 | archived whole |
@@ -1075,16 +1062,16 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s375_ext_10.console | 2.3 | 1 | S375 | done | 2 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 2.3 | archived whole |
 | coord/S319 | 2.2 | 303 | S319 | done | 1 | adocs/plan_done/S319_false_comment_remainder.md | 0 | 0.0 | not a run |
 | s135_sprt.log | 2.2 | 1 | S135 | done | 3 | adocs/plan_done/S135_unfreeze_piece_placement.md | 0 | 2.2 | archived whole |
-| sprt_s098v1_leg2.log | 2.2 | 1 | S098 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s098v1_leg2.log | 2.2 | 1 | S098 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 2.2 | archived whole |
 | coord/S298 | 2.1 | 92 | S298 | done | 1 | adocs/plan_done/S298_gate_extra_clang_stage.md | 0 | 0.0 | not a run |
-| coord/S310 | 2.0 | 65 | S310 | done | 1 | adocs/plan_done/S310_gradient_case_gaps.md | 1 | 0.0 | hold |
+| coord/S310 | 2.0 | 65 | S310 | done | 1 | adocs/plan_done/S310_gradient_case_gaps.md | 1 | 0.1 | hold |
 | sprt_s231.log | 2.0 | 1 | S231 | done | 2 | adocs/plan_done/S231_two_ply_continuation_history.md | 0 | 2.0 | archived whole |
 | sprt_s235.log | 2.0 | 1 | S235 | done | 1 | adocs/data/S235_sprt.sh | 0 | 2.0 | archived whole |
 | coord/S230_pool.txt | 2.0 | 1 | S230 | done | 1 | adocs/data/S230_mine_r01_row.py | 1 | 0.0 | hold |
 | s124b_sprt.console | 2.0 | 1 | S124 | done | 7 | adocs/plan_done/S124_endgame_scaling_factors.md | 1 | 1.9 | hold |
-| sprt_s098v1.log | 1.9 | 1 | S098 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s098v1.log | 1.9 | 1 | S098 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 1.9 | archived whole |
 | sprt_s207.log | 1.9 | 1 | S207 | done | 2 | adocs/plan_done/S207_repetition_before_root.md | 0 | 1.9 | archived whole |
-| coord/S272_files | 1.8 | 48 | S272 | done | 4 | adocs/plan_done/S272_bare_fen_validation_match.md | 2 | 0.0 | hold |
+| coord/S272_files | 1.8 | 48 | S272 | done | 4 | adocs/plan_done/S272_bare_fen_validation_match.md | 2 | 0.3 | hold |
 | coord/S320 | 1.8 | 356 | S320 | done | 1 | adocs/plan_done/S320_tests_from_any_directory.md | 0 | 0.0 | not a run |
 | sprt_s055.log | 1.8 | 1 | S055 | done | 1 | adocs/plan_done/S055_taper_stage_two_once.md | 0 | 1.8 | archived whole |
 | s293_sprt.log | 1.8 | 1 | S293 | done | 2 | adocs/data/README.md | 0 | 1.8 | archived whole |
@@ -1093,9 +1080,10 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S099_sprt | 1.7 | 2 | S099 | done | 0 | - | 0 | 1.6 | not a run |
 | coord/S271_files | 1.7 | 83 | S271 | done | 1 | adocs/plan_done/S271_table_survives_a_new_base.md | 0 | 0.0 | not a run |
 | coord/S245_landing | 1.6 | 15 | S245 | done | 0 | - | 0 | 0.0 | not a run |
+| coord/S404 | 1.6 | 30 | S404 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S113_sprt.log | 1.6 | 1 | S113 | done | 7 | adocs/plan_done/S113_probcut.md | 1 | 1.6 | hold |
 | coord/S023_sprt | 1.6 | 2 | S023 | done | 0 | - | 0 | 1.5 | not a run |
-| sprt_s132_confirm_20260922_133526 | 1.5 | 2 | S132 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s132_confirm_20260922_133526 | 1.5 | 2 | S132 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 1.5 | archived whole |
 | s380_o2.census | 1.5 | 1 | S380 | done | 1 | adocs/plan_done/S380_why_the_anchors_disagree.md | 0 | 1.5 | not a run |
 | s289_sprt.log | 1.4 | 1 | S289 | done | 2 | adocs/data/README.md | 0 | 1.4 | archived whole |
 | s024v1_sprt.log | 1.4 | 1 | S024 | done | 1 | adocs/plan_done/S024_continuation_history.md | 0 | 1.4 | archived whole |
@@ -1103,7 +1091,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S082 | 1.4 | 18 | S082 | done | 1 | adocs/plan_done/S082_datagen_qsearch_leaf_labels.md | 0 | 0.0 | not a run |
 | coord/S345 | 1.4 | 18 | S345 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S116_sprt.log | 1.4 | 1 | S116 | done | 6 | adocs/plan_done/S116_razoring_depth_one.md | 1 | 1.4 | hold |
-| coord/S237_sprt.log | 1.3 | 1 | S237 | done | 7 | adocs/plan_done/S237_hindsight_reductions.md | 1 | 0.0 | hold |
+| coord/S237_sprt.log | 1.3 | 1 | S237 | done | 7 | adocs/plan_done/S237_hindsight_reductions.md | 1 | 1.3 | hold |
 | coord/S115_logs | 1.3 | 103 | S115 | done | 1 | adocs/plan_done/S115_aspiration_refinements.md | 0 | 0.0 | not a run |
 | coord/shutdown_2026-12-05 | 1.3 | 22 | - | - | 0 | - | 0 | 0.0 | not a run |
 | s135_apply_diag | 1.3 | 10 | S135 | done | 2 | adocs/plan_done/S135_unfreeze_piece_placement.md | 0 | 0.1 | archived whole |
@@ -1128,7 +1116,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S243_logs | 0.9 | 120 | S243 | done | 3 | adocs/plan_done/S243_multicut_mate_band_guard_test.md | 0 | 0.0 | not a run |
 | coord/S039_sprt | 0.9 | 2 | S039 | done | 0 | - | 0 | 0.8 | not a run |
 | coord/S370 | 0.8 | 101 | S370 | done | 1 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 0.2 | archived in part |
-| sprt_S162.log | 0.8 | 1 | S162 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_S162.log | 0.8 | 1 | S162 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.8 | archived whole |
 | coord/S082_files | 0.8 | 6 | S082 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S244_landing | 0.8 | 7 | S244 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S283_sprt | 0.8 | 2 | S283 | done | 0 | - | 0 | 0.8 | not a run |
@@ -1137,7 +1125,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | sprt_s098_v3.log | 0.7 | 1 | S098 | done | 1 | adocs/data/S098_v3_sprt.sh | 0 | 0.7 | archived whole |
 | coord/S352 | 0.7 | 60 | S352 | done | 3 | adocs/plan_done/S352_datagen_reads_mate_before_the_fifty_move_clock.md | 3 | 0.0 | hold |
 | coord/S131_rb_logs | 0.7 | 130 | S131 | done | 1 | adocs/plan_done/S131_quiescence_promotions.md | 0 | 0.4 | not a run |
-| sprt_s149_killer.log | 0.7 | 1 | S149 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s149_killer.log | 0.7 | 1 | S149 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.7 | archived whole |
 | coord/S115_landing | 0.7 | 14 | S115 | done | 1 | adocs/plan_done/S115_aspiration_refinements.md | 0 | 0.0 | not a run |
 | coord/S131_logs | 0.7 | 110 | S131 | done | 3 | adocs/plan_done/S131_quiescence_promotions.md | 0 | 0.4 | not a run |
 | s124_sprt.console | 0.6 | 1 | S124 | done | 9 | adocs/plan_done/S124_endgame_scaling_factors.md | 0 | 0.6 | archived whole |
@@ -1145,7 +1133,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/f22.fens | 0.6 | 1 | - | - | 1 | adocs/data/S210_f22_census.py | 0 | 0.6 | not a run |
 | s336 | 0.6 | 79 | S336 | done | 4 | adocs/plan_done/S336_prepared_records_and_seeds.md | 2 | 0.0 | hold |
 | s110_sprt.log | 0.6 | 1 | S110 | done | 4 | adocs/plan_done/S110_correction_history_non_pawn.md | 0 | 0.6 | archived whole |
-| sprt_s107_checking_quiets.log | 0.6 | 1 | S107 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s107_checking_quiets.log | 0.6 | 1 | S107 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.6 | archived whole |
 | coord/S338 | 0.6 | 86 | S338 | done | 1 | adocs/plan_done/S338_mutant_anchors_in_the_fast_suite.md | 0 | 0.0 | not a run |
 | sprt_s188.log | 0.6 | 1 | S188 | done | 1 | adocs/data/S188_sprt.sh | 0 | 0.6 | archived whole |
 | coord/S131_sprt.log | 0.6 | 1 | S131 | done | 6 | adocs/plan_done/S131_quiescence_promotions.md | 1 | 0.6 | hold |
@@ -1170,10 +1158,9 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s375_probe_counter-3.7.census | 0.5 | 1 | S375 | done | 1 | adocs/data/S375_probe_counter-3.7.txt | 0 | 0.5 | not a run |
 | s375_probe_drofa-3.1.0.census | 0.5 | 1 | S375 | done | 1 | adocs/data/S375_probe_drofa-3.1.0.txt | 0 | 0.5 | not a run |
 | s375_probe_marvin-3.5.0.census | 0.5 | 1 | S375 | done | 1 | adocs/data/S375_probe_marvin-3.5.0.txt | 0 | 0.5 | not a run |
-| coord/S114_sprt.log | 0.5 | 1 | S114 | done | 7 | adocs/plan_done/S114_null_move_refinements.md | 1 | 0.0 | hold |
+| coord/S114_sprt.log | 0.5 | 1 | S114 | done | 7 | adocs/plan_done/S114_null_move_refinements.md | 1 | 0.5 | hold |
 | s152_probe_fabchess.census | 0.5 | 1 | S152 | done | 3 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 0.5 | not a run |
 | s375_probe_inanis-1.5.0.census | 0.5 | 1 | S375 | done | 1 | adocs/data/S375_probe_inanis-1.5.0.txt | 0 | 0.5 | not a run |
-| coord/S407 | 0.5 | 4 | S407 | none | 0 | - | 0 | 0.0 | not a run |
 | s375_probe_altair-3.0.0.census | 0.4 | 1 | S375 | done | 1 | adocs/data/S375_probe_altair-3.0.0.txt | 0 | 0.4 | not a run |
 | s375_probe_monolith-2.census | 0.4 | 1 | S375 | done | 1 | adocs/data/S375_probe_monolith-2.txt | 0 | 0.4 | not a run |
 | s152_probe_puffin.census | 0.4 | 1 | S152 | done | 5 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 0.4 | not a run |
@@ -1183,13 +1170,12 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s102 | 0.4 | 55 | S102 | todo | 7 | adocs/plan_todo/S102_outposts_and_space.md | 4 | 0.0 | hold |
 | s125_sprt.log | 0.4 | 1 | S125 | done | 2 | adocs/plan_done/S125_pawn_structure_completion.md | 0 | 0.4 | archived whole |
 | coord/S275_files | 0.4 | 46 | S275 | done | 1 | adocs/plan_done/S275_tuner_null_directions.md | 0 | 0.0 | not a run |
-| coord/S404 | 0.4 | 7 | S404 | todo | 0 | - | 0 | 0.0 | open |
 | coord/S098v3_removal_mutlogs | 0.4 | 7 | S098 | done | 2 | adocs/plan_done/S098_reduction_refinement.md | 0 | 0.0 | not a run |
 | coord/S350 | 0.4 | 8 | S350 | done | 1 | adocs/plan_done/S350_gate_benches_the_tree_it_names.md | 0 | 0.0 | not a run |
 | sprt_s151.log | 0.4 | 1 | S151 | done | 3 | adocs/plan_done/S151_pruning_verdicts_at_longer_control.md | 0 | 0.4 | archived whole |
 | coord/S098v2_mutlogs | 0.4 | 22 | S098 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S349 | 0.4 | 42 | S349 | done | 1 | adocs/plan_done/S349_rating_script_identifies_its_candidate.md | 0 | 0.0 | not a run |
-| s219_aa.log | 0.4 | 1 | S219 | done | 0 | - | 0 | 0.0 | no record |
+| s219_aa.log | 0.4 | 1 | S219 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.4 | archived whole |
 | coord/S114_remine | 0.4 | 58 | S114 | done | 11 | adocs/plan_done/S114_null_move_refinements.md | 0 | 0.0 | not a run |
 | coord/S098v3_leg1_mutlogs | 0.4 | 12 | S098 | done | 1 | adocs/plan_done/S098_reduction_refinement.md | 0 | 0.0 | not a run |
 | coord/S151_defaults | 0.4 | 45 | S151 | done | 0 | - | 0 | 0.0 | not a run |
@@ -1207,7 +1193,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s261_drift.log | 0.3 | 1 | S261 | done | 1 | adocs/plan_done/S261_search_block_spsa_lane.md | 0 | 0.3 | archived whole |
 | s261_ltc.log | 0.3 | 1 | S261 | done | 1 | adocs/plan_done/S261_search_block_spsa_lane.md | 0 | 0.3 | archived whole |
 | s267_drift.console | 0.3 | 1 | S267 | done | 3 | adocs/plan_done/S267_evaluation_block_checkpoint.md | 0 | 0.3 | archived whole |
-| s118_drift.log | 0.3 | 1 | S118 | done | 0 | - | 0 | 0.3 | no record |
+| s118_drift.log | 0.3 | 1 | S118 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.3 | archived whole |
 | s267_ltc.console | 0.3 | 1 | S267 | done | 3 | adocs/plan_done/S267_evaluation_block_checkpoint.md | 0 | 0.3 | archived whole |
 | s101_sprt.console | 0.3 | 1 | S101 | done | 2 | adocs/plan_done/S101_threat_terms.md | 0 | 0.3 | archived whole |
 | coord/S097_v2_mutants3 | 0.3 | 48 | S097 | done | 1 | adocs/plan_done/S097_singular_extensions.md | 0 | 0.0 | not a run |
@@ -1217,7 +1203,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S022_rm_landing | 0.3 | 6 | S022 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S097_v2_mutants | 0.3 | 45 | S097 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S114_rm_landing | 0.3 | 11 | S114 | done | 0 | - | 0 | 0.0 | not a run |
-| s042_nonreg_20260912_035437_ABORTED_busy_core | 0.3 | 3 | S042 | done | 0 | - | 0 | 0.0 | no record |
+| s042_nonreg_20260912_035437_ABORTED_busy_core | 0.3 | 3 | S042 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.3 | archived whole |
 | coord/s210b_debug_selfplay80.pgn | 0.3 | 1 | S210 | done | 1 | adocs/plan_done/S210_protocol_and_rules_edge_cases.md | 0 | 0.3 | archived whole |
 | coord/S225_mutants | 0.3 | 16 | S225 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S266 | 0.3 | 5 | S266 | todo | 2 | adocs/plan_done/S344_open_step_files_follow_their_decisions.md | 0 | 0.0 | open |
@@ -1262,7 +1248,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s334 | 0.2 | 25 | S334 | done | 1 | adocs/plan_done/S334_ledger_label_override.md | 0 | 0.0 | not a run |
 | coord/S284 | 0.2 | 4 | S284 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S323 | 0.2 | 18 | S323 | done | 1 | adocs/plan_done/S323_stale_citations_in_code.md | 1 | 0.0 | hold |
-| sprt_s033.log | 0.2 | 1 | S033 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s033.log | 0.2 | 1 | S033 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.2 | archived whole |
 | aa_s198.log | 0.2 | 1 | S198 | done | 1 | adocs/plan_done/S198_harness_seed_and_pgn_fields.md | 0 | 0.2 | archived whole |
 | aa_s212.log | 0.2 | 1 | S212 | done | 1 | adocs/data/S212_aa.log | 0 | 0.2 | archived whole |
 | coord/S297 | 0.2 | 15 | S297 | done | 1 | adocs/plan_done/S297_clang_werror_build.md | 0 | 0.0 | not a run |
@@ -1328,7 +1314,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S343 | 0.1 | 3 | S343 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/s210b_search.cpp.bak | 0.1 | 1 | S210 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S022_v1rv_identity | 0.1 | 12 | S022 | done | 1 | adocs/plan_done/S022_delta_pruning_quiescence.md | 0 | 0.0 | not a run |
-| coord/S109_lmp_census.tsv | 0.1 | 1 | S109 | done | 4 | adocs/plan_done/S109_shallow_depth_pruning_block.md | 0 | 0.0 | not a run |
+| coord/S109_lmp_census.tsv | 0.1 | 1 | S109 | done | 4 | adocs/plan_done/S109_shallow_depth_pruning_block.md | 0 | 0.1 | not a run |
 | coord/S109_search_cpp_backup.cpp | 0.1 | 1 | S109 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S188_form2_search_params.hpp | 0.1 | 1 | S188 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S308 | 0.1 | 5 | S308 | done | 0 | - | 0 | 0.0 | not a run |
@@ -1350,7 +1336,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S210B.diff | 0.1 | 1 | S210 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S213.diff | 0.1 | 1 | S213 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S242_S243_working.patch | 0.1 | 1 | S242 | done | 0 | - | 0 | 0.0 | not a run |
-| coord/outage_2026-09-22 | 0.1 | 3 | - | - | 0 | - | 0 | 0.0 | no record |
+| coord/outage_2026-09-22 | 0.1 | 3 | - | - | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | sprt_s130.log | 0.1 | 1 | S130 | done | 2 | adocs/plan_done/S130_quiescence_tt_score_stand_pat.md | 0 | 0.1 | archived whole |
 | coord/S098v2_params.snapshot | 0.1 | 1 | S098 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S251_landing | 0.1 | 4 | S251 | done | 0 | - | 0 | 0.0 | not a run |
@@ -1416,7 +1402,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S097_shipped.txt | 0.0 | 1 | S097 | done | 1 | adocs/data/S097_mine_mate_row.py | 0 | 0.0 | not a run |
 | coord/S097_v2_sweep_open.log | 0.0 | 1 | S097 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S097_v2_sweep_shipped.log | 0.0 | 1 | S097 | done | 0 | - | 0 | 0.0 | not a run |
-| coord/S098v3_leg1_debug_selfplay.pgn | 0.0 | 1 | S098 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S098v3_leg1_debug_selfplay.pgn | 0.0 | 1 | S098 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | coord/S112_capmates | 0.0 | 7 | S112 | done | 2 | adocs/plan_done/S112_quiescence_move_futility.md | 0 | 0.0 | not a run |
 | coord/S113_rb_capmates | 0.0 | 7 | S113 | done | 2 | adocs/plan_done/S113_probcut.md | 0 | 0.0 | not a run |
 | coord/S131_rbg_open.log | 0.0 | 1 | S131 | done | 0 | - | 0 | 0.0 | not a run |
@@ -1436,7 +1422,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S238b_capmates | 0.0 | 7 | S238 | done | 1 | adocs/plan_done/S238_cutoff_count_reduction.md | 0 | 0.0 | not a run |
 | coord/S238b_capmates_parent | 0.0 | 7 | S238 | done | 1 | adocs/plan_done/S238_cutoff_count_reduction.md | 0 | 0.0 | not a run |
 | coord/S249_landing | 0.0 | 4 | S249 | done | 0 | - | 0 | 0.0 | not a run |
-| coord/__pycache__ | 0.0 | 5 | - | - | 17 | adocs/plan_done/S082_datagen_qsearch_leaf_labels.md | 10 | 0.0 | hold |
+| coord/__pycache__ | 0.0 | 5 | - | - | 25 | adocs/plan_done/S082_datagen_qsearch_leaf_labels.md | 14 | 0.0 | hold |
 | coord/debug_selfplay.pgn | 0.0 | 1 | - | - | 2 | adocs/plan_done/S190_invariants_in_release_gate.md | 0 | 0.0 | archived whole |
 | coord/gate_5a04ffa.txt | 0.0 | 1 | - | - | 0 | - | 0 | 0.0 | not a run |
 | coord/gate_adb5d78.txt | 0.0 | 1 | - | - | 0 | - | 0 | 0.0 | not a run |
@@ -1694,6 +1680,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S244_gate.log | 0.0 | 1 | S244 | done | 1 | adocs/plan_done/S244_probcut_preliminary_dead_child.md | 0 | 0.0 | not a run |
 | coord/S245_gate.log | 0.0 | 1 | S245 | done | 1 | adocs/plan_done/S245_stale_comments_goldens_checker.md | 0 | 0.0 | not a run |
 | coord/S245_gate_fixups.log | 0.0 | 1 | S245 | done | 1 | adocs/plan_done/S245_stale_comments_goldens_checker.md | 0 | 0.0 | not a run |
+| coord/S405 | 0.0 | 1 | S405 | todo | 0 | - | 0 | 0.0 | open |
 | coord/gate_2026-09-20_s095_landing.log | 0.0 | 1 | S095 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/gate_S022_v1_pin.log | 0.0 | 1 | S022 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/gate_S022_v2.log | 0.0 | 1 | S022 | done | 0 | - | 0 | 0.0 | not a run |
@@ -1839,7 +1826,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/pending | 0.0 | 2 | - | - | 0 | - | 0 | 0.0 | not a run |
 | coord/s210_debug_selfplay40.out | 0.0 | 1 | S210 | done | 1 | adocs/plan_done/S210_protocol_and_rules_edge_cases.md | 0 | 0.0 | archived whole |
 | coord/s210b_debug_selfplay80.out | 0.0 | 1 | S210 | done | 1 | adocs/plan_done/S210_protocol_and_rules_edge_cases.md | 0 | 0.0 | archived whole |
-| s122_apply.console | 0.0 | 1 | S122 | done | 0 | - | 0 | 0.0 | no record |
+| s122_apply.console | 0.0 | 1 | S122 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s136_apply.console | 0.0 | 1 | S136 | done | 4 | adocs/plan_done/S136_unfreeze_tempo.md | 2 | 0.0 | hold |
 | s152_gauntlet.load | 0.0 | 1 | S152 | done | 2 | adocs/plan_done/S152_rating_checkpoint_after_search_block.md | 0 | 0.0 | not a run |
 | s375_ext_10.load | 0.0 | 1 | S375 | done | 0 | - | 0 | 0.0 | not a run |
@@ -1849,7 +1836,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s380_oread.console | 0.0 | 1 | S380 | done | 1 | adocs/plan_done/S380_why_the_anchors_disagree.md | 0 | 0.0 | archived whole |
 | verify_fit.py | 0.0 | 1 | - | - | 50 | adocs/plan_current/S126_full_refit_after_search.md | 7 | 0.0 | hold |
 | S100_recover_joint.hpp | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | not a run |
-| S100_recover_joint.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
+| S100_recover_joint.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | S100_recover_passed.hpp | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | not a run |
 | S100_recover_placement.hpp | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | not a run |
 | S100_recover_tempo.hpp | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | not a run |
@@ -2061,7 +2048,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | mutation_s091.log | 0.0 | 1 | S091 | done | 0 | - | 0 | 0.0 | not a run |
 | mutation_s109.log | 0.0 | 1 | S109 | done | 0 | - | 0 | 0.0 | not a run |
 | s065_guard2_retarget.patch | 0.0 | 1 | S065 | done | 2 | adocs/plan_done/S065_corpus_regen_loosened_filter.md | 0 | 0.0 | not a run |
-| s101_apply.console | 0.0 | 1 | S101 | done | 0 | - | 0 | 0.0 | no record |
+| s101_apply.console | 0.0 | 1 | S101 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s101_cost.console | 0.0 | 1 | S101 | done | 2 | adocs/data/S101_cost.sh | 0 | 0.0 | archived whole |
 | s121_cost.console | 0.0 | 1 | S121 | done | 4 | adocs/data/S121_cost.sh | 2 | 0.0 | hold |
 | s122_cost.console | 0.0 | 1 | S122 | done | 4 | adocs/data/S122_cost.sh | 2 | 0.0 | hold |
@@ -2080,14 +2067,14 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | tuned_v2_frozen.hpp | 0.0 | 1 | - | - | 3 | adocs/plan_done/S065_corpus_regen_loosened_filter.md | 0 | 0.0 | not a run |
 | tuned_v2_reanchored.hpp | 0.0 | 1 | - | - | 3 | adocs/plan_done/S065_corpus_regen_loosened_filter.md | 0 | 0.0 | not a run |
 | tuner_v2_killed.log | 0.0 | 1 | - | - | 1 | adocs/plan_done/S100_zero_weight_terms_reexamined.md | 0 | 0.0 | archived whole |
-| S100_plant_all.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
-| S100_plant_passed_pawns.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
-| S100_plant_piece_placement.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
-| S100_plant_tempo.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
-| S100_recover.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
-| S100_recover_passed.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
-| S100_recover_placement.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
-| S100_recover_tempo.log | 0.0 | 1 | S100 | done | 0 | - | 0 | 0.0 | no record |
+| S100_plant_all.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| S100_plant_passed_pawns.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| S100_plant_piece_placement.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| S100_plant_tempo.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| S100_recover.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| S100_recover_passed.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| S100_recover_placement.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| S100_recover_tempo.log | 0.0 | 1 | S100 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | aa_s198.pid | 0.0 | 1 | S198 | done | 1 | adocs/plan_done/S198_harness_seed_and_pgn_fields.md | 0 | 0.0 | not a run |
 | aa_s212.pid | 0.0 | 1 | S212 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/DEC-223_draft.md | 0.0 | 1 | - | - | 0 | - | 0 | 0.0 | not a run |
@@ -2288,7 +2275,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S098v2_sweep_mutants.sh | 0.0 | 1 | S098 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S098v3_leg1_ablation.sh | 0.0 | 1 | S098 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S098v3_leg1_by_case.py | 0.0 | 1 | S098 | done | 0 | - | 0 | 0.0 | not a run |
-| coord/S098v3_leg1_debug_selfplay.out | 0.0 | 1 | S098 | done | 0 | - | 0 | 0.0 | no record |
+| coord/S098v3_leg1_debug_selfplay.out | 0.0 | 1 | S098 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | coord/S098v3_leg1_evidence_check.py | 0.0 | 1 | S098 | done | 1 | adocs/plan_done/S098_reduction_refinement.md | 0 | 0.0 | not a run |
 | coord/S098v3_leg1_kills.py | 0.0 | 1 | S098 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S098v3_leg1_mutants.log | 0.0 | 1 | S098 | done | 0 | - | 0 | 0.0 | not a run |
@@ -3008,15 +2995,15 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s042_nonreg.pid | 0.0 | 1 | S042 | done | 0 | - | 0 | 0.0 | not a run |
 | s101_apply.pid | 0.0 | 1 | S101 | done | 0 | - | 0 | 0.0 | not a run |
 | s101_cost.pid | 0.0 | 1 | S101 | done | 0 | - | 0 | 0.0 | not a run |
-| s101_gate_extra.console | 0.0 | 1 | S101 | done | 0 | - | 0 | 0.0 | no record |
+| s101_gate_extra.console | 0.0 | 1 | S101 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s101_gate_extra.pid | 0.0 | 1 | S101 | done | 0 | - | 0 | 0.0 | not a run |
 | s101_screen.pid | 0.0 | 1 | S101 | done | 2 | adocs/data/S347_machine_hours.py | 2 | 0.0 | hold |
 | s101_sprt.pid | 0.0 | 1 | S101 | done | 0 | - | 0 | 0.0 | not a run |
-| s105_calibration.log | 0.0 | 1 | S105 | done | 0 | - | 0 | 0.0 | no record |
+| s105_calibration.log | 0.0 | 1 | S105 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s109_ltc.pid | 0.0 | 1 | S109 | done | 1 | adocs/data/S109_ltc.sh | 0 | 0.0 | not a run |
 | s110_sprt.pid | 0.0 | 1 | S110 | done | 0 | - | 0 | 0.0 | not a run |
 | s111_sprt.pid | 0.0 | 1 | S111 | done | 0 | - | 0 | 0.0 | not a run |
-| s118_drift.out | 0.0 | 1 | S118 | done | 0 | - | 0 | 0.0 | no record |
+| s118_drift.out | 0.0 | 1 | S118 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s118_drift.pid | 0.0 | 1 | S118 | done | 0 | - | 0 | 0.0 | not a run |
 | s121_cost5.console | 0.0 | 1 | S121 | done | 2 | adocs/data/S347_machine_hours.py | 2 | 0.0 | hold |
 | s122_apply.pid | 0.0 | 1 | S122 | done | 0 | - | 0 | 0.0 | not a run |
@@ -3032,7 +3019,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s122_side.pid | 0.0 | 1 | S122 | done | 0 | - | 0 | 0.0 | not a run |
 | s123_cost_void1.console | 0.0 | 1 | S123 | done | 4 | adocs/plan_done/S123_passed_pawn_suite.md | 2 | 0.0 | hold |
 | s125_cost_cand.console | 0.0 | 1 | S125 | done | 5 | adocs/plan_done/S125_pawn_structure_completion.md | 2 | 0.0 | hold |
-| s135_candidate.console | 0.0 | 1 | S135 | done | 0 | - | 0 | 0.0 | no record |
+| s135_candidate.console | 0.0 | 1 | S135 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s135_candidate.pid | 0.0 | 1 | S135 | done | 0 | - | 0 | 0.0 | not a run |
 | s135_cost.console | 0.0 | 1 | S135 | done | 2 | adocs/plan_done/S135_unfreeze_piece_placement.md | 0 | 0.0 | archived whole |
 | s135_cost.pid | 0.0 | 1 | S135 | done | 0 | - | 0 | 0.0 | not a run |
@@ -3040,7 +3027,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s135_screen.pid | 0.0 | 1 | S135 | done | 0 | - | 0 | 0.0 | not a run |
 | s135_sprt.pid | 0.0 | 1 | S135 | done | 0 | - | 0 | 0.0 | not a run |
 | s148_debug.out | 0.0 | 1 | S148 | done | 1 | adocs/plan_done/S148_rfp_ceiling_against_deep_mates.md | 0 | 0.0 | archived whole |
-| s148_sweep.out | 0.0 | 1 | S148 | done | 0 | - | 0 | 0.0 | no record |
+| s148_sweep.out | 0.0 | 1 | S148 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s148_sweep.pid | 0.0 | 1 | S148 | done | 0 | - | 0 | 0.0 | not a run |
 | s152_probe_amoeba.console | 0.0 | 1 | S152 | done | 4 | adocs/plan_done/S152_rating_checkpoint_after_search_block.md | 0 | 0.0 | archived whole |
 | s152_probe_amoeba.load | 0.0 | 1 | S152 | done | 2 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 0.0 | not a run |
@@ -3052,9 +3039,9 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s152_probe_puffin.load | 0.0 | 1 | S152 | done | 2 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 0.0 | not a run |
 | s152_probe_supernova.console | 0.0 | 1 | S152 | done | 3 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 0.0 | archived whole |
 | s152_probe_supernova.load | 0.0 | 1 | S152 | done | 2 | adocs/plan_done/S375_anchors_past_the_nine_for_the_interval.md | 0 | 0.0 | not a run |
-| s192_m34.log | 0.0 | 1 | S192 | done | 0 | - | 0 | 0.0 | no record |
-| s192_m34_after.log | 0.0 | 1 | S192 | done | 0 | - | 0 | 0.0 | no record |
-| s192_mutants.log | 0.0 | 1 | S192 | done | 0 | - | 0 | 0.0 | no record |
+| s192_m34.log | 0.0 | 1 | S192 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| s192_m34_after.log | 0.0 | 1 | S192 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
+| s192_mutants.log | 0.0 | 1 | S192 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s199_drift.pid | 0.0 | 1 | S199 | done | 1 | adocs/data/S199_drift.sh | 0 | 0.0 | not a run |
 | s219_aa.outdir | 0.0 | 1 | S219 | done | 0 | - | 0 | 0.0 | not a run |
 | s219_aa.pid | 0.0 | 1 | S219 | done | 0 | - | 0 | 0.0 | not a run |
@@ -3062,10 +3049,10 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | s219_launch.sh | 0.0 | 1 | S219 | done | 0 | - | 0 | 0.0 | not a run |
 | s261_drift.pid | 0.0 | 1 | S261 | done | 1 | adocs/plan_done/S261_search_block_spsa_lane.md | 0 | 0.0 | not a run |
 | s261_drift.stamp | 0.0 | 1 | S261 | done | 0 | - | 0 | 0.0 | not a run |
-| s261_drift_20261014_042832.aborted_dirty.log | 0.0 | 1 | S261 | done | 0 | - | 0 | 0.0 | no record |
+| s261_drift_20261014_042832.aborted_dirty.log | 0.0 | 1 | S261 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s261_ltc.pid | 0.0 | 1 | S261 | done | 1 | adocs/plan_done/S261_search_block_spsa_lane.md | 0 | 0.0 | not a run |
 | s267_drift.load | 0.0 | 1 | S267 | done | 1 | adocs/plan_done/S347_measurement_capacity_priced.md | 0 | 0.0 | not a run |
-| s331_measure.console | 0.0 | 1 | S331 | done | 0 | - | 0 | 0.0 | no record |
+| s331_measure.console | 0.0 | 1 | S331 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | s331_measure.pid | 0.0 | 1 | S331 | done | 0 | - | 0 | 0.0 | not a run |
 | s375_probe_altair-3.0.0.console | 0.0 | 1 | S375 | done | 1 | adocs/data/S375_probe_altair-3.0.0.txt | 0 | 0.0 | archived whole |
 | s375_probe_altair-3.0.0.load | 0.0 | 1 | S375 | done | 0 | - | 0 | 0.0 | not a run |
@@ -3121,7 +3108,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | sprt_s171_matepv.pid | 0.0 | 1 | S171 | done | 1 | adocs/plan_done/S171_inherited_mate_distance.md | 0 | 0.0 | not a run |
 | sprt_s188.pid | 0.0 | 1 | S188 | done | 0 | - | 0 | 0.0 | not a run |
 | sprt_s210_f22.pid | 0.0 | 1 | S210 | done | 0 | - | 0 | 0.0 | not a run |
-| sprt_s210_f22_aborted_tmp_outdir.log | 0.0 | 1 | S210 | done | 0 | - | 0 | 0.0 | no record |
+| sprt_s210_f22_aborted_tmp_outdir.log | 0.0 | 1 | S210 | done | 1 | adocs/data/S406_unnamed_runs.tsv | 0 | 0.0 | archived whole |
 | sprt_s222.pid | 0.0 | 1 | S222 | done | 0 | - | 0 | 0.0 | not a run |
 | sprt_s231.pid | 0.0 | 1 | S231 | done | 1 | adocs/plan_done/S231_two_ply_continuation_history.md | 0 | 0.0 | not a run |
 | sprt_s234.pid | 0.0 | 1 | S234 | done | 0 | - | 0 | 0.0 | not a run |
@@ -3150,7 +3137,7 @@ Never a removal candidate. `not a run`: under `coord/` no `.pgn` and no fastches
 | coord/S224_gui_run2.log | 0.0 | 1 | S224 | done | 0 | - | 0 | 0.0 | not a run |
 | coord/S235_fix_format.log | 0.0 | 1 | S235 | done | 0 | - | 0 | 0.0 | not a run |
 
-By status: archived in part 1, 0.8 MB; archived whole 213, 2042.1 MB; hold 134, 2454.6 MB; no record 51, 413.3 MB; not a run 1890, 458.4 MB; open 12, 12.0 MB
+By status: archived in part 1, 0.8 MB; archived whole 264, 2455.5 MB; hold 134, 2457.3 MB; not a run 1892, 469.3 MB; open 12, 11.6 MB
 
 Held, and why:
 - sprt_s119_20261012_231314: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
@@ -3211,6 +3198,7 @@ Held, and why:
 - coord/S112_sprt.log: read by adocs/data/S362_block_replay.py (through adocs/data/S362_block_replay.txt)
 - coord/S114_v2_sprt.log: read by adocs/data/S362_block_replay.py (through adocs/data/S362_block_replay.txt)
 - coord/S022_v2_sprt.log: read by adocs/data/S362_block_replay.py (through adocs/data/S362_block_replay.txt)
+- coord/S358: this step's own folder
 - coord/S380: read by adocs/data/S380_stage.sh
 - sprt_s261_20261014_034859: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
 - s152_gauntlet.census: read by adocs/data/S152_gauntlet_reading.py (through adocs/data/S152_gauntlet_reading.txt)
@@ -3219,7 +3207,6 @@ Held, and why:
 - coord/comment_study: read by adocs/data/comment_study/literature/benefit_census.py; read by adocs/data/comment_study/literature/benefit_incidents.py; read by adocs/data/comment_study/literature/benefit_report.py; read by adocs/data/comment_study/literature/benefit_rows.py; read by adocs/data/comment_study/literature/benefit_rows.py (through adocs/data/comment_study/literature/benefit_rows.json); read by adocs/data/comment_study/literature/head_55d7e75/census.py; read by adocs/data/comment_study/literature/head_55d7e75/deadref.py; read by adocs/data/comment_study/literature/head_55d7e75/logs_head.py; read by adocs/data/comment_study/literature/head_55d7e75/objid.py; read by adocs/data/comment_study/literature/head_55d7e75/options_reach.py; read by adocs/data/comment_study/literature/head_55d7e75/perbyte.py; read by adocs/data/comment_study/literature/head_55d7e75/rawtok.py; read by adocs/data/comment_study/literature/head_55d7e75/s101ov.py; read by adocs/data/comment_study/literature/head_55d7e75/wratio.py
 - coord/S115_sprt.log: read by adocs/data/S362_block_replay.py (through adocs/data/S362_block_replay.txt)
 - sprt_s083_20261023_213108: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- coord/S358: this step's own folder
 - s296_sprt.console: read by adocs/data/S296_sprt_mate_pvs.py (through adocs/data/S296_sprt_mate_pvs.txt)
 - coord/split: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
 - s124a_sprt_resume1.console: read by adocs/data/S124_partA_segments.py (through adocs/data/S124_partA_segments.txt)
@@ -3258,7 +3245,7 @@ Held, and why:
 - s125_screen_all.console: read by adocs/data/S347_machine_hours.py; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
 - coord/status: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
 - s101_screen_all.console: read by adocs/data/S347_machine_hours.py; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
-- coord/__pycache__: read by adocs/data/S082_recipe.sh; read by adocs/data/S083_corpus.sh; read by adocs/data/S101_screen.sh; read by adocs/data/S121_screen.sh; read by adocs/data/S122_generate.sh; read by adocs/data/S122_screen.sh; read by adocs/data/S123_screen.sh; read by adocs/data/S125_screen.sh; read by adocs/data/S135_screen.sh; read by adocs/data/S136_screen.sh
+- coord/__pycache__: read by adocs/data/S082_recipe.sh; read by adocs/data/S083_corpus.sh; read by adocs/data/S101_screen.sh; read by adocs/data/S121_screen.sh; read by adocs/data/S122_generate.sh; read by adocs/data/S122_screen.sh; read by adocs/data/S123_screen.sh; read by adocs/data/S125_screen.sh; read by adocs/data/S135_screen.sh; read by adocs/data/S136_screen.sh; read by adocs/data/S404_script_mutants.py; read by adocs/data/S404_script_mutants.py (through adocs/data/S404_script_mutants.txt); read by tests/test_gate_script.sh; read by tools/gate.sh
 - s261_drift_20261014_042832.aborted_dirty: read by adocs/data/S347_machine_hours.py; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
 - s123_screen_all.console: read by adocs/data/S347_machine_hours.py; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt)
 - coord/S095_candidates.tsv: read by adocs/data/S095_mine_mate_row.py

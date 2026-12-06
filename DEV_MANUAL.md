@@ -6570,7 +6570,9 @@ plan state; the records naming it, a tracked file or a commit message holding
 `.tuning/<entry>`, a path under it, a glob over it
 (`.tuning/coord/S<nnn>_debug_selfplay*`; `.tuning/*` names nothing), its own
 name as a token when ten characters or more, and, for `coord/S<nnn>_files`, the
-`.tuning/coord/S<nnn>/` its records were written with in a worktree; the
+`.tuning/coord/S<nnn>/` its records were written with in a worktree (not
+records: S358's own outputs and step file, S406's step file, and `plan.md`,
+`status.md` and `decisions.md`, which copy the step files' lists); the
 tracked scripts that read it; which archives hold its files, a regular member of
 the same size and sha256 at the same path under a `.tuning/` or bare root, or at
 any path from 1024 bytes up, since some archives hold a renamed copy and short
@@ -6633,7 +6635,7 @@ the cache.
 entry that is, lies under or contains a held path is held. `.tuning/` is
 gitignored except the `.py` files `.gitignore` keeps (`!.tuning/*.py`). After
 any edit to the script, `python3 -I adocs/data/S358_script_mutants.py >
-adocs/data/S358_script_mutants.txt` runs the uncut test and then its 166
+adocs/data/S358_script_mutants.txt` runs the uncut test and then its 171
 single-site cuts against `--self-test`, each in a temporary copy inside a decoy
 repository of its own (a commit, a staged and an unstaged change), its working
 directory and `TMPDIR` inside that decoy, with a home and an inherited
@@ -6698,8 +6700,9 @@ and that is not an executable or a library by its first bytes; stderr says what
 it leaves, files and bytes per kind, and each tree's root. A tree's files are
 left out and stay unheld, so a unit with a tree reads `archived in part` and is
 no candidate: S358 found a clone in one whose `HEAD`, a scratch commit, is in
-no other repository. Name the run's console in the same `--manifest` as its
-directory. Then the table again.
+no other repository (S406 archived its sources and showed the other trees there
+rebuild from commits, `adocs/data/S406_trees_rebuilt.md`). Name the run's
+console in the same `--manifest` as its directory. Then the table again.
 
 **The candidates.** `--candidates` prints, instead of the table, the units that
 read `archived whole`: A1, every regular file held, and A2, held but for their

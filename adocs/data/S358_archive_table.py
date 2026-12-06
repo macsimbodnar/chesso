@@ -26,7 +26,8 @@ names the entry: `.tuning/<entry>`, a path under it or a glob over it
 the `.tuning/<split>/S<nnn>/` its records were written with in a worktree
 (`aliases_of`), or the entry's own name alone, when ten characters or more, as
 a token (`bare_candidates`). S358's own outputs and step file are not records,
-nor `adocs/plan.md`, `adocs/status.md` and `adocs/decisions.md`, which the
+nor S406's step file (S406's records under `adocs/data/` are), nor
+`adocs/plan.md`, `adocs/status.md` and `adocs/decisions.md`, which the
 coordinator rewrites at every close with lists copied from the step files.
 
 THE READ. A tracked script, `*.py` or `*.sh` at the top level or under
@@ -127,6 +128,10 @@ MARKERS = ('RUNNING.md', 'NO_COMPILE')
 # rewrites them would be stale at that commit. What they copy, the step files hold.
 EXCLUDE = (re.compile(r'^adocs/data/S358_'), re.compile(r'^adocs/plan_[a-z]+/S358_'),
            re.compile(r'^adocs/(plan|status|decisions)\.md$'))
+# S406's step file, which settles what S358 left held or unnamed and names the entries it settles: an open
+# step's record would keep a unit off the list, and its sections name runs it classes. Its records under
+# `adocs/data/` (the runs it names and archives, the trees it rebuilds, its rulings) stay records.
+EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)
 BARE_MIN = 10
 CONTENT_MIN = 1024
 PLAN_DIRS = (('plan_done', 'done'), ('plan_current', 'current'), ('plan_todo', 'todo'))
@@ -1651,6 +1656,8 @@ def self_test():
         write(os.path.join(repo, 'adocs', 'data', 'S358_self.txt'), b'.tuning/sprt_s906_20260106_000000\n')
         write(os.path.join(repo, 'adocs', 'data', 'S358_self.py'), b'P = ".tuning/sprt_s906_20260106_000000"\n')
         write(os.path.join(repo, 'adocs', 'plan_done', 'S358_x.md'), b'.tuning/sprt_s906_20260106_000000\n')
+        # S406's step file, open, names the same run: no record, so no `named by open S406` either.
+        write(os.path.join(repo, 'adocs', 'plan_todo', 'S406_x.md'), b'.tuning/sprt_s906_20260106_000000\n')
         for view in ('plan.md', 'status.md', 'decisions.md'):
             write(os.path.join(repo, 'adocs', view),
                   b'- .tuning/sprt_s906_20260106_000000, sprt_s906_20260106_000000\n')
@@ -1897,6 +1904,11 @@ def self_test():
         check('the plan, status and decisions views are no record', [excluded('adocs/' + v) for v in (
             'plan.md', 'status.md', 'decisions.md', 'plan_done/plan.md', 'data/status.md', 'status.md.orig')],
             [True, True, True, False, False, False])
+        check("S406's step file is no record, its data files and near names are", [excluded(q) for q in (
+            'adocs/plan_todo/S406_x.md', 'adocs/plan_current/S406_x.md', 'adocs/plan_done/S406_x.md',
+            'adocs/data/S406_unnamed_runs.tsv', 'adocs/plan_todo/S4060_x.md', 'tests/adocs/plan_todo/S406_x.md',
+            'adocs/plan_todo/S405_x.md', 'adocs/plan_todo/S407_x.md')],
+            [True, True, True, False, False, False, False, False])
         check('no record', r['status'], 'no record')
         r = by['sprt_s907_20260107_000000']
         check('open step', (r['open'], r['status']), ('S907 is current', 'open'))
