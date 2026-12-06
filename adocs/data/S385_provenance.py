@@ -227,41 +227,52 @@ file_row(
     pin='sha256:a570011bf3d8f7a3898f8b996ce8fc35ec64a8938836cf35d8adb9ed46449c2c',
     finding='F8')
 
-PERFT_NOTE = ('FENs and node counts; the counts of perft.json and talkchess_perft.json '
-              're-derived by Stockfish, 56 of 56 (adocs/audit/2026-08-14_test_review.md); '
-              'the comments field is this project\'s')
+PERFT_NOTE = ('FENs and node counts; of the 63 node counts at depth 1 or deeper in perft.json '
+              'and talkchess_perft.json, Stockfish re-derived 56 '
+              '(adocs/audit/2026-08-14_test_review.md, "56 of 56"), by the README\'s reading '
+              'those up to each entry\'s depth_limit; S205 recounted 23 layers of perft.json '
+              'with python-chess; debug_perft.json was in neither run; enable and depth_limit '
+              'are this project\'s fields, and the README (R127) describes the comments file by '
+              'file')
 file_row(
     'tests/assets/perft_json/perft.json',
     'third-party facts in a format written here: the positions and per-depth counts '
     'of the Chess Programming Wiki\'s Perft Results',
-    'none in the tree; added 8c7d0d6 (2025-03-10)',
+    'no decision; tests/assets/perft_json/README.md (R127) names the source; added '
+    '8c7d0d6 (2025-03-10)',
     party='Chess Programming Wiki, Perft Results (positions 1 to 6 and 4 mirrored)',
     source='https://www.chessprogramming.org/Perft_Results (read 2026-12-06); the '
            '2026-08-14 test review diffed the columns against it',
-    licence='not stated in the tree; the wiki\'s footer: "licensed CC BY-SA 3.0 by its '
-            'contributors"',
+    licence='not stated in the file, quoted in the README beside it (R127); the wiki\'s '
+            'footer: "licensed CC BY-SA 3.0 by its contributors"',
     pin='sha256:1b270d7bc7f8d6b790a0da6124412c54f37aedf4d7fb9b2a66eb5d9f0ccfef14',
     finding='F6', note=PERFT_NOTE)
 
 file_row(
     'tests/assets/perft_json/debug_perft.json',
     'third-party facts in a format written here: Kiwipete and its counts',
-    'none in the tree; added f2f80b5 (2025-05-02)',
+    'no decision; tests/assets/perft_json/README.md (R127) names the source; added '
+    'f2f80b5 (2025-05-02)',
     party='Chess Programming Wiki, Perft Results, position 2 (credited there to Peter '
           'McKenzie)',
     source='https://www.chessprogramming.org/Perft_Results (read 2026-12-06)',
-    licence='not stated in the tree; the wiki\'s footer: CC BY-SA 3.0',
+    licence='not stated in the file, quoted in the README beside it (R127); the wiki\'s '
+            'footer: CC BY-SA 3.0',
     pin='sha256:45aeeb9e66a48e2a37f5176ec36114950189a9421f31f5869635dd54d740f041',
     finding='F6', note=PERFT_NOTE)
 
 file_row(
     'tests/assets/perft_json/talkchess_perft.json',
-    'third-party facts in a format written here: 14 positions and their perft 6 counts, '
-    'labels reworded',
-    'none in the tree; added 58f04ba (2025-03-12)',
+    'third-party facts in a format written here: 14 positions with one node count each, '
+    '9 at depth 6, 3 at depth 4, 1 at depth 5 and 1 at depth 7; of the 14 comments, 7 are '
+    'the post\'s heading words with the letter case changed and the colon dropped, 7 are '
+    'worded otherwise, their origin not recorded',
+    'no decision; tests/assets/perft_json/README.md (R127) names the source; added '
+    '58f04ba (2025-03-12)',
     party='TalkChess user "mar", whose profile on the page reads "Full name: Martin '
           'Sedlak"; post 508921, 2013-02-24 15:40 UTC, thread 47318 "A few positions to '
-          'test movegen": all 14 FENs and 14 counts',
+          'test movegen": 28 lines "FEN perft N = count", two under each of 14 headings; '
+          'the file holds the first line under each',
     source='https://talkchess.com/viewtopic.php?p=508921 (read 2026-12-06)',
     licence='not stated, on the page or in the tree',
     pin='sha256:b36ac313edee84493bdc5ba439b8ad3a9518323a976bd6e202dba51c38ae56aa',
@@ -715,6 +726,18 @@ refuse('tests/third_party/**',
        'refused: the vendoring directory; a file here is third-party code and needs a '
        'file row of its own, read and pinned, before the table stands',
        'S385\'s second reading (the review\'s R9)', later=True)
+# Here and not beside R009 to R011: an id comes from definition order, so a row
+# defined above R126 would renumber every later row; and it must still come
+# before tests/**, which would otherwise cover the file.
+file_row(
+    'tests/assets/perft_json/README.md',
+    'written here (S412): names each perft fixture\'s source page with its URL, the '
+    'date read and the terms it states, with what the TalkChess terms page says of '
+    'posts, and which counts two recorded runs recounted (2026-08-14 with Stockfish, '
+    'S205 with python-chess)',
+    'S412',
+    pin='sha256:ad8e13592071b5ed4f0dba92ebf8109c0b65fa5370fb18adb8125474262467ad',
+    finding='F6', later=True)
 rule('tests/**',
      'written here: the test framework and tests inherited from bitboard (CLAUDE.md) '
      'and this branch\'s',

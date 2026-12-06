@@ -23,3 +23,11 @@ the sentence true.
 After S126's landing, with part II's `src/` entries, and before S386, which otherwise rewords the header as a
 false statement. One compile window: the comparison, `search_bench` at two depths, perft and the TESTS gate. No
 match: identical node counts make an SPRT pointless (INV-6).
+
+## Amendment, 2026-12-06 (by the coordinator's ruling)
+
+Accept (5)'s last clause, "its table re-written", cannot hold and is dropped. `adocs/data/S385_provenance.tsv`
+names in its first lines the commit it was read at, `7f54092`, and a table cannot name a commit that contains it.
+The step re-writes the note of the file's row in the script and shows the script exits 0 on the tree it leaves;
+the table stays the reading at `7f54092` until S385's accept (6) re-runs at the release commit. S412 and S413 were
+ruled the same way before they started. Of `touches:`, the script stays and the table goes.
