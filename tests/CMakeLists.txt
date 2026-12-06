@@ -562,6 +562,24 @@ add_test(NAME test_gate_tree
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh tree)
 set_tests_properties(test_gate_tree PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S404: the same file's `inputs` part, cases 65 to 70 -- an untracked file
+# under tests/, tools/ or cmake/, inside the doctest submodule, or at the root
+# under a name CMake or clang-format looks up there, and a path outside src/
+# that an index flag hides, refused in both modes; what a suite leaves behind,
+# __pycache__/*.pyc, passing twice in a row; and this repository's root
+# .clang-format-ignore held tracked and free of patterns, the file that keeps
+# one above the checkout out of the format check. Each planted file is shown
+# read first by the tool that reads it, so it runs the C++ compiler's
+# preprocessor, python3, cmake, clang-format (18 or later, from
+# clang-format.sh's candidates) and this repository's clang-format.sh, which
+# needs its pinned major (CLANG_FORMAT_MAJOR), and copies this repository's
+# .gitignore. An entry of its own because test_gate_script and test_gate_tree
+# already read about 30 and 27 s of their 60 near idle.
+add_test(NAME test_gate_inputs
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh inputs)
+set_tests_properties(test_gate_inputs PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S362: 2026-12-01_tools_methods wrote this file and observed cases 2 and 4 red
 # at bbe2cec -- a file renamed and grown past 20 MB passed --message (F07), and
 # a block with its estimate's sign and its verdict turned over passed (F08) --

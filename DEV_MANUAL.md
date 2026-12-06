@@ -1037,7 +1037,9 @@ success and failure both, so a detached run can be watched (WATCHERS rule).
 What it does, in order: refuses a file over 20 MB that the commit adds
 (DEC-235); reads the two caches; by ref, refuses a checkout that is not the
 ref's tree (S350, below); in both modes, refuses a file under `src/` that git
-does not track or that an index flag hides (S400, below); holds `plan.md`'s
+does not track or that an index flag hides (S400, below), and the same among
+the build's and the suite's inputs outside `src/` and inside `tests/doctest`
+(S404, below); holds `plan.md`'s
 standing, cost and ledger to the ledger at the parent (S359, below); `cmake
 --build build` and the `fast` suite, the same two for `build-tune`,
 `./clang-format.sh --check`; then the bench, within a deadline (S400, below),
@@ -1134,8 +1136,8 @@ link. Before the suite, with `--message` and by ref alike:
   it; and by ref S350's question carried `--exclude-standard`, which drops
   what `.gitignore` matches, and `.gitignore`'s `build-*` matches at any depth,
   so `src/build-x.cpp` passed both modes. `GATE-FAILED: untracked under src/,
-  ... : [<paths>]`; `git add` what the commit holds and remove the rest. An
-  untracked file anywhere else is not asked about, in either mode.
+  ... : [<paths>]`; `git add` what the commit holds and remove the rest.
+  Outside `src/`, S404's rule below.
 - **No path under `src/` whose index flag hides its working file.** `git diff`
   takes a skip-worktree or assume-unchanged entry as matching its index blob
   without reading the file, so both modes' tree tests read clean over an edit,
@@ -1147,9 +1149,9 @@ link. Before the suite, with `--message` and by ref alike:
   refused, since `hash-object` reads the file it names and never the link.
   Clear a flag with `git update-index --no-skip-worktree <path>` or
   `--no-assume-unchanged <path>`, one call for each flag: given both options in
-  one call, git 2.43 applies the assume-unchanged one alone. Only `src/`: a
-  flagged file elsewhere, a block's log among them, is read out of the commit
-  by ref and is the commit's in `--message` mode (S350).
+  one call, git 2.43 applies the assume-unchanged one alone. Outside `src/`,
+  S404's rule below; a flagged file under `adocs/`, a block's log among them,
+  is read out of the commit by ref (S350).
 
 Neither refuses an ordinary checkout: at S400's parent `git status --short
 --ignored -- src/` prints nothing in the main tree and no `src/` entry carries
@@ -1167,6 +1169,128 @@ gate from a checkout of <ref>` by ref. The rule keeps no suffix list on
 purpose: the glob compiles any `*.cpp` and a source can include any name, so
 every file git does not track is refused, ignored or not (S400's fast check,
 its F6).
+
+**What git does not see among the build's other inputs is refused in both
+modes, since S404.** What the build, the suite and the format check read was
+traced, not recalled: `strace` over a configure, a build, a preprocess of
+every translation unit, the `fast` suite and `./clang-format.sh --check`
+(S404's step file lists each class and the command that found it). Before the
+suite, with `--message` and by ref alike, after S400's `src/` rule:
+
+- **No file git does not track, ignored or not, under `tests/`, `tools/` or
+  `cmake/`, nor at the root as `.clang-format-ignore`, `PreLoad.cmake` or
+  `Platform/`**, asked with one `git ls-files --others --directory
+  --no-empty-directory`. `tests/` and `tools/` are include directories of the
+  test targets, searched before the system's, so an untracked `tests/vector`
+  is the `<vector>` a test compiles; the suite runs and imports Python from
+  both, so an untracked `tools/json.py` is the `json` a test imports; their
+  `CMakeLists.txt` name sources there and the root's includes `cmake/`'s, so
+  a file a commit forgot to add is built here and missing from the commit.
+  At the root only the names a tool looks up there unasked: clang-format reads
+  the nearest `.clang-format-ignore` above each file it checks (tracked at the
+  root since S404, below, so an untracked one there is a commit older than
+  that), and CMake reads `PreLoad.cmake` and probes twelve `Platform/` names
+  (`Platform/Linux-GNU-CXX-x86_64` among them) under the source directory at
+  configure. Two exclusions: a `.pyc` under
+  `__pycache__/`, which every suite run leaves beside the Python it imports
+  and which Python reads only for its source as it stands; and
+  `tools/gate.sh` itself, an untracked copy only where a test runs one.
+  `GATE-FAILED: untracked among what the build and the suite read outside
+  src/, which <the staged tree | HEAD | <ref>> does not hold, ignored or not:
+  [<paths>]`, then S400's remedy in each mode's words: `git add what the
+  commit holds and remove the rest`, or `remove them or run the gate from a
+  checkout of <ref>`.
+- **The same inside the submodule `tests/doctest`**, whose `doctest/` is every
+  test target's system include directory. A submodule is a repository of its
+  own: the superproject's `git ls-files` does not look inside it, and `git
+  diff` takes an untracked file there as nothing and a flagged one as its
+  blob, so both modes' tree checks passed over either. Each gitlink the flag
+  reading below meets is asked in its own repository, whole, its untracked
+  files and its flags, its own submodules after it, each path named from the
+  root (`tests/doctest/doctest/vector`). One not checked out is an empty
+  directory and passes, as `tests/doctest` is in the `.ref-builds` worktrees;
+  files there are seen by no git command, `git status` included, and the
+  directory is named whole. A refusal of its own, after the superproject's
+  untracked one, since `git add` refuses a path inside a submodule, checked
+  out or not (`fatal: Pathspec ... is in submodule`): `GATE-FAILED: untracked
+  inside a submodule the build and the suite read, which <holder> does not
+  hold, ignored or not: [<paths>]`, then by ref S400's remedy and under
+  `--message` `remove them, since git add refuses a path inside a submodule`.
+- **No path whose index flag hides its working file**, at the root and under
+  `cmake/`, `tests/` and `tools/`, read as `src/`'s above: the root's files the
+  build (`CMakeLists.txt`), the format check (`.clang-format`,
+  `.clang-format-ignore`, `clang-format.sh`) and the suite (`fastchess.sh`,
+  `rating.sh`, `.gitignore`, `AGENTS.md` and more) read by name. `GATE-FAILED:
+  an index flag hides from git a file outside src/ that the build or the
+  suite reads, so <HEAD | the staged tree> is not what the suite would run:
+  [<path> (<flags>, <why>)]; clear each flag with its own call, 'git
+  update-index --no-skip-worktree <path>' and 'git update-index
+  --no-assume-unchanged <path>', and re-run`, the remedy under `src/`.
+
+**The root's `.clang-format-ignore` holds no pattern, on purpose, since
+S404.** It is six comment lines and nothing else; do not delete it as empty.
+clang-format 18 and later read only the nearest `.clang-format-ignore` above
+each file they check, so this one, tracked at the root, keeps one in any
+directory above the checkout -- `/home/max/ws/`, a shared `/tmp` -- from
+taking a file out of `./clang-format.sh --check`, on every machine and for
+every run, the gate's or not. A pattern line in it would take files out of
+the check itself; what is never formatted is excluded by path in
+`clang-format.sh`'s list. The gate does not look above the checkout (S404's
+first draft did, and could refuse a file the person may not remove); the
+suite holds the file instead, `test_gate_script.sh`'s case 70: in the index,
+in the working tree, no line that, trimmed, is neither empty nor a `#`
+comment; and with this repository's `clang-format.sh` in a sandbox, a
+misformatted test that a pattern in the sandbox's parent takes out of the
+check while the sandbox has no root file is refused once this repository's
+file is there. So a gate by ref on a commit older than the file judges as
+before, and a flagged edit to it is the flag rule's (case 68). Checked here
+with clang-format 18 (18.1) and 22 (22.1.8): nearest wins, `#` lines and
+blank lines are no pattern, an indented pattern is a pattern. 19 to 21 and 23,
+the pin, were not checked; case 70 is the check on any machine that runs the
+suite.
+
+Not asked, and why. `adocs/`: the suite reads there -- `plan.md`, `specs.md`,
+the step files it lists, and `adocs/data/`'s scripts, `S105_pairs.py` and
+`S198_pairs.py` run without `-I` and so importing from `adocs/data/` first --
+but a step in progress holds its evidence there untracked in its own worktree,
+its tracked tree equal to `HEAD`, until the coordinator stages it, so asking
+would refuse that worktree's gate by ref, which passes today. Ruled so at
+S404 (option 1 of its D-a); S408 is to close the import class instead (`-I`,
+and `adocs/data/` appended to `sys.path` rather than put first) and to ask
+flags under `adocs/`. The root's other names: the build and the suite read root
+files by tracked names, and the root is where machine-local files lie,
+`.moltke.local.md` among them. `books/`, `.cursor/`, `.vscode/`, `.tuning/`:
+the trace shows neither the build nor the suite reading them. The build
+directories: they are the caches, of which the gate reads three entries
+(above); what else they hold -- any other cache entry, or a `PreLoad.cmake`,
+which `cmake --build` reads there when it regenerates (the build's trace shows
+the probe) -- is the cache's question, not git's.
+
+What it refuses that is no input, ruled at S404 on DEC-399 (1)'s terms: every
+file, with no list of names beyond the two exclusions. Under `tests/`,
+`tools/` and `cmake/`, a vim swap file (`tests/.test_search.cpp.swp`), a
+Finder `.DS_Store` (`tools/.DS_Store`), an emacs backup (`tests/test_search.cpp~`)
+or lock (`tests/.#test_search.cpp`, a link that points nowhere) is refused in
+both modes until it is removed -- close the editor's buffer or delete the
+file; `git add` is no remedy, as the commit must not hold it. Inside
+`tests/doctest`, the same files, and a `.DS_Store` there above all on the Mac:
+removal is the only remedy, since `git add` refuses a path in a submodule.
+
+None of it refuses an ordinary checkout: at S404's parent the main tree and
+every worktree, every `.ref-builds` worktree among them, which has no
+submodule checkout, hold no untracked file where it asks, no flag, a clean
+`tests/doctest` where it is checked out and an empty one where not. The by-ref sweep read the same verdicts from both gates
+on 66 commits, with `tests/doctest` checked out and not. What meets it in
+practice: `tests/__pycache__/` and `tools/__pycache__/` after any suite,
+excluded; the editor's and Finder's files above; a new test, tool or CMake
+module not yet added, which `git add` answers. Its cost to every gate run is
+about 45 ms, on the workstation, 2026-12-06 13:43, `hyperfine -N`, the load
+decaying from 10.2 to 3.9 with other agents' niced work alongside: the block
+alone, copied behind the preamble it needs, 47.5 +/- 0.7 ms against 1.1 ms
+for the preamble, in a checkout with 199 index entries where it asks and 264
+in `tests/doctest`, its git calls 2 to 4 ms each and the rest bash's loop over
+those entries; a whole gate run by ref with the suite and binary stubbed,
+470.8 +/- 33.3 ms against 426.9 +/- 30.3 ms on `49af12c`'s gate.
 
 **Every run of the binary ends within 60 s, since S400.** The bench of
 `build/src/chesso`, the `uci` asked of a cached `--build-parent` binary and
@@ -1648,6 +1772,101 @@ table's header. Run them after any edit to `gate.sh` or `ledger.py`:
 ```bash
 python3 adocs/data/S400_script_mutants.py .tuning/gate_mutants --run 6 \
     > adocs/data/S400_script_mutants.txt
+```
+
+That command is S400's and stays its evidence; since S404 the set to run is
+the next one.
+
+**Cases 65 to 70 are S404's**, in an eighth scratch repository carrying this
+repository's `.gitignore`, a root `CMakeLists.txt` a real configure runs,
+`cmake/`, `tests/` with a vendored include directory and a doctest submodule
+(itself holding a submodule), `tools/`, and a misformatted test source. Each
+planted file is first shown read by the tool that reads it -- the C++
+preprocessor, python3, clang-format (18 or later, from `clang-format.sh`'s
+candidates), cmake -- or named by a staged file, and each flagged one shown
+edited and hidden from `git status`: 65 untracked `tests/vector`,
+`tests/third_party/nlohmann/vector`, `tools/json.py`, a sourceless
+`tests/json.pyc`, an ignored `tests/build-x.cpp`, `cmake/version.h.in` and
+`cmake/sub/x.cmake` each named by a staged file, a directory under `tools/`, a
+second copy of the gate, two at once; 66 an untracked root
+`.clang-format-ignore`, as on a commit older than the tracked one,
+`PreLoad.cmake` and the platform file the sandbox's configure prints it
+probes for, each refused, and the clang-format.sh stub, ignored
+`.moltke.local.md` and `tmp.txt` and an untracked `docs/scratch.md` passing;
+67 the gate twice in a row after a suite that leaves `__pycache__/*.pyc` under
+`tests/` and `tools/`, and with an empty directory, passing, and a file under
+`tests/__pycache__/` that is not a `.pyc` refused; 68 root, `cmake/`, `tests/`
+and `tools/` paths, the root's tracked `.clang-format-ignore` among them,
+assume-unchanged or skip-worktree and edited or absent, and a flagged link,
+refused naming path, flag, why and the remedy, a flagged file that is its blob
+and flagged, edited files under `docs/` and `adocs/data/` passing; 69 inside
+the submodule an untracked header, an ignored swap file, a file in its own
+submodule, two at once, and with that submodule deinitialised a file in its
+directory beside one in the first, each first shown unseen by the
+superproject's `ls-files` and `git diff` and `git add` shown to refuse such a
+path, refused by the submodule's own rule with removal the remedy under
+`--message`; a flagged, edited header refused with the remedy and passing as
+its blob; an empty directory there passing; the submodule a clone whose
+`.git` is a directory, passing clean and refusing an untracked header; the
+submodule deinitialised passing, and with a copied `doctest/`, a dotfile, a
+name led by two dots or a dangling link in it refused, and beside an
+untracked `tests/vector` the superproject's rule first; 70 this repository's
+root `.clang-format-ignore` tracked, present and free of patterns, and with
+this repository's `clang-format.sh` in the sandbox a misformatted test passed
+by `repo8/tests/*` in the sandbox's parent while the sandbox has no root file,
+refused once this repository's file is at its root (above). Every refusal is
+asked by ref and under `--message`, in each mode's words, with nothing called.
+The gate at `49af12c` reads 72 failures in them, every refused row among them
+(case 70 asks no gate), and no precondition failure; S404's first-round gate,
+22, the submodule's rows in its old words. Case 70 is red on this tree before
+its root file is added (`not in its index`).
+
+**A fourth `ctest` entry, `test_gate_inputs`**, passes `inputs`, `fast` with
+the 60 s limit; `test_gate_script` and `test_gate_tree` already read about 30
+and 27 s of theirs. On the workstation, 2026-12-06 13:38 to 13:42, by hand,
+the one-minute load beside each: with nothing of S404's running but other
+agents' nice-19 compiles alongside (load 3.0 to 4.7) `base` 17.5 and 12.5 s,
+`standing` 10.9 and 11.5 s, `tree` 21.3 and 24.3 s, `inputs` 7.9 and 8.4 s;
+under 12 busy loops (5.9 rising to 13.0) 35.8, 30.4, 30.2 and 20.3 s. The
+first round read `inputs` at 6.4 to 16.6 s near idle, the spread the disk's
+(16 % waiting on I/O, `/proc/pressure/io` full near 90 % at the time); its
+sandbox writes its index at every staged row. Under `ctest` in S404's green
+TESTS run (2026-12-06 13:45 to 13:58, at nice 10, load 1.5 rising to 9.2 with
+other agents' niced work) `test_gate_inputs` read 7.3 and 9.9 s in the two
+builds, `test_gate_script` 12.0 and 12.2 s, `test_gate_standing` 11.3 and
+10.9 s and `test_gate_tree` 21.2 and 22.2 s.
+
+**Since S404 the set is `adocs/data/S404_script_mutants.py`**: S400's 172, read
+from its file with every anchor where S400 left it -- S404's block repeats the
+flag reading in a function under names of its own, so each anchor is still
+found once -- S404's G143 to G234: G143 to G170 the untracked rule, G171 to
+G196 the flags outside `src/`, G197 to G219 and G225 to G234 the submodule and
+its own refusal, G224 every check moved after the suite (G220 to G223, the
+walk above the checkout, retired with it); its fast check's 24 under their
+ids (R01 to R06, F01 to F09, W01, W03, W05, W09, M01 to M04, M07); and C01 to
+C04 over the root's `.clang-format-ignore`, each in a clone against the
+`inputs` part: removed, a pattern added, untracked, an indented pattern
+added. All 288 are killed, in 74 minutes at four jobs (load 2 rising to 7.7, other
+agents' niced work alongside), each S404 cut by the case written for it, C01
+to C04 by case 70, and every row of S400's table still red on the cases and
+tests it names (`adocs/data/S404_script_mutants.txt`, which the script writes
+whole); every row the first round's table shares with it is red on the same
+cases but 70, which no longer runs a gate. A first-round run at six jobs, at a load near 7,
+killed all but S400's G128, the trap's kill gone, which case 64 then killed
+in three runs by hand, and S404's fast check in 11 of 11 under 12 busy loops;
+its second fast check saw it survive once more (four jobs, nice 10, load 4.4
+to 5.0), then die in 7 of 7. G128's kill depends on load, so "all killed"
+holds that row only at the run's load; S405 is to reproduce or record it. Not cut, as the docstring says why:
+S400's two agreed equivalences in S404's flag reading, the two exclusions'
+pathspec magic, the submodule list's split by its other forms, the fast
+check's W02, W04 (the same paths in other words) and W07 (one submodule); and
+two cuts that hang the gate rather than redden it, observed by hand to still
+run after 60 s. Run them after any edit to `gate.sh`, `ledger.py` or the
+root's `.clang-format-ignore`, with `CLANG_FORMAT_MAJOR` set as for the gate:
+
+```bash
+python3 adocs/data/S404_script_mutants.py .tuning/gate_mutants --run 4 \
+    > adocs/data/S404_script_mutants.txt
 ```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position

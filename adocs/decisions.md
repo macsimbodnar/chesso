@@ -19639,3 +19639,50 @@ Rejected:     Listing every unit an archive touches: it listed units a tracked s
 Consequences: Nothing left `.tuning/` in S358 but the step's own build folder. The owner's folder holds 135
               archives, 81 of them S358's. S406 takes S358's place in the Open list, before S392's cut. A
               committed table and candidates file are dated readings: S406 re-derives both.
+
+## DEC-402  2026-12-06  What the gate asks outside `src/`, what it leaves unasked, and a tracked root `.clang-format-ignore` in place of a walk above the checkout
+Tags:         gate, tests, tools, cmake, submodule, doctest, clang-format, adocs, s404, s408, s403, s405, dec-399, dec-171
+Context:      S404 extends S400's two questions (DEC-399: a file git does not track, an index flag that hides an
+              edit) to the build's inputs outside `src/`, traced with `strace` over a configure, a build, a
+              preprocess, the fast suite and the format check. Five choices came with it, D-a to D-e in its
+              hand-back, and its first fast check added one: clang-format reads only the nearest
+              `.clang-format-ignore` above a file, so the hole a file above the checkout opens can be closed
+              inside the repository.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **`adocs/` is not asked.** The suite reads there, but a step in progress holds its evidence
+              untracked in its own worktree, its tracked tree equal to `HEAD`, until the coordinator stages it;
+              asking untracked files there would refuse that worktree's gate by ref, which passes today. S408
+              (filler, DEC-171) closes the import class instead: `adocs/data/S105_pairs.py` and `S198_pairs.py`
+              run with `-I`, every script or test the suite runs appends `adocs/data/` to `sys.path` and does
+              not insert it first, and an index flag under `adocs/` is refused in both modes.
+              (2) **At the root only the names a tool looks up unasked are asked untracked**:
+              `.clang-format-ignore`, `PreLoad.cmake`, `Platform/`. Every root file is asked for flags.
+              (3) **The `tests/doctest` submodule is asked whole, in its own repository**, its own submodules
+              after it; a gitlink directory with no checkout passes empty and is refused when it holds files.
+              Its refusal is its own, and under `--message` the remedy is removal, since `git add` refuses a
+              path inside a submodule.
+              (4) **The gate does not look above the checkout.** The repository tracks a root
+              `.clang-format-ignore` of comment lines and no pattern; the suite, not the gate, holds it present
+              and pattern-free (`tests/test_gate_script.sh`, case 70, with the real clang-format, precondition
+              first), so a by-ref run on a commit older than the file is judged as before. Checked on
+              clang-format 18.1 and 22.1; 19 to 21 and 23, `clang-format.sh`'s default major, are not, and case
+              70 is the check on any machine that runs the suite. S403 runs it on the MacBook.
+              (5) **DEC-399 (1)'s cost is accepted under the asked directories too**: an editor's swap file, a
+              Finder `.DS_Store`, an emacs backup or lock under `tests/`, `tools/`, `cmake/` or inside
+              `tests/doctest` is refused in both modes until removed, with no list of names beyond the two
+              exclusions (`__pycache__/*.pyc`, `tools/gate.sh`).
+Why:          The suite builds the checkout and a commit holds only what git sees; and a refusal the person
+              cannot remedy (a file at `/` or in a shared `/tmp`) is worse than one tracked file that makes the
+              format check read the same on every machine and for every run, the gate's or not.
+Rejected:     The walk above the checkout, as first built: it refused a file the person may have no right to
+              delete, and every gate-test sandbox under a checkout holding a root file (47 failures with
+              `TMPDIR` inside such a checkout). Asking untracked files under `adocs/` in both modes: it refuses
+              a step's worktree. Asking them under `--message` only: a rule that reads differently by mode for
+              one directory. Asking every root file: it refuses `.moltke.local.md` on every machine that has
+              one. A list of harmless names: a list of what nobody thought to plant (DEC-399).
+Consequences: `test_gate_inputs` is the fourth gate entry; 84 fast tests in each build. Sweeps of the S359 and
+              S400 form, which laid files assume-unchanged under `tools/` and at the root, are refused by the
+              gate; S404's form checks each commit out clean. S400's cut G128 is killed only at a run's load
+              (it survived twice, at six jobs near load 7 and at four jobs at nice 10): S405's amendment owns
+              it, and S404's table reads 288 of 288 at its own run's load. S403 also runs the `inputs` part on
+              the MacBook and records its clang-format version.

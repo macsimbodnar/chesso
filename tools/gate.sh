@@ -86,7 +86,11 @@ set -euo pipefail
 # working file that is not its index blob. Every run of the binary -- the
 # bench, and the `uci` asked of a cached parent -- ends within a deadline, and
 # a `Log |` path is refused unless it is spelt as git names the file, so both
-# modes read one file. Each comment below says why.
+# modes read one file. And since S404 the same two questions outside src/:
+# no untracked file under tests/, tools/ or cmake/, inside a submodule there,
+# nor at the root under a name CMake or clang-format looks up unasked, and no
+# flag hiding an edit in any of those or in a file at the root. Each comment
+# below says why.
 #
 # ON THIS MACHINE: `clang-format.sh` pins major 23 and the workstation has 22,
 # so `export CLANG_FORMAT_MAJOR=22` before running this (`.moltke.local.md`,
@@ -284,8 +288,9 @@ fi
 # `build-*` matches at any depth, so `src/build-x.cpp` passed by ref as well
 # (S400's (b)). Nothing is excluded here: every file under src/ that git does
 # not track is named, a directory wholly untracked once by its name, an empty
-# one not at all, since it holds nothing to compile. An untracked file
-# anywhere else is not asked about, in either mode.
+# one not at all, since it holds nothing to compile. Outside src/ the build's
+# other inputs are asked below (S404); an untracked file anywhere else is not
+# asked about, in either mode.
 #
 # A path whose index flag hides its working file (S400's (c)). `git diff`
 # takes a skip-worktree or assume-unchanged entry as matching its index blob
@@ -296,9 +301,10 @@ fi
 # file is not its index blob as `git hash-object` reads it -- the blob `git
 # add` would write, through the same filters. A flagged file that is its blob
 # passes. A flagged link is refused whatever it points at, since hash-object
-# reads the file a link names and never the link's own blob. Only src/: a
-# flagged file elsewhere, a block's log among them, is read out of the tree by
-# ref and is the tree's in message mode (S350).
+# reads the file a link names and never the link's own blob. The build's
+# other inputs are read the same way below (S404); a flagged file elsewhere, a
+# block's log among them, is read out of the tree by ref and is the tree's in
+# message mode (S350).
 if [[ -n "$message_file" ]]; then
   src_holder="the staged tree"
   src_remedy="git add what the commit holds and remove the rest"
@@ -336,6 +342,118 @@ while IFS= read -r -d '' entry; do
 done < <(git ls-files -z -s -v -- src/)
 [[ -z "$hidden" ]] \
   || fail "an index flag hides from git a file under src/ that the build reads, so $src_holder is not what the suite would build: [${hidden#, }]; clear each flag with its own call, 'git update-index --no-skip-worktree <path>' and 'git update-index --no-assume-unchanged <path>', and re-run"
+
+# THE SAME TWO QUESTIONS OUTSIDE src/, IN BOTH MODES, S404. Asked where the
+# build, the suite and the format check read, as traced on a configure, a
+# build, a preprocess of every translation unit, the fast suite and
+# clang-format.sh (S404's step file lists what each read and the command):
+#
+# No file git does not track, ignored or not, under tests/, tools/ or cmake/.
+# tests/ and tools/ are include directories of the test targets, so the
+# compiler looks in them for every header a test includes, <vector> among
+# them, before the system's; the suite runs and imports Python from both; and
+# their CMakeLists.txt name sources there, as CMakeLists.txt names cmake/'s,
+# so a file a commit forgot to add is built here and missing from the commit.
+# Two exclusions, neither a file read in place of one a commit holds: a .pyc
+# under __pycache__/, which Python writes beside a source and reads only for
+# that source as it stands; and tools/gate.sh, this script, tracked in every
+# checkout and an untracked copy only where a test runs one. At the root,
+# where the build reads by name and machine-local files lie ignored, only the
+# names a tool looks up there unasked: .clang-format-ignore, the nearest of
+# which clang-format reads above each file it checks, and PreLoad.cmake and
+# Platform/, which CMake reads at configure. Since S404 the root's
+# .clang-format-ignore is tracked and holds no pattern, so none above the
+# checkout is read; the suite holds it so (test_gate_script.sh's case 70), not
+# this script, which judges a commit older than the file as before.
+#
+# No path whose index flag hides its working file, read as for src/ above,
+# under tests/, tools/ and cmake/ and at the root, whose files the build
+# (CMakeLists.txt), the format check (.clang-format, clang-format.sh) and the
+# suite (fastchess.sh, rating.sh, .gitignore and more) read by name.
+#
+# Not adocs/, though the suite reads there too -- plan.md, specs.md, the step
+# files it lists, and adocs/data/'s scripts, two of them run without -I and so
+# importing from adocs/data/ first: a step's evidence lies there untracked in
+# its own worktree until the coordinator stages it, so asking would refuse
+# that worktree's gate by ref. Ruled so at S404; S408 is to close the import
+# class instead; by ref a block's log is read out of the commit (S350).
+#
+# And both questions inside a submodule, tests/doctest, whose doctest/ is
+# every test target's system include directory, searched before the
+# compiler's own. A submodule is a repository of its own: neither reading
+# above sees into it, and `git diff` takes an untracked file there as nothing
+# and a flagged one as its blob, so the superproject's tree checks pass over
+# both. Each gitlink the flag reading meets is asked in its own repository,
+# whole, its own submodules after it. One not checked out is an empty
+# directory, which passes; files there are no checkout git can read, and are
+# refused as untracked. git add refuses a path inside a submodule, checked out
+# or not ("is in submodule"), so what lies there is refused on its own, its
+# remedy under --message removal alone.
+inputs_strays="$(git ls-files --others --directory --no-empty-directory -- tests/ tools/ cmake/ .clang-format-ignore PreLoad.cmake Platform/ ':(exclude,glob)**/__pycache__/*.pyc' ':(exclude,literal)tools/gate.sh')"
+inputs_inside=""
+inputs_hidden=""
+inputs_modules=""
+# $1 the repository asked, `.` or a submodule's directory; $2 the prefix its
+# paths are named with; the rest its pathspecs. The entry's form and its tags
+# are the ones read for src/ above; mode 160000 is a gitlink.
+inputs_flagged()
+{
+  while IFS= read -r -d '' input_entry; do
+    input_meta="${input_entry%%$'\t'*}"
+    input_path="${input_entry#*$'\t'}"
+    input_tag="${input_meta%% *}"
+    input_meta="${input_meta#* }"
+    [[ "${input_meta%% *}" != 160000 ]] || inputs_modules="$inputs_modules$2$input_path"$'\n'
+    input_meta="${input_meta#* }"
+    input_blob="${input_meta%% *}"
+    case "$input_tag" in
+      S) input_flag="skip-worktree" ;;
+      s) input_flag="skip-worktree, assume-unchanged" ;;
+      h) input_flag="assume-unchanged" ;;
+      *) continue ;;
+    esac
+    if [[ ! -f "$1/$input_path" ]]; then
+      inputs_hidden="$inputs_hidden, $2$input_path ($input_flag, no such file)"
+    elif [[ "$(git -C "$1" hash-object -- "$input_path")" != "$input_blob" ]]; then
+      inputs_hidden="$inputs_hidden, $2$input_path ($input_flag, not its index blob)"
+    fi
+  done < <(git -C "$1" ls-files -z -s -v -- "${@:3}")
+}
+inputs_flagged . "" ':(glob)*' cmake/ tests/ tools/
+while [[ -n "$inputs_modules" ]]; do
+  input_module="${inputs_modules%%$'\n'*}"
+  inputs_modules="${inputs_modules#*$'\n'}"
+  if [[ ! -e "$input_module/.git" ]]; then
+    # Not checked out, so git sees nothing there, `git status` included: a
+    # directory holding files is named whole, as a copy of a checkout would be.
+    # Globs, not ls, since the gate runs on bash and git alone; a pattern that
+    # matches nothing stays as written and names no file.
+    for input_file in "$input_module"/* "$input_module"/.[!.]* "$input_module"/..?*; do
+      if [[ -e "$input_file" || -L "$input_file" ]]; then
+        [[ -z "$inputs_inside" ]] || inputs_inside="$inputs_inside"$'\n'
+        inputs_inside="$inputs_inside$input_module/"
+        break
+      fi
+    done
+    continue
+  fi
+  # An assignment, so a submodule git cannot read stops the gate (set -e).
+  input_module_strays="$(git -C "$input_module" ls-files --others --directory --no-empty-directory)"
+  while IFS= read -r input_stray; do
+    [[ -n "$input_stray" ]] || continue
+    [[ -z "$inputs_inside" ]] || inputs_inside="$inputs_inside"$'\n'
+    inputs_inside="$inputs_inside$input_module/$input_stray"
+  done <<< "$input_module_strays"
+  inputs_flagged "$input_module" "$input_module/" .
+done
+[[ -z "$inputs_strays" ]] \
+  || fail "untracked among what the build and the suite read outside src/, which $src_holder does not hold, ignored or not: [${inputs_strays//$'\n'/, }]; $src_remedy"
+inputs_inside_remedy="$src_remedy"
+[[ -z "$message_file" ]] || inputs_inside_remedy="remove them, since git add refuses a path inside a submodule"
+[[ -z "$inputs_inside" ]] \
+  || fail "untracked inside a submodule the build and the suite read, which $src_holder does not hold, ignored or not: [${inputs_inside//$'\n'/, }]; $inputs_inside_remedy"
+[[ -z "$inputs_hidden" ]] \
+  || fail "an index flag hides from git a file outside src/ that the build or the suite reads, so $src_holder is not what the suite would run: [${inputs_hidden#, }]; clear each flag with its own call, 'git update-index --no-skip-worktree <path>' and 'git update-index --no-assume-unchanged <path>', and re-run"
 
 # THE FOURTH RULE, DEC-136 and S359: THE STANDING AND THE COST ARE AT THE
 # LEDGER. plan.md's "Where chesso stands" and "What this costs" are derived by

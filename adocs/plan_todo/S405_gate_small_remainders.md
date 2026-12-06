@@ -23,3 +23,25 @@ Filler under DEC-171: none reaches play, the UCI surface or a reported score.
 ## Order and price
 
 After S400; gates in compile windows, minutes.
+
+## Amendment, 2026-12-06 (S404's second round, by the coordinator's ruling)
+
+Two items added, from S404's mutant runs and S404's fast check; nothing above is changed.
+
+- (8) S400's `G128_trap_does_not_kill` survived twice, so its kill depends on load. S404's first full mutant
+  run, six jobs at a one-minute load near 7 for 44 minutes, killed 253 of 254 and not it; case 64 then killed it
+  in 3 of 3 runs by hand at load 1.4 to 5.8, and S404's fast check killed it in 11 of 11, each by case 64 alone: 3
+  near idle, 5 under 12 busy loops at nice 0, 3 under the loops at nice 10 (load about 19). S404's second fast
+  check saw it survive once more, in a 20-row sample of the committed table (four jobs, nice 10, the `all` part,
+  load 4.4 to 5.0), then killed by case 64 in 7 of 7 runs against the `tree` part (3 alone at load 3.5 to 4.1, 4
+  in parallel); S404's round-two table, four jobs at load 2 to 7.7, killed it. The reading, by S404 and by its fast check: case
+  64 sends its INT only after polling every 0.1 s for the stub's two pids, so if more than the sandbox's 3 s
+  deadline passes between the stub's start and the INT landing, the deadline kills the group first and the trap
+  is never what ends the run. Reproduce it or record it: either case 64 made to fail by name when the deadline and
+  not the trap ended the run (an edit to case 64, its other assertions kept byte for byte), or the reason it
+  cannot happen at the loads the suite runs at recorded with the readings.
+- (9) `test_gate_tree`'s headroom: S404's fast check read S400's `tree` part at 51.2 and 54.6 s of its 60 at nice
+  10 under 12 busy loops at nice 0 (load about 19), exit 0, against 20.8 to 21.7 s near idle and 28.7 to 29.8 s
+  under the loops at nice 0. A niced TESTS run beside a nice-0 load that fills the machine would bring it within
+  about 5 s of its limit. Measure it under `ctest` at that load, and either split the part or record the margin
+  and the load it holds at.

@@ -22,3 +22,17 @@ the UCI surface or a reported score.
 ## Order and price
 
 After S400, in a day session on the MacBook, the owner's daytime machine; minutes of runs, no match.
+
+## Amendment, 2026-12-06 (S404's second fast check, by the coordinator's ruling)
+
+One item added; nothing above is changed.
+
+- (6) The same session also runs the gate test's `inputs` part, `bash tests/test_gate_script.sh tools/gate.sh
+  inputs`, with `/bin/bash` as in (1), its output and exit recorded under `adocs/data/` beside the others and named
+  in the step file. (1)'s `all` run passes through the same cases; this names the part for two reasons: its bash
+  3.2 forms (S404's cases 65 to 70 and the block of `tools/gate.sh` they drive), and case 70, the first reading of
+  the root `.clang-format-ignore` on the Mac's clang-format, whose `--version` is recorded with the run
+  (`clang-format.sh` requires the major `CLANG_FORMAT_MAJOR` names, 23 unset). A red precondition there -- a
+  clang-format that does not read a `.clang-format-ignore` in an ancestor directory, or reads a `#` line as a
+  pattern -- is recorded and brought back to the coordinator before the Mac's next gated commit, as (4) does for a
+  red outcome.

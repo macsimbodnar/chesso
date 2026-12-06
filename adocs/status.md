@@ -7,6 +7,62 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-06, by hand.
 
+## 2026-12-06 15:00: S404 closed, S408 filed, S403 and S405 amended; S407 in its second fast check; S126's landing and S351 still held
+
+- **S404 is closed** (this commit; filler under DEC-171), round two on the fast check and the coordinator's rulings
+  D-a to D-e. `tools/gate.sh` now asks S400's two questions outside `src/`, in both modes, before the suite, in
+  each mode's words: no file git does not track, ignored or not, under `tests/`, `tools/` or `cmake/`, nor at the
+  root as `.clang-format-ignore`, `PreLoad.cmake` or `Platform/` (`__pycache__/*.pyc` and `tools/gate.sh`
+  excluded); the same inside the `tests/doctest` submodule, asked in its own repository, its own submodules after
+  it, a gitlink directory with no checkout refused when it holds files, in a refusal of its own whose `--message`
+  remedy is removal (`git add` refuses a path in a submodule); and no flag hiding an edit at the root or under
+  `cmake/`, `tests/`, `tools/`. The walk above the checkout is gone: a tracked root `.clang-format-ignore` holding
+  no pattern is always the nearest one clang-format reads (checked on 18.1 and 22.1; 19 to 21 and 23, the pin,
+  not), held present and pattern-free by the suite (case 70, with the real clang-format), not by the gate. Swap
+  files, `.DS_Store`, emacs backups and locks under the asked directories are refused until removed (D-e). What
+  the build, the suite and the format check read was traced with `strace` (the step file's table). Cases 65 to 70
+  in a new `inputs` part and a fourth ctest entry, `test_gate_inputs` (83 tests in each build at `49af12c`, 84 on a
+  main with S358); red first on `49af12c`'s gate, 72 failures. Mutants, `adocs/data/S404_script_mutants.py`:
+  S400's 172, S404's G143 to G219 and G224 to G234 (G220 to G223 retired with the walk), the fast check's 24 under their ids, C01 to C04 over the root file: **288 of 288 killed** in 74 min at four jobs (load 2 to 7.7), each S404 cut by its case, every S400 row still red on its cases, every row shared with the first round's table red on the same cases but 70. Row G128 (S400's) is killed only at the run's load: it survived the first round's six-job run (load near 7) and once in the second fast check's 20-row sample (four jobs, nice 10, load 4.4 to 5.0), against 11 of 11 and 7 of 7 kills by hand; this table's run killed it. The ordinary path is byte-identical on five runs, the last over this step's own staged change; the
+  by-ref sweep, 66 commits, reads the same verdicts from both gates with `tests/doctest` checked out and not; no
+  worktree's state is refused. Cost to every gate run about 45 ms (`hyperfine -N`, load decaying 10.2 to 3.9: the block alone 47.5 +/- 0.7 ms against 1.1 ms for its preamble; a whole stubbed gate by ref 470.8 +/- 33.3 against 426.9 +/- 30.3 ms on `49af12c`'s). TESTS 83 of 83 in each build and the format check green at nice 10 under unshare; the real gate under `--message` on the staged tree read `GATE-DONE 4586026 (no src/ change, no signature owed)` at 14:13, before the stamp and a count correction (red first 70 to 72, two lines), after which the four document tests and the prose checks ran again green.
+  - **S408 filed** (D-a options 4 and 5): `adocs/data/`'s import class closed and flags under `adocs/` asked.
+  - **S405 amended** (append only): S400's G128 surviving twice at load, and `test_gate_tree`'s headroom at nice 10
+    under load.
+  - **S403 amended** (append only): the Mac session also runs the `inputs` part, for its bash 3.2 forms and as case
+    70's first reading of the root `.clang-format-ignore` on the Mac's clang-format, its version recorded.
+  - Sweeps of the S359/S400 form are refused by the gate (they laid files assume-unchanged under `tools/` and at
+    the root); S404's sweep form is in its checks files.
+- **Two fast checks.** The first read the gate code sound and no ordinary state refused, and "not fit" on two
+  missing test rows (the walk's first step and the flag refusal's remedy unasserted), on a cost no decision
+  covered, and on an option the hand-back left out: a tracked root `.clang-format-ignore` in place of the walk.
+  The second reads round two fit to commit: on the real tree the format check hands clang-format the same 94 files
+  with and without the root file, and with a `src/*` pattern above the checkout `49af12c` skips the 25 `src/`
+  files where this tree checks all 94; 15 of its 17 fresh cuts killed, the two survivors equivalent on
+  clang-format 18.1 and 22.1. A third pass, text only and read by the coordinator, says that S400's cut G128 dies
+  only at a run's load and that the table's header note on it was rendered without a new run.
+- **Ruled by the coordinator, shown to the owner (DEC-402):** `adocs/` stays unasked and S408 closes its import
+  class; at the root only the three names a tool looks up are asked untracked; the doctest submodule is asked
+  whole; the gate does not look above the checkout, a tracked pattern-free root `.clang-format-ignore` held by the
+  suite does that work; an editor's swap file or a `.DS_Store` under `tests/`, `tools/`, `cmake/` or in the
+  submodule is refused until removed, as under `src/`.
+- **What the owner meets:** a commit gated while a file under `tests/` or `tools/` is open in an editor that
+  keeps a swap file there is refused, naming the file; close the editor or remove the file. On the MacBook, S403
+  now also runs the `inputs` part before the Mac's next gated commit: it is the first reading of the root file on
+  the Mac's clang-format.
+- **A deviation, reported to the owner:** the first fast check's harness ran `git submodule update` on an old
+  commit whose `.gitmodules` names two `git@github.com:` submodules; git made one SSH attempt, which hung with no
+  key and was stopped within about four minutes. Every later git command of a subagent runs under
+  `GIT_ALLOW_PROTOCOL=file`.
+- **In review:** S407 (why `test_tuner_gradient` reads red in a GCC Debug build and in a `CHESSO_ARCH=portable`
+  Release build of `49af12c`), in its second fast check; its question for the owner comes with its close. The
+  section below has the reading as it stood at S358's close.
+- **Open for the owner, unchanged:** what may leave the working disk (the section below, whole); the two answers
+  S126's landing waits on, S389's anchors, the three `AGENTS.md` changes, S373's choice (a), S129's route and
+  S030's retirement for phase three; each stands whole in the sections below and in the step files they name.
+- **Next:** S407's close and its question, then S405, S408 and S406 one at a time. S126's landing and S351 stay
+  held on the owner's answers.
+
 ## 2026-12-06 14:44: S358 closed, S406 filed, nothing removed; the Debug reading of `test_tuner_gradient` is the owner's; S404 in review, S407 in progress; S126's landing and S351 still held
 
 - **S358 is closed** (this commit), in seven rounds after six fast checks. The sixth (`S358_review6.md`) read round six fit to commit, no

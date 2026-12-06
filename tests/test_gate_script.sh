@@ -265,14 +265,67 @@
 #                                                             stub and its child
 #                                                             gone by PID
 #
-# Usage: test_gate_script.sh <gate.sh> [all|base|standing|tree]
+# What the build and the suite read outside src/, S404, in an eighth sandbox
+# carrying this repository's .gitignore, each planted file shown read first by
+# the compiler, python3, clang-format or cmake, or named by a staged file:
 #
-# Three ctest entries share this file, each under the fast label's 60 s limit:
+#  65. untracked tests/vector, tests/third_party/nlohmann/vector, tools/json.py,
+#      a sourceless tests/json.pyc, an ignored tests/build-x.cpp,
+#      cmake/version.h.in and cmake/sub/x.cmake each named by a staged file, a
+#      directory under tools/, a second copy of the gate, two at once, by ref
+#      and --message
+#                                                          -> GATE-FAILED naming
+#                                                             each, nothing
+#                                                             called, in each
+#                                                             mode's words
+#  66. at the root of a commit older than its tracked .clang-format-ignore, an
+#      untracked one, PreLoad.cmake and the platform file a configure probes
+#      for, by ref and --message                           -> GATE-FAILED each;
+#      the clang-format.sh stub, an ignored .moltke.local.md and tmp.txt, and
+#      docs/scratch.md                                     -> GATE-DONE
+#  67. the gate twice in a row after a suite that leaves __pycache__/*.pyc
+#      under tests/ and tools/, and with an empty directory under tests/
+#                                                          -> GATE-DONE each;
+#      a file under tests/__pycache__/ that is not a .pyc  -> GATE-FAILED
+#  68. tests/, tools/, cmake/ and root paths, the root's .clang-format-ignore
+#      among them, assume-unchanged or skip-worktree and edited or absent, and
+#      a flagged link, by ref and --message                -> GATE-FAILED naming
+#                                                             path, flag and why
+#                                                             in each mode's words
+#                                                             and the remedy,
+#                                                             nothing called;
+#      flagged and its index blob; flagged and edited under docs/ and
+#      adocs/data/                                         -> GATE-DONE
+#  69. inside the submodule tests/doctest: an untracked header, an ignored
+#      swap file, a file in its own submodule, a file in that submodule not
+#      checked out beside one in the first, a header assume-unchanged and
+#      edited, each unseen by the superproject's readings  -> GATE-FAILED naming
+#                                                             each, in each
+#                                                             mode's words, the
+#                                                             remedy under
+#                                                             --message removal;
+#      an empty directory there, and the submodule a clone whose .git is a
+#      directory, clean                                    -> GATE-DONE, and
+#      holding an untracked header                         -> GATE-FAILED;
+#      the submodule deinitialised, an empty directory     -> GATE-DONE;
+#      files there that git cannot see                     -> GATE-FAILED
+#  70. this repository's root .clang-format-ignore: tracked, present, no line
+#      a pattern; and with the real clang-format.sh, a misformatted test
+#      passed by a pattern in the sandbox's parent while the sandbox has no
+#      root file                                           -> refused by
+#                                                             clang-format.sh
+#                                                             --check once this
+#                                                             repository's file
+#                                                             is at its root
+#
+# Usage: test_gate_script.sh <gate.sh> [all|base|standing|tree|inputs]
+#
+# Four ctest entries share this file, each under the fast label's 60 s limit:
 # `base` runs cases 1 to 43, `standing` the shared sandbox and cases 44 to 56,
-# `tree` cases 57 to 64, with the helpers they borrow from the cases before
-# them -- `write_log`, `block`, `called` and `whole_chain` -- defined in all
-# three. `all`, the default, runs every case, as the mutant sets do. An
-# unknown part is refused.
+# `tree` cases 57 to 64, `inputs` cases 65 to 70, with the helpers they borrow
+# from the cases before them -- `write_log`, `block`, `called` and
+# `whole_chain` -- defined in all four. `all`, the default, runs every case,
+# as the mutant sets do. An unknown part is refused.
 
 set -uo pipefail
 
@@ -281,9 +334,9 @@ part="${2:-all}"
 failures=0
 
 case "$part" in
-  all | base | standing | tree) ;;
+  all | base | standing | tree | inputs) ;;
   *)
-    echo "FAIL: part [$part] is none of all, base, standing, tree" >&2
+    echo "FAIL: part [$part] is none of all, base, standing, tree, inputs" >&2
     exit 1
     ;;
 esac
@@ -2829,6 +2882,690 @@ fi
 rm -rf "$tmp/repo7"
 fi
 
+if [[ "$part" == all || "$part" == inputs ]]; then
+
+# --- What the build and the suite read outside src/, cases 65 to 70 (S404) --
+#
+# An eighth scratch repository carrying this repository's own .gitignore, so
+# `build`, `build-*`, `tmp.txt` and `__pycache__` are ignored there as here,
+# and a tree shaped as the build reads: a root CMakeLists.txt that a real
+# configure can run, cmake/, tests/ with a vendored include directory and a
+# doctest submodule, tools/, a misformatted test source. Its gate is the gate
+# under test, an untracked copy at tools/gate.sh as in every sandbox, and its
+# clang-format.sh the stub, untracked at the root. Each planted file is first
+# shown read by the tool that reads it -- the compiler, python3, clang-format,
+# cmake -- or named by the staged file that reads it, and each flagged one
+# shown edited and hidden from `git status`.
+src_root8="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cxx8="$(command -v c++ || command -v clang++ || command -v g++ || true)"
+cmake8="$(command -v cmake || true)"
+mkdir -p "$tmp/repo8/tools" "$tmp/repo8/src" "$tmp/repo8/build/src" "$tmp/repo8/cmake" \
+         "$tmp/repo8/tests/third_party/nlohmann" "$tmp/repo8/docs" "$tmp/repo8/adocs/data"
+cp "$src_root8/.gitignore" "$tmp/repo8/.gitignore"
+cp "$gate_script" "$tmp/repo8/tools/gate.sh"
+chmod +x "$tmp/repo8/tools/gate.sh"
+cp "$tmp/repo/clang-format.sh" "$tmp/repo8/clang-format.sh"
+set_cache "$tmp/repo8" build Release OFF
+set_cache "$tmp/repo8" build-tune Release ON
+printf '#!/bin/sh\ncat > /dev/null\necho "chesso bench" >> "%s"\necho "bestmove e2e4"\necho "12345 nodes 999 nps"\n' \
+  "$calls" > "$tmp/repo8/build/src/chesso"
+chmod +x "$tmp/repo8/build/src/chesso"
+r8()
+{
+  git -C "$tmp/repo8" "$@"
+}
+# The C probe CMake makes for a platform file under the source directory,
+# printed by the configure itself, so the name is this machine's.
+cat > "$tmp/repo8/CMakeLists.txt" << 'CMAKE'
+cmake_minimum_required(VERSION 3.18)
+project(sandbox C)
+if(NOT CMAKE_EFFECTIVE_SYSTEM_NAME)
+  set(CMAKE_EFFECTIVE_SYSTEM_NAME ${CMAKE_SYSTEM_NAME})
+endif()
+message(STATUS "S404 probe Platform/${CMAKE_EFFECTIVE_SYSTEM_NAME}-${CMAKE_C_COMPILER_ID}-C-${CMAKE_SYSTEM_PROCESSOR}")
+include(cmake/arch.cmake)
+CMAKE
+echo 'message(STATUS "S404 arch")' > "$tmp/repo8/cmake/arch.cmake"
+printf 'BasedOnStyle: LLVM\n' > "$tmp/repo8/.clang-format"
+echo 'int a() { return 1; }' > "$tmp/repo8/src/a.cpp"
+printf 'add_executable(test_a test_a.cpp)\n' > "$tmp/repo8/tests/CMakeLists.txt"
+printf '#include <vector>\nint  main( ) {return 0;}\n' > "$tmp/repo8/tests/test_a.cpp"
+echo '#pragma once' > "$tmp/repo8/tests/third_party/nlohmann/json.hpp"
+echo 'import json' > "$tmp/repo8/tests/helper.py"
+echo 'import json' > "$tmp/repo8/tools/x.py"
+echo notes > "$tmp/repo8/docs/notes.md"
+echo log > "$tmp/repo8/adocs/data/S999_runs.log"
+ln -s test_a.cpp "$tmp/repo8/tests/link.cpp"
+r8 init -q
+r8 config user.email smoke@example.invalid
+r8 config user.name smoke
+r8 add .gitignore .clang-format CMakeLists.txt cmake src tests tools/x.py docs adocs
+# tests/doctest as here, a submodule whose doctest/ holds the header, with a
+# .gitignore and a submodule of its own at deps/deep; cloned from local paths,
+# which git allows a submodule only when told to.
+for repo8 in deep8 doctest8; do
+  git init -q "$tmp/$repo8"
+  git -C "$tmp/$repo8" config user.email smoke@example.invalid
+  git -C "$tmp/$repo8" config user.name smoke
+done
+echo '#pragma once' > "$tmp/deep8/deep.h"
+git -C "$tmp/deep8" add deep.h
+git -C "$tmp/deep8" commit -q -m deep
+mkdir -p "$tmp/doctest8/doctest"
+echo '#pragma once' > "$tmp/doctest8/doctest/doctest.h"
+echo '*.swp' > "$tmp/doctest8/.gitignore"
+git -C "$tmp/doctest8" add .gitignore doctest
+git -C "$tmp/doctest8" -c protocol.file.allow=always submodule add -q "$tmp/deep8" deps/deep
+git -C "$tmp/doctest8" commit -q -m doctest
+r8 -c protocol.file.allow=always submodule add -q "$tmp/doctest8" tests/doctest
+r8 -c protocol.file.allow=always submodule update -q --init --recursive
+r8 commit -q -m "root
+
+Bench: 12345"
+for how8 in ref message; do
+  if [[ "$how8" == message ]]; then
+    echo root >> "$tmp/repo8/docs/notes.md"
+    r8 add docs/notes.md
+    status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+  else
+    printf 'A documentation change\n' > "$tmp/message_docs8.txt"
+    status="$(run_gate_in "$tmp/repo8")"
+  fi
+  if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+    fail "65-70 precondition: the sandbox's root, clean, did not pass the whole chain $how8, exit $status: [$(called)]"; show
+  fi
+  r8 reset -q --hard
+done
+if [[ "$(r8 ls-files --others --exclude-standard | tr '\n' ' ')" != "clang-format.sh tools/gate.sh " ]]; then
+  fail "65-70 precondition: the sandbox holds untracked files other than its gate and its clang-format.sh: [$(r8 ls-files --others --exclude-standard | tr '\n' ' ')]"
+fi
+
+# refused8 <case/row> <path named> <how: ref|message> <exit> [inside]: one
+# GATE-FAILED naming <path>, in <how>'s words, nothing called -- by the
+# untracked rule, or with `inside` by the submodule's, whose remedy under
+# --message is removal alone, since git add refuses a path in a submodule.
+refused8()
+{
+  local words rule="GATE-FAILED: untracked among what the build and the suite read outside src/"
+  [[ "${5:-}" != inside ]] || rule="GATE-FAILED: untracked inside a submodule the build and the suite read"
+  if [[ "$3" == message && "${5:-}" == inside ]]; then
+    words="which the staged tree does not hold, ignored or not: [$2]; remove them, since git add refuses a path inside a submodule"
+  elif [[ "$3" == message ]]; then
+    words="which the staged tree does not hold, ignored or not: [$2]; git add what the commit holds and remove the rest"
+  else
+    words="which HEAD does not hold, ignored or not: [$2]; remove them or run the gate from a checkout of HEAD"
+  fi
+  if [[ "$4" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+     || ! grep -qF "$rule" "$tmp/out.txt" \
+     || ! grep -qF "$words" "$tmp/out.txt"; then
+    fail "$1/$3: [$2] was not refused by name before the suite in its mode's words, exit $4: [$(called)]"; show
+  fi
+}
+# both8 <case/row> <path named> [staged edit command] [inside]: the gate by
+# ref on HEAD, then under --message over a documentation change and the staged
+# edit, each held to refused8, the index put back after.
+both8()
+{
+  local how
+  for how in ref message; do
+    if [[ "$how" == message ]]; then
+      echo "$1" >> "$tmp/repo8/docs/notes.md"
+      r8 add docs/notes.md
+      [[ -z "${3:-}" ]] || eval "$3"
+      status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+      r8 reset -q
+      r8 checkout -q -- .
+    else
+      status="$(run_gate_in "$tmp/repo8")"
+    fi
+    refused8 "$1" "$2" "$how" "$status" "${4:-}"
+  done
+}
+# The flag rule's remedy, the same in both modes.
+remedy8="clear each flag with its own call, 'git update-index --no-skip-worktree <path>' and 'git update-index --no-assume-unchanged <path>', and re-run"
+
+# 65. An untracked file under tests/, tools/ or cmake/ that the build or the
+#     suite reads. Rows, each planted alone and shown read first:
+#     tests/vector, which the compiler takes for <vector> in tests/test_a.cpp,
+#     tests/ being an include directory searched before the system's; the
+#     same under tests/third_party/nlohmann/, a vendored include directory;
+#     tools/json.py, which python3 imports as `json` with tools/ on its path,
+#     as the suite's tests put it; tests/json.pyc, a .pyc with no source,
+#     which python3 imports the same way from tests/; tests/build-x.cpp, which
+#     .gitignore's `build-*` matches, named by a staged tests/CMakeLists.txt;
+#     cmake/version.h.in, named by a staged configure_file in CMakeLists.txt;
+#     cmake/sub/x.cmake, below cmake/'s top level, named by a staged include
+#     in CMakeLists.txt, its directory named once;
+#     tools/sub/, a directory, named once; tools/gate_copy.sh, a second
+#     copy of the gate, which the exclusion of tools/gate.sh does not cover;
+#     and tests/vector with tools/json.py, two at once, named in one list.
+#     Until S404 each passed both modes through the whole chain; refused each
+#     way naming it, before the suite, in each mode's words.
+if [[ -z "$cxx8" ]]; then
+  fail "65 precondition: no C++ compiler on PATH to show what tests/ supplies"
+else
+  printf 'int s404_planted_vector;\n' > "$tmp/repo8/tests/vector"
+  if ! (cd "$tmp/repo8" && "$cxx8" -E -I tests tests/test_a.cpp 2> /dev/null) | grep -q s404_planted_vector; then
+    fail "65/tests/vector precondition: the compiler did not take tests/vector for <vector>"
+  fi
+  both8 65/vector tests/vector
+  rm -f "$tmp/repo8/tests/vector"
+  printf 'int s404_planted_vendored;\n' > "$tmp/repo8/tests/third_party/nlohmann/vector"
+  if ! (cd "$tmp/repo8" && "$cxx8" -E -isystem tests/third_party/nlohmann tests/test_a.cpp 2> /dev/null) | grep -q s404_planted_vendored; then
+    fail "65/vendored precondition: the compiler did not take tests/third_party/nlohmann/vector for <vector>"
+  fi
+  both8 65/vendored tests/third_party/nlohmann/vector
+  rm -f "$tmp/repo8/tests/third_party/nlohmann/vector"
+fi
+echo 'planted = "tools"' > "$tmp/repo8/tools/json.py"
+if [[ "$(cd "$tmp/repo8" && PYTHONDONTWRITEBYTECODE=1 python3 -c 'import sys; sys.path.insert(0, "tools"); import json; print(json.planted)' 2> /dev/null)" != tools ]]; then
+  fail "65/json.py precondition: python3 did not import tools/json.py as json"
+fi
+both8 65/json.py tools/json.py
+rm -f "$tmp/repo8/tools/json.py"
+echo 'planted = "tests"' > "$tmp/json8.py"
+python3 -c 'import py_compile, sys; py_compile.compile(sys.argv[1], cfile=sys.argv[2], doraise=True)' \
+  "$tmp/json8.py" "$tmp/repo8/tests/json.pyc"
+if [[ "$(cd "$tmp/repo8" && PYTHONDONTWRITEBYTECODE=1 python3 -c 'import sys; sys.path.insert(0, "tests"); import json; print(json.planted)' 2> /dev/null)" != tests ]]; then
+  fail "65/json.pyc precondition: python3 did not import tests/json.pyc as json"
+fi
+both8 65/json.pyc tests/json.pyc
+rm -f "$tmp/repo8/tests/json.pyc"
+echo 'int main() {}' > "$tmp/repo8/tests/build-x.cpp"
+if ! r8 check-ignore -q tests/build-x.cpp || [[ -n "$(r8 ls-files --others --exclude-standard -- tests/)" ]]; then
+  fail "65/build-x.cpp precondition: tests/build-x.cpp is not ignored, or --exclude-standard lists it"
+fi
+name65='printf "add_executable(test_x build-x.cpp)\n" >> "$tmp/repo8/tests/CMakeLists.txt"; r8 add tests/CMakeLists.txt'
+eval "$name65"
+if ! r8 show :tests/CMakeLists.txt | grep -qF build-x.cpp || r8 cat-file -e :tests/build-x.cpp 2> /dev/null; then
+  fail "65/build-x.cpp precondition: the staged tests/CMakeLists.txt does not name it, or the index holds it"
+fi
+r8 reset -q
+r8 checkout -q -- .
+both8 65/build-x.cpp tests/build-x.cpp "$name65"
+rm -f "$tmp/repo8/tests/build-x.cpp"
+echo '#define S404 1' > "$tmp/repo8/cmake/version.h.in"
+name65='printf "configure_file(cmake/version.h.in version.h)\n" >> "$tmp/repo8/CMakeLists.txt"; r8 add CMakeLists.txt'
+eval "$name65"
+if ! r8 show :CMakeLists.txt | grep -qF cmake/version.h.in || r8 cat-file -e :cmake/version.h.in 2> /dev/null; then
+  fail "65/version.h.in precondition: the staged CMakeLists.txt does not name it, or the index holds it"
+fi
+r8 reset -q
+r8 checkout -q -- .
+both8 65/version.h.in cmake/version.h.in "$name65"
+rm -f "$tmp/repo8/cmake/version.h.in"
+mkdir -p "$tmp/repo8/cmake/sub"
+echo 'message(STATUS "S404 sub")' > "$tmp/repo8/cmake/sub/x.cmake"
+name65='printf "include(cmake/sub/x.cmake)\n" >> "$tmp/repo8/CMakeLists.txt"; r8 add CMakeLists.txt'
+eval "$name65"
+if ! r8 show :CMakeLists.txt | grep -qF cmake/sub/x.cmake || r8 cat-file -e :cmake/sub/x.cmake 2> /dev/null; then
+  fail "65/cmake-sub precondition: the staged CMakeLists.txt does not name cmake/sub/x.cmake, or the index holds it"
+fi
+r8 reset -q
+r8 checkout -q -- .
+both8 65/cmake-sub cmake/sub/ "$name65"
+rm -rf "$tmp/repo8/cmake/sub"
+mkdir -p "$tmp/repo8/tools/sub"
+echo o > "$tmp/repo8/tools/sub/q.o"
+both8 65/directory tools/sub/
+rm -rf "$tmp/repo8/tools/sub"
+cp "$tmp/repo8/tools/gate.sh" "$tmp/repo8/tools/gate_copy.sh"
+both8 65/gate_copy.sh tools/gate_copy.sh
+rm -f "$tmp/repo8/tools/gate_copy.sh"
+echo planted > "$tmp/repo8/tests/vector"
+echo planted > "$tmp/repo8/tools/json.py"
+both8 65/two "tests/vector, tools/json.py"
+rm -f "$tmp/repo8/tests/vector" "$tmp/repo8/tools/json.py"
+
+# 66. At the root, the names a tool looks up there without being told to:
+#     .clang-format-ignore, the nearest of which clang-format reads above each
+#     file it checks -- untracked, as on a commit older than the tracked one
+#     this repository holds since S404 (the sandbox tracks one from case 68
+#     on), and shown first to pass the misformatted tests/test_a.cpp that the
+#     same clang-format refuses without it; PreLoad.cmake and the platform file
+#     CMake probes for under the source directory, each shown read by a real
+#     configure of the sandbox. Refused each way, before the suite, in each
+#     mode's words. And what the root holds that nothing reads that way: the
+#     clang-format.sh stub, untracked in every sandbox, .moltke.local.md and
+#     tmp.txt, both ignored, and docs/scratch.md -- all four at once, by ref
+#     and under --message: GATE-DONE through the whole chain.
+clang_format8=""
+# clang-format.sh's candidates in its order, the first that reads
+# .clang-format-ignore (18 or later) taken.
+for candidate8 in "clang-format-${CLANG_FORMAT_MAJOR:-23}" /opt/homebrew/opt/llvm/bin/clang-format \
+                  /usr/local/opt/llvm/bin/clang-format "/usr/lib/llvm-${CLANG_FORMAT_MAJOR:-23}/bin/clang-format" \
+                  clang-format; do
+  resolved8="$(command -v "$candidate8" 2> /dev/null || true)"
+  [[ -n "$resolved8" && -x "$resolved8" ]] || continue
+  major8="$("$resolved8" --version | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)"
+  major8="${major8%%.*}"
+  if [[ -n "$major8" ]] && ((major8 >= 18)); then
+    clang_format8="$resolved8"
+    break
+  fi
+done
+if [[ -z "$clang_format8" ]]; then
+  fail "66 precondition: no clang-format 18 or later, which reads .clang-format-ignore, as clang-format.sh finds one"
+elif ! (cd "$tmp/repo8" && ! "$clang_format8" --dry-run -Werror tests/test_a.cpp > /dev/null 2>&1 \
+        && printf 'tests/*\n' > .clang-format-ignore \
+        && "$clang_format8" --dry-run -Werror tests/test_a.cpp > /dev/null 2>&1); then
+  fail "66/.clang-format-ignore precondition: [$clang_format8] did not refuse tests/test_a.cpp without it and pass it with it"
+fi
+printf 'tests/*\n' > "$tmp/repo8/.clang-format-ignore"
+both8 66/.clang-format-ignore .clang-format-ignore
+rm -f "$tmp/repo8/.clang-format-ignore"
+if [[ -z "$cmake8" ]]; then
+  fail "66 precondition: no cmake on PATH to show what a configure reads"
+else
+  probe66="$("$cmake8" -S "$tmp/repo8" -B "$tmp/cmake8" 2>&1 | sed -n 's/^-- S404 probe //p')"
+  rm -rf "$tmp/cmake8"
+  echo 'message(STATUS "S404 planted preload")' > "$tmp/repo8/PreLoad.cmake"
+  if [[ "$probe66" != Platform/* ]]; then
+    fail "66 precondition: the sandbox's configure printed no platform probe: [$probe66]"
+  else
+    mkdir -p "$tmp/repo8/Platform"
+    echo 'message(STATUS "S404 planted platform")' > "$tmp/repo8/$probe66"
+  fi
+  configure66="$("$cmake8" -S "$tmp/repo8" -B "$tmp/cmake8" 2>&1)"
+  rm -rf "$tmp/cmake8"
+  if ! grep -q 'S404 planted preload' <<< "$configure66" || ! grep -q 'S404 planted platform' <<< "$configure66"; then
+    fail "66 precondition: a configure of the sandbox did not read PreLoad.cmake and $probe66"
+  fi
+  rm -rf "$tmp/repo8/Platform"
+  both8 66/PreLoad.cmake PreLoad.cmake
+  rm -f "$tmp/repo8/PreLoad.cmake"
+  if [[ "$probe66" == Platform/* ]]; then
+    mkdir -p "$tmp/repo8/Platform"
+    echo 'message(STATUS "S404 planted platform")' > "$tmp/repo8/$probe66"
+  fi
+  both8 66/Platform Platform/
+  rm -rf "$tmp/repo8/Platform"
+fi
+echo local > "$tmp/repo8/.moltke.local.md"
+echo tmp > "$tmp/repo8/tmp.txt"
+echo scratch > "$tmp/repo8/docs/scratch.md"
+if ! r8 check-ignore -q .moltke.local.md || ! r8 check-ignore -q tmp.txt || r8 check-ignore -q docs/scratch.md \
+   || r8 ls-files --error-unmatch clang-format.sh > /dev/null 2>&1; then
+  fail "66/elsewhere precondition: .moltke.local.md and tmp.txt are not ignored, docs/scratch.md is, or clang-format.sh is tracked"
+fi
+for how8 in ref message; do
+  if [[ "$how8" == message ]]; then
+    echo 66 >> "$tmp/repo8/docs/notes.md"
+    r8 add docs/notes.md
+    status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+    r8 reset -q --hard
+  else
+    status="$(run_gate_in "$tmp/repo8")"
+  fi
+  if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+    fail "66/elsewhere/$how8: an untracked file nothing reads by search was refused, exit $status: [$(called)]"; show
+  fi
+done
+rm -f "$tmp/repo8/.moltke.local.md" "$tmp/repo8/tmp.txt" "$tmp/repo8/docs/scratch.md"
+
+# 67. What a suite leaves behind. The sandbox's clang-format.sh, the suite's
+#     last call, imports tests/helper.py and tools/x.py as the suite's Python
+#     tests import theirs, so python3 writes a .pyc for each under
+#     __pycache__/, and the gate is run twice in a row by ref: GATE-DONE through
+#     the whole chain both times, the precondition that the first left both
+#     .pyc files, ignored and untracked. Then the same by ref and under
+#     --message with an empty directory under tests/: GATE-DONE. The untracked
+#     tools/gate.sh beside them passes every run above. And a file under
+#     tests/__pycache__/ that is not a .pyc, which nothing writes there: refused
+#     each way, the directory named once, the exclusion being Python's cache
+#     and nothing else in it.
+cat > "$tmp/repo8/clang-format.sh" << STUB
+#!/bin/sh
+echo "clang-format.sh \$*" >> "$calls"
+python3 -c 'import sys; sys.path[:0] = ["tests", "tools"]; import helper, x'
+exit 0
+STUB
+chmod +x "$tmp/repo8/clang-format.sh"
+for run8 in first second; do
+  status="$(run_gate_in "$tmp/repo8")"
+  if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]] || ! grep -q '^GATE-DONE 12345$' "$tmp/out.txt"; then
+    fail "67/$run8: the gate after a suite that leaves __pycache__ was refused, exit $status: [$(called)]"; show
+  fi
+  if [[ "$run8" == first ]] \
+     && { [[ "$(ls "$tmp/repo8/tests/__pycache__/"helper.*.pyc "$tmp/repo8/tools/__pycache__/"x.*.pyc 2> /dev/null | wc -l | tr -d ' ')" != 2 ]] \
+          || ! r8 check-ignore -q tests/__pycache__ || ! r8 check-ignore -q tools/__pycache__; }; then
+    fail "67 precondition: the first run's suite did not leave an ignored .pyc under tests/__pycache__/ and tools/__pycache__/"
+  fi
+done
+cp "$tmp/repo/clang-format.sh" "$tmp/repo8/clang-format.sh"
+mkdir -p "$tmp/repo8/tests/empty"
+for how8 in ref message; do
+  if [[ "$how8" == message ]]; then
+    echo 67 >> "$tmp/repo8/docs/notes.md"
+    r8 add docs/notes.md
+    status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+    r8 reset -q --hard
+  else
+    status="$(run_gate_in "$tmp/repo8")"
+  fi
+  if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+    fail "67/$how8: __pycache__ and an empty directory were refused, exit $status: [$(called)]"; show
+  fi
+done
+rmdir "$tmp/repo8/tests/empty"
+echo notes > "$tmp/repo8/tests/__pycache__/notes.txt"
+both8 67/not-a-pyc tests/__pycache__/
+rm -rf "$tmp/repo8/tests/__pycache__" "$tmp/repo8/tools/__pycache__"
+
+# 68. A path outside src/ whose index flag hides its working file, read as
+#     case 59 reads src/'s. `<update-index flags>|<flag named>|<path>|<state>|
+#     <reason or green>`: tests/CMakeLists.txt assume-unchanged and edited;
+#     tests/test_a.cpp skip-worktree and absent, skip-worktree and edited, both
+#     flags and edited; cmake/arch.cmake and tools/x.py assume-unchanged and
+#     edited; the root's CMakeLists.txt assume-unchanged and edited, its
+#     .clang-format skip-worktree and edited, and its .clang-format-ignore
+#     assume-unchanged and edited -- tracked from here on, as in this
+#     repository since S404, the sandbox's root commit amended to hold one
+#     with no pattern, so a flagged edit to it is the flag rule's to refuse;
+#     tests/link.cpp, a link, assume-unchanged and untouched; and tools/x.py
+#     assume-unchanged and its index blob. Each time the file is not its index
+#     blob, or is absent, and `git status` names nothing (the precondition).
+#     Until S404 each passed both modes; refused each way naming the path, its
+#     flag and why, before the suite, naming what the suite would not run in
+#     each mode's words, and the remedy. The blob passes each way. Then
+#     docs/notes.md and adocs/data/S999_runs.log, each assume-unchanged and
+#     edited: not read by the build, and a block's log is read out of the
+#     commit by ref -- GATE-DONE each way.
+printf '# No pattern, as in the repository this sandbox stands for.\n' > "$tmp/repo8/.clang-format-ignore"
+r8 add .clang-format-ignore
+r8 commit -q --amend --no-edit
+if ! r8 ls-files --error-unmatch .clang-format-ignore > /dev/null 2>&1 || [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+  fail "68 precondition: the amended root commit does not track .clang-format-ignore, or the tree is not clean"
+fi
+for row in "--assume-unchanged|assume-unchanged|tests/CMakeLists.txt|edited|not its index blob" \
+           "--skip-worktree|skip-worktree|tests/test_a.cpp|absent|no such file" \
+           "--skip-worktree|skip-worktree|tests/test_a.cpp|edited|not its index blob" \
+           "--skip-worktree --assume-unchanged|skip-worktree, assume-unchanged|tests/test_a.cpp|edited|not its index blob" \
+           "--assume-unchanged|assume-unchanged|cmake/arch.cmake|edited|not its index blob" \
+           "--assume-unchanged|assume-unchanged|tools/x.py|edited|not its index blob" \
+           "--assume-unchanged|assume-unchanged|CMakeLists.txt|edited|not its index blob" \
+           "--skip-worktree|skip-worktree|.clang-format|edited|not its index blob" \
+           "--assume-unchanged|assume-unchanged|.clang-format-ignore|edited|not its index blob" \
+           "--assume-unchanged|assume-unchanged|tests/link.cpp|untouched|not its index blob" \
+           "--assume-unchanged|assume-unchanged|tools/x.py|untouched|green" \
+           "--assume-unchanged|assume-unchanged|docs/notes.md|edited|green" \
+           "--assume-unchanged|assume-unchanged|adocs/data/S999_runs.log|edited|green"; do
+  IFS='|' read -r flags flag path state reason <<< "$row"
+  for option in $flags; do
+    r8 update-index "$option" "$path"
+  done
+  case "$state" in
+    edited) echo edit >> "$tmp/repo8/$path" ;;
+    absent) rm -f "$tmp/repo8/$path" ;;
+  esac
+  if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]] \
+     || { [[ "$state" != untouched ]] && [[ -f "$tmp/repo8/$path" ]] && cmp -s "$tmp/repo8/$path" <(r8 show ":$path"); }; then
+    fail "68/$flags $path $state precondition: git status names a change, or the working file is its index blob"
+  fi
+  for how in ref message; do
+    if [[ "$how" == message ]]; then
+      if [[ "$path" == docs/notes.md ]]; then
+        echo "$row" >> "$tmp/repo8/adocs/data/S999_runs.log"
+        r8 add adocs/data/S999_runs.log
+      else
+        echo "$row" >> "$tmp/repo8/docs/notes.md"
+        r8 add docs/notes.md
+      fi
+      status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+    else
+      status="$(run_gate_in "$tmp/repo8")"
+    fi
+    if [[ "$reason" == green ]]; then
+      if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+        fail "68/$flags $path $state/$how: a flagged file the rule does not hold, or one that is its index blob, was refused, exit $status: [$(called)]"; show
+      fi
+      continue
+    fi
+    holder68="HEAD"
+    [[ "$how" == ref ]] || holder68="the staged tree"
+    if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+       || ! grep -qF "GATE-FAILED: an index flag hides from git a file outside src/ that the build or the suite reads, so $holder68 is not what the suite would run" "$tmp/out.txt" \
+       || ! grep -qF "[$path ($flag, $reason)]; $remedy8" "$tmp/out.txt"; then
+      fail "68/$flags $path $state/$how: $path was not refused naming its flag and [$reason] before the suite in its mode's words with the remedy, exit $status: [$(called)]"; show
+    fi
+  done
+  r8 update-index --no-skip-worktree "$path"
+  r8 update-index --no-assume-unchanged "$path"
+  if [[ -n "$(r8 ls-files -v | grep -v '^H ' || true)" ]]; then
+    fail "68/$flags $path $state: a flag outlived its row: [$(r8 ls-files -v | grep -v '^H ' | tr '\n' ' ')]"
+  fi
+  r8 reset -q --hard
+done
+
+# 69. Inside tests/doctest, a submodule, which neither reading of the
+#     superproject sees. Each planted file is first shown unseen by the
+#     superproject -- `git ls-files --others` names nothing and `git diff
+#     --quiet` passes, as the tree checks before S404 read -- and refused by
+#     ref and under --message naming it, in each mode's words, nothing called,
+#     by a rule of its own: git add refuses a path inside a submodule (shown
+#     first, checked out and not), so the remedy under --message is removal:
+#     tests/doctest/doctest/vector, which the compiler takes for <vector>
+#     through the system include directory tests/doctest/doctest;
+#     tests/doctest/doctest/.doctest.h.swp, an editor's swap file that the
+#     submodule's own .gitignore ignores; tests/doctest/deps/deep/stray.h,
+#     inside the submodule's own submodule, which the submodule's own `git
+#     ls-files --others` does not name either; two at once, named in one
+#     list; and with deps/deep deinitialised, a file in its empty directory
+#     beside tests/doctest/doctest/vector, the one named whole after the
+#     other. tests/doctest/doctest/doctest.h assume-unchanged in the submodule
+#     and edited, `git status` naming nothing: refused naming it, its flag and
+#     why, and the remedy; the same header flagged and its blob: GATE-DONE. An
+#     empty directory in the submodule: GATE-DONE. The submodule replaced by a
+#     clone at its gitlink, whose .git is a directory and not a gitfile:
+#     GATE-DONE clean, and an untracked header there refused naming it. Then
+#     the submodule deinitialised, an empty directory: GATE-DONE each way
+#     through the whole chain; and holding what `git status` does not name --
+#     a checkout's doctest/ copied in, a dotfile, a name led by two dots, a
+#     dangling link, each alone, refused naming the directory; and the link
+#     beside an untracked tests/vector: the superproject's own refused first,
+#     naming tests/vector alone.
+clean69="?? clang-format.sh ?? tools/gate.sh "
+if [[ -n "$cxx8" ]]; then
+  printf 'int s404_planted_doctest;\n' > "$tmp/repo8/tests/doctest/doctest/vector"
+  if ! (cd "$tmp/repo8" && "$cxx8" -E -isystem tests/doctest/doctest tests/test_a.cpp 2> /dev/null) | grep -q s404_planted_doctest; then
+    fail "69/vector precondition: the compiler did not take tests/doctest/doctest/vector for <vector>"
+  fi
+fi
+echo planted > "$tmp/repo8/tests/doctest/doctest/vector"
+if r8 add -- tests/doctest/doctest/vector > /dev/null 2>&1 || r8 cat-file -e :tests/doctest/doctest/vector 2> /dev/null; then
+  fail "69/vector precondition: git add took a path inside the checked-out submodule"
+fi
+r8 reset -q
+for row in "vector|tests/doctest/doctest/vector" \
+           ".doctest.h.swp|tests/doctest/doctest/.doctest.h.swp" \
+           "stray.h|tests/doctest/deps/deep/stray.h" \
+           "two|tests/doctest/doctest/array, tests/doctest/doctest/vector" \
+           "deep not checked out|tests/doctest/doctest/vector, tests/doctest/deps/deep/"; do
+  IFS='|' read -r name path <<< "$row"
+  case "$name" in
+    two)
+      echo planted > "$tmp/repo8/tests/doctest/doctest/array"
+      echo planted > "$tmp/repo8/tests/doctest/doctest/vector"
+      ;;
+    "deep not checked out")
+      git -C "$tmp/repo8/tests/doctest" submodule deinit -q -f deps/deep
+      if [[ ! -d "$tmp/repo8/tests/doctest/deps/deep" || -n "$(ls -A "$tmp/repo8/tests/doctest/deps/deep")" ]]; then
+        fail "69/$name precondition: deps/deep is not an empty directory once deinitialised"
+      fi
+      echo planted > "$tmp/repo8/tests/doctest/deps/deep/stray.h"
+      echo planted > "$tmp/repo8/tests/doctest/doctest/vector"
+      ;;
+    *) echo planted > "$tmp/repo8/$path" ;;
+  esac
+  if [[ -n "$(r8 ls-files --others --directory -- tests/)" ]] || ! r8 diff --quiet \
+     || [[ "$name" == .doctest.h.swp && -n "$(git -C "$tmp/repo8/tests/doctest" ls-files --others --exclude-standard)" ]] \
+     || [[ "$name" == stray.h && -n "$(git -C "$tmp/repo8/tests/doctest" ls-files --others)" ]] \
+     || [[ "$name" == "deep not checked out" && "$(git -C "$tmp/repo8/tests/doctest" ls-files --others)" != doctest/vector ]]; then
+    fail "69/$name precondition: the superproject's reading names it or git diff sees it, the swap file is not ignored, or the submodule's reading names the nested file"
+  fi
+  both8 "69/$name" "$path" "" inside
+  rm -f "$tmp/repo8/tests/doctest/doctest/array" "$tmp/repo8/tests/doctest/doctest/vector" \
+        "$tmp/repo8/tests/doctest/doctest/.doctest.h.swp" "$tmp/repo8/tests/doctest/deps/deep/stray.h"
+done
+r8 -c protocol.file.allow=always submodule update -q --init --recursive
+git -C "$tmp/repo8/tests/doctest" update-index --assume-unchanged doctest/doctest.h
+for how8 in ref message; do
+  if [[ "$how8" == message ]]; then
+    echo 69 >> "$tmp/repo8/docs/notes.md"
+    r8 add docs/notes.md
+    status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+    r8 reset -q --hard
+  else
+    status="$(run_gate_in "$tmp/repo8")"
+  fi
+  if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+    fail "69/flag blob/$how8: a header assume-unchanged in the submodule and its index blob was refused, exit $status: [$(called)]"; show
+  fi
+done
+echo edit >> "$tmp/repo8/tests/doctest/doctest/doctest.h"
+if [[ "$(r8 status --porcelain | tr '\n' ' ')" != "$clean69" ]] || ! r8 diff --quiet \
+   || cmp -s "$tmp/repo8/tests/doctest/doctest/doctest.h" "$tmp/doctest8/doctest/doctest.h"; then
+  fail "69/flag precondition: git status names a change or a file but the sandbox's two untracked ones, git diff sees one, or the header is its blob"
+fi
+for how in ref message; do
+  if [[ "$how" == message ]]; then
+    echo 69 >> "$tmp/repo8/docs/notes.md"
+    r8 add docs/notes.md
+    status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+    r8 reset -q --hard
+    holder69="the staged tree"
+  else
+    status="$(run_gate_in "$tmp/repo8")"
+    holder69="HEAD"
+  fi
+  if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+     || ! grep -qF "GATE-FAILED: an index flag hides from git a file outside src/ that the build or the suite reads, so $holder69 is not what the suite would run" "$tmp/out.txt" \
+     || ! grep -qF "[tests/doctest/doctest/doctest.h (assume-unchanged, not its index blob)]; $remedy8" "$tmp/out.txt"; then
+    fail "69/flag/$how: the flagged header was not refused naming it, its flag and why before the suite in its mode's words with the remedy, exit $status: [$(called)]"; show
+  fi
+done
+git -C "$tmp/repo8/tests/doctest" update-index --no-assume-unchanged doctest/doctest.h
+git -C "$tmp/repo8/tests/doctest" checkout -q -- doctest/doctest.h
+# green69 <row>: GATE-DONE through the whole chain by ref and under --message.
+green69()
+{
+  local how
+  for how in ref message; do
+    if [[ "$how" == message ]]; then
+      echo "$1" >> "$tmp/repo8/docs/notes.md"
+      r8 add docs/notes.md
+      status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+      r8 reset -q
+      r8 checkout -q -- docs
+    else
+      status="$(run_gate_in "$tmp/repo8")"
+    fi
+    if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+      fail "69/$1/$how: refused, exit $status: [$(called)]"; show
+    fi
+  done
+}
+mkdir -p "$tmp/repo8/tests/doctest/doctest/empty"
+if [[ -n "$(ls -A "$tmp/repo8/tests/doctest/doctest/empty")" || "$(r8 status --porcelain | tr '\n' ' ')" != "$clean69" ]]; then
+  fail "69/empty directory precondition: the directory holds something, or git status names it"
+fi
+green69 "empty directory"
+rmdir "$tmp/repo8/tests/doctest/doctest/empty"
+gitlink69="$(r8 ls-files -s tests/doctest | cut -d' ' -f2)"
+rm -rf "$tmp/repo8/tests/doctest"
+git clone -q "$tmp/doctest8" "$tmp/repo8/tests/doctest"
+git -C "$tmp/repo8/tests/doctest" checkout -q --detach "$gitlink69"
+if [[ ! -d "$tmp/repo8/tests/doctest/.git" || "$(r8 status --porcelain | tr '\n' ' ')" != "$clean69" ]] || ! r8 diff --quiet; then
+  fail "69/.git directory precondition: the clone's .git is not a directory, or the superproject does not read it as its gitlink, clean"
+fi
+green69 ".git directory"
+echo planted > "$tmp/repo8/tests/doctest/doctest/vector"
+both8 "69/.git directory" tests/doctest/doctest/vector "" inside
+rm -rf "$tmp/repo8/tests/doctest"
+r8 -c protocol.file.allow=always submodule update -q --init --recursive
+r8 submodule deinit -q -f tests/doctest
+if [[ ! -d "$tmp/repo8/tests/doctest" || -n "$(ls -A "$tmp/repo8/tests/doctest")" ]]; then
+  fail "69/deinit precondition: tests/doctest is not an empty directory once deinitialised"
+fi
+green69 deinit
+for copied in doctest .gitignore ..x link; do
+  case "$copied" in
+    doctest) cp -R "$tmp/doctest8/doctest" "$tmp/repo8/tests/doctest/doctest" ;;
+    .gitignore) cp "$tmp/doctest8/.gitignore" "$tmp/repo8/tests/doctest/.gitignore" ;;
+    ..x) echo x > "$tmp/repo8/tests/doctest/..x" ;;
+    link) ln -s nowhere "$tmp/repo8/tests/doctest/link" ;;
+  esac
+  if [[ "$(r8 status --porcelain | tr '\n' ' ')" != "$clean69" || -n "$(r8 ls-files --others --directory -- tests/)" ]]; then
+    fail "69/copied $copied precondition: git status or the superproject's reading names it, or a file but the sandbox's two untracked ones"
+  fi
+  if [[ "$copied" == doctest ]] \
+     && { r8 add -- tests/doctest/doctest/doctest.h > /dev/null 2>&1 || r8 cat-file -e :tests/doctest/doctest/doctest.h 2> /dev/null; }; then
+    fail "69/copied doctest precondition: git add took a path inside the submodule not checked out"
+    r8 reset -q
+  fi
+  both8 "69/copied $copied" tests/doctest/ "" inside
+  if [[ "$copied" == link ]]; then
+    echo planted > "$tmp/repo8/tests/vector"
+    both8 "69/copied with tests/vector" tests/vector
+    rm -f "$tmp/repo8/tests/vector"
+  fi
+  rm -rf "$tmp/repo8/tests/doctest/$copied"
+done
+r8 -c protocol.file.allow=always submodule update -q --init --recursive
+
+# 70. This repository's root .clang-format-ignore (S404). clang-format reads
+#     only the nearest .clang-format-ignore above each file it checks, so a
+#     tracked one at the root that holds no pattern keeps one in any
+#     directory above the checkout from taking a file out of `clang-format.sh
+#     --check`, on every machine and for every run, the gate's or not. The
+#     gate does not look above the checkout, where it could refuse a file the
+#     person cannot remove; the suite holds the file instead, so a gate by ref
+#     on a commit older than it judges as before: in this repository's index
+#     (neither missing nor untracked), in its working tree, and no line a
+#     pattern -- a line that, trimmed, is neither empty nor a `#` comment, as
+#     clang-format 18 and 22 read one. Then the real clang-format.sh, this
+#     repository's, run in the sandbox as the gate runs it: the misformatted
+#     tests/test_a.cpp refused with no .clang-format-ignore at the sandbox's
+#     root or in its parent (the precondition); passed with `repo8/tests/*` in
+#     the parent while the root has none, the hole; and refused again, the
+#     parent's file still there, once this repository's file is the root's.
+ignore70="$src_root8/.clang-format-ignore"
+if ! git -C "$src_root8" ls-files --error-unmatch -- .clang-format-ignore > /dev/null 2>&1; then
+  fail "70: this repository's root .clang-format-ignore is not in its index, missing or untracked, so nothing keeps one above the checkout out of the format check"
+elif [[ ! -f "$ignore70" ]]; then
+  fail "70: this repository's root .clang-format-ignore is in its index but not in its working tree"
+else
+  pattern70="$(grep -vE '^[[:space:]]*(#|$)' "$ignore70" || true)"
+  if [[ -n "$pattern70" ]]; then
+    fail "70: this repository's root .clang-format-ignore holds a pattern, which takes files out of the format check: [${pattern70//$'\n'/ | }]"
+  fi
+fi
+# format70: clang-format.sh --check in the sandbox, its output in format70.txt.
+format70()
+{
+  (cd "$tmp/repo8" && bash "$src_root8/clang-format.sh" --check > "$tmp/format70.txt" 2>&1)
+}
+parent70="$tmp/.clang-format-ignore"
+rm -f "$tmp/repo8/.clang-format-ignore" "$parent70"
+if format70 || ! grep -q 'tests/test_a.cpp' "$tmp/format70.txt"; then
+  fail "70 precondition: clang-format.sh --check did not refuse the misformatted tests/test_a.cpp with no .clang-format-ignore at the sandbox's root or above it: [$(tr '\n' ' ' < "$tmp/format70.txt")]"
+else
+  printf 'repo8/tests/*\n' > "$parent70"
+  if ! format70; then
+    fail "70 precondition: clang-format.sh --check refused with repo8/tests/* in the sandbox's parent and no root file: [$(tr '\n' ' ' < "$tmp/format70.txt")]"
+  elif [[ ! -f "$ignore70" ]]; then
+    fail "70: no root .clang-format-ignore in this repository to put at the sandbox's root"
+  else
+    cp "$ignore70" "$tmp/repo8/.clang-format-ignore"
+    if format70 || ! grep -q 'tests/test_a.cpp' "$tmp/format70.txt"; then
+      fail "70: with this repository's root .clang-format-ignore at the sandbox's root, repo8/tests/* in its parent still took tests/test_a.cpp out of clang-format.sh --check: [$(tr '\n' ' ' < "$tmp/format70.txt")]"
+    fi
+  fi
+fi
+rm -f "$parent70" "$tmp/format70.txt"
+r8 checkout -q -- .clang-format-ignore
+rm -rf "$tmp/repo8"
+fi
 if [[ "$part" == all || "$part" == base ]]; then
 
 # 9. Static. bash 3.2 on the MacBook has none of these (S167, S177), and the

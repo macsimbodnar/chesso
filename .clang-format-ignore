@@ -1,0 +1,6 @@
+# Holds no pattern, on purpose. clang-format reads only the nearest
+# .clang-format-ignore above each file it checks, so this one keeps one in any
+# directory above the checkout from taking a file out of
+# `./clang-format.sh --check`. Do not delete it as empty and add no pattern
+# here: tests/test_gate_script.sh's case 70 is red on either (S404). What is
+# never formatted is excluded by path in clang-format.sh's list instead.
