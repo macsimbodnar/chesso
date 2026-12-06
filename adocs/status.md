@@ -7,6 +7,51 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-06, by hand.
 
+## 2026-12-06 06:45: S400 closed, S403 to S405 filed; S126's landing and S351 still held; S345 in its second round
+
+- **S400 is closed** (this commit). `tools/gate.sh` now judges only the tree a commit holds, in both modes and
+  before the suite: it refuses any file under `src/` that git does not track, ignored files included (until now
+  `--message` asked nothing of the kind, and by ref S350's `--exclude-standard` passed `src/build-x.cpp`, which
+  `.gitignore`'s `build-*` matches), and any `src/` path marked skip-worktree or assume-unchanged whose working
+  file is not its index blob (read with `git hash-object`); clear a flag with one `git update-index --no-<flag>`
+  call per flag, since git applies only one of two given together. What meets the first rule in practice is a
+  Finder `.DS_Store`, an open editor's swap file or a tool's cache directory under `src/`; `DEV_MANUAL.md` names
+  each and its remedy. Every run of a binary -- the bench, a cached parent's `uci`, the parent's bench -- ends
+  within `probe_deadline`, 60 s from the run's own start, the Release `CHESSO_TEST_TIMEOUT` (bench 1.17 to 1.25 s
+  measured native, portable and tune): the binary runs in a process group of its own and is killed with every
+  child at the deadline, on output cut short, and by the exit trap on INT, TERM or HUP, with a `GATE-FAILED`
+  naming it; a KILL to the gate leaves a hung binary running, so stop a gate with TERM or INT. No `timeout`, bash
+  3.2 forms. A `Log |` path with a `.`, `..` or empty component is refused in both modes (none of the 48 in `git
+  log` is). Cases 57 to 64 in a third ctest entry, `test_gate_tree`: red first, 54 failures on `83ed040`'s
+  gate, every case among them; cases 1 to 56 unchanged and `ok` on both gates. The fast check's five real
+  surviving cuts (a header passed by each `src/` rule, the deadline restarted after every line or counted from
+  the gate's start, a mis-spelt log path past the first component) and its wording cut are killed by rows added
+  in a second round. 172 of 172 mutants killed (`adocs/data/S400_script_mutants.py`: S359's 132, G38 and G39 re-cut,
+  every S359 row and every row of S400's first table still red on its cases, and G103 to G142). The ordinary
+  path is unchanged: `--message` with the real suites on S369's verdict commit and stubbed on a documents-only, a
+  `Bench:` and a `No functional change` commit, calls and exits identical, output identical under S350's
+  normalisation (raw where stubbed); 63 commits by ref read the same from both gates. `test_gate_script` reads
+  about 30 s under `ctest` (S400 adds about 25 ms to each of its 108 gate runs) and `test_gate_tree` 24.6 to 28.2 s near idle (load 0.7 to 0.9) and at most 29.6 s under 12 busy loops:
+  the next gate cases go in another part. No `src/` change. 81 fast tests in each build in S400's worktree (at
+  `83ed040`); with S373's `test_sprt_tools`, which landed first, 82 from this commit on.
+- **Unverified: the probe on the MacBook's bash 3.2**; S403, filed in this commit, runs the tree part there.
+- **Ruled by the coordinator, shown to the owner (DEC-399):** every file under `src/` that git does not track is
+  refused, ignored ones included, with no list of suffixes; the deadline is one constant, 60 s from each run's own
+  start; a mis-spelt `Log |` path is refused and not read canonically; a KILL to a gate is documented and not
+  handled. Two independent fast checks: the first left five real cuts and one wording cut alive (test rows only,
+  added), the second reads fit to commit with two low cuts filed in S405.
+- **Filed:** S403 (the gate's `tree` part on the MacBook's bash 3.2, before the Mac's next gated commit), S404
+  (the build inputs outside `src/`), S405 (the gate's small remainders). Ids S401 and S402 are allocated to S345's
+  two proposed steps and land with it.
+- **S345 is in its second round** in its worktree (`/home/max/ws/chesso-s345`): its first fast check found the
+  copying side clean and every profile figure reproducing, and asked for text only: the proposed steps filed, the
+  per-call baseline relabelled, four sources added to accept (1)'s list, two estimates derived.
+- **Open for the owner, unchanged:** the two answers S126's landing waits on (the tuner fixture's gradient test and
+  the coverage programs' flat-column clause), S389's anchors, the three `AGENTS.md` changes, S373's choice (a); each
+  stands whole in the sections below and in the step files they name.
+- **Next:** S345's close; then S358. S126's landing and S351 stay held on the owner's two answers. The gate now
+  expects 82 fast tests in each build.
+
 ## 2026-12-06 03:35: S373 closed, the zero recorded; S126's landing and S351 still held; S400 in progress
 
 - **S373 is closed** (this commit; the methods study's proposal 3, not an audit). `tools/sprt_replay.py` recomputes

@@ -531,7 +531,7 @@ set_tests_properties(test_rating_script PROPERTIES LABELS "fast" TIMEOUT 60)
 # that benches what the checkout holds covers the tree a ref is judged on, a
 # cached --build-parent binary and a block's log by ref
 # (2026-12-01_adversarial-F04). Cases 1 to 43 here, the `base` part; S359's
-# cases 44 on are the next entry's.
+# cases 44 to 56 are the next entry's, and S400's 57 on the one after.
 add_test(NAME test_gate_script
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh base)
@@ -548,6 +548,19 @@ add_test(NAME test_gate_standing
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh standing)
 set_tests_properties(test_gate_standing PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S400: the same file's `tree` part, cases 57 to 64 -- an untracked or ignored
+# file under src/ and a path an index flag hides, refused in both modes; a
+# binary that never answers its bench or a cached parent's `uci`, stopped at
+# the gate's deadline with nothing it started left alive; a `Log |` path not
+# spelt as git names the file; and the production deadline as a golden. It
+# copies this repository's .gitignore, so it reads the source tree. An entry
+# of its own because cases 1 to 43 already read 20 to 29 s of their 60 near
+# idle, and these wait out three 3 s deadlines.
+add_test(NAME test_gate_tree
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh tree)
+set_tests_properties(test_gate_tree PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S362: 2026-12-01_tools_methods wrote this file and observed cases 2 and 4 red
 # at bbe2cec -- a file renamed and grown past 20 MB passed --message (F07), and

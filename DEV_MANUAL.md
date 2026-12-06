@@ -1035,10 +1035,12 @@ It prints `GATE-DONE <total>` or `GATE-FAILED: <reason>` as its last line,
 success and failure both, so a detached run can be watched (WATCHERS rule).
 What it does, in order: refuses a file over 20 MB that the commit adds
 (DEC-235); reads the two caches; by ref, refuses a checkout that is not the
-ref's tree (S350, below); holds `plan.md`'s standing, cost and ledger to the
-ledger at the parent (S359, below); `cmake --build build` and the `fast` suite,
-the same two for `build-tune`, `./clang-format.sh --check`; then the bench, the
-result block if there is one, and the signature. Any red in the chain is
+ref's tree (S350, below); in both modes, refuses a file under `src/` that git
+does not track or that an index flag hides (S400, below); holds `plan.md`'s
+standing, cost and ledger to the ledger at the parent (S359, below); `cmake
+--build build` and the `fast` suite, the same two for `build-tune`,
+`./clang-format.sh --check`; then the bench, within a deadline (S400, below),
+the result block if there is one, and the signature. Any red in the chain is
 `GATE-FAILED: TESTS rule command failed`, and the chain stops there: no bench is
 read after it.
 
@@ -1076,8 +1078,8 @@ is read off what it built, so `tools/gate.sh <ref>`, and `tools/gate.sh` for
 HEAD, refuse before anything is built when the checkout is not `<ref>`'s tree:
 a tracked file that differs from `<ref>`'s, staged or not, as `git diff <ref>`
 reads it, or an untracked file under `src/`, which `src/CMakeLists.txt`'s glob
-compiles into the binary. An untracked file anywhere else is not asked about,
-as `--message` does not ask. Until S350 neither was compared: `tools/gate.sh
+compiles into the binary -- asked in both modes since S400, ignored files
+included (below). Until S350 neither was compared: `tools/gate.sh
 <ref>` benched the working tree against `<ref>`'s `Bench:` line, so a commit
 whose own tree benched otherwise passed when the working tree agreed with its
 message, and HEAD with an uncommitted edit under `src/` was benched as HEAD.
@@ -1115,6 +1117,84 @@ the parent from a fresh detached worktree itself. Refused rather than rebuilt,
 because rebuilding removes a worktree `fastchess.sh` may be playing from.
 Until S350 any executable there was benched as the parent; `fastchess.sh` had
 closed the same reuse for its own references (2026-09-10_adversarial-F06).
+
+**What git does not see under `src/` is refused in both modes, since S400.**
+`src/CMakeLists.txt` compiles `file(GLOB ... *.cpp)` and `src/` is every
+target's include directory, so a file there that the commit does not hold can
+be in the binary the signature is read from, and the commit as made may not
+link. Before the suite, with `--message` and by ref alike:
+
+- **No file under `src/` that git does not track, ignored or not**, asked
+  with `git ls-files --others --directory --no-empty-directory -- src/`. A
+  wholly untracked directory is named once by its name, and an empty one not
+  at all, since it holds nothing to compile. Until S400 `--message` asked
+  nothing of the kind -- its `git diff --quiet` lists no untracked file -- so
+  a commit that forgot to `git add` a new source passed on a binary that held
+  it; and by ref S350's question carried `--exclude-standard`, which drops
+  what `.gitignore` matches, and `.gitignore`'s `build-*` matches at any depth,
+  so `src/build-x.cpp` passed both modes. `GATE-FAILED: untracked under src/,
+  ... : [<paths>]`; `git add` what the commit holds and remove the rest. An
+  untracked file anywhere else is not asked about, in either mode.
+- **No path under `src/` whose index flag hides its working file.** `git diff`
+  takes a skip-worktree or assume-unchanged entry as matching its index blob
+  without reading the file, so both modes' tree tests read clean over an edit,
+  or over a file a sparse checkout left absent. Each flagged entry under
+  `src/` (`git ls-files -s -v` tags `S`, `s` and `h`) is read, and refused
+  when no regular file is there or when `git hash-object` of it, the blob
+  `git add` would write, is not its index blob, naming the path, its flags and
+  which of the two. A flagged file that is its blob passes; a flagged link is
+  refused, since `hash-object` reads the file it names and never the link.
+  Clear a flag with `git update-index --no-skip-worktree <path>` or
+  `--no-assume-unchanged <path>`, one call for each flag: given both options in
+  one call, git 2.43 applies the assume-unchanged one alone. Only `src/`: a
+  flagged file elsewhere, a block's log among them, is read out of the commit
+  by ref and is the commit's in `--message` mode (S350).
+
+Neither refuses an ordinary checkout: at S400's parent `git status --short
+--ignored -- src/` prints nothing in the main tree and no `src/` entry carries
+a flag. The by-ref sweep below read the same verdicts from both gates.
+
+What meets the first rule in practice is mostly not a source. Finder's
+`src/.DS_Store`, which the Mac writes into a folder it has shown: remove it, and
+again whenever Finder has shown `src/`. An editor's swap file while a source
+is open, vim's `src/.a.cpp.swp`: close the file before the gate, and recover
+or remove a swap file a crash left. A tool's cache directory under `src/`:
+remove it and point the tool's cache outside `src/`. The refusal
+names each path, a directory once, and ends on the remedy: `git add what the
+commit holds and remove the rest` under `--message`, `remove them or run the
+gate from a checkout of <ref>` by ref. The rule keeps no suffix list on
+purpose: the glob compiles any `*.cpp` and a source can include any name, so
+every file git does not track is refused, ignored or not (S400's fast check,
+its F6).
+
+**Every run of the binary ends within 60 s, since S400.** The bench of
+`build/src/chesso`, the `uci` asked of a cached `--build-parent` binary and
+the parent's bench waited on the binary with no limit, so one that never
+answered held the gate, and whatever watched it, to the watcher's ceiling.
+Each now runs under `probe_deadline`, 60 s, the `fast` label's per-test limit
+in a Release build (`CHESSO_TEST_TIMEOUT`, `tests/CMakeLists.txt`), inside
+which `test_uci_surface` already searches the bench set twice in the suite the
+gate has just passed. Measured 2026-12-06 on the workstation at load 2 to 3,
+hyperfine over 10 runs each: the bench 1.17 to 1.25 s in Release native,
+portable -- the slowest arch `fastchess.sh` can cache a parent as -- and tune
+alike, so 48 times over; a `uci` answer 8 ms. Every binary the gate runs is a
+Release build. A binary that has not ended by then is killed with every
+process it started, and the gate prints `GATE-FAILED: [<binary>] did not end
+'<command>' within the gate's 60 s deadline, and was killed with every
+process it started (S400)`; one whose output ends without the exit status the
+gate's reader prints after it, `... stopped printing after <n> s of
+'<command>' ...`. The deadline is to the second (bash 3.2's `SECONDS` and a
+whole-second `read -t`), and written by hand: macOS has no `timeout`, and
+case 9 bans the word. The binary runs as a job of its own process group, so a
+Ctrl-C at the terminal reaches the gate and not the binary, and the gate's
+exit trap kills the group on the way out. Stop a gate with INT, TERM or HUP:
+bash runs that trap on each, and the binary goes with the gate -- observed on
+bash 5.2, and S403 checks bash 3.2. A KILL, to the
+gate or to its process group, runs no trap and cannot reach the binary's own
+group, so a hung binary keeps running until it ends by itself, where before
+S400 a KILL to the gate's group took it; one still printing dies of SIGPIPE
+once its reader is gone (S400's fast check, its F4). The binary's stdin is
+`<command>` and `quit`, as before, and its stderr is the gate's.
 
 Both `ctest` calls in the gate carry `--no-tests=error`, so a `fast` label that
 selects nothing in either directory is red; without it ctest prints `No tests
@@ -1209,7 +1289,13 @@ six lines, one of each, each matching a tight pattern -- the six in `BLOCK_RE`
 in `tools/ledger.py` are the same patterns -- and it then reads the `Log |`
 path, which must exist and must be tracked: a tracked file of the working tree
 with `--message`, a blob of `<ref>`'s tree by ref, read from there since S350
-(above). What the block is held to is the
+(above). **Since S400 it must be spelt as git names the file**: a `.` or `..`
+component or an empty one inside it, `adocs/data/./x.log` or
+`adocs/data//x.log`, is refused in both modes. Until S400 `--message` read
+either as the tracked `adocs/data/x.log` while ref mode's `<ref>:<path>`
+found no such entry, so one message was green staged and red by ref on the
+commit it made. Every `Log |` line in `git log` at S400's parent, 48 over 47
+paths, is spelt as git names the file. What the block is held to is the
 log's **last result**: from its last `Results of` line to its end, the block
 fastchess prints when the run ends, every earlier one being progress. Its
 `Results of cand-<sha> vs ref-<sha>` line must carry the `SPRT |` line's two
@@ -1463,11 +1549,12 @@ file (above). The gate at `08afa89` reads 48 failures in them, every case 44
 to 56 among them, and none in cases 1 to 43; S359's first gate reads 10, in 48
 and 55 (the start printed by seven digits), 51, 52, 53 and 56.
 
-**Two `ctest` entries run the file**, both `fast` with the 60 s limit:
-`test_gate_script` passes `base`, cases 1 to 43 as before S359, and
-`test_gate_standing` passes `standing`, the shared sandbox and cases 44 on,
+**Two `ctest` entries ran the file until S400**, both `fast` with the 60 s
+limit: `test_gate_script` passes `base`, cases 1 to 43 as before S359, and
+`test_gate_standing` passes `standing`, the shared sandbox and cases 44 to 56,
 with the three helpers they borrow -- `write_log`, `called`, `whole_chain` --
 defined in both; no argument, `all`, runs every case, as the mutant set does.
+S400 added a third, below.
 In one entry the file read 34.5 to 36.5 s by hand at load 1.0 to 1.4 and 35.8
 and 34.2 s under `ctest` in S359's first gate run, more than half the limit
 before cases 50 to 56. Split, near idle on the workstation (2026-12-06, load
@@ -1489,12 +1576,77 @@ tests read the script beside them. All 132 are killed, in 12 minutes at six
 jobs; each of S350's 57 is still red on every case S350's table names, and
 each of G91 to G102 and L28 to L32 on the case written for it
 (`adocs/data/S359_script_mutants.txt`, which the script writes whole). The guard on `--stamp`'s output in the gate
-has no cut: it is reached only by a ledger whose last row has no commit. Run
-them after any edit to `gate.sh` or `ledger.py`:
+has no cut: it is reached only by a ledger whose last row has no commit.
+S400's set, below, holds all 132; S359's script alone now stops at G38, whose
+anchor S400 moved.
+
+**Since S400 the set is `adocs/data/S400_script_mutants.py`.** Cases 57 to 64
+are S400's, in a seventh scratch repository carrying this repository's own
+`.gitignore` and a gate whose `probe_deadline` line is replaced by 3 s
+(asserted): 57 a staged change that left a new source unadded, under
+`--message`; 58 an ignored `src/build-x.cpp`, by ref and under `--message`, an
+ignored directory named once, an empty one passing, and an ignored
+`src/tmp.hpp` refused both ways in each mode's words; 59 a `src/` path
+assume-unchanged and edited, skip-worktree and absent, skip-worktree and
+edited, both flags and edited, a flagged link and a flagged, edited header,
+each refused both ways naming `HEAD` or the staged tree as what the suite
+would not build, a flagged file that is its blob passing both ways and a
+flagged file outside `src/` passing; 60 a binary that never answers --
+`build/src/chesso` on `bench`, the same printing a line every 0.5 s for 20 s,
+a cached parent on `uci`, a parent answering `uci` and hanging on `bench` --
+refused naming it in under 10 s with the stub and its child gone from the
+process table by PID, a binary silent for 1 s read whole, and an ordinary
+bench read after a suite that ran 4 s, past the deadline, which counts from
+the binary's start; 61 output cut short before the exit status refused at
+once, and a signature on an unterminated last line read; 62 a `Log |` path
+spelt `./`, `//` or `../data/`, and the same inside a subdirectory of
+`adocs/data/`, refused both ways in the same words, the canonical ones passing
+both; 63 the production `probe_deadline`, a golden; 64 the gate sent SIGINT
+while a binary hangs, red within 5 s of the signal with the stub and its
+child gone. The gate at `83ed040` reads 54 failures in them, every case among
+them, and holds each hanging stub its full 20 s; the slow suite passes there,
+as it must, since that gate has no deadline to count.
+
+**A third `ctest` entry, `test_gate_tree`**, passes `tree`, cases 57 to 64,
+`fast` with the 60 s limit, beside `test_gate_script` (cases 1 to 43) and
+`test_gate_standing` (44 to 56); the helpers the part borrows, `block` among
+them, are defined for every part. Four 3 s deadlines, a 1 s wait and a 4 s
+suite of it are sleeping. On the workstation, 2026-12-06, one-minute load
+beside each: by hand 20.7 to 21.1 s near idle (1.2 to 1.3, one core busy
+elsewhere) and 28.9 to 29.6 s under 12 busy loops (5.4 rising to 10.8); under
+`ctest` alone 26.8 and 28.2 s near idle (0.7) and 28.8 to 29.5 s under 12 busy
+loops (0.6 rising to 9.5). It read 12.5 to 16.5 s by hand before the fast
+check's rows. Under `ctest` in S400's second gate run (about 0.9 and 0.8 just
+after each) `test_gate_tree` read 27.4 and 24.6 s in the two builds,
+`test_gate_standing` 14.5 and 14.0 s and `test_gate_script` 29.3 and 31.6 s.
+That last is S400's cost to every gate
+run, about 25 ms -- the two `git ls-files` calls, 4 ms, and the job control
+`set -m` starts in the probe, 5 ms, among it -- over the base part's 108 runs:
+by hand, three interleaved readings each, the base part read 27.3 to 27.8 s on
+`83ed040`'s gate and 29.6 to 31.3 s on S400's, about half its limit.
+
+The set is S359's 132, read from its file with every anchor where S359 left it
+but G38 and G39, re-cut under the same names where S400 moved the untracked
+check; and S400's G103 to G142: G103 to G119 the `src/` rule (`--exclude-standard`
+put back and the check narrowed to `*.cpp`, the two cuts S350's table names as
+surviving it, among them), G120 to G132 the deadline (G123, the probe reading a
+literal 60, against G124, the production line moved, which only case 63
+kills), G133 to G136 the log's spelling, and G137 to G142 the six cuts S400's
+fast check found surviving its first round (a header passed by either `src/`
+rule, the ref named as the staged tree, the deadline restarted after every
+line or counted from the gate's start, the spelling checked only after
+`adocs/data/`). All 172 are killed, in 24 minutes at six jobs, each S400 cut
+by the case written for it, and every row of S359's table still red on the
+cases and tests it names (`adocs/data/S400_script_mutants.txt`, which the
+script writes whole). Not cut, as the docstring says why: the guard on the
+group id `sh` prints, the probe's first read, the id cleared after a run that
+ended and the drain after a kill, none of which a case can reach or see; nor
+the fast check's four equivalent cuts, each agreed with its reason in the
+table's header. Run them after any edit to `gate.sh` or `ledger.py`:
 
 ```bash
-python3 adocs/data/S359_script_mutants.py .tuning/gate_mutants --run 6 \
-    > adocs/data/S359_script_mutants.txt
+python3 adocs/data/S400_script_mutants.py .tuning/gate_mutants --run 6 \
+    > adocs/data/S400_script_mutants.txt
 ```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position
@@ -2999,6 +3151,7 @@ grep -rn 'GOLDEN (DEC-142)' tests/
 | `test_endgame_positions.hpp` `factor_gradient_rows`, `test_tuner_gradient.cpp` "the endgame factor's gradient is the derivative, chain rule in" | **The same two pairs at S369**, `reproduces the landed pair: yes` (`adocs/data/S369_goldens.txt`); **The same two pairs, re-derived at S102's landing (2026-11-13)**, at its identity, the case's loops and the script's reached set ending at `ENDGAME_SCALE_END` and both taking option B1's step (DEC-361): the script picks them after the same 303 and 4 eligible pairs, its output under clang++-22 with libc++ GCC's line for line, and the case reads **8.30801e-7 at parameter 435**, 636 next at 3.76149e-7 (`adocs/data/S102_rebase_goldens.txt`); on libstdc++'s draw with DEC-356's pair the same S102 tree had read 7.23043e-7 at 1202, `outpost_eg[3]`, with B1 and without (the S102 step file). **Two pairs since S341 (2026-11-13, DEC-359)**: `placements()` draws with the tree's own `shuffle_squares()`, one population under libstdc++ and libc++ (5719 rows at 40, 11436 at 80), where `std::shuffle` had drawn libstdc++ 5719 and libc++ 5696, at 40; on it DEC-356's pair read 8.99624e-6 at 646, `psqt_eg[queen][b8]`, red under both compilers, and the same rule, unchanged, picks `1Q6/7k/7b/8/8/8/K7/8 w` and its mirror for 646 (candidate 452 of 11436), then `8/6k1/8/1b3K2/2Q5/8/8/8 w` and its mirror for 679, where the case stood at 1.3848e-6 (candidate 464); the case reads **8.30801e-7 at parameter 435**, `psqt_eg[pawn][g3]`, over 5721 rows, a factor of 1.20, the script's output the same line for line under g++ 13.3 and clang++-22 with libc++ (S341's step file). Before it, **one pair since DEC-356 (2026-11-06)**, DEC-316's answer, appended to `population()` after the generator's rows (`placements()`): `8/8/8/3r4/8/1k6/8/K3R3 w` and its mirror, the first eligible pair of `placements(80)` putting 726's |g| at three times the base's, by the rule written before it first ran (`adocs/data/S124_factor_gradient_options.txt`, option A); it took 726's |g| x65, and the case read 6.27485e-7 at parameter 739, `psqt_eg[king][g5]`, over 5717 rows, a factor of 1.59, where at S122's constants it read 3.4757e-6 at 726, red. The walk's two S124 cases read 179059 -> 179079 assertions; the forced-cell case's worsts are unmoved (`adocs/data/S124_rebase_goldens.txt`) | `g++ -O2 -std=gnu++20 -march=native -DCHESSO_TRACE -I src -I tools -I tests -isystem tests/doctest/doctest -isystem tests/third_party/nlohmann adocs/data/S124_factor_gradient_rows.cpp build/src/libchesso_engine_trace.a -lpthread -o build/S124_factor_gradient_rows && build/S124_factor_gradient_rows`, which exits 1 unless its pick is `factor_gradient_rows`, row for row, when the weights, the generator or the case's setting move; since S341 also under clang, the same line with `clang++-22 -stdlib=libc++` and `build-clang` for `build`, whose output must be GCC's line for line |
 | `test_search.cpp` "a node that skipped moves claims no mate it did not search", `ALPHA` | **-2108, kept at S122**: inside the candidate's run -2182 to -2001, 74 below and 107 above (`adocs/data/S122_goldens.txt`); **-2108, kept at S101**: the shape holds on the candidate for every alpha from -2165 to -1935 (57 below, 173 above) and -1840 to -1802, by `adocs/data/S121_alpha_window.cpp`, the parent's band unmoved; the trace by `adocs/data/S136_trace_patch.py` meets the node at -2055, -2171 and -2350 (`adocs/data/S101_goldens.txt`). **-2108, kept at S125**: the shape holds on the candidate for every alpha from -2165 to -1935 (57 below, 173 above) and -1840 to -1802, by `adocs/data/S121_alpha_window.cpp`, which reproduces S123's band on the parent; the trace by `adocs/data/S136_trace_patch.py` meets the node at -2013, -2088, -2204 and -2383 (`adocs/data/S125_goldens.txt`). **-2108, kept at S123**: the shape holds on the candidate for every alpha from -2153 to -1923 (45 below, 185 above) and -1828 to -1790, by `adocs/data/S121_alpha_window.cpp`, which reproduces S121's band on the parent; the trace by `adocs/data/S136_trace_patch.py` meets the node at -2039, -2155 and -2334 (`adocs/data/S123_goldens.txt`). **-2108, kept at S121**: the case's shape holds on the candidate for every alpha from -2163 to -1932 (55 below, 176 above) and -1838 to -1788, by `adocs/data/S121_alpha_window.cpp`, the sweep written down (it reproduces S296's band on the parent); the trace, by `adocs/data/S136_trace_patch.py` since S295's patch no longer applies, now meets the node at -2011, -2086, -2202 and -2381 (`adocs/data/S121_goldens.txt`). **-2108 since S296**, at depth 3 and ply 5 on S295's traced node (S145 mined line 168 after `h3f2 h1g1 f2e4 d1d2 e4d2`): the window the node had in the trace. Margin 21 below and 203 above: the shipped tree, the probe's loop fields added, returns the mated best at every alpha from -2129 to -1905 (and -1804 to -1761) on a wiped table (`adocs/data/S296_forms.txt` section 6) | `adocs/data/S136_trace_patch.py` on the tree (S295's patch at S296's loop return; `adocs/data/S295_trace_patch.py` itself no longer applies since S296), `go depth 8` on line 168 as `adocs/data/S295_trace.txt` gives it, the ply-5 node on h3f2 h1g1 f2e4 d1d2 e4d2 at depth 3; the window band by `adocs/data/S121_alpha_window.cpp`, built and run as its header says (`S296_forms.txt` section 6's sweep, which had no tracked script until S121) |
 | `test_gate_script.sh` case 43, `nonce_p6` and `nonce_x7` | **36716 and 1210, picked at S350**: the message nonces that make P6, the parent, and X7, another root commit, share their first seven hex digits (`72a23fa`) over fixed trees, identities and dates; the case asserts that property itself, the two commits different, alike in seven digits and those seven ambiguous to git, so a git that writes either commit otherwise fails its precondition rather than planting a pair that does not collide | `python3 adocs/data/S350_prefix_pair.py`, a birthday search over 2^16 nonces of each, 0.14 s; re-derive whenever either commit's template in the case or the script moves |
+| `test_gate_script.sh` case 63, `golden_probe_deadline` | **60, set at S400**: the seconds `tools/gate.sh` gives every run of a binary, its bench and a cached parent's `uci` (`probe_deadline`), which every other case replaces by 3 in its sandbox; the case reads the one `probe_deadline=` line of the gate under test | `sed -n 's/^ *set(CHESSO_TEST_TIMEOUT \([0-9]*\))$/\1/p' tests/CMakeLists.txt \| head -n 1`, the Release per-test limit of the `fast` label, the rule `gate.sh` states beside the constant; re-derive whenever that limit or the rule moves |
 
 `test_engine.cpp`'s `MATE_DEPTH_SLACK` is marked **NOT A GOLDEN** at its site
 for the same reason the others are marked: it is a depth budget the mate reading

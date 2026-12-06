@@ -19519,3 +19519,43 @@ Consequences: S359 is closed. S126's recording commit passes as prepared and the
               or the gate to get past. The Mac's `git config commit.cleanup` is unchecked; the workstation's is
               unset. What the rule cannot see stays with the step and its fast check: a reading no ledger row
               records, and a stamp moved without a re-derivation.
+
+## DEC-399  2026-12-06  The gate refuses every file under `src/` that git does not track, ignored ones included; one deadline for every binary it runs; a KILL to a gate is documented, not handled
+Tags:         gate, s400, s350, s403, s404, s405, dec-140, dec-171
+Context:      S400 closed the ways `tools/gate.sh` still judged a tree other than the one a commit holds, or
+              could wait on a binary without end (S350's fast check). Four of its choices bind daily work on both
+              machines and a later reader would re-derive them. `src/CMakeLists.txt` globs every `*.cpp` and
+              `src/` is the include directory, so a file git does not track there can be compiled or included
+              and the suite then passes on a binary no checkout of the commit builds; `.gitignore` ignores
+              `build-*` and `tmp.hpp` by name, which S350's `--exclude-standard` let through by ref, and
+              `--message` asked nothing of the kind.
+Decision:     By the coordinator on the owner's delegation of 2026-12-01, shown to the owner.
+              (1) **Every file, no list of suffixes.** In both modes and before the suite the gate refuses any
+              file under `src/` that git does not track, ignored or not, and any `src/` path whose skip-worktree
+              or assume-unchanged flag hides a working file that is not its index blob. A Finder `.DS_Store`, an
+              open editor's swap file or a tool's cache directory under `src/` is refused until removed; the
+              refusal names the path and the remedy, and `DEV_MANUAL.md` names the three.
+              (2) **One deadline, 60 s from each run's own start**, the Release `CHESSO_TEST_TIMEOUT`, for the
+              bench, a cached parent's `uci` and the parent's bench alike; `test_gate_tree`'s case 63 holds the
+              constant as a golden.
+              (3) **A `Log |` path with a `.`, `..` or empty component is refused** in both modes, not read
+              through a canonical form.
+              (4) **A KILL is documented, not handled.** The probed binary runs in a process group of its own,
+              which the exit trap kills on INT, TERM or HUP and at the deadline; a KILL to the gate or to its
+              group runs no trap and leaves a hung binary running. Stop a gate with INT or TERM.
+              (5) **The probe on bash 3.2 is unverified** (no 3.2 binary on the workstation): S403 runs the
+              `tree` part on the MacBook, and a red outcome there is fixed before the Mac's next gated commit.
+Why:          A rule that names every file is sound without anyone keeping a list, and its cost is a refusal of
+              seconds that says what to remove; a list of suffixes fails silently the day a source is included
+              under a name the list lacks.
+Rejected:     A list of source suffixes under `src/`: `tmp.hpp` is ignored by name and is exactly a header a
+              tracked source could include, and the list has to be kept. A second, shorter deadline for `uci`:
+              a second constant and a second golden for a wait that only a hung binary meets. Reading a `Log |`
+              path canonically: `git log` holds no path spelt that way, so the stricter reading costs nothing.
+              Handling a KILL: no trap runs on it, and putting the binary back in the gate's own group gives up
+              the deadline's kill of every child.
+Consequences: S400 is closed. A gate on either machine refuses with `.DS_Store`, a swap file or a cache
+              directory under `src/`. What S400 found and left is filed: S403 (the Mac's bash 3.2), S404 (build
+              inputs outside `src/`: `CMakeLists.txt`, `cmake/`, `tests/`, `.clang-format`), S405 (a symlinked
+              log, the marker printed when a signal stops the gate, a child leaving the group, `stty tostop`,
+              and two cuts of the probe's clock that survive S400's rows).

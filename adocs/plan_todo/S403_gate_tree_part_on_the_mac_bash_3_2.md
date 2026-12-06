@@ -1,0 +1,24 @@
+id:         S403
+goal:       the gate's `tree` part run on the MacBook's bash 3.2 and recorded, S400's fast check's three readings of 3.2 checked there, and a red outcome fixed before the Mac's next gated commit
+accepts:    (1) on the MacBook, with `/bin/bash`, bash 3.2, its `--version` recorded: `tests/test_gate_script.sh tools/gate.sh tree`, the same with `all`, and `tests/test_audit_gate_script.sh tools/gate.sh`, each output and exit recorded under `adocs/data/` and named in the step file; (2) the three readings S400's fast check made from 3.2's source and could not run (its F5), each settled by a run of its own there: (a) the terminal handed away -- the gate started as `tools/gate.sh &` from an interactive shell with stderr on the terminal, over a stub binary, and the terminal's foreground process group read after each probe, against the interactive shell's: whether 3.2's `wait_for` gives the terminal to the gate's group after the probe's `wait "$!"` in `probe_of`, where bash 5 guards that call; (b) the missed kill -- whether `set -m` inside `probe_of`'s process substitution gives the probed `sh` a group of its own (its pgid against its pid, read by `ps -o pid=,pgid=`), and whether the deadline's kill and the exit trap's kill reach a hung stub and its child, read by PID, as cases 60 and 64 ask, the trap checked for TERM and HUP as well as case 64's INT, each sent to a gate whose binary hangs, since `DEV_MANUAL.md` says bash runs the exit trap on all three and that was seen on bash 5.2 only; (c) the notice -- whether a `Killed: 9` job notice is printed on the deadline path; (3) what each outcome changes in `tools/gate.sh`, written before the run and applied after it: (a) seen -- the probe gives the terminal back or is started so that 3.2 does not take it, with a case that reads the foreground group under a pty; (b) seen -- the probe's group made by a form 3.2 has, or, failing one, `DEV_MANUAL.md` says that on the Mac a hung binary is refused at the deadline and left running, with a decision proposed; (c) seen -- the notice silenced, or named in `DEV_MANUAL.md` as noise; none seen and every part green -- recorded green, no change; (4) a red outcome, a failing case, a missed kill or a terminal taken, is fixed, by its own failing test first, before the Mac's next gated commit; (5) the TESTS gate in both builds and the format check green on the workstation, and the `tree` part green on the Mac after any change; `DEV_MANUAL.md` follows; no `src/` change
+touches:    tools/gate.sh (only on a red outcome), tests/test_gate_script.sh, adocs/data/ (the Mac's record), DEV_MANUAL.md
+excludes:   the workstation's bash; any gate rule beyond `probe_of` and the exit trap; installing another bash on the Mac
+decisions:  DEC-171
+closes:
+paused_by:
+author:
+done:
+
+## Why
+
+S400 bounded every run of a binary with a probe written for bash 3.2, since macOS has no `timeout`, and it was
+never run on 3.2: the workstation has no such binary. Its fast check read 3.2's source and found three risks it
+could not run: the interactive shell's terminal taken by the gate's group after each probe when the gate runs in
+the background with stderr on a terminal, a kill that misses if job control gives no group inside a process
+substitution, and a `Killed: 9` notice. The first touches the owner's shell and not the verdict; the second leaves
+a hung binary running with the verdict still right; the third is noise. Filler under DEC-171: none reaches play,
+the UCI surface or a reported score.
+
+## Order and price
+
+After S400, in a day session on the MacBook, the owner's daytime machine; minutes of runs, no match.

@@ -80,6 +80,14 @@ set -euo pipefail
 # DEC-118 put in the gate. Both `ctest` calls carry `--no-tests=error`, so a
 # label that selects nothing is red.
 #
+# AND THE TREE IT BUILDS IS THE COMMIT'S, S400. In both modes, before the
+# suite: no file under src/ that git does not track, ignored or not, and no
+# path under src/ whose index flag (skip-worktree, assume-unchanged) hides a
+# working file that is not its index blob. Every run of the binary -- the
+# bench, and the `uci` asked of a cached parent -- ends within a deadline, and
+# a `Log |` path is refused unless it is spelt as git names the file, so both
+# modes read one file. Each comment below says why.
+#
 # ON THIS MACHINE: `clang-format.sh` pins major 23 and the workstation has 22,
 # so `export CLANG_FORMAT_MAJOR=22` before running this (`.moltke.local.md`,
 # DEC-146). The pin is not overridden here: a gate that silences its own
@@ -92,8 +100,14 @@ set -euo pipefail
 # second marker after fail() has spoken; `completed` is what the trap asks,
 # because bash 3.2 hands an EXIT trap `$? == 0` when the shell aborts under
 # `set -u` and the status cannot be trusted (S167).
+#
+# `probe_pgid` is the process group of a binary being run under the deadline
+# (probe_of, below), empty when none is. That group is not the gate's, so a
+# Ctrl-C at the terminal does not reach it: the trap kills it on the way out,
+# whatever the way out is (S400).
 marked=0
 completed=0
+probe_pgid=""
 fail()
 {
   marked=1
@@ -102,6 +116,7 @@ fail()
 }
 
 trap 'status=$?
+      [[ -z "$probe_pgid" ]] || kill -KILL -- "-$probe_pgid" 2> /dev/null || true
       if ((marked == 0 && (status != 0 || completed == 0))); then
         echo "GATE-FAILED: exited $status" >&2
         ((status != 0)) || status=1
@@ -246,18 +261,81 @@ cache_or_fail build-tune ON
 # the suite judging this checkout. Two questions, before anything is built. The
 # tracked files against <ref>'s tree as `git diff` reads them, staged and
 # unstaged alike, the convention of message mode's refusal below and of the
-# `-dirty` stamp (cmake/build_info.cmake). And no untracked file under src/:
-# src/CMakeLists.txt globs `*.cpp`, so an untracked source is in the binary the
-# signature is read from. An untracked file anywhere else is not asked about,
-# as message mode does not ask. Message mode is not touched here: its tree is
-# the staged one, and the working tree is held to it below.
+# `-dirty` stamp (cmake/build_info.cmake). And no untracked file under src/,
+# below, which since S400 asks the same in message mode. Message mode's own
+# tree is the staged one, and the working tree is held to it after the suite.
 if [[ -z "$message_file" ]]; then
   git diff --quiet "$ref" -- \
     || fail "this checkout is not $ref's tree, so the suite and the bench would judge another tree against its message; run the gate from a checkout of $ref (DEV_MANUAL.md, \"The gate\")"
-  strays="$(git ls-files --others --exclude-standard -- src/)"
-  [[ -z "$strays" ]] \
-    || fail "untracked under src/, which src/CMakeLists.txt's glob compiles and $ref does not hold: [${strays//$'\n'/, }]; remove them or run the gate from a checkout of $ref"
 fi
+
+# WHAT GIT DOES NOT SEE UNDER src/, IN BOTH MODES, S400. src/CMakeLists.txt
+# compiles `file(GLOB ... *.cpp)`, and src/ is every target's include
+# directory, so a file there that the commit does not hold can be in the binary
+# the signature is read from, and as committed the tree may not even link.
+# Three ways git's own questions miss one, each a refusal here, before the
+# suite:
+#
+# An untracked file. S350 asked by ref only; message mode's `git diff --quiet`,
+# after the suite, lists no untracked file, so a commit that forgot to `git add`
+# a new source passed on a binary that held it (S400's (a)).
+#
+# An ignored one. `--exclude-standard` drops what .gitignore matches, and its
+# `build-*` matches at any depth, so `src/build-x.cpp` passed by ref as well
+# (S400's (b)). Nothing is excluded here: every file under src/ that git does
+# not track is named, a directory wholly untracked once by its name, an empty
+# one not at all, since it holds nothing to compile. An untracked file
+# anywhere else is not asked about, in either mode.
+#
+# A path whose index flag hides its working file (S400's (c)). `git diff`
+# takes a skip-worktree or assume-unchanged entry as matching its index blob
+# without reading the file, so both modes' tree tests read clean over an edit,
+# or over a file absent from a sparse checkout, which the build compiles or
+# misses all the same (S350's case 41 saw it under adocs/data/). Each flagged
+# entry under src/ is read: refused when no regular file is there, or when the
+# file is not its index blob as `git hash-object` reads it -- the blob `git
+# add` would write, through the same filters. A flagged file that is its blob
+# passes. A flagged link is refused whatever it points at, since hash-object
+# reads the file a link names and never the link's own blob. Only src/: a
+# flagged file elsewhere, a block's log among them, is read out of the tree by
+# ref and is the tree's in message mode (S350).
+if [[ -n "$message_file" ]]; then
+  src_holder="the staged tree"
+  src_remedy="git add what the commit holds and remove the rest"
+else
+  src_holder="$ref"
+  src_remedy="remove them or run the gate from a checkout of $ref"
+fi
+strays="$(git ls-files --others --directory --no-empty-directory -- src/)"
+[[ -z "$strays" ]] \
+  || fail "untracked under src/, which src/CMakeLists.txt's glob compiles or a source includes and $src_holder does not hold, ignored or not: [${strays//$'\n'/, }]; $src_remedy"
+hidden=""
+# `<tag> <mode> <blob> <stage>\t<path>`, NUL-ended. Under `-s` the tag is `H`,
+# `S` for skip-worktree or `M` for an unmerged entry, lowercase when the entry
+# is also assume-unchanged: `s` both flags, `h` assume-unchanged alone. An
+# unmerged entry takes neither flag (`git update-index` refuses to mark one),
+# so `m` does not occur. The remedy names one call per flag: given both
+# options, `git update-index` applies the assume-unchanged one alone.
+while IFS= read -r -d '' entry; do
+  meta="${entry%%$'\t'*}"
+  path="${entry#*$'\t'}"
+  tag="${meta%% *}"
+  meta="${meta#* * }"
+  blob="${meta%% *}"
+  case "$tag" in
+    S) flag="skip-worktree" ;;
+    s) flag="skip-worktree, assume-unchanged" ;;
+    h) flag="assume-unchanged" ;;
+    *) continue ;;
+  esac
+  if [[ ! -f "$path" ]]; then
+    hidden="$hidden, $path ($flag, no such file)"
+  elif [[ "$(git hash-object -- "$path")" != "$blob" ]]; then
+    hidden="$hidden, $path ($flag, not its index blob)"
+  fi
+done < <(git ls-files -z -s -v -- src/)
+[[ -z "$hidden" ]] \
+  || fail "an index flag hides from git a file under src/ that the build reads, so $src_holder is not what the suite would build: [${hidden#, }]; clear each flag with its own call, 'git update-index --no-skip-worktree <path>' and 'git update-index --no-assume-unchanged <path>', and re-run"
 
 # THE FOURTH RULE, DEC-136 and S359: THE STANDING AND THE COST ARE AT THE
 # LEDGER. plan.md's "Where chesso stands" and "What this costs" are derived by
@@ -423,13 +501,93 @@ cmake --build build -j8 \
 # the assignment with it, so errexit killed the script one line above the check
 # written for exactly that case and the trap reported the generic
 # `GATE-FAILED: exited 1`. Caught by case 8 of tests/test_gate_script.sh.
+#
+# EVERY RUN OF A BINARY ENDS WITHIN A DEADLINE, S400 (its (d)). The bench, and
+# the `uci` a cached parent is asked below, waited on the binary with no
+# limit, so one that never answered held the gate, and whatever watched it, to
+# the watcher's ceiling. `probe_deadline` seconds is what a run gets: 60, the
+# fast label's per-test limit in a Release build (CHESSO_TEST_TIMEOUT,
+# tests/CMakeLists.txt), inside which test_uci_surface already runs the bench
+# set twice in the suite this script has just passed. Measured 2026-12-06 on
+# the workstation at load 2 to 3 (hyperfine, 10 runs each): a Release bench
+# 1.17 to 1.25 s, native, portable -- the slowest arch fastchess.sh can cache
+# a parent as -- and tune alike, so 48 times over; a `uci` answer 8 ms. Every
+# binary the gate runs is a Release build: `build/` by the cache check above,
+# a parent built below or cached by fastchess.sh, both Release. The line is
+# replaced in the sandboxes of tests/test_gate_script.sh, as `standing_start`
+# is, and held there to this value, a golden.
+#
+# By hand, because macOS has none of the tools that impose one, and in bash
+# 3.2's terms: a whole-second `read -t` on the binary's output, and SECONDS.
+# `probe_of <binary> <command>` writes `<command>` and `quit` down a pipe into
+# the binary, as the plain pipeline did, and leaves what it printed in
+# probe_out. The binary runs under `sh` as a job of its own process group --
+# `set -m` in the reading subshell -- and `sh` prints the group's id, its own
+# PID, before it starts anything, so that line comes first and the binary's
+# own lines after it; the subshell prints the binary's exit status last, on a
+# line of its own. A deadline that passes, or output that stops short of that
+# last line, kills the whole group, the binary and anything it started, and is
+# a GATE-FAILED naming the binary. To the second: SECONDS counts whole seconds.
+probe_deadline=60
+probe_of()
+{
+  local binary="$1" command="$2" tag="gate.sh probe $$" line started left ended=""
+  probe_out=""
+  started=$SECONDS
+  exec 3< <(
+    set -m
+    sh -c 'echo "$1 pgid $$"; printf "%s\nquit\n" "$2" | "$3"' sh "$tag" "$command" "$binary" &
+    status=0
+    wait "$!" 2> /dev/null || status=$?
+    printf '\n%s exit %s\n' "$tag" "$status"
+  )
+  # The group's id, refused unless it is one: `kill -- -1` is every process
+  # this user owns.
+  if IFS= read -r -t "$probe_deadline" line <&3 && [[ "$line" == "$tag pgid "* ]]; then
+    line="${line#"$tag pgid "}"
+    case "$line" in
+      "" | *[!0-9]* | 0 | 1) ;;
+      *) probe_pgid="$line" ;;
+    esac
+  fi
+  while [[ -n "$probe_pgid" ]]; do
+    left=$((probe_deadline - (SECONDS - started)))
+    if ((left > 0)) && IFS= read -r -t "$left" line <&3; then
+      case "$line" in
+        "$tag exit "*)
+          ended="${line#"$tag exit "}"
+          break
+          ;;
+        *) probe_out="$probe_out$line"$'\n' ;;
+      esac
+    else
+      break
+    fi
+  done
+  if [[ -z "$ended" ]]; then
+    [[ -z "$probe_pgid" ]] || kill -KILL -- "-$probe_pgid" 2> /dev/null || true
+    probe_pgid=""
+    # The subshell's own last line, once the group is dead; and the pipe closed.
+    while IFS= read -r -t 2 line <&3; do :; done
+    exec 3<&-
+    if ((SECONDS - started >= probe_deadline)); then
+      fail "[$binary] did not end '$command' within the gate's $probe_deadline s deadline, and was killed with every process it started (S400)"
+    fi
+    fail "[$binary] stopped printing after $((SECONDS - started)) s of '$command' and its $probe_deadline s deadline without saying how it ended, and was killed with every process it started (S400)"
+  fi
+  probe_pgid=""
+  exec 3<&-
+}
+
 line_re='^[0-9]+ nodes [0-9]+ nps$'
 bench_of()
 {
-  printf 'bench\nquit\n' | "$1" | grep -E "$line_re" | tail -1 | cut -d' ' -f1
+  probe_of "$1" bench
+  bench_total="$(printf '%s' "$probe_out" | grep -E "$line_re" | tail -1 | cut -d' ' -f1 || true)"
 }
 
-total="$(bench_of build/src/chesso || true)"
+bench_of build/src/chesso
+total="$bench_total"
 [[ -n "$total" ]] || fail "bench printed no '<nodes> nodes <nps> nps' line"
 
 # WHAT THE TREE UNDER TEST IS. In message mode it is the staged tree, so an
@@ -491,6 +649,20 @@ if ((sprt_lines != 0)); then
   cand_sha="$(printf '%s\n' "$sprt_line" | sed -E 's/^SPRT \| cand ([0-9a-f+]+) vs ref ([0-9a-f]+),.*/\1/')"
   ref_sha="$(printf '%s\n' "$sprt_line" | sed -E 's/^SPRT \| cand ([0-9a-f+]+) vs ref ([0-9a-f]+),.*/\2/')"
   log_path="$(printf '%s\n' "$message" | grep -E '^Log \|' | head -1 | sed -E 's/^Log \| //')"
+
+  # THE LOG'S PATH AS GIT SPELLS IT, S400 (its (e)). The shape above admits
+  # `adocs/data/./x.log` and `adocs/data//x.log`; message mode's `[[ -f ]]` and
+  # `git ls-files` read either as the tracked `adocs/data/x.log`, and ref mode's
+  # `<ref>:<path>` lookup finds no such entry, so one message was green under
+  # `--message` and red by ref on the commit it made, and a `..` component
+  # reached another file in one mode only. Refused in both: a `.` or `..`
+  # component, or an empty one, inside the path. One at its end -- `x.log/`,
+  # `x.log/.`, `x/..` -- names no file in either mode and is refused there by
+  # each mode's own question below. Every `Log |` line in `git log` at S400's
+  # parent, 48 of them over 47 paths, is spelt as git names the file.
+  re_log_unspelt='/[.][.]?/|//'
+  ! [[ "$log_path" =~ $re_log_unspelt ]] \
+    || fail "the 'Log |' line names [$log_path], which is not the path git names a file by: no '.' or '..' component, no empty one; write it as 'git ls-files adocs/data' prints it"
 
   # THE LOG AS THE TREE UNDER TEST HOLDS IT, S350. In message mode that is the
   # working tree's file, which the unstaged refusal above makes the staged one,
@@ -750,7 +922,8 @@ if ((build_parent == 1)); then
     # rebuilt: rebuilding means removing a worktree fastchess.sh may be playing
     # from. A binary built just above, from a fresh detached worktree, is the
     # parent by construction and is not asked.
-    parent_id="$(printf 'uci\nquit\n' | "$parent_binary" | sed -n 's/^id name //p' | head -n 1 || true)"
+    probe_of "$parent_binary" uci
+    parent_id="$(printf '%s' "$probe_out" | sed -n 's/^id name //p' | head -n 1 || true)"
     re_parent_id='^Chesso ([0-9a-f]+) [^ ]+$'
     id_commit=""
     if [[ "$parent_id" =~ $re_parent_id ]]; then
@@ -760,7 +933,8 @@ if ((build_parent == 1)); then
       || fail "the cached parent binary [$parent_binary] answers 'id name $parent_id', not 'Chesso $parent_sha <arch>', the clean shipping build of $parent_sha; remove it with 'git worktree remove --force .ref-builds/$parent_sha' and re-run, and the gate builds the parent itself"
   fi
 
-  parent_total="$(bench_of "$parent_binary" || true)"
+  bench_of "$parent_binary"
+  parent_total="$bench_total"
   [[ -n "$parent_total" ]] \
     || fail "parent $parent_sha printed no signature line; it predates bench"
 else
