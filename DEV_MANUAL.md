@@ -1170,8 +1170,8 @@ link. Before the suite, with `--message` and by ref alike:
   Clear a flag with `git update-index --no-skip-worktree <path>` or
   `--no-assume-unchanged <path>`, one call for each flag: given both options in
   one call, git 2.43 applies the assume-unchanged one alone. Outside `src/`,
-  S404's rule below; a flagged file under `adocs/`, a block's log among them,
-  is read out of the commit by ref (S350).
+  S404's rule below, and under `adocs/` S408's; a flagged file elsewhere, a
+  block's log among them, is read out of the commit by ref (S350).
 
 Neither refuses an ordinary checkout: at S400's parent `git status --short
 --ignored -- src/` prints nothing in the main tree and no `src/` entry carries
@@ -1247,6 +1247,25 @@ suite, with `--message` and by ref alike, after S400's `src/` rule:
   update-index --no-skip-worktree <path>' and 'git update-index
   --no-assume-unchanged <path>', and re-run`, the remedy under `src/`.
 
+**A flag hiding an edit to what the suite reads under `adocs/` is refused in
+both modes, since S408**, before the suite and after S404's rules, read as
+`src/`'s above. The suite reads there: `tools/plan_prose_check.py` reads
+`plan.md`, `specs.md` and the step files under `plan_todo/` and
+`plan_current/`, the suite runs or imports `adocs/data/`'s scripts, and they
+and the C++ tests read fixtures there. Asked over the classes S408's `strace`
+of the `fast` suite found it reading (its step file lists the scripts and the
+classes): `adocs/`'s own `.md` files, the step files under `plan_todo/` and
+`plan_current/`, and under `adocs/data/` the `.py`, `.sh`, `.tsv`, `.txt`,
+`.pgn`, `.json` and `.cpp` files and the one log the suite reads,
+`S219_aa_calibration.log` (`S105_pairs.py --self-test`). Classes, not a list,
+so a fixture a later test adds there is asked unnamed. `GATE-FAILED: an index
+flag hides from git a file under adocs/ that the suite reads or imports, so
+<ref | the staged tree> is not what the suite would run: [<path> (<flags>,
+<why>)]`, then the remedy above. Not asked: the rest of `adocs/` -- a run's
+log, which by ref is read out of the commit (cases 41 and 68 hold a flagged
+one passing), a diff or patch, the done steps, the audits -- which nothing in
+the suite reads; and any untracked file under `adocs/`, below.
+
 **The root's `.clang-format-ignore` holds no pattern, on purpose, since
 S404.** It is six comment lines and nothing else; do not delete it as empty.
 clang-format 18 and later read only the nearest `.clang-format-ignore` above
@@ -1269,15 +1288,30 @@ blank lines are no pattern, an indented pattern is a pattern. 19 to 21 and 23,
 the pin, were not checked; case 70 is the check on any machine that runs the
 suite.
 
-Not asked, and why. `adocs/`: the suite reads there -- `plan.md`, `specs.md`,
-the step files it lists, and `adocs/data/`'s scripts, `S105_pairs.py` and
-`S198_pairs.py` run without `-I` and so importing from `adocs/data/` first --
-but a step in progress holds its evidence there untracked in its own worktree,
-its tracked tree equal to `HEAD`, until the coordinator stages it, so asking
-would refuse that worktree's gate by ref, which passes today. Ruled so at
-S404 (option 1 of its D-a); S408 is to close the import class instead (`-I`,
-and `adocs/data/` appended to `sys.path` rather than put first) and to ask
-flags under `adocs/`. The root's other names: the build and the suite read root
+Not asked, and why. An untracked file under `adocs/`: a step in progress
+holds its evidence there untracked in its own worktree, its tracked tree equal
+to `HEAD`, until the coordinator stages it, so asking would refuse that
+worktree's gate by ref, which passes. Ruled so at S404 (option 1 of its D-a).
+The one way such a file reached the suite was Python's import order, and S408
+closed it in the scripts instead (options 4 and 5): an untracked
+`adocs/data/json.py` was the `json` of `S105_pairs.py` and `S198_pairs.py`,
+which `tests/CMakeLists.txt` ran without `-I`, of `S122_screen.py`,
+`S126_refit.py` and `S368_bounds.py` (and `S105_pairs.py` and `S198_pairs.py`
+again), which put their own directory first on `sys.path`, of
+`S331_measure.sh`'s two calls without `-I`, and of `S380_stage.sh`'s
+`causes()`, which inserted `adocs/data/` first. Each now runs with `-I` or
+appends the directory, after the standard library, and
+`test_adocs_import_order` (`fast`, about 1 s) holds it: every `adocs/data/`
+script `tests/CMakeLists.txt` runs has `-I`; every one the suite runs or
+imports, its top level run under `-I` in a sandbox holding a planted
+`json.py`, leaves `json` the standard library's; the four shell scripts the
+suite runs there start `python3` with `-I`. The list came from S408's trace,
+not from memory, and the test names it; a script the suite starts through
+another interpreter variable (`S380_stage.sh`'s `"$venv_python" -I`) is
+outside its reading. Flags under `adocs/` are asked over the classes the
+suite reads, above; a flag on a run's log, a patch, a done step or an audit is
+not, since the suite reads none of them (cases 41 and 68 hold a flagged log
+passing). The root's other names: the build and the suite read root
 files by tracked names, and the root is where machine-local files lie,
 `.moltke.local.md` among them. `books/`, `.cursor/`, `.vscode/`, `.tuning/`:
 the trace shows neither the build nor the suite reading them. The build
@@ -1364,10 +1398,11 @@ ended the gate at once and left the suite command running on its own, and an
 INT sent to the PID alone was not acted on at all: bash took it for the
 command's own and carried on. Case 72 holds the three by group, TERM by PID,
 and the caller stopped by the INT; observed on bash 5.2, and the Mac's bash
-3.2 is S403's. With its stderr closed the exit trap's `echo` fails under
-`set -e` and the gate exits 1 instead of dying of the signal, where the gate
-before S405 died of it; no marker is written either way (each gate's trap
-block run alone with TERM, HUP and INT, S405's checks).
+3.2 is S403's. With its stderr closed the gate still dies of the signal,
+since S408: until then the exit trap's `echo` failed under `set -e` and the
+gate exited 1, where the gate before S405 died of it. Both of the trap's
+markers carry `|| true`, and case 72 holds an INT with the gate's stderr
+closed; no marker can be written then (S405's checks, S408's).
 
 **A signal ignored when the gate started stays ignored (S405's checks).**
 bash cannot trap a signal that was ignored when the shell started: the
@@ -1407,8 +1442,9 @@ tracks under `src/` (suffixes `.c`, `.cc`, `.cpp`, `.cxx`, `.h`, `.hh`,
 `execveat`, `posix_spawn`, `posix_spawnp`, `popen`, `system`, `setsid`,
 `daemon`, `clone` or `clone3` by name followed by `(`, comments and literals
 blanked first and members (`obj.system(`) not counted, each name first shown
-found when planted in a sandbox copy of `src/` and each non-call form shown
-passing; `std::thread` is not a process. It does not see, each planted in a
+found when planted in a sandbox copy of `src/` -- in a `.cpp`, a `.hpp`, a
+`.c` and a `.h`, since S408 -- and each non-call form shown passing;
+`std::thread` is not a process. It does not see, each planted in a
 tracked copy of `src/` and passed (S405's fast check, its F5): a call through
 a macro or a function pointer, a name in parentheses (`(fork)()`), a
 backslash-newline between the name and `(`, `syscall`, the calls that start a
@@ -1861,7 +1897,8 @@ check's rows. Under `ctest` in S400's second gate run (about 0.9 and 0.8 just
 after each) `test_gate_tree` read 27.4 and 24.6 s in the two builds,
 `test_gate_standing` 14.5 and 14.0 s and `test_gate_script` 29.3 and 31.6 s.
 Since S405 the entry runs cases 57 to 59, 62 to 64 and 71, and cases 60 and
-61 are `test_gate_probe`'s (below).
+61 are `test_gate_probe`'s (below); since S408 it runs 57 to 59, 63 and 64,
+and 62 and 71 are `test_gate_links`'s (below).
 That last is S400's cost to every gate
 run, about 25 ms -- the two `git ls-files` calls, 4 ms, and the job control
 `set -m` starts in the probe, 5 ms, among it -- over the base part's 108 runs:
@@ -1952,7 +1989,9 @@ sandbox writes its index at every staged row. Under `ctest` in S404's green
 TESTS run (2026-12-06 13:45 to 13:58, at nice 10, load 1.5 rising to 9.2 with
 other agents' niced work) `test_gate_inputs` read 7.3 and 9.9 s in the two
 builds, `test_gate_script` 12.0 and 12.2 s, `test_gate_standing` 11.3 and
-10.9 s and `test_gate_tree` 21.2 and 22.2 s.
+10.9 s and `test_gate_tree` 21.2 and 22.2 s. Since S408 `inputs` runs cases 68
+and 70; 65 is `test_gate_untracked`'s, 66 and 67 `test_gate_strays`', 69
+`test_gate_doctest`'s and S408's 74 `test_gate_adocs`'s (below).
 
 **Since S404 the set is `adocs/data/S404_script_mutants.py`**: S400's 172, read
 from its file with every anchor where S400 left it -- S404's block repeats the
@@ -2095,6 +2134,126 @@ gate:
 ```bash
 CLANG_FORMAT_MAJOR=22 python3 adocs/data/S405_script_mutants.py .tuning/gate_mutants --run 4 \
     > adocs/data/S405_script_mutants.txt
+```
+
+That command is S405's and stays its evidence; since S408 the set to run is
+the next one.
+
+**S408 added rows to cases 71 and 72 and states 73's bound**, each seen red
+first. 71 by ref with HEAD on another commit than `<ref>`, in case 54's form:
+a link committed at `<ref>` and HEAD on its parent, the tree read in from
+`<ref>`, refused naming the link as `<ref>` holds it; red on K01, which reads
+the entry from HEAD and found no link there. 72 TERM to the group with the
+gate's stderr in a file of its own: the marker once there and not on stdout;
+red on K06, the marker on stdout, which the merged rows passed. 72 INT to the
+group with the gate's stderr closed (`2>&-`) under a `bash -c` caller: the
+caller stopped by the INT, status 130, no line after the gate; red on
+`352292f`'s gate, whose trap's `echo` failed under `set -e` and exited 1, the
+caller going on (S405-e). 73's row answering at 5 s holds the deadline at 5 s
+or less, 5/3 of the sandbox's 3, and its comment says so: G253's doubled
+deadline, 6 s, dies there, and K08's, half as long again, 4 s in bash's
+integer arithmetic, refuses the answer as 3 s does and passes. No row in whole
+seconds holds it tighter: the probe reads on only while `probe_deadline -
+(SECONDS - started)` is above 0, and `SECONDS` counts whole seconds, so an
+answer T s in reads as T rounded down or up by the phase of the second the
+probe started in; an answer between 3 and 4 s is read by a 4 s deadline in
+some phases and refused in others, and a row there would kill K08 by chance.
+
+**Case 74 is S408's**, in the eighth sandbox after case 70: a file of each
+class the suite reads under `adocs/` -- `adocs/plan.md`, a step file under
+`plan_todo/` and `plan_current/`, under `adocs/data/` a `.py`, `.sh`, `.tsv`,
+`.txt`, `.pgn`, `.json` and `.cpp` and `S219_aa_calibration.log` --
+assume-unchanged and skip-worktree in turn, each edited, all at once, and the
+`plan_todo/` file skip-worktree and absent: each refused by ref and under
+`--message` before the suite, naming every path with its flag and why in
+git's order, in each mode's words, and the remedy. Then green each way: each
+class's file flagged and its index blob; and flagged and edited outside the
+classes -- a `.md` under `plan_done/`, a `.md` and a `.patch` under
+`adocs/data/`, a `.py` below it -- beside an untracked `adocs/data/json.py`.
+Each row first shows `git status` naming nothing and no file its index blob.
+`352292f`'s gate reads 4 failures in it, the two refused rows passing both
+ways to `GATE-DONE`, and its green rows pass there, as they must.
+
+**Five more `ctest` entries since S408, `test_gate_links`,
+`test_gate_untracked`, `test_gate_strays`, `test_gate_doctest` and
+`test_gate_adocs`**, each `fast` with the 60 s limit. `links` runs cases 62
+and 71, 71 reading the log 62 commits, and `tree` keeps 57 to 59, 63 and 64;
+the eighth sandbox's cases are five parts, `untracked` 65, `strays` 66 and
+67, `inputs` 68 and 70, 70 reading the file 68 commits, `doctest` 69 and
+`adocs` 74. Each part builds its sandbox for itself and keeps its cases'
+order, and `all` runs every case in the order it did. Before the split, by
+hand at nice 10 beside 12 busy loops at nice 0 (S408's checks, load 13.3 to
+13.6), `inputs` read 59.2 and 60.0 s at `352292f` and 68.3 and 69.1 s with
+case 74, and `tree` 33.5 to 35.1 s with S408's row of 71. After it, by
+`ctest -R` at nice 10, three runs each, near idle (load 0.4 to 0.6) and
+beside 12 busy loops at nice 0 (load 3.8 rising to 13.4), 2026-12-07 01:23 to
+01:44, and `untracked` and `strays` 02:25 to 02:28 (load 0.5 to 0.6, then 3.8
+rising to 11.8), after 65 to 67 as one part had read 25.8 to 26.5 s there in
+five runs of six, three by `ctest` and three by hand, and 49.1 s in the
+sixth:
+
+| entry | near idle | loops, `ctest` at nice 10 |
+|---|---|---|
+| `test_gate_script` (`base`) | 19.9 to 20.4 s | timed out, 3 of 3 |
+| `test_gate_standing` | 11.7 to 12.2 s | timed out, 3 of 3 |
+| `test_gate_tree` | 1.5 to 1.7 s | 12.0 to 12.1 s |
+| `test_gate_links` | 3.8 to 4.5 s | 23.3 to 24.8 s |
+| `test_gate_probe` | 17.9 to 18.2 s | 24.3 to 24.9 s |
+| `test_gate_stops` | 15.0 to 15.4 s | 24.4 to 24.5 s |
+| `test_gate_untracked` | 1.8 s | 14.1 to 14.4 s |
+| `test_gate_strays` | 2.1 to 2.3 s | 15.0 to 16.3 s |
+| `test_gate_inputs` | 2.6 to 2.9 s | 19.8 to 20.3 s |
+| `test_gate_doctest` | 2.7 to 2.9 s | 20.9 to 21.5 s |
+| `test_gate_adocs` | 1.9 s | 12.3 to 13.0 s |
+| `test_src_starts_no_process` | 0.9 to 1.4 s | 10.0 to 10.9 s |
+| `test_adocs_import_order` | 1.1 to 1.2 s | 18.0 to 18.8 s |
+
+`base` and `standing`, which S408 did not split, time out at nice 10 beside
+that load at `352292f` too: by hand, 2026-12-07 01:54 to 02:21, `352292f`'s
+gate test and parts, three runs each against each gate, interleaved (load
+12.0 to 13.7), `base` read
+102.5 to 105.0 s against `352292f`'s gate and 105.3 to 106.7 s against
+S408's, `standing` 125.5 to 128.6 and 129.8 to 130.7 s; near idle, twice
+each, 19.1 and 20.3 s against 19.6 and 21.1 s, and 11.7 and 12.1 s against
+11.6 and 12.1 s. S408's rule costs each gate run one `git ls-files` over its
+classes. A nice-10 process beside a nice-0 loop on every core gets a small
+share of one, so a part that mostly computes reads five to eleven times its
+time near idle there (`base` 5, `untracked` before its split 8, `standing`
+11), while `probe` and `stops`, which mostly wait out deadlines, lose 6 to
+9 s; `base` and `standing` do not hold the limit under that load.
+
+**Since S408 the set is `adocs/data/S408_script_mutants.py`**: S405's 344, read
+from its file with every anchor where S405 left it but G249's, re-anchored on
+the signal marker's line as S408 left it, the cut the same; every earlier gate
+cut is applied with S408's rule set aside and put back after, since the rule
+repeats the `[[ -z "$inputs_hidden" ]]` test and the remedy that S404's cuts
+anchor on. S408's own: G258 to G275 over the flag rule under `adocs/` (the
+call dropped, each of its eleven classes dropped, `adocs/` asked whole, the
+top level's `.md` asked at any depth, a warning, S404's words, message mode's
+holder by ref, the rule moved after the suite), G276 and G277 S405's fast
+check's K01 and K06, G278 S405-e's defect put back; P34, its K24; and I01 to
+I10, each of S408's import-order edits undone in a copy of what
+`test_adocs_import_order` reads, that test run against it. All 376 are
+killed, in 104 minutes at four jobs from a clone of the staged tree (load
+0.5 rising to 5.8, nothing else of S408's alongside), each S408 cut by the
+case written for it -- G258 to G269 and G271 to G275 by 74 alone, G270 by 41,
+68 and 74, G276 by 71, G277 and G278 by 72 -- P34 by the guard's test 1, I01
+to I10 by the import test's test written for each, S400's G128 by case 64
+alone, and every row of S405's table, 344, still red on the cases and tests
+it names (`adocs/data/S408_script_mutants.txt`, which the script writes
+whole but for one header count re-rendered after a fix to its reading of
+S405's table; the README says which).
+Not cut, as the docstring says why: K08, which no whole-second row kills
+every run (case 73 states its bound); the "exited" marker's `|| true` alone;
+the S219 log's `:(literal)` magic; and every cut S405's table names as not
+cut. Run them after any edit to `gate.sh`, `ledger.py`, the root's
+`.clang-format-ignore`, the guard or the import order, from the root of a
+clone of the tree, as S408's ran, with `CLANG_FORMAT_MAJOR` set as for the
+gate:
+
+```bash
+CLANG_FORMAT_MAJOR=22 python3 -I -B adocs/data/S408_script_mutants.py .tuning/gate_mutants --run 4 \
+    > adocs/data/S408_script_mutants.txt
 ```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position

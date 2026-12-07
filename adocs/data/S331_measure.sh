@@ -115,7 +115,7 @@ if [[ "$STAGE" == premise ]]; then
     echo "== $dir: $(sed -n 's/^datagen   //p' "$OUT/$dir/generate.log")"
     grep -E '^(filter|leaf [a-z]+: [0-9]|walk|repetition|elapsed)' "$OUT/$dir/generate.log"
   done
-  python3 "$reader" premise "$OUT/old/pool.tsv" "$OUT/new/pool.tsv" "$OUT/new/games.tsv" ||
+  python3 -I "$reader" premise "$OUT/old/pool.tsv" "$OUT/new/pool.tsv" "$OUT/new/games.tsv" ||
     fail "the premise does not hold"
   finished=1
   echo "$marker-DONE"
@@ -135,7 +135,7 @@ else
 fi
 
 grep -E '^(datagen|command|load|filter|leaf [a-z]+: [0-9]|walk|repetition|exit|elapsed)' "$OUT/generate.log"
-python3 "$reader" read "$OUT" > "$OUT/reading.txt" || fail "$(cat "$OUT/reading.txt")"
+python3 -I "$reader" read "$OUT" > "$OUT/reading.txt" || fail "$(cat "$OUT/reading.txt")"
 cat "$OUT/reading.txt"
 finished=1
 echo "$marker-DONE"

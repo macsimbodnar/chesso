@@ -321,33 +321,61 @@
 #                                                             repository's file
 #                                                             is at its root
 #
+# What the suite reads under adocs/, S408, in the eighth sandbox after case 70:
+#
+#  74. a file of each class the suite reads there -- adocs/'s .md, a step file
+#      under plan_todo/ and plan_current/, under adocs/data/ a .py, .sh, .tsv,
+#      .txt, .pgn, .json, .cpp and S219_aa_calibration.log -- assume-unchanged
+#      or skip-worktree and edited, and one absent, by ref and --message
+#                                                          -> GATE-FAILED naming
+#                                                             each path, flag
+#                                                             and why in each
+#                                                             mode's words and
+#                                                             the remedy,
+#                                                             nothing called;
+#      flagged and its index blob; flagged and edited outside the classes,
+#      beside an untracked adocs/data/json.py              -> GATE-DONE
+#
 # The small remainders of S400, S405, in the seventh sandbox after case 64:
 #
 #  71. a `Log |` path git holds as a symbolic link, to the log and to no file,
 #      --message and by ref                                -> GATE-FAILED each in
 #                                                             each mode's words;
 #      a directory whose first entry is a link             -> GATE-FAILED as
-#                                                             before S405
+#                                                             before S405;
+#      a link at <ref>, HEAD on the commit before it, by ref
+#                                                          -> GATE-FAILED naming
+#                                                             it as <ref> holds
+#                                                             it (S408)
 #  72. the gate sent INT, TERM or HUP mid-suite, to its process group, and
 #      TERM to it alone                                    -> its status 128 + n,
 #                                                             one marker naming
 #                                                             the signal, no
 #                                                             bench; a caller
-#                                                             stopped by the INT
+#                                                             stopped by the INT;
+#      TERM, its stderr read apart from its stdout         -> the marker on stderr
+#                                                             alone (S408);
+#      INT, the gate's stderr closed                       -> the gate and its
+#                                                             caller stopped by
+#                                                             the signal (S408)
 #  73. the parent built for --build-parent past the deadline between two
 #      probes                                              -> GATE-DONE; a binary
 #      answering after the deadline and before twice it    -> GATE-FAILED naming
 #                                                             the deadline
 #
-# Usage: test_gate_script.sh <gate.sh> [all|base|standing|tree|probe|stops|inputs]
+# Usage: test_gate_script.sh <gate.sh>
+#        [all|base|standing|tree|links|probe|stops|untracked|strays|inputs|doctest|adocs]
 #
-# Six ctest entries share this file, each under the fast label's 60 s limit:
-# `base` runs cases 1 to 43, `standing` the shared sandbox and cases 44 to 56,
-# `tree` cases 57 to 59, 62 to 64 and 71, `probe` cases 60 and 61 (S405 split
-# them from `tree`, each part keeping its cases' order), `stops` cases 72 and
-# 73, `inputs` cases 65 to 70, with the helpers they borrow from the cases
-# before them -- `write_log`, `block`, `called` and `whole_chain` -- defined in
-# all six.
+# Eleven ctest entries share this file, each under the fast label's 60 s
+# limit: `base` runs cases 1 to 43, `standing` the shared sandbox and cases 44
+# to 56, `tree` cases 57 to 59, 63 and 64, `links` 62 and 71, `probe` 60 and
+# 61, `stops` 72 and 73, `untracked` 65, `strays` 66 and 67, `inputs` 68 and
+# 70, `doctest` 69, `adocs` 74, each part keeping its cases' order (S405 split
+# `tree` into `tree`, `probe` and `stops`; S408 split `links` from `tree` and
+# the eighth sandbox's cases five ways, each part to hold under half its limit
+# at nice 10 beside a nice-0 load that fills the machine), with the helpers
+# they borrow from the cases before them -- `write_log`, `block`, `called` and
+# `whole_chain` -- defined in all eleven.
 # `all`, the default, runs every case, as the mutant sets do. An unknown part
 # is refused.
 
@@ -358,9 +386,9 @@ part="${2:-all}"
 failures=0
 
 case "$part" in
-  all | base | standing | tree | probe | stops | inputs) ;;
+  all | base | standing | tree | links | probe | stops | untracked | strays | inputs | doctest | adocs) ;;
   *)
-    echo "FAIL: part [$part] is none of all, base, standing, tree, probe, stops, inputs" >&2
+    echo "FAIL: part [$part] is none of all, base, standing, tree, links, probe, stops, untracked, strays, inputs, doctest, adocs" >&2
     exit 1
     ;;
 esac
@@ -2361,7 +2389,7 @@ r6 reset -q --hard "$c1"
 rm -rf "$tmp/repo6"
 fi
 
-if [[ "$part" == all || "$part" == tree || "$part" == probe || "$part" == stops ]]; then
+if [[ "$part" == all || "$part" == tree || "$part" == links || "$part" == probe || "$part" == stops ]]; then
 
 # --- The tree a commit holds and a binary that never answers, cases 57 to 64
 # (S400) ---------------------------------------------------------------------
@@ -2370,7 +2398,9 @@ if [[ "$part" == all || "$part" == tree || "$part" == probe || "$part" == stops 
 # for both and for a third: `probe` cases 60 and 61, `tree` the rest and
 # S405's 71, `stops` S405's 72 and 73. One part read 45 to 54 s of its 60 at
 # nice 10 under a full nice-0 load, and timed out at nice 19 (DEV_MANUAL.md,
-# "The gate").
+# "The gate"). Since S408 a fourth, `links`, runs 62 and 71, which reads the
+# log 62 commits, and `tree` keeps 57 to 59, 63 and 64: `tree` with 71 read 34
+# to 35 s of its 60 there.
 #
 # A seventh scratch repository carrying this repository's own .gitignore, so
 # `build-*`, `build` and `.ref-builds` are ignored there as here. Its gate is
@@ -2773,7 +2803,7 @@ if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]] || ! grep -q '^GATE-DO
 fi
 fi
 
-if [[ "$part" == all || "$part" == tree ]]; then
+if [[ "$part" == all || "$part" == links ]]; then
 
 # 62. A `Log |` path not spelt as git names the file (S400's (e)): S999's
 #     log, tracked, named as `adocs/data/./`, `adocs/data//` and
@@ -2865,6 +2895,9 @@ for spelt in "$sub62/S999_sprt.log" "$sub62/./S999_sprt.log" "$sub62//S999_sprt.
   done
 done
 line_Log="Log | adocs/data/S999_sprt.log"
+fi
+
+if [[ "$part" == all || "$part" == tree ]]; then
 
 # 63. The production deadline, a golden (DEC-142). Every case above runs the
 #     sandbox's 3 s, so none reads the value a real gate waits, and a deadline
@@ -2941,6 +2974,9 @@ if grep -qF "within the gate's $deadline64 s deadline" "$tmp/out.txt"; then
   fail "64: the gate's $deadline64 s deadline ended the run, not the INT, so the trap's kill was not tested"; show
 fi
 sed "s/^probe_deadline=[0-9]*\$/probe_deadline=$deadline7/" "$gate_script" > "$tmp/repo7/tools/gate.sh"
+fi
+
+if [[ "$part" == all || "$part" == links ]]; then
 
 # 71. A `Log |` path git holds as a symbolic link (S405's (1)). Rows
 #     `<link>|<what it names>`: adocs/data/S999_link.log naming S999's log,
@@ -3015,6 +3051,38 @@ for how in message ref; do
 done
 r7 reset -q --hard HEAD^
 rm -rf "$tmp/repo7/adocs/data/S999_links"
+# 71, by ref with HEAD elsewhere (S408's (S405-a), in case 54's form; S405's
+#     fast check cut the by-ref entry to HEAD's, K01, and it survived every
+#     row above, where HEAD is the ref): the link to S999's log committed
+#     with its block as L71, HEAD then detached at L71's parent, which holds
+#     nothing at that path, and the index and the working tree read to L71's
+#     tree, the checkout S350's tree check accepts for L71. L71 by ref is
+#     refused as a link, naming L71: the entry is L71's. Read from HEAD it is
+#     no entry, and the link would go on to the existence checks and be
+#     refused there as no run log, in other words (the precondition reads
+#     both trees).
+ln -s S999_sprt.log "$tmp/repo7/adocs/data/S999_link.log"
+r7 add adocs/data/S999_link.log
+line_Log="Log | adocs/data/S999_link.log"
+block > "$tmp/message71.txt"
+r7 commit -q -F "$tmp/message71.txt"
+l71="$(r7 rev-parse --short HEAD)"
+branch71="$(r7 symbolic-ref --short HEAD)"
+r7 checkout -q --detach HEAD^
+r7 read-tree --reset -u "$l71"
+if [[ -n "$(r7 ls-tree HEAD -- adocs/data/S999_link.log)" ]] \
+   || [[ "$(r7 ls-tree "$l71" -- adocs/data/S999_link.log | cut -d' ' -f1)" != 120000 ]] \
+   || ! r7 diff --quiet "$l71" --; then
+  fail "71/HEAD elsewhere precondition: HEAD holds an entry at the link's path, $l71 holds no link there, or the checkout is not $l71's tree"
+fi
+status="$(run_gate_in "$tmp/repo7" "$l71")"
+if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || "$(called)" != "$whole_chain" ]] \
+   || ! grep -qF "GATE-FAILED: the 'Log |' line names [adocs/data/S999_link.log], which $l71 holds as a symbolic link, not a file" "$tmp/out.txt"; then
+  fail "71/HEAD elsewhere: a link committed in $l71, judged by ref with HEAD on its parent, was not refused as a link naming $l71, exit $status: [$(called)]"; show
+fi
+r7 checkout -q -f "$branch71"
+r7 reset -q --hard HEAD^
+rm -f "$tmp/repo7/adocs/data/S999_link.log"
 line_Log="Log | adocs/data/S999_sprt.log"
 fi
 
@@ -3099,6 +3167,72 @@ STUB
     fail "72/$signal/$target: the gate took $elapsed72 s after SIG$signal, the suite's stub sleeping $nap s"
   fi
 done
+# 72, two rows of S408's, each over the same stub sleeping 20 s and the
+#     signal sent to the gate's process group once it has recorded itself.
+#     stderr apart (S405-b): TERM, the gate's stdout and stderr in two files;
+#     the marker is on stderr and not on stdout, as fail()'s are. The rows
+#     above read both merged, so S405's fast check's K06, the marker sent to
+#     stdout, survived them. stderr closed (S405-e): INT, the gate run by a
+#     caller with its stderr closed (`2>&-`); the marker cannot be written,
+#     its `echo` fails, and under `set -e` that ended the exit trap with
+#     status 1 before the gate killed itself, so the gate exited 1 where it
+#     must die of the signal: the caller then went on, printing that 1. Since
+#     S408 both `echo`s of the trap carry `|| true`: the caller dies of the
+#     INT with the gate, 130, and prints nothing after it.
+cat > "$tmp/repo7/clang-format.sh" << STUB
+#!/bin/sh
+echo "clang-format.sh \$*" >> "$calls"
+echo \$\$ > "$tmp/hang7.pids"
+'$sleep_bin' 20 &
+echo \$! >> "$tmp/hang7.pids"
+wait
+exit 0
+STUB
+for row in "TERM|143|apart" "INT|130|closed"; do
+  IFS='|' read -r signal code stderr72 <<< "$row"
+  rm -f "$tmp/hang7.pids" "$tmp/err72.txt"
+  : > "$calls"
+  (
+    set -m
+    cd "$tmp/repo7" || exit 127
+    if [[ "$stderr72" == closed ]]; then
+      PATH="$tmp/stub" bash -c './tools/gate.sh 2>&-; echo "the caller went on after the gate, status $?"' > "$tmp/out.txt" 2>&1 &
+    else
+      PATH="$tmp/stub" ./tools/gate.sh > "$tmp/out.txt" 2> "$tmp/err72.txt" &
+    fi
+    job72=$!
+    tries=0
+    while ((tries < 150)) && [[ "$(wc -l < "$tmp/hang7.pids" 2> /dev/null | tr -d ' ')" != 2 ]]; do
+      "$sleep_bin" 0.1
+      tries=$((tries + 1))
+    done
+    echo "$SECONDS" > "$tmp/signal72.at"
+    kill -"$signal" -- "-$job72"
+    wait "$job72"
+  ) > /dev/null 2>&1
+  status=$?
+  elapsed72=$((SECONDS - $(cat "$tmp/signal72.at")))
+  pids72="$(wc -l < "$tmp/hang7.pids" 2> /dev/null | tr -d ' ')"
+  gone7 > /dev/null
+  if [[ "$pids72" != 2 ]]; then
+    fail "72/$signal/stderr $stderr72 precondition: the suite's stub did not record itself and its sleep"
+  fi
+  if [[ "$status" -ne "$code" || "$(called)" != "build:build test:build build:build-tune test:build-tune format" ]] \
+     || ((elapsed72 >= 5)); then
+    fail "72/$signal/stderr $stderr72: the gate stopped by SIG$signal mid-suite did not end $code within 5 s with nothing called after the suite's, exit $status after $elapsed72 s: [$(called)]"; show
+  fi
+  if [[ "$stderr72" == apart ]]; then
+    if [[ "$(grep -cxF "GATE-FAILED: stopped by SIG$signal, exit $code" "$tmp/err72.txt" 2> /dev/null)" != 1 ]] \
+       || grep -qF 'GATE-FAILED' "$tmp/out.txt"; then
+      fail "72/$signal/stderr apart: the marker naming SIG$signal is not once on the gate's stderr and absent from its stdout"; show
+      echo "--- err72.txt ---" >&2
+      sed 's/^/    /' "$tmp/err72.txt" >&2
+    fi
+  elif grep -qF 'the caller went on after the gate' "$tmp/out.txt"; then
+    fail "72/$signal/stderr closed: the script that ran the gate went on after the Ctrl-C, so the gate with its stderr closed did not die of SIG$signal"; show
+  fi
+done
+rm -f "$tmp/err72.txt"
 cp "$tmp/repo/clang-format.sh" "$tmp/repo7/clang-format.sh"
 
 # 73. The probe's clock (S405's (5) and (6), the two cuts S400's second fast
@@ -3155,6 +3289,17 @@ if [[ "$status" -ne 0 || "$calls73" != *"/build --target chesso -j8] bench" ]] \
    || ! grep -q '^GATE-DONE 12345 (no functional change)$' "$tmp/out.txt"; then
   fail "73/fresh parent: the parent's bench after a build longer than the $deadline7 s deadline was not read whole, exit $status after $elapsed7 s: [$calls73]"; show
 fi
+# 73/twice holds this bound and no tighter one (S408's (S405-c)): the gate
+#     refuses an answer 5 s into its bench, so its deadline is at most 5 s,
+#     5/3 of the sandbox's 3 s. A deadline doubled, 6 s (S405's G253), reads
+#     the answer and is red here; one stretched by half, 4 s in bash's
+#     integer arithmetic (S405's fast check's K08), refuses it as 3 s does,
+#     and passes. No row in whole seconds holds it tighter: the probe reads
+#     on only while `probe_deadline - (SECONDS - started)` is above 0, and
+#     SECONDS counts whole seconds, so an answer T s in reads as T rounded
+#     down or up by the phase of the second the probe started in. An answer
+#     between 3 and 4 s is read by a 4 s deadline in some phases and refused
+#     in others, and a row there would kill K08 by chance.
 stub7 "$tmp/repo7/build/src/chesso" "cat > /dev/null
 echo 'chesso bench' >> '$calls'
 '$sleep_bin' 5
@@ -3173,13 +3318,20 @@ if ((elapsed7 >= 10)); then
 fi
 fi
 
-if [[ "$part" == all || "$part" == tree || "$part" == probe || "$part" == stops ]]; then
+if [[ "$part" == all || "$part" == tree || "$part" == links || "$part" == probe || "$part" == stops ]]; then
 rm -rf "$tmp/repo7"
 fi
 
-if [[ "$part" == all || "$part" == inputs ]]; then
+if [[ "$part" == all || "$part" == untracked || "$part" == strays || "$part" == inputs || "$part" == doctest || "$part" == adocs ]]; then
 
 # --- What the build and the suite read outside src/, cases 65 to 70 (S404) --
+#
+# Since S408 five parts run them, each in its cases' order, the sandbox built
+# for each: `untracked` 65, `strays` 66 and 67, `inputs` 68 and 70, whose
+# last line reads the file 68 commits, `doctest` 69, `adocs` S408's 74. The
+# one part they were read 59 to 60 s of its 60 at nice 10 beside a nice-0 load
+# that fills the machine, before 74, and 68 to 69 s with it; 65 to 67 as one
+# part read 26 to 49 s there (DEV_MANUAL.md, "The gate").
 #
 # An eighth scratch repository carrying this repository's own .gitignore, so
 # `build`, `build-*`, `tmp.txt` and `__pycache__` are ignored there as here,
@@ -3319,6 +3471,8 @@ both8()
 # The flag rule's remedy, the same in both modes.
 remedy8="clear each flag with its own call, 'git update-index --no-skip-worktree <path>' and 'git update-index --no-assume-unchanged <path>', and re-run"
 
+if [[ "$part" == all || "$part" == untracked ]]; then
+
 # 65. An untracked file under tests/, tools/ or cmake/ that the build or the
 #     suite reads. Rows, each planted alone and shown read first:
 #     tests/vector, which the compiler takes for <vector> in tests/test_a.cpp,
@@ -3411,6 +3565,10 @@ echo planted > "$tmp/repo8/tests/vector"
 echo planted > "$tmp/repo8/tools/json.py"
 both8 65/two "tests/vector, tools/json.py"
 rm -f "$tmp/repo8/tests/vector" "$tmp/repo8/tools/json.py"
+
+fi
+
+if [[ "$part" == all || "$part" == strays ]]; then
 
 # 66. At the root, the names a tool looks up there without being told to:
 #     .clang-format-ignore, the nearest of which clang-format reads above each
@@ -3547,6 +3705,10 @@ echo notes > "$tmp/repo8/tests/__pycache__/notes.txt"
 both8 67/not-a-pyc tests/__pycache__/
 rm -rf "$tmp/repo8/tests/__pycache__" "$tmp/repo8/tools/__pycache__"
 
+fi
+
+if [[ "$part" == all || "$part" == inputs ]]; then
+
 # 68. A path outside src/ whose index flag hides its working file, read as
 #     case 59 reads src/'s. `<update-index flags>|<flag named>|<path>|<state>|
 #     <reason or green>`: tests/CMakeLists.txt assume-unchanged and edited;
@@ -3631,6 +3793,10 @@ for row in "--assume-unchanged|assume-unchanged|tests/CMakeLists.txt|edited|not 
   fi
   r8 reset -q --hard
 done
+
+fi
+
+if [[ "$part" == all || "$part" == doctest ]]; then
 
 # 69. Inside tests/doctest, a submodule, which neither reading of the
 #     superproject sees. Each planted file is first shown unseen by the
@@ -3808,6 +3974,10 @@ for copied in doctest .gitignore ..x link; do
 done
 r8 -c protocol.file.allow=always submodule update -q --init --recursive
 
+fi
+
+if [[ "$part" == all || "$part" == inputs ]]; then
+
 # 70. This repository's root .clang-format-ignore (S404). clang-format reads
 #     only the nearest .clang-format-ignore above each file it checks, so a
 #     tracked one at the root that holds no pattern keeps one in any
@@ -3859,6 +4029,159 @@ else
 fi
 rm -f "$parent70" "$tmp/format70.txt"
 r8 checkout -q -- .clang-format-ignore
+
+fi
+
+if [[ "$part" == all || "$part" == adocs ]]; then
+
+# 74. A file under adocs/ that the suite reads or imports, its index flag
+#     hiding its working file (S408). Until S408 the gate asked nothing under
+#     adocs/ (S404's D-a). Now a flag there is read as case 68 reads one
+#     outside src/, over the classes S408's trace of the fast suite found it
+#     reading: adocs/'s own .md files, the step files under plan_todo/ and
+#     plan_current/, and under adocs/data/ its .py, .sh, .tsv, .txt, .pgn,
+#     .json and .cpp files and S219_aa_calibration.log, the one log it reads.
+#     Rows: a file of each class at once, assume-unchanged and skip-worktree
+#     in turn, each edited; the plan_todo/ step file skip-worktree and absent.
+#     Each time no file is its index blob, and `git status` names nothing (the
+#     precondition). Until S408 each passed both modes; refused each way naming
+#     every path, its flag and why, before the suite, naming what the suite
+#     would not run in each mode's words, and the remedy. Then GATE-DONE each
+#     way: each class's file flagged and its index blob; and flagged and edited
+#     outside the classes -- a .md under plan_done/, a .md and a .patch under
+#     adocs/data/, a .py below it -- beside an untracked adocs/data/json.py,
+#     which the gate does not ask about (S404's D-a; S408 closed the import
+#     class instead, test_adocs_import_order.py). Case 41's flagged log and
+#     case 68's are outside the classes too.
+read74=(adocs/data/S219_aa_calibration.log adocs/data/S999_census.cpp adocs/data/S999_fixture.json
+        adocs/data/S999_games.pgn adocs/data/S999_reader.py adocs/data/S999_reading.txt
+        adocs/data/S999_set.tsv adocs/data/S999_stage.sh adocs/plan.md
+        adocs/plan_current/S998_step.md adocs/plan_todo/S999_step.md)
+other74=(adocs/data/S999_change.patch adocs/data/S999_notes.md adocs/data/deep/S999_deep.py
+         adocs/plan_done/S997_done.md)
+mkdir -p "$tmp/repo8/adocs/plan_todo" "$tmp/repo8/adocs/plan_current" "$tmp/repo8/adocs/plan_done" \
+         "$tmp/repo8/adocs/data/deep"
+for path in "${read74[@]}" "${other74[@]}"; do
+  echo "s408 $path" > "$tmp/repo8/$path"
+done
+r8 add adocs
+r8 commit -q -m "S408's adocs files"
+if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+  fail "74 precondition: the sandbox is not clean after committing its adocs/ files"
+fi
+# flag74 <state> <first flag> <paths...>: <first flag> and the other one in
+# turn from the first path, each file then edited, absent or untouched; the
+# paths named with their flags, in the gate's words and git's index order, into
+# named74.
+flag74()
+{
+  local state="$1" first="$2" path index=0 flag
+  shift 2
+  named74=""
+  for path in "$@"; do
+    flag="$first"
+    if ((index % 2 == 1)); then
+      flag=assume-unchanged
+      [[ "$first" == skip-worktree ]] || flag=skip-worktree
+    fi
+    index=$((index + 1))
+    r8 update-index "--$flag" "$path"
+    case "$state" in
+      edited) echo edit >> "$tmp/repo8/$path" ;;
+      absent) rm -f "$tmp/repo8/$path" ;;
+    esac
+    if [[ "$state" == absent ]]; then
+      named74="$named74, $path ($flag, no such file)"
+    else
+      named74="$named74, $path ($flag, not its index blob)"
+    fi
+  done
+  named74="${named74#, }"
+}
+# unflag74 <paths...>: both flags cleared and the tree put back; no flag left.
+unflag74()
+{
+  local path
+  for path in "$@"; do
+    r8 update-index --no-skip-worktree "$path"
+    r8 update-index --no-assume-unchanged "$path"
+  done
+  r8 reset -q --hard
+  if [[ -n "$(r8 ls-files -v | grep -v '^H ' || true)" ]]; then
+    fail "74: a flag outlived its row: [$(r8 ls-files -v | grep -v '^H ' | tr '\n' ' ')]"
+  fi
+}
+# gate74 <how: ref|message> <row>: the gate by ref on HEAD, or under --message
+# over a staged documentation change.
+gate74()
+{
+  if [[ "$1" == message ]]; then
+    echo "74 $2" >> "$tmp/repo8/docs/notes.md"
+    r8 add docs/notes.md
+    status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+  else
+    status="$(run_gate_in "$tmp/repo8")"
+  fi
+}
+for row in "edited|assume-unchanged|each class" "absent|skip-worktree|adocs/plan_todo/S999_step.md"; do
+  IFS='|' read -r state first which <<< "$row"
+  if [[ "$which" == "each class" ]]; then
+    paths74=("${read74[@]}")
+  else
+    paths74=("$which")
+  fi
+  flag74 "$state" "$first" "${paths74[@]}"
+  if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+    fail "74/$state $which precondition: git status names a change"
+  fi
+  for path in "${paths74[@]}"; do
+    if [[ -f "$tmp/repo8/$path" ]] && cmp -s "$tmp/repo8/$path" <(r8 show ":$path"); then
+      fail "74/$state $which precondition: $path is its index blob"
+    fi
+  done
+  for how in ref message; do
+    gate74 "$how" "$row"
+    holder74="HEAD"
+    [[ "$how" == ref ]] || holder74="the staged tree"
+    if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+       || ! grep -qF "GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so $holder74 is not what the suite would run: [$named74]; $remedy8" "$tmp/out.txt"; then
+      fail "74/$state $which/$how: not refused naming every path, its flag and why before the suite in its mode's words with the remedy, [$named74], exit $status: [$(called)]"; show
+    fi
+  done
+  unflag74 "${paths74[@]}"
+done
+for row in "untouched|each class" "edited|outside the classes"; do
+  IFS='|' read -r state which <<< "$row"
+  if [[ "$which" == "each class" ]]; then
+    paths74=("${read74[@]}")
+  else
+    paths74=("${other74[@]}")
+    printf 'planted = True\n' > "$tmp/repo8/adocs/data/json.py"
+  fi
+  flag74 "$state" skip-worktree "${paths74[@]}"
+  if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+    fail "74/$state $which precondition: git status names a change"
+  fi
+  if [[ "$state" == edited ]]; then
+    for path in "${paths74[@]}"; do
+      if cmp -s "$tmp/repo8/$path" <(r8 show ":$path"); then
+        fail "74/$state $which precondition: $path is its index blob"
+      fi
+    done
+    if [[ "$(r8 ls-files --others --exclude-standard -- adocs/)" != adocs/data/json.py ]]; then
+      fail "74/$state $which precondition: adocs/data/json.py is not untracked, or not alone: [$(r8 ls-files --others --exclude-standard -- adocs/ | tr '\n' ' ')]"
+    fi
+  fi
+  for how in ref message; do
+    gate74 "$how" "$row"
+    if [[ "$status" -ne 0 || "$(called)" != "$whole_chain" ]]; then
+      fail "74/$state $which/$how: a flagged file outside what the suite reads under adocs/, or one that is its index blob, or an untracked one, was refused, exit $status: [$(called)]"; show
+    fi
+  done
+  rm -f "$tmp/repo8/adocs/data/json.py"
+  unflag74 "${paths74[@]}"
+done
+fi
 rm -rf "$tmp/repo8"
 fi
 if [[ "$part" == all || "$part" == base ]]; then

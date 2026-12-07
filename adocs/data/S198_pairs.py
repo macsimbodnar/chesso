@@ -55,7 +55,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path.append(HERE)
 
 import S024_pair_stats  # noqa: E402  -- the path above is what makes it importable
 import S105_pairs  # noqa: E402

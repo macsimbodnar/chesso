@@ -108,7 +108,7 @@ repo="$(cd -- "$(dirname -- "$0")/../.." && pwd)" || fail "cannot find the tree 
 cd "$repo" || fail "cd $repo"
 sha256_of() { sha256sum "$1" 2> /dev/null | cut -d' ' -f1; }
 # S380_causes.py imported, not run as a script, so its bytecode is cached between the stage's many ledger calls.
-causes() { python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import S380_causes as m; sys.exit(m.main(sys.argv[2:]))' "$repo/adocs/data" "$@"; }
+causes() { python3 -I -c 'import sys; sys.path.append(sys.argv[1]); import S380_causes as m; sys.exit(m.main(sys.argv[2:]))' "$repo/adocs/data" "$@"; }
 md5_of() { md5sum "$1" 2> /dev/null | cut -d' ' -f1; }
 # PATHS: a path made absolute against the tree's root, where the script stands until `run` moves to its OUT.
 rooted() { if [[ "$1" == /* ]]; then printf '%s\n' "$1"; else printf '%s\n' "$repo/$1"; fi; }

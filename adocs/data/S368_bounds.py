@@ -76,7 +76,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path.append(HERE)
 
 import S126_refit as refit  # noqa: E402  (adocs/data/, by path)
 from S135_screen import weights_of  # noqa: E402

@@ -57,3 +57,24 @@ One item added; nothing above is changed.
   silent there, never wrong, and that is recorded. Seen on bash 5.2 on the workstation; 3.2's `read` builtin
   and trap handling were never run. A red outcome is brought back to the coordinator before the Mac's next
   gated commit, as (4) does.
+
+## Amendment, 2026-12-07 (S408, by the coordinator's brief)
+
+One item added; nothing above is changed.
+
+- (8) Since S408 the gate test has eleven parts: `tree` keeps cases 57 to 59, 63 and 64; `links` runs 62 and 71;
+  the eighth sandbox's cases are five parts, `untracked` 65, `strays` 66 and 67, `inputs` 68 and 70, `doctest` 69
+  and `adocs` S408's 74 (five new fast entries). The same session runs `bash tests/test_gate_script.sh tools/gate.sh
+  <part>` with `/bin/bash` for each of `links`, `untracked`, `strays`, `inputs`, `doctest` and `adocs`, as in (1),
+  each output and exit recorded under `adocs/data/` beside the others and named in the step file; (1)'s `all` run
+  passes through the same cases. And it checks S408's rows on bash 3.2, each by a run of its own: (a) case 71's row by ref with HEAD
+  on the commit before `<ref>` (`git checkout --detach HEAD^` then `git read-tree --reset -u <ref>`), refused naming
+  the link as `<ref>` holds it; (b) case 72's TERM row with the gate's stderr in a file apart from its stdout, the
+  marker once there and not on stdout; (c) case 72's INT row with the gate's stderr closed (`2>&-`) under a
+  `bash -c` caller: the gate dies of SIGINT, status 130, and the caller does not print its line -- 3.2's `echo`
+  to a closed stderr, `|| true` and the re-raise together; (d) case 74's helpers, written in 3.2's forms but never
+  run there: indexed arrays expanded as `"${read74[@]}"` under `set -u`, `local` naming several variables, `shift
+  2`, `(( index % 2 == 1 ))`, the gate's `:(glob)` and `:(literal)` pathspecs to the Mac's git. And it runs
+  `python3 -I -B tests/test_adocs_import_order.py .` with the Mac's `python3`, its version recorded: `-I` with `-c`
+  leaving the current directory off `sys.path` there too. Seen on bash 5.2 and Python 3.12 on the workstation
+  only. A red outcome is brought back to the coordinator before the Mac's next gated commit, as (4) does.

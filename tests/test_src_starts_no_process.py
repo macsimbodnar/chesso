@@ -153,7 +153,10 @@ class SrcStartsNoProcess(unittest.TestCase):
             self.assertEqual(process_calls(box.root), [],
                              "the sandbox copy of src/ is not clean before planting")
             for index, name in enumerate(required):
-                for suffix in (".cpp", ".hpp"):
+                # A C source and header too, so a reading that keeps only the
+                # C++ suffixes is a planted name not found (S405's fast check,
+                # its K24 survived the two C++ suffixes alone; S408).
+                for suffix in (".cpp", ".hpp", ".c", ".h"):
                     path = box.plant("planted_%d%s" % (index, suffix),
                                      "#include <unistd.h>\n\nint s405_planted()\n{\n"
                                      "  return %s(0);\n}\n" % name)

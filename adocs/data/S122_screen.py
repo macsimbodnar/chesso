@@ -68,7 +68,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path.append(HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 
 import S135_screen  # noqa: E402  (adocs/data/, by path)

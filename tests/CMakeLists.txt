@@ -557,11 +557,21 @@ set_tests_properties(test_gate_standing PROPERTIES LABELS "fast" TIMEOUT 60)
 # copies this repository's .gitignore, so it reads the source tree. An entry
 # of its own because cases 1 to 43 already read 20 to 29 s of their 60 near
 # idle, and these wait out three 3 s deadlines. Since S405 cases 60 and 61 are
-# the next entry's, and S405's 71 is here, a `Log |` path that is a link.
+# the `probe` entry's; since S408 cases 62 and 71 are the next entry's, and
+# this one keeps 57 to 59, 63 and 64.
 add_test(NAME test_gate_tree
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh tree)
 set_tests_properties(test_gate_tree PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S408: the same file's `links` part, cases 62 and 71 -- a `Log |` path not
+# spelt as git names the file, and one git holds as a symbolic link, 71 on the
+# log 62 commits -- in the same sandbox, split from `tree`, which with 71 read
+# 34 to 35 s of its 60 at nice 10 beside 12 busy loops at nice 0.
+add_test(NAME test_gate_links
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh links)
+set_tests_properties(test_gate_links PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S405: the same file's `probe` part, cases 60 and 61 -- a binary that never
 # answers, its output cut short -- split from `tree`, in the same sandbox and
@@ -596,23 +606,48 @@ add_test(NAME test_src_starts_no_process
                  ${CMAKE_SOURCE_DIR})
 set_tests_properties(test_src_starts_no_process PROPERTIES LABELS "fast" TIMEOUT 60)
 
-# S404: the same file's `inputs` part, cases 65 to 70 -- an untracked file
-# under tests/, tools/ or cmake/, inside the doctest submodule, or at the root
-# under a name CMake or clang-format looks up there, and a path outside src/
-# that an index flag hides, refused in both modes; what a suite leaves behind,
+# S404: the same file's cases 65 to 70 -- an untracked file under tests/,
+# tools/ or cmake/, inside the doctest submodule, or at the root under a name
+# CMake or clang-format looks up there, and a path outside src/ that an index
+# flag hides, refused in both modes; what a suite leaves behind,
 # __pycache__/*.pyc, passing twice in a row; and this repository's root
 # .clang-format-ignore held tracked and free of patterns, the file that keeps
 # one above the checkout out of the format check. Each planted file is shown
-# read first by the tool that reads it, so it runs the C++ compiler's
+# read first by the tool that reads it, so they run the C++ compiler's
 # preprocessor, python3, cmake, clang-format (18 or later, from
 # clang-format.sh's candidates) and this repository's clang-format.sh, which
-# needs its pinned major (CLANG_FORMAT_MAJOR), and copies this repository's
-# .gitignore. An entry of its own because test_gate_script and test_gate_tree
-# already read about 30 and 27 s of their 60 near idle.
+# needs its pinned major (CLANG_FORMAT_MAJOR), and copy this repository's
+# .gitignore. An entry of their own because test_gate_script and
+# test_gate_tree already read about 30 and 27 s of their 60 near idle. Since
+# S408 five entries, each building the eighth sandbox for itself: the one
+# `inputs` part read 59 to 60 s of its 60 at nice 10 beside 12 busy loops at
+# nice 0, and 68 to 69 s with S408's case 74; 65 to 67 as one part read 26 to
+# 49 s there. `untracked` runs 65, an untracked file under tests/, tools/ or
+# cmake/; `strays` 66 and 67, root names and what a suite leaves behind;
+# `inputs` 68 and 70, the flags outside src/ and the root's
+# .clang-format-ignore, 70 reading the file 68 commits; `doctest` 69, the
+# submodule; `adocs` S408's 74, a flag hiding an edit to what the suite reads
+# under adocs/.
+add_test(NAME test_gate_untracked
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh untracked)
+set_tests_properties(test_gate_untracked PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_strays
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh strays)
+set_tests_properties(test_gate_strays PROPERTIES LABELS "fast" TIMEOUT 60)
 add_test(NAME test_gate_inputs
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh inputs)
 set_tests_properties(test_gate_inputs PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_doctest
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh doctest)
+set_tests_properties(test_gate_doctest PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_adocs
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh adocs)
+set_tests_properties(test_gate_adocs PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S362: 2026-12-01_tools_methods wrote this file and observed cases 2 and 4 red
 # at bbe2cec -- a file renamed and grown past 20 MB passed --message (F07), and
@@ -829,7 +864,7 @@ set_tests_properties(test_ledger PROPERTIES LABELS "fast" TIMEOUT 60)
 # and the band under its own name and renamed. 13 cases, ~0.2 s, stdlib only,
 # nothing built; it reads S219_aa_calibration.pgn out of the source tree.
 add_test(NAME test_s198_pairs
-         COMMAND python3 ${CMAKE_SOURCE_DIR}/adocs/data/S198_pairs.py --self-test)
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S198_pairs.py --self-test)
 set_tests_properties(test_s198_pairs PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S373: tools/sprt_replay.py and tools/sprt_sim.py, which price the SPRT's
@@ -858,8 +893,23 @@ set_tests_properties(test_sprt_tools PROPERTIES LABELS "fast" TIMEOUT 60)
 # stdlib only, nothing built; it reads S105's two PGNs and S219's band and log
 # out of the source tree.
 add_test(NAME test_s105_pairs
-         COMMAND python3 ${CMAKE_SOURCE_DIR}/adocs/data/S105_pairs.py --self-test)
+         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S105_pairs.py --self-test)
 set_tests_properties(test_s105_pairs PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S408: no adocs/data/ script the suite runs takes a module from adocs/data/
+# before the standard library. The gate does not ask about untracked files
+# there (S404's D-a), so a planted adocs/data/json.py was the `json` of
+# test_s198_pairs and test_s105_pairs, run without -I until S408, of five
+# scripts that put their own directory first on sys.path, and of two lines in
+# shell scripts the suite runs. Every adocs/data/ script this file runs is run
+# with -I; each script the suite runs or imports, its top level run under -I
+# in a sandbox with a planted json.py, leaves json the standard library's; the
+# shell scripts the suite runs start python3 with -I. About 1 s, stdlib only,
+# nothing built.
+add_test(NAME test_adocs_import_order
+         COMMAND python3 -I -B ${CMAKE_CURRENT_SOURCE_DIR}/test_adocs_import_order.py
+                 ${CMAKE_SOURCE_DIR})
+set_tests_properties(test_adocs_import_order PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S267, DEC-366 (2): adocs/data/S267_gauntlet_reading.py, the reader the
 # seven-anchor gauntlet's R, h, fitted line and near-mark mean come from.

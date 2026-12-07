@@ -96,6 +96,10 @@ set -euo pipefail
 # both modes, which read the link two ways; and INT, TERM or HUP ends the gate
 # with a marker naming the signal and its status, 128 + n, not `exited 0`.
 #
+# AND SINCE S408: a flag hiding an edit to a file under adocs/ that the suite
+# reads or imports is refused in both modes, before the suite. An untracked
+# file there is still not asked.
+#
 # ON THIS MACHINE: `clang-format.sh` pins major 23 and the workstation has 22,
 # so `export CLANG_FORMAT_MAJOR=22` before running this (`.moltke.local.md`,
 # DEC-146). The pin is not overridden here: a gate that silences its own
@@ -125,6 +129,12 @@ set -euo pipefail
 # between commands, so a signal sent to the gate alone while a suite command
 # runs is acted on when that command ends; a Ctrl-C or a hangup reaches the
 # whole process group, the command with it, and the gate at once.
+#
+# The trap's two markers carry `|| true` (S408, from S405's second round):
+# with the gate's stderr closed the `echo` fails, and under `set -e` that
+# ended the trap there, status 1, before the kill below, so a stopped gate
+# exited 1 where it must die of the signal, and a plain failure exited 1
+# whatever its status. No marker can be written then, either way.
 marked=0
 completed=0
 probe_pgid=""
@@ -140,9 +150,9 @@ trap 'status=$?
       [[ -z "$probe_pgid" ]] || kill -KILL -- "-$probe_pgid" 2> /dev/null || true
       if ((marked == 0 && (status != 0 || completed == 0))); then
         if [[ -n "$stopped_by" ]]; then
-          echo "GATE-FAILED: stopped by SIG$stopped_by, exit $status" >&2
+          echo "GATE-FAILED: stopped by SIG$stopped_by, exit $status" >&2 || true
         else
-          echo "GATE-FAILED: exited $status" >&2
+          echo "GATE-FAILED: exited $status" >&2 || true
           ((status != 0)) || status=1
         fi
       fi
@@ -330,9 +340,10 @@ fi
 # add` would write, through the same filters. A flagged file that is its blob
 # passes. A flagged link is refused whatever it points at, since hash-object
 # reads the file a link names and never the link's own blob. The build's
-# other inputs are read the same way below (S404); a flagged file elsewhere, a
-# block's log among them, is read out of the tree by ref and is the tree's in
-# message mode (S350).
+# other inputs are read the same way below (S404), and the files the suite
+# reads under adocs/ (S408); a flagged file elsewhere, a block's log among
+# them, is read out of the tree by ref and is the tree's in message mode
+# (S350).
 if [[ -n "$message_file" ]]; then
   src_holder="the staged tree"
   src_remedy="git add what the commit holds and remove the rest"
@@ -399,12 +410,8 @@ done < <(git ls-files -z -s -v -- src/)
 # (CMakeLists.txt), the format check (.clang-format, clang-format.sh) and the
 # suite (fastchess.sh, rating.sh, .gitignore and more) read by name.
 #
-# Not adocs/, though the suite reads there too -- plan.md, specs.md, the step
-# files it lists, and adocs/data/'s scripts, two of them run without -I and so
-# importing from adocs/data/ first: a step's evidence lies there untracked in
-# its own worktree until the coordinator stages it, so asking would refuse
-# that worktree's gate by ref. Ruled so at S404; S408 is to close the import
-# class instead; by ref a block's log is read out of the commit (S350).
+# Not adocs/ here, though the suite reads there too: what it reads there is
+# asked after these, for flags alone (S408, below).
 #
 # And both questions inside a submodule, tests/doctest, whose doctest/ is
 # every test target's system include directory, searched before the
@@ -482,6 +489,32 @@ inputs_inside_remedy="$src_remedy"
   || fail "untracked inside a submodule the build and the suite read, which $src_holder does not hold, ignored or not: [${inputs_inside//$'\n'/, }]; $inputs_inside_remedy"
 [[ -z "$inputs_hidden" ]] \
   || fail "an index flag hides from git a file outside src/ that the build or the suite reads, so $src_holder is not what the suite would run: [${inputs_hidden#, }]; clear each flag with its own call, 'git update-index --no-skip-worktree <path>' and 'git update-index --no-assume-unchanged <path>', and re-run"
+
+# WHAT THE SUITE READS UNDER adocs/, IN BOTH MODES, S408: the flag question
+# alone, read as above. tools/plan_prose_check.py reads plan.md, specs.md and
+# the step files under plan_todo/ and plan_current/; the suite runs or imports
+# adocs/data/'s scripts, and they and the C++ tests read fixtures there. So a
+# flag hiding an edit there hides from git what the suite ran. Asked over the
+# classes S408's trace of the fast suite (strace over execve and openat) found
+# it reading: adocs/'s own .md files, the step files, and under adocs/data/
+# the .py, .sh, .tsv, .txt, .pgn, .json and .cpp files and the one log it
+# reads, S219_aa_calibration.log. Classes and not a list, so a fixture a later
+# test adds there is asked without a change here. Not the rest of adocs/: a
+# run's log, read out of the commit by ref (S350; test_gate_script.sh's cases
+# 41 and 68 hold a flagged one passing), a diff, a patch, the done steps and
+# the audits, which nothing in the suite reads. An untracked file under adocs/
+# is not asked (S404's D-a): a step's evidence lies there untracked in its own
+# worktree until the coordinator stages it, so asking would refuse that
+# worktree's gate by ref. The one way such a file reached the suite, a script
+# taking a module from adocs/data/ before the standard library, is closed in
+# the scripts instead (tests/test_adocs_import_order.py). `inputs_hidden` is
+# empty here: the refusal above spoke otherwise.
+inputs_flagged . "" ':(glob)adocs/*.md' ':(glob)adocs/plan_todo/*.md' ':(glob)adocs/plan_current/*.md' \
+  ':(glob)adocs/data/*.py' ':(glob)adocs/data/*.sh' ':(glob)adocs/data/*.tsv' ':(glob)adocs/data/*.txt' \
+  ':(glob)adocs/data/*.pgn' ':(glob)adocs/data/*.json' ':(glob)adocs/data/*.cpp' \
+  ':(literal)adocs/data/S219_aa_calibration.log'
+[[ -z "$inputs_hidden" ]] \
+  || fail "an index flag hides from git a file under adocs/ that the suite reads or imports, so $src_holder is not what the suite would run: [${inputs_hidden#, }]; clear each flag with its own call, 'git update-index --no-skip-worktree <path>' and 'git update-index --no-assume-unchanged <path>', and re-run"
 
 # THE FOURTH RULE, DEC-136 and S359: THE STANDING AND THE COST ARE AT THE
 # LEDGER. plan.md's "Where chesso stands" and "What this costs" are derived by
