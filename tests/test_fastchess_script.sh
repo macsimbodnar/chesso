@@ -102,7 +102,11 @@
 # the candidate and the reference are one-line shell scripts, and the whole run
 # happens inside a throwaway git repository, so the real .ref-builds/ and the
 # real build/ are never read or written. Cases 16, 17 and 19 to 23 stub `cmake`
-# as well and let `git worktree add` run for real inside that repository.
+# as well and let `git worktree add` run for real inside that repository. The
+# two directories with no .git of their own -- case 8's sandbox and the extract
+# case 27 applies its diff in -- are used under a ceiling at their parent and
+# shown, under it, to be outside every checkout before anything runs there,
+# wherever TMPDIR lies (S416).
 #
 # Usage: test_fastchess_script.sh [path-to-fastchess.sh]
 # The argument exists so a past revision of the script can be run through the
@@ -492,6 +496,47 @@ show()
   echo "--- end ---" >&2
 }
 
+# A case about a directory outside any git checkout first proves it is outside
+# one (S416). Every sandbox lies under TMPDIR, and steps' briefs put TMPDIR
+# under .tuning/, inside a checkout. From a directory with no .git of its own,
+# git's search for a repository then climbs out and answers for the enclosing
+# checkout: with that checkout dirty, case 8 built its reference under the
+# checkout's .ref-builds/, registered a worktree there, and still passed.
+#
+# Prints the GIT_CEILING_DIRECTORIES such a directory is used under: its
+# parent, so git looks in the directory and below it and never above, then
+# the caller's own list, kept so a ceiling exported around the suite still
+# holds wherever this one does not reach, while the case needs none. Git
+# compares each ceiling with the directory it runs in, which it reads with
+# symlinks resolved, and resolves a ceiling's own symlinks only in the entries
+# before the list's first empty one -- an inherited list can hold an empty
+# entry, and macOS's TMPDIR is under /var, a link to /private/var. So either
+# of two properties stops git: the normalized physical path, as `pwd -P` and
+# `os.path.realpath` print it, in any position, or any absolute path before
+# the list's first empty entry. The parent here has both: it stands first, and
+# it is the normalized physical path.
+ceiling_above()
+{
+  local parent
+  parent="$(cd "$(dirname "$1")" && pwd -P)" || return 1
+  echo "$parent${GIT_CEILING_DIRECTORIES:+:$GIT_CEILING_DIRECTORIES}"
+}
+
+# Prints the git directory git finds from the directory given, and nothing when
+# it finds none: under the ceiling given second, or, with none given, under the
+# environment as exported, which is the one a run started next from the same
+# shell has. An exported GIT_DIR is printed too, but cases 1 to 7, and case
+# 8's own `make_sandbox` (`git init`, two commits, `worktree add`), run git on
+# it before the question, so this does not keep one out of the file.
+repository_from()
+{
+  if (($# > 1)); then
+    (cd "$1" && GIT_CEILING_DIRECTORIES="$2" git rev-parse --absolute-git-dir 2> /dev/null)
+  else
+    (cd "$1" && git rev-parse --absolute-git-dir 2> /dev/null)
+  fi
+}
+
 # 1. The script reaches the fastchess invocation.
 #
 # REF=HEAD~1 rather than HEAD, here and in case 2: the sandbox tree is clean,
@@ -671,16 +716,52 @@ fi
 # fallback loop DEV_MANUAL.md teaches has no ceiling of its own, so a silent
 # abort spins it forever. The first version of this change moved a git call
 # above the trap and lost the marker on exactly this path.
+#
+# The ceiling is exported once, in one subshell, and git is asked there, with
+# the environment the script then runs under, whether the sandbox is outside
+# every checkout (S416, `ceiling_above`). Inside one the script would act on
+# it, so it is not run at all. Deleting, emptying or replacing that export
+# reaches the question as it reaches the run. A change to the environment
+# after the question -- later in the subshell, in `run_sandbox` or in
+# fastchess.sh -- is not seen by it, nor is the run's environment when the
+# question is handed a ceiling of its own, so the last assertion reads how the
+# run ended. Outside every checkout the script's first git call, `git rev-parse
+# --short HEAD`, finds no repository and git exits 128, `set -e` ends the
+# script with that status, and its EXIT trap prints `SPRT-RUN-FAILED: exited
+# 128`. The line before it is git's own `fatal: not a git repository`, but git
+# translates that under another locale (de_DE prints `Kein Git-Repository`),
+# so the case reads the status. The question prevents what it can see; this
+# assertion catches after the fact a run that saw a repository, with whatever
+# that run did there already done. Any run that ends with status 128 outside
+# the script's own `fail` passes it, one that ends so because its git died in
+# a repository it found included, as in one with no commit yet.
 nogit_dir="$(make_sandbox "$script_under_test")"
 rm -rf "$nogit_dir/.git"
-nogit_status="$(run_sandbox "$nogit_dir" "")"
+nogit_ceiling="$(ceiling_above "$nogit_dir")"
+nogit_result="$(
+  export GIT_CEILING_DIRECTORIES="$nogit_ceiling"
+  nogit_found="$(repository_from "$nogit_dir")"
+  if [[ -n "$nogit_found" ]]; then
+    echo "found $nogit_found"
+  else
+    run_sandbox "$nogit_dir" ""
+  fi
+)"
 
-if ((nogit_status == 0)); then
-  fail "a run outside a git checkout exited 0"
-  show "$nogit_dir"
-elif ! grep -q 'SPRT-RUN-FAILED' "$nogit_dir/out.txt"; then
-  fail "a run outside a git checkout aborted without a terminal marker"
-  show "$nogit_dir"
+if [[ "$nogit_result" == "found "* ]]; then
+  fail "a run outside a git checkout: the sandbox is inside one, git finds ${nogit_result#found } from $nogit_dir; the run was not started"
+else
+  nogit_status="$nogit_result"
+  if ((nogit_status == 0)); then
+    fail "a run outside a git checkout exited 0"
+    show "$nogit_dir"
+  elif ! grep -q 'SPRT-RUN-FAILED' "$nogit_dir/out.txt"; then
+    fail "a run outside a git checkout aborted without a terminal marker"
+    show "$nogit_dir"
+  elif ! grep -q -x 'SPRT-RUN-FAILED: exited 128' "$nogit_dir/out.txt"; then
+    fail "a run outside a git checkout did not end 'SPRT-RUN-FAILED: exited 128', git's status when it finds no repository; its git may have found one"
+    show "$nogit_dir"
+  fi
 fi
 
 # 9. The banner prints the seed, and fastchess is handed the same one.
@@ -1299,9 +1380,17 @@ elif git -C "$wt_dir" ls-files --error-unmatch untracked_source.cpp > /dev/null 
   fail "dirty working tree: taking the diff staged a file in the real index"
   show "$wt_dir"
 else
+  # The extract has no .git, and `git apply` run inside a checkout takes the
+  # diff's paths from that checkout's top and skips those outside the current
+  # directory -- every one, here -- so the extract is shown to be outside every
+  # checkout and the diff is applied under the same ceiling (S416).
   wt_apply="$(mktemp -d "${TMPDIR:-/tmp}/chesso-fastchess-apply.XXXXXX")"
   git -C "$wt_dir" archive HEAD | tar -x -C "$wt_apply"
-  if ! (cd "$wt_apply" && git apply --binary "$wt_diff") > "$wt_apply.err" 2>&1; then
+  wt_ceiling="$(ceiling_above "$wt_apply")"
+  wt_found="$(repository_from "$wt_apply" "$wt_ceiling")"
+  if [[ -n "$wt_found" ]]; then
+    fail "dirty working tree: the extract the diff is applied in is inside a git checkout, git finds $wt_found from $wt_apply"
+  elif ! (cd "$wt_apply" && GIT_CEILING_DIRECTORIES="$wt_ceiling" git apply --binary "$wt_diff") > "$wt_apply.err" 2>&1; then
     fail "dirty working tree: the saved diff does not apply to HEAD: $(cat "$wt_apply.err")"
   elif ! cmp -s "$wt_apply/tracked.txt" "$wt_dir/tracked.txt"; then
     fail "dirty working tree: the saved diff does not rebuild the tracked change"

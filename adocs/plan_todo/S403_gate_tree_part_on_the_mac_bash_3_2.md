@@ -103,3 +103,23 @@ One item added; nothing above is changed.
   `${3:-}` under `set -u` -- whose failure prints `the V2 replay` or `the C1 replay`: neither may print in
   `standing`, `stamps`, `table`, `overrides` or (1)'s `all`. Seen on bash 5.2 on the workstation only. A red
   outcome is brought back to the coordinator before the Mac's next gated commit, as (4) does.
+
+## Amendment, 2026-12-09 (S416, by the coordinator's ruling)
+
+One item added; nothing above is changed.
+
+- (10) S416 put three test directories under `GIT_CEILING_DIRECTORIES` at their parent's physical path and asks
+  git, before anything runs there, whether it finds a repository from them: case 8's sandbox and case 27's extract
+  in `tests/test_fastchess_script.sh`, and the `Sandbox` root of `tests/test_mutation_check.py`. Neither file was
+  run on macOS, where `TMPDIR` is the system's own. The same session runs `/bin/bash
+  tests/test_fastchess_script.sh` and `python3 -B tests/test_mutation_check.py MutationCheckTest` there with
+  `TMPDIR` as the Mac sets it, `echo "$TMPDIR"` recorded first, each output and exit recorded under `adocs/data/`
+  beside the others and named in the step file. Read from them: that none of S416's three failures prints (`the
+  sandbox is inside one`, `the extract the diff is applied in is inside a git checkout`, `the sandbox is inside a
+  git checkout`), and case 30's verdict (`BARE_FEN=1: the args= are not -I`), which S416 found red on the
+  workstation whenever `TMPDIR` is reached through a link, ends in a slash or holds a doubled one, and which S418
+  is to fix: the tree's sha is recorded with the verdict, so the reading says which side of S418 it was taken on.
+  S416's shell forms were written for 3.2 and never run there: `pwd -P` in a command substitution,
+  `${GIT_CEILING_DIRECTORIES:+:$GIT_CEILING_DIRECTORIES}` under `set -u`, `export` inside `$( )`, `(($# > 1))`,
+  `[[ "$x" == "found "* ]]` and `${x#found }`. A red outcome is brought back to the coordinator before the Mac's
+  next gated commit, as (4) does.

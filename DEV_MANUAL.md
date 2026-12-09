@@ -2946,6 +2946,28 @@ fastchess is handed `cand-<HEAD>+<hex>`, the saved `candidate.diff` hashes to
 the hex, applies to a checkout of `HEAD` and rebuilds the tree an untracked
 source file included, and the real index is left as it was; on a clean tree the
 name is `cand-<HEAD>` and no diff is saved.
+Case 8's sandbox and the extract case 27 applies its diff in have no `.git` of
+their own, so each is used under `GIT_CEILING_DIRECTORIES` set to its parent's
+physical path, any inherited list kept after it, and is first shown, under
+that, to be outside every checkout: the case fails by name when git finds a
+repository from it, and case 8 then does not start the script (S416). Case 8
+exports the ceiling once and asks git in the subshell the script then runs in,
+so deleting, emptying or replacing that export reaches the question as it
+reaches the run; a change to the environment after the question, later in the
+subshell, in `run_sandbox` or in `fastchess.sh`, is not seen by it. The case's
+last assertion reads how the run ended instead: `SPRT-RUN-FAILED: exited 128`,
+which the script's trap prints when its first git call finds no repository and
+git exits 128. That catches after the fact a run that saw a repository, with
+what it did there already done. A run that ends with status 128 outside the
+script's own `fail` passes it, as one whose first or second git call dies in
+what it found does; in the cases S416 ran, a repository with no commit yet, a
+`.git` file naming a missing directory, a repository git refuses for its owner
+and a `REF` git cannot resolve, it had written nothing there. Under a `TMPDIR`
+inside a checkout, as steps' briefs set it under `.tuning/`, git otherwise
+climbs out of the directory and answers for that checkout: on a dirty tree case
+8 built its reference under the checkout's `.ref-builds/` and registered a
+worktree there, and case 27's `git apply` skipped every path of the diff and
+exited 0.
 
 `test_tuner_gradient` is the fit's own guard and covers two things nothing in
 `tests/` could reach before S100: that the rows `load()` stores are the rows the
@@ -4205,6 +4227,15 @@ only after the baseline had run. S342's two went red on the tool as it stood:
 twelve malformed entries each ended in a traceback, six of them after the
 baseline, and an `unmeasured` row from a lone `(Timeout)`, a lone `(Not Run)`
 or a ctest that listed nothing carried no note.
+The sandbox's top, where a case writes its mutant list, has no `.git`, so the
+tool runs under `GIT_CEILING_DIRECTORIES` at the top's parent, and the case
+that reads that list as `outside any git tree` first shows that git finds no
+repository from there and fails by name when it does (S416): under a `TMPDIR`
+inside a checkout, each run that got as far as the list's header line asked
+that checkout about a list written at the top, and with `TMPDIR` under its
+gitignored `.tuning/` the header read `clean`. A run refused before that line
+asks git nothing about the list; every run gets the ceiling all the same, which
+is harmless there and simpler than choosing.
 
 **`test_mutant_anchors` holds the real list to the tree, in the fast suite
 (S338).** The file's second class, `MutantAnchorsTest`, reads `tools/mutants/`

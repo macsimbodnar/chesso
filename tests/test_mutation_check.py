@@ -288,6 +288,22 @@ def write_exec(path, text):
     os.chmod(path, 0o755)
 
 
+def ceiling_above(path):
+    """The GIT_CEILING_DIRECTORIES a directory with no .git is used under, S416.
+
+    The path's parent, so git looks in it and below and never above, then the
+    caller's own list, kept, and not needed. Either of two properties stops
+    git, for the reason `ceiling_above` in tests/test_fastchess_script.sh
+    gives: the normalized physical path, as `pwd -P` and `os.path.realpath`
+    print it, in any position, or any absolute path before the list's first
+    empty entry. The parent here has both: it stands first, and it is the
+    normalized physical path.
+    """
+    parent = os.path.realpath(os.path.dirname(os.path.abspath(path)))
+    inherited = os.environ.get("GIT_CEILING_DIRECTORIES", "")
+    return parent + (":" + inherited if inherited else "")
+
+
 class Sandbox:
     """A git repository, a linked worktree of it, and the three stubs."""
 
@@ -322,6 +338,16 @@ class Sandbox:
         self.src = os.path.join(self.worktree, "src", "x.cpp")
         # Every ctest call the tool makes, one line of arguments each.
         self.ctest_args = os.path.join(self.root, "ctest_args")
+        # The root has no .git, and a list written there is read as outside
+        # any git tree only while it is outside every checkout: under a TMPDIR
+        # inside one, git climbs out of the root and finds it (S416). A run
+        # that gets as far as the list's header line asks git about the list
+        # from where it lies, here for most cases; a run refused before that
+        # asks git nothing about the list. Every run is under this all the
+        # same: harmless where nothing asks about the list, and simpler than
+        # choosing. A case that needs the root outside proves it with
+        # `repository_from` first.
+        self.ceiling = ceiling_above(self.root)
 
     @staticmethod
     def git(cwd, *args):
@@ -334,12 +360,25 @@ class Sandbox:
             handle.write(body)
         return path
 
+    def repository_from(self, where):
+        """The git directory git finds from `where` under the sandbox's ceiling,
+        or "" when it finds none. An exported GIT_DIR is returned too, but the
+        sandbox's own setup has acted on it before this is asked, so this
+        does not keep one out."""
+        env = dict(os.environ)
+        env["GIT_CEILING_DIRECTORIES"] = self.ceiling
+        proc = subprocess.run(["git", "rev-parse", "--absolute-git-dir"],
+                              cwd=where, env=env, stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, text=True)
+        return proc.stdout.strip() if proc.returncode == 0 else ""
+
     def spawn(self, mutants, target=None, extra=()):
         """Popen rather than run: a case that signals the tool needs it alive."""
         env = dict(os.environ)
         env["PATH"] = self.stubs + os.pathsep + env["PATH"]
         env["MUT_SRC"] = self.src
         env["CTEST_ARGS_LOG"] = self.ctest_args
+        env["GIT_CEILING_DIRECTORIES"] = self.ceiling
         return subprocess.Popen(
             [sys.executable, TOOL, mutants, target or self.worktree, *extra],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
@@ -349,6 +388,7 @@ class Sandbox:
         env["PATH"] = self.stubs + os.pathsep + env["PATH"]
         env["MUT_SRC"] = self.src
         env["CTEST_ARGS_LOG"] = self.ctest_args
+        env["GIT_CEILING_DIRECTORIES"] = self.ceiling
         proc = subprocess.run(
             [sys.executable, TOOL, mutants, target or self.worktree, *extra],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
@@ -733,6 +773,11 @@ class MutationCheckTest(unittest.TestCase):
         not describe: load_mutants resolves it against this process's cwd, so
         the documented invocation reads the main tree's copy while the
         worktree's own is never opened."""
+        found = self.box.repository_from(self.box.root)
+        if found:
+            self.fail(f"the sandbox is inside a git checkout, git finds {found} "
+                      f"from {self.box.root}, so its list cannot be read as "
+                      "outside any git tree (S416)")
         outside = self.box.run(self.box.mutant_file(KILLED))
         self.assertRegex(outside.stdout,
                          r"list\s+\S+/mutants\.py\s+outside any git tree")
