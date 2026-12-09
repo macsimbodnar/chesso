@@ -78,3 +78,28 @@ One item added; nothing above is changed.
   `python3 -I -B tests/test_adocs_import_order.py .` with the Mac's `python3`, its version recorded: `-I` with `-c`
   leaving the current directory off `sys.path` there too. Seen on bash 5.2 and Python 3.12 on the workstation
   only. A red outcome is brought back to the coordinator before the Mac's next gated commit, as (4) does.
+
+## Amendment, 2026-12-07 (S415, by the coordinator's brief)
+
+One item added; nothing above is changed.
+
+- (9) Since S415 the gate test has seventeen parts: cases 1 to 43 are four, `base` 1 to 8, 10 to 17, 21 to 28 and
+  9, `sizes` 18 to 20, 29, 36 and 37, `numbers` 30 to 35 and `refs` 38 to 43; cases 44 to 56 are four, `standing`
+  48, 45, 46, 49 and 50, `stamps` 44, `table` 47, 52, 54 and 55, `overrides` 51, 53 and 56 (six new fast entries).
+  The same session runs `bash tests/test_gate_script.sh tools/gate.sh <part>` with `/bin/bash` for each of
+  `base`, `sizes`, `numbers`, `refs`, `standing`, `stamps`, `table`, `overrides` and `adocs`, as in (1), each
+  output and exit recorded under `adocs/data/` beside the others and named in the step file; (1)'s `all` run
+  passes through the same cases but not through what only the parts run. And it checks on bash 3.2, each by a run
+  of its own: (a) the history `stamps`, `table` and `overrides` rebuild before their cases -- case 45's V2 commit
+  and, in `table` and `overrides`, case 46's C1 -- whose preconditions print `44-56 V2 precondition` or `47-56 C1
+  precondition` when the history is not 45's or 46's: neither line may print, and each of those three parts must
+  end with no failure; (b) case 74's rows by a second name in each class, written in 3.2's forms but never run
+  there: `"${second74[@]}"` under `set -u`, `cmp -s` against a process substitution `<(git show ":<path>")`, a
+  `case` over `git ls-files -v`'s `h <path>` and `S <path>`, and the gate's ten `:(glob)` classes matching each
+  second name on the Mac's git, whose refusal must name all ten with their flags in git's order, by ref and under
+  `--message`; (c) the guard that holds those rebuilds to cases 45 and 46 by text, run in every part of the sixth
+  sandbox, written in 3.2's forms -- the test file read by itself line by line through `read -r`, leading blanks
+  stripped by `${line%%[![:space:]]*}`, here-strings, `IFS='|' read`, an optional third argument read as
+  `${3:-}` under `set -u` -- whose failure prints `the V2 replay` or `the C1 replay`: neither may print in
+  `standing`, `stamps`, `table`, `overrides` or (1)'s `all`. Seen on bash 5.2 on the workstation only. A red
+  outcome is brought back to the coordinator before the Mac's next gated commit, as (4) does.

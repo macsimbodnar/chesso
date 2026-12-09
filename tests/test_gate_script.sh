@@ -335,6 +335,10 @@
 #                                                             nothing called;
 #      flagged and its index blob; flagged and edited outside the classes,
 #      beside an untracked adocs/data/json.py              -> GATE-DONE
+#      a second file in each glob class, named outside any narrowing of the
+#      class to the first file's name, each flag in turn and edited, by ref
+#      and --message                                       -> GATE-FAILED naming
+#                                                             each (S415)
 #
 # The small remainders of S400, S405, in the seventh sandbox after case 64:
 #
@@ -364,20 +368,26 @@
 #                                                             the deadline
 #
 # Usage: test_gate_script.sh <gate.sh>
-#        [all|base|standing|tree|links|probe|stops|untracked|strays|inputs|doctest|adocs]
+#        [all|base|sizes|numbers|refs|standing|stamps|table|overrides|tree|links|
+#         probe|stops|untracked|strays|inputs|doctest|adocs]
 #
-# Eleven ctest entries share this file, each under the fast label's 60 s
-# limit: `base` runs cases 1 to 43, `standing` the shared sandbox and cases 44
-# to 56, `tree` cases 57 to 59, 63 and 64, `links` 62 and 71, `probe` 60 and
-# 61, `stops` 72 and 73, `untracked` 65, `strays` 66 and 67, `inputs` 68 and
-# 70, `doctest` 69, `adocs` 74, each part keeping its cases' order (S405 split
-# `tree` into `tree`, `probe` and `stops`; S408 split `links` from `tree` and
-# the eighth sandbox's cases five ways, each part to hold under half its limit
-# at nice 10 beside a nice-0 load that fills the machine), with the helpers
-# they borrow from the cases before them -- `write_log`, `block`, `called` and
-# `whole_chain` -- defined in all eleven.
-# `all`, the default, runs every case, as the mutant sets do. An unknown part
-# is refused.
+# Seventeen ctest entries share this file, each under the fast label's 60 s
+# limit: `base` runs cases 1 to 8, 10 to 17, 21 to 28 and 9, `sizes` 18 to
+# 20, 29, 36 and 37, `numbers` 30 to 35, `refs` 38 to 43, `standing` the
+# sixth sandbox and cases 48, 45, 46, 49 and 50, `stamps` 44, `table` 47, 52,
+# 54 and 55, `overrides` 51, 53 and 56, `tree` 57 to 59, 63 and 64, `links`
+# 62 and 71, `probe` 60 and 61, `stops` 72 and 73, `untracked` 65, `strays` 66
+# and 67, `inputs` 68 and 70, `doctest` 69, `adocs` 74, each part keeping its
+# cases' order (S405 split `tree` into `tree`, `probe` and `stops`; S408 split
+# `links` from `tree` and the eighth sandbox's cases five ways, each part to
+# hold under half its limit at nice 10 beside a nice-0 load that fills the
+# machine; S415 split `base` four ways and `standing` four ways, each part to
+# end inside its limit there), with the helpers they borrow from the cases
+# before them -- `write_log`, `block`, `called` and `whole_chain` -- defined
+# in all seventeen. `stamps`, `table` and `overrides` make the history cases
+# 45 and 46 leave, by those cases' own commands, where they do not run them.
+# `all`, the default, runs every case, as the mutant sets did up to S408's;
+# S415's runs each part. An unknown part is refused.
 
 set -uo pipefail
 
@@ -386,9 +396,10 @@ part="${2:-all}"
 failures=0
 
 case "$part" in
-  all | base | standing | tree | links | probe | stops | untracked | strays | inputs | doctest | adocs) ;;
+  all | base | sizes | numbers | refs | standing | stamps | table | overrides | tree | links | probe | stops | \
+    untracked | strays | inputs | doctest | adocs) ;;
   *)
-    echo "FAIL: part [$part] is none of all, base, standing, tree, links, probe, stops, untracked, strays, inputs, doctest, adocs" >&2
+    echo "FAIL: part [$part] is none of all, base, sizes, numbers, refs, standing, stamps, table, overrides, tree, links, probe, stops, untracked, strays, inputs, doctest, adocs" >&2
     exit 1
     ;;
 esac
@@ -555,7 +566,8 @@ commit "root
 Bench: 12345
 Co-Authored-By: nobody <nobody@example.invalid>" src/a.cpp
 
-# Cases 1 to 43 run under `all` and `base`, and the helpers among them that
+# Cases 1 to 43 run under `all` and, since S415, four parts -- `base`, `sizes`,
+# `numbers` and `refs`, each case in one -- and the helpers among them that
 # cases 44 on borrow are defined outside these `if`s, under every part.
 if [[ "$part" == all || "$part" == base ]]; then
 
@@ -948,6 +960,10 @@ if grep -q 'SPRT block' "$tmp/out.txt"; then
   fail "17: the gate checked a block that is not there"; show
 fi
 
+fi
+
+if [[ "$part" == all || "$part" == sizes ]]; then
+
 # 18. A commit adding a file over 20 MB is refused by name and size before
 #     the suite runs (DEC-235, S241). 21000000 bytes is over 20 MiB.
 head -c 21000000 /dev/zero > "$tmp/repo/docs/big_report.txt"
@@ -991,6 +1007,10 @@ fi
 if ! grep -q 'docs/staged_report.txt' "$tmp/out.txt"; then
   fail "20: the marker does not name the staged file"; show
 fi
+
+fi
+
+if [[ "$part" == all || "$part" == base ]]; then
 
 # --- A working-tree candidate, cases 21 to 24 (S256) -----------------------
 #
@@ -1219,6 +1239,10 @@ for row in "build Debug OFF here red" "build RelWithDebInfo OFF here red" \
 done
 rm -f "$tmp/repo_link"
 
+fi
+
+if [[ "$part" == all || "$part" == sizes ]]; then
+
 # --- A file that enters by rename, case 29 (S362, F07) ---------------------
 #
 # 29. A tracked file under the line, renamed and grown past it. Its own
@@ -1264,6 +1288,10 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
   fail "29: the committed rename past the line was not refused by ref, exit $status"; show
 fi
 rm -rf "$tmp/repo3"
+
+fi
+
+if [[ "$part" == all || "$part" == numbers ]]; then
 
 # --- Every number of the block against its log, cases 30 to 33 (S362, F08) --
 #
@@ -1405,6 +1433,10 @@ fi
 line_SPRT="$line_SPRT_ok"
 line_Log="Log | adocs/data/S999_sprt.log"
 
+fi
+
+if [[ "$part" == all || "$part" == sizes ]]; then
+
 # --- Entries the size loop must not trip on, cases 36 and 37 (S362) --------
 #
 # A scratch repository of its own, as for case 29.
@@ -1466,6 +1498,10 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
   fail "37: a link turned into a 21 MB file passed by ref, exit $status"; show
 fi
 rm -rf "$tmp/repo4"
+
+fi
+
+if [[ "$part" == all || "$part" == refs ]]; then
 
 # --- The tree a ref is judged on, and the parent it is judged against, cases
 # 38 to 41 (S350, 2026-12-01_adversarial-F04) -------------------------------
@@ -1843,7 +1879,7 @@ done
 rm -rf "$tmp/repo5"
 fi
 
-if [[ "$part" == all || "$part" == standing ]]; then
+if [[ "$part" == all || "$part" == standing || "$part" == stamps || "$part" == table || "$part" == overrides ]]; then
 
 # --- The standing and the cost at the ledger, cases 44 to 56 (S359, DEC-136) -
 #
@@ -1960,6 +1996,100 @@ standing6()
   printf 'Standing checked: "Where chesso stands", "What this costs" and "The ledger" are at the ledger at %s, "%s"' "$1" "$2"
 }
 
+# The V2 and C1 replays further on (S415) are cases 45's and 46's own commands
+# without their gate runs. They are held to them here, by text, in every part
+# that runs the sixth sandbox: `stamps`, `table` and `overrides`, which
+# replay, and `standing` and `all`, which run 45 and 46, so that a drift is
+# red whichever part runs, alone as `ctest` runs it or under `all`. A case's
+# lines run from its header to the `fi` that closes its part; a replay's run
+# between its two marker comments. In both, each line's leading blanks are
+# dropped, blank and comment lines skipped and a line starting `fail ` read as
+# `fail` alone, whatever follows on it. From a case's lines each gate run is
+# dropped: a line starting `status="$(run_gate_in `, whole, anything after it
+# on the line included, and, when the next line starts `if `, that `if` to its
+# `fi`, condition and body. From a replay's lines nothing more is dropped, and
+# a replay with a line, read so, naming `run_gate_in` is red: a replay holds
+# no gate run. Then the two must be the same lines in the same order.
+# Not held: a command put on a case's `status=` line, or in the condition or
+# body of the `if` that checks it, is not compared, though it can change the
+# history under `standing` and `all` and not in the parts that replay; what a
+# line calls -- a helper such as write_log or plan6, a variable -- is not
+# compared, and reaches both alike only while it is set by the code every
+# part of the sixth sandbox runs, before case 48's block, and changed by no
+# case (48 runs before 45 only in `standing` and `all`, and 44 between 45 and
+# 46 only under `all`); and nothing holds this guard: deleting it is green.
+# The FAIL labels start with no digit, so a mutant table that reads
+# `^FAIL: (\d+)` as a case credits them to none.
+self6="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+commands6()
+{
+  # commands6 <first line's prefix> <end> [keep]: the command lines, read as
+  # above, of the block whose first line starts with the prefix, to <end>:
+  # `fi`, the depth-0 `fi` closing a case's part, or a marker line; with
+  # `keep`, a replay's, its gate runs not dropped
+  local start="$1" end="$2" keep="${3:-}" line t inside=0 depth=0 skip=0 drop=0 out=""
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    if [[ $inside -eq 0 ]]; then
+      [[ "$line" == "$start"* ]] && inside=1
+      continue
+    fi
+    t="${line#"${line%%[![:space:]]*}"}"
+    if [[ $skip -gt 0 ]]; then
+      case "$t" in
+        "if "*) skip=$((skip + 1)) ;;
+        fi) skip=$((skip - 1)) ;;
+      esac
+      continue
+    fi
+    if [[ $drop -eq 1 ]]; then
+      drop=0
+      if [[ "$t" == "if "* ]]; then
+        skip=1
+        continue
+      fi
+    fi
+    if [[ "$end" == fi ]]; then
+      if [[ "$line" == fi ]]; then
+        [[ $depth -eq 0 ]] && break
+        depth=$((depth - 1))
+      elif [[ "$line" == "if "* ]]; then
+        depth=$((depth + 1))
+      fi
+    elif [[ "$line" == "$end" ]]; then
+      break
+    fi
+    [[ -z "$t" || "$t" == "#"* ]] && continue
+    case "$t" in
+      'status="$(run_gate_in '*) [[ -n "$keep" ]] || { drop=1; continue; } ;;
+      "fail "*) t=fail ;;
+    esac
+    out="$out$t$nl"
+  done < "$self6"
+  printf '%s' "$out"
+}
+for row6 in "45|V2|  # the replay of case 45, from here|  # the replay of case 45, to here" \
+           "46|C1|  # the replay of case 46, from here|  # the replay of case 46, to here"; do
+  IFS='|' read -r case6 made6 from6 to6 <<< "$row6"
+  held6="$(commands6 "# $case6. " fi)"
+  replay6="$(commands6 "$from6" "$to6" keep)"
+  if [[ "$(grep -c "^# $case6\. " "$self6")" -ne 1 || -z "$held6" || -z "$replay6" ]]; then
+    fail "the $made6 replay: case $case6's header is not once in $self6, or its commands or the replay's markers were not found"
+  elif [[ "$replay6" == *run_gate_in* ]]; then
+    fail "the $made6 replay runs the gate, which a replay of case $case6 less its gate runs never does: [$(printf '%s\n' "$replay6" | grep run_gate_in | head -n 1)]"
+  elif [[ "$held6" != "$replay6" ]]; then
+    n6=0
+    first6=""
+    while IFS= read -r line6; do
+      n6=$((n6 + 1))
+      [[ "$line6" == "$(printf '%s\n' "$replay6" | sed -n "${n6}p")" ]] || { first6="$line6"; break; }
+    done <<< "$held6"
+    [[ -n "$first6" ]] || n6=$((n6 + 1))
+    fail "the $made6 replay is not case $case6's commands less its gate runs, from line $n6: case $case6 [${first6:-(ends)}], the replay [$(printf '%s\n' "$replay6" | sed -n "${n6}p")]"
+  fi
+done
+
+if [[ "$part" == all || "$part" == standing ]]; then
+
 # 48. A commit before the start, by ref: V1, whose plan.md carries no stamp,
 #     is not refused for want of one, and says the rule did not bind. S0, the
 #     start, is bound and judged at its parent V1, whose ledger its stamps are
@@ -2004,6 +2134,32 @@ block_v2="$(ledger6 --rev HEAD)"
 if [[ "$stamp_v2" != "from the ledger at $((seed_rows6 + 2)) rows, the last S991 (\`${v2:0:7}\`)" ]]; then
   fail "45 precondition: V2's ledger stamps [$stamp_v2]"
 fi
+
+fi
+
+# V2, made as case 45 makes it, for the parts that run a case after 45 and
+# not 45 (S415): `stamps` runs 44, `table` and `overrides` 47 and 51 to 56,
+# each on the history 45 leaves -- V2 at HEAD, its stamp and its ledger -- as
+# under `all`. 45's commands without its gate runs, which read and write
+# nothing the history holds, its precondition among them under a label of
+# its own; held to case 45 line by line between the markers (above).
+if [[ "$part" == stamps || "$part" == table || "$part" == overrides ]]; then
+  # the replay of case 45, from here
+  write_log "$tmp/repo6/adocs/data/S991_sprt.log" 8b8b8b8
+  echo v2 >> "$tmp/repo6/docs/notes.md"
+  stage6
+  block6 "Record S991's H1 for the second sandbox verdict" 8b8b8b8 adocs/data/S991_sprt.log > "$tmp/message.txt"
+  r6 commit -q -F "$tmp/message.txt"
+  v2="$(r6 rev-parse --short HEAD)"
+  stamp_v2="$(ledger6 --rev HEAD --stamp)"
+  block_v2="$(ledger6 --rev HEAD)"
+  if [[ "$stamp_v2" != "from the ledger at $((seed_rows6 + 2)) rows, the last S991 (\`${v2:0:7}\`)" ]]; then
+    fail "44-56 V2 precondition: V2's ledger stamps [$stamp_v2]"
+  fi
+  # the replay of case 45, to here
+fi
+
+if [[ "$part" == all || "$part" == stamps ]]; then
 
 # 44. The commit after the verdict, plan.md untouched: both stamps and the
 #     table a row behind the ledger at HEAD. Refused naming all three, before
@@ -2077,6 +2233,10 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
   fail "44/no ledger: a parent whose ledger does not print was not refused naming tools/ledger.py, exit $status: [$(called)]"; show
 fi
 
+fi
+
+if [[ "$part" == all || "$part" == standing ]]; then
+
 # 46. Both sections re-derived and stamped at V2's ledger, the table
 #     regenerated: staged, it passes through the whole chain. plan.md is read
 #     from the index, the tree the commit will hold: the right copy staged and
@@ -2114,6 +2274,34 @@ if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
   fail "46: the re-derived commit, by ref, did not pass at HEAD^'s ledger, exit $status"; show
 fi
 
+fi
+
+# C1, made as case 46 makes it, for the parts that run a case after 46 and
+# not 46 (S415): `table` and `overrides`, on the history 46 leaves -- C1 at
+# HEAD on the branch, both sections stamped at V2's ledger and the table its
+# output -- as under `all`. 46's commands without its gate runs, the stale
+# copies it writes and stages before the right one among them; held to case
+# 46 line by line between the markers (above). Then the precondition, that
+# the checkout is C1's and clean and the ledger at C1 V2's.
+if [[ "$part" == table || "$part" == overrides ]]; then
+  # the replay of case 46, from here
+  plan6 "$stamp_v2" "$stamp_v2" "$block_v2"
+  stage6
+  printf 'Re-derive the standing and the cost at the second verdict\n' > "$tmp/message.txt"
+  plan6 "$stamp_v1" "$stamp_v1" "$(ledger6 --rev "$v1")"
+  stage6
+  plan6 "$stamp_v2" "$stamp_v2" "$block_v2"
+  stage6
+  r6 commit -q -F "$tmp/message.txt"
+  c1="$(r6 rev-parse --short HEAD)"
+  # the replay of case 46, to here
+  if ! r6 diff --quiet HEAD -- || [[ "$(ledger6 --rev HEAD --stamp)" != "$stamp_v2" ]]; then
+    fail "47-56 C1 precondition: the checkout is not C1's, clean, or the ledger at C1 is not V2's"
+  fi
+fi
+
+if [[ "$part" == all || "$part" == table ]]; then
+
 # 47. The table or the figures edited by hand, staged over C1: a row's games, a
 #     figure of the paragraph, a row dropped, a row typed in as the next
 #     verdict's would be -- refused naming "The ledger" and the two counts,
@@ -2149,6 +2337,10 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
    || ! grep -qF 'plan.md has no "The ledger" section' "$tmp/out.txt"; then
   fail "47/section gone: a plan.md whose ledger section is renamed away was not refused for it, exit $status: [$(called)]"; show
 fi
+
+fi
+
+if [[ "$part" == all || "$part" == standing ]]; then
 
 # 49. <ref> where HEAD holds the ref's tree and two rows more: T, on a side
 #     branch from V2, records a third verdict and changes no file, so a
@@ -2192,6 +2384,10 @@ if [[ "$(grep -c '^standing_start=' "$gate_script")" -ne 1 ]] \
   fail "50: standing_start [$start50] is not the full sha of a commit of $src_root, an ancestor of HEAD, subjected [$golden_start_subject]"
 fi
 
+fi
+
+if [[ "$part" == all || "$part" == overrides ]]; then
+
 # 51. An override row whose 40-hex sha closes no verdict -- S0's, a commit
 #     with no block, standing in for a typo -- staged over C1, plan.md at C1's
 #     ledger (S359's fast check, F1). Held to its parent alone it passed, and
@@ -2222,6 +2418,10 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
   fail "51: the row, committed past the gate, passed by ref, exit $status: [$(called)]"; show
 fi
 r6 reset -q --hard "$c1"
+
+fi
+
+if [[ "$part" == all || "$part" == table ]]; then
 
 # 52. A verdict whose subject names no step: the block whole over its log,
 #     under "Record the H1 for a demo rule, step id left out". DEC-220's check
@@ -2263,6 +2463,10 @@ if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
   fail "52: the verdict naming its step did not pass by ref, exit $status"; show
 fi
 r6 reset -q --hard "$c1"
+
+fi
+
+if [[ "$part" == all || "$part" == overrides ]]; then
 
 # 53. A verdict whose subject names its step and reads out garbled, and the
 #     commits its correction costs. V3, "Ship S994's demo rule on its H1
@@ -2334,6 +2538,10 @@ if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(called)" != "$whole_chain
 fi
 r6 reset -q --hard "$c1"
 
+fi
+
+if [[ "$part" == all || "$part" == table ]]; then
+
 # 54. By ref with HEAD on another commit (S359's fast check, F4): HEAD
 #     detached at V2, whose plan.md is stamped at V1, and the index and the
 #     working tree read to C1's tree, the checkout S350's tree check accepts for
@@ -2364,6 +2572,10 @@ if [[ "$status" -ne 0 || "$(done_markers)" -ne 1 ]] \
 fi
 r6 checkout -q -f "$branch6"
 
+fi
+
+if [[ "$part" == all || "$part" == overrides ]]; then
+
 # 56. The table's header line is compared with the rest (R14 of S359's fast
 #     check): a seventh column on it, past the two cells the table's range
 #     starts on, staged over C1 with both stamps right, is refused naming "The
@@ -2386,6 +2598,7 @@ if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
   fail "56: the bent header, committed past the gate, was not refused by ref naming --rev <ref>^, exit $status: [$(called)]"; show
 fi
 r6 reset -q --hard "$c1"
+fi
 rm -rf "$tmp/repo6"
 fi
 
@@ -4180,6 +4393,56 @@ for row in "untouched|each class" "edited|outside the classes"; do
   done
   rm -f "$tmp/repo8/adocs/data/json.py"
   unflag74 "${paths74[@]}"
+done
+# Since S415, each glob class by a second name (S408's fast check, F1). With
+# one file in a class, a gate whose class was narrowed to that file's name --
+# adocs/plan.md for every .md directly under adocs/, `*_reading.txt` for every
+# .txt, `S*.sh` for every .sh -- passed every row above, and left unasked the
+# files the suite reads there under other names, adocs/specs.md among them. So
+# a second file in each glob class, its name sharing with the first nothing a
+# narrowing could keep but the directory and the suffix: no leading S, no
+# 999, no part of the first's stem. Committed after the rows above, which run
+# on the tree they ran on before. Rows: the ten flagged in turn, from
+# assume-unchanged and then from skip-worktree, so each carries each flag
+# once, and edited. Each time git status names nothing, and each file is not
+# its index blob and carries its flag (the precondition); refused each way
+# naming every path, its flag and why, before the suite, in each mode's
+# words, with the remedy.
+second74=(adocs/data/match.pgn adocs/data/measure.sh adocs/data/oracle.json adocs/data/pairs.py
+          adocs/data/positions.txt adocs/data/probe.cpp adocs/data/table.tsv
+          adocs/plan_current/open.md adocs/plan_todo/later.md adocs/specs.md)
+for path in "${second74[@]}"; do
+  echo "s415 $path" > "$tmp/repo8/$path"
+done
+r8 add -- "${second74[@]}"
+r8 commit -q -m "S415's second file in each class"
+if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+  fail "74/second precondition: the sandbox is not clean after committing the second files"
+fi
+for first in assume-unchanged skip-worktree; do
+  flag74 edited "$first" "${second74[@]}"
+  if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+    fail "74/second from $first precondition: git status names a change"
+  fi
+  for path in "${second74[@]}"; do
+    if cmp -s "$tmp/repo8/$path" <(r8 show ":$path"); then
+      fail "74/second from $first precondition: $path is its index blob"
+    fi
+    case "$(r8 ls-files -v -- "$path")" in
+      "h $path" | "S $path") ;;
+      *) fail "74/second from $first precondition: $path carries no flag: [$(r8 ls-files -v -- "$path")]" ;;
+    esac
+  done
+  for how in ref message; do
+    gate74 "$how" "second from $first"
+    holder74="HEAD"
+    [[ "$how" == ref ]] || holder74="the staged tree"
+    if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+       || ! grep -qF "GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so $holder74 is not what the suite would run: [$named74]; $remedy8" "$tmp/out.txt"; then
+      fail "74/second from $first/$how: not refused naming every second file, its flag and why before the suite in its mode's words with the remedy, [$named74], exit $status: [$(called)]"; show
+    fi
+  done
+  unflag74 "${second74[@]}"
 done
 fi
 rm -rf "$tmp/repo8"

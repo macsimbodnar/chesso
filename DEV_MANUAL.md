@@ -1830,7 +1830,8 @@ and 55 (the start printed by seven digits), 51, 52, 53 and 56.
 limit: `test_gate_script` passes `base`, cases 1 to 43 as before S359, and
 `test_gate_standing` passes `standing`, the shared sandbox and cases 44 to 56,
 with the three helpers they borrow -- `write_log`, `called`, `whole_chain` --
-defined in both; no argument, `all`, runs every case, as the mutant set does.
+defined in both; no argument, `all`, runs every case, as the mutant sets did
+until S415's, which runs each part.
 S400 added a third, below.
 In one entry the file read 34.5 to 36.5 s by hand at load 1.0 to 1.4 and 35.8
 and 34.2 s under `ctest` in S359's first gate run, more than half the limit
@@ -2174,6 +2175,29 @@ Each row first shows `git status` naming nothing and no file its index blob.
 `352292f`'s gate reads 4 failures in it, the two refused rows passing both
 ways to `GATE-DONE`, and its green rows pass there, as they must.
 
+**Since S415 case 74 asks each glob class by a second name** (S408's fast
+check, F1). With one file in a class, a gate whose class was narrowed to that
+file's name passed the whole gate test: `adocs/plan.md` for every `.md`
+directly under `adocs/` (K09) left `adocs/specs.md` unasked, which
+`test_plan_params` reads. So, committed after S408's rows, a second file in
+each of the ten glob classes, its name sharing with the first only the
+directory and the suffix -- `adocs/specs.md`, `plan_todo/later.md`,
+`plan_current/open.md`, and under `adocs/data/` `pairs.py`, `measure.sh`,
+`table.tsv`, `positions.txt`, `match.pgn`, `oracle.json` and `probe.cpp` --
+all ten flagged and edited, from assume-unchanged and then from
+skip-worktree: each time refused by ref and under `--message` before the
+suite, naming all ten with their flags in git's order, in each mode's words,
+with the remedy. Each row first shows `git status` naming nothing, no file its
+index blob and each carrying its flag. Seen red first on ten cuts of the gate,
+each narrowing one class to the first file case 74 planted in it: the fast
+check's K09, K11 (`*_reading.txt` for every `.txt`) and K17 (`S*.sh` for every
+`.sh`), and the step's own seven, each other class as its first file's literal
+name; each fails the `adocs` part on the four new rows alone, its refusals
+naming every second file but its own class's, and passed it before them. The
+shipped gate passes them, as it must:
+S415 does not edit it. The S219 log is a literal of one file, with no second
+name to give.
+
 **Five more `ctest` entries since S408, `test_gate_links`,
 `test_gate_untracked`, `test_gate_strays`, `test_gate_doctest` and
 `test_gate_adocs`**, each `fast` with the 60 s limit. `links` runs cases 62
@@ -2254,6 +2278,168 @@ gate:
 ```bash
 CLANG_FORMAT_MAJOR=22 python3 -I -B adocs/data/S408_script_mutants.py .tuning/gate_mutants --run 4 \
     > adocs/data/S408_script_mutants.txt
+```
+
+That command is S408's and stays its evidence; since S415 the set to run is
+the next one.
+
+**Six more `ctest` entries since S415, `test_gate_sizes`,
+`test_gate_numbers`, `test_gate_refs`, `test_gate_stamps`, `test_gate_table`
+and `test_gate_overrides`**, each `fast` with the 60 s limit, since `base`
+and `standing` did not end inside theirs at nice 10 beside 12 busy loops at
+nice 0 (above). Cases 1 to 43 are four parts: `base` (`test_gate_script`) 1
+to 8, 10 to 17, 21 to 28 and 9, `sizes` 18 to 20, 29, 36 and 37, `numbers` 30
+to 35, `refs` 38 to 43. Cases 44 to 56 are four: `standing` 48, 45, 46, 49
+and 50, `stamps` 44, `table` 47, 52, 54 and 55, `overrides` 51, 53 and 56.
+Each keeps its cases' text and order, and `all` runs every case in the order
+it did. Cases share what the cases before them leave, so the cuts follow what
+each reads: 28 reads the second repository 10 makes, both `base`; 32 to 35
+the lines 31 saves and 31 the commit 30 makes, all `numbers`; 49 the side
+branch it makes itself. Only the sixth sandbox's history could not be cut that
+way: every case after 45 reads V2, the commit 45 makes, and 47 and 51 to 56
+read C1, the one 46 makes. So `stamps`, `table` and `overrides` first make V2,
+and `table` and `overrides` C1, by 45's and 46's own commands without their
+gate runs, each then checking the state it leaves (V2's ledger stamp; C1 at
+HEAD, the checkout clean, the ledger at C1 V2's); `all` never runs them. A
+guard outside every case holds each replay to its case by text, in every part
+that runs the sixth sandbox -- the three that replay, and `standing` and
+`all`, which run 45 and 46 -- so a drift is red whichever part runs, alone as
+`ctest` runs it or under `all` (S415's fast check, F1). It reads the test file
+itself: a case's lines from its header to the `fi` that closes its part, a
+replay's between its two marker comments, in both leading blanks dropped,
+blank and comment lines skipped, and a line starting `fail ` read as `fail`
+alone, whatever follows on it. From a case's lines each gate run is dropped: a
+line starting `status="$(run_gate_in `, whole, anything after it on the line
+included, and, when the next line starts `if `, that `if` to its `fi`,
+condition and body. From a replay's lines nothing more is dropped, and a
+replay with a line, read so, naming `run_gate_in` fails `the V2 replay runs
+the gate ...` (or C1's): a replay holds no gate run (the second fast check,
+F1). Then the two must be the same lines in the same order, or it fails `the
+V2 replay is not case 45's commands ...` (or C1's, 46's) naming the first line
+apart. What it holds: any command line of 45 or 46 outside its gate runs, or
+any command line of a replay, edited, added or dropped on one side only -- the
+fast check's six drifts (45's notes text, its verdict id, its candidate sha, a
+file added; 46's message, one more change committed), a replay edited alone,
+and a gate run or a command on a `status=` line added to a replay -- each red
+in every part that runs it, where without the guard the six were green in the
+four standing parts, and without the replay's side kept whole the last two
+green in all five. What it does not hold: a command put on a case's `status=`
+line, or in the condition or body of the `if` that checks it, is not compared,
+though it can change the history under `standing` and `all` and not in the
+parts that replay (the second check's `r6 commit --allow-empty` on 46's last
+gate run: HEAD past C1 under `standing` and `all`, every case green); what
+follows `fail "...";` on a line starting `fail `, which runs only on a
+failure; and what a line calls -- `write_log`, `block6`, `stage6`, `plan6`,
+`ledger6`, any helper, any variable -- which is not compared and reaches both
+alike only while it is set by the code every part of the sixth sandbox runs,
+before case 48's block, and changed by no case: 48 runs before 45 only in
+`standing` and `all`, and 44 between 45 and 46 only under `all`, so a helper
+redefined or a variable set there reaches a case and not its replay. Nothing
+holds the guard itself: deleting it is green. Its FAIL labels start with no
+digit, so a mutant table reading
+`^FAIL: (\d+)` credits them to no case. Checked two
+ways: each variable and sandbox path a case reads traced to the case, or the
+code every part runs, that last wrote it, under `all` and under its part, the
+two rebuilt commits the only difference; and the state at the start of each
+of cases 1 to 56 -- the block lines the cases borrow, and the sixth sandbox's
+subjects, status, flags, files, `plan.md` and variables -- dumped under `all`
+and under its part, the same but for what no case of that part reads: the
+second repository outside `base`, the side branch where 49 does not run, and
+the first sandbox's HEAD subject, on which 18 and 30 commit and which no other
+case of theirs reads. By hand at nice 10, each part and the whole file, three
+runs each, S408's tree and S415's, interleaved: near idle, 2026-12-07 07:34 to
+07:58 (load 0.4 to 1.3, the disk's I/O pressure 53 to 92 %, cause not found:
+it read 85 to 96 % at 13:12 with nothing of the gate test running, the one
+visible writer then `jbd2/dm-1-8`, and an earlier 10 s sample found no
+process writing over 1 MB; these near-idle times are about a third longer than an
+hour before), and beside 12 busy loops at nice 0, 07:58 to
+09:17 (load 12.8 to 14.4):
+
+| part | cases | near idle, S408 | near idle, S415 | loops, S408 | loops, S415 |
+|---|---|---|---|---|---|
+| `all` | every case | 112.1 to 112.9 s | 112.9 to 117.8 s | 374.2 to 376.5 s | 381.6 to 383.3 s |
+| `base` | 1 to 8, 10 to 17, 21 to 28, 9 | 27.2 to 29.9 s | 9.4 to 10.0 s | 105.1 to 106.7 s | 28.9 to 29.8 s |
+| `sizes` | 18 to 20, 29, 36, 37 | -- | 2.6 to 2.8 s | -- | 20.9 to 22.4 s |
+| `numbers` | 30 to 35 | -- | 9.9 to 11.8 s | -- | 32.9 to 33.6 s |
+| `refs` | 38 to 43 | -- | 7.0 to 8.0 s | -- | 21.7 to 22.2 s |
+| `standing` | 48, 45, 46, 49, 50 | 15.9 to 16.0 s | 4.4 to 4.6 s | 122.7 to 125.8 s | 31.7 to 35.2 s |
+| `stamps` | 44 | -- | 4.4 to 4.7 s | -- | 39.0 to 41.4 s |
+| `table` | 47, 52, 54, 55 | -- | 4.5 to 5.1 s | -- | 32.8 to 33.9 s |
+| `overrides` | 51, 53, 56 | -- | 4.2 to 4.3 s | -- | 34.1 to 36.2 s |
+| `tree` | 57 to 59, 63, 64 | 4.0 to 4.3 s | 3.6 to 4.7 s | 12.0 to 12.2 s | 11.9 to 12.4 s |
+| `links` | 62, 71 | 8.3 to 9.5 s | 8.3 to 9.0 s | 23.6 to 25.3 s | 24.6 to 24.9 s |
+| `probe` | 60, 61 | 18.4 to 18.7 s | 18.2 to 18.9 s | 24.4 to 24.9 s | 24.4 to 25.0 s |
+| `stops` | 72, 73 | 15.4 to 15.9 s | 15.2 to 15.7 s | 24.0 to 24.5 s | 24.1 to 24.2 s |
+| `untracked` | 65 | 4.1 to 5.0 s | 4.7 to 4.9 s | 14.3 to 14.5 s | 14.3 to 14.7 s |
+| `strays` | 66, 67 | 4.1 to 4.4 s | 4.0 to 4.8 s | 14.2 to 16.2 s | 15.9 to 16.4 s |
+| `inputs` | 68, 70 | 6.9 to 7.7 s | 7.2 to 7.5 s | 20.7 to 20.9 s | 20.5 to 20.8 s |
+| `doctest` | 69 | 7.5 to 7.8 s | 7.5 to 8.0 s | 21.5 to 21.8 s | 21.4 to 21.8 s |
+| `adocs` | 74 | 4.4 to 5.2 s | 6.3 to 6.7 s | 13.1 to 13.5 s | 18.5 to 19.0 s |
+
+Every part ends inside its limit beside the loops, the slowest `stamps` at
+41.4 s, where S408's `base` read 105.1 to 106.7 s and `standing` 122.7 to
+125.8 s; every exit 0. The S415 columns are S415's first tree, interleaved
+with S408's, but for the four parts of the sixth sandbox, whose rows are the
+file as shipped, the replay guard in it, timed alone at nice 10, three runs
+each, 2026-12-09 00:40 to 00:49: near idle (load 1.0 to 1.2, I/O pressure 72
+to 93 %), then beside the same 12 loops after a 60 s warm-up (load 8.0 to
+13.6, I/O pressure 22 to 31 %). Interleaved with S408's, the first tree beside
+the loops read `standing` 32.3 to 34.0 s, `stamps` 38.6 to 40.4, `table` 32.5
+to 33.6 and `overrides` 33.7 to 34.3; the shipped file's are not interleaved
+with those, so the difference is not read as the guard's cost. The `all` row
+is the first tree, before the guard, which runs there too. Interleaved, the
+eight parts that were two cost about a tenth more together near idle, each
+building its sandbox for itself: by the means, 30.7 s against `base`'s 28.8,
+and 18.4 s against `standing`'s 15.9, the two replays among them. `adocs`
+reads 5 s more beside the loops for S415's rows.
+
+**Since S415 the set is `adocs/data/S415_script_mutants.py`**: S408's 376,
+read from its file, each cut as S408's script writes it (the files byte for
+byte), and S415's G279 to G288, each glob class of S408's rule narrowed so
+that the first file case 74 plants in it is still asked and a second name is
+not -- G279 to G281 S408's fast check's K09, K11 and K17, G282 to G288 the
+other seven classes each as its first file's literal name -- the classes read
+from the gate's own call and the first files from case 74, a class or a file
+not found once a hard error. Each gate cut runs against every part
+`tests/CMakeLists.txt` registers, each alone as `ctest` runs it, where S408's
+ran `all`, and against the audit gate test; each ledger cut against
+`tests/test_ledger.py` and the four parts cases 44 to 56 run in, their union
+one column; the root, guard and import cuts each prepared as S404's, S405's
+and S408's scripts prepare them, and run by S415's own runner, so that every
+run of every row is read as one of three ends (S415's fast check, F2): an
+assertion (a FAIL or ERROR line, its case or test in the column, a kill); a
+crash (non-zero or a signal with no such line, `exit<n>@<where>`, <where> the
+part, `audit`, `ledger`, `guard` or `imports`, a kill counted apart, as every
+earlier table counted a non-zero exit); a timeout (still running after 600 s,
+its process tree killed, `timeout@<where>`, never a kill, and the run exits
+1). The tree is found through `/proc`, so the timeout path is Linux-only. A
+gate-test FAIL line is read by `^FAIL: (\d+)`, as every table since S359 has
+read it: a label that starts with digits is credited to the first case number
+it names, in a part where that case does not run as well (`44-56 V2
+precondition` credits 44 in `table` and `overrides`); the replay guard's
+label starts with none and credits no case.
+`--table` reads every row of S408's table, prints each, and refuses unless
+the rows read are every row the file holds, id by id, and its header's count.
+All 386 are killed, every one by an assertion, no crash and no timeout, in 124
+minutes at four jobs at nice 10 from a clone of the staged tree, the final
+test file and script in it, every row run by S415's runner (2026-12-09 00:50
+to 02:55, load 1.92 to 4.93, nothing else of S415's alongside): G279 to G288
+each by case 74 alone, and every row of S408's table, 376, red on exactly the
+cases and tests it names there, no column gaining or losing one, S400's G128
+by 64 alone; and every row's columns as in S415's second run (2026-12-07 14:15
+to 16:22, the guard in round two's form) and its first (09:39 to 11:45, before
+the guard, the C, P and I rows then run by the earlier scripts' runner), none
+moved (`adocs/data/S415_script_mutants.txt`, which the script writes whole).
+Not cut, as the docstring says why: the S219 log's `:(literal)` magic, a class
+of one file; and every cut S408's table names as not cut. Run them after any
+edit to `gate.sh`, `ledger.py`, the root's `.clang-format-ignore`, the process
+guard (`tests/test_src_starts_no_process.py`, not the replay guard above), the
+import order or the gate test's parts, from the root of a clone whose HEAD is
+the tree, with `CLANG_FORMAT_MAJOR` set as for the gate:
+
+```bash
+CLANG_FORMAT_MAJOR=22 python3 -I -B adocs/data/S415_script_mutants.py .tuning/gate_mutants --run 4 \
+    > adocs/data/S415_script_mutants.txt
 ```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position

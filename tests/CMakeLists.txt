@@ -530,12 +530,37 @@ set_tests_properties(test_rating_script PROPERTIES LABELS "fast" TIMEOUT 60)
 # by rename (F07) and every number of DEC-220's block (F08). Since S350 a binary
 # that benches what the checkout holds covers the tree a ref is judged on, a
 # cached --build-parent binary and a block's log by ref
-# (2026-12-01_adversarial-F04). Cases 1 to 43 here, the `base` part; S359's
-# cases 44 to 56 are the next entry's, and S400's 57 on the one after.
+# (2026-12-01_adversarial-F04). Cases 1 to 43 were the `base` part until
+# S415; S359's cases 44 to 56 are the `standing` entries', and S400's 57 on
+# the ones after. Since S415 this entry runs cases 1 to 8, 10 to 17, 21 to 28
+# and 9: the signature, the block's six lines, the working-tree candidate and
+# the suite itself, 28 reading the second repository 10 makes.
 add_test(NAME test_gate_script
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh base)
 set_tests_properties(test_gate_script PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S415: the rest of cases 1 to 43, three entries, because the one `base` part
+# timed out at nice 10 beside 12 busy loops at nice 0 (S408 read 102.5 to
+# 106.7 s of its 60 there by hand). `sizes` runs 18 to 20, 29, 36 and 37, the
+# size line and the entries it must read right; `numbers` 30 to 35, every
+# number of the block against its log, one chain on case 31's saved lines;
+# `refs` 38 to 43, the tree a ref is judged on and the cached parent, in their
+# own repository. Split, by hand under that load, three runs each (S415):
+# `base` 28.9 to 29.8 s, `sizes` 20.9 to 22.4, `numbers` 32.9 to 33.6, `refs`
+# 21.7 to 22.2.
+add_test(NAME test_gate_sizes
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh sizes)
+set_tests_properties(test_gate_sizes PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_numbers
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh numbers)
+set_tests_properties(test_gate_numbers PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_refs
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh refs)
+set_tests_properties(test_gate_refs PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S359, DEC-136: the same file's `standing` part, cases 44 to 56 -- plan.md's
 # standing, cost and ledger held to the ledger at the parent, the ledger the
@@ -543,11 +568,37 @@ set_tests_properties(test_gate_script PROPERTIES LABELS "fast" TIMEOUT 60)
 # standing_start held to this repository's history as a golden, which is why
 # it needs the git checkout. An entry of its own because the two parts in one
 # ran 35 to 38 s of the 60 s limit near idle before the cases after S359's fast
-# check were added, and neither limit is raised.
+# check were added, and neither limit is raised. Since S415 this entry runs
+# 48, 45, 46, 49 and 50, and three more share the sixth sandbox.
 add_test(NAME test_gate_standing
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh standing)
 set_tests_properties(test_gate_standing PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S415: the rest of cases 44 to 56, three entries, because the one `standing`
+# part timed out at nice 10 beside 12 busy loops at nice 0 (S408 read 125.5 to
+# 130.7 s of its 60 there by hand). Every case after 45 reads the commit V2
+# that 45 makes, and 47 and 51 to 56 the commit C1 that 46 makes, so each of
+# these entries first makes them by those cases' own commands. `stamps` runs
+# 44, a commit a row behind the ledger and each stamp bent; `table` 47, 52, 54
+# and 55, the table edited by hand, a verdict naming no step, and by ref with
+# HEAD elsewhere; `overrides` 51, 53 and 56, an override row, a garbled
+# subject's correction (53 calling a function 51 defines), and the table's
+# header line. Split, by hand under that load, three runs each, the file as
+# shipped (S415): `standing` 31.7 to 35.2 s, `stamps` 39.0 to 41.4, `table`
+# 32.8 to 33.9, `overrides` 34.1 to 36.2.
+add_test(NAME test_gate_stamps
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh stamps)
+set_tests_properties(test_gate_stamps PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_table
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh table)
+set_tests_properties(test_gate_table PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_overrides
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh overrides)
+set_tests_properties(test_gate_overrides PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S400: the same file's `tree` part, cases 57 to 64 -- an untracked or ignored
 # file under src/ and a path an index flag hides, refused in both modes; a
