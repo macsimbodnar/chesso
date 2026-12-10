@@ -1,0 +1,192 @@
+commit 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+decisions read: DEC-406 to DEC-421, 16 entries
+blocks asking the owner: 80, in 40 sections
+
+line	section	ids named	decisions in range naming one of them
+19	2026-12-10 19:16	S403 S413 S419	DEC-406, DEC-409
+30	2026-12-10 16:12	S421	DEC-410
+38	2026-12-10 04:39	S357 S415 S416 S417	DEC-410, DEC-420
+40	2026-12-10 04:39	DEC-406 S126 S351 S417 S420	DEC-406, DEC-409, DEC-410, DEC-413, DEC-421
+48	2026-12-10 01:57	S416	DEC-420
+49	2026-12-10 01:57	DEC-405	DEC-407
+52	2026-12-10 01:57	-	no decision in range
+53	2026-12-10 01:57	S419	DEC-409
+54	2026-12-10 01:57	DEC-406 S126 S351 S357 S417 S420	DEC-406, DEC-409, DEC-410, DEC-413, DEC-421
+60	2026-12-09 13:45	-	no decision in range
+61	2026-12-09 13:45	-	no decision in range
+62	2026-12-09 13:45	S228 S417 S418	DEC-410, DEC-421
+70	2026-12-09 04:45	S405 S408	DEC-410
+93	2026-12-06 23:46	DEC-404 S408	DEC-410, DEC-419
+102	2026-12-06 23:31	S413	no decision in range
+108	2026-12-06 23:16	S385 S412	DEC-411, DEC-412, DEC-413
+114	2026-12-06 22:08	S385 S386 S392	DEC-408, DEC-411, DEC-412, DEC-413, DEC-414
+116	2026-12-06 22:08	DEC-104 S126 S385 S392	DEC-406, DEC-411, DEC-412, DEC-413, DEC-414
+119	2026-12-06 22:08	DEC-265 S385	DEC-411, DEC-412, DEC-413
+121	2026-12-06 22:08	DEC-016 DEC-084 DEC-104 DEC-105 DEC-131 S009 S124 S126 S385 S386 S411	DEC-406, DEC-408, DEC-411, DEC-412, DEC-413
+129	2026-12-06 22:08	DEC-104 S385 S390 S392	DEC-411, DEC-412, DEC-413, DEC-414
+134	2026-12-06 19:29	DEC-403 S358 S406	DEC-414, DEC-419
+136	2026-12-06 19:29	-	no decision in range
+143	2026-12-06 19:29	S101 S406	DEC-414
+231	2026-12-06 19:29	S406	DEC-414
+294	2026-12-06 17:47	S126 S407	DEC-406, DEC-413
+337	2026-12-06 17:47	DEC-316	DEC-406
+378	2026-12-06 15:00	DEC-402 S408	DEC-410, DEC-419
+387	2026-12-06 15:00	-	no decision in range
+391	2026-12-06 15:00	S358 S407	DEC-406, DEC-414
+394	2026-12-06 15:00	S030 S126 S129 S373 S389	DEC-406, DEC-413, DEC-415, DEC-417, DEC-418
+402	2026-12-06 14:44	S101 S267 S358 S406	DEC-414
+450	2026-12-06 14:44	DEC-401 S406	DEC-409, DEC-414, DEC-419
+458	2026-12-06 14:44	DEC-371 S126 S404 S407	DEC-406, DEC-413
+470	2026-12-06 14:44	S030 S126 S129 S373 S389 S403	DEC-406, DEC-413, DEC-415, DEC-417, DEC-418
+476	2026-12-06 14:44	DEC-265	no decision in range
+593	2026-12-06 07:22	DEC-265 S030 S129	DEC-417
+602	2026-12-06 07:22	DEC-392 DEC-400 S030 S126 S129 S388 S389 S391 S401 S402	DEC-406, DEC-408, DEC-409, DEC-413, DEC-415, DEC-417, DEC-419
+606	2026-12-06 07:22	S126 S373 S389	DEC-406, DEC-413, DEC-415, DEC-418
+612	2026-12-06 07:22	DEC-265 S129	DEC-417
+668	2026-12-06 07:22	DEC-265 S030	DEC-417
+670	2026-12-06 07:22	S030 S345	DEC-417
+723	2026-12-06 06:45	DEC-399 S405	DEC-419
+734	2026-12-06 06:45	S126 S373 S389	DEC-406, DEC-413, DEC-415, DEC-418
+757	2026-12-06 03:35	DEC-265 S373	DEC-418
+769	2026-12-06 03:35	S126 S351	DEC-406, DEC-413
+797	2026-12-06 02:45	DEC-136 DEC-398	DEC-419
+812	2026-12-06 02:45	S126 S351	DEC-406, DEC-413
+832	2026-12-05 23:10	-	no decision in range
+835	2026-12-05 23:10	S126 S351	DEC-406, DEC-413
+858	2026-12-05 22:10	S126 S351	DEC-406, DEC-413
+875	2026-12-05 20:54	-	no decision in range
+878	2026-12-05 20:54	S126 S351	DEC-406, DEC-413
+905	2026-12-05 19:37	S126 S351	DEC-406, DEC-413
+989	2026-12-05 13:02	S375 S389	DEC-415
+1325	2026-12-03 07:36	DEC-384 DEC-385 DEC-386	DEC-415, DEC-416
+1378	2026-12-02 21:05	-	no decision in range
+1447	2026-12-02 10:33	DEC-378	no decision in range
+1476	2026-12-02 10:17	DEC-167 S152	DEC-406, DEC-416
+1501	2026-12-01 22:30	DEC-167 S362	DEC-406, DEC-416
+1529	2026-12-01 20:25	DEC-368 S126 S127 S152 S220 S365 S367	DEC-406, DEC-413
+1563	2026-12-01 19:40	S127 S350 S359 S361 S362 S363 S364 S365 S366 S367	DEC-416
+1612	2026-12-01 18:25	-	no decision in range
+1634	2026-12-01 15:25	DEC-015 DEC-041 DEC-265 DEC-372 S029 S343	no decision in range
+1651	2026-12-01 15:25	S347	no decision in range
+1680	2026-12-01 14:40	-	no decision in range
+1690	2026-12-01 14:40	DEC-014 DEC-179 DEC-370 S029 S126 S152 S343 S347	DEC-406, DEC-413
+1806	2026-12-01 01:20	DEC-364 DEC-368 S347	no decision in range
+1873	2026-11-13 12:15	DEC-363	no decision in range
+1877	2026-11-13 12:15	-	no decision in range
+1931	2026-11-13 07:00	DEC-363	no decision in range
+1936	2026-11-13 07:00	S129	DEC-417
+2065	2026-11-12 10:15	-	no decision in range
+2114	2026-11-12 06:10	DEC-344 DEC-356 DEC-359 S340 S341	no decision in range
+2207	2026-11-11 22:50	S102	DEC-406
+2218	2026-11-11 22:50	DEC-108 DEC-258 S101 S102 S122 S124 S133 S152 S266 S267	DEC-406, DEC-414, DEC-417
+2396	Parked (human me	DEC-108 DEC-202 DEC-229 S085 S127 S132 S152 S188	no decision in range
+2425	Parked (human me	DEC-181 S210	no decision in range
+2553	Parked (human me	DEC-184 S085 S184	no decision in range
+2597	Parked (human me	DEC-049 DEC-083 DEC-088 DEC-182 DEC-189 DEC-190 S033 S105 S219	no decision in range
+
+blocks whose ids no decision in range names: 25 of 80
+
+## Clauses of decisions.md leaving something with the owner: 101 in 77 decisions
+
+decision	line	phrase
+DEC-012	277	is the owner's
+DEC-013	303	is the owner's
+DEC-017	408	stays the owner's
+DEC-017	428	is the owner's
+DEC-036	1132	is the owner's call
+DEC-038	1226	put to the owner
+DEC-040	1427	is the owner's
+DEC-052	2097	is the owner's
+DEC-057	2540	put to the owner
+DEC-059	2721	put to the owner
+DEC-062	3052	is the owner's
+DEC-068	3658	is the owner's
+DEC-071	3936	is the owner's decision
+DEC-074	4254	is the owner's
+DEC-104	6020	is the owner's
+DEC-117	6735	is the owner's decision
+DEC-126	7233	is the owner's call
+DEC-136	7762	put to the owner
+DEC-139	7860	put to the owner
+DEC-144	8072	is the owner's
+DEC-152	8443	left four questions to the owner
+DEC-155	8628	is the owner's
+DEC-163	9120	put both to the owner
+DEC-164	9181	put the choice to the owner
+DEC-172	9666	is the owner's
+DEC-179	10084	put to the owner
+DEC-180	10133	reserved that choice to the owner
+DEC-182	10197	is the owner's
+DEC-182	10220	is the owner's
+DEC-183	10291	is the owner's
+DEC-190	10694	is the owner's
+DEC-191	10764	is the owner's
+DEC-191	10770	is the owner's
+DEC-192	10790	is put to the owner
+DEC-192	10825	is the owner's question
+DEC-192	10846	is the owner's
+DEC-193	10875	put to the owner
+DEC-193	10896	is the owner's
+DEC-195	10994	is the owner's
+DEC-196	11015	Put to the owner
+DEC-197	11119	is the owner's ruling
+DEC-207	11682	is the owner's
+DEC-207	11688	still parked for the owner
+DEC-207	11693	is the owner's
+DEC-222	12475	is the owner's
+DEC-228	12813	put to the owner
+DEC-229	12837	put one question to the owner
+DEC-265	14214	put two decisions to the owner
+DEC-265	14220	put to the owner
+DEC-269	14331	put both to the owner
+DEC-301	15351	is the owner's
+DEC-303	15440	is the owner's
+DEC-313	15889	left five reds for the owner
+DEC-323	16354	is the owner's
+DEC-327	16570	is the owner's
+DEC-328	16586	left the ruling to the owner
+DEC-334	17155	is the owner's
+DEC-335	17176	are the owner's
+DEC-343	17228	left the floor to the owner
+DEC-344	17274	Reserved to the owner
+DEC-354	17481	is the owner's
+DEC-359	17590	is the owner's
+DEC-359	17591	put to the owner
+DEC-364	17710	is the owner's
+DEC-365	17716	left to the owner
+DEC-369	17821	goes to the owner
+DEC-370	17881	is left open for the owner
+DEC-372	18045	stay the owner's
+DEC-372	18059	are the owner's
+DEC-372	18069	are archived to the owner
+DEC-372	18076	is asked of the owner
+DEC-372	18080	are the owner's
+DEC-377	18289	is the owner's
+DEC-377	18301	still the owner's
+DEC-378	18319	left with the owner
+DEC-378	18329	are the owner's
+DEC-378	18330	put to the owner
+DEC-381	18540	is the owner's
+DEC-382	18581	goes to the owner
+DEC-383	18658	is the owner's
+DEC-384	18707	still the owner's
+DEC-384	18715	are with the owner
+DEC-385	18733	are the owner's
+DEC-385	18784	is the owner's
+DEC-386	18806	is the owner's
+DEC-392	19075	put to the owner
+DEC-392	19098	stays his
+DEC-392	19115	Still the owner's
+DEC-393	19134	is the owner's
+DEC-394	19289	stay the owner's
+DEC-394	19294	Still the owner's
+DEC-396	19430	goes to the owner
+DEC-396	19431	put to the owner
+DEC-400	19583	are the owner's
+DEC-400	19587	is the owner's
+DEC-401	19620	stays the owner's
+DEC-406	19783	is his
+DEC-408	19812	is his
+DEC-409	19841	is his
+DEC-411	19870	is the owner's
+DEC-413	19897	is the owner's

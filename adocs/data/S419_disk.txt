@@ -1,0 +1,99 @@
+commit 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+read 2026-12-10 20:46
+
+## The run directory: 2364 entries (533 at the top, 1831 under coord/), 49.52 GB
+
+kind	entries	GB
+step working directory	64	35.44
+under coord/	1831	7.92
+match	54	3.12
+loose file	392	1.68
+SPSA or fit	4	0.70
+rating or gauntlet	5	0.66
+gate or mutation log	14	0.00
+
+month of the entry's own mtime	entries	GB
+2026-08	43	1.45
+2026-09	1676	3.85
+2026-10	347	18.60
+2026-11	86	17.94
+2026-12	212	7.68
+
+S358 status (committed reading)	entries	GB
+hold	163	43.05
+archived whole	277	4.39
+archived in part	2	0.83
+new since the reading	18	0.74
+not a run	1892	0.48
+open	12	0.02
+listed by the reading and absent today	0	-
+
+`archived whole` entries today: 277, 4.39 GB; of them over 100000000 bytes: 13, 1.93 GB; under coord/: 78, 1.56 GB
+
+what a record names (S358 rules, at the commit above)	entries	GB
+open	17	34.82
+done step	775	11.23
+other file	206	2.62
+commit only	2	0.00
+none	1364	0.85
+
+S358 status by record class (entries)
+status	open	done step	other file	commit only	none
+archived in part	1	1	0	0	0
+archived whole	0	161	116	0	0
+hold	13	105	36	0	9
+new since the reading	0	1	0	0	17
+not a run	0	506	53	2	1331
+open	3	1	1	0	7
+
+coord/ entries by the state of the step in their name	entries	GB
+current	2	1.97
+done	1554	5.32
+no step id	267	0.62
+todo	8	0.01
+
+## Worktrees of the repository (git worktree list), the main checkout apart
+
+worktree	GB	branch	head	ancestor of the main HEAD	dirty paths
+beside the repository: chesso-s102p1	0.55	s102p1	42f2aa73	yes	46
+beside the repository: chesso-s102p1b	0.58	s102p1b	d10092f7	yes	47
+beside the repository: chesso-s126r	2.76	s126r	f77fd16a	yes	32
+reference build: 162777c	0.30	detached	162777cb	yes	0
+beside the repository: chesso-s351	2.51	s351	f77fd16a	yes	7
+beside the repository: chesso-s419	0.66	s419	2f874677	yes	9
+beside the repository: chesso-s420	3.07	s420	c1f26a22	yes	14
+beside the repository: chesso-s422	0.41	s422	2f874677	yes	7
+beside the repository: chesso-s423	0.45	s423	2f874677	yes	7
+reference build: 1680439	0.19	detached	16804395	yes	0
+reference build: 7214ce5	0.27	detached	7214ce50	yes	0
+reference build: 81db9a3	0.28	detached	81db9a3e	yes	0
+
+## Untracked builds and books in the main checkout
+
+path	GB	mtime
+build/	0.11	2026-12-10
+build-prof/	0.21	2026-08-14
+build-release-avx2/	0.02	2026-08-19
+build-release-bmi2/	0.05	2026-08-19
+build-release-portable/	0.02	2026-08-19
+build-tune/	0.12	2026-12-10
+books/8moves_v3.pgn (tracked)	0.008	2026-08-13
+books/UHO_4060_v3.epd	0.016	2023-09-10
+books/UHO_Lichess_4852_v1.epd	0.175	2023-10-21
+books/fetch_book.sh (tracked)	0.000	2026-09-14
+books/noob_3moves.epd	0.010	2025-04-30
+
+## The owner's archive (its path is machine-local and not printed)
+
+files 326: other 1, sha256 163, tar.xz 162; 1625.1 MB; newest mtime 2026-12-06 17:56
+sidecars not checked here: S358's `--verify` and `sha256sum -c` are what read them
+
+## Closed steps' scratch holding ELF binaries: `S419_disk.py --elf --tuning TUNING --records CLONE`
+
+commit 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+read 2026-12-10 21:29
+closed steps' scratch entries read: 1554
+entries holding ELF binaries: 42
+ELF files: 520, 703407086 bytes (0.70 GB)
+those entries whole (du): 3469930496 bytes (3.47 GB)
+ELF files per entry, sorted: 134 109 82 16 13 13 12 12 12 11 11 10 8 7 7 6 6 5 5 5 4 4 3 3 2 2 2 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1

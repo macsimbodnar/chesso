@@ -1,0 +1,103 @@
+commit 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+
+adocs/data/ at the commit, README.md apart: 1292 files, 257713985 bytes
+
+## By kind
+
+kind	files	bytes
+log	162	130373216
+pgn	16	60099653
+reading	491	52115490
+script	410	5949633
+table	100	4288334
+diff	45	3884703
+source	67	1002716
+other	1	240
+
+## By size
+
+size	files	bytes
+under 10 kB	736	3075822
+10 to 100 kB	425	11529389
+100 kB to 1 MB	73	26152921
+1 MB and over	58	216955853
+
+## By class
+
+class	files	bytes
+read-code	123	35454645
+read-comment	178	21252009
+live	498	110480948
+history	462	78606610
+sibling	24	7868539
+index-only	7	4051234
+
+## Class by kind (files)
+
+kind	read-code	read-comment	live	history	sibling	index-only
+log	5	30	58	58	6	5
+pgn	4	3	3	4	2	0
+reading	30	77	182	193	7	2
+script	57	42	166	144	1	0
+table	23	8	44	22	3	0
+diff	2	2	12	26	3	0
+source	2	16	33	15	1	0
+other	0	0	0	0	1	0
+
+## By step: 187 prefixes; the twenty largest by bytes
+
+step	files	bytes
+S087	11	43886666
+S088	7	20748634
+S124	80	10810028
+S236	12	9346253
+S068	5	8672144
+S098	27	7823313
+S114	14	7211479
+S022	9	6882093
+S112	3	6693482
+S219	8	6059601
+S105	6	5879775
+S238	7	5478742
+S198	4	5258075
+S097	9	5171944
+S375	28	4852646
+S369	15	4794023
+S136	19	4506664
+S130	3	4458409
+S292	11	4026123
+S115	14	3935718
+
+## The twenty largest files
+
+file	kind	bytes	class
+S087_rated2_report.txt	reading	18860862	history
+S087_rated1_report.txt	reading	15888572	history
+S088_rated_c6.pgn	pgn	10050175	read-comment
+S088_rated_c12_INVALID.pgn	pgn	9702210	read-code
+S068_run2_match.pgn	pgn	6839160	live
+S112_sprt.log	log	6679058	live
+S114_v2_sprt.log	log	6668927	live
+S236_v2_sprt.log	log	6666133	read-code
+S022_v2_sprt.log	log	6666042	live
+S219_aa_calibration.pgn	pgn	5622613	read-code
+S238_sprt.log	log	5431585	live
+S198_calibration.pgn	pgn	5093013	read-comment
+S124_partA_sprt.log	log	4760757	live
+S130_sprt.log	log	4390489	live
+S136_sprt.log	log	4037692	live
+S087_rated2.pgn	pgn	3955687	sibling
+S292_sprt.log	log	3937317	live
+S087_rated1.pgn	pgn	3882872	live
+S165_sprt.log	log	3876223	index-only
+S115_sprt.log	log	3864992	live
+
+## index-only files
+
+2026-09-05_enrichment_pass.md	16770
+S021_sprt.log	154698
+S033_rfp_guard_sweep.log	411
+S033_rfp_ply_sweep.log	621
+S033_rfp_sweep.log	1896
+S165_sprt.log	3876223
+S240_rating_run1_INVALID_forfeits.txt	615

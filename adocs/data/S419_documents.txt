@@ -1,0 +1,222 @@
+commit 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+
+## Documents
+
+document	bytes	lines	headings	fenced lines	id lines	since lines	shared lines	run-directory paths
+DEV_MANUAL.md	733475	10054	64	747	1584	346	268	62
+MANUAL.md	70015	752	11	73	102	53	45	0
+TOOLCHAIN.md	30355	705	24	207	33	3	36	0
+AGENTS.md	19570	323	6	11	41	2	37	0
+CLAUDE.md	13374	257	10	0	24	0	37	0
+adocs/status.md	279038	2653	81	0	1012	50	72	91
+adocs/plan.md	64836	582	20	0	324	34	32	1
+adocs/specs.md	199732	998	10	0	245	66	112	0
+adocs/decisions.md	1502871	19974	418	8	4577	209	-	39
+
+DEV_MANUAL.md, its six longest sections below the title (lines, a section running to the next heading of its level or higher):
+  3554	line 991	## Test
+  2028	line 7979	## Generate self-play data and fit the evaluation
+  1735	line 1093	### The gate, `tools/gate.sh`
+  1164	line 4568	## Measure
+  1055	line 4580	### The node signature
+  1016	line 5835	## Play games
+
+adocs/specs.md, its six longest sections below the title (lines, a section running to the next heading of its level or higher):
+  548	line 305	## Behaviour
+  166	line 6	## What is being built
+  127	line 178	## Invariants
+  122	line 877	## Open items
+  50	line 770	### Where the centipawns actually go
+  33	line 820	### Search error or evaluation error
+
+MANUAL.md, its six longest sections below the title (lines, a section running to the next heading of its level or higher):
+  340	line 294	## Commands
+  227	line 67	## Options
+  149	line 145	### The tune build, which is not the release binary
+  119	line 634	## Known bugs and limitations
+  62	line 487	### What a search prints
+  59	line 8	## Install
+
+TOOLCHAIN.md, its six longest sections below the title (lines, a section running to the next heading of its level or higher):
+  300	line 23	## The workstation, end to end
+  135	line 497	## The chess oracle, and the one way to ask it that lies
+  49	line 187	### samply — no `dsymutil`, one sysctl, and it is off by default
+  44	line 632	## ThreadSanitizer, and the zero it prints when it never started
+  37	line 253	### llvm-mca-22 — and here the numbers are real
+  36	line 439	## llvm-mca, on the MacBook
+
+## The rule that sends a reader there (phrase found in the rule file at the commit)
+
+adocs/status.md	AGENTS.md	line 18	found	`adocs/status.md` — last done, in progress, next, blocked, parked.
+adocs/status.md	AGENTS.md	line 85	found	`status.md`: rewrite by hand at the end of any turn that changed plan state.
+adocs/plan.md	AGENTS.md	line 19	found	`adocs/plan.md` — what is being built, and the ordered open steps.
+adocs/specs.md	AGENTS.md	wrapped	found	Read whole before changing behaviour
+adocs/decisions.md	AGENTS.md	wrapped	found	Never read whole: grep the index by id or topic.
+adocs/decisions.md	AGENTS.md	line 90	found	Index on top, newest entry last, ids never reused.
+adocs/plan_done/	AGENTS.md	line 77	found	`plan_done/` is history: never edit, rewrite, or delete anything in it.
+adocs/plan_todo/	AGENTS.md	line 44	found	| `adocs/plan_todo/` | agreed, not started |
+adocs/plan_current/	AGENTS.md	line 45	found	| `adocs/plan_current/` | in progress |
+adocs/audit/	AGENTS.md	line 103	found	Reports are evidence: never overwrite one
+DEV_MANUAL.md	AGENTS.md	line 180	found	The developer-facing document is `DEV_MANUAL.md`, and it and `MANUAL.md` are checked at every step completion
+MANUAL.md	AGENTS.md	line 187	found	refresh it only after `specs.md` and `MANUAL.md` describe the change.
+TOOLCHAIN.md	CLAUDE.md	line 179	found	Read `TOOLCHAIN.md`'s "The chess oracle, and the one way to ask it that lies"
+AGENTS.md	CLAUDE.md	line 1	found	@AGENTS.md
+CLAUDE.md	AGENTS.md	line 10	found	Claude Code entry point: `CLAUDE.md` containing `@AGENTS.md`.
+
+## Files under tests/ and tools/ whose text names each document (lines; of them comment lines)
+
+DEV_MANUAL.md: 23 files
+  tests/CMakeLists.txt	3	3
+  tests/test_audit_gate_script.sh	1	1
+  tests/test_audit_spsa_run_directory.py	1	0
+  tests/test_build_info_freshness.sh	1	1
+  tests/test_clang_format_script.sh	1	1
+  tests/test_fastchess_script.sh	2	2
+  tests/test_gate_script.sh	5	5
+  tests/test_invariants.cpp	1	1
+  tests/test_ledger.py	1	1
+  tests/test_mutation_check.py	1	1
+  tests/test_plan_citations.py	1	1
+  tests/test_rating_script.sh	1	1
+  tests/test_s331_measure.sh	1	1
+  tests/test_s380_stage.py	1	1
+  tests/test_search.cpp	2	2
+  tests/test_src_starts_no_process.py	2	1
+  tests/test_uci_surface.cpp	1	1
+  tools/corpus_dedupe.cpp	1	1
+  tools/gate.sh	9	4
+  tools/gate_extra.sh	3	3
+  tools/plan_prose_check.py	12	2
+  tools/sprt_sim.py	1	1
+  tools/tuner_trace.hpp	1	1
+MANUAL.md: 5 files
+  tests/CMakeLists.txt	3	3
+  tests/test_engine.cpp	2	2
+  tests/test_search_params.cpp	2	2
+  tests/test_uci_surface.cpp	36	22
+  tools/plan_prose_check.py	6	1
+TOOLCHAIN.md: 6 files
+  tests/CMakeLists.txt	2	2
+  tests/test_search.cpp	2	2
+  tests/test_uci_surface.cpp	1	1
+  tools/gate.sh	1	1
+  tools/gate_extra.sh	1	1
+  tools/search_bench.py	1	0
+AGENTS.md: 6 files
+  tests/CMakeLists.txt	1	1
+  tests/test_clang_format_script.sh	1	1
+  tests/test_fastchess_script.sh	1	1
+  tests/test_uci_surface.cpp	1	1
+  tools/plan_prose_check.py	9	3
+  tools/timer_race_stress.py	1	0
+CLAUDE.md: 10 files
+  tests/CMakeLists.txt	1	1
+  tests/test_analyse_game.py	1	0
+  tests/test_audit_fen_semantics.cpp	1	1
+  tests/test_chesso.cpp	1	1
+  tests/test_engine.cpp	2	2
+  tests/test_evaluation.cpp	2	2
+  tests/test_helpers.hpp	1	1
+  tests/test_movegen.cpp	1	1
+  tests/test_search.cpp	28	28
+  tools/analyse_game.py	1	0
+adocs/status.md: 2 files
+  tests/test_audit_fastchess_candidate.sh	3	0
+  tools/gate_extra.sh	1	1
+adocs/plan.md: 9 files
+  tests/CMakeLists.txt	2	2
+  tests/test_audit_gate_script.sh	1	1
+  tests/test_gate_script.sh	40	18
+  tests/test_ledger.py	5	1
+  tests/test_plan_citations.py	3	0
+  tools/gate.sh	15	8
+  tools/gate_extra.sh	1	1
+  tools/ledger.py	7	1
+  tools/plan_prose_check.py	10	2
+adocs/specs.md: 10 files
+  tests/CMakeLists.txt	3	3
+  tests/test_engine.cpp	1	1
+  tests/test_gate_script.sh	2	1
+  tests/test_invariants.cpp	1	1
+  tests/test_mutation_check.py	3	0
+  tests/test_uci_surface.cpp	6	6
+  tools/gate.sh	1	1
+  tools/gate_extra.sh	1	1
+  tools/mutation_check.py	1	0
+  tools/plan_prose_check.py	4	1
+adocs/decisions.md: 0 files
+adocs/plan_done/: 6 files
+  tests/CMakeLists.txt	1	1
+  tests/assets/perft_json/README.md	1	1
+  tests/test_engine.cpp	1	1
+  tests/test_gate_script.sh	2	1
+  tests/test_search.cpp	2	2
+  tools/plan_prose_check.py	4	2
+adocs/plan_todo/: 6 files
+  tests/CMakeLists.txt	1	1
+  tests/test_gate_script.sh	6	3
+  tests/test_plan_citations.py	1	0
+  tools/gate.sh	2	1
+  tools/plan_prose_check.py	3	0
+  tools/spsa_driver.py	1	0
+adocs/plan_current/: 6 files
+  tests/CMakeLists.txt	1	1
+  tests/test_gate_script.sh	4	2
+  tests/test_plan_citations.py	1	0
+  tools/gate.sh	2	1
+  tools/plan_prose_check.py	1	0
+  tools/spsa_s261.json	1	0
+adocs/audit/: 6 files
+  tests/assets/perft_json/README.md	1	1
+  tests/test_audit_fastchess_candidate.sh	1	1
+  tests/test_audit_gate_script.sh	1	1
+  tests/test_audit_spsa_run_directory.py	1	0
+  tests/test_audit_tuner_options.sh	1	1
+  tools/mutation_check.py	1	0
+
+## The plan directories and the audit reports
+
+directory	files	bytes	lines
+adocs/plan_done/	347	8711436	117164
+adocs/plan_todo/	57	410282	4651
+adocs/plan_current/	2	249254	2662
+adocs/audit/	21	695178	11896
+plan_done/: 39 files over 50000 bytes hold 3624396 of 8711436 bytes
+plan_done/ largest ten: S124 286924, S098 196218, S122 176442, S114 139335, S380 139114, S152 125489, S097 117462, S022 114586, S099 114520, S083 111967
+step ids S001 to S431: 406 with a file, 25 without: S019 S026 S031 S056 S057 S058 S059 S060 S061 S063 S079 S080 S081 S086 S090 S092 S096 S128 S314 S315 S316 S317 S318 S398 S399
+step files by directory: current 2, done 347, todo 57
+audit `Status:` lines: accepted 7, closed 185, open 7, planned 13
+
+## adocs/decisions.md
+
+entries: 416
+first: 1
+last: 421
+missing ids: [336, 337, 338, 339, 340]
+lines before the first entry: 19
+index rows before the first entry (`| DEC-nnn` rows): 0
+entry lines median: 43.0
+entry lines deciles: [20, 26, 31, 38, 43, 50, 57, 66, 79]
+entry lines max: 201
+VOID banners (`**VOID` at a line start inside an entry): [46, 73, 188, 280, 377]
+rows of the VOID table (`| DEC-nnn | DEC-nnn |`): 12
+entries holding a tight amend/supersede phrase: 36
+headings naming a step: 204
+of them naming only steps that are done or have no file: 179
+entries from DEC-406 on: 16
+of them with no Context: and no Rejected: field: 16
+entries by month: {'2026-08': 113, '2026-09': 132, '2026-10': 87, '2026-11': 26, '2026-12': 58}
+lines by month: {'2026-08': 6520, '2026-09': 7070, '2026-10': 3428, '2026-11': 653, '2026-12': 2284}
+
+## adocs/status.md
+
+sections: 80
+dated sections: 79
+newest dated section: ## 2026-12-10 19:16: the owner answers every open question (
+lines of the newest dated section: 12
+lines of the older dated sections: 2361
+oldest dated section: ## 2026-11-06: S124 phase 1 landed at the identity; next S33
+lines of the Parked block: 271
+items in Parked (lines starting `  - `): 23
+of them starting struck through (`  - ~~`): 12
+lines before the first section: 9

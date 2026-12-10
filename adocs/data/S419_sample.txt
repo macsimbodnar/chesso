@@ -1,0 +1,44 @@
+commit 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+sample: 5 per document, random.Random(20261210), drawn in the order DEV_MANUAL.md, MANUAL.md, TOOLCHAIN.md, AGENTS.md, CLAUDE.md, adocs/specs.md
+
+DEV_MANUAL.md: 1534 candidate lines
+  DEV_MANUAL.md:3049	unvalidated Release line from a stale `build/` made the "total" the word
+  DEV_MANUAL.md:3844	`build/tools/mate_trace` is what asks:
+  DEV_MANUAL.md:6515	| | before: 10+0.2, `8moves_v3.pgn` | after: 8+0.08, UHO | workstation, 2026-09-08 | workstation, 2026-09-12, `noob3` |
+  DEV_MANUAL.md:6770	**There is no `--watch` primitive any more.** moltke v1 ships no tooling at all
+  DEV_MANUAL.md:7565	**Just before a removal: `--verify`**, on exactly the units to be removed,
+
+MANUAL.md: 34 candidate lines
+  MANUAL.md:58	`portable` or `native` — the same four `build_release.sh` takes.
+  MANUAL.md:80	rule (`UCI.txt`: the name and value "should not be case sensitive"), which this
+  MANUAL.md:272	| `ProbCutMargin` | 87 | 0 to 2000 | how far above beta the shallow search must come back, in the evaluation's own units (a pawn was 94 at the seed's weights, 84 since S083's refit). Seeded by the ProbCut paper's own method run over this engine's own positions: the spread of a depth-8 score around i
+  MANUAL.md:302	new game** — `reset_for_new_game` in `src/chesso.cpp`. Nothing set by
+  MANUAL.md:596	process prints at the default 16 MB, which is what both invocations above
+
+TOOLCHAIN.md: 66 candidate lines
+  TOOLCHAIN.md:81	| `clang++-22` | `/usr/bin/clang++-22` | `Ubuntu clang version 22.1.8` — a second front end for warnings, never the measured build compiler |
+  TOOLCHAIN.md:90	| `cmake`, `ninja` | `/usr/bin/` | `cmake version 3.28.3`, ninja `1.11.1` |
+  TOOLCHAIN.md:95	| `sgambetto` | `/usr/games/sgambetto` | answers nothing to `--version` |
+  TOOLCHAIN.md:500	(`/usr/games/stockfish`, `~/.venv/chess/bin/python`) is that machine's, and
+  TOOLCHAIN.md:637	`CMakeLists.txt`'s `SANITIZER` option is ASan plus UBSan, and `build-sanitize`
+
+AGENTS.md: 69 candidate lines
+  AGENTS.md:24	- `adocs/specs.md` — what the project must do and never break. Read whole
+  AGENTS.md:45	| `adocs/plan_current/` | in progress |
+  AGENTS.md:127	`fastchess.sh` and `rating.sh` write under `.tuning/` (gitignored; `OUT`
+  AGENTS.md:209	the shared documents -- `plan.md`, `status.md`, `specs.md` and
+  AGENTS.md:244	to it and the default is not lowered to be polite — nothing else should be
+
+CLAUDE.md: 17 candidate lines
+  CLAUDE.md:5	`AGENTS.md` above is the workflow: plans, steps, decisions, tests. This file is
+  CLAUDE.md:174	| what did each move in this game cost | `tools/analyse_game.py` |
+  CLAUDE.md:179	**Read `TOOLCHAIN.md`'s "The chess oracle, and the one way to ask it that lies"
+  CLAUDE.md:251	| what the engine must do, invariants, current state | `adocs/specs.md` |
+  CLAUDE.md:253	| what a completed change cost and bought | `adocs/plan_done/S0nn_*.md` |
+
+adocs/specs.md: 100 candidate lines
+  adocs/specs.md:330	`tests/test_uci_surface.cpp` "the uci reply carries the identification a GUI
+  adocs/specs.md:391	(`adocs/data/S271_replay.md`, 2026-10-08_performance-F04). fastchess and
+  adocs/specs.md:562	since 2026-09-03, S172.** `OwnBook` (check, default false) enables it, `Book
+  adocs/specs.md:597	`src/openings.bin` and reaches the binary through `.incbin` from
+  adocs/specs.md:722	`build_release.sh` adds profile-guided optimisation on top, trained on a
