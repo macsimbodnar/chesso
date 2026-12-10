@@ -105,6 +105,10 @@ export GIT_CEILING_DIRECTORIES="$tmp"
 # these exported, and an inherited GIT_DIR aims every sandbox command at this
 # repository.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_CONFIG_GLOBAL GIT_CONFIG_COUNT
+# And the rest of what git lists as naming a repository, GIT_OBJECT_DIRECTORY
+# and GIT_COMMON_DIR among them, as the other test files that run git do
+# (S418). DEV_MANUAL.md, "Test".
+unset $(git rev-parse --local-env-vars)
 
 repo="$tmp/repo"
 header="$tmp/generated/chesso_build_info.hpp"

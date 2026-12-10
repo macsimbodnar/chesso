@@ -477,7 +477,8 @@ class DepthVsEvalCli(ProbeCase):
         # the case looking for it would find it gone. It did, on the old tool.
         with tempfile.TemporaryFile("w+") as err:
             done = subprocess.run(
-                [sys.executable, os.path.join(ROOT, "tools", "depth_vs_eval.py"),
+                # -B, or its import of error_profile is cached under tools/__pycache__/ (S418)
+                [sys.executable, "-B", os.path.join(ROOT, "tools", "depth_vs_eval.py"),
                  raw or self.raw, "--engine", engine,
                  "--reference", reference or self.reference,
                  "--base-nodes", "1000", "--deep-nodes", "2000",

@@ -850,7 +850,8 @@ class TestEveryExitEndsOnTheMarker(FakeMatch):
                 f"    raise {raised}\n"
                 "sd.run = planted\n"
                 f"sys.exit(sd.main(['run', {self.cfg!r}, '--out', {self.out!r}]))\n")
-        proc = subprocess.run([sys.executable, "-c", code], stdout=subprocess.PIPE,
+        # -B, or the import above caches spsa_driver under tools/__pycache__/ (S418)
+        proc = subprocess.run([sys.executable, "-B", "-c", code], stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, text=True, timeout=60)
         return proc
 

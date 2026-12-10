@@ -1037,6 +1037,59 @@ a first case that happens to run first. So `-tc=<glob>` over a single case and
 `./test_chesso -tc="Basic test"` answered 20 moves as 16 in Release and aborted
 in Debug.
 
+**The fast suite gives the same verdicts and leaves the same tree whoever
+starts it** (S418), in three respects its caller's environment used to reach.
+
+- **`TMPDIR` spelled through a symbolic link, ending in a slash, holding a
+  doubled one, with `.` or `..` components, or starting with two slashes.**
+  `mktemp` keeps the spelling, so a sandbox is `<TMPDIR>//chesso-...` under
+  a trailing slash, and a test that compares a path a program prints expects
+  the program's own spelling, derived apart from the program. `fastchess.sh`
+  names the reference under `git rev-parse --show-toplevel`, the physical
+  path with single slashes, and case 30 of `tests/test_fastchess_script.sh`
+  (`BARE_FEN=1`) expects it under the sandbox as `pwd -P` prints it, less
+  the second of two leading slashes, which `pwd -P` keeps. `tools/gate.sh`
+  names its checkout as bash's `cd` and `pwd` spell it: a link kept, empty
+  and `.` components dropped, each `..` taking the one before it, and two
+  leading slashes kept. Cases 40, 43 and 60 of `tests/test_gate_script.sh`
+  expect it through `lexical_path`, which applies that rule to the text.
+  Each comparison is still the whole path. A relative `TMPDIR` is not
+  supported, and neither is a `..` after a symbolic link: there the logical
+  path can name no directory, and bash's `cd` falls back to the physical
+  one, which `lexical_path` does not follow (S418's fast check read cases
+  40, 43 and 60 red there, on the tree before S418 as after it).
+- **Exported git variables**: git takes an exported `GIT_DIR` over the
+  repository it would find from `-C`, so a sandbox's `git -C` reached the
+  caller's repository: S416's first fast check had
+  `tests/test_fastchess_script.sh` write worktrees and commits into one. A
+  pre-commit hook in a linked worktree runs with `GIT_DIR` and
+  `GIT_INDEX_FILE` exported, and one in the main worktree with
+  `GIT_INDEX_FILE`, both with `GIT_PREFIX`; `git rebase --exec` and `git
+  bisect run` export `GIT_PREFIX` alone of them (git 2.43, read at S418; other
+  hooks were not read). Every fast test S418 found running git, but one, now
+  unsets before it does every variable `git rev-parse --local-env-vars` lists:
+  at the top of each test file under `tests/` that runs git, at the start of
+  the self-test of `adocs/data/S379_census.py`, `S379_oracle.py`,
+  `S379_classify.py` and `S380_causes.py`, and on the four registrations of
+  `tools/plan_prose_check.py`, through `cmake -E env --unset=`, the list read
+  at configure. The one, `adocs/data/S358_archive_table.py`, builds git's
+  whole environment for its self-test. The programs under test still honour an
+  exported `GIT_DIR`; the tests clear it before they start them.
+- **Bytecode**: every `python3` in `tests/CMakeLists.txt` but two runs with
+  `-B`, and `-I` does not imply it. The two, `test_s105_pairs` and
+  `test_s198_pairs`, keep their lines, which S408's mutants I01 and I02 anchor
+  on, and their scripts set `sys.dont_write_bytecode`; so do `S379_oracle.py`,
+  `S379_classify.py` and `S380_causes.py`, whose self-tests re-run the file
+  without `-B`. `-B` does not reach a child, so the two children that import a
+  module from `tools/`, `test_spsa_driver.py`'s `-c` run of `spsa_driver` and
+  `test_spsa_probe.py`'s run of `tools/depth_vs_eval.py`, carry their own. A
+  first run of the suite in a fresh clone leaves no `__pycache__/` under
+  `tools/`, `adocs/data/` or `tests/`, shown at S418 in both builds. **Nothing
+  holds that**: a new `python3` line without `-B`, or a test starting Python
+  without it on a module from the tree, brings the directories back and no
+  test or gate notices. A test or tool run by hand without `-B` still writes
+  them.
+
 ### The gate, `tools/gate.sh`
 
 One command runs the TESTS rule's whole chain and then checks the commit's
@@ -1212,8 +1265,9 @@ suite, with `--message` and by ref alike, after S400's `src/` rule:
   that), and CMake reads `PreLoad.cmake` and probes twelve `Platform/` names
   (`Platform/Linux-GNU-CXX-x86_64` among them) under the source directory at
   configure. Two exclusions: a `.pyc` under
-  `__pycache__/`, which every suite run leaves beside the Python it imports
-  and which Python reads only for its source as it stands; and
+  `__pycache__/`, which Python leaves beside a module it imports without
+  `-B` (a first suite run in a fresh clone left none at S418) and which
+  Python reads only for its source as it stands; and
   `tools/gate.sh` itself, an untracked copy only where a test runs one.
   `GATE-FAILED: untracked among what the build and the suite read outside
   src/, which <the staged tree | HEAD | <ref>> does not hold, ignored or not:
@@ -1335,8 +1389,10 @@ every worktree, every `.ref-builds` worktree among them, which has no
 submodule checkout, hold no untracked file where it asks, no flag, a clean
 `tests/doctest` where it is checked out and an empty one where not. The by-ref sweep read the same verdicts from both gates
 on 66 commits, with `tests/doctest` checked out and not. What meets it in
-practice: `tests/__pycache__/` and `tools/__pycache__/` after any suite,
-excluded; the editor's and Finder's files above; a new test, tool or CMake
+practice: `__pycache__/` under `tests/` and `tools/` after Python run there
+by hand without `-B`, excluded (a first suite run in a fresh clone left
+none at S418);
+the editor's and Finder's files above; a new test, tool or CMake
 module not yet added, which `git add` answers. Its cost to every gate run is
 about 45 ms, on the workstation, 2026-12-06 13:43, `hyperfine -N`, the load
 decaying from 10.2 to 3.9 with other agents' niced work alongside: the block

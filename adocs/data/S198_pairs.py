@@ -54,6 +54,11 @@ import re
 import sys
 import tempfile
 
+# No adocs/data/__pycache__/ left by the suite (S418): ctest runs this file
+# with -I, which does not imply -B, and -B cannot go on that line, which
+# S408's mutant I02 takes as its anchor.
+sys.dont_write_bytecode = True
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(HERE)
 

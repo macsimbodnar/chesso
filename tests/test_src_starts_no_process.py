@@ -45,6 +45,12 @@ import sys
 import tempfile
 import unittest
 
+# The caller's repository stays out (S418): every variable git lists as naming
+# a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
+for _name in subprocess.run(["git", "rev-parse", "--local-env-vars"], check=True,
+                            stdout=subprocess.PIPE, text=True).stdout.split():
+    os.environ.pop(_name, None)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if len(sys.argv) > 1 and not sys.argv[1].startswith("-"):
     ROOT = os.path.abspath(sys.argv.pop(1))

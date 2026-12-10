@@ -123,3 +123,24 @@ One item added; nothing above is changed.
   `${GIT_CEILING_DIRECTORIES:+:$GIT_CEILING_DIRECTORIES}` under `set -u`, `export` inside `$( )`, `(($# > 1))`,
   `[[ "$x" == "found "* ]]` and `${x#found }`. A red outcome is brought back to the coordinator before the Mac's
   next gated commit, as (4) does.
+
+## Amendment, 2026-12-10 (S418, by the coordinator's ruling)
+
+One item added; nothing above is changed.
+
+- (11) S418 made the fast suite independent of how its caller spells `TMPDIR` and of the git variables the caller
+  exports, and added shell and CMake forms that were written for bash 3.2 and BSD tools and never run there:
+  `unset $(git rev-parse --local-env-vars)` at the top of the test scripts that run git; `lexical_path` in
+  `tests/test_gate_script.sh` (`${rest%%/*}`, `${rest#*/}`, `${out%/*}`, `[[ "$rest" == */* ]]`, a `case` arm of
+  `"" | .`, `[[ "$1" == //* && "$1" != ///* ]]`); `$(cd "$relay_dir" && pwd -P)` and `${relay_top#/}` in
+  `tests/test_fastchess_script.sh`; and in `tests/CMakeLists.txt` a configure-time `execute_process`, `foreach(...
+  IN LISTS ...)` and `cmake -E env --unset=...` on four registrations. The same session runs the fast suite there
+  three times and records each output and exit under `adocs/data/` beside the others: under the Mac's own
+  `TMPDIR` (`echo "$TMPDIR"` recorded first; the repository's Mac logs print temporary paths under
+  `/private/var/folders/`, so it may be reached through a link, and whether it ends in a slash was never read);
+  under one holding a doubled slash; and with `GIT_DIR`, `GIT_WORK_TREE` and `GIT_INDEX_FILE` set, for that one
+  command and not exported in the session, at a scratch repository made for it, whose refs, commit count and
+  worktree list are read before and after. Read from them: the same verdicts in all three, case 30's verdict (item
+  (10) reads it on whichever side of S418 the tree is), the scratch repository unchanged, and no `__pycache__/`
+  under `tools/` or `adocs/data/` after a first run in a fresh clone. A red outcome is brought back to the
+  coordinator before the Mac's next gated commit, as (4) does.

@@ -62,6 +62,11 @@ import sys
 import tempfile
 import time
 
+# No __pycache__/ left by the suite (S418): the self-test re-runs this file
+# under CHESSO_CHESS_PYTHON for its oracle section, without the -B ctest
+# starts it with, and the stage's tests start it with -I alone.
+sys.dont_write_bytecode = True
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
@@ -2760,6 +2765,11 @@ def oracle_self_test(check):
 
 def self_test(keep=None):
     global B, PERM_DRAWS, PERM_ALL_MAX
+    # The caller's repository stays out (S418): every variable git lists as naming a
+    # repository is cleared before the self-test runs git. DEV_MANUAL.md, "Test".
+    for name in subprocess.run(['git', 'rev-parse', '--local-env-vars'], check=True,
+                               stdout=subprocess.PIPE, text=True).stdout.split():
+        os.environ.pop(name, None)
     saved = (B, PERM_DRAWS, PERM_ALL_MAX, dict(ROUNDS))
     B = 40
     ROUNDS.update({'e1-nine': 20, 'e1-seven': 20, 'e2': 25, 'e3': 25})   # planted stages, small

@@ -82,6 +82,10 @@
 
 set -uo pipefail
 
+# The caller's repository stays out (S418): every variable git lists as naming
+# a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
+unset $(git rev-parse --local-env-vars)
+
 rating_script="${1:?path to rating.sh}"
 release_script="${2:?path to build_release.sh}"
 reference_script="${3:-}"

@@ -72,6 +72,11 @@ import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor
 
+# No __pycache__/ left by the suite (S418): the self-test re-runs this file
+# under CHESSO_CHESS_PYTHON and starts it again for `score`, neither with
+# the -B ctest starts it with.
+sys.dont_write_bytecode = True
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SKIP = 77
@@ -1112,6 +1117,11 @@ def expected_sample_ids(frame, games):
 
 def self_test(argv, units_only=False):
     """`units_only`: sections 1 to 3 alone, the ones that need no planted frame, for a mutation check (RP3)."""
+    # The caller's repository stays out (S418): every variable git lists as naming a
+    # repository is cleared before the self-test runs git. DEV_MANUAL.md, "Test".
+    for name in subprocess.run(['git', 'rev-parse', '--local-env-vars'], check=True,
+                               stdout=subprocess.PIPE, text=True).stdout.split():
+        os.environ.pop(name, None)
     try:
         import chess
         import chess.syzygy

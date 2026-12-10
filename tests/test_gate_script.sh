@@ -391,6 +391,10 @@
 
 set -uo pipefail
 
+# The caller's repository stays out (S418): every variable git lists as naming
+# a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
+unset $(git rev-parse --local-env-vars)
+
 gate_script="${1:?path to gate.sh}"
 part="${2:-all}"
 failures=0
@@ -559,6 +563,37 @@ show()
 
 done_markers()   { grep -c 'GATE-DONE'   "$tmp/out.txt"; }
 failed_markers() { grep -c 'GATE-FAILED' "$tmp/out.txt"; }
+
+# The spelling the gate prints a path under its checkout in (S418). The gate
+# takes its checkout from `cd` and `pwd`, run from the directory the case
+# started it in, and bash spells that as the case reached it, a link kept,
+# with empty and `.` components dropped and each `..` taking the component
+# before it, but for a path that starts with exactly two slashes, which bash
+# keeps. mktemp spells $tmp as TMPDIR is spelled, so a TMPDIR ending in a
+# slash or holding two gives $tmp two. The rule is applied here to the text,
+# apart from the gate's `cd` and `pwd`; an absolute path is assumed, as TMPDIR
+# gives one. A `..` after a symbolic link is not supported, as a relative
+# TMPDIR is not: there the logical path can name no directory, and bash's
+# `cd` falls back to the physical one, which this rule does not follow.
+lexical_path()
+{
+  local rest="$1" part out=""
+  while [[ -n "$rest" ]]; do
+    part="${rest%%/*}"
+    if [[ "$rest" == */* ]]; then
+      rest="${rest#*/}"
+    else
+      rest=""
+    fi
+    case "$part" in
+      "" | .) ;;
+      ..) out="${out%/*}" ;;
+      *) out="$out/$part" ;;
+    esac
+  done
+  [[ "$1" == //* && "$1" != ///* ]] && out="/$out"
+  echo "${out:-/}"
+}
 
 # The root of the ancestry, so cases 5 and 6 have a parent to read.
 commit "root
@@ -1627,6 +1662,7 @@ r5 commit -q -m "S, changes the bench and claims it does not
 
 No functional change"
 cache5="$tmp/repo5/.ref-builds/$q5/build/src"
+named5="$(lexical_path "$cache5")"
 mkdir -p "$cache5"
 for row in "Chesso $q5 native|12345|reused" \
            "Chesso ${q5_full:0:10} native|12345|reused" \
@@ -1659,7 +1695,7 @@ STUB
   fi
   [[ "$id" == "-" ]] && id=""
   if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
-     || ! grep -qF "GATE-FAILED: the cached parent binary [$cache5/chesso] answers 'id name $id'," "$tmp/out.txt"; then
+     || ! grep -qF "GATE-FAILED: the cached parent binary [$named5/chesso] answers 'id name $id'," "$tmp/out.txt"; then
     fail "40/${id:--}: a cache answering [$id] was not refused naming the answer, exit $status"; show
   fi
   if [[ "$(called)" != "$whole_chain [parent uci]" ]]; then
@@ -1849,6 +1885,7 @@ No functional change")"
 r5 reset -q --hard "$s6_full"
 p6="$(r5 rev-parse --short "$p6_full")"
 cache6="$tmp/repo5/.ref-builds/$p6/build/src"
+named6="$(lexical_path "$cache6")"
 mkdir -p "$cache6"
 for row in "Chesso $p6_full native|12345|reused" \
            "Chesso $x7_full native|13579|refused" \
@@ -1871,7 +1908,7 @@ STUB
     continue
   fi
   if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 ]] \
-     || ! grep -qF "GATE-FAILED: the cached parent binary [$cache6/chesso] answers 'id name $id'," "$tmp/out.txt" \
+     || ! grep -qF "GATE-FAILED: the cached parent binary [$named6/chesso] answers 'id name $id'," "$tmp/out.txt" \
      || [[ "$(called)" != "$whole_chain [parent uci]" ]]; then
     fail "43/$id: a cache naming a commit alike in seven digits was not refused before its bench, exit $status: [$(called)]"; show
   fi
@@ -2901,6 +2938,7 @@ r7 commit -q -m "a documentation change"
 p7="$(r7 rev-parse --short HEAD)"
 p7_full="$(r7 rev-parse HEAD)"
 cache7="$tmp/repo7/.ref-builds/$p7/build/src"
+named7="$(lexical_path "$cache7")"
 echo s >> "$tmp/repo7/src/a.cpp"
 r7 add src/a.cpp
 r7 commit -q -m "S, a src change that claims no functional change
@@ -2908,8 +2946,8 @@ r7 commit -q -m "S, a src change that claims no functional change
 No functional change"
 for row in "bench|build/src/chesso|bench|" \
            "printing|build/src/chesso|bench|" \
-           "uci|$cache7/chesso|uci| [parent uci]" \
-           "parent bench|$cache7/chesso|bench| [parent uci] [parent bench]"; do
+           "uci|$named7/chesso|uci| [parent uci]" \
+           "parent bench|$named7/chesso|bench| [parent uci] [parent bench]"; do
   IFS='|' read -r what binary command after <<< "$row"
   rm -f "$tmp/hang7.pids"
   case "$what" in

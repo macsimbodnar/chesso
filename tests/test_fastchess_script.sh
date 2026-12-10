@@ -114,6 +114,10 @@
 
 set -uo pipefail
 
+# The caller's repository stays out (S418): every variable git lists as naming
+# a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
+unset $(git rev-parse --local-env-vars)
+
 script_under_test="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/fastchess.sh}"
 failures=0
 
@@ -525,9 +529,8 @@ ceiling_above()
 # Prints the git directory git finds from the directory given, and nothing when
 # it finds none: under the ceiling given second, or, with none given, under the
 # environment as exported, which is the one a run started next from the same
-# shell has. An exported GIT_DIR is printed too, but cases 1 to 7, and case
-# 8's own `make_sandbox` (`git init`, two commits, `worktree add`), run git on
-# it before the question, so this does not keep one out of the file.
+# shell has. An exported GIT_DIR would be printed too; the caller's is cleared
+# at the top of this file (S418).
 repository_from()
 {
   if (($# > 1)); then
@@ -1488,6 +1491,14 @@ mkdir -p "$relay_dir/out"
 echo "bare_fen_relay: passed unchanged (a stale note)" > "$relay_dir/out/relay_notes.txt"
 relay_status="$(BARE_FEN=1 RELAY_PYTHON="$relay_dir/stub/relay_python" run_sandbox "$relay_dir" HEAD~1)"
 relay_ref="$(git -C "$relay_dir" rev-parse --short HEAD~1)"
+# The script names the reference under `git rev-parse --show-toplevel`, which
+# prints the sandbox's physical path with single slashes, while `mktemp` spells
+# the sandbox as TMPDIR is spelled: through a link, the link; under a TMPDIR
+# ending in a slash or holding two, with two. So the reference is expected
+# under the physical path as `pwd -P` prints it, derived apart from git (S418),
+# less the second of two leading slashes, which `pwd -P` keeps and git does not.
+relay_top="$(cd "$relay_dir" && pwd -P)"
+[[ "$relay_top" == //* && "$relay_top" != ///* ]] && relay_top="${relay_top#/}"
 relay_blob="$(git -C "$relay_dir" hash-object --no-filters "$relay_dir/tools/bare_fen_relay.py")"
 relay_snap="$(head -1 "$relay_dir/relay_calls" 2> /dev/null | cut -d' ' -f2)"
 
@@ -1498,7 +1509,7 @@ elif [[ "$(grep -c -x -- "cmd=$relay_dir/stub/relay_python" "$relay_dir/fastches
   fail "BARE_FEN=1: fastchess was not handed RELAY_PYTHON as both sides' cmd="
   show "$relay_dir"
 elif ! grep -qE "^args=-I $relay_snap [^ ]*/chesso-candidate\.[A-Za-z0-9]+\$" "$relay_dir/fastchess_args" \
-  || ! grep -q -x -- "args=-I $relay_snap $relay_dir/.ref-builds/$relay_ref/build/src/chesso" "$relay_dir/fastchess_args"; then
+  || ! grep -q -x -- "args=-I $relay_snap $relay_top/.ref-builds/$relay_ref/build/src/chesso" "$relay_dir/fastchess_args"; then
   fail "BARE_FEN=1: the args= are not -I, the relay snapshot and each side's own binary"
   show "$relay_dir"
 elif ! grep -q -x -- 'working-tree' "$relay_dir/fastchess_engines" \

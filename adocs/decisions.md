@@ -19757,3 +19757,16 @@ Rejected:     Tracking a binary's descendants: bash 3.2 and macOS give no cgroup
 Consequences: S403's step file gains item (7), the `probe` and `stops` parts and S405's traps on bash 3.2.
               S408's step file gains items (S405-a) to (S405-e). Until S408 lands, a gate stopped by a signal
               with its stderr closed exits 1 and prints no marker; nothing here runs a gate that way.
+
+## DEC-405  2026-12-10  Coding and grunt-work agents run at Opus 5.5 with effort high
+Tags:         agents, effort, workflow, owner, dec-185, dec-199
+Context:      The owner's standing instruction to the coordinator named "a fresh opus 5.5 agent with xhigh
+              effort" for each step. `AGENTS.md`'s AGENTS rule names the model and no effort.
+Decision:     By the owner, 2026-12-10, in his words: "tutti gli agenti che usi per fare taskl di coding o
+              manovalanza devono essere da ora in poi in questa repo opus 5.5 con effort high". By the
+              coordinator, told to the owner the same day and not yet answered: the fast-check reviewers are not
+              named by it and stay at xhigh until he says otherwise.
+Why:          The owner's word.
+Rejected:     Reading it as covering the reviewers too: he named coding and grunt work.
+Consequences: Every implementer and every reading or measuring agent is started as Opus at effort high.
+              `AGENTS.md` is not changed.

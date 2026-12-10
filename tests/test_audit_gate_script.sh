@@ -43,6 +43,10 @@
 
 set -uo pipefail
 
+# The caller's repository stays out (S418): every variable git lists as naming
+# a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
+unset $(git rev-parse --local-env-vars)
+
 gate_script="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/tools/gate.sh}"
 failures=0
 

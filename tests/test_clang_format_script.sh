@@ -37,6 +37,10 @@
 
 set -uo pipefail
 
+# The caller's repository stays out (S418): every variable git lists as naming
+# a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
+unset $(git rev-parse --local-env-vars)
+
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 script_under_test="${1:-$repo_root/clang-format.sh}"
 failures=0

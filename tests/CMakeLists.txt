@@ -11,6 +11,15 @@ else()
 endif()
 message("-- Test timeout ${CHESSO_TEST_TIMEOUT}s (build type ${CMAKE_BUILD_TYPE})")
 
+# Every python3 below runs with -B (S418). Python otherwise caches a module it
+# imports under __pycache__/ beside the source, and -I does not imply -B, so a
+# first run of the suite in a fresh clone left tools/__pycache__/ and
+# adocs/data/__pycache__/ behind. Two lines are the exception: test_s198_pairs
+# and test_s105_pairs keep their text, which S408's mutants I01 and I02 anchor
+# on, and their scripts set sys.dont_write_bytecode themselves. -B does not
+# reach a process the test starts; DEV_MANUAL.md, "Test", names the scripts
+# and children that set it themselves.
+
 # Every doctest binary needs the same include paths and the same engine
 # library, and every ctest entry of theirs is expected to finish in seconds but
 # test_tuner_gradient_plants_king_curve. That one and test_perft, which is not
@@ -146,7 +155,7 @@ target_include_directories(test_audit_datagen_mate_on_hundredth PRIVATE ../tools
 # pool too small refused. Synthetic pools in a temp dir, stdlib only, under a
 # second.
 add_test(NAME test_corpus_split
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_corpus_split.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_corpus_split.py)
 set_tests_properties(test_corpus_split PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S082: datagen exits non-zero when its files fall short of what it counted --
@@ -653,7 +662,7 @@ set_tests_properties(test_gate_stops PROPERTIES LABELS "fast" TIMEOUT 60)
 # in a sandbox copy of src/, and each non-call form shown passing. About 1 s,
 # stdlib only, nothing built.
 add_test(NAME test_src_starts_no_process
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_src_starts_no_process.py
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_src_starts_no_process.py
                  ${CMAKE_SOURCE_DIR})
 set_tests_properties(test_src_starts_no_process PROPERTIES LABELS "fast" TIMEOUT 60)
 
@@ -735,7 +744,7 @@ set_tests_properties(test_gate_extra_script PROPERTIES LABELS "fast" TIMEOUT 60)
 # -- passes untouched. Driven as a subprocess over stdin, the way the pipeline
 # drives it. 0.3 s, stdlib only, nothing built.
 add_test(NAME test_trim_console
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_trim_console.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_trim_console.py)
 set_tests_properties(test_trim_console PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S228, 2026-09-12_plan_adversarial-F02: the build stamp follows the tree. The
@@ -786,7 +795,7 @@ set_tests_properties(test_build_info_freshness
 # S364 added the run directory's refusals, the marker on every exit and the
 # crash void, against a fake fastchess first on PATH: ~5 s.
 add_test(NAME test_spsa_driver
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_spsa_driver.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_spsa_driver.py)
 set_tests_properties(test_spsa_driver PROPERTIES LABELS "fast" TIMEOUT 120)
 
 # S364: 2026-12-01_tools_methods-F05 and -F06. The audit wrote this file and
@@ -796,7 +805,7 @@ set_tests_properties(test_spsa_driver PROPERTIES LABELS "fast" TIMEOUT 120)
 # ended in a traceback rather than SPSA-FAILED. No game is played, the system
 # python3 is enough, ~0.3 s.
 add_test(NAME test_audit_spsa_run_directory
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_audit_spsa_run_directory.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_audit_spsa_run_directory.py)
 set_tests_properties(test_audit_spsa_run_directory
                      PROPERTIES LABELS "fast" TIMEOUT 60)
 
@@ -813,7 +822,7 @@ set_tests_properties(test_audit_spsa_run_directory
 # could not reach the cases and would be testing itself anyway. 0.1 s, stdlib
 # only, nothing built.
 add_test(NAME test_analyse_game
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_analyse_game.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_analyse_game.py)
 set_tests_properties(test_analyse_game PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S379, ruling 1: tools/error_profile.py's `Engine`, which tools/depth_vs_eval.py
@@ -824,7 +833,7 @@ set_tests_properties(test_analyse_game PROPERTIES LABELS "fast" TIMEOUT 60)
 # legal move, is still a value. Stub engine and stub converter, 0.8 s, stdlib
 # only, nothing built.
 add_test(NAME test_error_profile
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_error_profile.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_error_profile.py)
 set_tests_properties(test_error_profile PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S214, and the Tier-1 fast check over S214's own diff: the reachability probe
@@ -844,7 +853,7 @@ set_tests_properties(test_error_profile PROPERTIES LABELS "fast" TIMEOUT 60)
 # line, tools/depth_vs_eval.py's included. 32 cases, under 20 s, one of them
 # waiting out that tool's QUIT_WAIT_S, stdlib only, nothing built.
 add_test(NAME test_spsa_probe
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_spsa_probe.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_spsa_probe.py)
 set_tests_properties(test_spsa_probe PROPERTIES LABELS "fast" TIMEOUT 120)
 
 # S196: the gate on tools/mutation_check.py, the driver that measures what this
@@ -865,7 +874,7 @@ set_tests_properties(test_spsa_probe PROPERTIES LABELS "fast" TIMEOUT 120)
 # Its class is named because the file holds a second one that a mutation run
 # must not run, and an entry naming none would run both.
 add_test(NAME test_mutation_check
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_mutation_check.py MutationCheckTest)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_mutation_check.py MutationCheckTest)
 set_tests_properties(test_mutation_check PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S338: the real list, tools/mutants/, against this tree's src/ -- every anchor
@@ -885,7 +894,7 @@ set_tests_properties(test_mutation_check PROPERTIES LABELS "fast" TIMEOUT 60)
 # also keeps `fast` is checked by the entry above, which runs whatever happens
 # to this one. 4 cases, 0.16 s in ctest with every core held, stdlib only.
 add_test(NAME test_mutant_anchors
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_mutation_check.py MutantAnchorsTest)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_mutation_check.py MutantAnchorsTest)
 set_tests_properties(test_mutant_anchors PROPERTIES LABELS "fast;mutant_list" TIMEOUT 60)
 
 # S233, DEC-220: tools/ledger.py, which is now the only author of plan.md's
@@ -902,7 +911,7 @@ set_tests_properties(test_mutant_anchors PROPERTIES LABELS "fast;mutant_list" TI
 # S337's overrides, S359's --rev and --pending -- each build a throwaway one.
 # 81 cases since S359, 4 to 10 s here, nearly all of it git.
 add_test(NAME test_ledger
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_ledger.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_ledger.py)
 set_tests_properties(test_ledger PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S257, DEC-254: adocs/data/S198_pairs.py, the band check DEC-143's A/A is
@@ -931,7 +940,7 @@ set_tests_properties(test_s198_pairs PROPERTIES LABELS "fast" TIMEOUT 60)
 # single-line mutants of the two tools. 66 cases, ~2 s, stdlib only, nothing
 # built, no git call.
 add_test(NAME test_sprt_tools
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_sprt_tools.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_sprt_tools.py)
 set_tests_properties(test_sprt_tools PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S258, DEC-171: adocs/data/S105_pairs.py's own command line, the post-SPRT
@@ -972,7 +981,7 @@ set_tests_properties(test_adocs_import_order PROPERTIES LABELS "fast" TIMEOUT 60
 # other, four refusals, and S349's candidate names. 33 cases, ~0.1 s, stdlib only,
 # nothing built.
 add_test(NAME test_s267_gauntlet_reading
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S267_gauntlet_reading.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S267_gauntlet_reading.py --self-test)
 set_tests_properties(test_s267_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S152, DEC-258 (1): adocs/data/S152_gauntlet_reading.py, the claim's reader,
@@ -989,13 +998,13 @@ set_tests_properties(test_s267_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT
 # early, another run's, and the three values `read` requires). ~0.3 s, stdlib
 # only, nothing built, no engine and no ordo run.
 add_test(NAME test_s152_gauntlet_reading
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_gauntlet_reading.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S152_gauntlet_reading.py --self-test)
 set_tests_properties(test_s152_gauntlet_reading PROPERTIES LABELS "fast" TIMEOUT 60)
 add_test(NAME test_s152_probe
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_probe.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S152_probe.py --self-test)
 set_tests_properties(test_s152_probe PROPERTIES LABELS "fast" TIMEOUT 60)
 add_test(NAME test_s152_load_census
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S152_load_census.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S152_load_census.py --self-test)
 set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # S358, DEC-372 (4): adocs/data/S358_archive_table.py, the table of what under
 # `.tuning/` is large, who names and reads it and whether the owner's archive
@@ -1025,7 +1034,7 @@ set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # name under the test's link `up` gets through, which only an added call can
 # make, no cut, and which reaches TMPDIR's top.
 add_test(NAME test_s358_archive_table
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S358_archive_table.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S358_archive_table.py --self-test)
 set_tests_properties(test_s358_archive_table PROPERTIES LABELS "fast" TIMEOUT 60)
 # The void-anchor rule with two anchors over the forfeit rate: tools/forfeit_report.py prints them on
 # one line, `FORFEIT-RATE-EXCEEDED: A, B`, which `S152_reading.sh read` and `S152_gauntlet_solve.sh`
@@ -1044,7 +1053,7 @@ set_tests_properties(test_s152_void_anchor PROPERTIES LABELS "fast" TIMEOUT 60)
 # manifest, and 30+0.6 without the 10+0.2 pass line. ~0.1 s, stdlib only, nothing built, no
 # engine and no ordo run.
 add_test(NAME test_s375_pooled
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S375_pooled.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S375_pooled.py --self-test)
 set_tests_properties(test_s375_pooled PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S379: adocs/data/S379_census.py, the no-engine census of a gauntlet frame, which reproduces S152's
@@ -1054,7 +1063,7 @@ set_tests_properties(test_s375_pooled PROPERTIES LABELS "fast" TIMEOUT 60)
 # three overruns fastchess printed in the committed adocs/data/S088_rated_c12_INVALID.pgn, to the
 # millisecond. ~0.3 s, stdlib only, nothing built.
 add_test(NAME test_s379_census
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S379_census.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S379_census.py --self-test)
 set_tests_properties(test_s379_census PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S368: adocs/data/S368_bounds.py, the reader that computes the compile-time overflow
@@ -1068,7 +1077,7 @@ set_tests_properties(test_s379_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # and not at a refit's paste; the compiler's own values are `S368_bounds.py compiler`'s, which
 # needs a compiler and is run by hand. ~2 s, stdlib only, nothing built, no compiler, no git.
 add_test(NAME test_s368_bounds
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S368_bounds.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S368_bounds.py --self-test)
 set_tests_properties(test_s368_bounds PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S380: adocs/data/S380_causes.py, why the anchors disagree. The method's gate on a planted git repository (its
@@ -1081,7 +1090,7 @@ set_tests_properties(test_s368_bounds PROPERTIES LABELS "fast" TIMEOUT 60)
 # a rerun under other scripts without --supersede, and the supersede row with it (S397); both sides of every
 # decision rule. ~15 s beside a six-worker Stockfish run, stdlib only, nothing built, no engine.
 add_test(NAME test_s380_causes
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S380_causes.py --self-test)
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S380_causes.py --self-test)
 set_tests_properties(test_s380_causes PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # S380: adocs/data/S380_stage.sh's check paths with stub engines and a stub fastchess in a planted repository:
@@ -1093,7 +1102,7 @@ set_tests_properties(test_s380_causes PROPERTIES LABELS "fast" TIMEOUT 60)
 # matches is alive, Stockfish included. Nothing is played. Each stage run starts in a new second: the stage
 # names its directory by the second and refuses one that exists. ~5 s, 2 CPU-s.
 add_test(NAME test_s380_stage
-         COMMAND python3 -I ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py checks)
+         COMMAND python3 -I -B ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py checks)
 set_tests_properties(test_s380_stage PROPERTIES LABELS "fast" TIMEOUT 120 SKIP_RETURN_CODE 77)
 # The stage's run path (review 2, N1): a stub fastchess writing planted games, censuses planted by hand -- a
 # killed launch closed by `abandon`, every hub played then valid on a standing census and the read then running the
@@ -1112,7 +1121,7 @@ set_tests_properties(test_s380_stage PROPERTIES LABELS "fast" TIMEOUT 120 SKIP_R
 # ~62 s, ~47 CPU-s in all beside a six-worker Stockfish run (2026-12-05); 64 s, 41 CPU-s with S397's two
 # relaunch checks, the machine lightly loaded (2026-12-05).
 add_test(NAME test_s380_stage_run
-         COMMAND python3 -I ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py run)
+         COMMAND python3 -I -B ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py run)
 set_tests_properties(test_s380_stage_run PROPERTIES LABELS "fast" TIMEOUT 300 SKIP_RETURN_CODE 77)
 
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
@@ -1135,7 +1144,7 @@ set_tests_properties(test_s380_stage_run PROPERTIES LABELS "fast" TIMEOUT 300 SK
 set(CHESSO_CHESS_PYTHON "$ENV{HOME}/.venv/chess/bin/python" CACHE FILEPATH
     "A python with python-chess, for the tests of tools that need it")
 add_test(NAME test_bare_fen_relay
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_bare_fen_relay.py ${CHESSO_CHESS_PYTHON}
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_bare_fen_relay.py ${CHESSO_CHESS_PYTHON}
                  ${CMAKE_SOURCE_DIR}/tools/bare_fen_relay.py $<TARGET_FILE:chesso>
                  ${CMAKE_CURRENT_SOURCE_DIR}/assets/bare_fen_relay_session.txt)
 set_tests_properties(test_bare_fen_relay PROPERTIES LABELS "fast" TIMEOUT 60
@@ -1157,11 +1166,30 @@ set_tests_properties(test_bare_fen_relay PROPERTIES LABELS "fast" TIMEOUT 60
 # refusal across (f) states, Wilson and Newcombe against their published values, the audit.
 # ~0.6 s. Nothing built, no real engine.
 add_test(NAME test_s379_oracle
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S379_oracle.py --self-test ${CHESSO_CHESS_PYTHON})
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S379_oracle.py --self-test ${CHESSO_CHESS_PYTHON})
 set_tests_properties(test_s379_oracle PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_RETURN_CODE 77)
 add_test(NAME test_s379_classify
-         COMMAND python3 -I ${CMAKE_SOURCE_DIR}/adocs/data/S379_classify.py --self-test ${CHESSO_CHESS_PYTHON})
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S379_classify.py --self-test ${CHESSO_CHESS_PYTHON})
 set_tests_properties(test_s379_classify PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_RETURN_CODE 77)
+
+# The four runs of tools/plan_prose_check.py below are the tool itself, run by
+# ctest with no test file around it, so the caller's repository is kept out
+# here (S418): every variable `git rev-parse --local-env-vars` lists is unset
+# for them, as every other test that runs git unsets them itself, or the
+# tool's `git -C <checkout>` reads the repository an exported GIT_DIR names.
+execute_process(COMMAND git rev-parse --local-env-vars
+                OUTPUT_VARIABLE chesso_git_local_vars
+                OUTPUT_STRIP_TRAILING_WHITESPACE
+                RESULT_VARIABLE chesso_git_local_status)
+if(NOT chesso_git_local_status EQUAL 0)
+     message(WARNING "git rev-parse --local-env-vars failed (${chesso_git_local_status}): "
+             "the four plan_prose_check tests run with the caller's git variables")
+endif()
+string(REPLACE "\n" ";" chesso_git_local_vars "${chesso_git_local_vars}")
+set(CHESSO_GIT_UNSET "")
+foreach(name IN LISTS chesso_git_local_vars)
+     list(APPEND CHESSO_GIT_UNSET "--unset=${name}")
+endforeach()
 
 # S141: `--touches`, the one mode of tools/plan_prose_check.py that is in the
 # suite. The other two are not, and DEV_MANUAL.md says why: any source commit
@@ -1176,7 +1204,8 @@ set_tests_properties(test_s379_classify PROPERTIES LABELS "fast" TIMEOUT 60 SKIP
 # checkout. 2026-08-20_plan_review-F06 is the finding; S039 is the case, and it
 # was observed red on that step before the repair.
 add_test(NAME test_plan_touches
-         COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
+         COMMAND ${CMAKE_COMMAND} -E env ${CHESSO_GIT_UNSET}
+                 python3 -B ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
                          --touches)
 set_tests_properties(test_plan_touches PROPERTIES LABELS "fast" TIMEOUT 60)
 
@@ -1204,7 +1233,8 @@ set_tests_properties(test_plan_touches PROPERTIES LABELS "fast" TIMEOUT 60)
 # Cost on the workstation, 68 pending files: 0.37 s over the four documents,
 # 1.27 s over the whole set, once per build.
 add_test(NAME test_plan_params
-         COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
+         COMMAND ${CMAKE_COMMAND} -E env ${CHESSO_GIT_UNSET}
+                 python3 -B ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
                          --params)
 set_tests_properties(test_plan_params PROPERTIES LABELS "fast" TIMEOUT 60)
 
@@ -1222,7 +1252,8 @@ set_tests_properties(test_plan_params PROPERTIES LABELS "fast" TIMEOUT 60)
 # made the difference. Both copies are found by content, not by position. 0.01 s,
 # stdlib only, reads two files.
 add_test(NAME test_plan_gate
-         COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
+         COMMAND ${CMAKE_COMMAND} -E env ${CHESSO_GIT_UNSET}
+                 python3 -B ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
                          --gate)
 set_tests_properties(test_plan_gate PROPERTIES LABELS "fast" TIMEOUT 60)
 
@@ -1239,7 +1270,7 @@ set_tests_properties(test_plan_gate PROPERTIES LABELS "fast" TIMEOUT 60)
 # that must stay comment-only for the negative case to mean anything. Renaming
 # one turns this red, and the rename is the fix. 0.7 s, stdlib only.
 add_test(NAME test_plan_citations
-         COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/test_plan_citations.py)
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_plan_citations.py)
 set_tests_properties(test_plan_citations PROPERTIES LABELS "fast" TIMEOUT 120)
 
 # S187: `--citations` itself, the third mode in the suite. It was kept out
@@ -1257,7 +1288,8 @@ set_tests_properties(test_plan_citations PROPERTIES LABELS "fast" TIMEOUT 120)
 # path pair. Nothing consults a previous commit now. It skips itself with exit
 # 0 outside a git checkout, the way `--touches` does.
 add_test(NAME test_plan_citation_freshness
-         COMMAND python3 ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
+         COMMAND ${CMAKE_COMMAND} -E env ${CHESSO_GIT_UNSET}
+                 python3 -B ${CMAKE_SOURCE_DIR}/tools/plan_prose_check.py
                          --citations)
 set_tests_properties(test_plan_citation_freshness
                      PROPERTIES LABELS "fast" TIMEOUT 60)

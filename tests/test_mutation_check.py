@@ -51,6 +51,12 @@ import tempfile
 import time
 import unittest
 
+# The caller's repository stays out (S418): every variable git lists as naming
+# a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
+for _name in subprocess.run(["git", "rev-parse", "--local-env-vars"], check=True,
+                            stdout=subprocess.PIPE, text=True).stdout.split():
+    os.environ.pop(_name, None)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(ROOT, "tools", "mutation_check.py")
 
@@ -362,9 +368,8 @@ class Sandbox:
 
     def repository_from(self, where):
         """The git directory git finds from `where` under the sandbox's ceiling,
-        or "" when it finds none. An exported GIT_DIR is returned too, but the
-        sandbox's own setup has acted on it before this is asked, so this
-        does not keep one out."""
+        or "" when it finds none. An exported GIT_DIR would be returned too;
+        the caller's is cleared when this file is loaded (S418)."""
         env = dict(os.environ)
         env["GIT_CEILING_DIRECTORIES"] = self.ceiling
         proc = subprocess.run(["git", "rev-parse", "--absolute-git-dir"],

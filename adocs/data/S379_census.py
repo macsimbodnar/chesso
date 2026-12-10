@@ -904,6 +904,11 @@ def planted_git(path):
 
 
 def self_test():
+    # The caller's repository stays out (S418): every variable git lists as naming a
+    # repository is cleared before the self-test runs git. DEV_MANUAL.md, "Test".
+    for name in subprocess.run(['git', 'rev-parse', '--local-env-vars'], check=True,
+                               stdout=subprocess.PIPE, text=True).stdout.split():
+        os.environ.pop(name, None)
     failures = []
 
     def expect(what, got, want):
