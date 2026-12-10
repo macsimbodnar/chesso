@@ -339,6 +339,9 @@
 #      class to the first file's name, each flag in turn and edited, by ref
 #      and --message                                       -> GATE-FAILED naming
 #                                                             each (S415)
+#      every name this checkout's index holds in the classes, all flagged
+#      and edited, by ref and --message, with each flag     -> GATE-FAILED naming
+#                                                             each (S417)
 #
 # The small remainders of S400, S405, in the seventh sandbox after case 64:
 #
@@ -369,25 +372,29 @@
 #
 # Usage: test_gate_script.sh <gate.sh>
 #        [all|base|sizes|numbers|refs|standing|stamps|table|overrides|tree|links|
-#         probe|stops|untracked|strays|inputs|doctest|adocs]
+#         probe|stops|untracked|strays|inputs|doctest|adocs|names|names2|
+#         names3|names4]
 #
-# Seventeen ctest entries share this file, each under the fast label's 60 s
+# Twenty-one ctest entries share this file, each under the fast label's 60 s
 # limit: `base` runs cases 1 to 8, 10 to 17, 21 to 28 and 9, `sizes` 18 to
 # 20, 29, 36 and 37, `numbers` 30 to 35, `refs` 38 to 43, `standing` the
 # sixth sandbox and cases 48, 45, 46, 49 and 50, `stamps` 44, `table` 47, 52,
 # 54 and 55, `overrides` 51, 53 and 56, `tree` 57 to 59, 63 and 64, `links`
 # 62 and 71, `probe` 60 and 61, `stops` 72 and 73, `untracked` 65, `strays` 66
-# and 67, `inputs` 68 and 70, `doctest` 69, `adocs` 74, each part keeping its
-# cases' order (S405 split `tree` into `tree`, `probe` and `stops`; S408 split
+# and 67, `inputs` 68 and 70, `doctest` 69, `adocs` 74 but its four rows by
+# the tree's names, which `names`, `names2`, `names3` and `names4` run, one
+# each, each part keeping its cases' order (S405 split `tree` into `tree`,
+# `probe` and `stops`; S408 split
 # `links` from `tree` and the eighth sandbox's cases five ways, each part to
 # hold under half its limit at nice 10 beside a nice-0 load that fills the
 # machine; S415 split `base` four ways and `standing` four ways, each part to
-# end inside its limit there), with the helpers they borrow from the cases
+# end inside its limit there; S417 put its four rows of 74 in parts of their
+# own), with the helpers they borrow from the cases
 # before them -- `write_log`, `block`, `called` and `whole_chain` -- defined
-# in all seventeen. `stamps`, `table` and `overrides` make the history cases
+# in all twenty-one. `stamps`, `table` and `overrides` make the history cases
 # 45 and 46 leave, by those cases' own commands, where they do not run them.
 # `all`, the default, runs every case, as the mutant sets did up to S408's;
-# S415's runs each part. An unknown part is refused.
+# S415's and S417's run each part. An unknown part is refused.
 
 set -uo pipefail
 
@@ -401,9 +408,9 @@ failures=0
 
 case "$part" in
   all | base | sizes | numbers | refs | standing | stamps | table | overrides | tree | links | probe | stops | \
-    untracked | strays | inputs | doctest | adocs) ;;
+    untracked | strays | inputs | doctest | adocs | names | names2 | names3 | names4) ;;
   *)
-    echo "FAIL: part [$part] is none of all, base, sizes, numbers, refs, standing, stamps, table, overrides, tree, links, probe, stops, untracked, strays, inputs, doctest, adocs" >&2
+    echo "FAIL: part [$part] is none of all, base, sizes, numbers, refs, standing, stamps, table, overrides, tree, links, probe, stops, untracked, strays, inputs, doctest, adocs, names, names2, names3, names4" >&2
     exit 1
     ;;
 esac
@@ -3573,7 +3580,8 @@ if [[ "$part" == all || "$part" == tree || "$part" == links || "$part" == probe 
 rm -rf "$tmp/repo7"
 fi
 
-if [[ "$part" == all || "$part" == untracked || "$part" == strays || "$part" == inputs || "$part" == doctest || "$part" == adocs ]]; then
+if [[ "$part" == all || "$part" == untracked || "$part" == strays || "$part" == inputs || "$part" == doctest || "$part" == adocs \
+      || "$part" == names || "$part" == names2 || "$part" == names3 || "$part" == names4 ]]; then
 
 # --- What the build and the suite read outside src/, cases 65 to 70 (S404) --
 #
@@ -4482,6 +4490,161 @@ for first in assume-unchanged skip-worktree; do
   done
   unflag74 "${second74[@]}"
 done
+fi
+
+if [[ "$part" == all || "$part" == names || "$part" == names2 \
+      || "$part" == names3 || "$part" == names4 ]]; then
+
+# Since S417, each class by every name the source tree holds in it (S415's
+# fast check, N1): a gate whose class listed the two files planted above, or
+# one pattern covering just those two, passed every row before this one. The
+# names are the tracked ones under adocs/ of the checkout this file sits in,
+# read from its index when the test runs. The classes are written here again,
+# apart from the gate's call, so that a cut of the call is not followed. Each
+# name is planted as one line naming it, not its contents, and committed. Four
+# rows, one for each mode and flag, all the names flagged at once with the
+# flag and edited: by ref with assume-unchanged (`names`), under --message
+# with skip-worktree (`names2`), by ref with skip-worktree (`names3`) and
+# under --message with assume-unchanged (`names4`). Each time git status names
+# nothing, the flagged entries are exactly the tree's names with the flag, and
+# no file is its index blob (the precondition); refused naming every one, its
+# flag and why, before the suite, in the mode's words, with the remedy. A part
+# for each row: the gate reads each flagged file with a git call of its own.
+# A cut that still asks every name the tree holds passes these rows too
+# (DEV_MANUAL.md, "The gate").
+#
+# class74 <path>: whether the gate asks <path> under adocs/, in this test's
+# words: by its directory and its name's end.
+class74()
+{
+  local dir="${1%/*}" name="${1##*/}"
+  case "$dir" in
+    adocs | adocs/plan_todo | adocs/plan_current)
+      case "$name" in *.md) return 0 ;; esac
+      ;;
+    adocs/data)
+      case "$name" in
+        *.py | *.sh | *.tsv | *.txt | *.pgn | *.json | *.cpp | S219_aa_calibration.log) return 0 ;;
+      esac
+      ;;
+  esac
+  return 1
+}
+names74=()
+if git -C "$src_root8" ls-files -z -- adocs > "$tmp/names74.z"; then
+  while IFS= read -r -d '' path; do
+    if class74 "$path"; then
+      names74+=("$path")
+    fi
+  done < "$tmp/names74.z"
+else
+  fail "74/tree precondition: git ls-files read no index in $src_root8"
+fi
+if [[ ${#names74[@]} -eq 0 ]]; then
+  fail "74/tree precondition: no tracked name under adocs/ in $src_root8 is in a class"
+else
+  mkdir -p "$tmp/repo8/adocs/plan_todo" "$tmp/repo8/adocs/plan_current" "$tmp/repo8/adocs/data"
+  for path in "${names74[@]}"; do
+    case "$path" in
+      *$'\n'*) fail "74/tree precondition: [$path] holds a newline, which git hash-object --stdin-paths cannot read" ;;
+    esac
+    [[ -e "$tmp/repo8/$path" ]] || echo "tree $path" > "$tmp/repo8/$path"
+  done
+  # Without the fsync a caller's git config may ask for each object
+  # (core.fsync=added made this add take 7 s on one machine). The empty
+  # commit on top keeps the gate by ref from sizing every planted file.
+  r8 -c core.fsync=none add -- adocs
+  r8 -c core.fsync=none commit -q -m "the tree's names in each class"
+  r8 -c core.fsync=none commit -q --allow-empty -m "after the tree's names"
+  if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+    fail "74/tree precondition: the sandbox is not clean after committing the tree's names"
+  fi
+  case "$part" in
+    names) rows74t="ref|assume-unchanged" ;;
+    names2) rows74t="message|skip-worktree" ;;
+    names3) rows74t="ref|skip-worktree" ;;
+    names4) rows74t="message|assume-unchanged" ;;
+    *) rows74t="ref|assume-unchanged message|skip-worktree ref|skip-worktree message|assume-unchanged" ;;
+  esac
+  for row in $rows74t; do
+    IFS='|' read -r how first <<< "$row"
+    tag=h
+    [[ "$first" == assume-unchanged ]] || tag=S
+    # In git's index order, the order ls-files gave. Into files: a string
+    # grown a name at a time costs time quadratic in them.
+    for path in "${names74[@]}"; do
+      printf '%s %s\n' "$tag" "$path" >&5
+      printf ', %s (%s, not its index blob)' "$path" "$first" >&6
+    done 5> "$tmp/want74.txt" 6> "$tmp/named74.txt"
+    printf '%s\0' "${names74[@]}" | r8 update-index "--$first" -z --stdin \
+      || fail "74/tree from $first/$how precondition: git update-index --$first refused a name"
+    for path in "${names74[@]}"; do
+      echo edit >> "$tmp/repo8/$path"
+    done
+    if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
+      fail "74/tree from $first/$how precondition: git status names a change"
+    fi
+    # Every flagged entry, its tag, path and blob, in index order.
+    r8 ls-files -z -s -v > "$tmp/entries74.z"
+    while IFS= read -r -d '' entry; do
+      meta="${entry%%$'\t'*}"
+      path="${entry#*$'\t'}"
+      tag="${meta%% *}"
+      [[ "$tag" != H ]] || continue
+      meta="${meta#* }"
+      meta="${meta#* }"
+      printf '%s %s\n' "$tag" "$path" >&4
+      printf '%s\n' "$path" >&5
+      printf '%s\n' "${meta%% *}" >&6
+    done < "$tmp/entries74.z" 4> "$tmp/got74.txt" 5> "$tmp/paths74.txt" 6> "$tmp/blobs74.txt"
+    if ! cmp -s "$tmp/got74.txt" "$tmp/want74.txt"; then
+      fail "74/tree from $first/$how precondition: the flagged entries are not the tree's ${#names74[@]} names each with its flag: $(grep -c '' < "$tmp/got74.txt") flagged"
+    fi
+    r8 hash-object --stdin-paths < "$tmp/paths74.txt" > "$tmp/hashes74.txt"
+    if [[ "$(grep -c '' < "$tmp/hashes74.txt")" -ne ${#names74[@]} ]]; then
+      fail "74/tree from $first/$how precondition: git hash-object read $(grep -c '' < "$tmp/hashes74.txt") of the ${#names74[@]} files"
+    fi
+    while IFS= read -r path <&3 && IFS= read -r blob <&4 && IFS= read -r hash <&5; do
+      if [[ "$hash" == "$blob" ]]; then
+        fail "74/tree from $first/$how precondition: $path is its index blob"
+      fi
+    done 3< "$tmp/paths74.txt" 4< "$tmp/blobs74.txt" 5< "$tmp/hashes74.txt"
+    if [[ "$how" == message ]]; then
+      echo "74 tree from $first" >> "$tmp/repo8/docs/notes.md"
+      r8 add docs/notes.md
+      status="$(run_gate_in "$tmp/repo8" --message "$tmp/message_docs8.txt")"
+    else
+      status="$(run_gate_in "$tmp/repo8")"
+    fi
+    holder74="HEAD"
+    [[ "$how" == ref ]] || holder74="the staged tree"
+    # From a file: the line outgrows what one argument may hold.
+    {
+      printf '%s' "GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so $holder74 is not what the suite would run: ["
+      tail -c +3 "$tmp/named74.txt"
+      printf '%s\n' "]; $remedy8"
+    } > "$tmp/refusal74.txt"
+    if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
+       || ! grep -qF -f "$tmp/refusal74.txt" "$tmp/out.txt"; then
+      absent74t="none"
+      for path in "${names74[@]}"; do
+        if ! grep -qF -- "$path (" "$tmp/out.txt"; then
+          absent74t="$path"
+          break
+        fi
+      done
+      fail "74/tree from $first/$how: not refused naming each of the tree's ${#names74[@]} names, its flag and why, before the suite in its mode's words with the remedy; first name not named [$absent74t], exit $status: [$(called)]"
+      cut -c 1-400 "$tmp/out.txt" >&2
+    fi
+    printf '%s\0' "${names74[@]}" | r8 update-index --no-skip-worktree -z --stdin
+    printf '%s\0' "${names74[@]}" | r8 update-index --no-assume-unchanged -z --stdin
+    r8 reset -q --hard
+    if [[ -n "$(r8 ls-files -v | grep -v '^H ' || true)" ]]; then
+      fail "74/tree: a flag outlived its row: [$(r8 ls-files -v | grep -v '^H ' | head -n 5 | tr '\n' ' ')]"
+    fi
+  done
+fi
+
 fi
 rm -rf "$tmp/repo8"
 fi

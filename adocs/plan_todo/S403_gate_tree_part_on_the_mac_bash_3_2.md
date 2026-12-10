@@ -144,3 +144,26 @@ One item added; nothing above is changed.
   (10) reads it on whichever side of S418 the tree is), the scratch repository unchanged, and no `__pycache__/`
   under `tools/` or `adocs/data/` after a first run in a fresh clone. A red outcome is brought back to the
   coordinator before the Mac's next gated commit, as (4) does.
+
+## Amendment, 2026-12-10 (S417, by the coordinator's ruling)
+
+One item added; nothing above is changed.
+
+- (12) Since S417 the gate test has twenty-one parts: `names`, `names2`, `names3` and `names4` run case 74's four
+  rows by the names the checkout's index holds in the `adocs/` flag rule's classes (1028 on S417's tree), one for
+  each mode and flag: `names` by ref with assume-unchanged, `names2` under `--message` with skip-worktree, `names3`
+  by ref with skip-worktree, `names4` under `--message` with assume-unchanged. The same session runs `bash
+  tests/test_gate_script.sh tools/gate.sh names` and likewise `names2`, `names3` and `names4` with `/bin/bash`, as
+  in (1), each output, exit and time recorded under `adocs/data/` beside the others and named in the step file;
+  none may print a `74/tree` line. The rows' new forms, written for bash 3.2, BSD tools and Apple's git and never
+  run there, are checked by those four runs: `class74`'s `case` over `${1%/*}` and `${1##*/}`; `names74+=(...)`
+  and `"${names74[@]}"` under `set -u`; `while IFS= read -r -d ''` over a file `git ls-files -z` wrote; `$'\n'`
+  and `$'\t'` in patterns; a `case "$part" in` choosing the row; `printf '%s\0' ... | git update-index --<flag>
+  -z --stdin`; `IFS='|' read -r how first <<< "$row"`; a `while` loop writing on fds 4 to 6 and one reading three
+  files on fds 3 to 5; `git hash-object --stdin-paths`; `cmp -s` of two files; `tail -c +3`; `grep -qF -f <file>`
+  whose pattern is one line of about 71 to 74 kB at 1028 names; `grep -c ''`; `cut -c 1-400`; and `git -c
+  core.fsync=none`, a key git versions before 2.36 do not know (the Mac's git version recorded, and whether it
+  warns). Each part's time
+  is read against its 60 s limit there too, since the gate's share of it grows with the names. Seen on bash 5.2,
+  GNU tools and git 2.43 on the workstation only. A red outcome is brought back to the coordinator before the
+  Mac's next gated commit, as (4) does.

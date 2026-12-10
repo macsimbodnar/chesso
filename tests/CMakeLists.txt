@@ -710,6 +710,35 @@ add_test(NAME test_gate_adocs
                       ${CMAKE_SOURCE_DIR}/tools/gate.sh adocs)
 set_tests_properties(test_gate_adocs PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S417: case 74's rows by the names this checkout's index holds under adocs/
+# in the flag rule's classes, so a class cut down to the files the rows above
+# plant is red, and so is a file left unasked under one mode and flag: one row
+# for each pair, all the names with the one flag, the eighth sandbox built for
+# each: `names` by ref with assume-unchanged, `names2` under --message with
+# skip-worktree, `names3` by ref with skip-worktree, `names4` under --message
+# with assume-unchanged. A part for each row, one gate run each, because the
+# gate reads each flagged file with a git call of its own: four gate runs in
+# one part, an earlier form of the test, read 148.4 s at nice 10 beside 12
+# busy loops at nice 0 (S417). One row a part, by hand under that load, three
+# runs each: `names` 32.3 to 34.3 s, `names2` 24.3 to 33.7, `names3` 30.5 to
+# 33.9, `names4` 29.8 to 34.3.
+add_test(NAME test_gate_names
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh names)
+set_tests_properties(test_gate_names PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_names2
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh names2)
+set_tests_properties(test_gate_names2 PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_names3
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh names3)
+set_tests_properties(test_gate_names3 PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_gate_names4
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_gate_script.sh
+                      ${CMAKE_SOURCE_DIR}/tools/gate.sh names4)
+set_tests_properties(test_gate_names4 PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S362: 2026-12-01_tools_methods wrote this file and observed cases 2 and 4 red
 # at bbe2cec -- a file renamed and grown past 20 MB passed --message (F07), and
 # a block with its estimate's sign and its verdict turned over passed (F08) --

@@ -2254,6 +2254,68 @@ shipped gate passes them, as it must:
 S415 does not edit it. The S219 log is a literal of one file, with no second
 name to give.
 
+**Since S417 case 74 asks each class by every name the tree holds** (S415's
+fast check, N1). With two files in a class, a gate whose class listed both,
+or one pattern covering just those two (`[ps]*.md`, `*[gs].txt`,
+`[St]*.tsv`), passed the `adocs` part at `0bb210f`: thirteen such cuts. S415's
+fast check ran six of them through every part and the audit gate test, all
+six passing; four of those left files the suite reads unasked,
+`S122_goldens.txt` and `ledger_seed.tsv` among them, and two left nothing the
+suite reads today (that check's evidence, its reading). So four more rows take
+their names from the checkout the test file sits in: `git ls-files` over
+`adocs/`, which reads the index, so tracked files only, kept when they fall in
+a class as the test writes the classes in its own words -- by directory and by
+the name's end, apart from the gate's call, so that a cut of the call is not
+followed. At `0bb210f` that selects 1027 names, the same list the gate's
+eleven pathspecs select there. Each is planted in the eighth sandbox as one
+line naming it, not its bytes (125 MB at `0bb210f`), and committed; then all
+are flagged with one flag and edited, one row for each mode and flag: by ref
+with assume-unchanged (`names`), under `--message` with skip-worktree
+(`names2`), by ref with skip-worktree (`names3`) and under `--message` with
+assume-unchanged (`names4`). Each row first shows `git status` naming
+nothing, the flagged entries exactly the tree's names with the flag, and no
+file its index blob (`git hash-object --stdin-paths` against `git ls-files
+-s`); then one refusal before the suite, in the mode's words, naming every
+name with its flag and why, and the remedy. Seen red first: the thirteen
+cuts, written again by S417's mutant script from case 74's planted files,
+each passed the `adocs` part at `0bb210f` and passes it now, and each fails
+the rows by the tree's names, naming the first tree name its refusal leaves
+out. S417's first form had two rows, the flags alternating along the index,
+so each file met each flag in one mode only, and S417's fast check found
+three cuts that leave one real file unasked in one mode with one flag passing
+every part (its B1): `S219_aa_calibration.log` and `S122_goldens.txt` under
+`--message` with skip-worktree, `ledger_seed.tsv` by ref with skip-worktree.
+Written again as S417's G302 to G304, each passed every part on that form and
+fails the row of its pair now (S417's step file). The shipped gate passes
+every row.
+
+What the rows do not hold: any cut that still asks every name the tree holds
+today. Such a cut asks every file the rows plant, so it passes them, whatever
+its form: a list -- `adocs/plan_current/*.md` as the literal names of the two
+step files there and the two planted ones; a pattern that happens to cover
+them -- `adocs/data/[Sp]*.txt`, since every tracked `.txt` there starts with
+`S` and the planted one with `p`; a bound above their count -- the gate
+naming at most 1100 flagged entries under `adocs/`, where the rows flag 1028.
+Each of the three passed every part and the audit gate test (S417's step
+file). Today each leaves nothing unasked; the list starts to when a step file
+lands in `plan_current/`, the pattern when a tracked `.txt` there starts with
+another letter, the bound when the classes hold more than 1100 names. No test
+here holds that kind. A test comparing the gate's source text with a list
+kept in the test would, and it is excluded: it would be red on every edit of
+those lines, right or wrong, and say nothing about what the gate refuses. The
+names are read when the test runs, so a name the tree gains is planted from
+then on and such a cut must ask it too. Nor do the rows hold a cut that tells
+a planted file from the tree's by its bytes, since they plant names and not
+contents. And a class the tree empties gets no name from these rows, so only
+S415's two planted names hold it then; at the tree that completes S417 the
+classes holding fewest names are the S219 log's (1, a class of one),
+`plan_current/` (2), `.json` (8) and `adocs/*.md` (10). Two more kinds pass
+every part, found by S417's second fast check and older than the step: a gate
+that skips a file under `adocs/` with both flags set (no row sets both on one
+file there), and one that skips a flagged file absent under `adocs/data/`
+(S408's one absent row is a `plan_todo/` file); each passed every part at
+`0bb210f` and on S417's tree, by that check's runs. S421 takes them.
+
 **Five more `ctest` entries since S408, `test_gate_links`,
 `test_gate_untracked`, `test_gate_strays`, `test_gate_doctest` and
 `test_gate_adocs`**, each `fast` with the 60 s limit. `links` runs cases 62
@@ -2496,6 +2558,104 @@ the tree, with `CLANG_FORMAT_MAJOR` set as for the gate:
 ```bash
 CLANG_FORMAT_MAJOR=22 python3 -I -B adocs/data/S415_script_mutants.py .tuning/gate_mutants --run 4 \
     > adocs/data/S415_script_mutants.txt
+```
+
+That command is S415's and stays its evidence; since S417 the set to run is
+the next one.
+
+**Four more `ctest` entries since S417, `test_gate_names`, `test_gate_names2`,
+`test_gate_names3` and `test_gate_names4`**, each `fast` with the 60 s limit,
+running case 74's four rows by the tree's names (above), one each, the eighth
+sandbox built for each. The gate reads each flagged file with a git call of
+its own, so each row's gate run is about a thousand git processes, and their
+share of the part grows with the names the tree holds. With both flag orders
+in both modes, four gate runs, in one part, an earlier form of the test read
+19.8 s near idle and 148.4 s at nice 10 beside 12 busy loops at nice 0; with
+one row a part, 53.0 and 53.4 s there, and a run timed at each step put 19.5 s
+of one such part in the test's own strings, grown a name at a time (S417's
+checks). So one row, one gate run, a part, the strings written to files. By
+hand, every registered part, three runs each, from a clone holding the test
+file as shipped, the launcher at nice 0 and each part at nice 10 (before the
+first run `ps` read the launcher at nice 0 and, at nice 10, a process started
+the way each part is started, `nice -n 10 sleep`), 2026-12-10 14:21 to 14:58,
+near idle (load 0.04 to 1.39) and then beside 12 busy loops that `ps` read at
+nice 0, after a 60 s warm-up (load 7.93 to 13.97), every exit 0, the loops' 12
+PIDs gone after:
+
+| part | near idle | loops |
+|---|---|---|
+| `base` | 8.6 to 9.5 s | 29.6 to 30.2 s |
+| `sizes` | 2.4 to 2.8 s | 22.8 to 23.0 s |
+| `numbers` | 9.8 to 11.4 s | 32.9 to 34.0 s |
+| `refs` | 7.4 to 7.8 s | 21.9 to 22.8 s |
+| `standing` | 4.5 to 4.9 s | 33.4 to 35.4 s |
+| `stamps` | 4.4 to 4.7 s | 42.0 to 42.6 s |
+| `table` | 4.9 to 5.1 s | 30.8 to 37.2 s |
+| `overrides` | 4.3 to 4.5 s | 36.7 to 38.3 s |
+| `tree` | 4.0 to 4.2 s | 12.0 to 12.2 s |
+| `links` | 7.4 to 8.7 s | 24.6 to 25.3 s |
+| `probe` | 18.2 to 18.5 s | 24.3 to 24.8 s |
+| `stops` | 15.5 to 15.7 s | 24.1 to 24.2 s |
+| `untracked` | 4.3 to 5.3 s | 14.3 to 14.8 s |
+| `strays` | 3.7 to 4.1 s | 16.2 to 16.5 s |
+| `inputs` | 6.6 to 7.2 s | 19.8 to 21.1 s |
+| `doctest` | 7.7 to 7.7 s | 21.3 to 21.8 s |
+| `adocs` | 6.6 to 6.9 s | 18.2 to 19.3 s |
+| `names` | 4.8 to 7.2 s | 32.3 to 34.3 s |
+| `names2` | 4.6 to 6.1 s | 24.3 to 33.7 s |
+| `names3` | 4.9 to 5.3 s | 30.5 to 33.9 s |
+| `names4` | 5.0 to 6.7 s | 29.8 to 34.3 s |
+
+Every part ends inside its limit beside the loops. The thinnest margin is
+`stamps`, S415's part, at 42.6 s, 17.4 s inside its 60; the four rows by the
+tree's names read 34.3 s at most (`names` and `names4`), 25.7 s inside. S417's
+first form, timed the same way in the morning, read `stamps` 40.0 to 42.8 s;
+S417's second fast check, beside loops at nice 0, read `stamps` 42.1 to 43.5 s
+and the four `names` parts 22.4 to 34.6 s (that reviewer's run, round two).
+`tests/CMakeLists.txt` gives these times for the four `names` parts and keeps
+S415's for the others.
+
+**Since S417 the set is `adocs/data/S417_script_mutants.py`**: S415's 386,
+read from its file, each cut as S415's script writes it (the files byte for
+byte), and S417's G289 to G308. G289 to G301 are the thirteen cuts S415's fast
+check left alive, each glob class of S408's rule cut down to the two files
+case 74 plants in it: G289 to G298 each of the ten classes as the literal
+names of its two planted files, G299 to G301 one pattern covering both
+(`[ps]*.md` directly under `adocs/`, `*[gs].txt` and `[St]*.tsv` under
+`adocs/data/`). G302 to G308 are each a line before `inputs_flagged`'s switch
+on the entry's tag that skips what it names in one mode with one flag: G302 to
+G304 one real file the suite reads, S417's fast check's B1 cuts (its K01, K07,
+K08: the S219 log and `S122_goldens.txt` under `--message` with skip-worktree,
+`ledger_seed.tsv` by ref with skip-worktree); G305 and G306 the step's own,
+one real file in each of the two pairs that check did not cut
+(`S124_aa_20261112.txt` under `--message` with assume-unchanged,
+`S240_rating_report.txt` by ref with assume-unchanged); G307 and G308 that
+check's K02 and K03, the `.cpp` class cut down to its two planted files in one
+pair, already killed on S417's first form. The classes are read from the
+gate's own call; a class, a planted or named file or an anchor not found once,
+or a pattern not covering both, is a hard error. Every row runs by S415's
+runner against every part `tests/CMakeLists.txt` registers, twenty-one since
+S417, and is read as S415's script reads it. `--table` reads every row of
+S415's table, prints each, and refuses unless the rows read are every row the
+file holds, id by id, and its header's count. All 406 are killed, every one by
+an assertion, no crash and no timeout, in 155 minutes at four jobs at nice 10
+from a clone of the staged tree (2026-12-10 10:36 to 13:11, one-minute load
+2.15 to 8.48, nothing else of S417's alongside): G289 to G308 each by case 74
+alone, and every row of S415's table, 386, red on exactly the cases and tests
+it names there, no column gaining or losing one, and no row of S417's first
+run, 399, moved (`adocs/data/S417_script_mutants.txt`, which the script writes
+whole, header included). Not cut, as the docstring says why: a cut that still
+asks every name the tree holds today, as a list, a pattern or a bound, which
+case 74's rows by the tree's names pass (above); the S219 log's `:(literal)`
+magic; and every cut the earlier tables name as not cut.
+Run them after any edit to `gate.sh`, `ledger.py`, the root's
+`.clang-format-ignore`, the process guard, the import order or the gate
+test's parts, from the root of a clone whose HEAD is the tree, with
+`CLANG_FORMAT_MAJOR` set as for the gate:
+
+```bash
+CLANG_FORMAT_MAJOR=22 python3 -I -B adocs/data/S417_script_mutants.py .tuning/gate_mutants --run 4 \
+    > adocs/data/S417_script_mutants.txt
 ```
 
 `tools/search_bench.py` keeps its own role, which is timing and per-position
