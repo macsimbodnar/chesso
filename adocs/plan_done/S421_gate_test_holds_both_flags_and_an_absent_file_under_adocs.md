@@ -7,7 +7,7 @@ decisions:  DEC-171
 closes:
 paused_by:
 author:
-done:
+done:       2026-12-10, retired by the owner's decision (DEC-410), nothing built: the gate-test series on the `adocs/` flag rule ends, and the two kinds this step was filed for (a gate passing over a file under `adocs/` that carries both flags, one passing over a flagged file absent under `adocs/data/`) are listed in `DEV_MANUAL.md` as left by the gate test. No test, no table, no `src/` change. `MANUAL.md` checked, no change.
 
 ## Why
 

@@ -19770,3 +19770,205 @@ Why:          The owner's word.
 Rejected:     Reading it as covering the reviewers too: he named coding and grunt work.
 Consequences: Every implementer and every reading or measuring agent is started as Opus at effort high.
               `AGENTS.md` is not changed.
+
+## DEC-406  2026-12-10  S126 lands by route 4 on D's step, D closing on the workstation; the two coverage programs' flat clause is scoped to their own families
+Tags:         s126, s407, tuner, test, fixture, owner, dec-371, dec-316, dec-167
+Decision:     By the owner, 2026-12-10, on S407's question and on the flat-column question of 2026-12-05. Route 4,
+              "D + 1 coppia": D's step first (S422: `check_differences()` forms each column's difference row by
+              row, at the unchanged 1e-6), then S126's landing with the one fixture pair for parameter 1132,
+              `CLAMP_PUSH` re-derived by its script. Sub-choice (i), "Chiudi su workstation": D closes on the
+              workstation and the Mac's reading is a clause of S403. Flat clause, A, "propria famiglia": S124's
+              and S102's coverage programs assert no flat column over their own family, the whole range staying
+              asserted by S126's coverage program and by `test_tuner_gradient`. The pair taken on a column D
+              reads green is his reading of DEC-316. The Debug-stage entry for `test_tuner_gradient`, which
+              S407's question says follows a route with D, is filed in S430 and amends DEC-167 (2)'s list.
+Why:          D removes the rounding class and the one pair answers 1132's truncation, 11.8 times under the bound
+              with no planted error of 1.5e-6 read green (S407).
+
+## DEC-407  2026-12-10  Outside coding, an agent's model and effort are the coordinator's choice
+Tags:         agents, effort, workflow, owner, dec-405, dec-185
+Decision:     By the owner, 2026-12-10, in his words: "Voglio che decidi tu in base al tuo model routing quale sia
+              l'effort migliore. La priorita' e' la qualita' Ho letto che per il coding il xh fa peggio di h.
+              Lascio a te la liberta' di usare modelli e efffort che ritieni giusto per gli altri task". DEC-405
+              stands for coding and grunt work: Opus 5.5 at effort high. By the coordinator under it: fast-check
+              reviewers and auditors stay Opus at xhigh.
+Why:          The owner's word; it answers what DEC-405 left open.
+
+## DEC-408  2026-12-10  The engine's code is refactored before phase one closes: every proposed step, shown to the owner after the eighth
+Tags:         refactor, src, style, comments, owner, s386, s423, dec-392, dec-342, dec-266
+Decision:     By the owner, 2026-12-10. His request, in his words, for the code that ends in the engine, tests
+              excluded: "tagliare via le parti morte o ridondanti", "renderlo piu compatto", "renderlo piu
+              efficiente, come per esempio compattando le struct, rimuovendo branch o path non necessari,
+              rimuovendo dati che non sono necessari o utili", "renderlo piu omogeneo e lineare da leggere"; and
+              his rules: "lo stile del codice deve rispettare quello mio originale", "deve essere data oriented
+              dove e' possibile in modo da evitare branching", "evitare virtuosismi non necessari, keep it stupid,
+              keep it simple", "Ninete oggetti, interfacce e cose simili dove non necessario", "la semplicita' e
+              le performance sompra i virtuosismi e pattern e best practice", "Ridurre i commenti e cercare di
+              fare in modo che il codice sia semplice e auto esplicativo, commenti solo dove non e' immediatamente
+              chiaro cosa succede". Then: comments are fixed with the code ("Commenti -> sistemare insieme al
+              codice"), data that is not useful may stay (the zero-weight evaluation terms stay), and the cost of
+              re-fixing the tests is accepted. His answers on the proposal: (1) "Tutto, con verifica a metà":
+              steps 0 to 12, the result shown to him after step 8, and steps 9 and 10 (the long functions'
+              structure, efficiency) start on his word; (2) the style reference is his 2025 lines on `bitboard`:
+              "Solo le righe del 2025 ma ovviamente se lo riesci a migliorare e' meglio. Quello e' uno spunto,
+              una direzione, non la massima meta ambita"; (3) the test- and tool-only code that moves cleanly
+              (SAN, `see()`, helpers, `leaf_walk`, about 1060 lines) goes to a support library the tests link,
+              and the evaluation's and the search's probes stay; (4) `data_structures.hpp` stays one header; (5)
+              his dead debug helpers go, `print_nice_board` and `print_move` stay; (6) the code-style rule
+              becomes a project rule in `AGENTS.md`, its list in `DEV_MANUAL.md`, with one fast test for what a
+              script can check. No step alters play. S423 records the rules and files the steps; S386 is the
+              proposal's step 3, widened. His "sistemare insieme al codice" takes the comment work in `src/`
+              out of DEC-342's parking; S423 says what becomes of S311 to S313.
+Why:          `src/` is 45 % comment lines against 13 % on his branch, with dead, redundant and test-only code in
+              the engine library; nothing in the refactor is expected to cost or buy Elo, and one
+              non-regression SPRT closes it.
+
+## DEC-409  2026-12-10  Documents and data are cleaned up before S391: what is cut, what stays, what is removed from the disk
+Tags:         docs, data, status, dev-manual, agents-md, decisions, tuning, disk, owner, s419, dec-235, dec-401
+Decision:     By the owner, 2026-12-10, his "aggiungi un nuovo step pre chiusura fase uno. Pulizia documenti e
+              dati" and "dati non utili possono rimanere", then his answers on S419's analysis: (1)
+              `adocs/status.md` becomes the view `AGENTS.md` describes: its history dropped (git keeps it), one
+              list of the open questions, a section per close of at most ten lines and only the newest kept; (2)
+              `DEV_MANUAL.md` is rewritten in the order a newcomer works, without per-step history; (3)
+              `AGENTS.md` and `CLAUDE.md`: the three wrong statements fixed, each rule stated once, incidents
+              cut to their decision ids, "diff prima": the diff is shown to him before the commit and lands on
+              his yes; (4) a generated register of decisions and step ids, and new decisions in the short form
+              `AGENTS.md` states (heading, Tags, Decision, one-line Why), from DEC-406 on; `decisions.md` is not
+              split; (5) done steps and audit reports stay as they are; (6) tracked data stays in place; (7)
+              disk: after one fresh verification of the archive the 277 entries of `.tuning/` archived whole
+              are removed; the two unused books and the August build directories are removed; closed steps'
+              scratch under `.tuning/coord/` is archived (a `tar.xz` with its `.sha256`, verified) and only then
+              removed; `git gc` is his to run. S419 closes with its inventory and files the steps.
+Why:          Every session and every brief reads these files first, the closing routine is what grew them, and
+              a cut without a rule is undone in a month (S419's analysis).
+
+## DEC-410  2026-12-10  The gate-test series on the `adocs/` flag rule ends: what the test leaves is listed, S421 is retired, S420 is finished
+Tags:         gate, test, mutants, owner, s408, s415, s417, s420, s421, dec-171
+Decision:     By the owner, 2026-12-10, "Chiudi con una decisione": after S408, S415 and S417, each filed by the
+              fast check of the one before, no further step is filed for a cut of `tools/gate.sh`'s `adocs/`
+              flag rule that the gate test does not see. What the test holds and leaves is the list in
+              `DEV_MANUAL.md`, which names S421's two kinds as left: a gate passing over a file under `adocs/`
+              that carries both flags, and one passing over a flagged file absent under `adocs/data/`. S421 is
+              retired, nothing built. A later fast check that finds such a cut adds a line to that list. A
+              defect in the rule itself, the gate letting a real commit through, is still a step (BUGS). S420,
+              "Completalo": finished as filed.
+Why:          The rule read right in every finding; each round cost a mutant table of about two and a half hours
+              for reach over files hidden by a git flag.
+
+## DEC-411  2026-12-10  S385's questions on third-party material: what stays, what goes, what is admitted
+Tags:         provenance, copying, licence, book, ccrl, uci, rampart, doctest, nlohmann, splitmix64, moltke, owner, s385, dec-104, dec-016, dec-131
+Decision:     By the owner, 2026-12-10, on S385's questions 1, 2, 3, 5 and 6 and its proposals D-a, D-b, D-d and
+              D-e. (1) `UCI.txt` is removed and cited by URL with the archive's sha256, and the comments and
+              tests that cite it by line are reworded, inside S386. (2) The built-in book stays: CC0, its 34700
+              source games tagged Stockfish against Stockfish, play-time data that is neither a table nor a
+              training input, `OwnBook` off by default. (3) The CCRL list quotations stay, 49 files, source and
+              dates named in them, the list's pages stating no terms. (5) The passages quoting system prompts
+              their own documents label as extracted or leaked are removed from the comment study, "Rimuovi i
+              passaggi" (S428). (6) The rampart fixtures are replaced by upstream's current MIT files with its
+              notice (S427). D-a: `tests/doctest` v2.4.11 and `tests/third_party/nlohmann` v3.11.3, both MIT,
+              are admitted as test-only third-party code, pinned by S385's table. D-b: splitmix64's constants
+              are admitted as an algorithm's defining constants. D-d: moltke is the owner's project, MIT ("È
+              mio, MIT"), stated where `AGENTS.md` names it, in the diff DEC-409 (3) shows him. D-e: `LICENSE`
+              reads "2025-2026 Maksym Bodnar" and the copyright line of `tests/debug_perft_app.cpp` names the
+              same holder, written at S390.
+Why:          Each is a reading of a third party's terms or of the COPYING rule, which S385's excludes and
+              DEC-104 leave to the owner.
+
+## DEC-412  2026-12-10  Reading another engine's source to establish a fact is admitted; the uncompared `bitboard` lines are compared before the version
+Tags:         copying, provenance, audit, owner, s385, s429, dec-104, dec-016, dec-221
+Decision:     By the owner, 2026-12-10. S385's D-c, "Leggere per fatti è ammesso": an agent may read another
+              engine's source to establish a fact, such as how an anchor's binary is configured or whether an
+              engine carries a technique, and may quote a short line of it as evidence; never to implement from
+              it. COPYING stands whole: nothing is copied, a technique is implemented from its published
+              description (DEC-221), and another engine's constants are not seeds. The eight documents S385's
+              F15 lists keep their quotations. S385's question 4, "Autorizza il confronto": a clean auditor
+              compares the about 1140 inherited `src/` lines for which the 2026-09-10 audit's text records no
+              comparison (about 1233 with `bitboard.hpp`'s table-layer lines) against the tutorial engine, at
+              the release candidate, as that audit did (S429).
+Why:          DEC-104 spoke of adapting and said nothing of reading for facts or of quoting a line; the owner's
+              word settles both, and the version ships with every inherited line examined.
+
+## DEC-413  2026-12-10  `phase_value` is derived from the engine's own fitted material values and measured by SPRT; its fit goes to phase three
+Tags:         evaluation, phase, constants, provenance, sprt, owner, s385, s426, dec-084, dec-105
+Decision:     By the owner, 2026-12-10, S385's question 7, "Deriva ora, fit in fase 3": the game-phase weights
+              `{0, 1, 1, 2, 4, 0}`, in the engine since S009 with no stated source and no fit, are replaced at
+              both sites (`phase_value` and `men_in_phase_units`) by weights derived from the engine's fitted
+              material values, after S126's landing, the change decided by SPRT (S426). A derived value is not
+              a fitted one, and this is the owner's word for shipping it under DEC-084 as amended by DEC-105.
+              The fit itself is carried to phase three by name.
+Why:          No constant ships without a stated origin in this project, and a tuner fit of a multiplicative
+              weight is tooling inside a phase that is closing, on an evaluation the network replaces.
+
+## DEC-414  2026-12-10  `.tuning/`: S406's proposed readings are final, and the two tree units' files that are not binaries are archived
+Tags:         tuning, archive, disk, owner, s406, s358, s424, s425, dec-401, dec-403
+Decision:     By the owner, 2026-12-10. S406's first question, A, "Sì, come proposto": the readings
+              `adocs/data/S406_rulings.md` proposes final are final, `S124_adjudication.py` kept. A step teaches
+              the archive table to read rulings from a tracked list (S424); a removal stays a second ruling on
+              the re-derived list, after a fresh `--verify` (DEC-401 (2)). Second question, (ii), "Archivia i non
+              binari": the files of `coord/S119_files` and `coord/S101` that are not binaries go to the owner's
+              archive by S358's procedure (S425).
+Why:          Every proposed-final reading has its output committed and no open step re-runs it over the raw
+              run; S392's cut would otherwise meet these units undecided.
+
+## DEC-415  2026-12-10  S389 plays the sixteen anchors
+Tags:         rating, gauntlet, anchors, release, owner, s389, s380, s375, dec-390, dec-392, dec-385
+Decision:     By the owner, 2026-12-10, on S380's question, A, "i sedici": the release gauntlet plays the sixteen
+              anchors as S375 leaves them, at their list ratings, 668 games a pairing, at both controls, 10+0.2
+              first; 30.4 to 35.1 hours by S380's rates. Recorded before S389's pre-registration, as its accept
+              (1) asks.
+Why:          The disagreement between anchors sets the interval, and more anchors narrow it where more games
+              do not (S380).
+
+## DEC-416  2026-12-10  DEC-394 (9)'s three: two wordings in `AGENTS.md`, and the weekly Debug list by a label
+Tags:         agents-md, tests, gate, debug, weekly, owner, s362, s430, dec-394, dec-386, dec-167
+Decision:     By the owner, 2026-12-10, "Applica entrambe" and option C. (a) `AGENTS.md`'s DATA rule names the
+              trimmer's third block, `Illegal PV move`. (b) `--no-tests=error` joins the TESTS command in
+              `AGENTS.md` and `DEV_MANUAL.md` together. Both land in the diff DEC-409 (3) shows him. (c) The
+              weekly Debug stage gains, by a ctest label, the seven cheap fast binaries and the two script tests
+              that make moves; `test_leaf_walk` stays out on cost (S430).
+Why:          The rule says what the code does, the typed gate fails where the scripted one does, and asserts
+              run where moves are made.
+
+## DEC-417  2026-12-10  Phase three: endgame tables from the engine's own retrograde generator; S129 and S030 are retired
+Tags:         tablebase, phase-three, speed, owner, s129, s030, s345, s431, dec-258, dec-392, dec-394
+Decision:     By the owner, 2026-12-10, on S345's two questions. Route (A), "generatore nostro": three- and
+              four-man tables computed by the engine's own retrograde generator, probed in the search and at
+              the root; no Syzygy file and no prober. S129 is retired in favour of S431, filed from the proposed
+              step in `adocs/data/S345_tablebase_sources.md` and carried to phase three (DEC-392 (2)). S030,
+              "Ritiralo": retired, its file kept as history.
+Why:          S345 found no independent description of the Syzygy format, and S030's guessed best case sits at
+              the floors this machine resolves.
+
+## DEC-418  2026-12-10  No new SPRT stopping rule: S373's candidates are judged at 0.05
+Tags:         sprt, stopping-rule, methods, owner, s373, dec-143
+Decision:     By the owner, 2026-12-10, S373's choice (a): the false-accept bar for its accept (5)'s second
+              branch is 0.05, at which no candidate rule passes; the stopping rule in force stays.
+Why:          0.05 is what the `{0, 5}` test promises; a higher bar would accept more null changes than the test
+              states.
+
+## DEC-419  2026-12-10  DEC-398 to DEC-404 are ratified
+Tags:         workflow, gate, archive, owner, dec-398, dec-399, dec-400, dec-401, dec-402, dec-403, dec-404
+Decision:     By the owner, 2026-12-10, "Ratifica e registra": the coordinator's rulings DEC-398, DEC-399,
+              DEC-400, DEC-401, DEC-402, DEC-403 and DEC-404, each recorded as shown to him, stand as written.
+              No guard test over the tests' `-B` and their git clear is added, and no weekly traced stage.
+Why:          Decisions belong to the owner, and these had only been shown to him.
+
+## DEC-420  2026-12-10  A test directory without `.git`: four things together prove it lies outside every checkout
+Tags:         tests, sandbox, git, owner, s416, dec-419
+Decision:     S416's proposal (a), taken by the owner on 2026-12-10. A test that works in a directory holding no
+              `.git` does four things together: it sets `GIT_CEILING_DIRECTORIES` at the directory's parent,
+              given first or as the physical path; it keeps an inherited list; it asks git its question under
+              the environment the run itself gets; and it reads the run's own ending. Case 8 of
+              `tests/test_fastchess_script.sh` is the reference.
+Why:          S416 needed five rounds to get the four and to say them truly; the next such test is briefed from
+              this entry.
+
+## DEC-421  2026-12-10  Tests clear git's repository variables; the programs keep honouring their caller's
+Tags:         tests, git, environment, owner, s418, s420, dec-419
+Decision:     S418's proposals (1)(a) and (2)(a), taken by the owner on 2026-12-10. A fast test that runs git
+              unsets what `git rev-parse --local-env-vars` lists (S418), and S420 adds that it reads no global
+              and no system configuration. `fastchess.sh`, `rating.sh` and `tools/gate.sh` are unchanged: each
+              acts on the repository and the configuration its caller names. Nothing guards the rule; a new
+              test without the lines is found by review.
+Why:          A later test author would work it out again, and a gate started from a hook has to follow the
+              hook's repository.

@@ -7,7 +7,7 @@ decisions:  DEC-016, DEC-084, DEC-258, DEC-143, DEC-365, DEC-368
 closes:
 blocks:
 paused_by:
-done:
+done:      2026-12-10, retired by the owner's decision (DEC-417) in favour of S431, no code lands: S345 found no independent description of the Syzygy format, the condition DEC-258 kept this step on, and the owner chose route (A), three- and four-man tables from the engine's own retrograde generator. The bishop-and-knight term carried with this step goes with S431, which would subsume it. `DEV_MANUAL.md` and `MANUAL.md` checked, no change.
 
 ## Confirmed 2026-10-08, DEC-258
 

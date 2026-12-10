@@ -34,3 +34,14 @@ Two false statements join the inventory accept (1) starts from; nothing above is
 - `src/bb_tables.hpp`'s header, written by S211, says every table that is not a magic is derived and not typed;
   five are typed (S385's F16). S411 makes the sentence true. If S411 has not landed when this step runs, the header
   is reworded here instead.
+
+## Amendment, 2026-12-10 (the owner's rulings, DEC-408 and DEC-411 (1), by the coordinator)
+
+Two things join this step; nothing above is changed.
+
+- This step is step 3 of the refactor the owner ruled on 2026-12-10 (DEC-408): dead code and false statements
+  everywhere in `src/`. S423 files the refactor's steps and widens this one by its own dated amendment; the rules
+  of DEC-408 bind it from then on.
+- `UCI.txt` leaves the tree (DEC-411 (1), S385's question 1): it is cited by its URL with the archive's sha256, and
+  every comment, test and document that cites it by line is reworded to cite the protocol by section or by the
+  command's name. The provenance script's row for it goes with it and the script exits 0.

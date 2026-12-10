@@ -7,7 +7,7 @@ decisions:  DEC-266
 closes:
 blocks:
 paused_by:
-done:
+done:      2026-12-10, retired by the owner's decision (DEC-417) on S345's ranking, no code lands: the move list does not miss (its code holds under 0.1 % of the modelled cycles in L1 misses), a 16-bit move leaves the table entry at 18 bytes, and the guessed worth of 0 to +0.5 % sits at and under the A/A floors DEC-266 reads a timing against. If a later profile on the network engine finds the move's width matters, the step is rewritten from this file. `DEV_MANUAL.md` and `MANUAL.md` checked, no change.
 
 ## Amended 2026-12-01, DEC-266 and S345: how its speed is read, and what it competes with
 

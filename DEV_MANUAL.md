@@ -2314,7 +2314,11 @@ every part, found by S417's second fast check and older than the step: a gate
 that skips a file under `adocs/` with both flags set (no row sets both on one
 file there), and one that skips a flagged file absent under `adocs/data/`
 (S408's one absent row is a `plan_todo/` file); each passed every part at
-`0bb210f` and on S417's tree, by that check's runs. S421 takes them.
+`0bb210f` and on S417's tree, by that check's runs. The gate test leaves
+both: the owner ended the series on this rule's test on 2026-12-10, and S421,
+filed for them, is retired with nothing built (DEC-410). A later fast check
+that finds a cut of the rule the test does not see adds it to this list; a
+defect in the rule itself is still a step.
 
 **Five more `ctest` entries since S408, `test_gate_links`,
 `test_gate_untracked`, `test_gate_strays`, `test_gate_doctest` and
