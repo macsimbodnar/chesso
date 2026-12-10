@@ -50,9 +50,10 @@
 // A GAME ENDS by the rules -- mate, stalemate, insufficient material, the
 // fifty-move rule, or the third occurrence of a position, which is
 // tools/datagen_rules.hpp -- by adjudication once one side holds
-// --resign-score for --resign-plies, or at --max-plies, scored a draw. Until
-// S331 the second occurrence ended it, as a draw; every run prints how many of
-// its games that rule would have drawn and what they ended as instead.
+// --resign-score for --resign-plies, or at --max-plies, scored a draw unless
+// those rules end the game on the position the last move reached. Until S331
+// the second occurrence ended it, as a draw; every run prints how many of its
+// games that rule would have drawn and what they ended as instead.
 //
 // Nothing here reads another engine. The positions are chesso's own play and
 // the labels are game outcomes, which is what DEC-016 requires of training
@@ -425,7 +426,6 @@ void play_games(const options_t& opts,
       continue;
     }
 
-    double result = -1.0;
     int decisive_run = 0;
     int decisive_sign = 0;
 
@@ -437,22 +437,19 @@ void play_games(const options_t& opts,
     uint64_t game_passed = 0;
     uint64_t game_passed_before = 0;
 
-    for (int ply = 0; ply < opts.max_plies; ++ply) {
-      bool recurred = false;
-      result = terminal_result(&game, &recurred);
-
+    const auto seen = [&](bool recurred) {
       if (recurred && recurred_ply < 0) {
         recurred_ply = sampled_ply(&game.board);
       }
+    };
 
-      if (result >= 0.0) { break; }
-
+    const auto turn = [&](game_t* played, double* result) -> move_t {
       const search_t found =
-          run_search(&game, &tt, correction.get(), opts.nodes, MAX_DEPTH);
+          run_search(played, &tt, correction.get(), opts.nodes, MAX_DEPTH);
 
-      if (found.best_move == 0) { break; }
+      if (found.best_move == 0) { return 0; }
 
-      const bool white = (game.board.active_color == WHITE);
+      const bool white = (played->board.active_color == WHITE);
       const int white_score = white ? found.score : -found.score;
       game_nodes += found.explored_nodes;
 
@@ -464,7 +461,7 @@ void play_games(const options_t& opts,
       // than a mate count. Three independent clauses, kept apart so each one
       // can be counted and so the score cap can move without touching the
       // rest.
-      const bool not_in_check = !is_check(&game);
+      const bool not_in_check = !is_check(played);
       const bool no_mate = !found.mate_found;
       const bool inside_band = std::abs(found.score) < opts.quiet_limit;
 
@@ -485,7 +482,8 @@ void play_games(const options_t& opts,
         const uint64_t nodes_before = walker.nodes;
 
         for (const leaf_kind_t kind : opts.leaves) {
-          sample_leaf(kind, &walker, &game, found, white_score, &samples[kind]);
+          sample_leaf(kind, &walker, played, found, white_score,
+                      &samples[kind]);
         }
 
         walk_nodes += walker.nodes - nodes_before;
@@ -505,16 +503,14 @@ void play_games(const options_t& opts,
       }
 
       if (decisive_run >= opts.resign_plies) {
-        result = (decisive_sign > 0) ? 1.0 : 0.0;
-        break;
+        *result = (decisive_sign > 0) ? 1.0 : 0.0;
+        return 0;
       }
 
-      if (!make_move(&game, found.best_move)) { break; }
-    }
+      return found.best_move;
+    };
 
-    // A game that ran out of plies without a verdict is scored a draw, which is
-    // what a 400-ply game with neither side making progress amounts to.
-    if (result < 0.0) { result = 0.5; }
+    const double result = play_game(&game, opts.max_plies, turn, seen);
 
     const int end_ply = sampled_ply(&game.board);
 

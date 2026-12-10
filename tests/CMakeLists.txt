@@ -135,8 +135,9 @@ add_doctest_target(test_leaf_walk)
 # S331: what ends a datagen self-play game, tools/datagen_rules.hpp's
 # terminal_result(), which tools/datagen.cpp plays every game by: a draw on the
 # third occurrence of a position, never on the second; and since S352 the order
-# its rules are read in, the laws', one case a kind. No game is played, so it
-# is a fast test like the rest.
+# its rules are read in, the laws', one case a kind; and play_game(), the game
+# loop, on scripted moves with no search, at most four a game, so it is a fast
+# test like the rest.
 add_doctest_target(test_datagen)
 target_include_directories(test_datagen PRIVATE ../tools)
 

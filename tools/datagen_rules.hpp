@@ -74,3 +74,33 @@ inline double terminal_result(game_t* game, bool* recurred = nullptr)
 
   return -1.0;
 }
+
+
+// tools/datagen.cpp's game loop, its search passed in so a test can drive it.
+// `turn(game, &result)` returns the move to play, or 0 to stop, setting
+// `result` when it adjudicates.
+template <typename turn_fn, typename seen_fn>
+double play_game(game_t* game, int max_plies, turn_fn&& turn, seen_fn&& seen)
+{
+  double result = -1.0;
+
+  for (int ply = 0; ply < max_plies; ++ply) {
+    bool recurred = false;
+    result = terminal_result(game, &recurred);
+    seen(recurred);
+
+    if (result >= 0.0) { break; }
+
+    const move_t move = turn(game, &result);
+    if (move == 0 || !make_move(game, move)) { break; }
+  }
+
+  // The cap stops the loop before it reads the position its last move
+  // reached, which may be a mate or a stalemate. Any other stop without a
+  // verdict leaves the position the loop has just read.
+  if (result < 0.0) { result = terminal_result(game); }
+
+  if (result < 0.0) { result = 0.5; }
+
+  return result;
+}

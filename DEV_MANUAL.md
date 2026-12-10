@@ -7915,9 +7915,10 @@ are adjudicated once one side holds `--resign-score` for `--resign-plies`.
 **What ends a game**, S331, `terminal_result()` in `tools/datagen_rules.hpp`:
 mate, scored 1 or 0; stalemate, insufficient material, the fifty-move rule or
 the **third occurrence** of a position, scored 0.5; adjudication, scored for the
-side that held the margin; or `--max-plies` without a verdict, scored 0.5. The
-repetition test is `classify_repetition()` with every earlier entry treated as
-before the root (`history.size`), so only a third occurrence draws: the
+side that held the margin; or `--max-plies`, scored 0.5 unless the rules end
+the game on the position the last move reached. The repetition test is
+`classify_repetition()` with every earlier entry treated as before the root
+(`history.size`), so only a third occurrence draws: the
 search's rule for a position from before its root since S207 (DEC-173), the
 occurrence FIDE 9.2 lets a player claim, and fastchess's `Draw by 3-fold
 repetition`. **Until S331 the second occurrence ended the game**, drawn, by
@@ -7943,6 +7944,26 @@ leaf and `--games-out` file, and `adocs/data/S352_compare.sh` shows on a fixed
 seed that the two orders play the same games and differ only in those labels.
 The clock stays ahead of the repetition so that the `repetition:` line keeps
 S331's meaning; the laws rank neither draw above the other.
+
+**Since S357 the position a game stops on at `--max-plies` is read.** The
+game loop is `play_game()` in `tools/datagen_rules.hpp`, the search passed in,
+so `tests/test_datagen.cpp` drives it. It reads each position before its move,
+and until S357 it stopped at the cap after the last move without reading the
+position that move reached, so a mate there was scored 0.5. That position is
+now read by `terminal_result()` before the cap's draw is given: a mate is
+scored for the side that gave it, anything else the rules end the game on is
+their 0.5, and a position they do not end is the cap's 0.5. The `repetition:`
+line and `--games-out`'s recurrence column are not told of that position, so
+the positions they count are the ones they counted before; the line's won and
+lost counts follow the corrected result of a game that recurred and stopped on
+a mate at the cap. Every corpus before S357 was written without that read;
+`adocs/data/S357_count.py` counts, from a run's log and `--games-out` file, the
+games that stopped at the cap, the upper bound on those scored 0.5 on a mate:
+397 of S122's 150000 (`adocs/data/S357_count.txt`). No row is marked as the
+position a game stopped on, and a stop position with no legal move is never a
+row: the cap asks no search there, so no root row, and the walks refuse it
+(`rules_decide()` in `src/leaf_walk.cpp`), so no `qs` or `pv` row. So the
+script reports the bound and not the mates.
 
 **Which position a row names is `--leaf`'s choice**, S082:
 

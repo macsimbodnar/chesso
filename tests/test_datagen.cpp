@@ -285,3 +285,166 @@ TEST_SUITE("datagen: the order the rules are read in")
     CHECK_FALSE(recurred);
   }
 }
+
+
+// play_game(), the loop tools/datagen.cpp plays every game by, driven by a
+// scripted `turn` in place of the search. A game stopped by --max-plies is
+// scored by the position its last move reached: a mate is the mating side's,
+// a stalemate a draw, anything else the cap's draw; `seen` is not told of
+// that position. Each case asserts its precondition with the engine's own
+// functions -- the generator's legal moves, is_check(), classify_repetition()
+// -- before the result is asserted. The mates are the ones above; the
+// stalemate is tests/assets/test_jsons/stalemates.json's first, reached by its
+// rook's move from b1.
+namespace
+{
+
+struct scripted_game_t : datagen_fixture_t
+{
+  struct step_t
+  {
+    index_t from;
+    index_t to;
+  };
+
+  std::vector<step_t> script;
+  size_t asked = 0;
+  std::vector<bool> recurrences;  // what `seen` was told, in order
+
+  // Asks for at most the scripted moves, each by its squares among the
+  // generator's legal moves.
+  double play(int max_plies)
+  {
+    const auto turn = [this](game_t* played, double*) -> move_t {
+      REQUIRE_LT(asked, script.size());
+      const step_t step = script[asked++];
+
+      move_t moves[MAX_MOVES];
+      const size_t count = legal_moves(played, moves);
+
+      for (size_t i = 0; i < count; ++i) {
+        if (MOVE_FROM(moves[i]) == step.from && MOVE_TO(moves[i]) == step.to) {
+          return moves[i];
+        }
+      }
+
+      FAIL("the scripted move is not legal here");
+      return 0;
+    };
+
+    const auto seen = [this](bool recurred) {
+      recurrences.push_back(recurred);
+    };
+
+    return play_game(&game, max_plies, turn, seen);
+  }
+};
+
+}  // namespace
+
+
+TEST_SUITE("datagen: the ply cap")
+{
+  TEST_CASE_FIXTURE(scripted_game_t,
+                    "a mate the cap stops on is the mating side's")
+  {
+    const char* fen = nullptr;
+    step_t mating = {};
+    double white_result = -1.0;
+
+    SUBCASE("White mates")
+    {
+      fen = "7k/6pp/8/8/8/7n/6P1/R6K w - - 0 60";
+      mating = {a1, a8};
+      white_result = 1.0;
+    }
+
+    SUBCASE("Black mates")
+    {
+      fen = "r6k/6p1/7N/8/8/8/6PP/7K b - - 0 60";
+      mating = {a8, a1};
+      white_result = 0.0;
+    }
+
+    // The cap at the mating move, where the loop stops before reading the
+    // position it reached, and one past it, where the loop reads it before
+    // asking for another move.
+    for (const int max_plies : {1, 2}) {
+      CAPTURE(max_plies);
+      REQUIRE(load_FEN(fen, &game));
+      REQUIRE_LT(terminal_result(&game), 0.0);
+      REQUIRE_GT(legal_count(), size_t{0});
+      script = {mating};
+      asked = 0;
+
+      const double result = play(max_plies);
+
+      // Precondition: one move played, and it mated, by the engine's own
+      // generator.
+      REQUIRE_EQ(asked, size_t{1});
+      REQUIRE_EQ(game.history.size, size_t{1});
+      REQUIRE(is_check(&game));
+      REQUIRE_EQ(legal_count(), size_t{0});
+
+      CHECK_EQ(result, white_result);
+    }
+  }
+
+  TEST_CASE_FIXTURE(scripted_game_t, "a stalemate the cap stops on is a draw")
+  {
+    REQUIRE(load_FEN("k7/8/2K5/8/8/8/8/1R6 w - - 0 1", &game));
+    REQUIRE(position_is_reachable(&game));
+    REQUIRE_LT(terminal_result(&game), 0.0);
+    REQUIRE_GT(legal_count(), size_t{0});
+    script = {{b1, b7}};
+
+    const double result = play(1);
+
+    // Precondition: the rook's move reached the stalemate of
+    // stalemates.json, no legal move and no check by the engine's own
+    // generator.
+    REQUIRE_EQ(asked, size_t{1});
+    REQUIRE_EQ(generate_FEN(&game.board).rfind("k7/1R6/2K5/8/8/8/8/8 b - -", 0),
+               size_t{0});
+    REQUIRE_EQ(legal_count(), size_t{0});
+    REQUIRE_FALSE(is_check(&game));
+
+    CHECK_EQ(result, 0.5);
+  }
+
+  TEST_CASE_FIXTURE(scripted_game_t,
+                    "a game the cap stops on a live position is drawn")
+  {
+    REQUIRE(load_FEN(DEFAULT_POSITION, &game));
+    script = {{e2, e4}, {e7, e5}};
+
+    const double result = play(2);
+
+    // Precondition: the cap's two moves and no more were asked for, and the
+    // position they reached is not over.
+    REQUIRE_EQ(asked, size_t{2});
+    REQUIRE_EQ(game.history.size, size_t{2});
+    REQUIRE_GT(legal_count(), size_t{0});
+    REQUIRE_LT(terminal_result(&game), 0.0);
+
+    CHECK_EQ(result, 0.5);
+  }
+
+  TEST_CASE_FIXTURE(scripted_game_t,
+                    "seen is told of the positions before a move, not the stop")
+  {
+    REQUIRE(load_FEN(DEFAULT_POSITION, &game));
+    script = {{g1, f3}, {g8, f6}, {f3, g1}, {f6, g8}};
+
+    const double result = play(4);
+
+    // Precondition: the cap's four moves were played and the position they
+    // reached, where the cap stops the game, is on the board a second time.
+    REQUIRE_EQ(asked, size_t{4});
+    REQUIRE_EQ(game.history.size, size_t{4});
+    REQUIRE_EQ(kind(), repetition_kind_t::ONCE_PRE_ROOT);
+
+    CHECK_EQ(recurrences, std::vector<bool>{false, false, false, false});
+    CHECK_EQ(result, 0.5);
+  }
+}
