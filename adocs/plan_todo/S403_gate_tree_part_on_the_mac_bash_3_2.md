@@ -167,3 +167,21 @@ One item added; nothing above is changed.
   is read against its 60 s limit there too, since the gate's share of it grows with the names. Seen on bash 5.2,
   GNU tools and git 2.43 on the workstation only. A red outcome is brought back to the coordinator before the
   Mac's next gated commit, as (4) does.
+- (14) S422 made `test_tuner_gradient`'s five finite-difference cases take each column's difference row by row,
+  `central_difference()`, and hold the mean of each case's squared residuals within 64 ulps of `error_range()`'s
+  (`MEAN_ULPS`, one CHECK per case). It was read on the workstation only, GCC 13.3 and clang 22 on x86
+  (`adocs/data/S422_tables.txt`). The same session reads the main entry in a Debug and a Release build on the
+  MacBook, from the repository root, `clang++ --version` and the tree's sha recorded first:
+  `cmake -S . -B .tuning/s422-mac-debug -DCMAKE_BUILD_TYPE=Debug && cmake --build .tuning/s422-mac-debug --target
+  test_tuner_gradient -j8 && ctest --test-dir .tuning/s422-mac-debug -V -R '^test_tuner_gradient$' | grep -E
+  'worst relative error|planted at|ERROR:|values:|test cases|assertions'`, then the same with
+  `-DCMAKE_BUILD_TYPE=Release` and `.tuning/s422-mac-release`; each output and exit recorded under `adocs/data/`
+  beside the others and named in the step file. Read from them: each case's worst and its column, the two `planted
+  at` lines, and that no CHECK fails. The workstation's readings to set them beside, on S422's tree, in GCC Release
+  (clang Release and Debug the same but the clamp case's 1.03333e-8; GCC Debug and portable in brackets): the
+  gradient case 1.15992e-7 at 992 [1.15997e-7], the factor case 8.56078e-8 at 484 [the same], the clamp case
+  1.03332e-8 at 913 [1.13106e-8 at 641], the group case 2.00678e-9 at 1222 [2.01502e-9], the planted lines about
+  1e-5 in all five; on S126's landing they move with it. A finite-difference CHECK
+  red is a recurrence on the 1e-6 and an owner's stop (DEC-371 (9)); a `mean_ulps` CHECK red names the build's two
+  means and is not answered by a larger `MEAN_ULPS`. Either is brought back to the coordinator, with the case, the
+  column and the numbers, before the Mac's next gated commit, as (4) does.

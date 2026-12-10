@@ -47,6 +47,12 @@
 //          S102's identity on its 132 rows, the rule answered no push: S102's
 //          products put an O(h^2) term of their coefficients' size into the
 //          plain step.
+//          THE ROW-BY-ROW DIFFERENCE, 2026-12-10 (S422, DEC-406): the case
+//          forms each column's difference as the sum over rows of
+//          (u - d)(u + d), u and d a row's residual on each side, over n and
+//          2 step, where it differenced error_range()'s two means. This copy
+//          follows the case, so clause (3) reads that form; h 0.005, the
+//          metric, 2e-7 and every other clause are unchanged.
 //
 //   walk   "the fit holds every gauge still and no score sees the hold": the
 //          plain update's walk along the seven gauges, per optimiser, 300
@@ -239,6 +245,24 @@ double step_scale(const dataset_t& data, std::vector<double>* params, size_t p)
   return std::max(1.0, largest);
 }
 
+// The case file's residuals(): error_range()'s target - sigmoid(score) for
+// each row, in index order.
+std::vector<double> residuals(const dataset_t& data,
+                              const double* params,
+                              double k,
+                              const std::vector<uint32_t>& index,
+                              const std::vector<double>& target)
+{
+  const tuner_trace::model_t& model = tuner_trace::engine_model();
+  std::vector<double> out(index.size());
+  for (size_t i = 0; i < index.size(); ++i) {
+    const size_t row = index[i];
+    out[i] = target[row] - tuner_trace::sigmoid(
+                               tuner_trace::score(model, data, row, params), k);
+  }
+  return out;
+}
+
 difference_check_t check_differences(const dataset_t& data,
                                      std::vector<double> params,
                                      double k,
@@ -254,14 +278,18 @@ difference_check_t check_differences(const dataset_t& data,
     const double step = h / step_scale(data, &params, p);
     const double saved = params[p];
     params[p] = saved + step;
-    const double up = tuner_trace::error_range(
-        model, data, params.data(), k, index, 0, index.size(), 1, target);
+    const std::vector<double> u = residuals(data, params.data(), k, index, target);
     params[p] = saved - step;
-    const double down = tuner_trace::error_range(
-        model, data, params.data(), k, index, 0, index.size(), 1, target);
+    const std::vector<double> d = residuals(data, params.data(), k, index, target);
     params[p] = saved;
 
-    const double numeric = (up - down) / (2.0 * step);
+    // The case file's central_difference(): the row-by-row difference.
+    double sum = 0.0;
+    for (size_t i = 0; i < u.size(); ++i) {
+      sum += (u[i] - d[i]) * (u[i] + d[i]);
+    }
+    const double numeric =
+        sum / static_cast<double>(index.size()) / (2.0 * step);
     const double scale = std::max(std::fabs(numeric), std::fabs(analytic[p]));
     const double error = (scale > 1e-12)
                              ? std::fabs(numeric - analytic[p]) / scale

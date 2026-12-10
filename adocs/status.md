@@ -7,6 +7,14 @@ missed edit and not a tool's opinion.
 
 Updated: 2026-12-10, by hand.
 
+## 2026-12-10 22:23: S422 closed: the tuner's gradient test takes its differences row by row; S126's landing follows
+
+- **S422 is closed (this commit): `test_tuner_gradient` takes each column's finite difference row by row, at the unchanged 1e-6 (DEC-406).** `central_difference()` sums (u - d)(u + d) over the rows; the five cases read green in GCC Release, Debug and portable and clang Release and Debug, every column within 5.9e-14 of S407's D(iii) and of the `__float128` reference. Before it, GCC Debug and portable read the factor case red, 6.54e-6 at 484, on the tree in force.
+- **Nothing the test asserted is weaker.** The fast check planted 24 wrong gradients of its own, each read in GCC Release and GCC Debug: all red under the new form, two of them green under the old. Five `mean_ulps()` checks are new: each case's mean of squared residuals within 64 ulps of `error_range()`'s (read at most 1), so the difference still answers for the function the tuner minimises.
+- **What the gate does not see yet:** a revert to the old double sums is read red in GCC Debug and portable only, not in GCC Release, the gated configuration; S430's Debug entry for this test is what will hold it. On S126's landing S407 read it red everywhere, and the landing reads that again.
+- **Coordinator's rulings, none a recorded decision:** `MEAN_ULPS` is 64, a margin over the 1 read; the pair programs (`S124_factor_gradient_rows.cpp`, and S126's when it lands) keep the difference that picked their pairs, as the record that re-derives them (DEC-142); `adocs/data/S407_probe.cpp` asserts the old form bit for bit and fails if rebuilt on this tree, which no gate, test or target does: it stays as S407's record. The Mac's reading of the five cases is S403's item (14); item (13) is S420's and lands with it.
+- **In progress:** S126's landing, on this commit, by route 4 (the one pair for 1132, the flat clause scoped, `CLAMP_PUSH` re-derived; S407 expects +80). S423 in its second review round. S420 waits for the machine. **Next free step id: S440 (S440 to S450 reserved for S423's files). Next free decision id: DEC-422.**
+
 ## 2026-12-10 21:38: S419 closed: the documents' and the data's clean-up has its inventory and eight steps (S432 to S439)
 
 - **S419 is closed (this commit): the clean-up of the documents and the data has its inventory and its plan.** `adocs/data/S419_inventory.md` at `2f87467`, every count by four scripts beside it: `DEV_MANUAL.md` 10054 lines, `status.md` 2653, 416 decisions and no index; 1292 tracked data files, 257.7 MB, 7 named by nothing; `.tuning/` 49.52 GB, of which 277 entries (4.39 GB) are archived whole and still on disk. The seven false statements of the analysis are still false.

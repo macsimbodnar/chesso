@@ -251,6 +251,53 @@ double step_scale(const tuner_trace::model_t& model,
   return std::max(1.0, largest);
 }
 
+// error_range()'s residual, target - sigmoid(score), for each row in index
+// order: its own statement for one row.
+std::vector<double> residuals(const tuner_trace::model_t& model,
+                              const dataset_t& data,
+                              const double* params,
+                              double k,
+                              const std::vector<uint32_t>& index,
+                              const std::vector<double>& target)
+{
+  std::vector<double> out(index.size());
+  for (size_t i = 0; i < index.size(); ++i) {
+    const size_t row = index[i];
+    out[i] = target[row] - tuner_trace::sigmoid(
+                               tuner_trace::score(model, data, row, params), k);
+  }
+  return out;
+}
+
+// The central difference of error_range() in column p. Taken row by row, as
+// the sum of (u - d)(u + d) and not as the difference of two rounded means:
+// each term is the size of the difference rather than of a side, so a column
+// with a tiny gradient does not read one rounding of a whole side's sum.
+double central_difference(const tuner_trace::model_t& model,
+                          const dataset_t& data,
+                          std::vector<double>* params,
+                          double k,
+                          const std::vector<uint32_t>& index,
+                          const std::vector<double>& target,
+                          size_t p,
+                          double step)
+{
+  const double saved = (*params)[p];
+  (*params)[p] = saved + step;
+  const std::vector<double> u =
+      residuals(model, data, params->data(), k, index, target);
+  (*params)[p] = saved - step;
+  const std::vector<double> d =
+      residuals(model, data, params->data(), k, index, target);
+  (*params)[p] = saved;
+
+  double sum = 0.0;
+  for (size_t i = 0; i < u.size(); ++i) {
+    sum += (u[i] - d[i]) * (u[i] + d[i]);
+  }
+  return sum / static_cast<double>(index.size()) / (2.0 * step);
+}
+
 difference_check_t check_differences(const tuner_trace::model_t& model,
                                      const dataset_t& data,
                                      std::vector<double> params,
@@ -266,19 +313,8 @@ difference_check_t check_differences(const tuner_trace::model_t& model,
 
   for (size_t p = first; p < std::min(last, model.param_count); ++p) {
     const double step = h / step_scale(model, data, &params, p);
-    const double saved = params[p];
-
-    params[p] = saved + step;
-    const double up = tuner_trace::error_range(
-        model, data, params.data(), k, index, 0, index.size(), 1, target);
-
-    params[p] = saved - step;
-    const double down = tuner_trace::error_range(
-        model, data, params.data(), k, index, 0, index.size(), 1, target);
-
-    params[p] = saved;
-
-    const double numeric = (up - down) / (2.0 * step);
+    const double numeric =
+        central_difference(model, data, &params, k, index, target, p, step);
     const double scale = std::max(std::fabs(numeric), std::fabs(analytic[p]));
     const double error = (scale > 1e-12)
                              ? std::fabs(numeric - analytic[p]) / scale
@@ -293,6 +329,37 @@ difference_check_t check_differences(const tuner_trace::model_t& model,
   }
 
   return out;
+}
+
+
+// central_difference() reads residuals() and not error_range(), which is the
+// error the fit reports and stops on. So each case holds the mean of the
+// squared residuals at its weights within MEAN_ULPS of error_range()'s, which
+// ties the two at those weights only. In GCC Release, Debug and portable and
+// clang Release and Debug the two means read at most 1 ulp apart and each at
+// most 11 from the exact mean; an error_range() dividing by n + 1, read in GCC
+// Release only, read 9.2e11 ulps or more in each case
+// (adocs/data/S422_tables.txt).
+constexpr double MEAN_ULPS = 64.0;
+
+double mean_ulps(const tuner_trace::model_t& model,
+                 const dataset_t& data,
+                 const double* params,
+                 double k,
+                 const std::vector<uint32_t>& index,
+                 const std::vector<double>& target)
+{
+  const std::vector<double> r =
+      residuals(model, data, params, k, index, target);
+  double sum = 0.0;
+  for (const double d : r) {
+    sum += d * d;
+  }
+  const double mean = sum / static_cast<double>(r.size());
+  const double reference = tuner_trace::error_range(
+      model, data, params, k, index, 0, index.size(), 1, target);
+  const double ulp = std::nextafter(reference, INFINITY) - reference;
+  return std::fabs(mean - reference) / ulp;
 }
 
 
@@ -741,6 +808,8 @@ TEST_CASE("gradient() is the derivative of the error it descends")
   tuner_trace::gradient(data, params.data(), k, index, 0, data.size(), 1,
                         target, &analytic);
   REQUIRE(analytic.size() == PARAM_COUNT);
+  CHECK(mean_ulps(tuner_trace::engine_model(), data, params.data(), k, index,
+                  target) <= MEAN_ULPS);
 
   const difference_check_t check =
       check_differences(tuner_trace::engine_model(), data, params, k, index,
@@ -834,6 +903,7 @@ TEST_CASE("a planted error in the gradient reads red under the scaled step")
   tuner_trace::gradient(data, params.data(), k, index, 0, data.size(), 1,
                         target, &analytic);
   REQUIRE(analytic.size() == PARAM_COUNT);
+  CHECK(mean_ulps(model, data, params.data(), k, index, target) <= MEAN_ULPS);
 
   size_t large = 0;
   double large_scale = 0.0;
@@ -955,6 +1025,8 @@ TEST_CASE("the endgame factor's gradient is the derivative, chain rule in")
   tuner_trace::gradient(data, params.data(), k, index, 0, data.size(), 1,
                         target, &analytic);
   REQUIRE(analytic.size() == PARAM_COUNT);
+  CHECK(mean_ulps(tuner_trace::engine_model(), data, params.data(), k, index,
+                  target) <= MEAN_ULPS);
 
   // The product's parameters, as the layout and the feature table say.
   std::vector<uint8_t> reached(PARAM_COUNT, 0);
@@ -1243,6 +1315,8 @@ TEST_CASE("the clamp's derivative is exact where it binds")
   std::vector<double> analytic;
   tuner_trace::gradient(data, params.data(), k, index, 0, data.size(), 1,
                         target, &analytic);
+  CHECK(mean_ulps(tuner_trace::engine_model(), data, params.data(), k, index,
+                  target) <= MEAN_ULPS);
 
   // h = 0.005, half the case above's: the push makes some scores large, so
   // the sigmoid's curvature -- the O(h^2) term -- is larger here, and at 0.01
@@ -2940,6 +3014,7 @@ TEST_CASE("a nonlinear group's gradient is the derivative of the error")
   tuner_trace::gradient(model, data, params.data(), k, index, 0, index.size(),
                         1, target, &analytic);
   REQUIRE(analytic.size() == model.param_count);
+  CHECK(mean_ulps(model, data, params.data(), k, index, target) <= MEAN_ULPS);
 
   const difference_check_t check =
       check_differences(model, data, params, k, index, target, analytic, 0.01,
