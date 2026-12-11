@@ -1,0 +1,95 @@
+src/ at: 2f874677 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+file                            total     code  comment    blank id_lines commente big_bloc big_bloc  com%  largest_block
+CMakeLists.txt                     62       26       27        9        4        0        0        0  50.9  9 lines at 45
+bb_tables.hpp                     384      282       56       46        3        0        2       26  16.6  15 lines at 196
+bitboard.cpp                     3568     2153      775      640       56        8       21      368  26.5  78 lines at 2194
+bitboard.hpp                      243      122       74       47       11        0        0        0  37.8  7 lines at 15
+chesso.cpp                       2720     1402      799      519      113        5       21      381  36.3  53 lines at 1431
+correction_history.hpp            113       52       43       18        3        0        2       29  45.3  18 lines at 10
+data_structures.hpp              1308      472      671      165       90        4       27      466  58.7  45 lines at 741
+eval_tables.hpp                   396      249      109       38       18        0        3       80  30.4  43 lines at 33
+eval_trace.hpp                    214      112       80       22       12        0        3       63  41.7  33 lines at 2
+evaluation.cpp                   4389     2401     1393      595      231        7       32      835  36.7  126 lines at 373
+evaluation.hpp                   1239      325      856       58      103        7       20      739  72.5  94 lines at 870
+leaf_walk.cpp                     248      159       30       59        4        0        1       10  15.9  10 lines at 58
+leaf_walk.hpp                     162       46       97       19        3        0        1       66  67.8  66 lines at 8
+log.hpp                           112       83        4       25        0        1        0        0   4.6  2 lines at 9
+main.cpp                           45       28        6       11        1        0        0        0  17.6  4 lines at 11
+openings.cpp                      711      517      102       92        4        1        3       52  16.5  24 lines at 548
+openings.hpp                       45       21       16        8        0        0        0        0  43.2  5 lines at 37
+openings_embedded.S                66       18       43        5        4        0        1       36  70.5  36 lines at 1
+search.cpp                       3963     1427     2022      514      237        4       71     1471  58.6  104 lines at 1891
+search.hpp                        341       99      212       30       38        1        8      123  68.2  29 lines at 55
+search_params.cpp                  93       47       16       30        1        0        0        0  25.4  4 lines at 27
+search_params.hpp                1389      165     1211       13      181        1       33     1190  88.0  85 lines at 942
+transposition_table.cpp           385      210       94       81        9        0        3       51  30.9  25 lines at 224
+transposition_table.hpp           145       56       69       20       12        1        2       26  55.2  16 lines at 122
+uci.hpp                           255      112      105       38       16        0        1       22  48.4  22 lines at 195
+utils.cpp                         277      179       31       67        1        4        1       11  14.8  11 lines at 195
+utils.hpp                          31       21        4        6        0        0        0        0  16.0  1 lines at 10
+TOTAL                           22904    10784     8945     3175     1155       44      256     6045  45.3
+functions over 150 lines (brace matching):
+  src/bitboard.cpp:94-465 generate_moves_body 372 lines
+  src/bitboard.cpp:905-1098 make_move_impl 194 lines
+  src/bitboard.cpp:1897-2423 load_FEN 527 lines
+  src/bitboard.cpp:2755-3037 algebraic_to_move 283 lines
+  src/chesso.cpp:1094-1572 iterative_deepening_search 479 lines
+  src/chesso.cpp:1653-1853 command_setoption 201 lines
+  src/chesso.cpp:1898-2062 command_position 165 lines
+  src/chesso.cpp:2144-2320 command_go 177 lines
+  src/evaluation.cpp:1330-1783 pawn_pass 454 lines
+  src/evaluation.cpp:3479-3701 threat_terms 223 lines
+  src/evaluation.cpp:3741-4112 evaluate_mobility_and_king_safety 372 lines
+  src/search.cpp:1127-1572 quiescence 446 lines
+  src/search.cpp:1590-3399 negamax_at 1810 lines
+  src/search.cpp:3565-3800 complete_mate_pv 236 lines
+
+owner's src/ at: bitboard d1fefa59f68f625e5c79449288d502c19cc0f095
+file                            total     code  comment    blank id_lines commente big_bloc big_bloc  com%  largest_block
+CMakeLists.txt                      6        4        0        2        0        0        0        0   0.0  -
+bb_tables.hpp                     214      198        4       12        0        0        0        0   2.0  1 lines at 5
+bitboard.cpp                     1927     1338      233      356        0        5        4       45  14.8  13 lines at 623
+bitboard.hpp                      104       71        9       24        0        0        0        0  11.2  2 lines at 77
+chesso.cpp                       1222      840       84      298        0        3        0        0   9.1  6 lines at 568
+data_structures.hpp               388      269       51       68        0        0        1       11  15.9  11 lines at 54
+evaluation.cpp                     51       39        3        9        0        0        0        0   7.1  1 lines at 10
+evaluation.hpp                      4        3        0        1        0        0        0        0   0.0  -
+log.hpp                           112       83        4       25        0        1        0        0   4.6  2 lines at 9
+openings.book                       3        2        0        1        0        0        0        0   0.0  -
+openings.cpp                      623      493       56       74        0        1        1       14  10.2  14 lines at 478
+openings.hpp                       20       16        0        4        0        0        0        0   0.0  -
+search.cpp                        484      287       84      113        0        2        0        0  22.6  5 lines at 249
+search.hpp                          5        3        0        2        0        0        0        0   0.0  -
+transposition_table.cpp            68       47        4       17        0        0        0        0   7.8  2 lines at 11
+transposition_table.hpp            18       12        2        4        0        0        0        0  14.3  2 lines at 6
+utils.cpp                         272      178       27       67        0        4        1       11  13.2  11 lines at 190
+utils.hpp                          31       21        4        6        0        0        0        0  16.0  1 lines at 10
+TOTAL                            5552     3904      565     1083        0       16        7       81  12.6
+functions over 150 lines (brace matching):
+  src/bitboard.cpp:52-245 generate_moves 194 lines
+  src/bitboard.cpp:267-466 make_move 200 lines
+  src/bitboard.cpp:608-872 load_FEN 265 lines
+  src/bitboard.cpp:1203-1453 algebraic_to_move 251 lines
+  src/search.cpp:254-427 negamax 174 lines
+
+owner's src/, lines blamed to 2025 only, at: bitboard d1fefa59f68f625e5c79449288d502c19cc0f095
+file                            total     code  comment    blank id_lines commente big_bloc big_bloc  com%  largest_block
+CMakeLists.txt                      6        4        0        2        0        0        0        0   0.0  -
+bb_tables.hpp                     214      198        4       12        0        0        0        0   2.0  1 lines at 5
+bitboard.cpp                     1592     1110      161      321        0        5        3       35  12.7  13 lines at 623
+bitboard.hpp                       45       29        6       10        0        0        0        0  17.1  1 lines at 10
+chesso.cpp                        971      664       54      253        0        3        0        0   7.5  2 lines at 786
+data_structures.hpp               340      250       26       64        0        0        1       11   9.4  11 lines at 54
+evaluation.cpp                     17       10        1        6        0        0        0        0   9.1  1 lines at 10
+evaluation.hpp                      3        2        0        1        0        0        0        0   0.0  -
+log.hpp                            87       60        4       23        0        1        0        0   6.2  2 lines at 9
+openings.book                       3        2        0        1        0        0        0        0   0.0  -
+openings.cpp                      623      493       56       74        0        1        1       14  10.2  14 lines at 478
+openings.hpp                       20       16        0        4        0        0        0        0   0.0  -
+search.cpp                        154       98        4       52        0        2        0        0   3.9  2 lines at 18
+search.hpp                          5        3        0        2        0        0        0        0   0.0  -
+transposition_table.cpp            48       36        0       12        0        0        0        0   0.0  -
+transposition_table.hpp            14       11        0        3        0        0        0        0   0.0  -
+utils.cpp                         272      178       27       67        0        4        1       11  13.2  11 lines at 190
+utils.hpp                          31       21        4        6        0        0        0        0  16.0  1 lines at 10
+TOTAL                            4445     3185      347      913        0       16        6       71   9.8

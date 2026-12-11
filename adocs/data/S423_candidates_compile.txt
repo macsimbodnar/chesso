@@ -1,0 +1,65 @@
+clone at 2f8746774744cf4aaf170a8029b9ecadfd2131ab; candidates from adocs/data/S423_symbols.txt
+  bitboard.cpp     tests+tools     algebraic_to_move(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, game_t*) [bitboard.cpp 2755-3037, bitboard.cpp] -- compiles without it
+  bitboard.cpp     no outside user count_legal_moves(game_t*, unsigned int*, unsigned long) [bitboard.cpp 2592-2601, bitboard.cpp] -- compiles only without its caller too, a candidate: move_to_algebraic[abi:cxx11](game_t*, unsigned int, unsigned int const*, unsigned long)
+  bitboard.cpp     tests           generate_quiets(bb_tables_t const*, board_t const*, unsigned int*) [bitboard.cpp 674-677, bitboard.cpp] -- compiles without it
+  bitboard.cpp     no outside user get_ambiguous_move(unpacked_move_t const*, unsigned int const*, unsigned long, unsigned char*) [bitboard.cpp 2552-2572, bitboard.cpp] -- compiles only without its caller too, a candidate: move_to_algebraic[abi:cxx11](game_t*, unsigned int, unsigned int const*, unsigned long)
+  bitboard.cpp     tests           is_capturing_king(board_t const*, unsigned int) [bitboard.cpp 1800-1811, bitboard.cpp] -- compiles without it
+  bitboard.cpp     tests           is_move_legal(game_t*, unsigned int) [bitboard.cpp 2575-2589, bitboard.cpp] -- compiles without it
+  bitboard.cpp     tests           is_position_repeated(history_t const*, board_t const*) [bitboard.cpp 1695-1702, bitboard.cpp] -- compiles without it
+  bitboard.cpp     tests+tools     magic_is_collision_free(unsigned char, unsigned long, bool) [bitboard.cpp 3412-3442, bitboard.cpp] -- compiles without it
+  bitboard.cpp     tests           move_to_algebraic[abi:cxx11](game_t*, unsigned int, unsigned int const*, unsigned long) [bitboard.cpp 2604-2752, bitboard.cpp] -- compiles without it
+  bitboard.cpp     tests           see(board_t const*, unsigned int) [bitboard.cpp 1495-1598, bitboard.cpp] -- compiles without it
+  chesso.cpp       tests           uci_aborted_mate_line_probe(game_t*, pv_t*, pv_t const*, int) [chesso.cpp 1087-1091, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_game() [chesso.cpp 135-136, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_aspiration_failures() [chesso.cpp 147-148, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_aspiration_searches() [chesso.cpp 183-184, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_best_move_stability() [chesso.cpp 151-152, chesso.cpp] -- compiles without it
+  chesso.cpp       tests+tools     uci_last_bestmove_node_percent() [chesso.cpp 163-164, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_node_factor_percent() [chesso.cpp 167-168, chesso.cpp] -- compiles without it
+  chesso.cpp       tests+tools     uci_last_root_nodes_total() [chesso.cpp 179-180, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_score_drop_cp() [chesso.cpp 155-156, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_soft_limit_ms() [chesso.cpp 175-176, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_soft_scale_percent() [chesso.cpp 171-172, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_last_time_scale_percent() [chesso.cpp 159-160, chesso.cpp] -- compiles without it
+  chesso.cpp       tests           uci_pawn_correction() [chesso.cpp 143-144, chesso.cpp] -- compiles without it
+  chesso.cpp       tests+tools     uci_tt() [chesso.cpp 139-140, chesso.cpp] -- compiles without it
+  chesso.cpp       tests+tools     uci_wait_for_search() [chesso.cpp 220-223, chesso.cpp] -- compiles without it
+  evaluation.cpp   tests           endgame_family_counts(board_t const*, endgame_family_t*) [evaluation.cpp 2587-2601, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests+tools     evaluate_expensive_terms(board_t const*, int*, int*, int*) [evaluation.cpp 4173-4196, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           evaluate_lazy(board_t const*, int, int, bool*) [evaluation.cpp 4298-4302, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests+tools     king_danger_counts(board_t const*, king_danger_t*) [evaluation.cpp 4211-4218, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           king_safety_features(board_t const*, int (*) [9]) [evaluation.cpp 4161-4166, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           outpost_space_counts(board_t const*, outpost_space_t*) [evaluation.cpp 2069-2084, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           passed_pawn_counts(board_t const*, int (*) [5]) [evaluation.cpp 2107-2118, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           passed_pawn_sets(board_t const*, unsigned long*) [evaluation.cpp 2160-2171, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           passer_family_counts(board_t const*, passer_family_t*) [evaluation.cpp 2175-2186, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           pawn_entry_collected(unsigned long, unsigned long, pawn_entry_t*) [evaluation.cpp 2090-2100, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           pawn_structure_counts(board_t const*, int (*) [3]) [evaluation.cpp 2125-2136, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           piece_placement_counts(board_t const*, int (*) [7]) [evaluation.cpp 2143-2154, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           structure_family_counts(board_t const*, structure_family_t*) [evaluation.cpp 2191-2202, evaluation.cpp] -- compiles without it
+  evaluation.cpp   tests           threat_family_counts(board_t const*, threat_family_t*) [evaluation.cpp 4200-4207, evaluation.cpp] -- compiles without it
+  leaf_walk.cpp    tests+tools     leaf_outcome_name(leaf_outcome_t) [leaf_walk.cpp 12-30, leaf_walk.cpp] -- compiles without it
+  leaf_walk.cpp    tests           leaf_quiescence_choice(leaf_walker_t*, game_t*, int*, unsigned int*, bool*) [leaf_walk.cpp 163-195, leaf_walk.cpp] -- compiles without it
+  leaf_walk.cpp    tests           leaf_walk_ply_bound(leaf_walker_t const*) [leaf_walk.cpp 48-52, leaf_walk.cpp] -- compiles without it
+  leaf_walk.cpp    tests+tools     leaf_walk_pv(leaf_walker_t*, game_t*, pv_t const*) [leaf_walk.cpp 212-248, leaf_walk.cpp] -- compiles without it
+  leaf_walk.cpp    tests+tools     leaf_walk_quiescence(leaf_walker_t*, game_t*) [leaf_walk.cpp 198-209, leaf_walk.cpp] -- compiles without it
+  leaf_walk.cpp    no outside user leaf_walker_t::leaf_walker_t() [leaf_walk.cpp 36-41, leaf_walk.cpp] -- compiles without it
+  leaf_walk.cpp    no outside user leaf_walker_t::~leaf_walker_t() [leaf_walk.cpp 44-45, leaf_walk.cpp] -- compiles without it
+  search.cpp       tests           negamax(int, int, int, unsigned long, game_t*, search_state_t*, unsigned int, bool, bool, unsigned int) [search.cpp 3403-3416, search.cpp] -- compiles without it
+  search.cpp       tests           negamax_probed(int, int, int, unsigned long, game_t*, search_state_t*, unsigned int, bool, bool, unsigned int) [search.cpp 3421-3434, search.cpp] -- compiles without it
+  search.cpp       tests           search_child_label_probe(int, bool, bool, bool*, bool*) [search.cpp 602-632, search.cpp] -- compiles without it
+  search.cpp       tests           search_corrected_eval_probe(search_state_t const*, board_t const*, int) [search.cpp 1039-1042, search.cpp] -- compiles without it
+  search.cpp       tests           search_correction_may_learn_probe(bool, int, unsigned int, node_type_t, int) [search.cpp 1089-1094, search.cpp] -- compiles without it
+  search.cpp       tests           search_lmp_threshold_probe(int, bool) [search.cpp 651-652, search.cpp] -- compiles without it
+  search.cpp       tests           search_lmr_adjusted_reduction_probe(int, int, int) [search.cpp 380-383, search.cpp] -- compiles without it
+  search.cpp       tests           search_lmr_node_adjustment_probe(bool, bool, bool, bool, bool) [search.cpp 341-349, search.cpp] -- compiles without it
+  search.cpp       tests           search_lmr_reduction_probe(int, int) [search.cpp 283-284, search.cpp] -- compiles without it
+  search.cpp       tests           search_lmr_reduction_ticks_probe(int, int) [search.cpp 279-280, search.cpp] -- compiles without it
+  search.cpp       tests           search_lmr_research_depth_probe(int, int, int, int, int) [search.cpp 516-521, search.cpp] -- compiles without it
+  search.cpp       tests           search_lmr_scale_probe() [search.cpp 275-276, search.cpp] -- compiles without it
+  search.cpp       tests           search_qs_futility_value_probe(piece_t) [search.cpp 1120-1124, search.cpp] -- compiles without it
+  search_params.cpp tests           search_param_value(unsigned long) [search_params.cpp 50-54, search_params.cpp] -- compiles without it
+  utils.cpp        no outside user print_bboard[abi:cxx11](unsigned long) [utils.cpp 160-186, utils.cpp] -- compiles without it
+
+  control evaluation.cpp outpost_score [evaluation.cpp 531-532, evaluation.cpp] -- does not compile: evaluation.cpp: evaluation.cpp:571:46: error: the value of ‘outpost_score’ is not usable in a constant expression
+candidates 61: compiles without it 59, only without its candidate caller too 2, only with -Wno-error 0, does not compile 0, not checked 0

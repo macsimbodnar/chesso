@@ -1,0 +1,539 @@
+sources at 2f874677-dirty (RELEASE's build-info header)
+linked 10 engine objects and main.o at -O0 with --gc-sections: 1556 sections removed
+linked the tune build's 10 engine objects and main.o the same way: 1494 sections removed
+linked the Debug build's 10 engine objects and main.o the same way: 1555 sections removed
+
+not reached by the engine, by unit: kind binding bytes(-O3) symbol -- users
+  bitboard.cpp           obje global        8  CHESSO_PROJECT_SEED -- engine reads its value -- tests 1: test_engine; tools 1: magic_gen
+  bitboard.cpp           func global     4965  algebraic_to_move(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, game_t*) -- tests+tools -- tests 1: test_chesso; tools 2: make_book pgn_to_positions
+  bitboard.cpp           func global       94  count_legal_moves(game_t*, unsigned int*, unsigned long) -- no outside user
+  bitboard.cpp           func global      374  eval_accumulators_match(board_t const*) -- Debug code names it -- tests 1: test_invariants
+  bitboard.cpp           obje local   inlined  file_masks -- internal
+  bitboard.cpp           func global      682  gen_masks(bb_tables_t const*, board_t const*) -- Debug code names it
+  bitboard.cpp           func global      926  generate_quiets(bb_tables_t const*, board_t const*, unsigned int*) -- tests -- tests 1: test_movegen
+  bitboard.cpp           func global      119  get_ambiguous_move(unpacked_move_t const*, unsigned int const*, unsigned long, unsigned char*) -- no outside user
+  bitboard.cpp           obje local         8  guard variable for algebraic_to_move(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, game_t*)::char_to_file_map -- internal
+  bitboard.cpp           obje local         8  guard variable for algebraic_to_move(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, game_t*)::char_to_rank_map -- internal
+  bitboard.cpp           obje local         8  guard variable for move_to_algebraic[abi:cxx11](game_t*, unsigned int, unsigned int const*, unsigned long)::piece_to_char_map -- internal
+  bitboard.cpp           func global       42  is_capturing_king(board_t const*, unsigned int) -- tests -- tests 1: test_chesso
+  bitboard.cpp           func global      196  is_move_legal(game_t*, unsigned int) -- tests -- tests 1: debug_perft_app
+  bitboard.cpp           func global      108  is_position_repeated(history_t const*, board_t const*) -- tests -- tests 4: test_datagen test_engine test_leaf_walk test_search
+  bitboard.cpp           obje local   inlined  isolated_file_masks -- internal
+  bitboard.cpp           func global     1138  magic_is_collision_free(unsigned char, unsigned long, bool) -- tests+tools -- tests 1: test_engine; tools 1: magic_gen
+  bitboard.cpp           func global       61  move_belongs_to_side_to_move(board_t const*, unsigned int) -- Debug code names it
+  bitboard.cpp           func global     5025  move_to_algebraic[abi:cxx11](game_t*, unsigned int, unsigned int const*, unsigned long) -- tests -- tests 1: test_chesso
+  bitboard.cpp           obje local   inlined  passed_b_pawns_masks -- internal
+  bitboard.cpp           obje local   inlined  passed_w_pawns_masks -- internal
+  bitboard.cpp           obje local   inlined  psqt_bound -- engine reads its value
+  bitboard.cpp           obje local   inlined  psqt_eg -- engine reads its value
+  bitboard.cpp           obje local   inlined  psqt_mg -- engine reads its value
+  bitboard.cpp           obje local   inlined  rank_masks -- internal
+  bitboard.cpp           func global     1306  see(board_t const*, unsigned int) -- tests -- tests 1: test_search
+  bitboard.cpp           func global      326  squares_match_bitboards(board_t const*) -- Debug code names it -- tests 1: test_invariants
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<char const*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<char*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<int> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<long> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<std::_Bit_const_iterator> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<std::_Bit_iterator> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<char> > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<wchar_t> > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<unsigned int> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<unsigned long> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<wchar_t const*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible<wchar_t*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<char const*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<char*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<int> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<long> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<std::_Bit_const_iterator> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<std::_Bit_iterator> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<char> > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<wchar_t> > -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<unsigned int> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<unsigned long> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<wchar_t const*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__destructible_impl<wchar_t*> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned __int128> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  bitboard.cpp           obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<1000000000l, 1l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<1000l, 1l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1000000000l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<1l, 2629746l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<1l, 60l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<31556952l, 1l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_ratio_v<std::ratio<60l, 1l> > -- internal
+  bitboard.cpp           obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string> -- internal
+  bitboard.cpp           obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >, std::__cxx11::basic_string> -- internal
+  chesso.cpp             obje local   inlined  BENCH_DEPTH -- engine reads its value
+  chesso.cpp             obje local   inlined  BISHOP_STEPS -- engine reads its value
+  chesso.cpp             obje local   inlined  ROOK_STEPS -- engine reads its value
+  chesso.cpp             obje local   inlined  bishop_magic_numbers -- internal
+  chesso.cpp             obje local   inlined  bishop_relevant_bits_count -- internal
+  chesso.cpp             obje local   inlined  castling_rights -- internal
+  chesso.cpp             obje local   inlined  file_masks -- internal
+  chesso.cpp             obje local   inlined  isolated_file_masks -- internal
+  chesso.cpp             func global      319  operator<<(std::basic_ostream<char, std::char_traits<char> >&, std::queue<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::deque<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >) -- Debug code names it
+  chesso.cpp             obje local   inlined  passed_b_pawns_masks -- internal
+  chesso.cpp             obje local   inlined  passed_w_pawns_masks -- internal
+  chesso.cpp             obje local   inlined  rank_masks -- internal
+  chesso.cpp             obje local   inlined  rook_magic_numbers -- internal
+  chesso.cpp             obje local   inlined  rook_relevant_bits_count -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<char const*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<char*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<int> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<long> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<std::_Bit_const_iterator> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<std::_Bit_iterator> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<char> > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<wchar_t> > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<unsigned int> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<unsigned long> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<wchar_t const*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible<wchar_t*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<char const*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<char*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<int> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<long> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<std::_Bit_const_iterator> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<std::_Bit_iterator> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<char> > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<wchar_t> > -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<unsigned int> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<unsigned long> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<wchar_t const*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__destructible_impl<wchar_t*> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned __int128> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  chesso.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1000000000l, 1l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1000000l, 1l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1000l, 1l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1000000000l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1000000l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1000l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 2629746l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 60l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<31556952l, 1l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<60l, 1l> > -- internal
+  chesso.cpp             obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string> -- internal
+  chesso.cpp             obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >, std::__cxx11::basic_string> -- internal
+  chesso.cpp             func global      246  uci_aborted_mate_line_probe(game_t*, pv_t*, pv_t const*, int) -- tests -- tests 1: test_mate_pv
+  chesso.cpp             func global       12  uci_game() -- tests -- tests 2: test_audit_fen_semantics test_engine
+  chesso.cpp             func global       11  uci_last_aspiration_failures() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       12  uci_last_aspiration_searches() -- tests -- tests 2: test_engine test_mate_pv
+  chesso.cpp             func global       11  uci_last_best_move_stability() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       11  uci_last_bestmove_node_percent() -- tests+tools -- tests 1: test_engine; tools 1: node_share_census
+  chesso.cpp             func global       11  uci_last_node_factor_percent() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       12  uci_last_root_nodes_total() -- tests+tools -- tests 1: test_engine; tools 1: node_share_census
+  chesso.cpp             func global       11  uci_last_score_drop_cp() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       12  uci_last_soft_limit_ms() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       11  uci_last_soft_scale_percent() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       11  uci_last_time_scale_percent() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       12  uci_pawn_correction() -- tests -- tests 1: test_engine
+  chesso.cpp             func global       12  uci_tt() -- tests+tools -- tests 1: test_engine; tools 1: mate_trace
+  chesso.cpp             func global       28  uci_wait_for_search() -- tests+tools -- tests 7: test_audit_go_infinite test_conversion test_engine test_mate_breadth test_mate_carry test_mate_pv ...; tools 2: mate_trace node_share_census
+  evaluation.cpp         obje local   inlined  BISHOP_STEPS -- engine reads its value
+  evaluation.cpp         obje local   inlined  ROOK_STEPS -- engine reads its value
+  evaluation.cpp         obje global       12  backward_rank_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  backward_rank_live -- engine reads its value
+  evaluation.cpp         obje global       12  backward_rank_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       12  backward_rank_score -- engine reads its value -- tests 1: test_evaluation
+  evaluation.cpp         obje local       512  bishop_magic_numbers -- engine reads its value
+  evaluation.cpp         obje local        64  bishop_relevant_bits_count -- engine reads its value
+  evaluation.cpp         obje global       20  candidate_passer_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  candidate_passer_live -- engine reads its value
+  evaluation.cpp         obje global       20  candidate_passer_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  castling_rights -- internal
+  evaluation.cpp         obje global       28  doubled_file_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  doubled_file_live -- engine reads its value
+  evaluation.cpp         obje global       28  doubled_file_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       28  doubled_file_score -- engine reads its value -- tests 1: test_evaluation
+  evaluation.cpp         func local   inlined  endgame_cell(board_t const*, int) -- internal
+  evaluation.cpp         func global     1941  endgame_family_counts(board_t const*, endgame_family_t*) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje global       52  endgame_scale -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  endgame_scale_live -- engine reads its value
+  evaluation.cpp         func global      188  evaluate_expensive_terms(board_t const*, int*, int*, int*) -- tests+tools -- tests 1: test_evaluation; tools 1: eval_spread
+  evaluation.cpp         func global      268  evaluate_lazy(board_t const*, int, int, bool*) -- tests -- tests 2: test_evaluation test_search
+  evaluation.cpp         func local   inlined  evaluate_pawns(board_t const*, int*, int (*) [5], int (*) [3], int (*) [7], unsigned long*, passer_family_t*, structure_family_t*) -- internal
+  evaluation.cpp         obje global        4  hanging_pawn_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  hanging_pawn_live -- engine reads its value
+  evaluation.cpp         obje global        4  hanging_pawn_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       16  hanging_piece_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  hanging_piece_live -- engine reads its value
+  evaluation.cpp         obje global       16  hanging_piece_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         func local   inlined  int evaluate_mobility_and_king_safety<true>(board_t const*, pawn_shelter_t*, int (*) [9], int*, int*, int*, threat_family_t*, king_danger_t*) -- internal
+  evaluation.cpp         func local   inlined  int lazy_from_cheap<evaluate_lazy(board_t const*, int, int, bool*)::{lambda()#1}>(int, int, int, bool*, evaluate_lazy(board_t const*, int, int, bool*)::{lambda()#1}) -- internal
+  evaluation.cpp         obje global        4  isolated_backward_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  isolated_backward_live -- engine reads its value
+  evaluation.cpp         obje global        4  isolated_backward_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       28  isolated_file_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  isolated_file_live -- engine reads its value
+  evaluation.cpp         obje global       28  isolated_file_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         func global       88  king_danger_counts(board_t const*, king_danger_t*) -- tests+tools -- tests 3: test_eval_model test_eval_trace test_evaluation; tools 1: margin_census
+  evaluation.cpp         obje global       36  king_safety_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         func global       84  king_safety_features(board_t const*, int (*) [9]) -- tests -- tests 4: test_eval_model test_eval_trace test_evaluation test_tuner_gradient
+  evaluation.cpp         obje global       36  king_safety_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         func local   inlined  knight_moves(unsigned long) -- internal
+  evaluation.cpp         obje global       16  ks_checks_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  ks_checks_live -- engine reads its value
+  evaluation.cpp         obje global       16  ks_checks_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  ks_curve_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  ks_danger_live -- engine reads its value
+  evaluation.cpp         obje global        4  ks_defenders_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  ks_defenders_live -- engine reads its value
+  evaluation.cpp         obje global        4  ks_defenders_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  ks_defenders_score -- engine reads its value
+  evaluation.cpp         obje global       28  ks_storm_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  ks_storm_live -- engine reads its value
+  evaluation.cpp         obje global       28  ks_storm_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global        4  ks_weak_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  ks_weak_live -- engine reads its value
+  evaluation.cpp         obje global        4  ks_weak_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       56  mobility_bishop_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       56  mobility_bishop_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  mobility_bound -- engine reads its value
+  evaluation.cpp         obje global       36  mobility_knight_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       36  mobility_knight_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global      112  mobility_queen_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global      112  mobility_queen_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       60  mobility_rook_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       60  mobility_rook_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       12  mopup_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  mopup_live -- engine reads its value
+  evaluation.cpp         obje global       12  mopup_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  one_colour -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_bishop_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_cells -- engine reads its value
+  evaluation.cpp         obje global       36  outpost_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  outpost_exchange_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_flank -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_flank_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_hole_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_knight_live -- engine reads its value
+  evaluation.cpp         obje global       36  outpost_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  outpost_reach -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_reach_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  outpost_region -- engine reads its value
+  evaluation.cpp         obje global       36  outpost_score -- engine reads its value -- tests 1: test_evaluation
+  evaluation.cpp         func global      174  outpost_space_counts(board_t const*, outpost_space_t*) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje local   inlined  passed_b_pawns_masks -- internal
+  evaluation.cpp         obje global       24  passed_free_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       24  passed_free_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       24  passed_king_enemy_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       24  passed_king_enemy_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       24  passed_king_own_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       24  passed_king_own_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         func global      172  passed_pawn_counts(board_t const*, int (*) [5]) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje global       20  passed_pawn_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       20  passed_pawn_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         func global      170  passed_pawn_sets(board_t const*, unsigned long*) -- tests -- tests 1: test_evaluation
+  evaluation.cpp         obje global       24  passed_safe_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       24  passed_safe_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  passed_w_pawns_masks -- internal
+  evaluation.cpp         obje local   inlined  passer_advance_live -- engine reads its value
+  evaluation.cpp         func global      172  passer_family_counts(board_t const*, passer_family_t*) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje local   inlined  passer_kings_live -- engine reads its value
+  evaluation.cpp         func global       99  pawn_entry_collected(unsigned long, unsigned long, pawn_entry_t*) -- tests -- tests 1: test_evaluation
+  evaluation.cpp         func global      167  pawn_structure_counts(board_t const*, int (*) [3]) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje global       12  pawn_structure_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       12  pawn_structure_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       24  phalanx_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  phalanx_live -- engine reads its value
+  evaluation.cpp         obje global       24  phalanx_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  phase_value -- engine reads its value
+  evaluation.cpp         func global      174  piece_placement_counts(board_t const*, int (*) [7]) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje global       28  piece_placement_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       28  piece_placement_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  piece_placement_reach -- engine reads its value
+  evaluation.cpp         obje local   inlined  piece_value -- engine reads its value
+  evaluation.cpp         obje local   inlined  psqt_bound -- engine reads its value
+  evaluation.cpp         obje local   inlined  psqt_eg -- engine reads its value
+  evaluation.cpp         obje local   inlined  psqt_mg -- engine reads its value
+  evaluation.cpp         obje local   inlined  psqt_score -- engine reads its value
+  evaluation.cpp         obje local       512  rook_magic_numbers -- engine reads its value
+  evaluation.cpp         obje local        64  rook_relevant_bits_count -- engine reads its value
+  evaluation.cpp         obje local   inlined  space_area -- engine reads its value
+  evaluation.cpp         obje local   inlined  space_area_live -- engine reads its value
+  evaluation.cpp         obje global       12  space_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       12  space_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  space_open_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  space_pieces_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  space_reach -- engine reads its value
+  evaluation.cpp         obje global       12  space_score -- engine reads its value -- tests 1: test_evaluation
+  evaluation.cpp         obje local   inlined  stage_one_bound -- engine reads its value
+  evaluation.cpp         obje local   inlined  stage_one_with_mopup -- engine reads its value
+  evaluation.cpp         obje local   inlined  std::__detail::__destructible<std::_Bit_const_iterator> -- internal
+  evaluation.cpp         obje local   inlined  std::__detail::__destructible<std::_Bit_iterator> -- internal
+  evaluation.cpp         obje local   inlined  std::__detail::__destructible_impl<std::_Bit_const_iterator> -- internal
+  evaluation.cpp         obje local   inlined  std::__detail::__destructible_impl<std::_Bit_iterator> -- internal
+  evaluation.cpp         obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  evaluation.cpp         obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  evaluation.cpp         obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+  evaluation.cpp         func global      164  structure_family_counts(board_t const*, structure_family_t*) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje global       20  supported_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  supported_live -- engine reads its value
+  evaluation.cpp         obje global       20  supported_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global        4  tempo_eg -- engine reads its value -- tests 5: test_audit_design test_eval_model test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global        4  tempo_mg -- engine reads its value -- tests 5: test_audit_design test_eval_model test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global        4  tempo_score -- engine reads its value -- tests 1: test_evaluation
+  evaluation.cpp         func global       88  threat_family_counts(board_t const*, threat_family_t*) -- tests -- tests 3: test_eval_model test_eval_trace test_evaluation
+  evaluation.cpp         obje global       16  threat_king_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  threat_king_live -- engine reads its value
+  evaluation.cpp         obje global       16  threat_king_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global        8  threat_minor_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  threat_minor_live -- engine reads its value
+  evaluation.cpp         obje global        8  threat_minor_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       16  threat_pawn_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  threat_pawn_live -- engine reads its value
+  evaluation.cpp         obje global       16  threat_pawn_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       20  threat_piece_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  threat_piece_live -- engine reads its value
+  evaluation.cpp         obje global       20  threat_piece_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje global       16  threat_push_eg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  threat_push_live -- engine reads its value
+  evaluation.cpp         obje global       16  threat_push_mg -- engine reads its value -- tests 3: test_audit_design test_eval_trace test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  threat_totals_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  threat_unions_live -- engine reads its value
+  evaluation.cpp         obje local   inlined  trace_build -- engine reads its value
+  evaluation.cpp         func local   inlined  unexchangeable(unsigned long, unsigned long) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<0>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<1>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<2>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<3>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<4>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<5>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<6>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<7>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_column<8>(int const (*) [9], int*) -- internal
+  evaluation.cpp         func local   inlined  void add_outpost_columns<0, 1, 2, 3, 4, 5, 6, 7, 8>(int const (*) [9], int*, std::integer_sequence<int, 0, 1, 2, 3, 4, 5, 6, 7, 8>) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#11}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#12}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#11}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#12}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#13}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#14}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#13}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#14}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#15}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#16}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#15}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#16}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#17}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#18}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#17}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#18}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#1}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#2}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#1}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#2}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#1}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#3}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#1}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#3}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#4}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#5}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#4}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#5}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#4}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#6}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#4}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#6}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#7}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#8}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#7}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#8}) -- internal
+  evaluation.cpp         func local   inlined  void for_each_cell<pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#9}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#10}>(unsigned long, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#9}, pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*)::{lambda(int)#10}) -- internal
+  evaluation.cpp         func local   inlined  void outpost_terms<true>(board_t const*, int*, outpost_space_t*) -- internal
+  evaluation.cpp         func local      3904  void outside_pawn_terms<true>(board_t const*, pawn_entry_t const*, int*, int (*) [7], passer_family_t*, outpost_space_t*) -- internal
+  evaluation.cpp         func local   inlined  void passer_family_side<(color_t)0, true, true, true>(board_t const*, unsigned long, int*, passer_family_t*) -- internal
+  evaluation.cpp         func local   inlined  void passer_family_side<(color_t)1, true, true, true>(board_t const*, unsigned long, int*, passer_family_t*) -- internal
+  evaluation.cpp         func local      2603  void pawn_pass<true>(unsigned long, unsigned long, pawn_entry_t*, int (*) [5], int (*) [3], unsigned long*, passer_family_t*, structure_family_t*) -- internal
+  evaluation.cpp         func local   inlined  void space_pieces_term<true>(board_t const*, pawn_entry_t const*, int*, outpost_space_t*) -- internal
+  evaluation.cpp         func local   inlined  void threat_terms<true>(board_t const*, unsigned long const (*) [4], unsigned long const*, unsigned long const*, int*, threat_family_t*) -- internal
+  evaluation.cpp         obje global        4  weak_unopposed_eg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  evaluation.cpp         obje local   inlined  weak_unopposed_live -- engine reads its value
+  evaluation.cpp         obje global        4  weak_unopposed_mg -- engine reads its value -- tests 4: test_audit_design test_eval_trace test_evaluation test_tuner_gradient; tools 4: feature_audit margin_census truncation_scan tuner
+  leaf_walk.cpp          func local       530  (anonymous namespace)::finish(game_t*, int, leaf_walk_t*) -- internal
+  leaf_walk.cpp          func local       138  (anonymous namespace)::is_generated(game_t const*, unsigned int) -- internal
+  leaf_walk.cpp          func local       149  (anonymous namespace)::rules_decide(game_t*, unsigned long) -- internal
+  leaf_walk.cpp          func local       377  (anonymous namespace)::walk_from(leaf_walker_t*, game_t*, unsigned long, int*) -- internal
+  leaf_walk.cpp          obje local   inlined  BISHOP_STEPS -- engine reads its value
+  leaf_walk.cpp          obje local   inlined  ROOK_STEPS -- engine reads its value
+  leaf_walk.cpp          obje local   inlined  bishop_magic_numbers -- internal
+  leaf_walk.cpp          obje local   inlined  bishop_relevant_bits_count -- internal
+  leaf_walk.cpp          obje local   inlined  castling_rights -- internal
+  leaf_walk.cpp          obje local   inlined  file_masks -- internal
+  leaf_walk.cpp          obje local   inlined  isolated_file_masks -- internal
+  leaf_walk.cpp          func global      112  leaf_outcome_name(leaf_outcome_t) -- tests+tools -- tests 1: test_leaf_walk; tools 1: datagen
+  leaf_walk.cpp          func global      205  leaf_quiescence_choice(leaf_walker_t*, game_t*, int*, unsigned int*, bool*) -- tests -- tests 1: test_leaf_walk
+  leaf_walk.cpp          func global       17  leaf_walk_ply_bound(leaf_walker_t const*) -- tests -- tests 1: test_leaf_walk
+  leaf_walk.cpp          func global      331  leaf_walk_pv(leaf_walker_t*, game_t*, pv_t const*) -- tests+tools -- tests 1: test_leaf_walk; tools 1: datagen
+  leaf_walk.cpp          func global      166  leaf_walk_quiescence(leaf_walker_t*, game_t*) -- tests+tools -- tests 1: test_leaf_walk; tools 1: datagen
+  leaf_walk.cpp          func global      165  leaf_walker_t::leaf_walker_t() -- no outside user
+  leaf_walk.cpp          func global      165  leaf_walker_t::leaf_walker_t() -- tests+tools -- tests 1: test_leaf_walk; tools 1: datagen
+  leaf_walk.cpp          func global       50  leaf_walker_t::~leaf_walker_t() -- no outside user
+  leaf_walk.cpp          func global       50  leaf_walker_t::~leaf_walker_t() -- tests+tools -- tests 1: test_leaf_walk; tools 1: datagen
+  leaf_walk.cpp          obje local   inlined  passed_b_pawns_masks -- internal
+  leaf_walk.cpp          obje local   inlined  passed_w_pawns_masks -- internal
+  leaf_walk.cpp          obje local   inlined  rank_masks -- internal
+  leaf_walk.cpp          obje local   inlined  rook_magic_numbers -- internal
+  leaf_walk.cpp          obje local   inlined  rook_relevant_bits_count -- internal
+  leaf_walk.cpp          obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  leaf_walk.cpp          obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  leaf_walk.cpp          obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+  openings.cpp           obje local   inlined  BISHOP_STEPS -- engine reads its value
+  openings.cpp           obje local   inlined  ROOK_STEPS -- engine reads its value
+  openings.cpp           obje local   inlined  bishop_magic_numbers -- internal
+  openings.cpp           obje local   inlined  bishop_relevant_bits_count -- internal
+  openings.cpp           obje local   inlined  castling_rights -- internal
+  openings.cpp           obje local   inlined  file_masks -- internal
+  openings.cpp           obje local   inlined  isolated_file_masks -- internal
+  openings.cpp           obje local   inlined  passed_b_pawns_masks -- internal
+  openings.cpp           obje local   inlined  passed_w_pawns_masks -- internal
+  openings.cpp           obje local   inlined  rank_masks -- internal
+  openings.cpp           obje local   inlined  rook_magic_numbers -- internal
+  openings.cpp           obje local   inlined  rook_relevant_bits_count -- internal
+  openings.cpp           obje local   inlined  std::__detail::__destructible<std::_Bit_const_iterator> -- internal
+  openings.cpp           obje local   inlined  std::__detail::__destructible<std::_Bit_iterator> -- internal
+  openings.cpp           obje local   inlined  std::__detail::__destructible_impl<std::_Bit_const_iterator> -- internal
+  openings.cpp           obje local   inlined  std::__detail::__destructible_impl<std::_Bit_iterator> -- internal
+  openings.cpp           obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  openings.cpp           obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  openings.cpp           obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+  search.cpp             obje local   inlined  BISHOP_STEPS -- engine reads its value
+  search.cpp             obje local   inlined  MIN -- engine reads its value
+  search.cpp             obje local   inlined  ROOK_STEPS -- engine reads its value
+  search.cpp             obje local   inlined  bishop_magic_numbers -- internal
+  search.cpp             obje local   inlined  bishop_relevant_bits_count -- internal
+  search.cpp             obje local   inlined  castling_rights -- internal
+  search.cpp             obje local   inlined  file_masks -- internal
+  search.cpp             func local     10411  int negamax_at<true>(int, int, int, unsigned long, game_t*, search_state_t*, unsigned int, bool, bool, unsigned int) -- internal
+  search.cpp             obje local   inlined  isolated_file_masks -- internal
+  search.cpp             func global       27  negamax(int, int, int, unsigned long, game_t*, search_state_t*, unsigned int, bool, bool, unsigned int) -- tests -- tests 1: test_search
+  search.cpp             func global       27  negamax_probed(int, int, int, unsigned long, game_t*, search_state_t*, unsigned int, bool, bool, unsigned int) -- tests -- tests 2: test_engine test_search
+  search.cpp             obje local   inlined  passed_b_pawns_masks -- internal
+  search.cpp             obje local   inlined  passed_w_pawns_masks -- internal
+  search.cpp             obje local   inlined  rank_masks -- internal
+  search.cpp             obje local   inlined  rook_magic_numbers -- internal
+  search.cpp             obje local   inlined  rook_relevant_bits_count -- internal
+  search.cpp             func global       91  search_child_label_probe(int, bool, bool, bool*, bool*) -- tests -- tests 1: test_search
+  search.cpp             func global      149  search_corrected_eval_probe(search_state_t const*, board_t const*, int) -- tests -- tests 2: test_evaluation test_search
+  search.cpp             func global      112  search_correction_may_learn_probe(bool, int, unsigned int, node_type_t, int) -- tests -- tests 1: test_search
+  search.cpp             func global       21  search_lmp_threshold_probe(int, bool) -- tests -- tests 1: test_search
+  search.cpp             func global       48  search_lmr_adjusted_reduction_probe(int, int, int) -- tests -- tests 1: test_search
+  search.cpp             func global       64  search_lmr_node_adjustment_probe(bool, bool, bool, bool, bool) -- tests -- tests 1: test_search
+  search.cpp             func global       46  search_lmr_reduction_probe(int, int) -- tests -- tests 1: test_search
+  search.cpp             func global       43  search_lmr_reduction_ticks_probe(int, int) -- tests -- tests 1: test_search
+  search.cpp             func global       27  search_lmr_research_depth_probe(int, int, int, int, int) -- tests -- tests 1: test_search
+  search.cpp             func global       10  search_lmr_scale_probe() -- tests -- tests 1: test_search
+  search.cpp             func global       19  search_qs_futility_value_probe(piece_t) -- tests -- tests 1: test_search
+  search.cpp             obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<char const*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<char*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<int> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<long> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<std::_Bit_const_iterator> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<std::_Bit_iterator> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<char> > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<wchar_t> > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<unsigned int> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<unsigned long> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<wchar_t const*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible<wchar_t*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<char const*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<char*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<int> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<long> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<std::_Bit_const_iterator> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<std::_Bit_iterator> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<char> > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<wchar_t> > -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<unsigned int> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<unsigned long> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<wchar_t const*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__destructible_impl<wchar_t*> -- internal
+  search.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned __int128> -- internal
+  search.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  search.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  search.cpp             obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1000000000l, 1l> > -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1000l, 1l> > -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1000000000l> > -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1l> > -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 2629746l> > -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<1l, 60l> > -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<31556952l, 1l> > -- internal
+  search.cpp             obje local   inlined  std::__is_ratio_v<std::ratio<60l, 1l> > -- internal
+  search.cpp             obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string> -- internal
+  search.cpp             obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >, std::__cxx11::basic_string> -- internal
+  search_params.cpp      obje local      1800  param_table -- tune build names it
+  search_params.cpp      obje local       600  param_values -- internal
+  search_params.cpp      func global       10  search_param_count() -- tune build names it -- tests 4: test_eval_spread test_evaluation test_search test_search_params
+  search_params.cpp      func global       20  search_param_info(unsigned long) -- tune build names it -- tests 4: test_eval_spread test_evaluation test_search test_search_params
+  search_params.cpp      func global       18  search_param_value(unsigned long) -- tests -- tests 2: test_evaluation test_search_params
+  transposition_table.cpp obje local   inlined  (anonymous namespace)::TT_AGE_PLIES -- engine reads its value
+  transposition_table.cpp obje local   inlined  (anonymous namespace)::TT_HUGE_PAGE -- engine reads its value
+  transposition_table.cpp obje local   inlined  (anonymous namespace)::TT_LINE -- engine reads its value
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<char const*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<char*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<int> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<long> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<std::_Bit_const_iterator> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<std::_Bit_iterator> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<char> > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<std::__format::_Sink_iter<wchar_t> > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<unsigned int> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<unsigned long> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<wchar_t const*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible<wchar_t*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<char*, std::span<char, 18446744073709551615ul> > > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<__gnu_cxx::__normal_iterator<wchar_t*, std::span<wchar_t, 18446744073709551615ul> > > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<char const*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<char*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<int> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<long> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<std::_Bit_const_iterator> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<std::_Bit_iterator> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<char> > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<std::__format::_Sink_iter<wchar_t> > -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<unsigned int> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<unsigned long> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<wchar_t const*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__destructible_impl<wchar_t*> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned __int128> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  transposition_table.cpp obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<1000000000l, 1l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<1000l, 1l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1000000000l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<1l, 1l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<1l, 2629746l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<1l, 60l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<31556952l, 1l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_ratio_v<std::ratio<60l, 1l> > -- internal
+  transposition_table.cpp obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string> -- internal
+  transposition_table.cpp obje local   inlined  std::__is_specialization_of<std::__cxx11::basic_string<wchar_t, std::char_traits<wchar_t>, std::allocator<wchar_t> >, std::__cxx11::basic_string> -- internal
+  utils.cpp              obje local         8  guard variable for promotion_to_str[abi:cxx11](promotion_t)::value -- Debug code names it
+  utils.cpp              func global     1665  print_bboard[abi:cxx11](unsigned long) -- no outside user
+  utils.cpp              func global     2565  print_move[abi:cxx11](unsigned int) -- Debug code names it -- tests 8: test_chesso test_datagen test_engine test_evaluation test_invariants test_leaf_walk ...; tools 1: mate_trace
+  utils.cpp              func global      441  promotion_to_str[abi:cxx11](promotion_t) -- Debug code names it
+  utils.cpp              obje local   inlined  std::__detail::__destructible<std::_Bit_const_iterator> -- internal
+  utils.cpp              obje local   inlined  std::__detail::__destructible<std::_Bit_iterator> -- internal
+  utils.cpp              obje local   inlined  std::__detail::__destructible_impl<std::_Bit_const_iterator> -- internal
+  utils.cpp              obje local   inlined  std::__detail::__destructible_impl<std::_Bit_iterator> -- internal
+  utils.cpp              obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned int> -- internal
+  utils.cpp              obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long long> -- internal
+  utils.cpp              obje local   inlined  std::__detail::__integer_to_chars_is_unsigned<unsigned long> -- internal
+
+totals by unit: symbols (release bytes) used by tune build names it, Debug code names it, engine reads its value, engine names it, tests, tools, tests+tools, no outside user, internal
+  bitboard.cpp           tune build names it 0 (0)  Debug code names it 4 (1443)  engine reads its value 4 (8)  engine names it 0 (0)  tests 6 (7603)  tools 0 (0)  tests+tools 2 (6103)  no outside user 2 (213)  internal 50 (24)
+  chesso.cpp             tune build names it 0 (0)  Debug code names it 1 (319)  engine reads its value 3 (0)  engine names it 0 (0)  tests 11 (360)  tools 0 (0)  tests+tools 4 (63)  no outside user 0 (0)  internal 57 (0)
+  evaluation.cpp         tune build names it 0 (0)  Debug code names it 0 (0)  engine reads its value 137 (2912)  engine names it 0 (0)  tests 12 (3673)  tools 0 (0)  tests+tools 2 (276)  no outside user 0 (0)  internal 43 (6507)
+  leaf_walk.cpp          tune build names it 0 (0)  Debug code names it 0 (0)  engine reads its value 2 (0)  engine names it 0 (0)  tests 2 (222)  tools 0 (0)  tests+tools 5 (824)  no outside user 2 (215)  internal 17 (1194)
+  openings.cpp           tune build names it 0 (0)  Debug code names it 0 (0)  engine reads its value 2 (0)  engine names it 0 (0)  tests 0 (0)  tools 0 (0)  tests+tools 0 (0)  no outside user 0 (0)  internal 17 (0)
+  search.cpp             tune build names it 0 (0)  Debug code names it 0 (0)  engine reads its value 3 (0)  engine names it 0 (0)  tests 13 (684)  tools 0 (0)  tests+tools 0 (0)  no outside user 0 (0)  internal 53 (10411)
+  search_params.cpp      tune build names it 3 (1830)  Debug code names it 0 (0)  engine reads its value 0 (0)  engine names it 0 (0)  tests 1 (18)  tools 0 (0)  tests+tools 0 (0)  no outside user 0 (0)  internal 1 (600)
+  transposition_table.cpp tune build names it 0 (0)  Debug code names it 0 (0)  engine reads its value 3 (0)  engine names it 0 (0)  tests 0 (0)  tools 0 (0)  tests+tools 0 (0)  no outside user 0 (0)  internal 42 (0)
+  utils.cpp              tune build names it 0 (0)  Debug code names it 3 (3014)  engine reads its value 0 (0)  engine names it 0 (0)  tests 0 (0)  tools 0 (0)  tests+tools 0 (0)  no outside user 1 (1665)  internal 7 (0)
+  TOTAL                  tune build names it 3 (1830)  Debug code names it 8 (4776)  engine reads its value 154 (2920)  engine names it 0 (0)  tests 45 (12560)  tools 0 (0)  tests+tools 13 (7266)  no outside user 5 (2093)  internal 287 (18736)
+
+the four the S423 reviews named, as classed here:
+  CHESSO_PROJECT_SEED    engine reads its value -- use sites src/bitboard.cpp:3242 in init_zobrist
+  gen_masks              Debug code names it
+  print_move             Debug code names it
+  outpost_score          engine reads its value -- use sites src/evaluation.cpp:565 in outpost_part_live, src/evaluation.cpp:1796 in add_outpost_column, src/evaluation.cpp:1797 in add_outpost_column

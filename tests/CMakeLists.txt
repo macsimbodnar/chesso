@@ -667,6 +667,15 @@ add_test(NAME test_src_starts_no_process
                  ${CMAKE_SOURCE_DIR})
 set_tests_properties(test_src_starts_no_process PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S423: tools/object_identity.py, the proof a comment-only commit of the
+# refactor owes (DEC-408), answers "different" to a one-token code change in a
+# release branch, in a tune branch and in a header no unit includes, and to a
+# unit on one side only, and "identical" to a reworded comment. A fixture of
+# four files in a temporary repository, so no case compiles the engine.
+add_test(NAME test_object_identity
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_object_identity.py)
+set_tests_properties(test_object_identity PROPERTIES LABELS "fast" TIMEOUT 120)
+
 # S404: the same file's cases 65 to 70 -- an untracked file under tests/,
 # tools/ or cmake/, inside the doctest submodule, or at the root under a name
 # CMake or clang-format looks up there, and a path outside src/ that an index

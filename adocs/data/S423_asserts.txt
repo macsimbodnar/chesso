@@ -1,0 +1,55 @@
+src/ at: 2f874677 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+file                         assert( line names  undef NDEBUG
+src/CMakeLists.txt                 0          0             0
+src/bb_tables.hpp                  0          0             0
+src/bitboard.cpp                  89          0             0
+src/bitboard.hpp                   4          0             0
+src/chesso.cpp                    17          0             0
+src/correction_history.hpp         5          0             0
+src/data_structures.hpp            0          0             0
+src/eval_tables.hpp                2          0             0
+src/eval_trace.hpp                 0          0             0
+src/evaluation.cpp                19          0             0
+src/evaluation.hpp                 0          0             0
+src/leaf_walk.cpp                  4          0             0
+src/leaf_walk.hpp                  0          0             0
+src/log.hpp                        1          0             0
+src/main.cpp                       0          0             0
+src/openings.bin                   0          0             0
+src/openings.cpp                  30          0             0
+src/openings.hpp                   0          0             0
+src/openings_embedded.S            0          0             0
+src/search.cpp                    33          0             0
+src/search.hpp                     0          0             0
+src/search_params.cpp              2          0             0
+src/search_params.hpp              0          0             0
+src/transposition_table.cpp       11          0             0
+src/transposition_table.hpp        0          0             0
+src/uci.hpp                        0          0             0
+src/utils.cpp                     11          0             0
+src/utils.hpp                      0          0             0
+TOTAL                            228          0             0   (13 files assert)
+
+build: 21 src/ compile entries, 0 without -DNDEBUG
+objects under build/src: 21; strings naming a source file, per object:
+  src/CMakeFiles/chesso.dir/main.cpp.o                         main.cpp
+  src/CMakeFiles/chesso_engine.dir/bitboard.cpp.o              bitboard.cpp
+  src/CMakeFiles/chesso_engine.dir/chesso.cpp.o                chesso.cpp
+  src/CMakeFiles/chesso_engine.dir/evaluation.cpp.o            evaluation.cpp
+  src/CMakeFiles/chesso_engine.dir/leaf_walk.cpp.o             leaf_walk.cpp
+  src/CMakeFiles/chesso_engine.dir/openings.cpp.o              openings.cpp
+  src/CMakeFiles/chesso_engine.dir/openings_embedded.S.o       ".S  Tt.S ]l.S
+  src/CMakeFiles/chesso_engine.dir/search.cpp.o                search.cpp
+  src/CMakeFiles/chesso_engine.dir/search_params.cpp.o         search_params.cpp
+  src/CMakeFiles/chesso_engine.dir/transposition_table.cpp.o   transposition_table.cpp
+  src/CMakeFiles/chesso_engine.dir/utils.cpp.o                 utils.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/bitboard.cpp.o        bitboard.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/chesso.cpp.o          chesso.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/evaluation.cpp.o      evaluation.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/leaf_walk.cpp.o       leaf_walk.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/openings.cpp.o        openings.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/openings_embedded.S.o ".S  Tt.S ]l.S
+  src/CMakeFiles/chesso_engine_trace.dir/search.cpp.o          search.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/search_params.cpp.o   search_params.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/transposition_table.cpp.o transposition_table.cpp
+  src/CMakeFiles/chesso_engine_trace.dir/utils.cpp.o           utils.cpp

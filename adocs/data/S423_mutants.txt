@@ -1,0 +1,238 @@
+mutants at: 2f874677 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+mutant files 35, mutants 265, pairs 278, declared equivalent: B15_probcut_child_depth_gate_dropped M26_repetition_skips_first RZ05_razor_negative_band_gate_dropped V05_switch_ignored W01_round_bias_dropped
+file                         mutants pairs multi-line  comment-text  lines covered  mutant files
+src/search.cpp                   182   188         82             2            198  S091_capture_see.py S095_no_tt_move.py S097_singular_extension.py S098_node_type.py S098_research_rule.py S099_correction_history.py S109_shallow_pruning.py S112_qs_futility.py S113_probcut.py S116_razoring.py S118_pawn_cache.py S131_quiet_queen_promotions.py S132_node_time.py S191_guards.py S202_mate_walk.py S222_continuation_history.py S234_tt_estimate_margins.py S236_fixed_point_lmr.py S244_probcut_dead_child.py S268_gives_check.py S269_late_quiets.py S279_qs_node_budget.py S292_null_move_full_search_guard.py S293_reverse_futility_whole_search_guard.py S296_skipped_mated_fail_low.py S307_timer_board.py search.py
+src/evaluation.cpp                26    33          8             2             51  S118_pawn_cache.py S369_mopup_conversion.py eval.py
+src/bitboard.cpp                  20    20          9             1             38  S099_pawn_key.py S268_gives_check.py board.py
+src/chesso.cpp                    18    18          6             1             33  S099_correction_history.py S115_aspiration_pull.py S132_node_time.py S202_mate_walk.py S307_timer_board.py time.py
+src/leaf_walk.cpp                  9     9          4             0             20  S082_leaf_walk.py
+src/transposition_table.cpp        5     5          2             1              9  S119_tt_cluster.py
+src/correction_history.hpp         2     2          0             0              4  S099_correction_history.py
+src/data_structures.hpp            1     1          1             0              4  S132_node_time.py
+src/evaluation.hpp                 1     1          1             0              6  S222_continuation_history.py
+src/transposition_table.hpp        1     1          0             0              2  S119_tt_cluster.py
+mutants whose anchor holds comment text: 7 (7 pairs)
+  M36_repetition_ignores_the_root src/bitboard.cpp:1682 (board.py)
+  K06_buckets_cleared_per_iteration src/chesso.cpp:1199 (S132_node_time.py)
+  PT03_verifier_is_the_key src/evaluation.cpp:2814 (S118_pawn_cache.py)
+  PT08_outside_terms_stored src/evaluation.cpp:2814 (S118_pawn_cache.py)
+  NB01_qs_limit_check_below_probe src/search.cpp:1149 (S279_qs_node_budget.py)
+  M03_nmp_zugzwang src/search.cpp:2169 (search.py)
+  TC04_new_position_refused src/transposition_table.cpp:372 (S119_tt_cluster.py)
+anchors not found exactly once: 0
+anchored lines of src/bitboard.cpp:
+  417-418 M27_castle_through_check
+  868-870 PK01_move_piece_dropped
+  1022-1024 M23_ep_hash_skipped
+  1039 M24_halfmove_not_reset_on_capture
+  1048 M22_castling_rights_on_capture
+  1179-1180 PK04_unmake_en_passant_dropped
+  1191-1193 PK02_unmake_mover_dropped
+  1424-1425 M28_see_ge_ep_victim
+  1646 M25_insufficient_two_minors
+  1672 M26_repetition_skips_first
+  1682 M35_repetition_root_entry_counts M36_repetition_ignores_the_root
+  1683-1686 M36_repetition_ignores_the_root
+  1764 GC04_gives_check_from_occupied
+  1771-1772 GC03_gives_check_promotion_as_pawn
+  1775-1777 GC01_gives_check_ep_victim
+  1785-1786 GC02_gives_check_castling_rook
+  2290 M37_back_rank_pawn_off_by_one
+  2295 M38_piece_count_bound_off_by_one
+  2416-2417 PK03_not_loaded
+  3265-3266 PK05_key_table_folds_knights
+anchored lines of src/chesso.cpp:
+  632 TB01_hard_timer_never_fires
+  674-675 M32_hard_limit_no_overhead
+  690 M33_soft_limit_unbounded
+  750 K03_factor_inverted
+  781 AW03_pull_infinity_guard_dropped
+  784 AW01_pull_dropped AW02_pull_full_weight
+  796 AW04_widen_percent_misapplied
+  1073-1074 MW03_long_aborted_line_kept
+  1077-1078 MW05_completed_line_unchecked
+  1079-1080 MW02_aborted_line_no_fallback
+  1081-1082 MW04_wrong_line_other_move_kept
+  1199-1200 K06_buckets_cleared_per_iteration
+  1360-1363 M34_score_drop_always_zero
+  1386 K07_denominator_is_the_counter
+  1398-1401 K05_depth_gate_dropped
+  1411-1412 K04_floor_off_the_product
+  1879-1882 CH13_newgame_keeps_correction
+anchored lines of src/correction_history.hpp:
+  52-53 CH02_read_clamp_dropped
+  65-66 CH12_weight_cap_dropped
+anchored lines of src/data_structures.hpp:
+  1242-1245 K01_bucket_keyed_on_squares
+anchored lines of src/evaluation.cpp:
+  1777-1778 PT10_passers_one_colour
+  1781-1783 PT09_file_bytes_swapped
+  2007-2008 PT11_file_set_short_a_rank
+  2316-2317 MU01_mopup_weights_zero
+  2649-2650,2659-2660,4260-4263 PT08_outside_terms_stored
+  2807-2808 PT06_slot_from_the_whole_key PT07_mask_off_by_one
+  2812-2813 PT01_verifier_ignores_black PT02_verifier_ignores_white PT03_verifier_is_the_key PT04_no_verifier
+  2814-2816 PT03_verifier_is_the_key PT08_outside_terms_stored
+  2817 PT03_verifier_is_the_key PT08_outside_terms_stored PT16_filled_entry_keeps_its_slot
+  2818-2819 PT16_filled_entry_keeps_its_slot
+  2821-2822 PT05_hit_recomputes
+  3992-3993 PT17_tag_without_the_plus_one PT19_tagged_with_the_other_king
+  3994-3995 PT18_tag_only_tested_for_empty
+  4022-4023 PT21_slot_hit_recomputes
+  4028-4029 PT20_slot_sign_dropped
+  4141 M29_eval_expensive_sign
+  4257-4259 PT12_trace_reads_the_table
+  4286 M31_lazy_bound_no_margin
+  4311-4313 PT24_trace_lazy_reads_the_table
+  4314-4315 PT08_outside_terms_stored PT22_stage_one_fills_the_slot
+  4316 PT08_outside_terms_stored PT13_lazy_window_turned_round PT22_stage_one_fills_the_slot
+  4317 PT13_lazy_window_turned_round PT22_stage_one_fills_the_slot PT23_search_stage_two_pure
+  4318 PT23_search_stage_two_pure
+  4346 M30_mvv_lva_sign
+anchored lines of src/evaluation.hpp:
+  1225-1230 H04_cont_hist_unread
+anchored lines of src/leaf_walk.cpp:
+  73-75 LW07_repetition_before_root LW08_repetition_ignored
+  76-77 LW08_repetition_ignored
+  114 LW03_terminal_recorded
+  115 LW01_bound_records_truncated
+  142-144 LW02_walk_stops_after_one_move
+  152-154,156-158 LW05_root_recorded
+  155 LW04_game_left_moved LW05_root_recorded
+  179-180 LW09_node_cap_unread
+  242 LW06_pv_end_unresolved
+anchored lines of src/search.cpp:
+  111 H02_cont_hist_no_prev_guard
+  124 M16_history_malus_sign
+  130 H01_cont_hist_malus_sign
+  230 W02_table_unit_halved
+  272 W01_round_bias_dropped
+  331 T02_cutnode_inverted W06_node_terms_unscaled
+  332 T03_improving_inverted
+  333 T04_ttcapture_inverted
+  334 T05_pv_added
+  335 J01_no_tt_move_inverted J02_no_tt_move_dropped
+  375-376 T06_adjusted_reduction_ignores_node
+  499,501 D03_deeper_guard_dropped
+  502 D01_deeper_inverted D03_deeper_guard_dropped D09_deeper_margin_off_alpha
+  503-505 D06_deeper_two_plies
+  506 D06_deeper_two_plies D11_cap_one_ply_low
+  552-553 T01_first_child_label
+  583-584 T09_pv_and_cut_together
+  598-599 T08_null_child_label
+  647 P06_lmp_improving_halves
+  885 M14_mate_normalize_sign
+  937 M12_tt_depth_ignored
+  950,955 M13_tt_bounds_swapped
+  1033-1034 CH09_read_side_flipped
+  1035-1036 CH01_mate_clamp_dropped CH11_read_negated_for_black
+  1078 CH06_check_gate_dropped
+  1079 CH05_capture_gate_dropped CH06_check_gate_dropped CH15_capture_gate_refuses_fail_low
+  1080 CH03_mate_gate_dropped CH05_capture_gate_dropped CH15_capture_gate_refuses_fail_low
+  1081 CH03_mate_gate_dropped
+  1082-1084 CH04_bound_direction_dropped
+  1149-1151,1261-1262 NB01_qs_limit_check_below_probe
+  1197-1199 PT14_quiescence_site_pure
+  1248 M21_standpat_lower_bound_lowers
+  1272-1273 M17_qs_standpat_in_check
+  1298 TB02_quiescence_horizon_lightens_the_board
+  1315 F02_qs_futility_in_check
+  1368-1369 V01_queen_test_dropped V02_queen_test_inverted V03_capture_arm_broken V04_switch_inverted V05_switch_ignored V08_knight_admitted_beside_queen
+  1379 F03_qs_futility_promotion V06_futility_exemption_capturing_only V09_capturing_promotions_skipped_quiet_one_searched V10_capturing_promotions_futile_quiet_one_ungated
+  1381-1384 F05_qs_futility_ep_victim
+  1396 F04_qs_futility_gives_check
+  1397 F01_qs_futility_no_raise F04_qs_futility_gives_check
+  1398-1400 F01_qs_futility_no_raise
+  1420 M18_qs_see_prune_in_check V07_see_gate_skipped_for_quiet_promotions V09_capturing_promotions_skipped_quiet_one_searched V10_capturing_promotions_futile_quiet_one_ungated
+  1421 V07_see_gate_skipped_for_quiet_promotions V09_capturing_promotions_skipped_quiet_one_searched V10_capturing_promotions_futile_quiet_one_ungated
+  1449-1451 F06_qs_futility_fold_type
+  1667 M19_fifty_off_by_one
+  1755 E08_tt_cutoff_gate_dropped M11_tt_cut_on_pv
+  1756 M11_tt_cut_on_pv
+  1824-1825 PT15_main_site_pure
+  1883 G03_estimate_mate_band_dropped
+  1884-1885 G01_estimate_bound_direction
+  1995-1998 RW01_rfp_whole_search_guard_dropped RW02_rfp_guard_trusts_a_pruned_bound RW03_rfp_guard_any_bound RW04_rfp_guard_band_dropped RW05_rfp_guard_exact_dropped
+  2000 E11_rfp_gate_dropped N03_rfp_in_check N04_rfp_pv
+  2001 E11_rfp_gate_dropped M06a_rfp_ply_floor_minus1 M06b_rfp_ply_floor_minus2 N03_rfp_in_check N04_rfp_pv N05_rfp_depth_bound N06_rfp_mate_band_neg
+  2002 N05_rfp_depth_bound N06_rfp_mate_band_neg
+  2003 M05_rfp_margin_flat
+  2015 G02_estimate_switch_inverted
+  2092-2094 RZ02_razor_in_check_gate_dropped RZ03_razor_pv_gate_dropped RZ04_razor_mate_band_gate_dropped RZ05_razor_negative_band_gate_dropped RZ06_razor_depth_gate_widened RZ07_razor_ply_gate_dropped RZ08_razor_excluded_gate_dropped RZ09_razor_margin_strict RZ10_razor_margin_dropped
+  2108 RZ01_razor_verification_dropped
+  2113-2114 RZ11_razor_fail_hard
+  2167 M01_nmp_in_check N01_nmp_double_null
+  2168 E10_nmp_gate_dropped M02_nmp_mate_band_neg N02_nmp_mate_band_pos
+  2169 M02_nmp_mate_band_neg M03_nmp_zugzwang N02_nmp_mate_band_pos
+  2170 M03_nmp_zugzwang
+  2233-2236 NF01_nmp_full_search_guard_dropped NF02_nmp_guard_trusts_a_pruned_bound NF07_nmp_guard_any_bound NF08_nmp_guard_band_dropped NF09_nmp_guard_exact_dropped
+  2264 H03_null_child_keeps_prev
+  2273 M04_nmp_mate_artifact
+  2313 B01_probcut_margin_dropped
+  2315-2317 B02_probcut_pv_gate_dropped B04_probcut_defender_gate_dropped B08_probcut_root_gate_dropped B09_probcut_in_check_gate_dropped B10_probcut_attacker_gate_dropped B13_probcut_min_depth_off_by_one B14_probcut_excluded_gate_dropped B15_probcut_child_depth_gate_dropped
+  2329 B12_probcut_tt_skip_any_depth
+  2331 B11_probcut_tt_skip_any_bound
+  2337 B03_probcut_tt_skip_inverted
+  2376-2377 PD01_probcut_dead_screen_dropped
+  2384-2385 PD02_probcut_dead_child_never_cuts
+  2414 B06_probcut_store_full_depth
+  2415 B05_probcut_store_exact CH08_probcut_store_writes_corrected
+  2416-2417 CH08_probcut_store_writes_corrected
+  2428-2429 B07_probcut_no_return
+  2472-2473,2475-2476 E05_entry_depth_margin_dropped
+  2474 E04_root_gate_dropped E07_recursion_gate_dropped E18_extend_switch_inverted
+  2477 E06_bound_type_gate_widened
+  2479 E14_singular_beta_sign
+  2481-2482 E16_entry_mate_band_gate_dropped E17_window_mate_band_gate_dropped
+  2487 E13_verification_depth_full
+  2525 E02_extension_condition_inverted
+  2530 E03_extension_dropped
+  2535-2536 E21_multicut_mate_band_gate_dropped E22_multicut_pv_gate_dropped E23_multicut_defender_beta_gate_dropped
+  2564-2565 E20_multicut_returns_singular_beta
+  2593 P01_prune_pv P02_prune_in_check P04_prune_mate_band_pos
+  2622 J03_site_entry_absent_only
+  2713 P03_prune_first_move
+  2714 P0A_prune_mate_band_neg
+  2792 E12_loop_skip_dropped
+  2818 LQ01_late_quiet_rules_asked
+  2832 P09_futility_against_beta
+  2861 P07_history_sign
+  2870 P08_see_threshold_sign
+  2888 C07_capture_first_move LQ03_late_skip_reaches_capture_rule
+  2892 C06_capture_no_cap
+  2893 C05_capture_threshold_sign C06_capture_no_cap
+  2918 LQ02_late_skip_reaches_extra_ply
+  2919 R02_extra_reduction_sign
+  2953-2955 GC05_premake_skip_without_asking NF05_engine_skip_not_marked
+  2956-2957 GC05_premake_skip_without_asking
+  2974 K02_snapshot_lost
+  3023 C02_capture_gives_check P05_prune_gives_check
+  3032-3034 NF06_probe_skip_not_marked
+  3062-3063 E01_extension_on_every_move
+  3086-3088 L06_lmr_root M08_lmr_checks R01_extra_reduction_gives_check
+  3095 M07_lmr_captures
+  3115-3117 T07_site_first_child
+  3152 M09_lmr_no_research
+  3155-3156 D12_site_rebases_on_alpha
+  3178-3180 D08_site_ignores_the_rule
+  3187 M10_pvs_no_research
+  3233-3234 M15_killer_slot1_dead
+  3301-3302 E15_no_legal_alternative_return_dropped
+  3303 E15_no_legal_alternative_return_dropped M20_mated_distance_off
+  3366-3367 SK01_skipped_mated_fail_soft_kept SK02_whole_search_mated_returns_alpha
+  3377-3378 E09_store_gate_dropped
+  3379 CH07_store_writes_corrected G04_estimate_stored_as_eval
+  3380 CH07_store_writes_corrected G04_estimate_stored_as_eval NF03_tt_store_marks_every_node NF04_tt_store_marks_no_node
+  3381 CH07_store_writes_corrected
+  3394-3395 CH10_update_sign_flipped CH14_update_learns_corrected
+  3654-3655 MW01_walk_bound_move_first
+  3872-3873 MW06_completed_mate_line_uncut
+  3877-3878 MW07_cut_below_first_move
+  3903 M39_root_boundary_one_low M40_root_boundary_one_high
+anchored lines of src/transposition_table.cpp:
+  125-127 TC01_age_ignored TC02_depth_ignored
+  250-251 TC05_probe_reads_unwritten
+  270-271 TC06_hashfull_counts_all
+  372-373 TC04_new_position_refused
+anchored lines of src/transposition_table.hpp:
+  29-30 TC03_age_not_cyclic

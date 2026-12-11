@@ -40,6 +40,139 @@ it defaults to `${workspaceFolder}/build`, configures on open, and wrote Debug
 and `CMAKE_C_COMPILER=gcc-14` into it against the g++ 13.3 DEC-049 pins.
 `.vscode/settings.json` now points it at `build-debug`. DEC-052.
 
+## Code style of the engine (`src/`)
+
+Read this before editing `src/`. The owner ruled the refactor of the code that
+ends in the engine on 2026-12-10, tests excluded (DEC-408). His request:
+"tagliare via le parti morte o ridondanti", "renderlo piu compatto",
+"renderlo piu efficiente", "piu omogeneo e lineare da leggere". His rules, in
+his words: "lo stile del codice deve rispettare quello mio originale"; "deve
+essere data oriented dove e' possibile in modo da evitare branching";
+"evitare virtuosismi non necessari, keep it stupid, keep it simple"; "Ninete
+oggetti, interfacce e cose simili dove non necessario"; "la semplicita' e le
+performance sompra i virtuosismi e pattern e best practice"; "Ridurre i
+commenti e cercare di fare in modo che il codice sia semplice e auto
+esplicativo, commenti solo dove non e' immediatamente chiaro cosa succede";
+"Commenti -> sistemare insieme al codice". His reference is his own 2025
+lines on the branch `bitboard`: "uno spunto, una direzione", and "se lo
+riesci a migliorare e' meglio". Tests and tools do not end in the engine and
+are outside these rules. Rules 1 to 12 are the proposal's twelve as he accepted them; 13 to 15
+state his 2025 lines, his answers and his words. Each rule names one line of
+`src/` at `2f874677` that it keeps and one that it removes or changes;
+`adocs/data/S423_refactor_analysis.md` has the counts by file and the proof
+each class of change owes.
+
+1. **Format.** `.clang-format` and `./clang-format.sh --check` decide layout.
+   Keeps: `src/data_structures.hpp:34` `// clang-format off` above the FEN
+   constants (his, 2025). Removes: `src/eval_tables.hpp:77`, a second
+   `// clang-format off` while the one at line 15 is still open, and the extra
+   `on` at 206: directives that change nothing.
+2. **Names.** snake_case; types end in `_t`; enum values, macros and scalar
+   constants UPPER; tables lower; "color", never "colour".
+   Keeps: `src/bb_tables.hpp:192` `castling_rights =`. Removes:
+   `src/bitboard.hpp:127` `bb_t pinned_pieces(..., int colour);`.
+3. **Plain data.** A `struct` with public fields, and free functions. No
+   `class`, `virtual`, `namespace`, `enum class` or smart pointer, so a
+   file-local name is `static`.
+   Keeps: `src/bitboard.cpp:768` `struct castling_rook_t`. Removes:
+   `src/bitboard.hpp:203` `enum class repetition_kind_t`,
+   `src/transposition_table.cpp:14` `namespace`, and `src/log.hpp:52` `class
+   stopwatch_t` (his 2025 line; his words ask for no objects where none is
+   needed).
+4. **Pointers.** Engine state is passed by pointer.
+   Keeps: `src/bitboard.cpp:1897` `bool load_FEN(const std::string& FEN,
+   game_t* game, std::string* reason)`. Removes:
+   `src/transposition_table.cpp:123` `int tt_worth(const tt_entry_t& entry,
+   uint16_t now)`.
+5. **Tables over branches.** A table indexed by color, piece or square in
+   place of a branch, where the table is not slower; a template only where a
+   gain measured above DEC-266's floor needs it.
+   Keeps: `src/bitboard.cpp:1048` `board->castling &
+   castling_rights[move.from] & castling_rights[move.to]`. Removes:
+   `src/bitboard.cpp:31` `&board->bitboards[(color == WHITE) ? W_PAWN :
+   B_PAWN]`.
+6. **No lambda** but a thread's body.
+   Keeps: `src/chesso.cpp:2304` `search_thread = std::thread([search_options]()
+   {`. Removes: `src/evaluation.cpp:942` `const auto all = [pawns](bb_t need)
+   {`.
+7. **One loop form each**, over a bitboard and over the pieces. Over the
+   pieces it is his 2025 form.
+   Keeps: `src/bitboard.cpp:749` `for (int piece = W_PAWN; piece <= B_KING;
+   ++piece) {`. Removes: `src/bitboard.cpp:3264` `for (int piece = 0; piece <
+   12; ++piece) {`.
+8. **Errors.** Bad input is logged with `LOG_E` and refused; an invariant is
+   an `assert`; a check that no input reaches goes.
+   Keeps: `src/bitboard.cpp:1908` `LOG_E << "Bad FEN string: " << FEN <<
+   END_E;` (his, 2025). Removes: `src/bitboard.cpp:2128` `if
+   (half_move.size() < 1) {` (`split_string` yields no empty section).
+9. **Headers** hold declarations, structs, constants and inline hot helpers;
+   their comments follow rule 10.
+   Keeps: `src/bitboard.hpp:13` `const bb_tables_t* game_tables();` under its
+   three-line comment. Removes: the 94-line comment block at
+   `src/evaluation.hpp:870`.
+10. **Comments** say what the code cannot: an encoding, a format rule, a
+    hazard, a bound that is not obvious. One to three lines. No step,
+    decision or audit id, no history, no measurement, no Markdown, no
+    commented-out code; history lives in `adocs/`. The Polyglot table's
+    source and splitmix64's dedication, which the provenance record cites in
+    place, stay.
+    Keeps: `src/search.cpp:108` `0 is not "no previous move" to the index
+    arithmetic, it is the real (W_PAWN, a8) cell` (the `S222.` before it
+    goes). Removes: `src/utils.cpp:147` `// res += piece_to_char(piece);`.
+11. **Length.** A function over 150 lines is a search routine or a parser,
+    and reads as labelled stages. The evaluation's term functions keep their
+    structure until phase two.
+    Keeps: `src/bitboard.cpp:1897` `load_FEN`, a parser of 527 lines.
+    Removes: `src/search.cpp:1591` `negamax_at` as 1810 lines with no stage
+    labels.
+12. **Simple.** Simpler wins over cleverer; faster wins over plainer only
+    when measured (DEC-266).
+    Keeps: `src/bitboard.cpp:36` `if (tables->knight_attacks[index] &
+    pieces[1]) { return true; }`. Removes: `src/evaluation.cpp:3774`
+    `std::conditional_t<collect, king_danger_t, no_danger_t>`.
+13. **Constants.** A scalar constant is `constexpr` and UPPER, as his 2025
+    `static constexpr int MIN`; his `#define` move and bit macros stay.
+    Keeps: `src/data_structures.hpp:155` `#define MOVE_FROM(move)`. Removes:
+    `src/evaluation.cpp:207` `static constexpr bool trace_build = true;` (a
+    lower-case scalar).
+14. **The owner's answers.** Test- and tool-only code that moves cleanly
+    goes to a support library the tests and tools link; the evaluation's
+    and the search's probes stay in the engine. `data_structures.hpp` stays
+    one header. His dead debug helpers go; `print_nice_board` and
+    `print_move` stay. The zero-weight evaluation terms stay. No step alters
+    play.
+    Keeps: `src/search.cpp:283` `int search_lmr_reduction_probe(` and
+    `src/evaluation.cpp:308` `doubled_file_mg` (all zero). Removes:
+    `src/utils.cpp:160` `std::string print_bboard(bb_t board)`.
+15. **Comments move with their code.** A commit that changes code fixes the
+    comments on it in the same commit.
+    Keeps: `src/transposition_table.cpp:122` `// What replacement weighs an
+    entry at: its depth, less what its age costs.`, still true when rule 4
+    changes the line below it. Removes: `src/eval_tables.hpp:63` `A pawn
+    priced at 78`: the pawn is 84 at line 17; the value moved and its
+    comment did not.
+
+What each class of change proves before it lands -- object code
+byte-identical for a comment-only commit (`tools/object_identity.py`), INV-6
+for a behaviour-neutral change, DEC-266's floor for a speed claim -- is in
+`adocs/data/S423_refactor_analysis.md` under "The proofs".
+
+The comment-only proof, at `nice -n 19` (four builds of the engine):
+
+```bash
+python3 -B tools/object_identity.py --scratch .tuning/oi HEAD~1 HEAD
+python3 -B tools/object_identity.py --scratch .tuning/oi HEAD --worktree
+```
+
+`--scratch` names a directory that does not exist or is empty. Both sides are
+built at one path with no git repository visible, release and tune; exit 0
+and `OBJECT-IDENTITY: identical` when every object matches and every `src/`
+file whose text differs has the same tokens without its comments, 1 naming
+what differs, 2 when it cannot answer. Its docstring lists what it cannot
+see: the Debug build, where each `assert` carries its line. The fast test
+`test_object_identity` holds it to planted one-token changes and to a unit
+built on one side only.
+
 ## Build
 
 ```bash

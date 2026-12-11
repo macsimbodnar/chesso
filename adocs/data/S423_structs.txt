@@ -1,0 +1,758 @@
+structs of src/ at HEAD 2f8746774744cf4aaf170a8029b9ecadfd2131ab (working tree clean under src/)
+compiled: release 9 units, tune 9 units, trace 1 units
+command of each: the build's own for the unit, plus -g -fno-eliminate-unused-debug-types -w (and -DCHESSO_TUNE, or -DCHESSO_TRACE for the trace object)
+
+== step_t (release, tune, trace)
+/* offset      |    size */  type = struct step_t {
+/*      0      |       4 */    int dr;
+/*      4      |       4 */    int dc;
+
+                               /* total size (bytes):    8 */
+                             }
+
+== castling_rook_t (release, tune)
+/* offset      |    size */  type = struct castling_rook_t {
+/*      0      |       1 */    enum piece_t piece;
+/*      1      |       1 */    index_t from;
+/*      2      |       1 */    index_t to;
+
+                               /* total size (bytes):    3 */
+                             }
+
+== gen_masks_t (release, tune, trace)
+/* offset      |    size */  type = struct gen_masks_t {
+/*      0      |       8 */    bb_t checkers;
+/*      8      |       8 */    bb_t pinned;
+/*     16      |       1 */    index_t king_square;
+/* XXX  7-byte padding   */
+
+                               /* total size (bytes):   24 */
+                             }
+
+== position_t (release, tune, trace)
+/* offset      |    size */  type = struct position_t {
+/*      0      |       1 */    uint8_t file;
+/*      1      |       1 */    uint8_t rank;
+
+                               /* total size (bytes):    2 */
+                             }
+
+== zobrist_randoms_t (release, tune, trace)
+/* offset      |    size */  type = struct zobrist_randoms_t {
+/*      0      |    6144 */    uint64_t piece_randoms[12][64];
+/*   6144      |     128 */    uint64_t castling_randoms[16];
+/*   6272      |      16 */    uint64_t side_randoms[2];
+/*   6288      |     520 */    uint64_t ep_randoms[65];
+/*   6808      |    6144 */    uint64_t pawn_randoms[12][64];
+/*  12952      |       1 */    bool initialized;
+/* XXX  7-byte padding   */
+
+                               /* total size (bytes): 12960 */
+                             }
+
+== unpacked_move_t (release, tune, trace)
+/* offset      |    size */  type = struct unpacked_move_t {
+/*      0      |       1 */    index_t from;
+/*      1      |       1 */    index_t to;
+/*      2      |       1 */    enum piece_t piece;
+/*      3      |       1 */    enum promotion_t promoted_to;
+/*      4      |       1 */    bool capture;
+/*      5      |       1 */    bool double_push;
+/*      6      |       1 */    bool en_passant;
+/*      7      |       1 */    bool castling;
+
+                               /* total size (bytes):    8 */
+                             }
+
+== bb_tables_t (release, tune, trace)
+/* offset      |    size */  type = struct bb_tables_t {
+/*      0      |    1024 */    bb_t pawn_attacks[2][64];
+/*   1024      |     512 */    bb_t knight_attacks[64];
+/*   1536      |     512 */    bb_t king_attacks[64];
+/*   2048      |     512 */    bb_t bishop_masks[64];
+/*   2560      |     512 */    bb_t rook_masks[64];
+/*   3072      |  262144 */    bb_t bishop_attacks[64][512];
+/* 265216      |  2097152 */    bb_t rook_attacks[64][4096];
+/* 2362368      |   32768 */    bb_t between[64][64];
+/* 2395136      |   32768 */    bb_t line[64][64];
+
+                               /* total size (bytes): 2427904 */
+                             }
+
+== board_t (release, tune, trace)
+/* offset      |    size */  type = struct board_t {
+/*      0      |      96 */    bb_t bitboards[12];
+/*     96      |      24 */    bb_t occupancies[3];
+/*    120      |      64 */    enum piece_t squares[64];
+/*    184      |       8 */    hash_t hash;
+/*    192      |       8 */    hash_t pawn_hash;
+/*    200      |       4 */    int32_t material;
+/*    204      |       4 */    score_t psqt;
+/*    208      |       4 */    int32_t phase;
+/*    212      |       1 */    enum color_t active_color;
+/*    213      |       1 */    uint8_t castling;
+/*    214      |       1 */    uint8_t halfmove_clock;
+/*    215      |       1 */    index_t en_passant;
+/*    216      |       2 */    uint16_t fullmove_counter;
+/* XXX  6-byte padding   */
+
+                               /* total size (bytes):  224 */
+                             }
+
+== history_entry_t (release, tune, trace)
+/* offset      |    size */  type = struct history_entry_t {
+/*      0      |       8 */    hash_t hash;
+/*      8      |       4 */    move_t move;
+/*     12      |       1 */    enum piece_t captured;
+/*     13      |       1 */    uint8_t castling;
+/*     14      |       1 */    index_t en_passant;
+/*     15      |       1 */    uint8_t halfmove_clock;
+
+                               /* total size (bytes):   16 */
+                             }
+
+== history_t (release, tune, trace)
+/* offset      |    size */  type = struct history_t {
+/*      0      |   80000 */    struct history_entry_t entries[5000];
+/*  80000      |       8 */    size_t size;
+
+                               /* total size (bytes): 80008 */
+                             }
+
+== game_t (release, tune, trace)
+/* offset      |    size */  type = struct game_t {
+/*      0      |     224 */    struct board_t {
+/*      0      |      96 */        bb_t bitboards[12];
+/*     96      |      24 */        bb_t occupancies[3];
+/*    120      |      64 */        enum piece_t squares[64];
+/*    184      |       8 */        hash_t hash;
+/*    192      |       8 */        hash_t pawn_hash;
+/*    200      |       4 */        int32_t material;
+/*    204      |       4 */        score_t psqt;
+/*    208      |       4 */        int32_t phase;
+/*    212      |       1 */        enum color_t active_color;
+/*    213      |       1 */        uint8_t castling;
+/*    214      |       1 */        uint8_t halfmove_clock;
+/*    215      |       1 */        index_t en_passant;
+/*    216      |       2 */        uint16_t fullmove_counter;
+/* XXX  6-byte padding   */
+
+                                   /* total size (bytes):  224 */
+                               } board;
+/*    224      |   80008 */    struct history_t {
+/*    224      |   80000 */        struct history_entry_t entries[5000];
+/*  80224      |       8 */        size_t size;
+
+                                   /* total size (bytes): 80008 */
+                               } history;
+/*  80232      |   12960 */    struct zobrist_randoms_t {
+/*  80232      |    6144 */        uint64_t piece_randoms[12][64];
+/*  86376      |     128 */        uint64_t castling_randoms[16];
+/*  86504      |      16 */        uint64_t side_randoms[2];
+/*  86520      |     520 */        uint64_t ep_randoms[65];
+/*  87040      |    6144 */        uint64_t pawn_randoms[12][64];
+/*  93184      |       1 */        bool initialized;
+/* XXX  7-byte padding   */
+
+                                   /* total size (bytes): 12960 */
+                               } hash_randoms;
+
+                               /* total size (bytes): 93192 */
+                             }
+
+== pv_t (release, tune, trace)
+/* offset      |    size */  type = struct pv_t {
+/*      0      |       8 */    size_t length;
+/*      8      |     512 */    move_t table[128];
+
+                               /* total size (bytes):  520 */
+                             }
+
+== proven_mate_line_t (release, tune, trace)
+/* offset      |    size */  type = struct proven_mate_line_t {
+/*      0      |       8 */    size_t length;
+/*      8      |    1024 */    hash_t keys[128];
+/*   1032      |     512 */    move_t moves[128];
+
+                               /* total size (bytes): 1544 */
+                             }
+
+== tt_entry_t (release, tune, trace)
+/* offset      |    size */  type = struct tt_entry_t {
+/*      0      |       4 */    uint32_t key;
+/*      4      |       4 */    int32_t score;
+/*      8      |       4 */    move_t best_move;
+/*     12      |       2 */    int16_t eval;
+/*     14      |       2 */    int16_t depth;
+/*     16      |       2 */    uint16_t generation;
+/*     18      |       1 */    uint8_t type;
+/*     19      |       1 */    uint8_t no_move_skipped;
+
+                               /* total size (bytes):   20 */
+                             }
+
+== transposition_table_t (release, tune, trace)
+/* offset      |    size */  type = struct transposition_table_t {
+/*      0      |       2 */    uint16_t generation;
+/* XXX  6-byte hole      */
+/*      8      |       8 */    size_t cluster_count;
+/*     16      |       8 */    size_t entry_count;
+/*     24      |       8 */    struct tt_cluster_t *clusters;
+/*     32      |       8 */    void *allocation;
+/*     40      |       8 */    size_t allocation_bytes;
+/*     48      |       1 */    bool allocation_mapped;
+/* XXX  7-byte padding   */
+
+                               /* total size (bytes):   56 */
+                             }
+
+== correction_table_t (release, tune)
+/* offset      |    size */  type = struct correction_table_t<4096> {
+/*      0      |   32768 */    int32_t entries[2][4096];
+
+                               /* total size (bytes): 32768 */
+                             }
+
+== pawn_entry_t (release, tune, trace)
+/* offset      |    size */  type = struct pawn_entry_t {
+/*      0      |       8 */    bb_t white_pawns;
+/*      8      |       8 */    bb_t black_pawns;
+/*     16      |       8 */    bb_t passers;
+/*     24      |       4 */    score_t score;
+/*     28      |       1 */    uint8_t white_files;
+/*     29      |       1 */    uint8_t black_files;
+/*     30      |       1 */    int8_t white_space_less;
+/*     31      |       1 */    int8_t black_space_less;
+
+                               /* total size (bytes):   32 */
+                             }
+
+== pawn_shelter_t (release, tune, trace)
+/* offset      |    size */  type = struct pawn_shelter_t {
+/*      0      |       8 */    score_t score[2];
+/*      8      |       2 */    uint8_t king[2];
+/*     10      |       6 */    uint8_t spare[6];
+
+                               /* total size (bytes):   16 */
+                             }
+
+== pawn_table_t (release, tune, trace)
+/* offset      |    size */  type = struct pawn_table_t {
+/*      0      |  131072 */    struct pawn_entry_t entries[4096];
+/* 131072      |   65536 */    struct pawn_shelter_t shelter[4096];
+
+                               /* total size (bytes): 196608 */
+                             }
+
+== search_t (release, tune, trace)
+/* offset      |    size */  type = struct search_t {
+/*      0      |       4 */    move_t best_move;
+/*      4      |       4 */    int score;
+/*      8      |       8 */    uint64_t explored_nodes;
+/*     16      |     520 */    struct pv_t {
+/*     16      |       8 */        size_t length;
+/*     24      |     512 */        move_t table[128];
+
+                                   /* total size (bytes):  520 */
+                               } pv;
+/*    536      |       1 */    bool mate_found;
+/* XXX  3-byte hole      */
+/*    540      |       4 */    int mate_in;
+
+                               /* total size (bytes):  544 */
+                             }
+
+== search_node_probe_t (release, tune, trace)
+/* offset      |    size */  type = struct search_node_probe_t {
+/*      0      |       4 */    int ply;
+/*      4      |       1 */    bool null_move_made;
+/*      5      |       1 */    bool null_child_is_pv;
+/*      6      |       1 */    bool null_child_cut_node;
+/*      7      |       1 */    bool rfp_cutoff;
+/*      8      |       1 */    bool razor_tried;
+/*      9      |       1 */    bool razor_cutoff;
+/* XXX  2-byte hole      */
+/*     12      |       4 */    int razor_score;
+/*     16      |       4 */    int move_count;
+/*     20      |    1080 */    move_t moves[270];
+/*   1100      |    1080 */    int reduction[270];
+/*   2180      |    1080 */    int child_depth[270];
+/*   3260      |     270 */    bool researched[270];
+/*   3530      |     270 */    bool child_is_pv[270];
+/*   3800      |     270 */    bool child_cut_node[270];
+/* XXX  2-byte hole      */
+/*   4072      |    1080 */    int research_depth[270];
+/*   5152      |    1080 */    int research_score[270];
+/*   6232      |    1080 */    int research_alpha[270];
+/*   7312      |    1080 */    int research_best[270];
+/*   8392      |    1080 */    int research_base[270];
+/*   9472      |       1 */    bool se_verified;
+/*   9473      |       1 */    bool se_extended;
+/*   9474      |       1 */    bool se_multicut;
+/* XXX  1-byte hole      */
+/*   9476      |       4 */    int se_singular_beta;
+/*   9480      |       4 */    int se_vscore;
+/*   9484      |       4 */    int se_vdepth;
+/*   9488      |       1 */    bool probcut_entered;
+/*   9489      |       1 */    bool probcut_tt_skip;
+/* XXX  2-byte hole      */
+/*   9492      |       4 */    int probcut_tried;
+/*   9496      |       4 */    int probcut_searched;
+/*   9500      |       1 */    bool probcut_cutoff;
+/* XXX  3-byte hole      */
+/*   9504      |       4 */    int probcut_beta;
+/*   9508      |       4 */    move_t probcut_move;
+/*   9512      |       4 */    int probcut_value;
+/*   9516      |       4 */    int probcut_depth;
+/*   9520      |       1 */    bool skip_quiets_set;
+/* XXX  3-byte hole      */
+/*   9524      |       4 */    int pruned_count;
+/*   9528      |    1080 */    move_t pruned_moves[270];
+/*  10608      |    1080 */    int pruned_rule[270];
+/*  11688      |       1 */    bool loop_ended;
+/* XXX  3-byte hole      */
+/*  11692      |       4 */    int loop_best;
+
+                               /* total size (bytes): 11696 */
+                             }
+
+== search_state_t (release, tune, trace)
+/* offset      |    size */  type = struct search_state_t {
+/*      0      |       8 */    std::atomic_bool *stop;
+/*      8      |       1 */    bool aborted;
+/* XXX  7-byte hole      */
+/*     16      |       8 */    uint64_t explored_nodes;
+/*     24      |       8 */    uint64_t node_limit;
+/*     32      |       8 */    size_t root_history_size;
+/*     40      |       8 */    struct search_node_probe_t *probe;
+/*     48      |    1024 */    move_t killer_moves[2][128];
+/*   1072      |     512 */    int static_evals[128];
+/*   1584      |   16384 */    int16_t quiet_history[2][64][64];
+/*  17968      |       8 */    struct transposition_table_t *tt;
+/*  17976      |       4 */    move_t best_move;
+/*  17980      |       4 */    move_t root_move_hint;
+/*  17984      |   65536 */    move_t pv_table[128][128];
+/*  83520      |    1024 */    size_t pv_length[128];
+/*  84544      |    3072 */    move_t counter_moves[12][64];
+/*  87616      |  1179648 */    int16_t cont_hist[12][64][12][64];
+/* 1267264      |       8 */    struct proven_mate_line_t *proven_mate;
+/* 1267272      |       8 */    pawn_correction_t *pawn_correction;
+/* 1267280      |    1080 */    move_t root_move_keys[270];
+/* 1268360      |    2160 */    uint64_t root_move_nodes[270];
+/* 1270520      |       8 */    size_t root_move_count;
+/* 1270528      |  196608 */    struct pawn_table_t {
+/* 1270528      |  131072 */        struct pawn_entry_t entries[4096];
+/* 1401600      |   65536 */        struct pawn_shelter_t shelter[4096];
+
+                                   /* total size (bytes): 196608 */
+                               } pawn_table;
+
+                               /* total size (bytes): 1467136 */
+                             }
+
+== eval_trace::entry_t (trace)
+/* offset      |    size */  type = struct eval_trace::entry_t {
+/*      0      |       1 */    enum eval_trace::term_t term;
+/*      1      |       1 */    enum eval_trace::side_t side;
+/*      2      |       2 */    uint16_t index;
+/*      4      |       4 */    int32_t coef;
+
+                               /* total size (bytes):    8 */
+                             }
+
+== eval_trace::record_t (trace)
+/* offset      |    size */  type = struct eval_trace::record_t {
+                               static const size_t CAPACITY;
+/*      0      |       4 */    int phase;
+/* XXX  4-byte hole      */
+/*      8      |       8 */    size_t count;
+/*     16      |       1 */    bool overflow;
+/*     17      |       2 */    uint8_t cells[2];
+/* XXX  1-byte hole      */
+/*     20      |    8192 */    struct eval_trace::entry_t entries[1024];
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes): 8216 */
+                             }
+
+== pawn_table_census_t (tune)
+/* offset      |    size */  type = struct (anonymous namespace)::pawn_table_census_t {
+/*      0      |       8 */    const char *path;
+/*      8      |       8 */    struct std::atomic<unsigned long> [with _Tp = unsigned long] : public std::__atomic_base<_Tp> {
+                                   static const bool is_always_lock_free;
+
+                                   /* total size (bytes):    8 */
+                               } hits;
+/*     16      |       8 */    struct std::atomic<unsigned long> [with _Tp = unsigned long] : public std::__atomic_base<_Tp> {
+                                   static const bool is_always_lock_free;
+
+                                   /* total size (bytes):    8 */
+                               } misses;
+/*     24      |       8 */    struct std::atomic<unsigned long> [with _Tp = unsigned long] : public std::__atomic_base<_Tp> {
+                                   static const bool is_always_lock_free;
+
+                                   /* total size (bytes):    8 */
+                               } slot_hits;
+/*     32      |       8 */    struct std::atomic<unsigned long> [with _Tp = unsigned long] : public std::__atomic_base<_Tp> {
+                                   static const bool is_always_lock_free;
+
+                                   /* total size (bytes):    8 */
+                               } slot_misses;
+
+                               /* total size (bytes):   40 */
+                             }
+
+== passer_family_t (release, tune, trace)
+/* offset      |    size */  type = struct passer_family_t {
+/*      0      |      48 */    int free[2][6];
+/*     48      |      48 */    int safe[2][6];
+/*     96      |      48 */    int king_own[2][6];
+/*    144      |      48 */    int king_enemy[2][6];
+/*    192      |      40 */    int candidate[2][5];
+
+                               /* total size (bytes):  232 */
+                             }
+
+== structure_family_t (release, tune, trace)
+/* offset      |    size */  type = struct structure_family_t {
+/*      0      |      16 */    bb_t isolated_backward_set[2];
+/*     16      |      16 */    bb_t backward_only_set[2];
+/*     32      |      16 */    bb_t phalanx_set[2];
+/*     48      |      16 */    bb_t supported_set[2];
+/*     64      |      16 */    bb_t weak_set[2];
+/*     80      |      16 */    bb_t open_set[2];
+/*     96      |       8 */    int isolated_backward[2][1];
+/*    104      |      56 */    int isolated_file[2][7];
+/*    160      |      56 */    int doubled_file[2][7];
+/*    216      |      24 */    int backward_rank[2][3];
+/*    240      |      48 */    int phalanx[2][6];
+/*    288      |      40 */    int supported[2][5];
+/*    328      |       8 */    int weak_unopposed[2][1];
+
+                               /* total size (bytes):  336 */
+                             }
+
+== threat_family_t (release, tune, trace)
+/* offset      |    size */  type = struct threat_family_t {
+/*      0      |      16 */    bb_t pawn_attacks[2];
+/*     16      |      16 */    bb_t knight_attacks[2];
+/*     32      |      16 */    bb_t bishop_attacks[2];
+/*     48      |      16 */    bb_t rook_attacks[2];
+/*     64      |      16 */    bb_t queen_attacks[2];
+/*     80      |      16 */    bb_t king_attacks[2];
+/*     96      |      16 */    bb_t nonking[2];
+/*    112      |      16 */    bb_t all[2];
+/*    128      |      16 */    bb_t hanging_set[2];
+/*    144      |      16 */    bb_t king_only_set[2];
+/*    160      |      16 */    bb_t push_targets[2];
+/*    176      |      16 */    bb_t push_hits[2];
+/*    192      |      32 */    int threat_pawn[2][4];
+/*    224      |      40 */    int threat_piece[2][5];
+/*    264      |      16 */    int threat_minor[2][2];
+/*    280      |      32 */    int hanging_piece[2][4];
+/*    312      |       8 */    int hanging_pawn[2][1];
+/*    320      |      32 */    int threat_king[2][4];
+/*    352      |      32 */    int threat_push[2][4];
+
+                               /* total size (bytes):  384 */
+                             }
+
+== king_danger_t (release, tune, trace)
+/* offset      |    size */  type = struct king_danger_t {
+/*      0      |      64 */    bb_t check_targets[2][4];
+/*     64      |      16 */    bb_t weak_set[2];
+/*     80      |      16 */    bb_t defended_set[2];
+/*     96      |      32 */    int checks[2][4];
+/*    128      |      32 */    int checks_any[2][4];
+/*    160      |       8 */    int weak[2][1];
+/*    168      |       8 */    int defenders[2][1];
+/*    176      |      56 */    int storm[2][7];
+/*    232      |      96 */    int curve[2][12];
+
+                               /* total size (bytes):  328 */
+                             }
+
+== endgame_family_t (release, tune, trace)
+/* offset      |    size */  type = struct endgame_family_t {
+/*      0      |       8 */    int cell[2];
+/*      8      |      24 */    int mopup[2][3];
+
+                               /* total size (bytes):   32 */
+                             }
+
+== outpost_space_t (release, tune, trace)
+/* offset      |    size */  type = struct outpost_space_t {
+/*      0      |      72 */    int outpost[2][9];
+/*     72      |      24 */    int space[2][3];
+/*     96      |      16 */    bb_t holes[2];
+/*    112      |      16 */    bb_t outposts[2];
+
+                               /* total size (bytes):  128 */
+                             }
+
+== leaf_walk_t (release, tune)
+/* offset      |    size */  type = struct leaf_walk_t {
+/*      0      |       1 */    enum leaf_outcome_t outcome;
+/* XXX  3-byte hole      */
+/*      4      |       4 */    int distance;
+/*      8      |       4 */    int pv_plies;
+/* XXX  4-byte hole      */
+/*     16      |      32 */    std::string fen;
+/*     48      |       4 */    int phase;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes):   56 */
+                             }
+
+== leaf_walker_t (release, tune)
+/* offset      |    size */  type = struct leaf_walker_t {
+/*      0      |       4 */    int max_plies;
+/* XXX  4-byte hole      */
+/*      8      |       8 */    uint64_t node_cap;
+/*     16      |       8 */    uint64_t nodes;
+/*     24      |      56 */    struct transposition_table_t {
+/*     24      |       2 */        uint16_t generation;
+/* XXX  6-byte hole      */
+/*     32      |       8 */        size_t cluster_count;
+/*     40      |       8 */        size_t entry_count;
+/*     48      |       8 */        struct tt_cluster_t *clusters;
+/*     56      |       8 */        void *allocation;
+/*     64      |       8 */        size_t allocation_bytes;
+/*     72      |       1 */        bool allocation_mapped;
+/* XXX  7-byte padding   */
+
+                                   /* total size (bytes):   56 */
+                               } tt;
+/*     80      |       8 */    class std::unique_ptr<search_state_t, std::default_delete<search_state_t> > [with _Tp = struct search_state_t, _Dp = struct std::default_delete<search_state_t>] {
+/*     80      |       8 */        struct std::__uniq_ptr_data<_Tp, _Dp, true, true> [with _Tp = _Tp, _Dp = _Dp] : public std::__uniq_ptr_impl<_Tp, _Dp> {
+
+                                       /* total size (bytes):    8 */
+                                   } _M_t;
+
+                                   /* total size (bytes):    8 */
+                               } state;
+/*     88      |       1 */    std::atomic_bool stop;
+/* XXX  7-byte padding   */
+
+                               /* total size (bytes):   96 */
+                             }
+
+== book_t (release, tune)
+/* offset      |    size */  type = struct book_t {
+/*      0      |       8 */    const uint8_t *data;
+/*      8      |       8 */    size_t num_of_positions;
+/*     16      |      24 */    class std::vector<unsigned char, std::allocator<unsigned char> > [with _Tp = unsigned char, _Alloc = class std::allocator<unsigned char>] : protected std::_Vector_base<_Tp, _Alloc> {
+/* XXX  8-byte padding   */
+
+                                   /* total size (bytes):   24 */
+                               } storage;
+
+                               /* total size (bytes):   40 */
+                             }
+
+== research_decision_t (release, tune)
+/* offset      |    size */  type = struct research_decision_t {
+/*      0      |       4 */    int depth;
+/*      4      |       4 */    int base;
+
+                               /* total size (bytes):    8 */
+                             }
+
+== child_label_t (release, tune)
+/* offset      |    size */  type = struct child_label_t {
+/*      0      |       1 */    bool is_pv;
+/*      1      |       1 */    bool cut_node;
+
+                               /* total size (bytes):    2 */
+                             }
+
+== lmp_census_t (tune)
+/* offset      |    size */  type = struct (anonymous namespace)::lmp_census_t {
+/*      0      |   32768 */    uint64_t cutoff[64][64];
+/*  32768      |  131072 */    uint64_t quiets[64][256];
+
+                               /* total size (bytes): 163840 */
+                             }
+
+== f22_census_t (tune)
+/* offset      |    size */  type = struct (anonymous namespace)::f22_census_t {
+/*      0      |       8 */    uint64_t qnodes;
+/*      8      |       8 */    uint64_t qmoves;
+/*     16      |       8 */    uint64_t dead;
+
+                               /* total size (bytes):   24 */
+                             }
+
+== pawn_key_census_t (tune)
+/* offset      |    size */  type = struct (anonymous namespace)::pawn_key_census_t {
+/*      0      |       8 */    const char *path;
+/*      8      |     112 */    class std::unordered_set<unsigned long, std::hash<unsigned long>, std::equal_to<unsigned long>, std::allocator<unsigned long> > keys[2];
+
+                               /* total size (bytes):  120 */
+                             }
+
+== search_param_t (release, tune, trace)
+/* offset      |    size */  type = struct search_param_t {
+/*      0      |       8 */    const char *name;
+/*      8      |       4 */    int default_value;
+/*     12      |       4 */    int min_value;
+/*     16      |       4 */    int max_value;
+/* XXX  4-byte padding   */
+
+                               /* total size (bytes):   24 */
+                             }
+
+== uci_move_t (release, tune)
+/* offset      |    size */  type = struct uci_move_t {
+/*      0      |       1 */    index_t from;
+/*      1      |       1 */    index_t to;
+/*      2      |       1 */    enum promotion_t promotion;
+
+                               /* total size (bytes):    3 */
+                             }
+
+== uci_search_options_t (release, tune)
+/* offset      |    size */  type = struct uci_search_options_t {
+/*      0      |      24 */    class std::vector<unsigned int, std::allocator<unsigned int> > [with _Tp = unsigned int, _Alloc = class std::allocator<unsigned int>] : protected std::_Vector_base<_Tp, _Alloc> {
+
+                                   /* total size (bytes):   24 */
+                               } searchmoves;
+/*     24      |       1 */    bool ponder;
+/* XXX  3-byte hole      */
+/*     28      |       4 */    int depth;
+/*     32      |       8 */    uint64_t nodes;
+/*     40      |       4 */    int movetime_ms;
+/*     44      |       4 */    int mate_in_n_moves;
+/*     48      |       1 */    bool infinite;
+/* XXX  3-byte hole      */
+/*     52      |       4 */    int wtime_ms;
+/*     56      |       4 */    int btime_ms;
+/*     60      |       4 */    int winc_ms;
+/*     64      |       4 */    int binc_ms;
+/*     68      |       4 */    int movestogo;
+/*     72      |       4 */    int search_time_ms;
+/*     76      |       4 */    int search_soft_time_ms;
+/*     80      |       1 */    bool scale_time;
+/* XXX  7-byte padding   */
+
+                               /* total size (bytes):   88 */
+                             }
+
+== uci_search_result_t (release, tune)
+/* offset      |    size */  type = struct uci_search_result_t {
+/*      0      |       3 */    struct uci_move_t {
+/*      0      |       1 */        index_t from;
+/*      1      |       1 */        index_t to;
+/*      2      |       1 */        enum promotion_t promotion;
+
+                                   /* total size (bytes):    3 */
+                               } uci_best_move;
+/*      3      |       1 */    bool is_ponder_move;
+/*      4      |       3 */    struct uci_move_t {
+/*      4      |       1 */        index_t from;
+/*      5      |       1 */        index_t to;
+/*      6      |       1 */        enum promotion_t promotion;
+
+                                   /* total size (bytes):    3 */
+                               } ponder_move;
+/* XXX  1-byte hole      */
+/*      8      |       4 */    move_t best_move;
+/* XXX  4-byte hole      */
+/*     16      |       8 */    uint64_t total_node_explored;
+/*     24      |     520 */    struct pv_t {
+/*     24      |       8 */        size_t length;
+/*     32      |     512 */        move_t table[128];
+
+                                   /* total size (bytes):  520 */
+                               } pv;
+
+                               /* total size (bytes):  544 */
+                             }
+
+== search_time_budget_t (release, tune)
+/* offset      |    size */  type = struct search_time_budget_t {
+/*      0      |       4 */    int soft_ms;
+/*      4      |       4 */    int hard_ms;
+
+                               /* total size (bytes):    8 */
+                             }
+
+== aspiration_window_t (release, tune)
+/* offset      |    size */  type = struct aspiration_window_t {
+/*      0      |       4 */    int alpha;
+/*      4      |       4 */    int beta;
+/*      8      |       4 */    int delta;
+
+                               /* total size (bytes):   12 */
+                             }
+
+== aspiration_search_t (release, tune)
+/* offset      |    size */  type = struct aspiration_search_t {
+/*      0      |       4 */    int iteration;
+/*      4      |      12 */    struct aspiration_window_t {
+/*      4      |       4 */        int alpha;
+/*      8      |       4 */        int beta;
+/*     12      |       4 */        int delta;
+
+                                   /* total size (bytes):   12 */
+                               } window;
+/*     16      |       4 */    int score;
+/*     20      |       1 */    bool mate_found;
+/*     21      |       1 */    bool aborted;
+/* XXX  2-byte hole      */
+/*     24      |       4 */    move_t best_move;
+/*     28      |       4 */    move_t pv_move;
+/*     32      |       8 */    size_t pv_length;
+
+                               /* total size (bytes):   40 */
+                             }
+
+summary: struct, builds, total size in bytes, padding as gdb marks it (members of nested structs included)
+  step_t                             release, tune, trace            8  0 in holes, 0 at the tail
+  castling_rook_t                    release, tune                   3  0 in holes, 0 at the tail
+  gen_masks_t                        release, tune, trace           24  0 in holes, 7 at the tail
+  test_entry_t                       not found (a type local to a function)
+  position_t                         release, tune, trace            2  0 in holes, 0 at the tail
+  zobrist_randoms_t                  release, tune, trace        12960  0 in holes, 7 at the tail
+  unpacked_move_t                    release, tune, trace            8  0 in holes, 0 at the tail
+  bb_tables_t                        release, tune, trace      2427904  0 in holes, 0 at the tail
+  board_t                            release, tune, trace          224  0 in holes, 6 at the tail
+  history_entry_t                    release, tune, trace           16  0 in holes, 0 at the tail
+  history_t                          release, tune, trace        80008  0 in holes, 0 at the tail
+  game_t                             release, tune, trace        93192  0 in holes, 13 at the tail
+  pv_t                               release, tune, trace          520  0 in holes, 0 at the tail
+  proven_mate_line_t                 release, tune, trace         1544  0 in holes, 0 at the tail
+  tt_entry_t                         release, tune, trace           20  0 in holes, 0 at the tail
+  transposition_table_t              release, tune, trace           56  6 in holes, 7 at the tail
+  correction_table_t                 release, tune               32768  0 in holes, 0 at the tail
+  pawn_entry_t                       release, tune, trace           32  0 in holes, 0 at the tail
+  pawn_shelter_t                     release, tune, trace           16  0 in holes, 0 at the tail
+  pawn_table_t                       release, tune, trace       196608  0 in holes, 0 at the tail
+  search_t                           release, tune, trace          544  3 in holes, 0 at the tail
+  search_node_probe_t                release, tune, trace        11696  16 in holes, 0 at the tail
+  search_state_t                     release, tune, trace      1467136  7 in holes, 0 at the tail
+  eval_trace::entry_t                trace                           8  0 in holes, 0 at the tail
+  eval_trace::record_t               trace                        8216  5 in holes, 4 at the tail
+  pawn_table_census_t                tune                           40  0 in holes, 0 at the tail
+  no_danger_t                        not found (a type local to a function)
+  passer_family_t                    release, tune, trace          232  0 in holes, 0 at the tail
+  structure_family_t                 release, tune, trace          336  0 in holes, 0 at the tail
+  threat_family_t                    release, tune, trace          384  0 in holes, 0 at the tail
+  king_danger_t                      release, tune, trace          328  0 in holes, 0 at the tail
+  endgame_family_t                   release, tune, trace           32  0 in holes, 0 at the tail
+  outpost_space_t                    release, tune, trace          128  0 in holes, 0 at the tail
+  leaf_walk_t                        release, tune                  56  7 in holes, 4 at the tail
+  leaf_walker_t                      release, tune                  96  10 in holes, 14 at the tail
+  book_t                             release, tune                  40  0 in holes, 8 at the tail
+  research_decision_t                release, tune                   8  0 in holes, 0 at the tail
+  child_label_t                      release, tune                   2  0 in holes, 0 at the tail
+  lmp_census_t                       tune                       163840  0 in holes, 0 at the tail
+  f22_census_t                       tune                           24  0 in holes, 0 at the tail
+  pawn_key_census_t                  tune                          120  0 in holes, 0 at the tail
+  search_param_t                     release, tune, trace           24  0 in holes, 4 at the tail
+  uci_move_t                         release, tune                   3  0 in holes, 0 at the tail
+  uci_search_options_t               release, tune                  88  6 in holes, 7 at the tail
+  uci_search_result_t                release, tune                 544  5 in holes, 0 at the tail
+  search_time_budget_t               release, tune                   8  0 in holes, 0 at the tail
+  aspiration_window_t                release, tune                  12  0 in holes, 0 at the tail
+  aspiration_search_t                release, tune                  40  2 in holes, 0 at the tail

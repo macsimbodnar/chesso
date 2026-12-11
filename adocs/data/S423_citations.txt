@@ -1,0 +1,50 @@
+pending step files and src/ at: 2f874677 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+citations into src/ from 59 pending step files: 33 (33 symbol, 0 phrase), 0 not resolving
+src/evaluation.cpp            12  S126 ks_curve_mg; S126 stage_one_bound; S102 pawn_pass; S102 cheap_score; S102 stage_one_half; S102 pawn_entry_is_fresh; S102 outpost_terms; S266 cheap_score; S266 expensive_score; S382 ks_curve_reach; S382 evaluate_mobility_and_king_safety; S383 expensive_score
+src/bitboard.cpp               6  S385 project_random_next; S133 add_piece; S133 remove_piece; S133 move_piece; S382 load_FEN; S386 algebraic_to_move
+src/search.cpp                 4  S265 census_cutoff; S383 MATE_MIN; S383 quiescence; S383 quiescence
+src/transposition_table.cpp    4  S383 tt_eval_to_store; S383 tt_eval_to_store; S393 tt_allocate; S393 tt_resize
+src/data_structures.hpp        3  S102 pawn_entry_t; S266 pawn_entry_t; S383 tt_entry_t
+src/search_params.hpp          2  S265 CHESSO_SEARCH_PARAMS; S383 LAZY_EVAL_MARGIN
+src/chesso.cpp                 1  S386 command_ponderhit
+src/eval_tables.hpp            1  S102 piece_value
+pending steps whose touches: names src/: 24
+  S126 src/eval_tables.hpp src/evaluation.cpp src/search_params.hpp
+  S025 src/evaluation.cpp src/search.cpp
+  S029 src/
+  S032 src/bb_tables.hpp src/bitboard.cpp
+  S102 src/data_structures.hpp src/eval_trace.hpp src/evaluation.cpp src/evaluation.hpp
+  S127 src/search_params.hpp
+  S133 src/bitboard.cpp src/eval_tables.hpp src/evaluation.cpp
+  S265 src/search.cpp src/search_params.hpp
+  S266 src/eval_tables.hpp src/eval_trace.hpp src/evaluation.cpp src/evaluation.hpp
+  S312 src/
+  S348 src/bitboard.cpp
+  S351 src/chesso.cpp
+  S353 src/bitboard.cpp
+  S354 src/chesso.cpp
+  S382 src/evaluation.cpp
+  S383 src/data_structures.hpp src/evaluation.cpp src/search.cpp src/transposition_table.cpp
+  S386 src/
+  S387 src/chesso.cpp
+  S393 src/chesso.cpp src/transposition_table.cpp src/transposition_table.hpp
+  S401 src/search.cpp
+  S402 src/bb_tables.hpp src/bitboard.cpp src/bitboard.hpp
+  S411 src/bb_tables.hpp
+  S426 src/eval_tables.hpp src/evaluation.cpp src/evaluation.hpp
+  S431 src/
+by path:
+  src/                         S029 S312 S386 S431
+  src/bb_tables.hpp            S032 S402 S411
+  src/bitboard.cpp             S032 S133 S348 S353 S402
+  src/bitboard.hpp             S402
+  src/chesso.cpp               S351 S354 S387 S393
+  src/data_structures.hpp      S102 S383
+  src/eval_tables.hpp          S126 S133 S266 S426
+  src/eval_trace.hpp           S102 S266
+  src/evaluation.cpp           S126 S025 S102 S133 S266 S382 S383 S426
+  src/evaluation.hpp           S102 S266 S426
+  src/search.cpp               S025 S265 S383 S401
+  src/search_params.hpp        S126 S127 S265
+  src/transposition_table.cpp  S383 S393
+  src/transposition_table.hpp  S393

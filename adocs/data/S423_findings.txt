@@ -1,0 +1,163 @@
+findings located at: 2f874677 2f8746774744cf4aaf170a8029b9ecadfd2131ab
+
+S386: 40 rows, 206 lines covered, 0 mutants anchored in them
+  bb_tables.hpp              B01   dead       336-359            24  passed_w_pawns_masks, read by nothing (S411 cites it)
+  bb_tables.hpp              B01   dead       361-384            24  passed_b_pawns_masks, read by nothing (S411 cites it)
+  bitboard.cpp               B05   dead       3                   1  unused include <limits>
+  bitboard.cpp               B05   dead       2776-2780           5  commented-out flags under the TODO in algebraic_to_move (S348 first)
+  bitboard.cpp               B08   dead       327,441             2  if (king_bb): false arm never taken since S223/S208
+  bitboard.cpp               B08   dead       162                 1  pawn mask that never changes all_pawns
+  bitboard.cpp               B09   dead       778-792            15  castling_rook()'s default arm
+  bitboard.cpp               B09   dead       1030,1142,1783      3  rook.piece != EMPTY, always true
+  bitboard.cpp               B10   dead       2047,2092,2128,2168    4  size() < 1 in load_FEN: split_string yields no empty token
+  chesso.cpp                 F1    dead       80,1632,1635        3  is_debug, written and never read (owner's)
+  chesso.cpp                 F3    redundant  37,577,581,926      4  opening_book_loaded = book non-empty
+  chesso.cpp                 F10   dead       2219                1  commented-out reply
+  chesso.cpp                 F24   false      1603-1604           2  'the three lines above' (five option lines)
+  chesso.cpp                 F24   false      459                 1  'the check must be wick'
+  chesso.cpp                 TODO  dead       2337                1  bare TODO in command_ponderhit (S386's list)
+  data_structures.hpp        B02   dead       170                 1  POP_BIT, no user (owner's)
+  data_structures.hpp        B03   dead       332-341            10  unpacked_move_t::operator bool, no boolean use
+  data_structures.hpp        B05   dead       6,9                 2  unused includes <list>, <stack>
+  data_structures.hpp        B30   false      400-404             5  board_t: scalars no longer follow hash
+  data_structures.hpp        E10   false      829                 1  storm: 'nothing computes one today'
+  eval_tables.hpp            E10   false      63                  1  'A pawn priced at 78' (PAWN is 84)
+  evaluation.cpp             E10   false      95                  1  'fitted value of 83'
+  evaluation.cpp             E10   false      2535-2537           3  mop-up 'Unneeded ... while weights are all zero'
+  evaluation.cpp             E10   false      2661-2670          10  'at the identity neither is compiled in' (mop-up is)
+  evaluation.cpp             E10   false      2614                1  'it is not the rule any more' against CLAUDE.md's hazard
+  evaluation.cpp             E10   false      389                 1  undated '164 instructions'
+  evaluation.cpp             E09   dead       4,11,17,18          4  unused includes
+  evaluation.hpp             E10   false      14-18               5  undated timing '1.36 ns, against 15.93'
+  log.hpp                    B02   dead       44-49               6  to_hexstr, no caller (owner's)
+  log.hpp                    B05   dead       9,10                2  commented-out log file
+  openings.cpp               F6    dead       331-342            12  swap_endian(uint32_t), no caller (owner's)
+  openings.cpp               F7    dead       52,56               2  CASTLING_SIZE, TURN_SIZE, read by nothing
+  openings.cpp               F11   dead       9-13                5  MSVC arm of U64 (no MSVC arm builds, DEC-130)
+  openings.cpp               TODO  dead       518                 1  'More efficient way to loop over pieces' (S386's list)
+  search_params.hpp          F29   false      746                 1  'not asked for quiets at all' (it is)
+  uci.hpp                    F2    dead       31,32,38            3  searchmoves, ponder, mate_in_n_moves: never read or written
+  utils.cpp                  B02   dead       135-139             5  piece_to_char, only a commented-out call (owner's)
+  utils.cpp                  B02   dead       160-186            27  print_bboard, no caller (owner's)
+  utils.cpp                  B05   dead       147                 1  commented-out call
+  utils.hpp                  B02   dead       14-18               5  index_to_file, no caller (owner's helper)
+
+S440: 11 rows, 246 lines covered, 11 mutants anchored in them
+  correction_history.hpp     F03   redundant  31,41,80,107        4  function templates over correction_table_t, one instantiation
+  data_structures.hpp        F03   false      671-703            33  correction_table_t's comment: the S110/S111 tables it reserves for were reverted (H0)
+  data_structures.hpp        F03   redundant  725-736            12  template correction_table_t, one instantiation
+  search.cpp                 F01   redundant  1995,2233           2  one boolean computed twice under two names
+                                   mutants: NF01_nmp_full_search_guard_dropped NF02_nmp_guard_trusts_a_pruned_bound NF07_nmp_guard_any_bound NF08_nmp_guard_band_dropped NF09_nmp_guard_exact_dropped RW01_rfp_whole_search_guard_dropped RW02_rfp_guard_trusts_a_pruned_bound RW03_rfp_guard_any_bound RW04_rfp_guard_band_dropped RW05_rfp_guard_exact_dropped
+  search.cpp                 F04   redundant  42-43               2  one-argument history_gravity_update overload
+  search.cpp                 F09   dead       7                   1  unused include <limits>
+  search.cpp                 F14   redundant  1671,3699,3733,3779,3843    5  checkmate test written five times
+  search.cpp                 F08   redundant  571-572             2  zero_window_research() returns scouted_child()
+  search.cpp                 C1    comment    1891-1994         104  largest comment block of search.cpp
+  transposition_table.cpp    F05   redundant  175-180             6  tt_free = assert + tt_release
+  transposition_table.cpp    F18   redundant  311-385            75  tt_store_entry scans the cluster twice
+                                   mutants: TC04_new_position_refused
+  lines of the 5 files S440 edits: total 4947, code 1844, comment 2440, blank 663
+  mutants anchored in the files S440 edits: 190 (correction_history.hpp 2, search.cpp 182, transposition_table.cpp 5, transposition_table.hpp 1)
+
+S441: 2 rows, 410 lines covered, 9 mutants anchored in them
+  leaf_walk.cpp              F02   tool-only  1-248             248  datagen's corpus walk, whole file
+                                   mutants: LW01_bound_records_truncated LW02_walk_stops_after_one_move LW03_terminal_recorded LW04_game_left_moved LW05_root_recorded LW06_pv_end_unresolved LW07_repetition_before_root LW08_repetition_ignored LW09_node_cap_unread
+  leaf_walk.hpp              F02   tool-only  1-162             162  its header, whole file
+  lines of the 2 files S441 edits: total 410, code 205, comment 127, blank 78
+  mutants anchored in the files S441 edits: 9 (leaf_walk.cpp 9)
+
+S442: 14 rows, 397 lines covered, 0 mutants anchored in them
+  bitboard.cpp               B12   compact    2426-2546         121  generate_FEN's 12-case piece switch
+  bitboard.cpp               B15   compact    3051,3102           2  fix_weirdo_castling written twice
+  bitboard.cpp               B17   compact    3458-3561         104  initialize_game_const_data: bishop and rook blocks alike
+  bitboard.cpp               B19   redundant  763,765,981,982,1159,1160    6  promotion maps = pawn + promoted_to
+  bitboard.cpp               B20   construct  492,505             2  template <color_t> only to pick a base index
+  bitboard.cpp               B21   compact    662,668,674,680,687,694    6  six public generator wrappers
+  bitboard.cpp               B22   compact    1818-1840          23  cleanup_board rewrites what its memset zeroed
+  bitboard.hpp               B32   construct  203                 1  enum class repetition_kind_t
+  bitboard.hpp               C5    naming     122,123,127         3  colour beside color
+  data_structures.hpp        F06   redundant  657                 1  transposition_table_t::entry_count = clusters x 3
+  data_structures.hpp        B03   construct  258-270            13  position_t constructors and operators, used for .file/.rank only
+  data_structures.hpp        C1    comment    741-785            45  largest comment block of data_structures.hpp
+  log.hpp                    C7    construct  52-112             61  class stopwatch_t (owner's)
+  utils.cpp                  B12   compact    101-109             9  char_to_piece unordered_map (one letter table covers it)
+  lines of the 7 files S442 edits: total 5923, code 3312, comment 1615, blank 996
+  mutants anchored in the files S442 edits: 21 (bitboard.cpp 20, data_structures.hpp 1)
+
+S443: 8 rows, 164 lines covered, 0 mutants anchored in them
+  chesso.cpp                 F4    redundant  380-403            24  promotion_to_string duplicates utils' promotion_to_str (owner's)
+  chesso.cpp                 F12   compact    446,810,845,1010    4  four legality searches over one generated list
+  chesso.cpp                 F17   compact    1578,1622,1645,1655,1858,1888,1900,2146,2325,2335,2345,2356,2373,2388,2402,2572,2620   17  17 per-handler 'Command [x]' logs, 5 naming the wrong command
+  chesso.cpp                 F19   compact    318-377            60  algebraic_to_uci_move's promotion switch
+  chesso.cpp                 C1    comment    1291-1313          23  iterative_deepening_search's history blocks
+  openings.cpp               F5    redundant  599-627            29  poly_promo_to_bb_promo is the identity on 0..4 (owner's)
+  openings.cpp               F14   compact    324,331,345,368,378    5  three swap_endian overloads + entry_key/entry_field_16
+  uci.hpp                    F26   style      104,107             2  reference out-parameters
+  lines of the 6 files S443 edits: total 3842, code 2098, comment 1071, blank 673
+  mutants anchored in the files S443 edits: 18 (chesso.cpp 18)
+
+S444: 7 rows, 238 lines covered, 1 mutants anchored in them
+  evaluation.cpp             E01   placement  30-49              20  move ordering at the head of evaluation.cpp
+  evaluation.cpp             E01   placement  4330-4390          61  capture_score / score_move at the tail of evaluation.cpp
+                                   mutants: M30_mvv_lva_sign
+  evaluation.cpp             E11   construct  3774                1  std::conditional_t local
+  evaluation.cpp             C7    construct  942,943,944,980     4  lambdas all/any/at
+  evaluation.cpp             C1    comment    373-498           126  largest comment block of evaluation.cpp
+  evaluation.hpp             E01   placement  1165,1195,1234      3  capture_score, quiet_history_sum, score_move in the header
+  evaluation.hpp             E15   comment    21-43              23  LAZY_EVAL_MARGIN described where it does not live
+  lines of the 4 files S444 edits: total 6238, code 3087, comment 2438, blank 713
+  mutants anchored in the files S444 edits: 27 (evaluation.cpp 26, evaluation.hpp 1)
+
+S445: 1 rows, 1294 lines covered, 0 mutants anchored in them
+  search_params.hpp          C3    comment    50-1343          1294  the X-macro list
+  lines of the 2 files S445 edits: total 1482, code 212, comment 1227, blank 43
+  mutants anchored in the files S445 edits: 0 (none)
+
+S446: 7 rows, 603 lines covered, 0 mutants anchored in them
+  bitboard.cpp               B11   test-only  1495-1598         104  see(), the oracle of see_ge (tests only)
+  bitboard.cpp               B11   test-only  2552-2572          21  SAN writer and its helpers
+  bitboard.cpp               B11   test-only  2604-2752         149  move_to_algebraic
+  bitboard.cpp               B11   test-only  2755-3037         283  algebraic_to_move (tools and tests; S348 edits it)
+  bitboard.cpp               B11   test-only  1800-1811          12  is_capturing_king
+  bitboard.cpp               B11   test-only  3412-3442          31  magic_is_collision_free (test_engine, magic_gen)
+  data_structures.hpp        B11   test-only  43,45,129           3  TT_SIZE, THREE_FOLD_REP_2_POS, CLOSED_POSITION
+
+S447: 7 rows, 3283 lines covered, 152 mutants anchored in them
+  bitboard.cpp               C2    structure  1897-2423         527  load_FEN
+                                   mutants: M37_back_rank_pawn_off_by_one M38_piece_count_bound_off_by_one PK03_not_loaded
+  bitboard.cpp               B31   uniform    1017,1094,1413,1499,1722,1747,2365,2405,2582,2725,2738,2994,3151,3451   14  the tables parameter beside game_tables()
+  chesso.cpp                 C2    structure  1094-1572         479  iterative_deepening_search, the root loop
+                                   mutants: K04_floor_off_the_product K05_depth_gate_dropped K06_buckets_cleared_per_iteration K07_denominator_is_the_counter M34_score_drop_always_zero
+  search.cpp                 C2    structure  1591-3399        1809  negamax_at
+                                   mutants: B01_probcut_margin_dropped B02_probcut_pv_gate_dropped B03_probcut_tt_skip_inverted B04_probcut_defender_gate_dropped B05_probcut_store_exact B06_probcut_store_full_depth B07_probcut_no_return B08_probcut_root_gate_dropped B09_probcut_in_check_gate_dropped B10_probcut_attacker_gate_dropped B11_probcut_tt_skip_any_bound B12_probcut_tt_skip_any_depth B13_probcut_min_depth_off_by_one B14_probcut_excluded_gate_dropped B15_probcut_child_depth_gate_dropped C02_capture_gives_check C05_capture_threshold_sign C06_capture_no_cap C07_capture_first_move CH07_store_writes_corrected CH08_probcut_store_writes_corrected CH10_update_sign_flipped CH14_update_learns_corrected D08_site_ignores_the_rule D12_site_rebases_on_alpha E01_extension_on_every_move E02_extension_condition_inverted E03_extension_dropped E04_root_gate_dropped E05_entry_depth_margin_dropped E06_bound_type_gate_widened E07_recursion_gate_dropped E08_tt_cutoff_gate_dropped E09_store_gate_dropped E10_nmp_gate_dropped E11_rfp_gate_dropped E12_loop_skip_dropped E13_verification_depth_full E14_singular_beta_sign E15_no_legal_alternative_return_dropped E16_entry_mate_band_gate_dropped E17_window_mate_band_gate_dropped E18_extend_switch_inverted E20_multicut_returns_singular_beta E21_multicut_mate_band_gate_dropped E22_multicut_pv_gate_dropped E23_multicut_defender_beta_gate_dropped G01_estimate_bound_direction G02_estimate_switch_inverted G03_estimate_mate_band_dropped G04_estimate_stored_as_eval GC05_premake_skip_without_asking H03_null_child_keeps_prev J03_site_entry_absent_only K02_snapshot_lost L06_lmr_root LQ01_late_quiet_rules_asked LQ02_late_skip_reaches_extra_ply LQ03_late_skip_reaches_capture_rule M01_nmp_in_check M02_nmp_mate_band_neg M03_nmp_zugzwang M04_nmp_mate_artifact M05_rfp_margin_flat M06a_rfp_ply_floor_minus1 M06b_rfp_ply_floor_minus2 M07_lmr_captures M08_lmr_checks M09_lmr_no_research M10_pvs_no_research M11_tt_cut_on_pv M15_killer_slot1_dead M19_fifty_off_by_one M20_mated_distance_off N01_nmp_double_null N02_nmp_mate_band_pos N03_rfp_in_check N04_rfp_pv N05_rfp_depth_bound N06_rfp_mate_band_neg NF01_nmp_full_search_guard_dropped NF02_nmp_guard_trusts_a_pruned_bound NF03_tt_store_marks_every_node NF04_tt_store_marks_no_node NF05_engine_skip_not_marked NF06_probe_skip_not_marked NF07_nmp_guard_any_bound NF08_nmp_guard_band_dropped NF09_nmp_guard_exact_dropped P01_prune_pv P02_prune_in_check P03_prune_first_move P04_prune_mate_band_pos P05_prune_gives_check P07_history_sign P08_see_threshold_sign P09_futility_against_beta P0A_prune_mate_band_neg PD01_probcut_dead_screen_dropped PD02_probcut_dead_child_never_cuts PT15_main_site_pure R01_extra_reduction_gives_check R02_extra_reduction_sign RW01_rfp_whole_search_guard_dropped RW02_rfp_guard_trusts_a_pruned_bound RW03_rfp_guard_any_bound RW04_rfp_guard_band_dropped RW05_rfp_guard_exact_dropped RZ01_razor_verification_dropped RZ02_razor_in_check_gate_dropped RZ03_razor_pv_gate_dropped RZ04_razor_mate_band_gate_dropped RZ05_razor_negative_band_gate_dropped RZ06_razor_depth_gate_widened RZ07_razor_ply_gate_dropped RZ08_razor_excluded_gate_dropped RZ09_razor_margin_strict RZ10_razor_margin_dropped RZ11_razor_fail_hard SK01_skipped_mated_fail_soft_kept SK02_whole_search_mated_returns_alpha T07_site_first_child
+  search.cpp                 C2    structure  1127-1572         446  quiescence
+                                   mutants: F01_qs_futility_no_raise F02_qs_futility_in_check F03_qs_futility_promotion F04_qs_futility_gives_check F05_qs_futility_ep_victim F06_qs_futility_fold_type M17_qs_standpat_in_check M18_qs_see_prune_in_check M21_standpat_lower_bound_lowers NB01_qs_limit_check_below_probe PT14_quiescence_site_pure TB02_quiescence_horizon_lightens_the_board V01_queen_test_dropped V02_queen_test_inverted V03_capture_arm_broken V04_switch_inverted V05_switch_ignored V06_futility_exemption_capturing_only V07_see_gate_skipped_for_quiet_promotions V08_knight_admitted_beside_queen V09_capturing_promotions_skipped_quiet_one_searched V10_capturing_promotions_futile_quiet_one_ungated
+  search.cpp                 F13   compact    1687,1706,1730,1732,1735,1742    6  TT entry copied into six locals
+  search.cpp                 F17   construct  2996,3003           2  two lambdas memoising is_check
+
+S448: 5 rows, 44 lines covered, 7 mutants anchored in them
+  bitboard.cpp               B23   speed      1149,1150,1166,1167,1181,1194,1195,1203    8  unmake calls the runtime-dispatched eval hooks
+  bitboard.cpp               B26   speed      1073,1075           2  side key toggled as two xors
+  data_structures.hpp        F20   speed      1106                1  killer_moves[2][MAX_PLY]: a ply's two killers 512 bytes apart
+  data_structures.hpp        B27   speed      284-300            17  zobrist_randoms_t inside every game_t
+  search.cpp                 F24   speed      323-338            16  lmr_node_adjustment's five ifs
+                                   mutants: J01_no_tt_move_inverted J02_no_tt_move_dropped T02_cutnode_inverted T03_improving_inverted T04_ttcapture_inverted T05_pv_added W06_node_terms_unscaled
+
+names called dead or unread, each place they occur in code of src/, tests/, tools/:
+  passed_w_pawns_masks         1  src/bb_tables.hpp:336
+  passed_b_pawns_masks         1  src/bb_tables.hpp:361
+  index_to_file                1  src/utils.hpp:14
+  piece_to_char                1  src/utils.cpp:135
+  print_bboard                 2  src/utils.cpp:160 src/utils.hpp:27
+  to_hexstr                    1  src/log.hpp:44
+  POP_BIT                      1  src/data_structures.hpp:170
+  is_debug                     3  src/chesso.cpp:80 src/chesso.cpp:1632 src/chesso.cpp:1635
+  searchmoves                  1  src/uci.hpp:31
+  mate_in_n_moves              1  src/uci.hpp:38
+  CASTLING_SIZE                1  src/openings.cpp:52
+  TURN_SIZE                    1  src/openings.cpp:56
+  count_legal_moves            2  src/bitboard.cpp:2592 src/bitboard.cpp:2728
+  gen_masks                    3  src/bitboard.cpp:642 src/bitboard.cpp:654 src/bitboard.hpp:135
+  move_belongs_to_side_to_move 4  src/bitboard.cpp:701 src/bitboard.cpp:909 src/bitboard.cpp:2577 src/bitboard.hpp:88
+
+rows 102, missing 0

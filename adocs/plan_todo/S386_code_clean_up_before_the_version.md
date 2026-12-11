@@ -45,3 +45,27 @@ Two things join this step; nothing above is changed.
 - `UCI.txt` leaves the tree (DEC-411 (1), S385's question 1): it is cited by its URL with the archive's sha256, and
   every comment, test and document that cites it by line is reworded to cite the protocol by section or by the
   command's name. The provenance script's row for it goes with it and the script exits 0.
+
+## Amendment, 2026-12-10 (S423)
+
+What step 3 of the refactor adds to accept (1)'s inventory, from S423's record; nothing above is changed. The rows
+are `adocs/data/S423_findings.txt`'s S386 rows, located at `2f874677`: 40 rows over 206 lines, the analysis's
+reading of each to be shown before it is acted on, as `adocs/data/S423_refactor_analysis.md` says. By file, rows
+(lines):
+
+- dead: `src/bitboard.cpp` 7 (31), `src/utils.cpp` 3 (33), `src/bb_tables.hpp` 2 (48), `src/data_structures.hpp` 3
+  (13), `src/openings.cpp` 4 (20), `src/log.hpp` 2 (8), `src/utils.hpp` 1 (5), `src/evaluation.cpp` 1 (4),
+  `src/chesso.cpp` 3 (5), `src/uci.hpp` 1 (3);
+- redundant: `src/chesso.cpp` 1 (4);
+- false statements: `src/evaluation.cpp` 5 (16), `src/data_structures.hpp` 2 (6), `src/chesso.cpp` 2 (3),
+  `src/evaluation.hpp` 1 (5), `src/eval_tables.hpp` 1 (1), `src/search_params.hpp` 1 (1).
+
+Ten names occur in code of `src/`, `tests/` and `tools/` only at their definition, `print_bboard` at its definition
+and declaration, and `is_debug` is written and never read (the record's name check). The owner's dead debug helpers
+go and `print_nice_board` and `print_move` stay (DEC-408 (5)); `passed_w_pawns_masks` and `passed_b_pawns_masks`
+are S411's first (its goal derives them), and this step removes them if they are still read by nothing. The search's and the
+transposition table's dead code is S440's and is not repeated here.
+
+Proof as above: INV-6 at every commit; a comment-only commit by `tools/object_identity.py` instead, and a mutant
+whose anchor a removal moves is re-anchored and shown killed. The rules of `DEV_MANUAL.md`'s "Code style of the
+engine (`src/`)" bind it.

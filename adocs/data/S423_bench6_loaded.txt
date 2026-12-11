@@ -1,0 +1,11 @@
+binary build/src/chesso, built from commit 2f874677
+nice of this process (ps -o ni): 10
+before 21:21:58  load 0.94 1.50 1.91 2/987 2667162
+run 1  4586026 nodes  3889221 nps
+run 2  4586026 nodes  3920045 nps
+run 3  4586026 nodes  3839899 nps
+run 4  4586026 nodes  3889218 nps
+run 5  4586026 nodes  3902562 nps
+run 6  4586026 nodes  3931508 nps
+after  21:22:06  load 0.95 1.49 1.90 1/984 2667269
+nodes 4586026 every run; mean 3895409 nps, sd 31998 (0.82 %), range 91609 (2.35 %)
