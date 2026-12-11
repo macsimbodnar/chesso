@@ -25,6 +25,13 @@
 
 set -uo pipefail
 
+# Skipped where there is no /proc (the MacBook): the census logger reads /proc/stat, and S152's
+# reading scripts are GNU and bash 4 (S440, the owner's ruling, DEC-441). ctest reads 77 as a skip.
+if [[ ! -r /proc/stat ]]; then
+  echo "skip: no readable /proc/stat; S152's census and reading scripts need Linux (DEC-441)" >&2
+  exit 77
+fi
+
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"
 trap '[[ -n "$tmp" && -d "$tmp" ]] && rm -rf -- "$tmp"' EXIT

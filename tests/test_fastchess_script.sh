@@ -108,9 +108,25 @@
 # shown, under it, to be outside every checkout before anything runs there,
 # wherever TMPDIR lies (S416).
 #
-# Usage: test_fastchess_script.sh [path-to-fastchess.sh]
-# The argument exists so a past revision of the script can be run through the
-# same assertions, which is how this was observed failing at 44877c4.
+# Usage: test_fastchess_script.sh [path-to-fastchess.sh [part]]
+# The first argument exists so a past revision of the script can be run through
+# the same assertions, which is how this was observed failing at 44877c4.
+#
+# The part is all (the default), refs, builds, sides or bounds. Four ctest
+# entries share this file, one a part, each under the fast label's 60 s:
+# `refs` runs cases 1 to 11, `builds` 12 to 21, `sides` 22 to 31, `bounds` 32
+# to 40, each part keeping its cases' order. S440 split it so, as S415 split
+# the gate test, because the whole file took 85 to 89 s on the MacBook, with
+# its sandbox commits signed, against the entry's 60 (S403's R4). Case 1's run
+# is read by cases 12, 13, 18, 23, 30 and 32 as well, so a part that runs one
+# of them and not case 1 makes that run first, by case 1's own two lines
+# (`reach`), and asserts nothing on it. `all` runs every case, as the one entry
+# did before S440. A guard every part runs holds the split: each case is in
+# exactly one part of the table below, each case's header and its `if
+# in_part <n>; then` line are in this file once, that line under that header
+# and before the next, and each part is registered once in
+# tests/CMakeLists.txt. Not held: code put between a case's `fi` and the next
+# header runs in every part. An unknown part is refused.
 
 set -uo pipefail
 
@@ -119,6 +135,7 @@ set -uo pipefail
 unset $(git rev-parse --local-env-vars)
 
 script_under_test="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/fastchess.sh}"
+part="${2:-all}"
 failures=0
 
 fail()
@@ -126,6 +143,77 @@ fail()
   echo "FAIL: $*" >&2
   failures=$((failures + 1))
 }
+
+# Each part and its cases, in the order `all` runs them.
+fastchess_parts=(
+  "refs|1 2 3 4 5 6 7 8 9 10 11"
+  "builds|12 13 14 15 16 17 18 19 20 21"
+  "sides|22 23 24 25 26 27 28 29 30 31"
+  "bounds|32 33 34 35 36 37 38 39 40"
+)
+part_cases=""
+part_names=""
+for row in "${fastchess_parts[@]}"; do
+  part_names="$part_names, ${row%%|*}"
+  [[ "$part" == "${row%%|*}" ]] && part_cases=" ${row#*|} "
+done
+if [[ "$part" != all && -z "$part_cases" ]]; then
+  echo "FAIL: part [$part] is none of all$part_names" >&2
+  exit 1
+fi
+
+# in_part <case>: whether this run runs that case.
+in_part()
+{
+  [[ "$part" == all || "$part_cases" == *" $1 "* ]]
+}
+
+# The guard over the split, read from this file and tests/CMakeLists.txt. Its
+# labels start with no digit, so no case is credited with them.
+self="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
+owners=()
+for row in "${fastchess_parts[@]}"; do
+  for n in ${row#*|}; do
+    if [[ ! "$n" =~ ^[1-9][0-9]*$ ]] || ((n > 40)); then
+      fail "the split: part ${row%%|*} names [$n], which is no case of 1 to 40"
+      continue
+    fi
+    owners[n]="${owners[n]:-}${owners[n]:+ and }${row%%|*}"
+  done
+done
+for ((n = 1; n <= 40; n++)); do
+  if [[ -z "${owners[n]:-}" ]]; then
+    fail "the split: case $n is in no part, so no ctest entry runs it"
+  elif [[ "${owners[n]}" == *" and "* ]]; then
+    fail "the split: case $n is in more than one part: ${owners[n]}"
+  fi
+  if [[ "$(grep -c "^# $n\. " "$self")" != 1 ]]; then
+    fail "the split: case $n's header [# $n. ] is not once in $self"
+  fi
+  if [[ "$(grep -c -x "if in_part $n; then" "$self")" != 1 ]]; then
+    fail "the split: case $n's line [if in_part $n; then] is not once in $self"
+  fi
+done
+if [[ "$(grep -c -E '^if in_part [0-9]+; then$' "$self")" != 40 ]]; then
+  fail "the split: $self holds $(grep -c -E '^if in_part [0-9]+; then$' "$self") case lines, not 40"
+fi
+# Each case's line comes after its own header and before the next one's.
+misplaced="$(awk '/^# [0-9]+\. / { h = $2; sub(/\.$/, "", h) }
+                  /^if in_part [0-9]+; then$/ { n = $3; sub(/;$/, "", n); if (n != h) print "case " n "'"'"'s after case " h "'"'"'s header" }' "$self")"
+if [[ -n "$misplaced" ]]; then
+  fail "the split: a case's line is not under its own header: $(echo "$misplaced" | tr '\n' ' ')"
+fi
+# Each part registered once: the line after the one naming this file ends
+# with fastchess.sh and the part.
+registered="$(awk '/test_fastchess_script\.sh$/ { getline; print $NF }' "$(dirname "$self")/CMakeLists.txt")"
+for row in "${fastchess_parts[@]}"; do
+  if [[ "$(grep -c -x "${row%%|*})" <<< "$registered")" != 1 ]]; then
+    fail "the split: part ${row%%|*} is not registered once in tests/CMakeLists.txt: [$(echo "$registered" | tr '\n' ' ')]"
+  fi
+done
+if [[ "$(grep -c '' <<< "$registered")" != "${#fastchess_parts[@]}" ]]; then
+  fail "the split: tests/CMakeLists.txt registers this file $(grep -c '' <<< "$registered") times, not once a part: [$(echo "$registered" | tr '\n' ' ')]"
+fi
 
 if [[ ! -r "$script_under_test" ]]; then
   echo "FAIL: no script at $script_under_test" >&2
@@ -540,14 +628,33 @@ repository_from()
   fi
 }
 
+# Case 1's run: its sandbox and the script run there once, REF=HEAD~1. Cases
+# 12, 13, 18, 23, 30 and 32 read it too, so a part that runs one of them and
+# not case 1 makes it here, by the same two lines, before its first case
+# (S440); only case 1 asserts on it.
+reach()
+{
+  reached_dir="$(make_sandbox "$script_under_test")"
+  reached_status="$(run_sandbox "$reached_dir" HEAD~1)"
+}
+if ! in_part 1 && { in_part 12 || in_part 13 || in_part 18 || in_part 23 || in_part 30 || in_part 32; }; then
+  reach
+  # Case 1's evidence, as a precondition: the cases read this run's records, and case 30's "BARE_FEN
+  # unset" check passes on a run that never reached fastchess (the S440 fast check).
+  if [[ ! -e "$reached_dir/fastchess_invoked" ]] || ((reached_status != 0)); then
+    fail "reach precondition: case 1's run did not reach fastchess or exited non-zero (exit $reached_status)"
+    show "$reached_dir"
+  fi
+fi
+
 # 1. The script reaches the fastchess invocation.
 #
 # REF=HEAD~1 rather than HEAD, here and in case 2: the sandbox tree is clean,
 # and a reference resolving to HEAD on a clean tree is the A/A case that cases
 # 4, 6 and 7 are about. These two are about reaching fastchess at all, so they
 # stay off that path.
-reached_dir="$(make_sandbox "$script_under_test")"
-reached_status="$(run_sandbox "$reached_dir" HEAD~1)"
+if in_part 1; then
+reach
 
 if [[ ! -e "$reached_dir/fastchess_invoked" ]]; then
   fail "fastchess was never invoked (exit status $reached_status)"
@@ -556,12 +663,14 @@ elif ((reached_status != 0)); then
   fail "fastchess was invoked but the script exited $reached_status"
   show "$reached_dir"
 fi
+fi
 
 # 2. A failure before the invocation is visible in the exit status.
 #
 # The injected line reproduces the shape of F01: an unbound variable under
 # `set -u`, placed after the EXIT trap is armed and before fastchess runs. A
 # trap that rewrites the status turns this into a silent success.
+if in_part 2; then
 anchors="$(grep -c '^fastchess \\$' "$script_under_test")"
 if ((anchors != 1)); then
   fail "expected exactly one 'fastchess \\' line to inject before, found $anchors"
@@ -591,6 +700,7 @@ else
     show "$abort_dir"
   fi
 fi
+fi
 
 # 3. With REF unset the reference is HEAD, and the banner says so.
 #
@@ -602,6 +712,7 @@ fi
 #
 # The tracked file is modified first: REF unset on a clean tree is case 4's
 # refusal, so without a real diff this case would assert on the wrong path.
+if in_part 3; then
 default_dir="$(make_sandbox "$script_under_test")"
 echo change >> "$default_dir/tracked.txt"
 default_status="$(run_sandbox "$default_dir")"
@@ -618,6 +729,7 @@ elif ! grep -qE "^candidate  $default_sha  $date_re  [+] uncommitted changes\$" 
   fail "REF unset: the banner does not name the candidate's sha, date and uncommitted diff"
   show "$default_dir"
 fi
+fi
 
 # 4. With REF unset and nothing uncommitted, the run is refused.
 #
@@ -626,6 +738,7 @@ fi
 # 7 is this case's positive control: the same sandbox, the same clean tree, the
 # same resolved ref, AA=1 set, and the stub is invoked. So what is asserted here
 # is the guard and not some other reason the run could not start.
+if in_part 4; then
 clean_dir="$(make_sandbox "$script_under_test")"
 clean_status="$(run_sandbox "$clean_dir")"
 
@@ -647,6 +760,7 @@ elif [[ -e "$clean_dir/out" ]]; then
   fail "the refused run created its output directory anyway"
   show "$clean_dir"
 fi
+fi
 
 # 5. The reference line carries the reference's own commit date.
 #
@@ -654,6 +768,7 @@ fi
 # on the reference line would be indistinguishable from a correct one -- and
 # that mutation did survive the first version of this test. HEAD~1's committer
 # date is forced to 2020-01-02 by make_sandbox, so the two dates cannot collide.
+if in_part 5; then
 older_dir="$(make_sandbox "$script_under_test")"
 older_status="$(run_sandbox "$older_dir" HEAD~1)"
 older_sha="$(git -C "$older_dir" rev-parse --short HEAD~1)"
@@ -675,6 +790,7 @@ elif ! grep -qE "^candidate  $older_head  $older_head_date\$" "$older_dir/out.tx
   fail "REF=HEAD~1: the candidate line does not carry HEAD's sha and its own date"
   show "$older_dir"
 fi
+fi
 
 # 6. An explicit ref that resolves to HEAD is refused as well.
 #
@@ -683,6 +799,7 @@ fi
 # saved runner scripts under adocs/data/ use -- play the full A/A anyway, which
 # is the run that has nothing in it. The full sha is passed here because it is
 # the spelling furthest from the word HEAD.
+if in_part 6; then
 explicit_dir="$(make_sandbox "$script_under_test")"
 explicit_status="$(run_sandbox "$explicit_dir" "$(git -C "$explicit_dir" rev-parse HEAD)")"
 
@@ -693,12 +810,14 @@ elif ((explicit_status == 0)); then
   fail "an explicit ref resolving to HEAD on a clean tree exited 0 instead of refusing"
   show "$explicit_dir"
 fi
+fi
 
 # 7. AA=1 is how that match is asked for, and the run says so.
 #
 # The calibration is a real use -- it measures the harness rather than the
 # engine -- so it stays reachable. It is reached by naming it, which is what
 # tells it apart from a bare run that has nothing in it.
+if in_part 7; then
 aa_dir="$(make_sandbox "$script_under_test")"
 aa_status="$(run_sandbox "$aa_dir" "" 1)"
 
@@ -711,6 +830,7 @@ elif ((aa_status != 0)); then
 elif ! grep -q 'A/A CALIBRATION' "$aa_dir/out.txt"; then
   fail "AA=1 played the match without saying it measures the harness"
   show "$aa_dir"
+fi
 fi
 
 # 8. A run outside a git checkout still prints a terminal marker.
@@ -738,6 +858,7 @@ fi
 # that run did there already done. Any run that ends with status 128 outside
 # the script's own `fail` passes it, one that ends so because its git died in
 # a repository it found included, as in one with no commit yet.
+if in_part 8; then
 nogit_dir="$(make_sandbox "$script_under_test")"
 rm -rf "$nogit_dir/.git"
 nogit_ceiling="$(ceiling_above "$nogit_dir")"
@@ -766,6 +887,7 @@ else
     show "$nogit_dir"
   fi
 fi
+fi
 
 # 9. The banner prints the seed, and fastchess is handed the same one.
 #
@@ -775,6 +897,7 @@ fi
 # claims are asserted separately: what the banner says, and what the process
 # was actually given. A banner line built from something other than the value
 # passed would be invisible to either one alone.
+if in_part 9; then
 seed_dir="$(make_sandbox "$script_under_test")"
 seed_status="$(run_sandbox "$seed_dir" HEAD~1)"
 banner_seed="$(sed -n 's/^seed       \([0-9]*\)$/\1/p' "$seed_dir/out.txt")"
@@ -806,12 +929,14 @@ elif [[ "$override_banner" != 424242 || "$override_passed" != 424242 ]]; then
   fail "SRAND=424242 was not honoured (banner '$override_banner', passed '$override_passed')"
   show "$override_dir"
 fi
+fi
 
 # 10. The PGN records node counts and the clock left after every move.
 #
 # Both default to false in fastchess, and a census that wants them cannot get
 # them back from a match already played. Asserted on the argument vector for
 # the same reason as case 9: the stub writes no PGN.
+if in_part 10; then
 pgn_dir="$(make_sandbox "$script_under_test")"
 pgn_status="$(run_sandbox "$pgn_dir" HEAD~1)"
 
@@ -826,6 +951,7 @@ else
     fi
   done
 fi
+fi
 
 # 11. ROUNDS plays fixed rounds with no SPRT, and the banner refuses the word.
 #
@@ -834,6 +960,7 @@ fi
 # would be a claim nothing tested. The banner has to say that where a reader
 # of the log will meet it. AA=1 because a fixed-rounds run of two identical
 # builds is what this mode exists for.
+if in_part 11; then
 rounds_dir="$(make_sandbox "$script_under_test")"
 rounds_status="$(run_sandbox "$rounds_dir" "" 1 "" 500)"
 passed_rounds="$(grep -A1 -x -- '-rounds' "$rounds_dir/fastchess_args" | tail -1)"
@@ -854,6 +981,7 @@ elif ! grep -q 'NOT a verdict' "$rounds_dir/out.txt"; then
   fail "the banner does not say a fixed-rounds run is not a verdict"
   show "$rounds_dir"
 fi
+fi
 
 # 12. TC=<control> reaches the engines, and the banner says so.
 #
@@ -864,6 +992,7 @@ fi
 # The control exists because every verdict this project has taken was taken at
 # one control, and a vector tuned at a short one is the class the published
 # record says regresses at a longer one (S151).
+if in_part 12; then
 tc_dir="$(make_sandbox "$script_under_test")"
 tc_status="$(TC=32+0.32 run_sandbox "$tc_dir" HEAD~1)"
 
@@ -884,12 +1013,14 @@ if ! grep -q -x -- 'tc=8+0.08' "$reached_dir/fastchess_args"; then
   fail "TC unset: fastchess was not given the default 8+0.08"
   show "$reached_dir"
 fi
+fi
 
 # 13. HASH=<n> reaches the engines, and the banner says so.
 #
 # It travels with TC and not separately: four times the clock is about four
 # times the nodes a game writes, so a longer control at the default 16 MB
 # quadruples the overwrites per entry that DEC-088 fixed the default to hold.
+if in_part 13; then
 hash_dir="$(make_sandbox "$script_under_test")"
 hash_status="$(HASH=64 run_sandbox "$hash_dir" HEAD~1)"
 
@@ -907,6 +1038,7 @@ fi
 if ! grep -q -x -- 'option.Hash=16' "$reached_dir/fastchess_args"; then
   fail "HASH unset: fastchess was not given the default 16"
   show "$reached_dir"
+fi
 fi
 
 # 14. CAND=<ref> plays that commit's build and not the working tree's.
@@ -931,6 +1063,7 @@ fi
 # case is blind to either mutant -- both were observed surviving it
 # (2026-09-12 fast check over S151's harness). HEAD~1 carries a different sha
 # and the forced committer date 2020-01-02, so the two claims separate.
+if in_part 14; then
 cand_dir="$(make_sandbox "$script_under_test")"
 echo change >> "$cand_dir/tracked.txt"
 cand_status="$(CAND=HEAD~1 run_sandbox "$cand_dir" HEAD)"
@@ -957,6 +1090,7 @@ elif ! grep -q -x -- "name=cand-$cand_older" "$cand_dir/fastchess_args"; then
   fail "CAND=HEAD~1: the engine is not named for the commit it holds"
   show "$cand_dir"
 fi
+fi
 
 # 15. CAND resolving to REF is refused, and a dirty tree does not rescue it.
 #
@@ -965,6 +1099,7 @@ fi
 # ask a different question here. The working-tree guard also requires a clean
 # tree, and under it this run would be played: the tree is dirty, so the
 # candidate "differs" from the reference while the two binaries are one commit.
+if in_part 15; then
 same_dir="$(make_sandbox "$script_under_test")"
 echo change >> "$same_dir/tracked.txt"
 same_status="$(CAND=HEAD~1 run_sandbox "$same_dir" HEAD~1)"
@@ -994,6 +1129,7 @@ elif ! grep -q 'A/A CALIBRATION' "$same_aa_dir/out.txt"; then
   fail "AA=1 with CAND played the match without saying it measures the harness"
   show "$same_aa_dir"
 fi
+fi
 
 # 16. A commit with no cached worktree is built, and that build is played.
 #
@@ -1002,6 +1138,7 @@ fi
 # twice and a mistake on one call site is invisible from the other: the
 # reference here is built from HEAD~1 and the candidate from HEAD, and each
 # stub binary names the sha its build directory sat under.
+if in_part 16; then
 build_dir="$(make_sandbox "$script_under_test")"
 unbuild_sandbox "$build_dir" ok
 build_status="$(CAND=HEAD run_sandbox "$build_dir" HEAD~1)"
@@ -1024,6 +1161,7 @@ elif grep -q -x -- 'working-tree' "$build_dir/fastchess_engines"; then
   fail "no cached build: fastchess was handed build/src/chesso"
   show "$build_dir"
 fi
+fi
 
 # 17. A build that fails stops the run before a game is played, on both sides.
 #
@@ -1039,6 +1177,7 @@ fi
 # and for the same reason: every fail() prints SPRT-RUN-FAILED, so a bare grep
 # would stay green on an unrelated abort -- and on the candidate side one
 # already existed.
+if in_part 17; then
 for side in reference candidate; do
   broken_dir="$(make_sandbox "$script_under_test")"
   unbuild_sandbox "$broken_dir" fail
@@ -1063,6 +1202,7 @@ for side in reference candidate; do
   fi
   rm -rf "$broken_dir"
 done
+fi
 
 # 18. Resignation is adjudicated two-sided, and the other two tokens are where
 #     they were.
@@ -1075,12 +1215,14 @@ done
 # different scales. DEC-174 also fixes `score=400` and `movecount=3`, so both
 # are asserted here: this is the line a throughput argument would move next,
 # and moving it re-prices every recorded verdict.
+if in_part 18; then
 for token in -resign movecount=3 score=400 twosided=true; do
   if ! grep -q -x -- "$token" "$reached_dir/fastchess_args"; then
     fail "the resign adjudication did not reach fastchess as '$token'"
     show "$reached_dir"
   fi
 done
+fi
 
 # 19. A cached reference whose worktree is dirty is rebuilt before it is played.
 #
@@ -1093,6 +1235,7 @@ done
 #
 # The `cmake` stub is what makes a rebuild visible, and its absence in cases 1
 # to 15 is what makes those cases evidence that a *valid* cache is not rebuilt.
+if in_part 19; then
 dirty_ref_dir="$(make_sandbox "$script_under_test")"
 stub_cmake "$dirty_ref_dir" ok
 dirty_ref_sha="$(git -C "$dirty_ref_dir" rev-parse --short HEAD~1)"
@@ -1109,6 +1252,7 @@ elif grep -q -x -- "ref-build $dirty_ref_sha" "$dirty_ref_dir/fastchess_engines"
   fail "dirty cached reference: the stale cached binary was played"
   show "$dirty_ref_dir"
 fi
+fi
 
 # 20. A cached reference whose worktree sits at another commit is rebuilt.
 #
@@ -1116,6 +1260,7 @@ fi
 # and nothing moves it: a hand-run `git checkout` in one of those worktrees
 # leaves `.ref-builds/<sha>` holding something else entirely, and the banner,
 # the PGN and the step file all still name <sha>.
+if in_part 20; then
 moved_ref_dir="$(make_sandbox "$script_under_test")"
 stub_cmake "$moved_ref_dir" ok
 moved_ref_sha="$(git -C "$moved_ref_dir" rev-parse --short HEAD~1)"
@@ -1130,6 +1275,7 @@ elif ! grep -q -x -- "fresh-build $moved_ref_sha" "$moved_ref_dir/fastchess_engi
   fail "moved cached reference: $moved_ref_sha was not rebuilt before it was played"
   show "$moved_ref_dir"
 fi
+fi
 
 # 21. A cached reference configured for another instruction set is rebuilt.
 #
@@ -1138,6 +1284,7 @@ fi
 # `cmake/arch.cmake` defaults CHESSO_ARCH to `native` -- and not by check.
 # CHESSO_TUNE is the same question with a sharper edge: DEC-118 calls the tune
 # build "deliberately different code".
+if in_part 21; then
 arch_ref_dir="$(make_sandbox "$script_under_test")"
 stub_cmake "$arch_ref_dir" ok
 arch_ref_sha="$(git -C "$arch_ref_dir" rev-parse --short HEAD~1)"
@@ -1152,6 +1299,7 @@ elif ! grep -q -x -- "fresh-build $arch_ref_sha" "$arch_ref_dir/fastchess_engine
   fail "a cached reference built for another CHESSO_ARCH was played unrebuilt"
   show "$arch_ref_dir"
 fi
+fi
 
 # 22. A cache that answers all three questions is played, and nothing is built.
 #
@@ -1159,6 +1307,7 @@ fi
 # written as "rebuild always": `cmake` is on PATH and must not run. A rebuild
 # every time would be minutes per run with a cold ccache, on the one tool that
 # decides whether a change ships.
+if in_part 22; then
 valid_ref_dir="$(make_sandbox "$script_under_test")"
 stub_cmake "$valid_ref_dir" ok
 valid_ref_sha="$(git -C "$valid_ref_dir" rev-parse --short HEAD~1)"
@@ -1174,6 +1323,7 @@ elif ! grep -q -x -- "ref-build $valid_ref_sha" "$valid_ref_dir/fastchess_engine
   fail "valid cached reference: the cached binary was not the one played"
   show "$valid_ref_dir"
 fi
+fi
 
 # 23. The banner prints the candidate's configuration, and the reference is
 #     built with it.
@@ -1183,6 +1333,7 @@ fi
 # default, and a reference configured from `build/`'s cache without the banner
 # saying so leaves the reader no way to know what was compared. The second
 # sandbox configures `build/` for something else so neither can be a constant.
+if in_part 23; then
 if ! grep -qE '^config     arch native  tune off$' "$reached_dir/out.txt"; then
   fail "the banner does not print the candidate's arch and tune"
   show "$reached_dir"
@@ -1210,6 +1361,7 @@ elif ! grep -q '^CHESSO_TUNE:BOOL=ON$' \
   fail "the reference was not configured with the candidate's CHESSO_TUNE"
   show "$config_dir"
 fi
+fi
 
 # 24. A side whose `id name` is not the commit it was labelled with is refused.
 #
@@ -1221,6 +1373,7 @@ fi
 # is what the class costs. The positive control is every other case in this
 # file: the stub engines answer the sha they were made for and all of them
 # play.
+if in_part 24; then
 wrongid_dir="$(make_sandbox "$script_under_test")"
 stub_engine "$wrongid_dir/build/src/chesso" deadbee working-tree
 wrongid_status="$(run_sandbox "$wrongid_dir" HEAD~1)"
@@ -1258,6 +1411,7 @@ elif ! grep -q 'no build stamp' "$oldid_dir/out.txt"; then
   fail "a reference predating the build stamp played without saying so"
   show "$oldid_dir"
 fi
+fi
 
 # 25. A game ending by crash or disconnect voids the run.
 #
@@ -1272,6 +1426,7 @@ fi
 # (DEC-061, AGENTS.md WATCHERS), so a void that printed INVALID and stopped
 # would leave the watcher spinning to its ceiling -- the S167 and S177 class,
 # reintroduced by the fix for a different finding.
+if in_part 25; then
 crash_dir="$(make_sandbox "$script_under_test")"
 cat > "$crash_dir/stub_pgn" << 'PGN'
 [Result "1-0"]
@@ -1327,6 +1482,7 @@ elif [[ "$(tail -1 "$census_dir/out.txt")" != SPRT-RUN-DONE* ]]; then
   fail "a completed run does not end on SPRT-RUN-DONE"
   show "$census_dir"
 fi
+fi
 
 # 26. The busy guard reads the machine's load and not `ps`'s lifetime averages.
 #
@@ -1337,11 +1493,13 @@ fi
 # guard fired on every run and carried no information (2026-09-10 adversarial
 # F32). Comments are filtered out because the replacement's comment names the
 # old form on purpose, exactly as tests/test_rating_script.sh case 5 does.
+if in_part 26; then
 if grep -v '^[[:space:]]*#' "$script_under_test" | grep -q 'ps -A -o %cpu='; then
   fail "the busy guard still sums ps lifetime percentages"
 fi
 if ! grep -q '/proc/loadavg' "$script_under_test"; then
   fail "the busy guard does not read the one-minute load average"
+fi
 fi
 
 # 27. A working-tree candidate on a dirty tree is named by HEAD and the blob of
@@ -1355,6 +1513,7 @@ fi
 # is handed the name, the file hashes to it, and the file applied to HEAD
 # rebuilds the tree that was played -- an untracked source included, because
 # src/CMakeLists.txt globs `*.cpp` and an untracked file is in the build.
+if in_part 27; then
 wt_dir="$(make_sandbox "$script_under_test")"
 echo change >> "$wt_dir/tracked.txt"
 echo "int untracked_source = 1;" > "$wt_dir/untracked_source.cpp"
@@ -1402,9 +1561,11 @@ else
   fi
   rm -rf "$wt_apply" "$wt_apply.err"
 fi
+fi
 
 # 28. A working-tree candidate on a clean tree is HEAD, and is named for it.
 #     No diff is saved: there is none, and an empty file would claim one.
+if in_part 28; then
 clean_wt_dir="$(make_sandbox "$script_under_test")"
 clean_wt_status="$(run_sandbox "$clean_wt_dir" HEAD~1)"
 clean_wt_head="$(git -C "$clean_wt_dir" rev-parse --short HEAD)"
@@ -1419,11 +1580,13 @@ elif [[ -e "$clean_wt_dir/out/candidate.diff" ]]; then
   fail "clean working tree: a diff was saved for a tree with nothing uncommitted"
   show "$clean_wt_dir"
 fi
+fi
 
 # 29. A tree changed only by an untracked source is dirty, and is named and
 #     saved as one. src/CMakeLists.txt globs `*.cpp`, so the file is in the
 #     binary; `git diff --quiet HEAD` cannot see it and once named this run
 #     `cand-<HEAD>` -- a sha that is not what played (S256 fast check).
+if in_part 29; then
 untracked_dir="$(make_sandbox "$script_under_test")"
 echo "int only_untracked = 1;" > "$untracked_dir/untracked_source.cpp"
 untracked_status="$(run_sandbox "$untracked_dir")"
@@ -1438,6 +1601,7 @@ elif ! grep -qE "^name=cand-$untracked_head\+[0-9a-f]{12}\$" "$untracked_dir/fas
 elif ! grep -q 'untracked_source.cpp' "$untracked_dir/out/candidate.diff" 2> /dev/null; then
   fail "untracked-only tree: the saved diff does not carry the untracked source"
   show "$untracked_dir"
+fi
 fi
 
 # 30. BARE_FEN=1 plays both sides through a snapshot of the relay.
@@ -1483,6 +1647,7 @@ STUB
   chmod +x "$tmp/stub/relay_python"
 }
 
+if in_part 30; then
 relay_dir="$(make_sandbox "$script_under_test")"
 relay_stub "$relay_dir" 0
 # A notes file left by an earlier run in the same OUT: emptied at the start,
@@ -1517,7 +1682,7 @@ elif ! grep -q -x -- 'working-tree' "$relay_dir/fastchess_engines" \
   fail "BARE_FEN=1: the binaries run through the relay are not the candidate's and the reference's"
   show "$relay_dir"
 elif [[ "$(grep -c -x -- "yes $relay_snap # S272 smoke relay" "$relay_dir/relay_calls")" != 4 ]] \
-  || [[ "$(wc -l < "$relay_dir/relay_calls")" != 4 ]]; then
+  || [[ "$(wc -l < "$relay_dir/relay_calls" | tr -d ' ')" != 4 ]]; then
   fail "BARE_FEN=1: expected four isolated (-I) launches of one snapshot of the tree's relay, two probes and two sides"
   show "$relay_dir"
 elif [[ "$(cat "$relay_dir/relay_probe" 2> /dev/null)" != "probe isolated=yes" ]]; then
@@ -1553,9 +1718,11 @@ if grep -q '^args=' "$reached_dir/fastchess_args" \
   fail "BARE_FEN unset: a relay reached fastchess, the event or the banner"
   show "$reached_dir"
 fi
+fi
 
 # 31. A python without python-chess, or a BARE_FEN other than 1, stops the run
 #     before fastchess.
+if in_part 31; then
 nochess_dir="$(make_sandbox "$script_under_test")"
 relay_stub "$nochess_dir" 1
 nochess_status="$(BARE_FEN=1 RELAY_PYTHON="$nochess_dir/stub/relay_python" run_sandbox "$nochess_dir" HEAD~1)"
@@ -1590,6 +1757,7 @@ elif ! grep -q '^SPRT-RUN-INVALID: 4 position line(s) reached an engine unrewrit
   fail "BARE_FEN=1 with a noted position: no SPRT-RUN-INVALID, or the last line is not the failure marker"
   show "$noted_dir"
 fi
+fi
 
 # 32. The banner says, per side, whether that build pads branches.
 #
@@ -1602,6 +1770,7 @@ fi
 # padded working tree against a reference with no record; a working tree
 # recorded OFF against a reference recorded ON; and a CAND run, whose
 # candidate is read from its own worktree and not from build/.
+if in_part 32; then
 unrecorded="off (unrecorded: before S273)"
 if ! grep -qxF "padding    cand $unrecorded  ref $unrecorded" "$reached_dir/out.txt"; then
   fail "no record on either side: the banner does not print both sides unpadded"
@@ -1646,6 +1815,7 @@ elif ! grep -qxF "padding    cand on  ref $unrecorded" "$pad_cand_dir/out.txt"; 
   fail "CAND run: the candidate's padding is not read from its own worktree"
   show "$pad_cand_dir"
 fi
+fi
 
 # 33. SPRT_BOUNDS is the pair the run plays, and the banner prints it.
 #
@@ -1656,6 +1826,7 @@ fi
 # a hard-wired mode pair nor two swapped fields pass. Argv and banner both, for
 # case 9's reason. The bare form's cap stays: only SPRT_ROUNDS moves it. Red
 # at 4e6ca63, whose argv carries elo0=0 elo1=5.
+if in_part 33; then
 env_bounds="elo0=-3 elo1=7 alpha=0.04 beta=0.06"
 env_bounds_dir="$(make_sandbox "$script_under_test")"
 env_bounds_status="$(SMOKE_MODE= SPRT_BOUNDS="$env_bounds" run_sandbox "$env_bounds_dir" HEAD~1)"
@@ -1684,6 +1855,7 @@ elif [[ "$(tail -1 "$env_bounds_dir/out.txt")" != "SPRT-RUN-DONE env $env_bounds
   fail "SPRT_BOUNDS: the done marker does not tag the run env"
   show "$env_bounds_dir"
 fi
+fi
 
 # 34. SPRT_ROUNDS caps the SPRT and keeps it, and the banner prints the cap.
 #
@@ -1692,6 +1864,7 @@ fi
 # 20000 rounds, about 75 h at S283's control (DEC-289). 777 rounds and 1554
 # games are numbers no mode carries, so neither half of the cap line can come
 # from a constant. Red at 4e6ca63, whose argv carries -rounds 20000.
+if in_part 34; then
 env_cap_dir="$(make_sandbox "$script_under_test")"
 env_cap_status="$(SMOKE_MODE= SPRT_ROUNDS=777 run_sandbox "$env_cap_dir" HEAD~1)"
 env_cap_sprt="$(grep -A5 -x -- '-sprt' "$env_cap_dir/fastchess_args")"
@@ -1716,6 +1889,7 @@ elif ! grep -qE '^chesso env [0-9]{8}_[0-9]{6} srand=[0-9]+$' "$env_cap_dir/fast
   fail "SPRT_ROUNDS: the PGN event does not tag the run env"
   show "$env_cap_dir"
 fi
+fi
 
 # 35. Both, in the shape S283's script launches them: a commit candidate, a
 #     reference, the longer control and its hash beside the pair and the cap.
@@ -1723,6 +1897,7 @@ fi
 # The pair is --fast's {0, 10} with alpha and beta at 0.05 and not --fast's
 # 0.10, so a run that fell back to the mode would show it. Red at 4e6ca63,
 # whose argv carries elo0=0 elo1=5 and -rounds 20000.
+if in_part 35; then
 s283_dir="$(make_sandbox "$script_under_test")"
 s283_status="$(CAND=HEAD TC=32+0.32 HASH=64 SMOKE_MODE= \
   SPRT_BOUNDS="elo0=0 elo1=10 alpha=0.05 beta=0.05" SPRT_ROUNDS=5250 \
@@ -1750,6 +1925,7 @@ elif ! grep -qxF "bounds     elo0=0 elo1=10 alpha=0.05 beta=0.05" "$s283_dir/out
   fail "S283's shape: the banner does not print the pair and the cap of 5250 rounds, 10500 games"
   show "$s283_dir"
 fi
+fi
 
 # 36 to 39. What is refused, before fastchess and before the output directory.
 #
@@ -1763,8 +1939,10 @@ fi
 #
 # Arguments: a label, the mode (empty for none), ROUNDS, SPRT_BOUNDS,
 # SPRT_ROUNDS, and the words the marker opens with.
+if in_part 36 || in_part 37 || in_part 38 || in_part 39; then
 refusal_dir="$(make_sandbox "$script_under_test")"
 env_pair="elo0=0 elo1=10 alpha=0.05 beta=0.05"
+fi
 
 expect_refusal()
 {
@@ -1792,6 +1970,7 @@ expect_refusal()
 
 # 36. Beside a mode argument. --fast and --nonreg each carry a pair and a cap
 #     of their own, so a run naming a mode and the environment says two things.
+if in_part 36; then
 expect_refusal "SPRT_BOUNDS --fast" --fast "" "$env_pair" "" \
   "SPRT_BOUNDS beside --fast is refused"
 expect_refusal "SPRT_BOUNDS --nonreg" --nonreg "" "$env_pair" "" \
@@ -1800,13 +1979,16 @@ expect_refusal "SPRT_ROUNDS --fast" --fast "" "" 5250 \
   "SPRT_ROUNDS beside --fast is refused"
 expect_refusal "SPRT_ROUNDS --nonreg" --nonreg "" "" 5250 \
   "SPRT_ROUNDS beside --nonreg is refused"
+fi
 
 # 37. Beside ROUNDS, which removes the SPRT either one sets up, and whose
 #     banner prints no bounds by design (case 11, S198).
+if in_part 37; then
 expect_refusal "SPRT_ROUNDS with ROUNDS" "" 500 "" 5250 \
   "SPRT_ROUNDS beside ROUNDS is refused"
 expect_refusal "SPRT_BOUNDS with ROUNDS" "" 500 "$env_pair" "" \
   "SPRT_BOUNDS beside ROUNDS is refused"
+fi
 
 # 38. A malformed SPRT_BOUNDS. The string is split unquoted into fastchess's
 #     argv, so its shape is checked whole: two fields, the right fields in the
@@ -1816,6 +1998,7 @@ expect_refusal "SPRT_BOUNDS with ROUNDS" "" 500 "$env_pair" "" \
 #     and at 0.5, so dropping any one of the four comparisons fails a row.
 #     The equal pair is taken twice, the second time at -5, below the alpha
 #     beside it, so elo1 read from the wrong capture group cannot pass.
+if in_part 38; then
 for bad_bounds in "elo0=0 elo1=10" \
   "elo1=10 elo0=0 alpha=0.05 beta=0.05" \
   "elo0=0 elo1=ten alpha=0.05 beta=0.05" \
@@ -1837,12 +2020,15 @@ for bad_bounds in "elo0=0 elo1=10 alpha=0 beta=0.05" \
   expect_refusal "SPRT_BOUNDS='$bad_bounds'" "" "" "$bad_bounds" "" \
     "SPRT_BOUNDS needs alpha and beta each above 0 and below 0.5"
 done
+fi
 
 # 39. A malformed SPRT_ROUNDS: zero, a leading zero, a unit, a sign.
+if in_part 39; then
 for bad_cap in 0 05250 5k -5; do
   expect_refusal "SPRT_ROUNDS='$bad_cap'" "" "" "" "$bad_cap" \
     "SPRT_ROUNDS must be an unsigned integer above 0"
 done
+fi
 
 # 40. With neither set, every mode hands fastchess what it did before S284.
 #
@@ -1860,6 +2046,7 @@ done
 # concurrency is the machine's, so it is read the way the script reads it. The
 # seed is fixed through SRAND. The banner half is the line S284 touches: the
 # mode's bounds and no cap line.
+if in_part 40; then
 golden_dir="$(make_sandbox "$script_under_test")"
 golden_head="$(git -C "$golden_dir" rev-parse --short HEAD)"
 golden_ref="$(git -C "$golden_dir" rev-parse --short HEAD~1)"
@@ -1926,22 +2113,31 @@ for golden_mode in "" --fast --nonreg; do
     show "$golden_dir"
   fi
 done
+fi
 
-rm -rf "$env_bounds_dir" "$env_cap_dir" "$s283_dir" "$refusal_dir" "$golden_dir"
-rm -rf "$relay_dir" "$nochess_dir" "$badfen_dir" "$noted_dir"
-rm -rf "$pad_dir" "$pad_ref_dir" "$pad_cand_dir"
-rm -rf "$wt_dir" "$clean_wt_dir" "$untracked_dir"
-rm -rf "$reached_dir" "$default_dir" "$clean_dir" "$older_dir" \
-       "$explicit_dir" "$aa_dir" "$nogit_dir" "$seed_dir" \
-       "$override_dir" "$pgn_dir" "$rounds_dir" "$tc_dir" "$hash_dir" \
-       "$cand_dir" "$same_dir" "$same_aa_dir" "$build_dir" \
-       "$dirty_ref_dir" "$moved_ref_dir" "$arch_ref_dir" "$valid_ref_dir" \
-       "$config_dir" "$wrongid_dir" "$oldid_dir" "$crash_dir" "$census_dir"
-[[ -n "${abort_dir:-}" ]] && rm -rf "$abort_dir"
+# Each sandbox by name; a part made only its own cases' (S440).
+for sandbox in env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
+  relay_dir nochess_dir badfen_dir noted_dir \
+  pad_dir pad_ref_dir pad_cand_dir \
+  wt_dir clean_wt_dir untracked_dir \
+  reached_dir default_dir clean_dir older_dir \
+  explicit_dir aa_dir nogit_dir seed_dir \
+  override_dir pgn_dir rounds_dir tc_dir hash_dir \
+  cand_dir same_dir same_aa_dir build_dir \
+  dirty_ref_dir moved_ref_dir arch_ref_dir valid_ref_dir \
+  config_dir wrongid_dir oldid_dir crash_dir census_dir abort_dir; do
+  if [[ -n "${!sandbox:-}" ]]; then
+    rm -rf "${!sandbox}"
+  fi
+done
 
 if ((failures > 0)); then
   echo "$script_under_test: $failures assertion(s) failed" >&2
   exit 1
 fi
 
+if [[ "$part" != all ]]; then
+  echo "$script_under_test: part $part, cases${part_cases% } of the 40 properties hold"
+  exit 0
+fi
 echo "$script_under_test: 40 properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, and with neither set hands fastchess the argv it was handed before S284 in every mode"

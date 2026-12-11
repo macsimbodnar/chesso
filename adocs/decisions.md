@@ -19770,3 +19770,61 @@ Why:          The owner's word.
 Rejected:     Reading it as covering the reviewers too: he named coding and grunt work.
 Consequences: Every implementer and every reading or measuring agent is started as Opus at effort high.
               `AGENTS.md` is not changed.
+
+## DEC-440  2026-12-11  The MacBook's gate is made green before S403's record is committed; the Mac formats with clang-format 22; ids taken on the Mac are out of sequence
+Tags:         macbook, gate, tests, toolchain, clang-format, plan, ids, owner, dec-146, dec-110, dec-171
+Context:      S403's readings on the MacBook (2026-12-10, at `c1f26a2`) found the probe green on bash 3.2 and the
+              TESTS gate red there on nine counts that are the tests' and the tools', not the gate's (R1 to R9
+              in S403's step file). The COMMITS rule asks every commit green, so S403's own record could not be
+              committed on the Mac. The Mac could not fetch, and the workstation was allocating ids at the
+              same time; the next free ids on the Mac's tree were S422 and DEC-406.
+Decision:     By the owner, asked on 2026-12-11, one question at a time, each with its options and costs.
+              (1) The reds are fixed first and the record is committed on the Mac after, every commit gated.
+              (2) The fixes are one batch step, S440, one implementer and one fast check, with no mutant table
+              over the gate test. (3) R4: `test_fastchess_script` is split into parts as S415 split the gate
+              test; no `TIMEOUT` moves. (4) R6: S358's self-test fixture is made independent of the
+              filesystem's directory blocks. (5) R9: the Mac installs clang-format 22.1.8 (Homebrew
+              `llvm@22`, the workstation's version) and runs the format check with `CLANG_FORMAT_MAJOR=22`,
+              as DEC-146 has the workstation do; the owner asked first whether 23 could be told to format as
+              22, and it cannot: no version switch exists, and of 23.1.7's options only
+              `AllowShortBlocksOnASingleLine` off restores `tt_cluster_t`'s three lines, reformatting other
+              code (`AllowShortRecordOnASingleLine`, all four values, does not). (6) Ids taken on the Mac
+              while the workstation works are independent of its sequence, in the owner's words "some
+              indipendet ID's that should not overlap reasonably": by the coordinator, S440 and DEC-440.
+Why:          The owner's word on each; (5) puts one formatter on both machines, so the tree has one layout.
+Rejected:     A red commit by exception, and a patch carried to the workstation (1). One step per red, about
+              six times the agents (2). A raised `TIMEOUT`, which no step has taken (3). Skipping the three
+              checks off ext4, which leaves that branch untested on the Mac (4). `// clang-format off` on the
+              three lines, and reformatting to 23's output, which the workstation's 22 could refuse unseen (5).
+              S422 on the owner's word that the workstation was idle, which it was not (6).
+Consequences: `clang-format.sh` still pins 23 and both machines now override it with 22; the pin names a
+              version no machine of the project runs, which is put to the owner as an open point and not
+              changed here. The Mac's `.moltke.local.md` records the override. Ids S422 to S439 and DEC-406 to
+              DEC-439 are the workstation's to allocate; whichever tree merges second keeps both series, and
+              the next id after the merge is one more than the highest of the two.
+
+## DEC-441  2026-12-11  S440: `test_s152_void_anchor` is skipped where there is no `/proc`; S379's oracle pool forks by an explicit context
+Tags:         macbook, tests, skip, multiprocessing, s152, s379, s380, owner, dec-440, dec-171
+Context:      S440's implementer closed R1 to R6 and stopped on two. R7, `test_s152_void_anchor`, cannot go
+              green on macOS inside the step's files: besides the test it needs five edits in
+              `adocs/data/S152_reading.sh` and `S152_gauntlet_solve.sh` (`stat -c`, `mapfile`, `sed` with
+              `\n`, `realpath -m`), the scripts S152's readings were taken with; a prototype with them ran at
+              0 failures in a clone on the Mac (`adocs/data/S440_r7_prototype.diff`). And closing R8 showed
+              a red it had hidden, R11: `test_s380_causes`'s oracle self-test ends in `BrokenProcessPool`,
+              because macOS starts pool workers by spawn and the worker cannot import `S379_oracle`, loaded
+              by path; Linux forks, and from Python 3.14 no longer does by default.
+Decision:     By the owner, asked on 2026-12-11 with each option's cost. (1) R7: the test exits 77 where
+              `/proc/stat` is not readable and is registered with `SKIP_RETURN_CODE 77`; the two S152
+              scripts and the test's other lines are not edited. This replaces S440's accept (8). (2) R11:
+              the `ProcessPoolExecutor` of `adocs/data/S379_oracle.py` is given an explicit fork context;
+              S440's `touches` widens to that file. By the coordinator: `touches` also widens to
+              `adocs/data/README.md`, the data index, for the step's rows.
+Why:          (1) The owner's word; the workstation runs the test as it does today. (2) The tool itself then
+              works on macOS and under Python 3.14, and on Linux 3.12 fork is what it already does.
+Rejected:     (1) Widening to the two S152 scripts, the coordinator's recommendation: their GNU side would be
+              unread until the workstation's gate. Leaving R7 red: no green commit on the Mac. (2)
+              `set_start_method('fork')` in the self-test only, which passes the test over a tool that still
+              breaks. Leaving R11 red.
+Consequences: On the MacBook `test_s152_void_anchor`'s checks are not run; the fast suite's skips there are
+              three, `test_s380_stage`, `test_s380_stage_run` and it. S152's reading scripts stay GNU-only,
+              which no fast test reads red any more.

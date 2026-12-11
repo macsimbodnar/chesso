@@ -1,0 +1,112 @@
+diff --git a/adocs/data/S152_gauntlet_solve.sh b/adocs/data/S152_gauntlet_solve.sh
+index c7b2285..ecfa2fb 100755
+--- a/adocs/data/S152_gauntlet_solve.sh
++++ b/adocs/data/S152_gauntlet_solve.sh
+@@ -66,7 +66,7 @@ done
+   || fail "$run/S152_LOAD.txt does not end S152-LOAD: STANDS: the census first (S152_reading.sh read)"
+ command -v ordo > /dev/null || fail "ordo not on PATH"
+ 
+-out="$(realpath -m "$out")"
++out="$(python3 -I -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$out")"
+ [[ "$out" != "$run" ]] || fail "the out directory is the run's own"
+ case "$out/" in
+   */adocs/*) fail "the out directory $out is under an adocs/; the filtered PGN stays under .tuning/" ;;
+@@ -81,7 +81,10 @@ rounds="$(sed -n 's/^rounds \([0-9]*\)  -> [0-9]* games$/\1/p' "$run/report.txt"
+ per_pairing=$((2 * rounds))
+ 
+ # The manifest as played: references.tsv's rows, which must be the report's opponents line.
+-mapfile -t rows < <(awk -F'\t' '!/^#/ && NF >= 3 { print $1 "\t" $3 }' "$repo/references.tsv")
++rows=()
++while IFS= read -r row; do
++  rows+=("$row")
++done < <(awk -F'\t' '!/^#/ && NF >= 3 { print $1 "\t" $3 }' "$repo/references.tsv")
+ ((${#rows[@]} >= 3)) || fail "the manifest has ${#rows[@]} engines"
+ uci_names=()
+ for row in "${rows[@]}"; do uci_names+=("${row%%$'\t'*}"); done
+@@ -109,7 +112,7 @@ broken="$(grep -ciE 'disconnect|stall|illegal move|crash' "$run/fastchess.log" |
+ forfeit_all_status=0
+ forfeit_all="$("$repo/tools/forfeit_report.py" "$run/games.pgn" --max-pct 1.0)" || forfeit_all_status=$?
+ ((forfeit_all_status == 1)) || fail "the run's forfeit report exited $forfeit_all_status, not 1 (an engine over the rate)"
+-over="$(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' <<< "$forfeit_all" | sed 's/, /\n/g' | sort)"
++over="$(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' <<< "$forfeit_all" | awk '{ n = split($0, a, ", "); for (i = 1; i <= n; i++) print a[i] }' | sort)"
+ want="$(printf '%s\n' "${leave[@]}" | sort)"
+ [[ "$over" == "$want" ]] || fail "the engines over 1.0 % are '$(tr '\n' ',' <<< "$over")', not the ones named: void"
+ if grep -q '^chesso' <<< "$over"; then fail "chesso is over the rate: void"; fi
+diff --git a/adocs/data/S152_reading.sh b/adocs/data/S152_reading.sh
+index ff2885d..3a7fa5b 100755
+--- a/adocs/data/S152_reading.sh
++++ b/adocs/data/S152_reading.sh
+@@ -240,7 +240,7 @@ if [[ "$mode" == "read" ]]; then
+   read -ra run_pids <<< "$(sed -n 's/^run pids    \([0-9][0-9 ]*\).*/\1/p' "$out/preflight.txt" | head -1)"
+   ((${#run_pids[@]} > 0)) || fail "no 'run pids' line in $out/preflight.txt: launched before S376, its census cannot be tied to it"
+   [[ -s "$out/games.pgn" ]] || fail "no games.pgn in $out: the run's end is unknown, and no game was played to read"
+-  ended="$(stat -c %Y "$out/games.pgn")" || fail "cannot read games.pgn's last write in $out"
++  ended="$(date -r "$out/games.pgn" +%s)" || fail "cannot read games.pgn's last write in $out"
+   pid_args=()
+   for p in "${run_pids[@]}"; do pid_args+=(--run-pid "$p"); done
+   python3 -I adocs/data/S152_load_census.py read "$census" --run-start "$launched" --run-end "$ended" \
+@@ -275,7 +275,10 @@ if [[ "$mode" == "read" ]]; then
+         while IFS= read -r name; do
+           [[ "$name" != *", "* ]] || fail "references.tsv's uci name '$name' holds ', ': FORFEIT-RATE-EXCEEDED cannot be split"
+         done < <(grep -v '^#' references.tsv | awk -F'\t' 'NF >= 3 { print $1 }')
+-        mapfile -t over < <(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' "$out/forfeits.txt" 2> /dev/null | sed 's/, /\n/g')
++        over=()
++        while IFS= read -r name; do
++          over+=("$name")
++        done < <(sed -n 's/^FORFEIT-RATE-EXCEEDED: //p' "$out/forfeits.txt" 2> /dev/null | awk '{ n = split($0, a, ", "); for (i = 1; i <= n; i++) print a[i] }')
+         if ((${#over[@]} < 1 || ${#over[@]} > 2)); then
+           echo "S152-READ-VOID $run $out: ${#over[@]} engine(s) over the forfeit rate, or another breach; restart from zero"
+           grep -iE 'disconnect|stall|illegal move|crash' "$out/fastchess.log" 2> /dev/null | head -5 | sed 's/^/  log: /'
+diff --git a/tests/test_s152_void_anchor.sh b/tests/test_s152_void_anchor.sh
+index 6e4b483..377e274 100755
+--- a/tests/test_s152_void_anchor.sh
++++ b/tests/test_s152_void_anchor.sh
+@@ -80,7 +80,14 @@ make_run()
+   "$t/tools/forfeit_report.py" "$run/games.pgn" --max-pct 1.0 > "$run/forfeits.txt" 2>&1
+   # A census of one block taken now, after games.pgn's last write, logged against this shell, which
+   # the preflight records as the run's process; the run launched a second later: it stands.
+-  python3 -I "$t/adocs/data/S152_load_census.py" log --out "$run.census" --run $$ --watcher $$
++  if [[ -r /proc/stat ]]; then
++    python3 -I "$t/adocs/data/S152_load_census.py" log --out "$run.census" --run $$ --watcher $$
++  else
++    # No /proc (the MacBook): one block in `log`'s form by hand, its header and this shell's row, which is
++    # all `read` takes from a census of one block (S440).
++    printf '# S152-CENSUS %s run %d watcher %d self %d tick 100\n# CPU 0 0 0 0 0 0 0 0\n%d\t%d\t0\t0\t0\t0\t0\tbash\tbash\n' \
++      "$(python3 -I -c 'import time; print("%.3f" % time.time())')" $$ $$ $$ $$ "$PPID" >> "$run.census"
++  fi
+   printf 'run pids    %s\nlaunched    %s fabricated\npins        head=1a2b3c4 bench=1\n' $$ "$(($(date +%s) + 1))" \
+     > "$run/preflight.txt"
+   echo "RATING-RUN-DONE rated INVALID $(cd "$run" && pwd)" > "$run.console"
+@@ -133,26 +140,26 @@ read_case()
+   (cd "$tmp/t2" && adocs/data/S152_reading.sh read gauntlet "$tmp/t2/run$k" "$tmp/t2/run$k.console" \
+     "$tmp/t2/run$k.census") > "$tmp/case$k.txt" 2>&1
+ }
+-read_case 5 'touch -d "@$(($(date +%s) + 1000))" games.pgn'
++read_case 5 'python3 -I -c "import os, time; t = time.time() + 1000; os.utime(\"games.pgn\", (t, t))"'
+ check "5. the census ends 1000 s before games.pgn's last write: refused" "$tmp/case5.txt" \
+   "s before the run's end, over 180: the clause cannot be tested"
+ check "5. and nothing of the run is read" "$tmp/case5.txt" "an untestable census; nothing of the run is read"
+ # 6 and 6b, another process: a block before the first game that names another process is an earlier
+ # run's on a reused path and is dropped, so 6 also moves `launched` 10 s before the census's block,
+ # which the check then reads; 6b keeps the block before it, which leaves no block of the run's.
+-read_case 6 "sed -i -e 's/^run pids    .*/run pids    $(($$ + 1))/' \
+-  -e \"s/^launched    [0-9]*/launched    \$((\$(date +%s) - 10))/\" preflight.txt"
++read_case 6 "sed -i.bak -e 's/^run pids    .*/run pids    $(($$ + 1))/' \
++  -e \"s/^launched    [0-9]*/launched    \$((\$(date +%s) - 10))/\" preflight.txt && rm -f preflight.txt.bak"
+ check "6. the census is logged against another process than the run's: refused" "$tmp/case6.txt" \
+   "is logged against process $$, not the run's ($(($$ + 1)))"
+ check "6. and nothing of the run is read" "$tmp/case6.txt" "an untestable census; nothing of the run is read"
+-read_case 6b "sed -i 's/^run pids    .*/run pids    $(($$ + 1))/' preflight.txt"
++read_case 6b "sed -i.bak 's/^run pids    .*/run pids    $(($$ + 1))/' preflight.txt && rm -f preflight.txt.bak"
+ check "6b. its only block, before the first game, names another process: refused" "$tmp/case6b.txt" \
+   "holds no block logged against the run's process ($(($$ + 1)))"
+ check "6b. and nothing of the run is read" "$tmp/case6b.txt" "an untestable census; nothing of the run is read"
+-read_case 7 "sed -i '/^run pids /d' preflight.txt"
++read_case 7 "sed -i.bak '/^run pids /d' preflight.txt && rm -f preflight.txt.bak"
+ check "7. a run that recorded no PID (launched before S376): refused before the census" "$tmp/case7.txt" \
+   "S152-READ-REFUSED: S152 gauntlet: no 'run pids' line in"
+-read_case 8 "sed -i 's/^run pids    .*/run pids    $(($$ + 1)) $$/' preflight.txt"
++read_case 8 "sed -i.bak 's/^run pids    .*/run pids    $(($$ + 1)) $$/' preflight.txt && rm -f preflight.txt.bak"
+ check "8. logged against the second PID recorded (the setsid that forked the stage): it stands and is read" \
+   "$tmp/case8.txt" "S152-SOLVE-FAILED: 0 kept anchors within 200 of 3000, under the pre-registered 2: void"
+ 

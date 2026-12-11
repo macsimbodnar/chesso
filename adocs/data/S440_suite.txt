@@ -1,0 +1,46 @@
+# 2026-12-11 13:44:17 CET, HEAD c1f26a2295f3, TMPDIR [/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/]
+# git status --short: [ M DEV_MANUAL.md| M adocs/data/README.md| M adocs/data/S358_archive_table.py| M adocs/data/S379_oracle.py| M adocs/data/S380_causes.py| M adocs/decisions.md| M adocs/plan.md|RM adocs/plan_todo/S403_gate_tree_part_on_the_mac_bash_3_2.md -> adocs/plan_current/S403_gate_tree_part_on_the_mac_bash_3_2.md| M adocs/status.md| M tests/CMakeLists.txt| M tests/test_fastchess_script.sh| M tests/test_gate_script.sh| M tests/test_s152_void_anchor.sh| M tests/test_tuner_box.sh|?? adocs/data/S403_diagnosis.sh|?? adocs/data/S403_diagnosis.txt|?? adocs/data/S403_probe.sh|?? adocs/data/S403_probe.txt|?? adocs/data/S403_probe_repeat.sh|?? adocs/data/S403_probe_repeat.txt|?? adocs/data/S403_pty.py|?? adocs/data/S403_readings.sh|?? adocs/data/S403_readings.txt|?? adocs/data/S403_signing.sh|?? adocs/data/S403_signing.txt|?? adocs/data/S403_suite.sh|?? adocs/data/S403_suite.txt|?? adocs/data/S440_amend.sh|?? adocs/data/S440_amend.txt|?? adocs/data/S440_parts.sh|?? adocs/data/S440_parts.txt|?? adocs/data/S440_pearson.py|?? adocs/data/S440_pearson.txt|?? adocs/data/S440_r2_proof.sh|?? adocs/data/S440_r2_proof.txt|?? adocs/data/S440_r7_prototype.diff|?? adocs/data/S440_readings.sh|?? adocs/data/S440_readings_green.txt|?? adocs/data/S440_readings_red.txt|?? adocs/data/S440_suite.sh|?? adocs/data/S440_suite.txt|?? adocs/plan_current/S440_fast_suite_green_on_macos.md|]
+# GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26); Python 3.9.6; ctest version 4.5.1; Homebrew clang-format version 22.1.8
+# git commit.gpgsign [true]
+# this script's SIGINT and SIGHUP as python3 reads them: <built-in function default_int_handler> Handlers.SIG_DFL
+# load { 1.28 1.66 1.51 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 89%; discharging; 20:00 remaining present: true 
+== suite_build: exit 0, 655.753 s: cmake --build build -j8 && ctest --test-dir build -L fast --output-on-failure
+   100% tests passed out of 106
+   Total Test time (real) = 655.62 sec
+   ! 92/106 Test  #93: test_s152_void_anchor ....................***Skipped   0.00 sec
+   ! 97/106 Test  #98: test_s380_stage ..........................***Skipped   0.12 sec
+   ! 98/106 Test  #99: test_s380_stage_run ......................***Skipped   0.12 sec
+   slowest: 54.85 test_ledger
+   slowest: 47.30 test_mutation_check
+   slowest: 31.56 test_s380_causes
+   slowest: 29.47 test_fastchess_sides
+   slowest: 25.20 test_fastchess_builds
+   time: test_fastchess_script 23.54
+   time: test_fastchess_builds 25.20
+   time: test_fastchess_sides 29.47
+   time: test_fastchess_bounds 22.75
+   time: test_ledger 54.85
+# load { 2.11 1.88 1.70 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 87%; discharging; 19:19 remaining present: true 
+== suite_build-tune: exit 0, 653.164 s: cmake --build build-tune -j8 && ctest --test-dir build-tune -L fast --output-on-failure
+   100% tests passed out of 106
+   Total Test time (real) = 653.04 sec
+   ! 92/106 Test  #93: test_s152_void_anchor ....................***Skipped   0.00 sec
+   ! 97/106 Test  #98: test_s380_stage ..........................***Skipped   0.11 sec
+   ! 98/106 Test  #99: test_s380_stage_run ......................***Skipped   0.12 sec
+   slowest: 54.74 test_ledger
+   slowest: 46.67 test_mutation_check
+   slowest: 31.30 test_s380_causes
+   slowest: 29.09 test_fastchess_sides
+   slowest: 24.66 test_fastchess_builds
+   time: test_fastchess_script 23.17
+   time: test_fastchess_builds 24.66
+   time: test_fastchess_sides 29.09
+   time: test_fastchess_bounds 22.82
+   time: test_ledger 54.74
+# load { 1.77 1.84 1.81 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 84%; discharging; 17:19 remaining present: true 
+== format: exit 0, 0.719 s: CLANG_FORMAT_MAJOR=22 ./clang-format.sh --check
+# load { 1.77 1.84 1.81 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 84%; discharging; 17:19 remaining present: true 
+== tree: exit 0, 5.360 s: python3 -I -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); signal.signal(signal.SIGHUP, signal.SIG_DFL); os.execv(sys.argv[1], sys.argv[1:])' /bin/bash tests/test_gate_script.sh tools/gate.sh tree
+   ok
+# load { 1.87 1.86 1.82 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 84%; discharging; 17:09 remaining present: true 
+S440-SUITE-DONE

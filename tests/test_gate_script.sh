@@ -3925,11 +3925,14 @@ rm -f "$tmp/repo8/.moltke.local.md" "$tmp/repo8/tmp.txt" "$tmp/repo8/docs/scratc
 #     tools/gate.sh beside them passes every run above. And a file under
 #     tests/__pycache__/ that is not a .pyc, which nothing writes there: refused
 #     each way, the directory named once, the exclusion being Python's cache
-#     and nothing else in it.
+#     and nothing else in it. The stub clears sys.pycache_prefix before it
+#     imports (S440): the MacBook's Xcode python3 sets it to a directory
+#     under ~/Library/Caches, where it would write both .pyc files instead;
+#     a python3 with no prefix set, the workstation's, is not changed by it.
 cat > "$tmp/repo8/clang-format.sh" << STUB
 #!/bin/sh
 echo "clang-format.sh \$*" >> "$calls"
-python3 -c 'import sys; sys.path[:0] = ["tests", "tools"]; import helper, x'
+python3 -c 'import sys; sys.pycache_prefix = None; sys.path[:0] = ["tests", "tools"]; import helper, x'
 exit 0
 STUB
 chmod +x "$tmp/repo8/clang-format.sh"
@@ -4624,8 +4627,19 @@ else
       tail -c +3 "$tmp/named74.txt"
       printf '%s\n' "]; $remedy8"
     } > "$tmp/refusal74.txt"
+    # A line of the output holding the refusal, as `grep -qF -f` asked until
+    # S440: BSD grep refuses a pattern line over 65536 bytes ("out of
+    # memory", exit 2), and this one is about 75 kB at 1030 names.
+    IFS= read -r want74t < "$tmp/refusal74.txt"
+    held74t=no
+    while IFS= read -r line74t || [[ -n "$line74t" ]]; do
+      if [[ "$line74t" == *"$want74t"* ]]; then
+        held74t=yes
+        break
+      fi
+    done < "$tmp/out.txt"
     if [[ "$status" -eq 0 || "$(failed_markers)" -ne 1 || -n "$(called)" ]] \
-       || ! grep -qF -f "$tmp/refusal74.txt" "$tmp/out.txt"; then
+       || [[ "$held74t" != yes ]]; then
       absent74t="none"
       for path in "${names74[@]}"; do
         if ! grep -qF -- "$path (" "$tmp/out.txt"; then
