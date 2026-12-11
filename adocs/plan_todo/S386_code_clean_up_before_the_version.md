@@ -69,3 +69,7 @@ transposition table's dead code is S454's and is not repeated here.
 Proof as above: INV-6 at every commit; a comment-only commit by `tools/object_identity.py` instead, and a mutant
 whose anchor a removal moves is re-anchored and shown killed. The rules of `DEV_MANUAL.md`'s "Code style of the
 engine (`src/`)" bind it.
+
+Amendment, 2026-12-11 (the coordinator's ruling at S126's close): S423's row E10 in `src/eval_tables.hpp`, "A pawn
+priced at 78", is closed by S126's comment commit, "Correct the fit comment above the piece-square tables", which
+rewrote the sentence; the false statements in `src/eval_tables.hpp` are 0 (0), one row fewer than the count above.

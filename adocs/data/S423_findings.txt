@@ -1,6 +1,6 @@
 findings located at: 2f874677 2f8746774744cf4aaf170a8029b9ecadfd2131ab
 
-S386: 40 rows, 206 lines covered, 0 mutants anchored in them
+S386: 39 rows, 205 lines covered, 0 mutants anchored in them
   bb_tables.hpp              B01   dead       336-359            24  passed_w_pawns_masks, read by nothing (S411 cites it)
   bb_tables.hpp              B01   dead       361-384            24  passed_b_pawns_masks, read by nothing (S411 cites it)
   bitboard.cpp               B05   dead       3                   1  unused include <limits>
@@ -21,7 +21,6 @@ S386: 40 rows, 206 lines covered, 0 mutants anchored in them
   data_structures.hpp        B05   dead       6,9                 2  unused includes <list>, <stack>
   data_structures.hpp        B30   false      400-404             5  board_t: scalars no longer follow hash
   data_structures.hpp        E10   false      829                 1  storm: 'nothing computes one today'
-  eval_tables.hpp            E10   false      63                  1  'A pawn priced at 78' (PAWN is 84)
   evaluation.cpp             E10   false      95                  1  'fitted value of 83'
   evaluation.cpp             E10   false      2535-2537           3  mop-up 'Unneeded ... while weights are all zero'
   evaluation.cpp             E10   false      2661-2670          10  'at the identity neither is compiled in' (mop-up is)
@@ -160,4 +159,4 @@ names called dead or unread, each place they occur in code of src/, tests/, tool
   gen_masks                    3  src/bitboard.cpp:642 src/bitboard.cpp:654 src/bitboard.hpp:135
   move_belongs_to_side_to_move 4  src/bitboard.cpp:701 src/bitboard.cpp:909 src/bitboard.cpp:2577 src/bitboard.hpp:88
 
-rows 102, missing 0
+rows 101, missing 0

@@ -119,7 +119,8 @@ ROWS = [
      "block", r"follow `hash` immediately", None),
     ("S386", "src/data_structures.hpp", "E10", "false", "storm: 'nothing computes one today'",
      "line", r"nothing computes$", None),
-    ("S386", "src/eval_tables.hpp", "E10", "false", "'A pawn priced at 78' (PAWN is 84)", "line", r"A pawn priced at 78", None),
+    # E10 in src/eval_tables.hpp, 'A pawn priced at 78', dropped by "Correct the fit comment above the
+    # piece-square tables (S126)": that commit rewrote the sentence, so the row has no text left to find.
     ("S386", "src/evaluation.cpp", "E10", "false", "'fitted value of 83'", "line", r"fitted value of 83", None),
     ("S386", "src/evaluation.cpp", "E10", "false", "mop-up 'Unneeded ... while weights are all zero'",
      "block", r"Unneeded in the engine library$", None),

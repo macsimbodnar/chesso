@@ -37,31 +37,15 @@ static constexpr int phase_value[6] = {0, 1, 1, 2, 4, 0};
 // reads like a board seen from White: the top row is the eighth rank, where
 // White promotes, and the bottom row is White's own back rank.
 //
-// These numbers, and the five piece values above them, are fitted. Since S083
-// they are its curve 0 candidate, `.tuning/s083/curve/s0/fit_6226944_s1.hpp`
-// (sha256 f7ccdb7f...): tools/tuner over 6226944 qs-leaf rows of S082's pool's
-// training side -- 137998 games of chesso's own self-play at 100000 nodes a
-// move, 46 rows a game, not deduplicated -- minimising the squared error of
-// sigmoid(K * score) against the result of the game each row came from, K =
-// 0.7237 fitted from the data, tempo and piece placement frozen at 0.
-// Held-out error on S082's fixed validation set 0.072864 before, 0.071838
-// after (S083's step file, DEC-304). The queen was re-anchored before the
-// paste, DEC-059's form: 273 moved from her 128 squares into QUEEN, 710 ->
-// 983, by .tuning/reanchor.py, the same evaluation
-// (`.tuning/coord/S083/reland/reanchor/fit_6226944_s1_q273.hpp`, DEC-307).
-//
-// Before S083: S028's fit first replaced a hand-written set chosen from
-// ordinary positional principles (1490839 quiet positions from 20000 games,
-// held-out error 0.113852 before, 0.108043 after); S065 refitted it on
-// `.tuning/selfplay_v2.tsv` and S076 on that corpus deduplicated, and S134
-// folded two columns into these tables bit-exactly (DEC-090).
+// These numbers, and the five piece values above them, are fitted by
+// tools/tuner on chesso's own self-play. Which fit, and on what, is recorded
+// in the provenance record's row for this file, under adocs/data/.
 //
 // Do not read meaning into an individual number. The parameterisation is
 // degenerate by five dimensions -- adding c to every square of psqt_mg[t] and
 // psqt_eg[t] is the same evaluation as adding c to piece_value[t] -- so the
 // split between a piece's value and its table is arbitrary and only the sum is
-// fitted. A pawn priced at 78 does not mean the tuner thinks a pawn is worth
-// less than a pawn.
+// fitted. A piece value alone is not what the tuner thinks the piece is worth.
 //
 // Nothing here is copied. The data is chesso's own self-play and no other
 // engine's evaluation, search or published table went into it. DEC-016.
