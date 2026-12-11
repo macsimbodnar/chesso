@@ -6521,7 +6521,39 @@ sentence: a point inside the previous point's interval plus the verdicts landed
 since, plus the conversions landed since at DEC-083's published 2.10 Elo per
 percent of nps, is as expected; a point below that band names those verdicts as
 the suspects for S183's discount; and no point is a verdict on any one of them.
-The reference never changes, which is what makes the column a series.
+Within a series the reference never changes, which is what makes the column a
+series.
+
+**Two pins since DEC-258 (3), and the near point beside them.** `f548ff4`'s
+series in `adocs/data/S199_drift.tsv` has its last point on 2026-09-13.
+DEC-258 (3) takes a fixed drift match against `1680439`, the build S240 rated,
+at each block boundary; that series is `adocs/data/S267_drift.tsv`, four points
+by 2026-12-11. S374 adds a near point at the same HEAD against `81db9a3`,
+S267's HEAD, in a file of its own, `adocs/data/S374_drift_near.tsv`, because
+`--check` differences only rows that share a reference. The far series reads
+the total since `1680439`; the near point reads the increment since `81db9a3`
+directly. At S126's boundary the near point's Elo half-width was ±11.67, and
+the far series' last increment carried ±27.38 (S374).
+
+**Running a boundary's readings again.** S126's boundary took three fixed
+1000-pair runs on one HEAD, in this order:
+`adocs/data/S126_boundary.sh drift <bench>` (HEAD against `1680439`), then
+`adocs/data/S374_near_drift.sh near` (the same binary against `81db9a3`), then
+`adocs/data/S126_boundary.sh ltc` (the drift pair at `TC=32+0.32 HASH=64`). The
+drift stage writes HEAD, bench and the candidate's sha256 to
+`.tuning/s126_boundary_candidate.env`; the two later runs refuse unless that
+file names their HEAD and the binary hashes to it. Every run refuses a tracked
+difference from HEAD, so nothing tracked changes and nothing is committed from
+the first launch to the last run's end: after the first two runs only their
+readings and `S199_drift.py ... --dry-run` run, and both rows are appended
+after the last run is read. The scripts export `core.abbrev=7` through
+`GIT_CONFIG_COUNT` (DEC-422), so `fastchess.sh` finds the references cached
+under seven-digit names and the sha256 holds pass; that stands until S451
+settles how the harness spells a short name. Each script's `check` mode runs
+every check without a game. `S126_boundary.sh`'s header is the
+pre-registration of its two stages; the near point's is in S374's step file,
+"Pre-registration", and `S374_near_drift.sh`'s header points there. The
+scripts hold S126's pins and file names.
 
 **What it is not.** Not a rating and not `rating.sh`: it is self-play against an
 older self, on the self-play scale every verdict here is taken on, where

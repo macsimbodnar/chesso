@@ -1,0 +1,5 @@
+# S374's near drift point, HEAD 0dca1a5 against 81db9a3, 8+0.08, Hash 16, noob_3moves.epd, 2026-12-11: the per-side forfeit census (the abort rule (2): over 1.0 % of a side's games voids). The command, its path relative to the main tree, then the run's forfeits.txt verbatim.
+$ python3 -B tools/forfeit_report.py .tuning/s374_near_20261211_043531/games.pgn --max-pct 1.0; echo rc=$?
+  cand-0dca1a5      2000 games, 0 forfeits, 0.00 %
+  ref-81db9a3       2000 games, 0 forfeits, 0.00 %
+rc=0

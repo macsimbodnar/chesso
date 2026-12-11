@@ -2,3 +2,4 @@
 # the harness regime, beside DEC-258 (3)'s point against 1680439 on the same HEAD binary
 # (S374 accepts (3)). Appended by adocs/data/S199_drift.py --tsv; NOT A VERDICT (DEC-143, DEC-108).
 date	head	ref	regime	games	elo	elo_95	nelo	nelo_95	ptnml	pair_var	verdicts_since	conversions_since
+2026-12-11	0dca1a5	81db9a3	8+0.08/16/noob_3moves.epd	2000	66.46	11.67	88.90	15.23	[44,148,342,318,148]	0.2728	S369,S126	none

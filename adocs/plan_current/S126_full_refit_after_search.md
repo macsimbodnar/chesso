@@ -2211,8 +2211,170 @@ section 15.
    `ADAGRAD_HOLD_STEP`'s and the factor case's rows, the corpus paragraph's chain. `MANUAL.md` checked: the candidate's
    pawn, `LazyEvalMargin` and `CorrHistMax` rows stand and the UCI surface does not move; no change.
 
-**Still open.** The step closes after the two 2000-game drift points at its close (DEC-258 (3)'s and S374's) and
-DEC-202's 32+0.32 reading (the landing moves `LAZY_EVAL_MARGIN`), the coordinator's; then the release's gauntlet
-(DEC-392 (1)).
+### The block boundary, 2026-12-11: the three runs
 
-**The boundary's runs (placed by the coordinator, 2026-12-11).** At S126's close on an H1, the block boundary plays `adocs/data/S126_boundary.sh`, written on 2026-12-11 by S374's implementer on the coordinator's ruling: `drift`, DEC-258 (3)'s point, HEAD against `1680439`, then S374's near point (`adocs/data/S374_near_drift.sh`), then `ltc`, the DEC-202 reading on the drift point's pair at 32+0.32 and Hash 64, on one HEAD with no commit and no compile between. The reading is taken because the paste moves `LAZY_EVAL_MARGIN` from 275 to 300 in `src/search_params.hpp` (DEC-371 (6)), a margin's value in that file. The script's header is the pre-registration of both of its stages: 57 m at 2110 games an hour and 3 h 45 m at 534, ceilings 7200 s and 27360 s. It is an estimate, never a verdict (DEC-202 (3), DEC-108).
+The step's last owed runs (the plan's Open entry; DEC-258 (3), S374's accepts, DEC-202), placed here by the coordinator
+on 2026-12-11 and played by the coordinator that morning: `adocs/data/S126_boundary.sh drift`, then
+`adocs/data/S374_near_drift.sh near`, then `S126_boundary.sh ltc`, all three on HEAD `0dca1a57` (the commit after the
+landing `d011b158`; no line of `src/` differs between them), one candidate binary held across them (`id name Chesso
+0dca1a5 native`, bench 4299093), with no commit, no compile and no agent between 03:43 and 09:00. The reading is taken
+because the paste moves `LAZY_EVAL_MARGIN` from 275 to 300 in `src/search_params.hpp` (DEC-371 (6)), a margin's value in
+that file. `S126_boundary.sh`'s header is the pre-registration of its two stages (57 m at 2110 games an hour and 3 h 45
+m at 534, ceilings 7200 s and 27360 s). The figures below are each script's own print, read again from each run's
+console and directory; the records are `adocs/data/S126_drift.log`, `adocs/data/S374_near.log`,
+`adocs/data/S126_ltc.log`, `adocs/data/S126_boundary_forfeits.txt`, `adocs/data/S126_boundary_bins.txt`,
+`adocs/data/S374_near_forfeits.txt` and `adocs/data/S374_near_bins.txt`; S374's step file has the near point's reading.
+
+| run | pair, control | Elo | nElo | pentanomial | pair variance |
+|---|---|---|---|---|---|
+| drift | `0dca1a5` vs `1680439`, 8+0.08, Hash 16 | 355.35 +/- 19.82 | 508.86 +/- 15.23 | [3,11,102,209,675] | 0.1386 |
+| near | `0dca1a5` vs `81db9a3`, 8+0.08, Hash 16 | 66.46 +/- 11.67 | 88.90 +/- 15.23 | [44,148,342,318,148] | 0.2728 |
+| ltc | `0dca1a5` vs `1680439`, 32+0.32, Hash 64 | 367.23 +/- 19.64 | 551.09 +/- 15.23 | [1,13,77,234,675] | 0.1223 |
+
+2000 games each, 1000 pairs, `books/noob_3moves.epd`. Each run's abort rule held: no `SPRT-RUN-INVALID`
+(`invalid_count.txt` 0), 0 forfeits of 2000 on each side (`tools/forfeit_report.py`, rc 0), DEC-363's bins `S267-BINS:
+STANDS` with no `RATIO` bin; each console ends `SPRT-RUN-DONE full`.
+
+- **The far point** is point 4 of S267's series against `1680439` (`adocs/data/S267_drift.tsv`, its fourth row, verdicts
+  since `S369,S126`, conversions none): 355.35 +/- 19.82, beside point 3 (2026-12-01, `81db9a3`) at 334.88 +/- 18.89. By
+  arithmetic the two differ by +20.47 +/- 27.38. The half-width is `h_old = hypot(h_far4, h_far3)` = `hypot(19.82,
+  18.89)`, computed by the coordinator at the read, not by a tracked script.
+- **The near point** is point 1 of S374's series against `81db9a3` (`adocs/data/S374_drift_near.tsv`, its first row):
+  66.46 +/- 11.67, the half-width inside the pre-registered +/-12.3.
+- **DEC-202's reading at 32+0.32**: nElo 551.09 +/- 15.23 on the far point's pair. Over the far point's 508.86 it reads
+  **1.083 +/- 0.044** (95 %, by the delta method over the two independent intervals), beside S267's 1.055 +/- 0.047 for
+  the same pair at `81db9a3`; the nElo difference is +42.23 +/- 21.54. The ratio is `l/d +/- (l/d) * hypot(hl/l, hd/d)`
+  with `l` the 32+0.32 nElo 551.09, `d` the 8+0.08 nElo 508.86 and `hl`, `hd` their half-widths, 15.23 each, computed by
+  the coordinator at the read, not by a tracked script.
+
+Each is an estimate on a fixed 1000 pairs: not a verdict, not an attribution to S126 or S369, and not a rating (DEC-108,
+DEC-202 (3)); none enters `specs.md`'s measured strength. A regression at the longer control would have opened a
+decision; the reading enters no outcome.
+
+**The far point by S199's rule.** `S126_boundary.sh`'s header pre-registered "S199's reading rule reads it". The rule is
+`adocs/plan_done/S199_drift_match_against_pinned_reference.md`'s "The reading rule, written before the first run": the
+expected point is the previous point plus the logistic Elo point estimates of the verdicts landed since, plus the
+conversions at DEC-083's rate; the half-width is the hypot of the two points' half-widths.
+
+- Expected: point 3's 334.88 + S369's +0.78 + S126's +81.53 (the ledger's estimates; conversions none) = **417.19**.
+- Half-width: `hypot(19.82, 18.89)` = **27.38**. Band: **389.81 to 444.57**.
+- The point, 355.35, is **below the band**, 34.46 under its lower edge.
+- What the rule says follows below the band: the verdicts landed since are the suspects for S183's discount, looked at
+  in the order of their point estimates, S126 (+81.53) then S369 (+0.78); the next step is a decision on which to
+  re-measure; never an automatic revert, never a claim that either was the cause.
+
+**The decision, DEC-423** (the coordinator's, 2026-12-11).
+
+- **The near point in the same form.** The same binary against `81db9a3`, the same regime, 1000 pairs, the same
+  morning: +66.46 +/- 11.67. The reference against itself stands for the previous point, 0 with no interval, so the
+  expected value is the two verdicts' sum, 0.78 + 81.53 = **82.31**, the half-width is the point's own, **11.67**, and
+  the band is **70.64 to 93.98**. The point, 66.46, is **below it too**, 4.18 under its lower edge and 15.85 short of
+  the sum. The sum is of SPRT point estimates, which early stopping biases upward (DEC-063); S126's is +81.53 +/- 19.41
+  after 742 games.
+- Beside these and **not S199's form**: widened by the two verdicts' own SPRT half-widths (19.41 and 3.30), the near
+  band is 82.31 +/- `hypot(11.67, 19.41, 3.30)` = 22.89, 59.42 to 105.20, and holds its point; the far band is 417.19
+  +/- `hypot(27.38, 19.41, 3.30)` = 33.72, 383.47 to 450.91, and its point is still 28.12 below.
+- **Nothing more is re-measured.** A fixed-games run of S126 or of S369 alone against its parent is one more reading of
+  the near kind, at about +/-11.7 for an hour of machine, and cannot settle what is open, which is the next item. No
+  drift point is a verdict on either (DEC-108); S126's H1 is its SPRT's.
+- **The two instruments' disagreement stays open, and no cause is given.** They read the same increment as +20.47 +/-
+  27.38 (far, by difference) and +66.46 +/- 11.67 (near, directly), 45.99 apart against `hypot(11.67, 27.38)` = 29.76.
+  Neither is taken as the right one. It goes into the owner's question on the drift pin (S374), and the next boundary
+  that takes the drift point reads both side by side again if the owner keeps both.
+
+Readings taken at this boundary: the far point by S199's rule (below its band), the near point in the same form (below
+its band), and DEC-202's ratio at 32+0.32 (1.083 +/- 0.044). Each is an estimate, recorded as above.
+
+### The accepts at the close, 2026-12-11, one by one
+
+The header's `accepts:` as the 2026-12-01 amendment replaces it clause by clause (DEC-371, DEC-373), with DEC-376,
+DEC-387 and DEC-393 read into it. Each against what exists now.
+
+- *The corpus* (DEC-349 (5), DEC-371 (1), DEC-373 (2), DEC-387 (1)): S122's law-correct corpus less DEC-373's 406 games
+  and less rule H's games, 6064697 rows of 132716 games, sha256 `8edc7167...` (`adocs/data/S126_filter.txt`,
+  `adocs/data/S126_l2_filter.txt`); the emitted header names that file and digest. **Holds.**
+- *The guard before the fit* (DEC-371 (1), DEC-387 (5)): 12000 fresh games of `f75e546`'s `datagen`, seeds [2027140000,
+  2027152000), read once for the chosen fit: `guard: pass`, d_guard +0.00157327 +/- 0.00009970 against 0.00016401,
+  condition 2 0.00011719 against 0.00037094 (`adocs/data/S126_sprt.sh`'s header, from the reading sha256 `57e90da5...`).
+  **Holds.**
+- *The held-out figure* (DEC-371 (1), DEC-387 (3)): early stopping on the fixed set's qs view less H's games, the fixed
+  file read beside it (+0.00182498 +/- 0.00011482 and +0.00203970); S122's side sample beside it (+0.00096203 +/-
+  0.00009033 by game in the selection). **Holds.** *The density reading*, every qs row of the same training games, read
+  beside the candidate (DEC-371 (1)): **not taken.** `adocs/data/S126_refit.sh`'s header says "Nor the density reading
+  of DEC-371 (1), every qs row of the training games: unbuilt", phase 2's "Still unbuilt or unrun" says the same, and no
+  later section or run output reads it.
+- *The provenance stamp* (S077): the emitted header names engine `f75e546`, the corpus's sha256, rows and bytes, K,
+  seed, split and freeze list (`fit.hpp`, sha256 `858d3a65...`, named in `adocs/data/S126_goldens.txt`'s header).
+  **Holds.**
+- *The SPRT* (DEC-371 (10)): H1 on 2026-12-05, recorded with DEC-220's block in `d011b158` (`adocs/data/S126_sprt.log`).
+  **Holds.**
+- *Early stopping on the held-out split* (DEC-371 (5)): T0 "stopped patience, cap 20000, best epoch 3800, validation
+  0.081218 -> 0.079386, train 0.081924 -> 0.080544" (the fit's `read.txt`): converged by patience before the cap.
+  **Holds.**
+- *A group driven to zero* (DEC-371 (7)): the fit's movement reading prints "movement: 43 groups, 0 zeroed, 0 frozen
+  moved", and the fit's zeroed-group stop (`S126_refit.sh`, `STOP zeroed`) did not fire. **Holds.**
+- *(2) the freeze*: 1125 free, 6 tied, 18 shipped constants frozen and the 65 that do not ship (section "What the refit
+  fitted"). **Holds.** *(3) and (12)*: `--hold-levels`, "levels 8 of 8 mobility levels held by projection" in the
+  emitted header. **Holds.** *(4)*: K 1.3083 fitted once at HEAD's constants and held (`adocs/data/S126_l2_k.log`); the
+  audit before the fit, rank 1084 and nullity 47 as DEC-376 (1) restates it (`adocs/data/S126_l2_audit.txt`). Those
+  clauses hold; the clause "re-read at the candidate as the scale reading" (`kcheck` form) is not taken (see (7)).
+  **(4) does not hold.**
+  *(5) and (14)*: the audit and the linear five's R^2 before the fit (largest 0.9916 on the filtered corpus, frozen, the
+  restart's item 2; phase 2's `adocs/data/S126_ks_r2.txt`) **hold**; after the fit, a near-collinear pair moved apart at
+  flat gain is the coordinator's reading of the movement file by `S126_refit.sh`'s header, and no record of that reading
+  is in the tree. *(13)*: the six shipped ties, 6 cells tied (`adocs/data/S126_ties.txt`). **Holds.** *(6)*: the
+  margin's fixed point, round 1 at 275 picking 300, round 2 holding 300; the clamp binds on 0.142 % of rows against the
+  1.000 % stop (`adocs/data/S126_goldens.txt` section 3). **Holds.**
+- *(7) Reported before and after.* In the tree: K (held, so no ratio at the fit); the fixed set's loss at the start
+  (0.081219 held out, restart section) and the gain at the decided vector; the gain on both side samples by game; the
+  five piece values; the margin and its bound share; the truncation bound and `truncation_scan`'s worst
+  (`adocs/data/S126_goldens.txt` section 10: 102 rows past 2.8, worst 2.875, 0 past their own bound). Per group the L2,
+  the largest move and the columns moved by 1 or more exist in the fit's `movement.txt` (gitignored, 43 groups) and not
+  in the tree. **Not read at all:** K re-read at the candidate (`kcheck` form) and so K's ratio (DEC-371 (4), (7)); the
+  held-out loss at the rounded vector as the engine's exact score (`kcheck`'s census); `feature_audit` at the candidate.
+  `S126_refit.sh`'s header lists all three as the paste's ("NOT HERE, the paste's ... K re-read at the candidate
+  (`kcheck`), ... feature_audit at the candidate"), and neither the paste chain of 2026-12-04, the landing's preparation
+  nor this landing read them; no output of them is under the run directory. **Does not hold.**
+- *(8)*: the filter replaces relabelling; the games adjudicated at 2000 cp stay and are counted (phase 5, item 1).
+  **Holds.**
+- *(9) Guards*: every golden by its script (`adocs/data/S126_goldens.txt` sections 1 to 15); the owner's stops held
+  (`EXACT_FLOOR` 162 against 157, `MATE_IN_THREE_FLOOR` 12 against 11, no mate-carry ceiling rising, section 6 and 7;
+  the 1e-6 recurrence ruled by route 4, DEC-406); `CorrHistMax`'s range with `PAWN` (section 2); the stand-pat cases at
+  offsets from `QUIET_ROOK_EVAL` (section 1); `POSITIONAL_ROOM` green (section 11); `tools/gate_extra.sh` and the Debug
+  self-play on the staged tree before the run (the restart's "2026-12-04, after `gate_extra`" and section 11; the
+  landing's own gate_extra, item 7). **Holds.**
+- *(11) `2026-09-10_adversarial-F24`*: on (6) and the tree's clamp: the clamp differentiated exactly since S262,
+  `tests/test_tuner_gradient.cpp` "the clamp's derivative is exact where it binds" green at `CLAMP_PUSH` +80 on 19 bound
+  rows in five configurations (`adocs/data/S126_route4_tables.txt`), the share 0.142 % at the candidate's margin 300.
+  **Holds.**
+- *`2026-12-01_plan_adversarial-F04`* (`closes:`): its resolution, the full refit on the law-correct corpus as its own
+  SPRT, is the SPRT above, landed in `d011b158`. **Holds.**
+- *The second tier* (DEC-141; the landing moves `src/search_params.hpp`'s `LAZY_EVAL_MARGIN`, which the search reads):
+  the Debug self-play, 8 games at 4+0.04 with `build-debug/src/chesso` on both sides, `Assertion` 0 in the log and the
+  console, on the 2026-12-04 paste on `20a120a`, whose `src/` equals `162777c`'s with the played diff applied, the
+  landed `src/` tree `da365d56` (`adocs/data/S126_goldens.txt` section 11; item 2 above); `tools/gate_extra.sh`, all six
+  stages, `GATE-EXTRA-DONE 6 stages 2947 s` on the landing's staged tree (item 7). No pruning, reduction or extension
+  rule is added, so no new guard or mutant is owed; M06a and the six phase-2 mutants killed (item 6). The evaluation
+  terms' family rule (DEC-259) binds no new term: no term is added (`excludes:`).
+- *`excludes:`*: no term added or changed. **Holds.**
+
+**Not closed.** Three accepts do not hold: DEC-371 (1) (the density reading), (4) (K re-read at the candidate) and (7)
+(K at the candidate and its ratio, the engine's exact-score loss at the rounded vector, `feature_audit` at the
+candidate); and the after-fit collinearity reading of (5) has no record in the tree. They are not re-worded or waived
+here. The coordinator's ruling of 2026-12-11: every reading DEC-371 pre-registered is read before the stamp, none is
+dropped. The step stays in `plan_current/` with no `done:` stamp until all of the following are in the tree.
+
+- **The six readings**, taken at the close by `adocs/data/S126_close_readings.sh`, a script that comes with the close
+  (it is not in the tree yet), with their pre-registration written into this file before the first is run: `k`, K
+  re-read at the candidate and its ratio; `exact`, the held-out loss at the rounded vector as the engine's exact score;
+  `audit`, `feature_audit` at the candidate; `collinear`, (5)'s after-fit check; `movement`, the per-group table as a
+  data file; `density`, DEC-371 (1)'s reading.
+- **K per phase and the score slope** of DEC-379 (3), carried by DEC-387 (6): the figure copied from the selection's
+  `scale.txt`, with that file's sha256.
+- **(7)'s truncation bound**: one sentence stating it beside `truncation_scan`'s worst.
+- **The provenance comment above the piece-square tables in `src/eval_tables.hpp`**: it still names S083's fit and a
+  pawn at 78. It is corrected at the close, a comment-only change.
+- **The archive of the three boundary runs**, the coordinator's at the close (DATA, DEC-235), as
+  `chesso_S126_boundary_2026-12-11.tar.xz`.
+
+The release's gauntlet is S389's (DEC-392 (1)).

@@ -22,10 +22,12 @@ automatic length becomes eight past 2^14 = 16384 objects. Every record before 20
 rulings of 2026-12-10"). Its build stamp reads eight digits, in the first line of each of two records:
 `adocs/data/S423_symbols.txt` "sources at 2f874677-dirty (RELEASE's build-info header)" and
 `adocs/data/S423_bench6.txt` "built from commit 2f874677". Both are read from `generated/chesso_build_info.hpp`,
-which `cmake/build_info.cmake` `head_sha` fills from `git rev-parse --short HEAD` (its `execute_process`). Its parent `c1f26a22` is cited as `c1f26a2` in `2f874677`'s own diff of
-`adocs/status.md`. S126's SPRT of 2026-12-05 named its sides `cand-162777c` and `ref-162777c` (its run directory's
-PGN). What was printed between 20:34 and the S423 build is not recorded, so `2f874677` is the first commit
-recorded at eight. It may not be the first that printed at eight.
+which `cmake/build_info.cmake` `head_sha` fills from `git rev-parse --short HEAD` (its `execute_process`). Its
+parent `c1f26a22` is cited as `c1f26a2` in `2f874677`'s own diff of `adocs/status.md`. S126's SPRT of 2026-12-05
+named its sides `cand-162777c+7e7549ac4688` (a working-tree candidate, `Chesso 162777c-dirty native`) and
+`ref-162777c` (`adocs/data/S126_sprt.log`, its banner and game lines). What was printed between 20:34 and the
+S423 build is not recorded, so `2f874677` is the first commit recorded at eight. It may not be the first that
+printed at eight.
 
 **Inventory, by `git grep` and by reading at `93889755`.** Read, not run, except where marked.
 
@@ -51,10 +53,13 @@ recorded at eight. It may not be the first that printed at eight.
   (`%H`) and the stamp by `tools/ledger.py` `STAMP_SHA`, which is 7.
 - `adocs/data/S126_boundary.sh` and `adocs/data/S374_near_drift.sh` (S374) export `core.abbrev=7`, so they find the
   2026-12-01 builds.
-- 84 scripts under `adocs/data/` derive a short name with `rev-parse --short` or `%h`, almost all in banners and
-  labels. The ones an open step names are `S083_sprt.sh`, `S122_sprt.sh`, `S126_refit.sh`, `S126_sprt.sh` (S126),
-  `S099_sprt.sh` (S385), `S102_census.sh`, `S124_screen.sh` (S102), `S152_reading.sh` (S371), `S199_drift.sh`,
-  `S267_reading.sh` (S374), `S266_census.sh` (S266) and `S358_archive_table.py` (S424, S432, S435, S438, S439).
+- 85 scripts under `adocs/data/` derive a short name with `rev-parse --short` or `%h`, almost all in banners and
+  labels: `git grep -l -E 'rev-parse --short|%h' 93889755 -- 'adocs/data/*.sh' 'adocs/data/*.py' | wc -l` prints
+  85 (the six that match `%h` and not `rev-parse --short` use it as a git log format); at `0dca1a57`, with
+  S374's three scripts, it prints 88. The ones an open step names are `S083_sprt.sh`, `S122_sprt.sh`,
+  `S126_refit.sh`, `S126_sprt.sh` (S126), `S099_sprt.sh` (S385), `S102_census.sh`, `S124_screen.sh` (S102),
+  `S152_reading.sh` (S371), `S199_drift.sh`, `S267_reading.sh` (S374), `S266_census.sh` (S266) and
+  `S358_archive_table.py` (S424, S432, S435, S438, S439).
   Of these, `S199_drift.sh` and `S267_reading.sh` hold a reference by name:
   - `S199_drift.sh` passes `REF=f548ff4`, which plays a fresh `.ref-builds/f548ff4f`.
   - `adocs/data/S267_reading.sh` `ref_sha256` (its drift and ltc branch, which loops over both sides) checks and

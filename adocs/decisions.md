@@ -19984,3 +19984,53 @@ Decision:     By the coordinator under the owner's delegation of engine matters,
               spelling in its stamp. It stands until S451 settles how the harness spells a short name.
 Why:          `git rev-parse --short` prints eight digits here since 2026-12-10, and under eight no pinned
               reference could be held to its recorded sha256 and the series' `ref` column would change.
+
+## DEC-423  2026-12-11  S126's far drift point reads below S199's band and the near point below its own by less; nothing more is re-measured, and the two instruments' disagreement is carried to the next boundary
+Tags:         measurement, drift, reading-rule, boundary, s126, s369, s374, s199, s183, s267, dec-108, dec-143,
+              dec-202, dec-258, dec-063, dec-371
+Decision:     By the coordinator under the owner's delegation of engine matters, 2026-12-11, shown to the owner,
+              who may reverse it; on the fast check's finding that the boundary's first run was pre-registered as
+              read by S199's rule and had not been.
+              (1) **The far point by S199's rule.** Point 4 of the series against `1680439` (`0dca1a5`, 2026-12-11)
+              is 355.35 +/- 19.82. Expected: point 3's 334.88 plus the verdicts landed since, S369's +0.78 and
+              S126's +81.53, 417.19; half-width `hypot(19.82, 18.89)` = 27.38; the band 389.81 to 444.57. **The
+              point is below the band**, 34.46 under its lower edge. By the rule S126 and S369, in that order, are
+              the suspects, the next step is a decision on what to re-measure, nothing reverts and no cause is
+              claimed for either.
+              (2) **The near point in the same form.** The same binary against `81db9a3`, the same regime, 1000
+              fixed pairs the same morning: +66.46 +/- 11.67. The reference against itself stands for the previous
+              point, 0 with no interval, so the expected value is the two verdicts' sum, 82.31, the half-width the
+              point's own, 11.67, and the band 70.64 to 93.98. **The near point is below it too**, 4.18 under its
+              lower edge and 15.85 short of the sum. The sum is of SPRT point estimates, which early stopping
+              biases upward (DEC-063); S126's is +81.53 +/- 19.41 after 742 games. Beside it and not S199's form:
+              widened by the two verdicts' own intervals the near band is 82.31 +/- 22.89, 59.42 to 105.20, and
+              holds the point, and the far band 417.19 +/- 33.72, 383.47 to 450.91, still leaves its point 28.12
+              below.
+              (3) **Nothing more is re-measured.** A fixed-games run of S126 or of S369 alone against its parent
+              is one more reading of the near kind, at about +/-11.7 for an hour of machine: it would estimate
+              again a size the near point already gives for the two together, and it cannot settle what is open,
+              which is (4). No drift point is a verdict on either (DEC-108); S126's H1 is its SPRT's.
+              (4) **No cause is given, and the instruments' disagreement stays open.** The two read the same
+              increment as +20.47 +/- 27.38 (far, by difference) and +66.46 +/- 11.67 (near, directly), 45.99
+              apart against 29.76. Neither is taken as the right one here. It goes into the owner's question on
+              the drift pin (S374), and the next boundary that takes the drift point reads both side by side
+              again if the owner keeps both.
+              (5) **No figure of the plan moves.** The ledger is unchanged; "Where chesso stands" takes the three
+              readings as a dated note; the rating is the release gauntlet's (S389), not any of these (DEC-108,
+              DEC-202 (3)).
+Why:          The rule asks for a decision and never an automatic revert, and a re-run of either suspect alone is
+              a reading of the kind already in hand that cannot say why the two instruments disagree.
+
+## DEC-424  2026-12-11  The drift keeps both pins, `1680439` and `81db9a3`, at the next boundary that takes the point; the owner looks at it again later
+Tags:         measurement, drift, pin, boundary, s374, s126, s267, dec-258, dec-423, dec-265
+Decision:     By the owner, 2026-12-11, answering S374's choice (a) as the coordinator put it to him that morning
+              with three options (A, keep both pins; B, move the pin to `81db9a3`; C, no near point): "La mia
+              risposta e' A ma rivalutare dopo in po." He added that the detail of the question was beyond what he
+              could follow at that point and that he relied on the coordinator's recommendation, which was A.
+              (1) DEC-258 (3)'s pin stays `1680439` and the near series against `81db9a3` continues beside it:
+              each boundary that takes the drift point plays both on one HEAD binary, as on 2026-12-11.
+              (2) The choice is looked at again. The coordinator brings it back after the next boundary that
+              plays both, with what the two boundaries showed about DEC-423 (4)'s disagreement, in plain words;
+              that moment is the coordinator's reading of "after a while", and the owner may name another.
+Why:          Only a second boundary with both points can show whether the two instruments' 45.99 gap repeats,
+              and it costs about an hour.

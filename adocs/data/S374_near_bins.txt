@@ -1,0 +1,14 @@
+# S374's near drift point, HEAD 0dca1a5 against 81db9a3, 8+0.08, Hash 16, noob_3moves.epd, 2026-12-11: DEC-363's bins, the abort rule (4)'s reading. The command, its path relative to the main tree, then the run's bins.txt verbatim. Node rates and counts only.
+$ python3 -I -B adocs/data/S267_bins.py .tuning/s374_near_20261211_043531/games.pgn
+2000 games; the run: cand 1921.2 knps, ref 1931.7 knps, cand/ref -0.55 %
+  2026-12-11 04:30  130 games  cand  1944 knps (+1.19 %)  ref  1957 knps (+1.32 %)  cand/ref -0.68 %
+  2026-12-11 04:40  353 games  cand  1898 knps (-1.22 %)  ref  1914 knps (-0.93 %)  cand/ref -0.84 %
+  2026-12-11 04:50  336 games  cand  1933 knps (+0.61 %)  ref  1936 knps (+0.20 %)  cand/ref -0.14 %
+  2026-12-11 05:00  337 games  cand  1927 knps (+0.28 %)  ref  1939 knps (+0.35 %)  cand/ref -0.61 %
+  2026-12-11 05:10  344 games  cand  1910 knps (-0.59 %)  ref  1926 knps (-0.27 %)  cand/ref -0.86 %
+  2026-12-11 05:20  345 games  cand  1917 knps (-0.22 %)  ref  1926 knps (-0.30 %)  cand/ref -0.47 %
+  2026-12-11 05:30  155 games  cand  1951 knps (+1.54 %)  ref  1951 knps (+0.98 %)  cand/ref +0.01 %
+7 bins; cand/ref sd 0.31 % about the run's -0.55 %
+bins LOW: none
+bins RATIO: none
+S267-BINS: STANDS

@@ -1,0 +1,13 @@
+# S126's block boundary, the per-side forfeit census of its two runs against 1680439 (the abort rule (2): over 1.0 % of a side's games voids). Each block: the command, its path relative to the main tree, then the run's forfeits.txt verbatim.
+
+## drift: HEAD 0dca1a5 against 1680439, 8+0.08, Hash 16, noob_3moves.epd, read 2026-12-11
+$ python3 -B tools/forfeit_report.py .tuning/s126_drift_20261211_034341/games.pgn --max-pct 1.0; echo rc=$?
+  cand-0dca1a5      2000 games, 0 forfeits, 0.00 %
+  ref-1680439       2000 games, 0 forfeits, 0.00 %
+rc=0
+
+## ltc: HEAD 0dca1a5 against 1680439, 32+0.32, Hash 64, noob_3moves.epd, read 2026-12-11
+$ python3 -B tools/forfeit_report.py .tuning/s126_ltc_20261211_053520/games.pgn --max-pct 1.0; echo rc=$?
+  cand-0dca1a5      2000 games, 0 forfeits, 0.00 %
+  ref-1680439       2000 games, 0 forfeits, 0.00 %
+rc=0
