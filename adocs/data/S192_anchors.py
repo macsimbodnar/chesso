@@ -129,12 +129,19 @@ KS = {  # king_safety_feature_t's order
 #             at F, mop-up moves every case with a lone king against a rook or
 #             a queen: the rook on d1 585 -> 820 (cheap 578 -> 813), the queen
 #             1023 -> 1358, Kh7 -573 -> -706 and the quiet evasion -521 -> -710,
-#             no case's E1 picking a cell (adocs/data/S369_goldens.txt)
+#             no case's E1 picking a cell (adocs/data/S369_goldens.txt). S126's
+#             refit, every shipped constant fitted at once, reproduced all ten at
+#             20a120a's weights first and moved nine on the pasted tree: the pawn
+#             on e2 107 -> 106, the knight 283 -> 254, the bishop 353 -> 314, the
+#             rook on d1 820 -> 777 (cheap 813 -> 814), the queen 1358 -> 1347,
+#             Re8 247 -> 271, Kh7 -706 -> -628 and the quiet evasion -710 -> -679
+#             (adocs/data/S126_goldens.txt section 1); the anchors here moved to
+#             them at S126's landing, 2026-12-11 (section 15)
 CASES = [
     dict(
         title="pawn on e2",
         fen="4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
-        anchors={"evaluate": 107},   # test_evaluation.cpp "each piece is worth what the tables say"
+        anchors={"evaluate": 106},   # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
         phase=0,
         material=[("PAWN", 1)],
@@ -167,7 +174,7 @@ CASES = [
     dict(
         title="knight on b1",
         fen="4k3/8/8/8/8/8/8/1N2K3 w - - 0 1",
-        anchors={"evaluate": 283},   # test_evaluation.cpp "each piece is worth what the tables say"
+        anchors={"evaluate": 254},   # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
         phase=1,
         material=[("KNIGHT", 1)],
@@ -190,7 +197,7 @@ CASES = [
     dict(
         title="bishop on c1",
         fen="4k3/8/8/8/8/8/8/2B1K3 w - - 0 1",
-        anchors={"evaluate": 353},   # test_evaluation.cpp "each piece is worth what the tables say"
+        anchors={"evaluate": 314},   # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
         phase=1,
         material=[("BISHOP", 1)],
@@ -214,7 +221,7 @@ CASES = [
     dict(
         title="rook on d1",
         fen="4k3/8/8/8/8/8/8/3RK3 w - - 0 1",
-        anchors={"evaluate": 820, "cheap": 813},   # test_evaluation.cpp "each piece is worth what the tables say";
+        anchors={"evaluate": 777, "cheap": 814},   # test_evaluation.cpp "each piece is worth what the tables say";
         # test_search.cpp "a quiet position stands pat" and eight more sites
         stm="w",
         phase=2,
@@ -244,7 +251,7 @@ CASES = [
     dict(
         title="queen on d1",
         fen="4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
-        anchors={"evaluate": 1358},  # test_evaluation.cpp "each piece is worth what the tables say"
+        anchors={"evaluate": 1347},  # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
         phase=4,
         material=[("QUEEN", 1)],
@@ -295,7 +302,7 @@ CASES = [
     dict(
         title="black in check, Re8",
         fen="4R1k1/5ppp/8/8/q7/8/8/4R1K1 b - - 0 1",
-        anchors={"evaluate": 247},   # test_search.cpp "a side in check may not stand pat"
+        anchors={"evaluate": 271},   # test_search.cpp "a side in check may not stand pat"
         stm="b",
         phase=8,  # two white rooks and one black queen
         material=[("ROOK", 2), ("QUEEN", -1), ("PAWN", -3)],
@@ -354,7 +361,7 @@ CASES = [
     dict(
         title="black a rook down, Kh7",
         fen="8/7k/8/8/8/8/R7/K7 b - - 3 2",
-        anchors={"evaluate": -706},  # test_search.cpp "the losing side takes an available repetition"
+        anchors={"evaluate": -628},  # test_search.cpp "the losing side takes an available repetition"
         stm="b",
         phase=2,
         material=[("ROOK", 1)],
@@ -496,7 +503,7 @@ LEAVES = [
     ),
 ]
 
-QUIESCE_IN_CHECK = -710  # test_search.cpp
+QUIESCE_IN_CHECK = -679  # test_search.cpp
 # "a quiet evasion is a legal answer to a check", on the shipped weights
 
 

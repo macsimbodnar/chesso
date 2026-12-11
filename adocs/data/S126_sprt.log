@@ -1,0 +1,1851 @@
+feasible  /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp held by REF's proofs (29612 32767), stopped under the proofs of f75e546
+guard     passed (/home/max/ws/chesso/.tuning/s126/l2/fit/guard/reading.txt), recorded in /home/max/ws/chesso/.tuning/s126/l2/sample/reads.txt, for the fit /home/max/ws/chesso/.tuning/s126/l2/select/select.txt chose, under REF's proofs
+params-check: code REF's but LazyEvalMargin 300 and CorrHistMax's top 99 = PAWN; 6 comment(s) changed, each sentence naming the pawn
+paste-check: every value the candidate emits is the tree's, the frozen ones REF's (162777c)
+src-check: src/eval_tables.hpp, src/evaluation.cpp are REF's (162777c) with /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp applied, token for token and word for word in the comments; layout aside, nothing else
+Building reference 162777c ...
+Preparing worktree (detached HEAD 162777c)
+-- Arch native (-march=native) -- THIS MACHINE ONLY, never distributed
+-- Branch padding on (-Wa,-mbranches-within-32B-boundaries)
+-- Sanitizer OFF
+-- Tune build OFF
+-- PGO off
+-- Test timeout 60s (build type Release)
+candidate  162777c  2026-12-04  + uncommitted changes
+diff       /home/max/ws/chesso/.tuning/sprt_s126_20261205_112159/candidate.diff  blob 7e7549ac4688
+reference  162777c  2026-12-04
+config     arch native  tune off
+padding    cand on  ref on
+tc 8+0.08  hash 16  concurrency 12 of 12 cores
+book       noob_3moves.epd
+seed       20261205112159
+bounds     elo0=0 elo1=5 alpha=0.05 beta=0.05
+cap        20950 rounds, 41900 games, from SPRT_ROUNDS; no bound by then is no verdict
+out        /home/max/ws/chesso/.tuning/sprt_s126_20261205_112159
+
+id name    cand-162777c+7e7549ac4688  Chesso 162777c-dirty native
+id name    ref-162777c  Chesso 162777c native
+
+Indexing opening suite...
+Started game 1 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Started game 3 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Started game 6 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Started game 8 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Started game 5 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Started game 4 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Started game 2 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Started game 9 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Started game 7 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Started game 10 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Started game 11 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Started game 12 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 3 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 13 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 8 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 14 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 11 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 15 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 7 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 16 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 6 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 17 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 4 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 18 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 5 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 19 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 12 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 20 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 14 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 21 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 10 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 22 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 2 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 23 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 13 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 24 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 9 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 25 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 16 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 26 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 1 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 27 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 18 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 28 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 21 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 29 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 17 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 30 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 15 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 31 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 20 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 32 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 19 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: -0.00 +/- 68.99, nElo: 0.00 +/- 152.27
+LOS: 50.00 %, DrawRatio: 60.00 %, PairsRatio: 1.00
+Games: 20, Wins: 5, Losses: 5, Draws: 10, Points: 10.0 (50.00 %)
+Ptnml(0-2): [0, 2, 6, 2, 0], WL/DD Ratio: 1.00
+LLR: -0.00 (-0.1%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 33 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 25 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 34 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 22 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 35 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 23 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 36 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 29 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 37 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 27 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 38 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 24 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 39 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 33 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 40 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 26 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 41 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 34 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 42 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 35 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 43 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 30 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 44 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 31 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 45 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 28 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 46 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 32 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 47 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 36 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 48 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 40 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 49 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 39 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 74.25 +/- 67.60, nElo: 126.87 +/- 110.47
+LOS: 98.78 %, DrawRatio: 47.37 %, PairsRatio: 4.00
+Games: 38, Wins: 14, Losses: 6, Draws: 18, Points: 23.0 (60.53 %)
+Ptnml(0-2): [0, 2, 9, 6, 2], WL/DD Ratio: 0.80
+LLR: 0.17 (5.9%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 50 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 38 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 51 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 45 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 52 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 41 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 53 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 37 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 54 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 43 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 55 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 42 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 56 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 46 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 57 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 49 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 58 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 50 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 59 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 44 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 60 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 48 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 61 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 52 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 62 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 55 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 63 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 56 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 64 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 57 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 65 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 53 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 66 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 59 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 67 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 47 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 68 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 51 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 69 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 54 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 70 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 60 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 54.35 +/- 54.56, nElo: 91.34 +/- 89.41
+LOS: 97.74 %, DrawRatio: 51.72 %, PairsRatio: 3.67
+Games: 58, Wins: 22, Losses: 13, Draws: 23, Points: 33.5 (57.76 %)
+Ptnml(0-2): [1, 2, 15, 9, 2], WL/DD Ratio: 1.50
+LLR: 0.19 (6.3%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 71 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 58 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 72 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 63 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 73 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 65 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 74 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 61 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 75 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 64 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 76 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 69 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 77 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 62 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 78 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 68 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 79 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 66 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 80 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 71 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 81 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 73 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 82 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 74 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 83 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 67 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 84 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 72 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 85 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 75 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 86 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 79 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 87 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 70 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 88 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 77 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 89 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 78 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 90 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 76 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 91 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 81 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 92 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 82 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 93 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 80 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 81.99 +/- 46.93, nElo: 137.29 +/- 75.20
+LOS: 99.98 %, DrawRatio: 46.34 %, PairsRatio: 6.33
+Games: 82, Wins: 34, Losses: 15, Draws: 33, Points: 50.5 (61.59 %)
+Ptnml(0-2): [1, 2, 19, 15, 4], WL/DD Ratio: 1.38
+LLR: 0.36 (12.1%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 94 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 85 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 95 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 83 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 96 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 88 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 97 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 84 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 98 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 91 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 99 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 90 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 100 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 87 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 101 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 86 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 102 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 93 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 103 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 95 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 104 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 96 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 105 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 100 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 106 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 98 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 107 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 92 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 108 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 97 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 109 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 101 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 110 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 99 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 73.46 +/- 44.56, nElo: 118.75 +/- 69.50
+LOS: 99.96 %, DrawRatio: 45.83 %, PairsRatio: 4.20
+Games: 96, Wins: 40, Losses: 20, Draws: 36, Points: 58.0 (60.42 %)
+Ptnml(0-2): [1, 4, 22, 16, 5], WL/DD Ratio: 1.75
+LLR: 0.39 (13.3%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 111 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 89 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 112 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 102 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 113 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 94 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 114 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 107 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 115 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 105 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 116 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 110 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 117 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 104 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 118 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 112 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 119 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 103 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 120 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 111 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 121 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 109 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 122 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 108 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 123 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 106 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 124 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 116 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 125 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 114 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 126 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 113 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 127 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 118 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 128 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 115 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 129 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 117 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 130 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 121 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 131 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 119 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 132 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 127 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 133 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 123 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 134 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 124 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 135 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 122 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 136 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 125 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 137 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 128 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 138 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 126 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 139 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 130 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 140 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 129 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 141 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 120 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 78.83 +/- 45.78, nElo: 107.11 +/- 59.72
+LOS: 99.98 %, DrawRatio: 40.00 %, PairsRatio: 3.33
+Games: 130, Wins: 55, Losses: 26, Draws: 49, Points: 79.5 (61.15 %)
+Ptnml(0-2): [3, 6, 26, 19, 11], WL/DD Ratio: 1.17
+LLR: 0.50 (17.0%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 142 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 131 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 143 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 135 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 144 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 136 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 145 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 132 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 146 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 138 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 147 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 140 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 148 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 141 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 149 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 144 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 150 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 133 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 151 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 148 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 152 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 142 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 153 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 137 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 154 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 143 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 155 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 139 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 64.34 +/- 45.34, nElo: 83.47 +/- 57.14
+LOS: 99.79 %, DrawRatio: 38.03 %, PairsRatio: 2.38
+Games: 142, Wins: 58, Losses: 32, Draws: 52, Points: 84.0 (59.15 %)
+Ptnml(0-2): [4, 9, 27, 19, 12], WL/DD Ratio: 1.25
+LLR: 0.45 (15.1%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 156 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 145 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 157 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 146 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 158 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 149 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 159 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 134 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 160 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 150 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 161 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 153 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 162 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 147 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 163 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 154 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 164 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 155 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 165 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 157 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 166 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 151 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 167 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 152 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 168 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 159 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 169 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 164 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 170 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 156 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 171 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 168 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 172 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 160 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 69.06 +/- 43.44, nElo: 88.93 +/- 54.17
+LOS: 99.94 %, DrawRatio: 39.24 %, PairsRatio: 2.43
+Games: 158, Wins: 65, Losses: 34, Draws: 59, Points: 94.5 (59.81 %)
+Ptnml(0-2): [4, 10, 31, 19, 15], WL/DD Ratio: 1.07
+LLR: 0.53 (18.0%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 173 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 158 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 174 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 163 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 175 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 162 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 176 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 165 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 177 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 161 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 178 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 170 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 179 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 171 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 180 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 167 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 181 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 166 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 182 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 176 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 183 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 179 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 184 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 174 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 185 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 177 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 186 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 173 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 187 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 172 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 188 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 175 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 189 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 178 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 190 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 180 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 67.19 +/- 40.10, nElo: 88.10 +/- 51.04
+LOS: 99.96 %, DrawRatio: 39.33 %, PairsRatio: 2.38
+Games: 178, Wins: 72, Losses: 38, Draws: 68, Points: 106.0 (59.55 %)
+Ptnml(0-2): [4, 12, 35, 22, 16], WL/DD Ratio: 1.06
+LLR: 0.59 (20.2%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 191 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 184 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 192 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 183 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 193 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 182 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 194 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 186 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 195 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 185 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 196 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 181 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 197 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 169 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 198 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 189 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 199 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 190 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 200 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 193 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 201 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 191 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 202 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 192 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 203 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 188 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 204 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 187 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 205 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 194 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 206 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 197 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 207 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 204 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 208 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 196 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 209 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 199 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 210 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 198 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 211 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 195 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 212 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 202 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 213 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 200 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 74.06 +/- 37.93, nElo: 97.34 +/- 48.15
+LOS: 100.00 %, DrawRatio: 36.00 %, PairsRatio: 2.56
+Games: 200, Wins: 83, Losses: 41, Draws: 76, Points: 121.0 (60.50 %)
+Ptnml(0-2): [4, 14, 36, 28, 18], WL/DD Ratio: 1.12
+LLR: 0.73 (24.7%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 214 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 201 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 215 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 203 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 216 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 213 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 217 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 210 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 218 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 207 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 219 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 205 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 220 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 209 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 221 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 211 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 222 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 206 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 223 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 208 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 224 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 214 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 225 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 216 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 226 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 212 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 227 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 219 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 228 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 217 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 229 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 221 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 230 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 218 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 231 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 223 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 232 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 222 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 233 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 225 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 234 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 226 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 235 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 228 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 236 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 230 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 237 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 231 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 238 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 227 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 239 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 220 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 77.25 +/- 35.34, nElo: 103.17 +/- 45.50
+LOS: 100.00 %, DrawRatio: 36.61 %, PairsRatio: 2.74
+Games: 224, Wins: 93, Losses: 44, Draws: 87, Points: 136.5 (60.94 %)
+Ptnml(0-2): [4, 15, 41, 32, 20], WL/DD Ratio: 1.05
+LLR: 0.86 (29.1%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 240 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 229 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 241 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 233 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 242 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 215 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 243 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 232 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 244 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 235 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 245 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 224 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 246 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 234 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 247 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 236 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 248 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 239 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 249 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 241 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 250 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 237 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 251 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 243 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 252 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 249 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 253 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 244 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 254 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 245 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 255 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 240 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 68.93 +/- 34.35, nElo: 90.86 +/- 43.96
+LOS: 100.00 %, DrawRatio: 35.00 %, PairsRatio: 2.39
+Games: 240, Wins: 96, Losses: 49, Draws: 95, Points: 143.5 (59.79 %)
+Ptnml(0-2): [5, 18, 42, 35, 20], WL/DD Ratio: 1.00
+LLR: 0.82 (27.9%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 256 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 242 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 257 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 246 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 258 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 238 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 259 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 248 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 260 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 247 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 261 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 250 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 262 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 251 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 263 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 253 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 264 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 256 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 265 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 254 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 266 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 259 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 267 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 252 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 268 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 258 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 269 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 255 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 270 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 262 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 271 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 260 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 73.81 +/- 33.40, nElo: 96.87 +/- 42.39
+LOS: 100.00 %, DrawRatio: 34.88 %, PairsRatio: 2.50
+Games: 258, Wins: 104, Losses: 50, Draws: 104, Points: 156.0 (60.47 %)
+Ptnml(0-2): [5, 19, 45, 37, 23], WL/DD Ratio: 0.88
+LLR: 0.94 (31.8%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 272 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 263 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 273 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 257 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 274 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 266 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 275 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 261 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 276 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 271 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 277 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 265 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 278 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 267 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 279 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 272 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 280 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 268 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 281 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 269 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 282 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 274 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 283 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 270 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 284 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 264 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 285 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 273 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 286 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 275 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 287 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 276 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 288 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 278 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 289 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 279 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 290 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 280 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 73.57 +/- 32.28, nElo: 96.21 +/- 40.84
+LOS: 100.00 %, DrawRatio: 33.81 %, PairsRatio: 2.41
+Games: 278, Wins: 112, Losses: 54, Draws: 112, Points: 168.0 (60.43 %)
+Ptnml(0-2): [5, 22, 47, 40, 25], WL/DD Ratio: 0.88
+LLR: 1.01 (34.3%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 291 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 282 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 292 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 283 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 293 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 288 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 294 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 285 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 295 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 287 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 296 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 284 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 297 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 290 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 298 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 289 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 299 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 277 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 300 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 286 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 301 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 281 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 302 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 291 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 303 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 297 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 304 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 298 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 305 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 292 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 306 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 294 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 307 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 296 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 308 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 300 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 309 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 299 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 77.56 +/- 31.47, nElo: 101.14 +/- 39.58
+LOS: 100.00 %, DrawRatio: 33.78 %, PairsRatio: 2.50
+Games: 296, Wins: 120, Losses: 55, Draws: 121, Points: 180.5 (60.98 %)
+Ptnml(0-2): [5, 23, 50, 42, 28], WL/DD Ratio: 0.79
+LLR: 1.13 (38.3%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 310 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 293 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 311 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 295 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 312 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 303 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 313 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 305 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 314 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 304 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 315 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 306 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 316 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 309 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 317 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 307 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 318 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 302 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 319 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 312 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 320 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 301 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 321 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 308 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 322 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 310 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 323 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 311 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 324 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 315 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 325 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 319 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 326 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 314 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 327 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 317 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 328 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 320 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 81.11 +/- 30.37, nElo: 106.72 +/- 38.43
+LOS: 100.00 %, DrawRatio: 34.39 %, PairsRatio: 2.68
+Games: 314, Wins: 130, Losses: 58, Draws: 126, Points: 193.0 (61.46 %)
+Ptnml(0-2): [5, 23, 54, 45, 30], WL/DD Ratio: 0.86
+LLR: 1.25 (42.4%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 329 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 313 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 330 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 318 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 331 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 321 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 332 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 324 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 333 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 322 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 334 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 316 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 335 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 323 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 336 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 325 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 337 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 326 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 338 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 327 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 339 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 329 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 340 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 328 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 341 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 332 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 342 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 330 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 343 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 337 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 344 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 331 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 345 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 334 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 346 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 335 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 347 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 338 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 348 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 336 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 349 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 333 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 350 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 341 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 351 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 340 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 352 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 343 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 353 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 339 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 77.92 +/- 28.78, nElo: 103.64 +/- 36.93
+LOS: 100.00 %, DrawRatio: 34.71 %, PairsRatio: 2.58
+Games: 340, Wins: 139, Losses: 64, Draws: 137, Points: 207.5 (61.03 %)
+Ptnml(0-2): [5, 26, 59, 49, 31], WL/DD Ratio: 0.90
+LLR: 1.32 (44.9%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 354 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 342 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 355 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 348 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 356 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 349 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 357 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 345 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 358 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 352 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 359 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 344 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 360 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 353 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 361 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 355 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 362 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 347 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 363 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 350 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 364 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 346 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 365 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 351 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 366 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 354 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 367 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 356 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 368 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 361 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 369 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 357 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 370 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 360 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 371 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 358 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 372 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 365 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 373 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 363 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 374 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 364 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 375 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 359 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 78.07 +/- 27.37, nElo: 105.80 +/- 35.79
+LOS: 100.00 %, DrawRatio: 34.81 %, PairsRatio: 2.69
+Games: 362, Wins: 149, Losses: 69, Draws: 144, Points: 221.0 (61.05 %)
+Ptnml(0-2): [5, 27, 63, 55, 31], WL/DD Ratio: 1.03
+LLR: 1.43 (48.5%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 376 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 366 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 377 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 368 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 378 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 369 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 379 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 362 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 380 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 371 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 381 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 373 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 382 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 372 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 383 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 370 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 384 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 375 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 385 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 367 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 386 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 376 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 387 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 374 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 388 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 379 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 389 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 383 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 390 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 377 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 391 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 385 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 392 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 382 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 393 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 380 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 77.55 +/- 26.87, nElo: 104.74 +/- 35.02
+LOS: 100.00 %, DrawRatio: 34.92 %, PairsRatio: 2.73
+Games: 378, Wins: 156, Losses: 73, Draws: 149, Points: 230.5 (60.98 %)
+Ptnml(0-2): [6, 27, 66, 58, 32], WL/DD Ratio: 1.06
+LLR: 1.47 (49.8%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 394 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 378 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 395 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 384 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 396 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 387 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 397 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 393 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 398 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 388 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 399 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 381 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 400 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 389 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 401 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 396 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 402 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 386 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 403 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 390 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 404 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 391 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 405 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 392 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 406 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 395 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 407 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 397 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 408 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 402 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 409 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 394 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 410 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 400 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 411 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 399 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 78.11 +/- 26.32, nElo: 104.99 +/- 34.13
+LOS: 100.00 %, DrawRatio: 33.67 %, PairsRatio: 2.67
+Games: 398, Wins: 165, Losses: 77, Draws: 156, Points: 243.0 (61.06 %)
+Ptnml(0-2): [6, 30, 67, 62, 34], WL/DD Ratio: 1.09
+LLR: 1.55 (52.8%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 412 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 404 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 413 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 401 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 414 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 403 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 415 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 405 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 416 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 406 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 417 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 408 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 418 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 409 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 419 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 398 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 420 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 410 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 421 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 407 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 422 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 415 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 423 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 412 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 424 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 417 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 425 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 411 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 426 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 413 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 427 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 416 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 428 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 421 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 429 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 414 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 430 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 420 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 431 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 418 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 432 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 419 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 79.97 +/- 25.97, nElo: 106.19 +/- 33.23
+LOS: 100.00 %, DrawRatio: 32.86 %, PairsRatio: 2.71
+Games: 420, Wins: 177, Losses: 82, Draws: 161, Points: 257.5 (61.31 %)
+Ptnml(0-2): [7, 31, 69, 66, 37], WL/DD Ratio: 1.16
+LLR: 1.65 (56.0%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 433 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 425 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 434 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 423 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 435 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 424 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 436 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 422 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 437 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 427 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 438 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 428 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 439 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 429 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 440 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 431 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 441 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 426 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 442 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 432 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 443 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 430 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 444 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 436 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 445 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 435 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 446 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 433 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 447 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 437 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 448 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 442 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 449 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 439 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 450 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 444 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 451 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 447 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 452 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 445 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 453 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 440 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 79.45 +/- 25.32, nElo: 106.16 +/- 32.61
+LOS: 100.00 %, DrawRatio: 33.49 %, PairsRatio: 2.72
+Games: 436, Wins: 185, Losses: 87, Draws: 164, Points: 267.0 (61.24 %)
+Ptnml(0-2): [7, 32, 73, 68, 38], WL/DD Ratio: 1.28
+LLR: 1.71 (58.2%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 454 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 441 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 455 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 434 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 456 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 449 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 457 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 443 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 458 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 446 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 459 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 438 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 460 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 448 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 461 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 455 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 462 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 452 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 463 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 456 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 464 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 450 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 465 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 454 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 466 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 458 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 467 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 457 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 468 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 460 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 469 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 451 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 470 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 453 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 471 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 459 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 84.72 +/- 24.54, nElo: 114.22 +/- 31.75
+LOS: 100.00 %, DrawRatio: 32.61 %, PairsRatio: 2.97
+Games: 460, Wins: 198, Losses: 88, Draws: 174, Points: 285.0 (61.96 %)
+Ptnml(0-2): [7, 32, 75, 76, 40], WL/DD Ratio: 1.27
+LLR: 1.91 (64.9%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 472 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 462 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 473 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 466 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 474 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 464 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 475 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 465 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 476 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 463 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 477 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 468 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 478 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 470 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 479 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 461 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 480 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 475 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 481 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 472 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 482 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 469 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 483 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 467 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 484 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 473 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 485 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 471 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 486 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 484 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 487 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 476 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 488 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 474 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 489 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 481 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 490 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 479 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 491 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 482 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 492 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 478 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 493 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 477 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 494 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 485 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 495 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 488 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 496 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 480 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.76 +/- 23.99, nElo: 112.74 +/- 31.02
+LOS: 100.00 %, DrawRatio: 32.37 %, PairsRatio: 2.88
+Games: 482, Wins: 205, Losses: 91, Draws: 186, Points: 298.0 (61.83 %)
+Ptnml(0-2): [7, 35, 78, 79, 42], WL/DD Ratio: 1.17
+LLR: 1.99 (67.5%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 497 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 486 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 498 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 491 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 499 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 483 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 500 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 489 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 501 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 490 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 502 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 493 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 503 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 501 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 504 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 492 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 505 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 487 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 506 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 494 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 507 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 497 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 508 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 495 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 509 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 499 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 510 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 504 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 511 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 500 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.53 +/- 23.57, nElo: 112.81 +/- 30.58
+LOS: 100.00 %, DrawRatio: 32.66 %, PairsRatio: 2.88
+Games: 496, Wins: 210, Losses: 93, Draws: 193, Points: 306.5 (61.79 %)
+Ptnml(0-2): [7, 36, 81, 81, 43], WL/DD Ratio: 1.13
+LLR: 2.05 (69.6%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 512 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 496 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 513 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 502 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 514 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 503 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 515 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 510 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 516 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 509 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 517 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 507 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 518 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 505 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 519 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 498 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 520 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 512 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 521 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 506 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 522 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 508 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 523 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 513 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 524 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 515 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 525 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 511 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 526 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 514 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 527 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 520 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 528 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 517 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 529 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 519 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.73 +/- 22.85, nElo: 114.34 +/- 29.98
+LOS: 100.00 %, DrawRatio: 33.72 %, PairsRatio: 2.98
+Games: 516, Wins: 218, Losses: 96, Draws: 202, Points: 319.0 (61.82 %)
+Ptnml(0-2): [7, 36, 87, 84, 44], WL/DD Ratio: 1.12
+LLR: 2.15 (73.1%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 530 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 518 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 531 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 522 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 532 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 525 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 533 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 524 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 534 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 526 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 535 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 523 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 536 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 530 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 537 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 516 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 538 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 527 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 539 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 531 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 540 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 521 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 541 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 532 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 542 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 528 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 543 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 534 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 544 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 539 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 545 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 535 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 546 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 529 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 547 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 540 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 81.49 +/- 22.42, nElo: 111.25 +/- 29.47
+LOS: 100.00 %, DrawRatio: 33.71 %, PairsRatio: 2.93
+Games: 534, Wins: 224, Losses: 101, Draws: 209, Points: 328.5 (61.52 %)
+Ptnml(0-2): [8, 37, 90, 88, 44], WL/DD Ratio: 1.14
+LLR: 2.17 (73.6%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 548 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 538 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 549 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 533 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 550 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 537 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 551 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 541 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 552 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 544 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 553 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 542 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 554 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 546 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 555 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 536 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 556 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 543 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 557 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 547 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 558 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 550 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 559 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 551 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 560 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 545 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 561 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 553 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 562 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 548 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 563 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 552 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 564 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 555 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 565 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 554 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 566 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 549 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 567 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 558 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 568 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 556 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 569 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 561 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 570 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 557 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 571 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 560 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 572 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 559 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 86.76 +/- 22.06, nElo: 118.12 +/- 28.78
+LOS: 100.00 %, DrawRatio: 32.50 %, PairsRatio: 3.11
+Games: 560, Wins: 240, Losses: 103, Draws: 217, Points: 348.5 (62.23 %)
+Ptnml(0-2): [8, 38, 91, 95, 48], WL/DD Ratio: 1.17
+LLR: 2.38 (80.9%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 573 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 565 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 574 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 567 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 575 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 570 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 576 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 564 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 577 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 571 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 578 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 563 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 579 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 568 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 580 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 569 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 581 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 572 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 582 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 573 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 583 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 566 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 584 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 562 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 585 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 574 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 586 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 576 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 587 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 579 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 588 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 575 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 589 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 581 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 590 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 578 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 591 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 584 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 592 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 582 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 593 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 580 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 87.46 +/- 21.70, nElo: 119.01 +/- 28.28
+LOS: 100.00 %, DrawRatio: 32.07 %, PairsRatio: 3.10
+Games: 580, Wins: 250, Losses: 107, Draws: 223, Points: 361.5 (62.33 %)
+Ptnml(0-2): [8, 40, 93, 99, 50], WL/DD Ratio: 1.21
+LLR: 2.49 (84.5%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 594 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 577 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 595 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 588 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 596 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 583 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 597 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 585 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 598 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 587 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 599 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 586 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 600 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 589 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 601 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 591 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 602 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 592 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 603 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 593 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 604 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 590 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 605 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 596 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 606 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 598 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 607 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 594 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 608 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 603 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 609 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 600 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 610 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 601 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 611 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 595 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 612 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 602 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 613 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 605 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 614 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 599 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.82 +/- 21.63, nElo: 112.11 +/- 27.80
+LOS: 100.00 %, DrawRatio: 32.00 %, PairsRatio: 2.92
+Games: 600, Wins: 255, Losses: 113, Draws: 232, Points: 371.0 (61.83 %)
+Ptnml(0-2): [10, 42, 96, 100, 52], WL/DD Ratio: 1.13
+LLR: 2.45 (83.1%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 615 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 604 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 616 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 606 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 617 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 609 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 618 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 610 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 619 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 597 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 620 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 608 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 621 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 611 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 622 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 612 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 623 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 616 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 624 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 614 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 625 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 607 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 626 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 622 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 627 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 619 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 628 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 613 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 629 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 618 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 630 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 615 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 631 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 621 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 632 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 617 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 633 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 620 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.69 +/- 21.21, nElo: 112.13 +/- 27.30
+LOS: 100.00 %, DrawRatio: 32.15 %, PairsRatio: 2.91
+Games: 622, Wins: 262, Losses: 115, Draws: 245, Points: 384.5 (61.82 %)
+Ptnml(0-2): [10, 44, 100, 103, 54], WL/DD Ratio: 1.04
+LLR: 2.54 (86.3%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 634 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 623 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 635 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 624 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 636 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 632 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 637 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 625 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 638 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 630 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 639 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 629 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 640 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 634 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 641 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 633 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 642 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 628 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 643 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 626 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 644 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 635 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 645 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 631 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 646 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 627 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 647 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 637 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 648 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 639 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 649 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 641 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 650 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 640 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.51 +/- 20.79, nElo: 112.86 +/- 27.00
+LOS: 100.00 %, DrawRatio: 32.70 %, PairsRatio: 2.96
+Games: 636, Wins: 267, Losses: 117, Draws: 252, Points: 393.0 (61.79 %)
+Ptnml(0-2): [10, 44, 104, 106, 54], WL/DD Ratio: 1.04
+LLR: 2.61 (88.6%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 651 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 645 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 652 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 642 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 653 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 638 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 654 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 643 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 655 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 644 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 656 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 636 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 657 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 653 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 658 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 649 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 659 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 648 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 660 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 647 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 661 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 650 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 662 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 656 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 663 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 654 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 664 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 646 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 665 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 651 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 666 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 657 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 667 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 655 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 668 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 659 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 669 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 663 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 670 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 660 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 86.48 +/- 20.50, nElo: 117.03 +/- 26.59
+LOS: 100.00 %, DrawRatio: 32.62 %, PairsRatio: 3.09
+Games: 656, Wins: 278, Losses: 118, Draws: 260, Points: 408.0 (62.20 %)
+Ptnml(0-2): [10, 44, 107, 110, 57], WL/DD Ratio: 1.02
+LLR: 2.77 (94.0%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 671 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 662 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 672 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 658 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 673 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 665 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 674 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 664 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 675 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 661 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 676 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 652 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 677 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 667 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 678 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 666 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 679 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 670 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 680 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 672 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 681 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 673 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 682 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 668 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 683 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 671 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 684 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 674 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 685 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 677 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 686 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 676 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 687 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 675 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 688 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 679 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 689 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 682 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 690 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 669 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 691 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 681 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 692 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 678 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 693 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 683 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 694 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 680 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 88.47 +/- 20.15, nElo: 119.66 +/- 26.08
+LOS: 100.00 %, DrawRatio: 32.84 %, PairsRatio: 3.16
+Games: 682, Wins: 290, Losses: 120, Draws: 272, Points: 426.0 (62.46 %)
+Ptnml(0-2): [10, 45, 112, 113, 61], WL/DD Ratio: 0.96
+LLR: 2.93 (99.7%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 695 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 684 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 696 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 685 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 697 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 688 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 698 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 687 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 699 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 694 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 700 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 689 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 701 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 686 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 702 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 690 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 703 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 692 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 704 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 697 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 705 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 695 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 706 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 691 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 707 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 699 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 708 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 696 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 709 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 698 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 710 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 693 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by stalemate}
+Started game 711 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 704 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 712 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 703 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 713 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 705 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 714 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 700 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.22 +/- 20.13, nElo: 110.50 +/- 25.70
+LOS: 100.00 %, DrawRatio: 32.76 %, PairsRatio: 2.93
+Games: 702, Wins: 296, Losses: 131, Draws: 275, Points: 433.5 (61.75 %)
+Ptnml(0-2): [13, 47, 115, 114, 62], WL/DD Ratio: 1.02
+LLR: 2.82 (95.8%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 715 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 702 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 716 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 701 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by fifty moves rule}
+Started game 717 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 708 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 718 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 707 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 719 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 706 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 720 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 710 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 721 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 711 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 722 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 712 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 723 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 715 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 724 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 714 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 725 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 716 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 726 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 713 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 727 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 709 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by adjudication}
+Started game 728 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 718 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 729 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 719 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 730 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 717 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 731 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 721 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 732 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 720 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 83.10 +/- 19.88, nElo: 110.29 +/- 25.38
+LOS: 100.00 %, DrawRatio: 32.78 %, PairsRatio: 2.90
+Games: 720, Wins: 304, Losses: 135, Draws: 281, Points: 444.5 (61.74 %)
+Ptnml(0-2): [13, 49, 118, 116, 64], WL/DD Ratio: 1.03
+LLR: 2.90 (98.3%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 733 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 724 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 734 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 722 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 735 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 727 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 736 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 723 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by insufficient mating material}
+Started game 737 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 725 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 738 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 729 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 739 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 734 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 740 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 733 (cand-162777c+7e7549ac4688 vs ref-162777c): 1-0 {White wins by adjudication}
+Started game 741 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 732 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 742 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 726 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 743 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 735 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 744 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 731 (cand-162777c+7e7549ac4688 vs ref-162777c): 0-1 {Black wins by adjudication}
+Started game 745 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 730 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 746 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 736 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by adjudication}
+Started game 747 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 740 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 748 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 737 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 749 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 739 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 81.23 +/- 19.54, nElo: 108.30 +/- 25.10
+LOS: 100.00 %, DrawRatio: 33.15 %, PairsRatio: 2.84
+Games: 736, Wins: 307, Losses: 138, Draws: 291, Points: 452.5 (61.48 %)
+Ptnml(0-2): [13, 51, 122, 118, 64], WL/DD Ratio: 1.00
+LLR: 2.92 (99.1%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+Started game 750 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 742 (ref-162777c vs cand-162777c+7e7549ac4688): 1-0 {White wins by adjudication}
+Started game 751 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 743 (cand-162777c+7e7549ac4688 vs ref-162777c): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 752 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 728 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by fifty moves rule}
+Started game 753 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 738 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by insufficient mating material}
+Started game 754 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 746 (ref-162777c vs cand-162777c+7e7549ac4688): 1/2-1/2 {Draw by 3-fold repetition}
+Started game 755 of 41900 (cand-162777c+7e7549ac4688 vs ref-162777c)
+Finished game 748 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+Started game 756 of 41900 (ref-162777c vs cand-162777c+7e7549ac4688)
+Finished game 744 (ref-162777c vs cand-162777c+7e7549ac4688): 0-1 {Black wins by adjudication}
+--------------------------------------------------
+Results of cand-162777c+7e7549ac4688 vs ref-162777c (8+0.08, 1t, 16MB, noob_3moves.epd):
+Elo: 81.53 +/- 19.41, nElo: 109.03 +/- 25.00
+LOS: 100.00 %, DrawRatio: 33.15 %, PairsRatio: 2.88
+Games: 742, Wins: 309, Losses: 138, Draws: 295, Points: 456.5 (61.52 %)
+Ptnml(0-2): [13, 51, 123, 120, 64], WL/DD Ratio: 0.98
+LLR: 2.96 (100.4%) (-2.94, 2.94) [0.00, 5.00]
+--------------------------------------------------
+SPRT ([0.00, 5.00]) completed - H1 was accepted
+Finished match
+Total Time: 00:22:00 (hours:minutes:seconds)
+
+
+=== 745 games in /home/max/ws/chesso/.tuning/sprt_s126_20261205_112159/games.pgn ===
+    538 [Termination "adjudication"]
+    207 [Termination "normal"]
+draws     296 of 745, 39.7 %
+decisive  449 of 745, 60.3 %
+forfeits  0 of 745, 0.00 %
+SPRT-RUN-DONE env /home/max/ws/chesso/.tuning/sprt_s126_20261205_112159
+
+=== fastchess console lines omitted from this report ===
+"PV continues after <rule>" and "Illegal PV move" blocks -- the warning and its Info, Position and Moves lines -- per rule or warning and engine:
+  none
+  total: 0 blocks, 0 lines

@@ -194,6 +194,14 @@ inline std::vector<std::string> placements(int per_signature = 40)
 // psqt_eg[queen][c4], and the second for 679. With both the case reads
 // 8.30801e-7 at 435, psqt_eg[pawn][g3], over 5721 rows, a factor of 1.20,
 // under GCC with libstdc++ and clang with libc++ alike.
+// S126's refit (2026-12-04): over the generator's 5715 rows at its constants
+// the case reads 8.87261e-6 at parameter 531, and the rule, run
+// unchanged, picks two other pairs: the first for 531, after which the case
+// read 4.0867e-6 at 634, and the second for 634. With both the case reads
+// 8.82996e-7 at 655 over 5719 rows (adocs/data/S126_goldens.txt). S341's two
+// pairs, which a revert of S126's paste puts back:
+// "1Q6/7k/7b/8/8/8/K7/8 w" and "8/6k1/8/1b3K2/2Q5/8/8/8 w", each with its
+// mirror.
 // GOLDEN (DEC-142): the pairs, picked by the rule written before it first ran
 // (adocs/data/S124_factor_gradient_options.txt, "Option A, the rule"): the
 // first eligible pair of placements(80), in order, that puts |dE/d TARGET| at
@@ -203,10 +211,10 @@ inline std::vector<std::string> placements(int per_signature = 40)
 // which exits non-zero if its pick is not these rows, whenever the weights, the
 // generator or the case's setting move.
 inline const char* const factor_gradient_rows[] = {
-    "1Q6/7k/7b/8/8/8/K7/8 w - - 0 1",
-    "8/k7/8/8/8/7B/7K/1q6 b - - 0 1",
-    "8/6k1/8/1b3K2/2Q5/8/8/8 w - - 0 1",
-    "8/8/8/2q5/1B3k2/8/6K1/8 b - - 0 1",
+    "1q6/6B1/7K/8/5k2/8/8/8 w - - 0 1",
+    "8/8/8/5K2/8/7k/6b1/1Q6 b - - 0 1",
+    "1k6/5r2/8/2Q5/1K6/8/8/8 w - - 0 1",
+    "8/8/8/1k6/2q5/8/5R2/1K6 b - - 0 1",
 };
 
 

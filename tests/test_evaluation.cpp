@@ -542,6 +542,13 @@ TEST_SUITE("evaluation: score")
   // family since S369 and reproduced all ten at 97d86ff's weights first
   // (adocs/data/S369_goldens.txt).
   //
+  // S126's refit, every shipped constant fitted at once (the T0 fit, DEC-387),
+  // moved five: the pawn on e2 107 to 106, the knight on b1 283 to 254, the
+  // bishop on c1 353 to 314, the rook on d1 820 to 777 and the queen on d1
+  // 1358 to 1347; the bare kings stay 0. Re-derived by the script on the
+  // pasted tree after it reproduced all ten at 20a120a's weights
+  // (adocs/data/S126_goldens.txt).
+  //
   // Symmetry and ordering say nothing about what a piece is actually worth:
   // every one of these values can be changed without moving any other
   // assertion in this file, and a wrong one costs games rather than crashes.
@@ -565,11 +572,11 @@ TEST_SUITE("evaluation: score")
 
     // clang-format off
     const std::vector<case_t> cases = {
-      {"4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", 107, "pawn on e2"},
-      {"4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", 283, "knight on b1"},
-      {"4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", 353, "bishop on c1"},
-      {"4k3/8/8/8/8/8/8/3RK3 w - - 0 1", 820, "rook on d1"},
-      {"4k3/8/8/8/8/8/8/3QK3 w - - 0 1", 1358, "queen on d1"},
+      {"4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", 106, "pawn on e2"},
+      {"4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", 254, "knight on b1"},
+      {"4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", 314, "bishop on c1"},
+      {"4k3/8/8/8/8/8/8/3RK3 w - - 0 1", 777, "rook on d1"},
+      {"4k3/8/8/8/8/8/8/3QK3 w - - 0 1", 1347, "queen on d1"},
       {"4k3/8/8/8/8/8/8/4K3 w - - 0 1",     0, "bare kings cancel"},
     };
     // clang-format on

@@ -91,7 +91,8 @@
 // update weight. The count goes 73 to 75; S099's H0 took them out and S286
 // relanded them on S283's H1. S083's refit put a pawn at 84, and
 // `CorrHistMax`'s top, one pawn, moved from 94 to 84 with it (DEC-307); the
-// count stays 75.
+// count stays 75. S126's refit put a pawn at 99 and the top moved to 99 with
+// it.
 //
 // The ranges are held here too, since S142. They had nothing holding them at
 // all: the release build never reads a bound, the tune build's option lines are
@@ -110,7 +111,8 @@
 // re-derivation. A step that moves a default edits both in the same commit.
 // Moves legitimately on: a step that moves a default or a bound. S122 moved
 // LazyEvalMargin 184 -> 275, the margin its king safety family's screen
-// re-derived (DEC-324, DEC-344 (4), DEC-353).
+// re-derived (DEC-324, DEC-344 (4), DEC-353); S126 moved it 275 -> 300, the
+// margin its refit's fixed point decided (DEC-371 (6)).
 // Margin: exact, on every one of the three columns.
 // Property beside it: "the table is populated and every name is distinct" and
 // "both builds start from the same defaults, member by member", which hold
@@ -140,7 +142,7 @@ static const std::vector<golden_param_t> golden_defaults = {
   {"RfpTtEstimate",             1,     0,       1},
   {"RazorMargin",             242,     0,    2000},
   {"RazorDepth",                1,     0,       8},
-  {"CorrHistMax",              47,     0,      84},
+  {"CorrHistMax",              47,     0,      99},
   {"CorrHistWeightCap",       144,     1,     256},
   {"NullMoveBase",              3,     0,      16},
   {"NullMoveDivisor",           6,     1,      64},
@@ -177,7 +179,7 @@ static const std::vector<golden_param_t> golden_defaults = {
   {"ProbCutMargin",            87,     0,    2000},
   {"ProbCutDepthOffset",        3,     2,       8},
   {"ProbCutMinDepth",           6,     3,      10},
-  {"LazyEvalMargin",          275,     0,    2000},
+  {"LazyEvalMargin",          300,     0,    2000},
   {"AspirationMinDepth",        2,     2,      64},
   {"AspirationDelta",          21,     1,    2000},
   {"AspirationMaxDelta",      437,     1,   48000},

@@ -204,6 +204,12 @@ int coefficient(const dataset_t& data, eval_trace::term_t term, size_t index)
 // at 2.875, phases 5 to 23, none past its own bound. The previous four still
 // read 2.875, and the pick kept the phase 11 row and took three new ones at
 // phases 5, 17 and 23, each at 2.875 (adocs/data/S124_rebase_goldens.txt).
+// Re-derived at S126's refit, every constant at T0's fit with LAZY_EVAL_MARGIN
+// 300, on the same corpus by the same command: 6226944 rows, 112042 past 2.0,
+// 102 past 2.8, 24 distinct positions at 2.875, phases 5 to 23, none past its
+// own bound, the largest raw difference 3.736. The previous four read 0.333,
+// 1.292, 0.583 and 1.542 there, and the pick took four new rows at phases 5,
+// 11, 19 and 19, each at 2.875 (adocs/data/S126_goldens.txt).
 // Moves legitimately on: a refit, and a move of LAZY_EVAL_MARGIN -- the smooth
 // score and evaluate() both clamp the tapered mobility-plus-king-safety sum at
 // that margin, so while the clamp binds the two agree exactly and the residual
@@ -223,10 +229,10 @@ int coefficient(const dataset_t& data, eval_trace::term_t term, size_t index)
 // taperings truncate, and a fitted tempo takes it from 3 x 23/24 to
 // 4 x 23/24 = 3.833, which this case's precondition reports.
 const std::vector<std::string> truncation_positions = {
-    "5k2/pp3p2/5P2/7p/P6P/3Bb1P1/2PrN3/4K3 b - - 0 32",
-    "8/6bk/1p2p1p1/4p2p/5r2/P6P/2R2BP1/1r1B1K1R w - - 6 38",
-    "2r4k/4np1p/3q1n2/pB1p1P2/P2P4/5Q2/6PP/R4RK1 b - - 0 25",
-    "r1b2rk1/ppp1ppbp/2nq2p1/8/N1B1P3/5N2/PPP2PPP/R1BQ1RK1 w - - 0 10",
+    "2B5/1pp5/p5kp/n3p3/2PnP3/3P2P1/PP1K4/1R6 b - - 7 40",
+    "4r2k/7p/BR1n4/3p4/PK1Ppq2/1N5P/5P2/8 w - - 0 38",
+    "r1b2rk1/6pp/p3p3/1p1pPp1Q/5N2/PPqB4/2P3PP/R3R2K b - - 3 21",
+    "r1b4r/pp3k2/2p5/P1Ppq3/4pN1p/4P2P/4BPP1/R2Q1RK1 w - - 0 22",
 };
 
 
@@ -304,8 +310,13 @@ double taperings_loss(const dataset_t& data,
 // under its own 2.9163, raw difference 2.894674 with its curve residual
 // -0.011902; 2.208333 at F. The phase-1 row, 8/5k2/8/5K2/5NRP/8/8/5r2 b,
 // reads 1.9336 so (adocs/data/S124_rebase_goldens.txt).
+// Re-derived at S126's refit on the same corpus by the same forced build (the
+// plants patch placed by context, as S369 did): one hit past 2.875, this
+// row, at 2.882812, phase 5; S124's row, "1k2r3/1pp5/p7/5q2/3Q4/2N3P1/5P2/
+// 3R2K1 w", no longer passes 2.875 there and a revert of S126's paste puts it
+// back (adocs/data/S126_goldens.txt).
 const std::vector<std::string> cell_truncation_positions = {
-    "1k2r3/1pp5/p7/5q2/3Q4/2N3P1/5P2/3R2K1 w - - 0 32",
+    "8/8/7k/1r5P/6K1/1P1R2N1/8/8 b - - 10 54",
 };
 
 }  // namespace
@@ -673,8 +684,8 @@ TEST_CASE_FIXTURE(trace_fixture_t,
   CHECK(checked > 8000);
   // DEC-350 (1)'s bound is needed: a row in a cell off F passes the bound of a
   // row at F, each read as its taperings' loss (DEC-355) and by more than
-  // the lattice margin, cell_truncation_positions' row at 2.906576 against
-  // 2.875.
+  // the lattice margin, cell_truncation_positions' row at 2.882812 against
+  // 2.875 (2.906576 until S126's refit).
   CHECK(worst_scaled > plain_bound + tuner_trace::LATTICE_MARGIN);
   CHECK(moved > 1000);
   CHECK(each_sign[0] > 100);

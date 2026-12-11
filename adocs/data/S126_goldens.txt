@@ -1,0 +1,400 @@
+# S126: every golden the refit's paste moves, each by its script (DEC-142; the step file's section 5 table), and the
+# ones read unmoved. 2026-12-04, worktree /home/max/ws/chesso-s126r at 20a120a with the paste staged: T0's decided
+# round, /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp (sha256 858d3a6527b9607f...), in
+# src/eval_tables.hpp and src/evaluation.cpp; LAZY_EVAL_MARGIN 275 -> 300 and CorrHistMax's top 84 -> 99 = PAWN in
+# src/search_params.hpp. .tuning/verify_fit.py 1214 of 1214; params-check, paste-check and src-check pass
+# (.tuning/coord/S126/restart/paste_t0.log). Bench 4586026 -> 4299093, both builds. Every run's whole output is under
+# /home/max/ws/chesso/.tuning/coord/S126/restart/goldens/ (gitignored); mutants applied by tools/mutation_check.py's own
+# load_mutants/apply_mutant to an export of the paste (git archive 20a120a plus this worktree's src/, diff -r equal),
+# its src/ restored from a pristine copy after each. Python under PYTHONDONTWRITEBYTECODE=1. No fit, match or SPRT.
+#
+# MOVED: the anchors (pawn 107 -> 106, knight 283 -> 254, bishop 353 -> 314, rook 820 -> 777, cheap 813 -> 814, queen
+# 1358 -> 1347, black_static 247 -> 271, Kh7 -706 -> -628, the quiet evasion -710 -> -679, the lazy bound 538 -> 514);
+# the coverage blocks of S123 (its first pair), S101 (threat_king[1]'s pair, and the order), S124 (the corner pair)
+# and S102 (its first pair leaves); DEC-316's pair (back to S101's); DEC-356's two pairs; CLAMP_PUSH +50 -> +40; the
+# ply-2 clause 6 -> 4; truncation_positions (four new rows); cell_truncation_positions (a new row); the S170 budgets
+# A, C and D; capture_mates rows 1 and 4 (depth and label); mate_probcut_hides (a new row, depth 9, mate 5); the
+# aborted-line cell (line 101 at 40000 -> line 162 at 220000); first-mate's second row; the killer fence 9 -> 8;
+# golden_defaults' LazyEvalMargin and CorrHistMax's top. HELD: EXACT_FLOOR 157, MATE_IN_THREE_FLOOR 11, every
+# short_line_ceiling, ADAGRAD_HOLD_STEP 1, the gauge walk, DRIVE_DEPTH 4, ALPHA -2108, LATE_CAPTURE_*, the node
+# budget's pair, LazyEvalMargin's census pick.
+# M06a's direct guard: the ply-2 case re-picked (section 8); the mutation pass's second phase: every mutant killed
+# (section 13).
+# RED AND NOT A GOLDEN'S SCRIPT TO ANSWER, held for rulings (section 12): test_tuner_gradient's 1e-6 at 1132 and at
+# 74 (the owner's stop, DEC-361's recurrence), its non-vacuity at 1163, the threat_king plant's budget, and
+# test_s368_bounds' self-test.
+# ANSWERED at the landings (sections 14 and 15): the non-vacuity at 1163 by S126_coverage_rows.cpp's pair (DEC-393
+# (2)), the plant's budget by the threats entry's 240 s (DEC-393 (3)), test_s368_bounds by S384 (DEC-393 (4)), and the
+# 1e-6 by the owner's route 4 (DEC-406): S422's row-by-row difference, then DEC-316's pair for 1132. MOVED at the
+# landing by route 4 (section 15): CLAMP_PUSH +40 -> +80, ADAGRAD_HOLD_STEP 1 -> 2; S124's and S102's FLAT clause
+# scoped to their own family (ruling A, DEC-406).
+
+== 1. S192_anchors.py: at 20a120a's weights first (git archive 20a120a src beside the script), then on the paste
+-- 20a120a: 10 of 10 reproduced
+-- the paste (stage two clamped at +/-300):
+pawn on e2             evaluate 106
+knight on b1           evaluate 254
+bishop on c1           evaluate 314
+rook on d1             evaluate 777, cheap 814
+queen on d1            evaluate 1347
+bare kings cancel      evaluate 0
+black in check, Re8    evaluate 271
+black a rook down, Kh7 evaluate -628
+  leaves  Ke1-d1 -699  Ke1-d2 -679  Ke1-f1 -800  Ke1-f2 -763
+white in check, Re8    quiesce -679
+the lazy bound: QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN = 814 - 300 = 514
+-> written into tests/test_evaluation.cpp, tests/test_search.cpp; the stand-pat cases' bounds are offsets from
+   QUIET_ROOK_EVAL (S124's option (a)) and move with it.
+
+== 2. golden_defaults (tests/test_search_params.cpp) and MANUAL.md's rows: LazyEvalMargin 275 -> 300 (DEC-371 (6)),
+   CorrHistMax 0 to 84 -> 0 to 99 (DEC-307 (2)); src/search_params.hpp is the derivation. test_plan_params read the
+   two MANUAL.md rows red first (TABLE MANUAL.md:238, :275), green after.
+
+== 3. LazyEvalMargin 300: the fit's own fixed point (.tuning/s126/l2/fit/rounds.txt)
+round 1 margin 275 bound 0.216 mass 12.85 pick 300: NEXT 300
+round 2 margin 300 bound 0.142 mass 9.12 pick 300: MARGIN 300
+-- re-read on the paste: build/tools/margin_census --data .tuning/s126/l2/corpus/corpus.tsv --k 1.3083
+  margin      bound    %rows     graded   %graded %mass clamped %mass unclamped       loss  bars
+     300       8620    0.142       3412     16.50          9.12            6.72   0.080554  pass
+     275      13394    0.221       4478     21.66         13.16            9.80   0.080556  fail
+     350       3664    0.060       1846      8.93          4.03            2.90   0.080552  pass
+pick 300  -> HOLDS
+
+== 4. the coverage blocks, each program over S083's corpus (.tuning/s083/curve/s0/cand_6226944_s1.tsv), in the file's
+   order, each re-run after the block before it was replaced
+-- S121_coverage_rows: reproduces (38 of 38)
+-- S123_coverage_rows, first run: NO. The rule's first pick, closing passed_safe[5], is
+   "1k6/8/8/8/8/8/4K1p1/5n1n w - - 1 2" and its mirror, for "3KB2r/2PP4/8/2k5/8/8/8/8 b - - 0 1" and its; the other
+   three pairs as landed. Replaced; second run: reproduces (8 of 8).
+-- S125_coverage_rows: reproduces (4 of 4)
+-- S101_coverage_rows, first run: NO. threat_king[1] closed by "7N/3Nk1P1/8/8/8/8/8/K7 b - - 1 1" and its mirror, for
+   "r1nNk2r/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9" and its, picked before threat_minor[0]'s pair. Replaced;
+   second run: reproduces (12 of 12).
+-- S124_coverage_rows, first run: NO. The corner, mopup[2], taken from the corpus as "K7/8/5k2/1N6/8/7B/8/8 b - - 0 64"
+   and its mirror, for "K7/8/8/1N2k3/8/7B/8/8 w - - 1 65" and its (still eligible). Replaced; second run: reproduces
+   (18 of 18); its gradient check reads FLAT parameter 1163 (section 12).
+-- S102_coverage_rows, first run: NO, 6 picked of 8 landed. Over the 124 rows above it outpost[3] and outpost[4] are
+   closed in either half, so "3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1" and its mirror leave; the other three pairs as
+   landed. Removed; second run: reproduces (6 of 6); FLAT parameter 1163.
+   Every new row is VALID by python-chess.
+
+== 5. the fixture's goldens on the re-picked fixture (130 rows, DEC-316's pair inside them)
+-- S101_gradient_rows (DEC-316's pair): base 104 rows, parameter 984 |g| 1.672e-4, the rule wants 5.017e-4; the first
+   eligible pair is candidate 56, "3k4/8/1K6/8/8/8/p1pppppp/RRqRRRRR w - - 0 2" and its mirror, |g| 6.694e-4: S101's
+   pair again, for S122's "1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2". Replaced; second run: reproduces.
+-- S124_factor_gradient_rows (DEC-356's rows): base 5715 rows, the case's worst 8.87261e-6 at 531; round 1 picks
+   "1q6/6B1/7K/8/5k2/8/8/8 w - - 0 1" and its mirror (worst 4.0867e-6 at 634), round 2 "1k6/5r2/8/2Q5/1K6/8/8/8 w - - 0
+   1" and its mirror: worst 8.82996e-7 at 655 over 5719 rows. Replaced; second run: reproduces. The endgame factor
+   case reads 8.82996e-7, under 1e-6: no recurrence there.
+-- S083_tuner_preconditions both: clamp, 130 rows, LAZY_EVAL_MARGIN 300, largest |stage two| 248.7; the rule picks +40
+   (4 rows bound, farthest 316.9, nearest other 284.7, every row 9.92 from the kink, fd 1.91e-7; +50 also meets it,
+   9.25): CLAMP_PUSH 50 -> 40. walk, 134 gauge rows: smallest plain walk 0.4668 (adam) and 0.6662 (adagrad), apart
+   1.68e-12 and 2.27e-12: every shift clears 0.01 -> HOLDS.
+-- S310_adagrad_step: onset 3, half 1.5, the rule picks 1, the case carries 1 -> HOLDS.
+   These three are read on this fixture; a fixture row added by a ruling of section 12 re-runs them.
+
+== 6. EXACT_FLOOR and MATE_IN_THREE_FLOOR, through S136_overlay_run.py with all three pasted files overlaid
+   (src/eval_tables.hpp,src/evaluation.cpp,src/search_params.hpp)
+-- S156_mined_floor_sweep.py --ref HEAD --floor 157 --jobs 12: 318 positions, depth 10
+  RfpMinPly   exact   right sign   wrong sign
+          3     162          169            0
+          2     160          167            0
+          1     156          163            0
+          0     156          163            0
+  shipping value 162, weakened-guard value 156; the gate built at RfpMinPly 1: RED
+  -> EXACT_FLOOR 157 HOLDS (S369: 167 and 155).
+-- S154_floor_margin_sweep.py floor: RfpMinPly=3 m3 12/24; RfpMinPly=1 m3 12/24 (m2 20/26)
+-- S154_floor_margin_sweep.py red: the gate at RfpMinPly 1 RED, 24 failed
+  -> MATE_IN_THREE_FLOOR 11 HOLDS, 12 shipping; the weakened end reads 12 too, so the m3 floor does not separate
+     RfpMinPly 1 here (it did not since DEC-313 (2) either); the gate's red comes from m2.
+
+== 7. the S170 grid, adocs/data/S126_sweep_s170.txt: S203_case_sweep.sh one process per case on a frozen copy of
+   build/src/chesso (bench 4299093), 108 cells, 1552 mate lines, 11 short (594 s, the machine shared)
+-- --ceilings over the thirteen grids: 2 13 4 1 3 3; with S126's added: 2 13 4 1 3 3; S126's alone: 0 3 0 0 0 0
+   -> no ceiling rises.
+-- S170_pick_budgets.sh: A 300000 -> 500000 (7 lines), B 100000 (32), C 100000 -> 500000 (7), D 1000000 -> 2000000 (2),
+   E 300000 (24), F at stride 2 300000 (5), none short; at the old budgets A, C and D report none, which turned the
+   majority clause red at the paste (3 of 6, 4 needed). Written into adocs/data/S170_cases.tsv with its note.
+
+== 8. the mate rows
+-- capture_mates: S230_mine_r01_row.py depths --lo 3 --hi 12 over the four rows, shipped, the export pristine (equal),
+   and C02, C05, C06, C07, R01, R02 (columns d3..d12):
+   shipped  - - - - - - 5 5 5 5 | - - - - - 5 5 5 5 5 | - - - - - - - 4 4 4 | - - - - - - - 5 5 5
+   C02      - - - - - - 5 5 5 5 | - - - - - 5 5 5 5 5 | - - - - - - - 4 - 4 | - - - - - - 5 - 5 5
+   C05      - - - - - - 5 5 5 5 | - - - - - 5 5 5 5 5 | - - - - - - - 4 4 4 | - - - - - 5 5 - 5 5
+   C06      - - - - - - 5 5 5 5 | - - - - - 5 5 5 5 5 | - - - - - - - 4 4 4 | - - - - - - - 5 5 5
+   C07      - - - - - - 5 5 5 5 | - - - - - 5 5 5 5 5 | - - - - - - - 4 4 4 | - - - - - - - - 5 5
+   R01      - - - - - - 5 5 5 5 | - - - - - 5 5 5 5 5 | - - - - - - - 4 4 4 | - - - - - - 5 5 5 5
+   R02      - - - - - - - 5 5 5 | - - - - 5 5 5 5 5 5 | - - - - - - - - - 4 | - - - - - - 5 5 - -
+   -> rows at 9, 8, 10, 10 (were 8, 8, 10, 12), mate 5, 5, 4, 5; labels R02 / none / R02 / C02 C05 C07.
+   the extra ply's row, shipped: - - - - 4 4 4 4 4 4 -> depth 8, mate 4 HOLDS.
+-- mate_probcut_hides: S277_mine_mate_row.py's six stages, guard mode, B04 built on the export (both builds):
+   269 candidates, 6 separate, guard-mode witness on 6 of 6; take "2r5/1p3R2/p5pk/3PQ3/1P5K/P7/6q1/8 b - - 0 65", depth 9,
+   mate in 5, shipped [d8 d9 d10], guard dropped [d8 d10], 136702 nodes, 33 ms. S101's row reports no mate at depth 10
+   on the paste. python-chess: is_valid True, is_check False, 35 legal moves, 1 capture, no promotion; Stockfish
+   (python-chess SimpleEngine, Limit(nodes=5000000), Threads 1, Hash 64): Mate(+5) for Black, depth 184, pv c8c4 f7f4
+   g6g5 e5g5 g2g5 h4h3 c4f4 b4b5 f4h4, ending in checkmate.
+-- the aborted-line cell: S294_fallback_cell.py sweep, the frozen engine and MW02's over S145_mined_set.tsv, then pick:
+   5 of 318 separate: line 101 (30000..50000, 3 budgets), 2r2k2/... (1), 8/5Q1p/... (7), line 162 (180000..260000, 9),
+   2k5/5K2/... (5); pick line 162, "6k1/3R4/2R1p1Bp/4P3/6q1/p7/P3KP2/8 w - - 5 39" (game 4593), go nodes 220000, margin
+   40000 each way. Stockfish (5000000 nodes): Mate(+5) for White, pv e2e3 g4g5 e3f3 g5d8 d7d8 g8g7 g6h5 g7h7 c6c7,
+   ending in checkmate; is_valid True, is_check True, 6 legal moves.
+-- the ply-2 clause: S083s_rfp_ply2.py build/src/chesso: cp 1110, 1065, 888, then mate -2 at 4 to 8: first_exact 6 -> 4.
+   M06a_rfp_ply_floor_minus1 on the export: the same script reads first_exact 4, and test_engine's ply-2 case PASSES
+   with M06a applied: the case no longer kills it. RE-PICKED (DEC-393 (5)) by adocs/data/S126_rfp_ply2.py `profile`,
+   S252's scratch profile (.tuning/coord/S252/profile.py and cmp.py) tracked, over the 186 defender nodes of
+   S145_mate_set.tsv, the paste's build against an M06a build of the paste (go depth 3..12, fresh ucinewgame each): 30
+   separate, one with S252's shape (mate -2 shipped at every depth 4..12, M06a at none): row 79 (rook0_flip_black,
+   mate 5, key g7f7), node 2, root "7K/5r2/5k2/8/8/p2p1p1p/P2P1P1P/4BRBR w - - 5 4", ply_two its next node
+   "6K1/5r2/6k1/8/8/p2p1p1p/P2P1P1P/4BRBR w - - 7 5". `first`: cp 1112, 1065, 899, then mate -2 at 4 to 8, first_exact 4;
+   under M06a cp at every iteration, first_exact 0. The case on the new root: green shipped (39 assertions), red
+   under M06a at REQUIRE( first_exact == 4 ), values 0 == 4. Stockfish at depth 20 (python-chess): root Mate(-2) for
+   White, pv h8g8 f6g6 g8h8 f7f8; ply_two Mate(-1), pv g8h8 f7f8; both valid, not in check, one legal move each,
+   neither a capture nor a check (goldens/ply2_oracle.txt, goldens/ply2_repick.txt). The fast suite on the export with M06a still does, in
+   test_engine's "a root mated in two reports the mate even where its node could pass" (REQUIRE( hidden.empty() ),
+   test_engine.cpp:6289) and test_mate_carry's majority clause; the export's other reds under M06a are this tree's
+   own (test_tuner_gradient, the threats plant, test_s368_bounds) and the export's want of git (test_s331_measure,
+   test_mutant_anchors, test_plan_citations). That reading was on S252's root, before the re-pick below.
+-- first-mate: S369_first_mate_mine.py --engine build/src/chesso --jobs 4: row 1 reproduces (d9:mate5, 9 and 5; the
+   line 9 plies, checkmate; Stockfish #+5); row 2 is "3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2", d8:cp3267 d9:mate4 d10:mate4,
+   line g7h8q e8d7 c7d8q d7c6 h8d4 c6b7 d4b6, checkmate; Stockfish #+4 at depth 20 and at 5000000 nodes. S369's row
+   still has the shape; the rule takes the earlier FEN.
+-- LATE_CAPTURE_*: S261_mine_late_capture.py sweep --lo 3 --hi 9 over LATE_CAPTURE_POS, then pick: LQ02 depth 7 b4e4,
+   LQ03 depth 3 b4a4, one position for both -> HOLDS (7, 3, ply 2).
+
+== 9. search goldens
+-- DRIVE_DEPTH: S188_repair_goldens.py s207: depth 2 -992 -968 -992, 3 -968 -983 -968, 4 -983 0 0, 5.. 0 0 0;
+   separating depth 4 -> HOLDS (the table in the comment re-read).
+-- ALPHA: S121_alpha_window: -2108 inside the run -2183..-2022, margin 75 below and 86 above -> HOLDS.
+-- the node budget: S192_node_budget.py: 10287 nodes, 0.63 of c = 16256, inside [7270, 32512] -> the pair HOLDS.
+-- the killer fence: S122_killer_slots 6 12, shipped: duplicated 1 2 1 1 2 7 5 at depths 6..12; S149's guard applied to
+   the export's shift: 0 at every depth. The lowest depth from 8 that duplicates with the guard at none: 8 (was 9).
+
+== 10. truncation
+-- truncation_positions: build/tools/truncation_scan --data <S083's corpus> --min 2.8: 6226944 rows, 112042 past 2.0,
+   102 past 2.8, worst 2.875, the largest difference 3.736308, 0 past their own bound. S083_truncation_pick.py: 24
+   distinct at 2.875, phases 5..23; picks
+     2B5/1pp5/p5kp/n3p3/2PnP3/3P2P1/PP1K4/1R6 b - - 7 40         phase  5
+     4r2k/7p/BR1n4/3p4/PK1Ppq2/1N5P/5P2/8 w - - 0 38             phase 11
+     r1b2rk1/6pp/p3p3/1p1pPp1Q/5N2/PPqB4/2P3PP/R3R2K b - - 3 21  phase 19
+     r1b4r/pp3k2/2p5/P1Ppq3/4pN1p/4P2P/4BPP1/R2Q1RK1 w - - 0 22  phase 19
+   (the previous four read 0.333, 1.292, 0.583 and 1.542 on the paste).
+-- cell_truncation_positions: S124_phase1_plants.sh's forced build, its patch applied by `patch` with evaluation.cpp's
+   hunk 2 (the S124_FORCED cells) placed by context as S369 did and tools/tuner.cpp's one hunk (plants 13 and 14)
+   left out; truncation_scan --min 2.875 --report 20: plant 0 exit 0, 116199 past 2.0, 1 past 2.8750, worst 2.882812,
+   0 past their own bound; plant 9 exit 1, 1 past their own bound. The hit: 2.882812 phase 5 b
+   "8/8/7k/1r5P/6K1/1P1R2N1/8/8 b - - 10 54" (S124's row no longer past 2.875).
+
+== 11. readings, deciding nothing
+-- bench 4299093 (Release and tune).
+-- S165_nmp_defender_sweep.py sweep, the parent's tune build (main's, bench 4586026) and the paste's: exact 88/104 and
+   91/104 (m3 5/15 -> 8/15, m4 2/8 both), short 0, sign 0.
+-- test_mate_pv -s: S145_mate_set 184 mate lines, S145_mined_set 514, 0 incomplete.
+-- POSITIONAL_ROOM, test_en_passant_key, test_datagen_repetition: green on the paste; no answer owed.
+-- the Debug self-play (DEC-141): 8 games at 4+0.04, Hash 16, build-debug/src/chesso both sides, 16 s; Assertion 0 in
+   the log and the console, disconnect 0, no forfeit.
+
+== 12. held for rulings: red, and no golden's script answers it
+-- test_tuner_gradient, "gradient() is the derivative of the error it descends": worst 1.00456e-5 at 1132
+   (ks_defenders_eg, shipped 0) against 1e-6, under DEC-361's per-column step: DEC-344 (9)'s owner's stop (DEC-371 (9)).
+   On 20a120a's fixture with the paste it read 1.37608e-7 at 877; with S122's DEC-316 pair in place of S101's,
+   1.20731e-5 at 1132; with S102's dropped pair kept, 8.39744e-7 at 74. So the 1132 reading follows from S102's re-pick
+   removing "3KN2r/2PP4/8/2k5/8/8/8/8 b" and its mirror.
+-- the same file, "a planted error in the gradient reads red under the scaled step": the clean read at the smallest
+   non-zero gradient, parameter 74 (|g| 1.64e-9), 1.293e-6 against 1e-6: the same stop's class.
+-- the same case's non-vacuity: parameter 1163, ks_curve_eg[KSC_QUEEN_ATTACKERS] (-512 -> -546), gradient exactly 0
+   over the 130 rows: every row that counts a queen attacker has the curve's endgame x at or under 0, or a phase that
+   gives the endgame half no weight, so max(x, 0)^2 is flat in that weight there.
+   S124's and S102's coverage programs read it FLAT; S122's family has no coverage script.
+-- test_tuner_gradient_plants_threats, "a planted vector comes back: threats": threat_king_mg[0] (1105) starts at the
+   paste's 95 (12 at 20a120a) against 3 planted and reads 10.73 at the case's 32000 epochs; on the export, 64000
+   epochs read 3.598 (red), and 96000 (63 s) and 128000 (104 s) recover every cell within 0.5. A budget and not a
+   golden (DEC-331 (15)). Ruled 96000 (DEC-393 (3)) and written so; under ctest's 60 s Release ceiling the entry then
+   reads Timeout, 60.06 s with S379's oracle on the machine (32000 ran 34 s there), so it stays red in Release; under
+   gate_extra's sanitizer (600 s ceiling) it passed, 381 s. Two ways to green, the coordinator's at the landing
+   (DEC-393 (3)), neither taken: (a) the entry's ctest TIMEOUT raised, the case kept under `fast`: tools/gate.sh pays
+   the 96000 epochs in both builds, about 29 s more a build than the 32000 (63 against 34 s standalone, the machine
+   loaded), and the sanitizer stage 381 s; (b) `threat_king` a family of its own under the `slow` label, S122's
+   king_curve form (tests/CMakeLists.txt's CHESSO_SLOW_PLANT_FAMILIES and a TEST_CASE of its own): the `fast` entry
+   keeps the other seven threat plants at their 6000 epochs (time unmeasured, under today's 34 s), and threat_king's
+   96000 run only under `-L slow`, gate_extra's perft stage, never in tools/gate.sh.
+-- test_s368_bounds: `S368_bounds.py --self-test` refuses "no edge in [43, 65536]": its two `between` plants
+   (stage_one_bound_between, stage_one_with_mopup_between) need the tree's constants to pass the form before S368, and
+   T0's read 40759 and 43123 there against 32767 (S368's form 29612 and 29612).
+
+== 13. the mutation pass's second phase (DEC-393 (5)): the mutants the re-mined rows were picked to separate, by hand
+   on an export (git archive 20a120a with the candidate applied; tools/mutation_check.py refuses a dirty fixture), the
+   fast label at -j6 pristine first and then under each mutant, src/ restored after each; then each mutant's failing
+   binaries run whole to name the cases (2026-12-04, 15:00 to 15:35, S379's oracle on the machine)
+-- pristine: 73 of 78; red test_tuner_gradient, the threats plant (Timeout), test_s368_bounds (this tree's three) and
+   test_s331_measure, test_plan_citations (the export's want of git). Under every mutant test_mutant_anchors is red too,
+   its anchor gone; that and the five above are not kills.
+-- B04_probcut_defender_gate_dropped: KILLED by test_search "pruning does not hide a forced mate" at the re-mined row
+   (mate probcut hides, depth 9) and "probcut does not run with beta in the mate band"; test_mate_pv's aborted-line cell
+   (REQUIRE( aborted.pv_move != 0 )).
+-- C02_capture_gives_check: KILLED by test_search "pruning does not hide a forced mate" at capture_mates row 4
+   (1r3r1k/... b, depth 10, labelled C02 C05 C07 since S126) and "a capture that gives check is not pruned";
+   test_mate_pv's aborted-line cell.
+-- C05_capture_threshold_sign: KILLED by test_search at capture_mates row 4, "capture SEE pruning skips the captures that
+   lose material and no others" and "a capture past late move pruning's count still takes the extra ply".
+-- C07_capture_first_move: KILLED by test_search at capture_mates row 4 and "a node whose only legal move is a losing
+   capture is never pruned"; test_datagen_repetition's precondition (no game reached a recurrence; green pristine).
+-- R02_extra_reduction_sign: KILLED by test_search "pruning does not hide a forced mate" at the probcut row, before the
+   capture rows labelled R02 are reached, and five capture-reduction cases ("a capture is not reduced", "a capture past
+   late move pruning's count still takes the extra ply", "a capture that loses material is reduced by the extra ply",
+   and others: 8 of 223 red); test_mate_pv's aborted-line cell; test_engine "a narrowed window still finds a mate that
+   appears mid-search".
+-- MW02_aborted_line_no_fallback: KILLED by test_mate_pv "an aborted iteration's line printed beside a completed mate
+   reaches it" at the re-picked cell (CHECK( last.pv.size() >= needed )) and "the aborted path's line choice, on
+   constructed lines".
+-> every mutant a re-mined row was picked for dies in the fast suite, each in the row's own case. The export's tests
+   carried S252's ply-2 root (the candidate before the re-pick); none of these six is that case's mutant.
+
+== 14. the landing's preparation, 2026-12-05, after the H1 (adocs/data/S126_sprt.log): the worktree on d706b9d, every run's whole
+   output under /home/max/ws/chesso/.tuning/coord/S126/landing/runs/ (gitignored), the proofs verbatim in
+   .tuning/coord/S126/landing/S126_checks.txt; by the Opus 5.5 subagent preparing the landing. No fit, match or SPRT.
+-- the rebase: the staged diff saved first (.tuning/coord/S126/landing/S126_staged_162777c.diff), blob
+   7e7549ac4688..., the run's candidate.diff's byte for byte; `git merge --ff-only d706b9d`, `git apply --3way --index`
+   clean; src/ byte-identical to candidate.diff's src/ part; bench 4299093 in both builds. d706b9d changes no file
+   under src/ or any test source the paste touches against 162777c (tests/CMakeLists.txt and test_s380_stage.py alone).
+-- test_s368_bounds green on the paste since S384 (3.71 s): DEC-393 (4) closed.
+-- DEC-393 (2), adocs/data/S126_coverage_rows.cpp over S083's corpus from the base 130 rows: 1 of the curve's 24 needs
+   open, ks_curve_eg[4] (parameter 1163); all_test_fens() 0 eligible candidates close it; the corpus closes it, 3209285
+   rows read, 64 candidates kept: "8/8/6PQ/3q4/p5k1/P1P5/1P2K3/8 b - - 10 57" and its mirror, phase 8, both VALID by
+   python-chess; its gradient check over the 132 rows: no parameter at or under 1e-12, the smallest 1.137e-9 (1163);
+   both ways 2960 positions; reproduces. The six programs before it re-run after it, in order, over the corpus:
+   S121's, S123's, S125's and S101's reproduce and exit 0; S124's and S102's reproduce their blocks (18 of 18, 6 of 6)
+   and exit 1 on their own FLAT clause, parameter 1163 over the rows through their blocks (124 and 130), as at the
+   candidate (section 4): that clause reads every parameter from MOB_MG_BASE over the program's own span, and a block
+   appended after it cannot close a parameter there. Not changed here (a conditioned assertion; the coordinator's).
+   DEC-316's pair (S101_gradient_rows) reproduces. S102_coverage_rows.cpp takes LATER_MARKER, S126's marker, so its
+   block ends before S126's.
+-- a red DEC-393 (2) causes, DEC-361's class: on the 132 rows test_tuner_gradient "the clamp's derivative is exact
+   where it binds" reads 6.37971e-6 at 1163 at CLAMP_PUSH +40, green on the 130 rows; `S083_tuner_preconditions clamp`
+   answers no push from +10 to +200 (exit 2), so CLAMP_PUSH cannot be re-derived. "gradient() is the derivative of the
+   error it descends" 1.18548e-5 at 1132 (analytic +3.033559e-9, numeric +3.033523e-9). The planted case's clean read,
+   at its smallest-gradient column, now 1163 (|g| 1.137e-9), 7.18454e-7: green (1.293e-6 at 74 on the 130 rows). The
+   factor case 8.82996e-7 at 655, unmoved. 22 of 24 cases pass, 2 red. The owner's question carries the readings of
+   every fixture variant measured (the step file, "The landing").
+-- ADAGRAD_HOLD_STEP, `S310_adagrad_step` on the 132 rows: the rule picks 1, the case carries 1; every read of the
+   family at most 8.86e-10 (6 m 11 s). The walk, `S083_tuner_preconditions walk`: 136 gauge rows, smallest plain walk
+   0.4479 (adam) and 0.5329 (adagrad), every shift clearing the floor 0.01.
+-- the plants on the 132 rows, each entry's filter standalone in Release (load average 5.9 to 9.9, another session's
+   six engines and S310's reader beside them): base 8.70 s, pawns 21.55 s, threats 66.23 s, king_safety 11.90 s,
+   endgame 10.08 s, all passing; king_curve (`slow`) 55.71 s, passing.
+-- DEC-393 (3), the coordinator's choice at the landing: the threats entry keeps the `fast` label and its ctest
+   TIMEOUT is raised to 240 s where the build's own is shorter (tests/CMakeLists.txt); 96000 epochs, the tolerance and
+   the planted values unchanged.
+
+== 15. the landing by route 4 (DEC-406), 2026-12-11 (read 2026-12-10 and 11): the worktree chesso-s126l on
+   6f9ee521 (S422) with S126_landing.diff, S126_option_a.diff (DEC-316's pair for 1132) and S126_flat_scope.diff
+   (ruling A) staged; by an Opus 5.5 subagent, briefed by the coordinator. Every command and whole output in the hand-back under
+   .tuning/coord/S126/landing2/ (gitignored); the five configurations in adocs/data/S126_route4_tables.txt. No fit,
+   match or SPRT.
+-- src/: the staged tree's src/ is da365d56, section 14's; `diff -r` against 162777c with S126_candidate.diff applied
+   prints nothing; bench 4299093 in Release and in the tune build.
+-- 134 fixture rows: S126's coverage pair, then DEC-316's pair for 1132, both appended after S102's block.
+-- the coverage programs over S083's corpus (.tuning/s083/curve/s0/cand_6226944_s1.tsv), in order: S121's (38 rows),
+   S123's (8), S125's (4), S101's (12), S124's (18), S102's (6) and S126's (2) each reproduce their block and exit 0.
+   S124's and S102's assert their FLAT clause over their own family since this landing (ruling A): each prints "flat
+   before S1xx's family, not asserted here, parameter 1163: |gradient| 0.000e+00" and counts 0 in its family, the
+   smallest over S124's family 3.014e-07 and over S102's 1.854e-07. S126's over its 132 rows: no parameter at or under
+   1e-12, the smallest 1.137e-09 (1163); 3209285 corpus rows read; both ways 2960 positions, none unmoved.
+-- DEC-316's pairs: S101_gradient_rows reproduces its pair. S126_gradient_rows (TARGET 1132, MULTIPLE 18) on the base
+   132 rows: 1132's analytic gradient +3.033559e-09, the rule wanting 5.460407e-08; candidates 1 to 3 |g| 2.988e-09,
+   candidate 4 |g| 3.087e-05, the pick, "1r2k2r/8/8/8/3BB3/4K3/8/8 w k - 1 2" and its mirror; reproduces. Its readings
+   after the pick are in its own copy of the difference before S422, no part of the rule: 1132 1.18548e-05 -> 7.37246e-10;
+   over the 134 rows the worst in that form 1.37103e-06 at 74.
+-- CLAMP_PUSH, `S083_tuner_preconditions clamp` (clause (3) in S422's form) on the 134 rows, LAZY_EVAL_MARGIN 300, the
+   largest |stage two| 248.7: +10 to +30 bind none; +40 (4 rows, 9.92 from the kink), +50 (10, 9.25), +60 (12, 16.04)
+   meet the rule; +70 fd 2.75e-06; **+80: 19 rows bound, the farthest at 592.9, the nearest other at 256.8, every row
+   28.74 from the kink, finite differences 8.46e-08, CHOSEN**; +90 to +200 either meet the rule nearer the kink or
+   fail it. The case carried +40: exit 2; CLAMP_PUSH 40 -> 80, then exit 0. The walk: 138 gauge-fixture rows, the
+   smallest plain walk 0.2438 (Adam) and 0.4725 (AdaGrad), every plain shift clearing the floor 0.01.
+-- ADAGRAD_HOLD_STEP, `S310_adagrad_step` on the 138 gauge rows (136 less S101's DEC-316 pair): first step past QUIET by
+   member 30 5 5 4 8 6 6 6, onset 4, half 2, the rule picks 2; at 2 `apart` 2.05e-12 at epoch 300, at most 9.14e-11
+   through 1200, every read of the family at most 5.65e-10, the smallest plain walk 0.2148. The case carried 1: exit 2;
+   ADAGRAD_HOLD_STEP 1 -> 2, then exit 0.
+-- factor_gradient_rows: S124_factor_gradient_rows, on the difference before S422 that picked them, reproduces the two
+   pairs (base 5715 rows, 8.87261e-06 at 531; after 5719 rows 8.82996e-07 at 655 in that form).
+-- S368_bounds.py enumerate HEAD --tree . --worktree: 8554, 29612, 29612 and 9220 of 32767 (16128, 40759, 43123 and
+   15221 by the forms before S368); "enumerate: agree".
+-- test_tuner_gradient's main entry, two runs each, equal, every case green (S126_route4_tables.txt section 1):
+   gradient 4.0576e-08 at 774 in all five; factor 1.07075e-08 at 484 (1.07076e-08 in GCC Debug and portable); clamp
+   at +80 8.45654e-08 at 1163 (3.8874e-08 at 840 in GCC Debug and portable); group 2.1026e-09 at 1222 (2.09369e-09 in
+   GCC Debug and portable); planted case clean 9.95e-11 at 1213 (8.76e-11 in GCC Debug and portable) and 2.03551e-08
+   at 1163, both plants about 1e-05. These are S407's readings of the same rows (its tree la, U4 and U11).
+-- the mutants (S422_mutant.py, section 5): m1, the double sums before S422, killed in all five, the gradient case
+   1.37103e-06 at 74 and the clamp case 1.94297e-05 at 1163; m2, one rounded mean per side, killed in all five,
+   1.37103e-06 at 74 and 1.87641e-06 at 1163; m3, in GCC Release, killed by the five mean checks alone.
+-- the planted errors (section 3): of 84600 plants of 1.5e-6 and more, the row-by-row form reads none green, the form
+   before S422 28. 1132 at -1.5e-6, offset by its truncation on the 132 rows (S407, U6), reads red here in all five.
+-- ruling A on plants in scratch copies (`analytic[X] = 0` after each program's gradient call): S124's program reads
+   1171 (MOP_MG_BASE, inside its family) red, exit 1; S102's reads 1193 (inside its family) red, exit 1; a plant at
+   1163, outside both, leaves each at exit 0 ("flat before ..., not asserted here"; 1163 reads 0 there unplanted too,
+   S126's pair not yet in their rows). S126's coverage program reads 1171, 1193 and 1163 red, exit 1 each;
+   test_tuner_gradient's first case, in a scratch clone of this tree, reads 1163 red at its non-vacuity check
+   ("CHECK( std::fabs(analytic[p]) > 1e-12 ) ... p := 1163").
+-- DEC-393 (7)'s mutants on a scratch clone of this tree (tools/mutation_check.py, Release, the fast label, baseline
+   green, 102 tests, bench 4299093): M06a killed (test_engine at its direct guard, "REQUIRE( first_exact == 4 )" read
+   0, and test_mate_carry), B04, C02, C05, C07 and R02 killed in test_search (each with its other entries), MW02 in
+   test_mate_pv: 7 of 7. The threats plant: `fast`, TIMEOUT 240 (ctest --show-only=json-v1).
+-- every golden under tests/ the landing moves against 6f9ee521 (each `+` line of a golden value), by the script its
+   site names (DEC-142), each run on 2026-12-11 on a scratch clone of the staged tree (src/ da365d56, bench 4299093;
+   mutants applied by tools/mutation_check.py's apply_mutant, one clone each). 20 sites; 22 programs (the seven
+   coverage programs each, truncation_scan and S083_truncation_pick apart); one site with no script by design; two
+   scripts run with a step by hand (marked *). Every golden reproduces.
+   site (tests/)                         golden, moved to                  script, as the site names it          printed
+   test_evaluation.cpp piece values      106 254 314 777 1347 (0 held)     S192_anchors.py                       10 of 10 reproduced, exit 0
+   test_search.cpp QUIET_ROOK_EVAL(_CHEAP) 777, 814                        S192_anchors.py, "rook on d1"          777 vs 777, cheap 814 vs 814
+   test_search.cpp in check, Re8         271                               S192_anchors.py                       271 vs 271
+   test_search.cpp quiet evasion         -679 (leaves -699 -679 -800 -763) S192_anchors.py, LEAVES, QUIESCE_IN_CHECK quiesce -679 vs -679
+   test_search.cpp repetition, Kh7       -628                              S192_anchors.py                       -628 vs -628
+   test_search.cpp lazy bound            514                               QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN 814 - 300 = 514
+   test_search.cpp ordering tables       depth 8                           S122_killer_slots.cpp 6 12 *          shipped duplicates 1 at 8 (4 filled); S149's
+                                                                                                                 guard, by hand as its header says: 0 at 6..12
+   test_search.cpp mate_probcut_hides    row, depth 9, mate 5              S277_mine_mate_row.py, six stages     6 of 269 separate; take the row, d9, #5
+   test_search.cpp capture_mates         rows 1 and 4: 9/5 R02, 10/5       S230_mine_r01_row.py depths 3..12,    shipped and C02 C05 C06 C07 R01 R02 sweeps:
+                                         C02 C05 C07                       shipped and six mutants               row 1 at 9 by R02, row 4 at 10 by C02 C05 C07
+   test_engine.cpp first-mate            row 2 3rk2r/..., 4, 9             S369_first_mate_mine.py --jobs 10     the rows: row 1 as held, row 2 as landed
+   test_engine.cpp ply-2 case            root, ply_two, first_exact 4      S126_rfp_ply2.py profile, first        30 separate, pick 144: the root and ply_two;
+                                                                                                                 first_exact 4 shipped, 0 under M06a
+   test_mate_pv.cpp aborted-line cell    line 162's FEN, go nodes 220000   S294_fallback_cell.py sweep x2, pick  5 of 318 separate; pick the FEN, 220000
+   test_eval_trace.cpp truncation_pos.   four rows                         truncation_scan --min 2.8,            102 past 2.8, 24 at 2.875; the four rows
+                                                                           S083_truncation_pick.py
+   test_eval_trace.cpp cell_truncation   8/8/7k/1r5P/6K1/1P1R2N1/8/8 b     S124_phase1_plants.sh, its scan *     the script refuses at its patch (below); by
+                                                                                                                 hand: 1 past 2.875, this row at 2.882812
+   test_eval_positions.hpp coverage      S123 pair, S101 pair, S124        S121, S123, S125, S101, S124, S102,   each reproduces, exit 0 (above)
+                                         corner, S102's first pair out,    S126 coverage programs
+                                         S126's pair
+   test_eval_positions.hpp DEC-316       S101's pair re-picked; 1132's     S101_gradient_rows, S126_gradient_rows each reproduces, exit 0 (above)
+   test_endgame_positions.hpp factor     two pairs                         S124_factor_gradient_rows             reproduces, exit 0 (above)
+   test_tuner_gradient.cpp               CLAMP_PUSH 80                     S083_tuner_preconditions clamp        picks +80, the case carries +80, exit 0
+   test_tuner_gradient.cpp               ADAGRAD_HOLD_STEP 2               S310_adagrad_step                     picks 2, the case carries 2, exit 0
+   test_search_params.cpp golden_defaults LazyEvalMargin 300, CorrHistMax  none, by design: src/search_params.hpp the two agree (X rows 1096 and 490)
+                                         top 99                            is the derivation (the site says so)
+   Not goldens, not in the count: the threat_king plant's 96000 epochs (a budget, DEC-331 (15); green in both builds'
+   fast suites) and the threats entry's TIMEOUT 240 (DEC-393 (3)).
+   Findings: S192_anchors.py printed 1 of 10 and exited 1 before its anchors moved here, the values it computed
+   already the tests'; S124_phase1_plants.sh refuses at `patch` (evaluation.cpp hunk 2, the S124_FORCED cells; tools/
+   tuner.cpp hunk 1, plants 13 and 14) and builds with a ccache launcher, so the cell golden is read as on 2026-12-04:
+   hunk 2 placed by context, tuner.cpp's hunk left out, the forced build without ccache, scan() at plants 0 (exit 0,
+   1 past 2.875) and 9 (exit 1, 1 past its own bound); S122_killer_slots.cpp's guard side is a hand edit by its own
+   header, S149's guard written into a scratch clone's shift.
+-- S192_anchors.py on the staged tree, after its anchors moved (python3 -I -B adocs/data/S192_anchors.py):
+   weights from src/eval_tables.hpp + src/evaluation.cpp
+   stage two clamped at +/-300, LAZY_EVAL_MARGIN in src/search_params.hpp
+   pawn on e2             evaluate 106 vs 106 OK             positional    25 tempo    0 mobility    0 safety   -18  E1   124 cell -
+   knight on b1           evaluate 254 vs 254 OK             positional   -88 tempo    0 mobility  -34 safety     0  E1   284 cell -
+   bishop on c1           evaluate 314 vs 314 OK             positional   -35 tempo    0 mobility    4 safety     0  E1   306 cell -
+   rook on d1             evaluate 777 vs 777 OK, cheap 814 vs 814 OK positional   289 tempo    0 mobility  -19 safety   -18  E1   717 cell -
+   queen on d1            evaluate 1347 vs 1347 OK           positional   229 tempo    0 mobility   56 safety    51  E1   930 cell -
+   bare kings cancel      evaluate 0 vs 0 OK                 positional     0 tempo    0 mobility    0 safety     0  E1     0 cell -
+   black in check, Re8    evaluate 271 vs 271 OK             positional    20 tempo    0 mobility   25 safety   -58  E1   -43 cell -
+   black a rook down, Kh7 evaluate -628 vs -628 OK           positional   133 tempo    0 mobility  -16 safety   -14  E1   618 cell -
+     after Ke1-d1           evaluate   699  -> root  -699
+     after Ke1-d2           evaluate   679  -> root  -679
+     after Ke1-f1           evaluate   800  -> root  -800
+     after Ke1-f2           evaluate   763  -> root  -763
+   white in check, Re8    quiesce -679 vs -679 OK
+   10 of 10 reproduced

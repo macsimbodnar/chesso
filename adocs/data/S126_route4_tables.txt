@@ -1,0 +1,453 @@
+# S126's landing by route 4 (DEC-406), read 2026-12-10: adocs/data/S422_tables.py's output over adocs/data/S422.sh's raw
+# output on the landing's staged tree, base 6f9ee521 (S422), the worktree chesso-s126l: `adocs/data/S422.sh
+# <worktree> <scratch>` (all phases, 23:22:43 to 23:32:06 CET) then `python3 -I -B adocs/data/S422_tables.py <scratch>`.
+# The five configurations and the three mutants are S422's; "head" and "the tree S422.sh read" below are this tree,
+# "today" is the difference before S422. GCC 13.3.0, clang 22.1.8, i7-8700K. Cited by S126_goldens.txt section 15.
+# 2026-12-10 23:22:43 CET S422 on /home/max/ws/chesso-s126l at 6f9ee5219443, 31 status lines
+# c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; Ubuntu clang version 22.1.8 (++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80); load 0.94 1.64 1.87; 12 cores
+
+1. the main ctest entry, test_tuner_gradient, per configuration and run
+==============================================================================
+-- the tree the step started from
+-- the tree S422.sh read
+  gR run 1:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 9.95234e-11 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07075e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 8.45654e-08 at parameter 1163
+    MESSAGE: group: worst relative error 2.1026e-09 at parameter 1222
+    [doctest] assertions: 66002 | 66002 passed | 0 failed |
+    CTEST-EXIT 0
+  gR run 2:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 9.95234e-11 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07075e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 8.45654e-08 at parameter 1163
+    MESSAGE: group: worst relative error 2.1026e-09 at parameter 1222
+    [doctest] assertions: 66002 | 66002 passed | 0 failed |
+    CTEST-EXIT 0
+  gD run 1:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 8.76297e-11 clean, 9.99999e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07076e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 3.8874e-08 at parameter 840
+    MESSAGE: group: worst relative error 2.09369e-09 at parameter 1222
+    [doctest] assertions: 64336 | 64336 passed | 0 failed |
+    CTEST-EXIT 0
+  gD run 2:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 8.76297e-11 clean, 9.99999e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07076e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 3.8874e-08 at parameter 840
+    MESSAGE: group: worst relative error 2.09369e-09 at parameter 1222
+    [doctest] assertions: 64336 | 64336 passed | 0 failed |
+    CTEST-EXIT 0
+  gP run 1:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 8.76297e-11 clean, 9.99999e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07076e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 3.8874e-08 at parameter 840
+    MESSAGE: group: worst relative error 2.09369e-09 at parameter 1222
+    [doctest] assertions: 64336 | 64336 passed | 0 failed |
+    CTEST-EXIT 0
+  gP run 2:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 8.76297e-11 clean, 9.99999e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07076e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 3.8874e-08 at parameter 840
+    MESSAGE: group: worst relative error 2.09369e-09 at parameter 1222
+    [doctest] assertions: 64336 | 64336 passed | 0 failed |
+    CTEST-EXIT 0
+  cR run 1:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 9.95235e-11 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07075e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 8.45654e-08 at parameter 1163
+    MESSAGE: group: worst relative error 2.1026e-09 at parameter 1222
+    [doctest] assertions: 66002 | 66002 passed | 0 failed |
+    CTEST-EXIT 0
+  cR run 2:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 9.95235e-11 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07075e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 8.45654e-08 at parameter 1163
+    MESSAGE: group: worst relative error 2.1026e-09 at parameter 1222
+    [doctest] assertions: 66002 | 66002 passed | 0 failed |
+    CTEST-EXIT 0
+  cD run 1:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 9.95235e-11 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07075e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 8.45654e-08 at parameter 1163
+    MESSAGE: group: worst relative error 2.1026e-09 at parameter 1222
+    [doctest] assertions: 66002 | 66002 passed | 0 failed |
+    CTEST-EXIT 0
+  cD run 2:
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 9.95235e-11 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    MESSAGE: endgame factor: worst relative error 1.07075e-08 at parameter 484 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 8.45654e-08 at parameter 1163
+    MESSAGE: group: worst relative error 2.1026e-09 at parameter 1222
+    [doctest] assertions: 66002 | 66002 passed | 0 failed |
+    CTEST-EXIT 0
+
+2. accept (2): the case's reading against D(iii)'s and __float128's, per configuration and case
+==============================================================================
+reading = relative(numeric, analytic), as check_differences() returns it; |r - r(D(iii))| and
+|r - r(quad)| their largest over the case's columns; rel(rd, quad) the largest relative distance of
+the case's own difference from the __float128 difference; status = the probe's bit-for-bit check
+that the case's reading is relative(central_difference(), analytic)
+gR factor (494 columns): |r - r(D(iii))| 7.96e-15 at 769; |r - r(quad)| 7.96e-15 at 769; rel(rd, quad) 7.96e-15 at 769; DIST-TAIL worst 1.07075e-08 at 484 of 494, over 5719 rows; status SUCCESS
+gR gradient (1214 columns): |r - r(D(iii))| 6.28e-14 at 0; |r - r(quad)| 6.3e-14 at 0; rel(rd, quad) 6.3e-14 at 0; DIST-TAIL worst 4.0576e-08 at 774 of 1214, over 134 rows; status SUCCESS
+gR clamp (1214 columns): |r - r(D(iii))| 1.9e-14 at 764; |r - r(quad)| 1.9e-14 at 764; rel(rd, quad) 1.9e-14 at 764; DIST-TAIL worst 8.45654e-08 at 1163 of 1214, over 134 rows; status SUCCESS
+gR group (10 columns): |r - r(D(iii))| 2.48e-15 at 1217; |r - r(quad)| 2.32e-15 at 1217; rel(rd, quad) 2.32e-15 at 1217; DIST-TAIL worst 2.1026e-09 at 1222 of 10, over 2964 rows; status SUCCESS
+gD factor (494 columns): |r - r(D(iii))| 1.15e-14 at 769; |r - r(quad)| 1.15e-14 at 769; rel(rd, quad) 1.15e-14 at 769; DIST-TAIL worst 1.07076e-08 at 484 of 494, over 5719 rows; status SUCCESS
+gD gradient (1214 columns): |r - r(D(iii))| 8.13e-14 at 0; |r - r(quad)| 8.13e-14 at 0; rel(rd, quad) 8.13e-14 at 0; DIST-TAIL worst 4.0576e-08 at 774 of 1214, over 134 rows; status SUCCESS
+gD clamp (1214 columns): |r - r(D(iii))| 1.9e-14 at 764; |r - r(quad)| 1.9e-14 at 764; rel(rd, quad) 1.9e-14 at 764; DIST-TAIL worst 3.8874e-08 at 840 of 1214, over 134 rows; status SUCCESS
+gD group (10 columns): |r - r(D(iii))| 3.56e-15 at 1217; |r - r(quad)| 3.41e-15 at 1217; rel(rd, quad) 3.41e-15 at 1217; DIST-TAIL worst 2.09369e-09 at 1222 of 10, over 2964 rows; status SUCCESS
+gP factor (494 columns): |r - r(D(iii))| 1.15e-14 at 769; |r - r(quad)| 1.15e-14 at 769; rel(rd, quad) 1.15e-14 at 769; DIST-TAIL worst 1.07076e-08 at 484 of 494, over 5719 rows; status SUCCESS
+gP gradient (1214 columns): |r - r(D(iii))| 8.13e-14 at 0; |r - r(quad)| 8.13e-14 at 0; rel(rd, quad) 8.13e-14 at 0; DIST-TAIL worst 4.0576e-08 at 774 of 1214, over 134 rows; status SUCCESS
+gP clamp (1214 columns): |r - r(D(iii))| 1.9e-14 at 764; |r - r(quad)| 1.9e-14 at 764; rel(rd, quad) 1.9e-14 at 764; DIST-TAIL worst 3.8874e-08 at 840 of 1214, over 134 rows; status SUCCESS
+gP group (10 columns): |r - r(D(iii))| 3.56e-15 at 1217; |r - r(quad)| 3.41e-15 at 1217; rel(rd, quad) 3.41e-15 at 1217; DIST-TAIL worst 2.09369e-09 at 1222 of 10, over 2964 rows; status SUCCESS
+cR factor (494 columns): |r - r(D(iii))| 1.09e-14 at 731; |r - r(quad)| 1.09e-14 at 731; rel(rd, quad) 1.09e-14 at 731; DIST-TAIL worst 1.07075e-08 at 484 of 494, over 5719 rows; status SUCCESS
+cR gradient (1214 columns): |r - r(D(iii))| 6.22e-14 at 0; |r - r(quad)| 6.24e-14 at 0; rel(rd, quad) 6.24e-14 at 0; DIST-TAIL worst 4.0576e-08 at 774 of 1214, over 134 rows; status SUCCESS
+cR clamp (1214 columns): |r - r(D(iii))| 3.94e-14 at 840; |r - r(quad)| 3.95e-14 at 840; rel(rd, quad) 3.95e-14 at 840; DIST-TAIL worst 8.45654e-08 at 1163 of 1214, over 134 rows; status SUCCESS
+cR group (10 columns): |r - r(D(iii))| 2.32e-15 at 1217; |r - r(quad)| 2.17e-15 at 1217; rel(rd, quad) 2.17e-15 at 1217; DIST-TAIL worst 2.1026e-09 at 1222 of 10, over 2964 rows; status SUCCESS
+cD factor (494 columns): |r - r(D(iii))| 1.09e-14 at 731; |r - r(quad)| 1.09e-14 at 731; rel(rd, quad) 1.09e-14 at 731; DIST-TAIL worst 1.07075e-08 at 484 of 494, over 5719 rows; status SUCCESS
+cD gradient (1214 columns): |r - r(D(iii))| 6.22e-14 at 0; |r - r(quad)| 6.24e-14 at 0; rel(rd, quad) 6.24e-14 at 0; DIST-TAIL worst 4.0576e-08 at 774 of 1214, over 134 rows; status SUCCESS
+cD clamp (1214 columns): |r - r(D(iii))| 3.94e-14 at 840; |r - r(quad)| 3.95e-14 at 840; rel(rd, quad) 3.95e-14 at 840; DIST-TAIL worst 8.45654e-08 at 1163 of 1214, over 134 rows; status SUCCESS
+cD group (10 columns): |r - r(D(iii))| 2.32e-15 at 1217; |r - r(quad)| 2.17e-15 at 1217; rel(rd, quad) 2.17e-15 at 1217; DIST-TAIL worst 2.1026e-09 at 1222 of 10, over 2964 rows; status SUCCESS
+over all: |r - r(D(iii))| at most 8.13e-14; |r - r(quad)| at most 8.13e-14; rel(rd, quad) at most 8.13e-14
+
+3. accept (4): S407_v3_tables.py's sections 6 and 7 on these lines
+==============================================================================
+
+==============================================================================
+6. a planted error: analytic' = analytic x (1 + eps), each column with a non-zero analytic gradient
+==============================================================================
+red = relative(form, analytic') >= 1e-6. Per tree, case and eps: the red counts under today's form, D(iii)
+and the row-by-row difference (as written); the columns red today and green under D(iii), and green today
+and red under D(iii) (at most eight named); the columns where D(iii) and the row-by-row difference
+disagree. Configurations with the same line are grouped.
+head factor:
+    eps +1.0e-06 (gR cR cD): red today 249, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 88 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 248, D(iii) 312, row-by-row 312 of 475; today red & D(iii) green 87 [4, 409, 433, 459, 465, 470, 471, 482]; today green & D(iii) red 151 [406, 407, 408, 411, 412, 414, 418, 419]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 226, D(iii) 161, row-by-row 161 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 433, 459, 465, 470, 471, 482, 483]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 227, D(iii) 162, row-by-row 162 of 475; today red & D(iii) green 151 [406, 407, 408, 411, 412, 414, 418, 419]; today green & D(iii) red 86 [4, 409, 433, 459, 465, 470, 471, 482]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [484]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 474, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 1 [655]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 475, D(iii) 475, row-by-row 475 of 475; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+head gradient:
+    eps +1.0e-06 (gR cR cD): red today 453, D(iii) 486, row-by-row 486 of 819; today red & D(iii) green 112 [20, 23, 28, 59, 72, 74, 80, 123]; today green & D(iii) red 145 [1, 4, 14, 34, 41, 53, 57, 96]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 457, D(iii) 476, row-by-row 476 of 819; today red & D(iii) green 118 [20, 23, 28, 59, 72, 74, 80, 123]; today green & D(iii) red 137 [1, 4, 14, 22, 34, 41, 53, 96]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 364, D(iii) 331, row-by-row 331 of 819; today red & D(iii) green 145 [1, 4, 14, 34, 41, 53, 57, 96]; today green & D(iii) red 112 [20, 23, 28, 59, 72, 74, 80, 123]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 360, D(iii) 335, row-by-row 335 of 819; today red & D(iii) green 138 [1, 4, 14, 22, 34, 41, 53, 96]; today green & D(iii) red 113 [20, 23, 28, 59, 72, 74, 80, 123]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 818, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 1 [1163]; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 818, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 1 [74]; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 818, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 1 [74]; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 819, D(iii) 819, row-by-row 819 of 819; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+head clamp:
+    eps +1.0e-06 (gR cR cD): red today 410, D(iii) 487, row-by-row 487 of 811; today red & D(iii) green 151 [0, 15, 17, 18, 20, 30, 45, 72]; today green & D(iii) red 228 [1, 3, 4, 22, 23, 24, 28, 33]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 423, D(iii) 469, row-by-row 469 of 811; today red & D(iii) green 173 [0, 13, 17, 18, 19, 20, 30, 45]; today green & D(iii) red 219 [1, 3, 4, 22, 23, 28, 34, 38]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 401, D(iii) 319, row-by-row 319 of 811; today red & D(iii) green 232 [1, 3, 4, 22, 23, 24, 28, 33]; today green & D(iii) red 150 [0, 15, 17, 18, 20, 30, 45, 72]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 389, D(iii) 335, row-by-row 335 of 811; today red & D(iii) green 226 [1, 3, 4, 22, 23, 28, 34, 38]; today green & D(iii) red 172 [0, 13, 17, 18, 19, 20, 30, 45]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR cR cD): red today 810, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 1 [1159]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gD gP): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 811, D(iii) 811, row-by-row 811 of 811; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+head group:
+    eps +1.0e-06 (gR cR cD): red today 4, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 2 [1220, 1223]; today green & D(iii) red 3 [1216, 1217, 1219]; D(iii) vs row-by-row 0
+    eps +1.0e-06 (gD gP): red today 4, D(iii) 4, row-by-row 4 of 10; today red & D(iii) green 3 [1214, 1220, 1223]; today green & D(iii) red 3 [1216, 1217, 1219]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gR cR cD): red today 6, D(iii) 5, row-by-row 5 of 10; today red & D(iii) green 3 [1216, 1217, 1219]; today green & D(iii) red 2 [1220, 1223]; D(iii) vs row-by-row 0
+    eps -1.0e-06 (gD gP): red today 6, D(iii) 6, row-by-row 6 of 10; today red & D(iii) green 3 [1216, 1217, 1219]; today green & D(iii) red 3 [1214, 1220, 1223]; D(iii) vs row-by-row 0
+    eps +1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.5e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -2.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -5.0e-06 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps +1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+    eps -1.0e-05 (gR gD gP cR cD): red today 10, D(iii) 10, row-by-row 10 of 10; today red & D(iii) green 0 []; today green & D(iii) red 0 []; D(iii) vs row-by-row 0
+
+over every tree, configuration and case, |eps| >= 1.5e-6: plants each form reads green (missed)
+  head: 84600 plants; missed today 28 ['gR factor 484 +1.5e-06', 'gR factor 655 -1.5e-06', 'gR gradient 1163 +1.5e-06', 'gR gradient 74 -1.5e-06', 'gR gradient 74 -2.0e-06', 'gR clamp 1159 +1.5e-06']; D(iii) 0 []; row-by-row 0 []
+  land: 0 plants; missed today 0 []; D(iii) 0 []; row-by-row 0 []
+  la: 0 plants; missed today 0 []; D(iii) 0 []; row-by-row 0 []
+  a3: 0 plants; missed today 0 []; D(iii) 0 []; row-by-row 0 []
+
+==============================================================================
+7. the fifth case through check_differences(): "a planted error in the gradient reads red under the scaled step"
+==============================================================================
+It reads two of the gradient case's columns at the gradient case's setting: the first of the largest
+scale (DIST's scale) and the first of the smallest |analytic| above 1e-12; REQUIRE(clean < 1e-6), then
+CHECK(planted >= 1e-6) with analytic x (1 + 1e-5). Each form's clean and planted reading:
+head gR: large 1213 (scale 64): case 1.02e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+head gD: large 1213 (scale 64): case 4.53e-10/1e-05, D(iii) 8.76e-11/1e-05, row-by-row 8.76e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+head gP: large 1213 (scale 64): case 4.53e-10/1e-05, D(iii) 8.76e-11/1e-05, row-by-row 8.76e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+head cR: large 1213 (scale 64): case 1.02e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+head cD: large 1213 (scale 64): case 1.02e-09/1e-05, D(iii) 9.95e-11/1e-05, row-by-row 9.95e-11/1e-05; small 1163 (|g| 1.12e-09): case 5.71e-07/9.43e-06, D(iii) 2.04e-08/1e-05, row-by-row 2.04e-08/1e-05
+
+4. accept (5): mean_ulps() at each case's weights, per configuration
+==============================================================================
+mean_ulps = |sum of squared residuals / n - error_range()| / ulp(error_range()); plain-vs-quad and
+error_range-vs-quad: each mean's signed distance from the __float128 mean, in the same ulps
+gR factor: MEAN	case factor	rows 5719	error_range 0x1.27ef7d603b1a9p-2	mean_ulps 0	plain-vs-quad 5.000	error_range-vs-quad 5.000 ulps
+gR gradient: MEAN	case gradient	rows 134	error_range 0x1.2361602aef9d5p-2	mean_ulps 0	plain-vs-quad 0.000	error_range-vs-quad 0.000 ulps
+gR clamp: MEAN	case clamp	rows 134	error_range 0x1.20794da9b4479p-2	mean_ulps 1	plain-vs-quad 1.000	error_range-vs-quad 1.000 ulps
+gR group: MEAN	case group	rows 2964	error_range 0x1.6169a7cb51394p-2	mean_ulps 1	plain-vs-quad -2.000	error_range-vs-quad -2.000 ulps
+gD factor: MEAN	case factor	rows 5719	error_range 0x1.27ef7d603b1a9p-2	mean_ulps 0	plain-vs-quad 5.000	error_range-vs-quad 5.000 ulps
+gD gradient: MEAN	case gradient	rows 134	error_range 0x1.2361602aef9d5p-2	mean_ulps 0	plain-vs-quad 0.000	error_range-vs-quad 0.000 ulps
+gD clamp: MEAN	case clamp	rows 134	error_range 0x1.20794da9b4478p-2	mean_ulps 0	plain-vs-quad 0.000	error_range-vs-quad 0.000 ulps
+gD group: MEAN	case group	rows 2964	error_range 0x1.6169a7cb51393p-2	mean_ulps 0	plain-vs-quad -3.000	error_range-vs-quad -3.000 ulps
+gP factor: MEAN	case factor	rows 5719	error_range 0x1.27ef7d603b1a9p-2	mean_ulps 0	plain-vs-quad 5.000	error_range-vs-quad 5.000 ulps
+gP gradient: MEAN	case gradient	rows 134	error_range 0x1.2361602aef9d5p-2	mean_ulps 0	plain-vs-quad 0.000	error_range-vs-quad 0.000 ulps
+gP clamp: MEAN	case clamp	rows 134	error_range 0x1.20794da9b4478p-2	mean_ulps 0	plain-vs-quad 0.000	error_range-vs-quad 0.000 ulps
+gP group: MEAN	case group	rows 2964	error_range 0x1.6169a7cb51393p-2	mean_ulps 0	plain-vs-quad -3.000	error_range-vs-quad -3.000 ulps
+cR factor: MEAN	case factor	rows 5719	error_range 0x1.27ef7d603b1a9p-2	mean_ulps 0	plain-vs-quad 5.000	error_range-vs-quad 5.000 ulps
+cR gradient: MEAN	case gradient	rows 134	error_range 0x1.2361602aef9d5p-2	mean_ulps 0	plain-vs-quad 0.000	error_range-vs-quad 0.000 ulps
+cR clamp: MEAN	case clamp	rows 134	error_range 0x1.20794da9b4479p-2	mean_ulps 0	plain-vs-quad 1.000	error_range-vs-quad 1.000 ulps
+cR group: MEAN	case group	rows 2964	error_range 0x1.6169a7cb51394p-2	mean_ulps 0	plain-vs-quad -2.000	error_range-vs-quad -2.000 ulps
+cD factor: MEAN	case factor	rows 5719	error_range 0x1.27ef7d603b1a9p-2	mean_ulps 0	plain-vs-quad 5.000	error_range-vs-quad 5.000 ulps
+cD gradient: MEAN	case gradient	rows 134	error_range 0x1.2361602aef9d5p-2	mean_ulps 0	plain-vs-quad 0.000	error_range-vs-quad 0.000 ulps
+cD clamp: MEAN	case clamp	rows 134	error_range 0x1.20794da9b4479p-2	mean_ulps 0	plain-vs-quad 1.000	error_range-vs-quad 1.000 ulps
+cD group: MEAN	case group	rows 2964	error_range 0x1.6169a7cb51394p-2	mean_ulps 0	plain-vs-quad -2.000	error_range-vs-quad -2.000 ulps
+
+5. accept (6): the mutants' main ctest entry (S422_mutant.py), per configuration
+==============================================================================
+  m1 gR:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.02482e-09 clean, 9.99888e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.94297e-05 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.94297e-05 <  1e-06 )
+    MESSAGE: group: worst relative error 1.49999e-07 at parameter 1217
+    [doctest] assertions: 66002 | 66000 passed | 2 failed |
+    CTEST-EXIT 8
+  m1 gD:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 4.53097e-10 clean, 9.99945e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.94297e-05 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.94297e-05 <  1e-06 )
+    MESSAGE: group: worst relative error 2.26548e-07 at parameter 1217
+    [doctest] assertions: 64336 | 64334 passed | 2 failed |
+    CTEST-EXIT 8
+  m1 gP:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 4.53097e-10 clean, 9.99945e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.94297e-05 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.94297e-05 <  1e-06 )
+    MESSAGE: group: worst relative error 2.26548e-07 at parameter 1217
+    [doctest] assertions: 64336 | 64334 passed | 2 failed |
+    CTEST-EXIT 8
+  m1 cR:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.02482e-09 clean, 9.99888e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.94297e-05 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.94297e-05 <  1e-06 )
+    MESSAGE: group: worst relative error 1.49999e-07 at parameter 1217
+    [doctest] assertions: 66002 | 66000 passed | 2 failed |
+    CTEST-EXIT 8
+  m1 cD:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.02482e-09 clean, 9.99888e-06 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 8.82996e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.94297e-05 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.94297e-05 <  1e-06 )
+    MESSAGE: group: worst relative error 1.49999e-07 at parameter 1217
+    [doctest] assertions: 66002 | 66000 passed | 2 failed |
+    CTEST-EXIT 8
+  m2 gR:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.18624e-10 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 1.78976e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.87641e-06 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.87641e-06 <  1e-06 )
+    MESSAGE: group: worst relative error 7.96472e-08 at parameter 1217
+    [doctest] assertions: 66002 | 66000 passed | 2 failed |
+    CTEST-EXIT 8
+  m2 gD:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.18624e-10 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 1.78976e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.87641e-06 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.87641e-06 <  1e-06 )
+    MESSAGE: group: worst relative error 7.96472e-08 at parameter 1217
+    [doctest] assertions: 64336 | 64334 passed | 2 failed |
+    CTEST-EXIT 8
+  m2 gP:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.18624e-10 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 1.78976e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.87641e-06 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.87641e-06 <  1e-06 )
+    MESSAGE: group: worst relative error 7.96472e-08 at parameter 1217
+    [doctest] assertions: 64336 | 64334 passed | 2 failed |
+    CTEST-EXIT 8
+  m2 cR:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.18624e-10 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 1.78976e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.87641e-06 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.87641e-06 <  1e-06 )
+    MESSAGE: group: worst relative error 7.96472e-08 at parameter 1217
+    [doctest] assertions: 66002 | 66000 passed | 2 failed |
+    CTEST-EXIT 8
+  m2 cD:
+    MESSAGE: worst relative error 1.37103e-06 at parameter 74
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.37103e-06 <  1e-06 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 1.18624e-10 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 5.70527e-07 clean, 9.42938e-06 planted
+    MESSAGE: endgame factor: worst relative error 1.78976e-07 at parameter 655 of 494, over 5719 rows
+    MESSAGE: clamp case: worst relative error 1.87641e-06 at parameter 1163
+    ERROR: CHECK( check.worst < 1e-6 ) is NOT correct!
+    values: CHECK( 1.87641e-06 <  1e-06 )
+    MESSAGE: group: worst relative error 7.96472e-08 at parameter 1217
+    [doctest] assertions: 66002 | 66000 passed | 2 failed |
+    CTEST-EXIT 8
+  m3 gR:
+    ERROR: CHECK( mean_ulps(tuner_trace::engine_model(), data, params.data(), k, index, target) <= MEAN_ULPS ) is NOT correct!
+    values: CHECK( 3.79705e+13 <= 64 )
+    MESSAGE: worst relative error 4.0576e-08 at parameter 774
+    ERROR: CHECK( mean_ulps(model, data, params.data(), k, index, target) <= MEAN_ULPS ) is NOT correct!
+    values: CHECK( 3.79705e+13 <= 64 )
+    MESSAGE: planted at 1213, scale 64, |g| 0.000310704: 9.95234e-11 clean, 1e-05 planted
+    MESSAGE: planted at 1163, scale 1, |g| 1.12018e-09: 2.03551e-08 clean, 1.00203e-05 planted
+    ERROR: CHECK( mean_ulps(tuner_trace::engine_model(), data, params.data(), k, index, target) <= MEAN_ULPS ) is NOT correct!
+    values: CHECK( 9.10167e+11 <= 64 )
+    MESSAGE: endgame factor: worst relative error 1.07075e-08 at parameter 484 of 494, over 5719 rows
+    ERROR: CHECK( mean_ulps(tuner_trace::engine_model(), data, params.data(), k, index, target) <= MEAN_ULPS ) is NOT correct!
+    values: CHECK( 3.75917e+13 <= 64 )
+    MESSAGE: clamp case: worst relative error 8.45654e-08 at parameter 1163
+    ERROR: CHECK( mean_ulps(model, data, params.data(), k, index, target) <= MEAN_ULPS ) is NOT correct!
+    values: CHECK( 2.0969e+12 <= 64 )
+    MESSAGE: group: worst relative error 2.1026e-09 at parameter 1222
+    [doctest] assertions: 66002 | 65997 passed | 5 failed |
+    CTEST-EXIT 8
+
+6. the clamp rule (S083_tuner_preconditions clamp) and the pair program
+==============================================================================
+-- s083.txt
+  clamp: 134 fixture rows, LAZY_EVAL_MARGIN 300; at the built constants the largest |stage two| is 248.7 (the case "sits clear" needs < 299.0)
+   push  bound   bound at       next   kink dist   fd worst    clamped       rest  rule
+    +10      0        0.0      228.7       71.33   7.41e-08         -1         -1  binds on none or all;
+    +20      0        0.0      249.9       50.08   3.49e-08         -1         -1  binds on none or all;
+    +30      0        0.0      279.9       20.08   3.15e-08         -1         -1  binds on none or all;
+    +40      4      316.9      284.7        9.92   6.27e-08          0    0.00608  ok
+    +50     10      376.9      276.0        9.25   5.37e-08          0    0.00445  ok
+    +60     12      436.9      264.5       16.04   1.01e-07          0    0.00823  ok
+    +70     17      512.9      288.7        7.76   2.75e-06          0    0.00577  fd past 2e-7;
+    +80     19      592.9      256.8       28.74   8.46e-08          0    0.00516  ok  <- CHOSEN
+    +90     20      672.9      277.4        6.81   3.65e-08          0     0.0049  ok
+   +100     26      752.9      294.7        5.31   4.44e-08          0    0.00422  ok
+   +110     32      832.9      292.0        8.02    4.3e-08          0    0.00415  ok
+   +120     36      912.9      297.7        2.26   5.21e-07          0    0.00563  fd past 2e-7;
+   +130     41      992.9      290.5        3.82   2.28e-08          0     0.0051  ok
+   +140     42     1072.9      297.1        2.93   3.71e-09          0    0.00501  ok
+   +150     46     1152.9      290.5        0.03   2.35e-08          0      0.003  a row within 1 cp of the kink;
+   +160     50     1232.9      294.0        4.62   1.91e-07          0    0.00324  ok
+   +170     56     1312.9      292.5        2.00   9.33e-09          0    0.00287  ok
+   +180     58     1392.9      295.6        2.47   7.53e-09          0    0.00281  ok
+   +190     62     1472.9      280.7        0.31    3.9e-07          0    0.00263  a row within 1 cp of the kink; fd past 2e-7;
+   +200     62     1552.9      290.7        9.32   8.55e-09          0    0.00263  ok
+  clamp: the rule picks +80, every row 28.74 from the kink; the case carries +80
+  EXIT 0
+-- pair_keep.txt
+  [doctest] run with "--help" for options
+  base: 5715 rows; the case's worst 8.87261e-06 at 531, next 5.48986e-06 at 634
+  round 1: TARGET 531, base |g| 3.508697e-10, the rule wants 1.052609e-09
+    pick after 401 eligible pairs (candidate 600 of 11436): |g| 3.648378e-08
+      1q6/6B1/7K/8/5k2/8/8/8 w - - 0 1
+      8/8/8/5K2/8/7k/6b1/1Q6 b - - 0 1
+    the case with 5717 rows: worst 4.0867e-06 at 634 (|g| 1.075e-09), next 8.18613e-07 at 655
+  round 2: TARGET 634, base |g| 1.075022e-09, the rule wants 3.225067e-09
+    pick after 70 eligible pairs (candidate 700 of 11436): |g| 5.857349e-08
+      1k6/5r2/8/2Q5/1K6/8/8/8 w - - 0 1
+      8/8/8/1k6/2q5/8/5R2/1K6 b - - 0 1
+    the case with 5719 rows: worst 8.82996e-07 at 655 (|g| 3.942e-09), next 5.63993e-07 at 484
+  picked 4 rows
+  PICK 1q6/6B1/7K/8/5k2/8/8/8 w - - 0 1
+  PICK 8/8/8/5K2/8/7k/6b1/1Q6 b - - 0 1
+  PICK 1k6/5r2/8/2Q5/1K6/8/8/8 w - - 0 1
+  PICK 8/8/8/1k6/2q5/8/5R2/1K6 b - - 0 1
+  reproduces the landed pair (tests/test_endgame_positions.hpp's factor_gradient_rows): yes
+  [doctest] test cases:    1 |    1 passed | 0 failed | 0 skipped
+  [doctest] assertions: 6422 | 6422 passed | 0 failed |
+  [doctest] Status: SUCCESS!
+  EXIT 0
+-- pair_rd.txt
+  [doctest] run with "--help" for options
+  base: 5715 rows; the case's worst 7.75361e-08 at 531, next 4.82693e-08 at 634
+  picked 0 rows
+  reproduces the landed pair (tests/test_endgame_positions.hpp's factor_gradient_rows): NO
+  /home/max/ws/chesso-s126l/.tuning/s126l/s422/pair_rd.cpp:344:
+  TEST CASE:  S124: pick the rows DEC-356 owes the endgame factor's gradient case
+  /home/max/ws/chesso-s126l/.tuning/s126l/s422/pair_rd.cpp:452: ERROR: CHECK( same ) is NOT correct!
+    values: CHECK( false )
+  [doctest] test cases:    1 |    0 passed | 1 failed | 0 skipped
+  [doctest] assertions: 5722 | 5721 passed | 1 failed |
+  [doctest] Status: FAILURE!
+  EXIT 1

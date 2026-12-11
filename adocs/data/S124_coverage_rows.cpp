@@ -64,8 +64,9 @@
 //              that stops phase 1 for a ruling, never a row made up to close
 //              it.
 //   checks     over the list with the picks appended: the gradient case's
-//              non-vacuity, every parameter from MOB_MG_BASE to PARAM_COUNT
-//              above 1e-12 at the shipped constants with the case's cycling
+//              non-vacuity, every parameter of S124's family, MOP_MG_BASE to
+//              ENDGAME_SCALE_END, above 1e-12 at the shipped constants (scoped
+//              at S126's landing, below) with the case's cycling
 //              labels and K = 1; and the trace case's, every feature outside
 //              the tables non-zero both ways over the extended
 //              all_positions(). Either failing exits 1. Nothing about the
@@ -101,6 +102,20 @@
 // last parameter, ENDGAME_SCALE_END, and its last term, TERM_MOPUP. Its rule,
 // its picks and its block are unchanged, and it reproduces its own block.
 // S102's program checks S102's parameters, terms and block.
+//
+// SCOPED TO ITS OWN FAMILY at S126's landing, 2026-12-11, by the owner's ruling
+// A of 2026-12-10 (DEC-406). At S126's refit constants parameter 1163,
+// ks_curve_eg[KSC_QUEEN_ATTACKERS] (S122's curve, before this family in the
+// layout), reads a gradient of exactly 0 over the 124 rows through this block;
+// S126's coverage block, appended after this one, closes it
+// (adocs/data/S126_coverage_rows.cpp), and this program does not read rows
+// after its own block. So the gradient check asserts this family's span,
+// [MOP_MG_BASE, ENDGAME_SCALE_END); the parameters before it from MOB_MG_BASE
+// are read and printed, not asserted here. The whole range from MOB_MG_BASE
+// stays asserted by S126_coverage_rows over the rows through S126's block, and
+// by tests/test_tuner_gradient.cpp's "gradient() is the derivative of the error
+// it descends" over the whole fixture. Its rule, its picks and its block are
+// unchanged, and it reproduces its own block.
 #ifndef CHESSO_SOURCE_DIR
 #error "build with -DCHESSO_SOURCE_DIR=\"<repository root>\", as the header says"
 #endif
@@ -684,7 +699,10 @@ TEST_CASE("S124: the fixture rows that move every endgame family parameter")
   tuner_trace::gradient(fixture, params.data(), 1.0, index, 0, fixture.size(),
                         1, target, &analytic);
 
+  // S124's family asserted, the span before it read, since S126's landing
+  // (the header says why).
   size_t flat = 0;
+  size_t flat_before = 0;
   double smallest = INFINITY;
   double smallest_family = INFINITY;
   for (size_t p = MOB_MG_BASE; p < tuner_layout::ENDGAME_SCALE_END; ++p) {
@@ -699,14 +717,21 @@ TEST_CASE("S124: the fixture rows that move every endgame family parameter")
       smallest_family = std::min(smallest_family, std::fabs(analytic[p]));
     }
     if (!(std::fabs(analytic[p]) > 1e-12)) {
-      flat++;
-      printf("FLAT parameter %zu: |gradient| %.3e\n", p, std::fabs(analytic[p]));
+      if (p >= tuner_layout::MOP_MG_BASE) {
+        flat++;
+        printf("FLAT parameter %zu: |gradient| %.3e\n", p, std::fabs(analytic[p]));
+      } else {
+        flat_before++;
+        printf("flat before S124's family, not asserted here, parameter %zu: "
+               "|gradient| %.3e\n",
+               p, std::fabs(analytic[p]));
+      }
     }
   }
-  printf("check gradient: %zu rows, %zu parameters at or under 1e-12, the "
-         "smallest |gradient| from MOB_MG_BASE on %.3e, over S124's family "
-         "%.3e\n",
-         fixture.size(), flat, smallest, smallest_family);
+  printf("check gradient: %zu rows, %zu parameters of S124's family at or "
+         "under 1e-12 (%zu before it, not asserted here), the smallest "
+         "|gradient| from MOB_MG_BASE on %.3e, over S124's family %.3e\n",
+         fixture.size(), flat, flat_before, smallest, smallest_family);
   if (flat > 0) { ok = false; }
 
   // Check two: the trace case's both-ways coverage over all_positions(),

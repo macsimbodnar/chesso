@@ -252,7 +252,7 @@
      value plus "some safety margin (typically around 200 centipawns)" --      \
      read as two pawns in **chesso's own material scale**,                     \
      src/eval_tables.hpp, where a pawn was 94 at the seed's weights (84        \
-     since S083's refit): 2 * 94 = 188. The margin is compared against         \
+     since S083's refit, 99 since S126's): 2 * 94 = 188. The margin is compared against         \
      evaluate(), whose unit that is; FutBase's comment records the earlier     \
      pass that read a margin in see_value's units by mistake. The victim       \
      table is seeded in its own comment. Both are a seed and S127 fits them    \
@@ -421,7 +421,7 @@
      firing when the static score is "by a margin (~three pawns) below" the      \
      bound -- read as three pawns in **chesso's own material scale**,            \
      src/eval_tables.hpp, where a pawn was 94 at the seed's weights (84 since    \
-     S083's refit): 3 * 94 = 282 (DEC-134: units are not exempt by name;         \
+     S083's refit, 99 since S126's): 3 * 94 = 282 (DEC-134: units are not exempt by name;         \
      QsFutilityMargin's 188 is the same reading). A seed, and S127 fits it.      \
      Range 0 to 2000, twenty pawns, by stated purpose: past it the test asks     \
      about positions a whole army behind, which is a different rule. **No        \
@@ -465,8 +465,8 @@
      weights a pawn was 94 and 94 / 2 = 47, the only constant on the read path   \
      with Elo in it, and the one S127 sweeps. The range's top is `PAWN` itself   \
      (tests/test_search_params.cpp holds it there), so S083's refit, which put   \
-     a pawn at 84, moved the top from 94 to 84 in the same change and left the   \
-     seed where it was, inside it, for S127 to fit (DEC-307). **0 is off by      \
+     a pawn at 84, moved the top from 94 to 84 in the same change, and S126's,   \
+     which put it at 99, from 84 to 99, and each left the seed where it was, inside it, for S127 to fit (DEC-307). **0 is off by      \
      construction** -- every entry is clamped to 0, the corrected score is the   \
      raw one -- and DEC-215 wants that proved on the tree: the tune build at 0   \
      must print the parent's bench stream.                                       \
@@ -487,7 +487,7 @@
      No engine's weight, cap, grain, clamp or size is behind either number,    \
      wherever it is republished (DEC-105, DEC-134); the step file keeps those  \
      records as anti-seeds. Implemented from the description, DEC-221. */      \
-  X(CORRHIST_MAX,        "CorrHistMax",        47, 0,  84)                     \
+  X(CORRHIST_MAX,        "CorrHistMax",        47, 0,  99)                     \
   X(CORRHIST_WEIGHT_CAP, "CorrHistWeightCap", 144, 1, 256)                     \
                                                                                \
   /* Null move pruning gives the opponent a free move and searches what is     \
@@ -670,7 +670,7 @@
                                                                                \
      UNITS. The margin is compared against search scores, so it is in chesso's   \
      material scale -- `piece_value` in src/eval_tables.hpp, where PAWN was 94   \
-     at the seed's weights (84 since S083's refit). Plies have no unit.          \
+     at the seed's weights (84 since S083's refit, 99 since S126's). Plies have no unit.          \
                                                                                \
      **LMR_DEEPER_MARGIN is DEC-105 (c), the midpoint of a range stated by       \
      purpose**: 0 to PAWN at the seed's weights, 94, whose top is the point      \
@@ -951,7 +951,7 @@
      UNITS, and they differ per axis (P6). `SeMarginPerDepth` multiplies the     \
      remaining depth into a margin compared against search scores, so it is in   \
      chesso's material scale -- `piece_value` in src/eval_tables.hpp, where      \
-     PAWN was 94 at the seed's weights (84 since S083's refit), and not          \
+     PAWN was 94 at the seed's weights (84 since S083's refit, 99 since S126's), and not          \
      `see_value`'s 100. The other three count plies or depths and have no unit   \
      at all.                                                                     \
                                                                                \
@@ -1041,7 +1041,7 @@
                                                                                \
      UNITS (P6). ProbCutMargin is compared against search scores, so it is in    \
      chesso's material scale -- `piece_value` in src/eval_tables.hpp, PAWN 94    \
-     at the seed's weights (84 since S083's refit). The other two count plies.   \
+     at the seed's weights (84 since S083's refit, 99 since S126's). The other two count plies.   \
                                                                                \
      Seeds under DEC-105 and DEC-134, each one of the three forms, and **no    \
      engine's shipped margin, depth or offset seeds any of them**. Every one   \
@@ -1093,7 +1093,7 @@
      to apply. src/evaluation.hpp carries what the number means and what it    \
      was measured from; S039 read H0 and kept it (record ca578de, revert       \
      74d0adf). */                                                              \
-  X(LAZY_EVAL_MARGIN,  "LazyEvalMargin",  275,    0, 2000)                     \
+  X(LAZY_EVAL_MARGIN,  "LazyEvalMargin",  300,    0, 2000)                     \
                                                                                \
   /* Aspiration windows. The root of an iteration is searched in a band around \
      the previous iteration's score instead of from -inf to +inf, and the band \

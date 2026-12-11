@@ -40,7 +40,7 @@ static pawn_correction_t reference_table;
 // "4k3/8/8/8/8/8/8/3RK3 w - - 0 1", White to move, at the shipped weights. Nine
 // cases in this file assert one or both, so they are named once here and a
 // refit edits these two lines rather than eleven. A third line moves with them:
-// the written-out 538 of "a stand pat that is itself a bound is still capped",
+// the written-out 514 of "a stand pat that is itself a bound is still capped",
 // which is this pair's cheap score less LAZY_EVAL_MARGIN (S192).
 // Re-derive: python3 adocs/data/S192_anchors.py, case "rook on d1", which
 // computes both from src/evaluation.cpp's specification rather than from the
@@ -56,9 +56,11 @@ static pawn_correction_t reference_table;
 // (adocs/data/S122_goldens.txt). S124's mop-up, shipped by S369, moved both,
 // 585 to 820 and 578 to 813, and the third with them, 303 to 538: Black's king
 // stands alone on e8 against the rook, mop-up's domain, and mop-up is stage
-// one (adocs/data/S369_goldens.txt).
-static constexpr int QUIET_ROOK_EVAL = 820;
-static constexpr int QUIET_ROOK_EVAL_CHEAP = 813;
+// one (adocs/data/S369_goldens.txt). S126's refit moved all three, 820 to
+// 777, 813 to 814, and with LAZY_EVAL_MARGIN 275 to 300 the third 538 to 514
+// (adocs/data/S126_goldens.txt).
+static constexpr int QUIET_ROOK_EVAL = 777;
+static constexpr int QUIET_ROOK_EVAL_CHEAP = 814;
 
 
 struct search_fixture_t
@@ -832,7 +834,12 @@ TEST_SUITE("search: move ordering state")
     // re-derive by adocs/data/S122_killer_slots.cpp, built per its header,
     // after any change that moves the search tree here
     // (adocs/data/S122_goldens.txt).
-    const search_t result = search(9, &game, &state);
+    //
+    // Depth 8 again since S126. On S126's refit depth 8 fills 4 and duplicates
+    // 1, depth 9 fills 6 and duplicates 1, and S149's guard duplicates none
+    // at any depth from 6 to 12, so the rule answers 8
+    // (adocs/data/S126_goldens.txt). A revert of S126's paste puts 9 back.
+    const search_t result = search(8, &game, &state);
     REQUIRE(result.best_move != 0);
 
     size_t killers_0 = 0;
@@ -1395,7 +1402,8 @@ TEST_SUITE("search: move ordering state")
   // (`adocs/data/S123_goldens.txt`), **10306 at S125**, 0.63
   // (`adocs/data/S125_goldens.txt`), and **10467 at S101**, 0.64
   // (`adocs/data/S101_goldens.txt`), which the script read again at S319 on
-  // `046c3dd`.
+  // `046c3dd`, and **10287 at S126's refit**, 0.63
+  // (`adocs/data/S126_goldens.txt`).
   // Moves legitimately on: any ordering or search change -- re-derive when the
   // count leaves the middle half of the band, [c / sqrt 5, c x sqrt 4] around
   // the count c the pair was derived from, half of the factor from c to either
@@ -1492,8 +1500,8 @@ TEST_SUITE("search: quiescence")
     // fit to 583 and 578, the rook on the open d file; S121's mobility table
     // the first to 590, the rook's own cell; S122's king safety family the
     // first to 585, the two weak squares the rook makes of d7 and d8; S124's
-    // mop-up both, to 820 and 813, Black's king alone on e8. Both are
-    // the file-scope goldens above.
+    // mop-up both, to 820 and 813, Black's king alone on e8; S126's refit both,
+    // to 777 and 814. Both are the file-scope goldens above.
     REQUIRE_EQ(static_score, QUIET_ROOK_EVAL);
     REQUIRE_EQ(cheap_score, QUIET_ROOK_EVAL_CHEAP);
 
@@ -1531,15 +1539,16 @@ TEST_SUITE("search: quiescence")
   // The one case where standing pat is not on offer: the side to move is in
   // check and has to reply, so every evasion is searched instead.
   //
-  // GOLDEN (DEC-142): 247, evaluate() of "4R1k1/5ppp/8/8/q7/8/8/4R1K1 b - - 0
+  // GOLDEN (DEC-142): 271, evaluate() of "4R1k1/5ppp/8/8/q7/8/8/4R1K1 b - - 0
   // 1" with Black to move and in check -- the number the case needs a stand pat
-  // to be compared against (199 until S122's king safety family, re-derived by
-  // the same script, adocs/data/S122_goldens.txt). Re-derive: python3
-  // adocs/data/S192_anchors.py, case "black in check, Re8". Moves legitimately
-  // on: a refit. Margin: exact -- the assertions that carry the property are
-  // the two inequalities below it, which have the whole gap between 247 and a
-  // mate score of slack. Property beside
-  // it: "a quiet evasion is a legal answer to a check".
+  // to be compared against (199 until S122's king safety family, 247 until
+  // S126's refit, each re-derived by the same script,
+  // adocs/data/S122_goldens.txt, adocs/data/S126_goldens.txt). Re-derive:
+  // python3 adocs/data/S192_anchors.py, case "black in check, Re8". Moves
+  // legitimately on: a refit. Margin: exact -- the assertions that carry the
+  // property are the two inequalities below it, which have the whole gap
+  // between 271 and a mate score of slack. Property beside it: "a quiet evasion
+  // is a legal answer to a check".
   TEST_CASE_FIXTURE(search_fixture_t, "a side in check may not stand pat")
   {
     // Black is ahead on material, so standing pat would report a comfortable
@@ -1573,9 +1582,10 @@ TEST_SUITE("search: quiescence")
     // (adocs/data/S125_goldens.txt); and S122's king safety family, DEC-353's
     // 1245 fit, to 247: White's king on g1 faces three safe queen checks, d4,
     // g4 and a7, and Black's has two weak squares, f8 and g8, under the
-    // rook (adocs/data/S122_goldens.txt).
+    // rook (adocs/data/S122_goldens.txt); and S126's refit, every constant at
+    // once, to 271 (adocs/data/S126_goldens.txt).
     const int black_static = evaluate(&game.board);
-    REQUIRE_EQ(black_static, 247);
+    REQUIRE_EQ(black_static, 271);
 
     const int score = quiesce(fen, -10000000, 10000000);
 
@@ -1591,7 +1601,7 @@ TEST_SUITE("search: quiescence")
   // a capture. A quiescence that only ever looks at captures finds no move
   // here and calls a perfectly ordinary position a mate.
   //
-  // GOLDEN (DEC-142): -710, quiescence() of "4rk2/8/8/8/8/8/8/4K3 w - - 0 1" in
+  // GOLDEN (DEC-142): -679, quiescence() of "4rk2/8/8/8/8/8/8/4K3 w - - 0 1" in
   // check -- a one-ply negamax, the best of four leaves' -evaluate(), not an
   // evaluation call.
   // Re-derive: python3 adocs/data/S192_anchors.py, LEAVES and QUIESCE_IN_CHECK.
@@ -1642,8 +1652,10 @@ TEST_SUITE("search: quiescence")
     // to -710: in each leaf White's king stands alone against Black's rook,
     // and the leaves are -739, -710, -842 and -805, Ke1-d2 the best by 29,
     // each still the king move standing pat (S369,
-    // adocs/data/S369_goldens.txt).
-    REQUIRE_EQ(quiesce(fen, -10000000, 10000000), -710);
+    // adocs/data/S369_goldens.txt). S126's refit moved it to -679: the leaves
+    // -699, -679, -800 and -763, Ke1-d2 the best by 20, each still the king
+    // move standing pat (adocs/data/S126_goldens.txt).
+    REQUIRE_EQ(quiesce(fen, -10000000, 10000000), -679);
   }
 
   // No legal reply to a check is mate, and quiescence has to say so on its
@@ -2805,9 +2817,9 @@ TEST_SUITE("search: quiescence transposition entries")
 
     // Now an entry for this position carrying a static evaluation that is not
     // this position's. The stored *score* is different again and has to be
-    // inert twice over, so that anything but 820 coming back has to have come
+    // inert twice over, so that anything but 777 coming back has to have come
     // from the eval field: a lower bound of -9999 does not answer the node
-    // against a beta of 10000, and it may not raise a stand pat of 820 either.
+    // against a beta of 10000, and it may not raise a stand pat of 777 either.
     //
     // It was an upper bound of -9999 until S130, which is inert on the first
     // count and not on the second: an upper bound below the static score is
@@ -2872,7 +2884,8 @@ TEST_SUITE("search: quiescence transposition entries")
 
     // The planted bounds, 15 above the stand pat and 85 below it. They were
     // written as 600 and 500 when the anchor read 585, and S124's mop-up,
-    // shipped by S369, took the anchor past both to 820 (S369); written from
+    // shipped by S369, took the anchor past both to 820 (S369), and S126's
+    // refit to 777; written from
     // the anchor, they move with it at every refit, the anchor being the golden
     // adocs/data/S192_anchors.py re-derives. Preconditions: one above the stand
     // pat, one below it and above the alpha of 0 the upper-bound legs use.
@@ -3118,7 +3131,7 @@ TEST_SUITE("search: quiescence transposition entries")
 
 
   // Every case above searches a window wide enough that the lazy shortcut
-  // cannot fire, so `static_eval` is the exact 820 in all of them and the
+  // cannot fire, so `static_eval` is the exact 777 in all of them and the
   // substitution is only ever measured against a static score. It is not
   // always one: where the probe carries no eval and the cheap score is already
   // a margin clear of the window, evaluate_lazy() returns `cheap +/-
@@ -3137,7 +3150,7 @@ TEST_SUITE("search: quiescence transposition entries")
 
     static std::atomic_bool never_stop = false;
 
-    // Narrow, and on the beta side: cheap is 813, so 813 - 275 = 538 is
+    // Narrow, and on the beta side: cheap is 814, so 814 - 300 = 514 is
     // already clear of a beta of 100 and the shortcut fires with a lower
     // bound. That is the whole point of the window -- every case above uses
     // (-10000, 10000), where neither test in evaluate_lazy() can pass.
@@ -3172,11 +3185,12 @@ TEST_SUITE("search: quiescence transposition entries")
     REQUIRE_EQ(evaluate_cheap(&game.board), QUIET_ROOK_EVAL_CHEAP);
     REQUIRE_EQ(lazy, QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN);
 
-    // GOLDEN (DEC-142): 538, the same number written out, so the line above
+    // GOLDEN (DEC-142): 514, the same number written out, so the line above
     // cannot pass by both sides moving together -- an assertion spelled only in
     // the symbols it is about asserts nothing (S028).
-    // Re-derive: QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN, today 813 - 275
-    // (303, 578 - 275, until S124's mop-up moved the cheap score;
+    // Re-derive: QUIET_ROOK_EVAL_CHEAP - LAZY_EVAL_MARGIN, today 814 - 300
+    // (538, 813 - 275, until S126's refit moved both;
+    // 303, 578 - 275, until S124's mop-up moved the cheap score;
     // 394, 578 - 184, until S122's margin moved it);
     // the first from python3 adocs/data/S192_anchors.py, case "rook on d1", the
     // second from src/search_params.hpp.
@@ -3186,20 +3200,20 @@ TEST_SUITE("search: quiescence transposition entries")
     // stays.
     // Margin: exact. Property beside it: the REQUIRE_FALSE(exact) above, which
     // says the shortcut fired at all and carries no number.
-    REQUIRE_EQ(lazy, 538);
+    REQUIRE_EQ(lazy, 514);
     REQUIRE_NE(lazy, evaluate(&game.board));
     REQUIRE(PLANTED > ALPHA);
     REQUIRE(PLANTED < lazy);
     REQUIRE(PLANTED >= BETA);
 
     // Precondition: with nothing planted the node stands pat on the bound
-    // itself, so anything other than 538 below came from the entry.
+    // itself, so anything other than 514 below came from the entry.
     tt_reset(&tt);
     tt_new_search(&tt);
     REQUIRE_EQ(run(), lazy);
 
     // An upper bound of 200 says the value is at most 200, which is less than
-    // the 538 the shortcut established as a lower bound on the static score --
+    // the 514 the shortcut established as a lower bound on the static score --
     // the two claims are about different things and both hold, the entry's
     // being the tighter one. So the cap applies to a stand pat that is itself
     // a bound, exactly as it applies to a static score.
@@ -3217,7 +3231,7 @@ TEST_SUITE("search: quiescence transposition entries")
     // 200 is still at or above beta, so the node fails high and stores a lower
     // bound. It is sound on this path for the same reason as on the static
     // one, and the reason is worth stating because `static_eval` is not exact
-    // here: the shortcut certified `value >= 538`, the cap only lowered the
+    // here: the shortcut certified `value >= 514`, the cap only lowered the
     // number to 200, and `value >= 200` follows. The eval field stays empty --
     // no exact static score was ever computed at this node, and S094's
     // semantics say only an exact one may be stored.
@@ -3281,7 +3295,7 @@ TEST_SUITE("search: quiescence transposition entries")
 
     // Now an entry for this position carrying a static evaluation that is not
     // this position's. Stored at TT_DEPTH_QS, which a depth 1 node may not cut
-    // on, so anything but 820 - margin coming back has to have come from the
+    // on, so anything but 777 - margin coming back has to have come from the
     // eval field.
     //
     // **S234 made the entry's score load-bearing here and the plant moved with
@@ -5104,15 +5118,31 @@ TEST_SUITE("search: draws")
     // **Observed red, then green**: with B04 applied the case fails here at
     // `REQUIRE( result.mate_found )` and passes with the guard in place
     // (adocs/data/S101_goldens.txt).
+    //
+    // **Re-mined at S126, guard mode (DEC-142, DEC-238).** At S126's refit the
+    // row above reports no mate at depth 10 on the shipped build, and the six
+    // commands of adocs/data/S277_mine_mate_row.py's header, on the paste's
+    // libraries and B04's built from the same tree: six of the 269 separate,
+    // and the pick takes the lowest depth, **depth 9, mate in 5**, shipped
+    // `d8 d9 d10` against B04's `d8 d10`, the mutant's ProbCut firing at 7 to
+    // 10, 136702 nodes, about 33 ms. Not read off the board: python-chess
+    // reports `is_valid()` True, `is_check()` False, 35 legal moves, 1 capture
+    // and no promotion; Stockfish at 5000000 nodes through python-chess
+    // (DEC-319 (3)) reads **`#+5`** for Black, the side to move, pv c8c4 f7f4
+    // g6g5 e5g5 g2g5 h4h3 c4f4 b4b5 f4h4, a line python-chess reads as ending
+    // in checkmate
+    // (adocs/data/S126_goldens.txt). S101's row, which a revert of S126's
+    // paste puts back: "7k/5p1p/p2p1N2/2p2P2/4P3/1r3n1P/3K2R1/6R1 w - - 2 42"
+    // at depth 10, mate in 6.
     const std::string mate_probcut_hides =
-        "7k/5p1p/p2p1N2/2p2P2/4P3/1r3n1P/3K2R1/6R1 w - - 2 42";
+        "2r5/1p3R2/p5pk/3PQ3/1P5K/P7/6q1/8 b - - 0 65";
 
     {
-      const std::string title = "mate probcut hides, depth 10";
-      const search_t result = search_fen(mate_probcut_hides, 10);
+      const std::string title = "mate probcut hides, depth 9";
+      const search_t result = search_fen(mate_probcut_hides, 9);
 
       REQUIRE_MESSAGE(result.mate_found, title);
-      REQUIRE_MESSAGE(result.mate_in == 6, title);
+      REQUIRE_MESSAGE(result.mate_in == 5, title);
     }
 
     // S091's own cases, for the two rules that act on a **capture**. The one
@@ -5476,6 +5506,21 @@ TEST_SUITE("search: draws")
     // `{row 3, 11, 4, "C02, C05, R02, since S116"}`,
     // `{row 4, 12, 5, "no S091 mutant, since S116"}`.
     //
+    // **Re-derived at S126, the seven sweeps taken once more (DEC-142).**
+    // S126's refit moves every constant at once, and row 1 at depth 8 is the
+    // row this case went red on. The same pass over the same four rows,
+    // shipped on the paste's library and each S091 mutant applied by
+    // tools/mutation_check.py's own applier to an export of the paste
+    // (adocs/data/S126_goldens.txt has the seven profiles). Shipped:
+    // `d9 d10 d11 d12`, `d8 d9 d10 d11 d12`, `d10 d11 d12`, `d10 d11 d12`.
+    // **Two of the four moved, no mate distance did.** Row 1 goes to 9, which
+    // R02 alone loses; row 2 stays at 8, which every mutant reports; row 3
+    // stays at 10, which R02 alone loses; row 4 goes to 10, which C02, C05
+    // and C07 lose. C06 and R01 are separated by no row at any depth. The rows
+    // as S122 left them, which a revert of S126's paste restores byte for
+    // byte: `{row 1, 8, 5, "C02, C05, C07, since S122"}`,
+    // `{row 4, 12, 5, "R02, since S122"}`.
+    //
     // A row's label is an incidental second kill measured in a tree that moves
     // under every ordering change; the direct guards are what the rules rest
     // on, and all six S091 mutants were run through the **whole fast suite**
@@ -5484,8 +5529,8 @@ TEST_SUITE("search: draws")
         // #+5 in 17073 nodes, pv a4a5 d8d7 a5b5 d7d8 b5b6 d8d7 b6b7 d7e6 e2d4
         // -- `Qxb7+` is the capture on the line. python-chess: is_valid True,
         // is_check False, 49 legal moves, 4 captures, no promotion.
-        {"3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18", 8, 5,
-         "C02, C05, C07, since S122"},
+        {"3krb1r/Np2pppp/3q1n2/8/Q4Bb1/2P3P1/P3NPBP/3RR1K1 w - - 3 18", 9, 5,
+         "R02, since S126"},
         // #+5 in 7205 nodes, pv a5c7 c8d7 c7d7 e7f8 d7e8 f8g7 e8g8 g7h6 h7h8q
         // -- `Qxd7+` is the capture. python-chess: is_valid True, is_check
         // False, 40 legal moves, 7 captures, 4 promotions.
@@ -5537,8 +5582,8 @@ TEST_SUITE("search: draws")
         // pass. **S114's second verdict kept the depth and moved the label**,
         // and its reading put the label back with the gate's removal -- the
         // paragraph above has both.
-        {"1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22", 12,
-         5, "R02, since S122"},
+        {"1r3r1k/2p1n1pp/8/p2n1p2/2BPp3/Q1B1P2q/1P3P1P/2R1R1K1 b - - 1 22", 10,
+         5, "C02, C05, C07, since S126"},
     };
 
     for (const capture_mate_t& row : capture_mates) {
@@ -5728,9 +5773,10 @@ TEST_SUITE("search: draws")
     // family, DEC-353's 1245 fit, to -573: a2 gives two safe rook checks on h7,
     // from a7 and h2 (adocs/data/S122_goldens.txt), and S124's mop-up, shipped
     // by S369, to -706: Black's king stands alone on h7 against the rook,
-    // centre count 5 and the kings' 1 (adocs/data/S369_goldens.txt).
+    // centre count 5 and the kings' 1 (adocs/data/S369_goldens.txt), and
+    // S126's refit to -628 (adocs/data/S126_goldens.txt).
     //
-    // GOLDEN (DEC-142): -706, evaluate() with Black to move a rook down, after
+    // GOLDEN (DEC-142): -628, evaluate() with Black to move a rook down, after
     // the three moves above. It is the precondition, not the property: what the
     // case asserts is that a draw score beats it.
     // Re-derive: python3 adocs/data/S192_anchors.py, case
@@ -5739,7 +5785,7 @@ TEST_SUITE("search: draws")
     // below zero, so a refit that moves it changes nothing else here.
     // Property beside it: the repetition assertion below, which compares
     // against 0 and not against this value.
-    REQUIRE_EQ(evaluate(&game.board), -706);
+    REQUIRE_EQ(evaluate(&game.board), -628);
 
     static std::atomic_bool never_stop = false;
     never_stop = false;
@@ -6027,9 +6073,10 @@ TEST_SUITE("search: draws")
     // Moves legitimately on: any change to extensions, pruning or reduction
     // that alters how far a search of a given depth reaches.
     // Margin: exact, and the whole sweep is what says so. On this tree
-    //   depth 2  -841  -813  -841      the tree is too short for any draw
-    //   depth 3  -813  -909  -813      the in-tree draw is out of reach of both
-    //   depth 4  -909     0     0      <- the separating depth, and the case
+    // (S126's refit, adocs/data/S126_goldens.txt)
+    //   depth 2  -992  -968  -992      the tree is too short for any draw
+    //   depth 3  -968  -983  -968      the in-tree draw is out of reach of both
+    //   depth 4  -983     0     0      <- the separating depth, and the case
     //   depth 5     0     0     0      the in-tree draw is inside both
     // Re-derive with `adocs/data/S188_repair_goldens.py s207`, and with
     // `--lib` at another tree's engine library to compare two trees. The

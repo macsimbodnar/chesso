@@ -1280,11 +1280,21 @@ TEST_CASE("the clamp's derivative is exact where it binds")
   // S102 step file), it answers +50: six rows bound, the farthest at 360.4,
   // the nearest other at 225.4, every row 38.29 from the kink, finite
   // differences 1.72e-7; +40 also meets the rule there, every row 2.18 from
-  // the kink. Re-run it whenever the
-  // constants or the fixture move; the precondition below re-establishes the
-  // binding either way. A much larger push saturates the sigmoid everywhere,
-  // which makes the finite difference itself unreliable.
-  constexpr double CLAMP_PUSH = 50.0;
+  // the kink. At S126's refit, LAZY_EVAL_MARGIN 300, on the 130 rows its
+  // coverage blocks re-derived, it answers +40: four rows bound, the farthest
+  // at 316.9, the nearest other at 284.7, every row 9.92 from the kink, finite
+  // differences 1.91e-7; +50 also meets the rule there, every row 9.25 from
+  // the kink (adocs/data/S126_goldens.txt). At S126's landing, on the 134
+  // rows with S126's coverage pair and DEC-316's pair for 1132, and with
+  // clause (3) in S422's row-by-row form (DEC-406), it answers +80: 19 rows
+  // bound, the farthest at 592.9, the nearest other at 256.8, every row 28.74
+  // from the kink, finite differences 8.46e-8; every other push that meets
+  // the rule there leaves a row nearer the kink, at most 16.04 from it
+  // (adocs/data/S126_goldens.txt section 15). Re-run it
+  // whenever the constants or the fixture move; the precondition below
+  // re-establishes the binding either way. A much larger push saturates the
+  // sigmoid everywhere, which makes the finite difference itself unreliable.
+  constexpr double CLAMP_PUSH = 80.0;
 
   for (size_t t = 0; t < KING_SAFETY_COUNT; ++t) {
     params[KS_MG_BASE + t] += CLAMP_PUSH;
@@ -1844,8 +1854,14 @@ TEST_CASE("the fit holds every gauge still and no score sees the hold")
   // 1: `apart` reads 6.25e-13 at epoch 300 and at most 2.27e-12 through 1200 on
   // the case's fixture, every read of the 98 starts at most 1.85e-10, the
   // smallest plain walk 0.4626, 46 times its floor
-  // (adocs/data/S369_goldens.txt).
-  constexpr double ADAGRAD_HOLD_STEP = 1.0;
+  // (adocs/data/S369_goldens.txt). At S126's landing, the refit's constants on
+  // the 134 rows with DEC-316's pair for 1132 (138 with the gauge rows), the
+  // onset is 4 (members 30 5 5 4 8 6 6 6) and the rule answers 2: `apart`
+  // reads 2.05e-12 at epoch 300 and at most 9.14e-11 through 1200 on the
+  // case's fixture, every read of the 98 starts at most 5.65e-10, the smallest
+  // plain walk 0.2148, 21 times its floor (adocs/data/S126_goldens.txt
+  // section 15).
+  constexpr double ADAGRAD_HOLD_STEP = 2.0;
   const double k = 1.0;
   const int epochs = 300;
 
@@ -2571,11 +2587,16 @@ TEST_CASE("a planted vector comes back: threats")
 {
   const std::vector<plant_t> plants = {
       // S101's, each with numbers written here and derived from nothing outside
-      // this repository. threat_king runs 32000 epochs: its pawn cell's one
+      // this repository. threat_king runs 96000 epochs: its pawn cell's one
       // middlegame row stands at phase 2, so that half's gradient is scaled
       // twice by 2/24, and it read 0.70 at 6000 epochs and 2.39 at 24000
-      // against 3 planted. A budget and not a golden: a budget too small goes
-      // red.
+      // against 3 planted. Since S126's refit that cell starts at 95 rather
+      // than 12, and at the 32000 it ran until then it read 10.73 against 3,
+      // red; 64000 read 3.598, red, and 96000 and 128000 recover every cell
+      // within the half centipawn, so it runs 96000, the smallest measured
+      // green (S125's precedent; the bound and the planted values do not move;
+      // adocs/data/S126_goldens.txt). A budget and not a golden (DEC-331 (15)):
+      // a budget too small goes red.
       {"threat_pawn",
        {{TPW_MG_BASE + 0, 5},
         {TPW_MG_BASE + 1, -6},
@@ -2620,7 +2641,7 @@ TEST_CASE("a planted vector comes back: threats")
         {TKG_EG_BASE + 1, 8},
         {TKG_EG_BASE + 2, -9},
         {TKG_EG_BASE + 3, 10}},
-       32000},
+       96000},
       {"threat_push",
        {{TPU_MG_BASE + 0, -3},
         {TPU_MG_BASE + 1, 4},

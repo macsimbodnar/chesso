@@ -1,0 +1,86 @@
+# S126: how the refit's SPRT ended its games, by kind and by the candidate's result, beside part A's near-null baseline
+# (S124's mop-up alone, cells at F: 0.4996 over 24763 games). Read beside the verdict and deciding nothing, as
+# adocs/data/S126_sprt.sh pre-registers (DEC-371 (10)). 2026-12-05, preparing S126's landing, by the Opus 5.5 subagent
+# preparing it. A reading, not a verdict: counts games, results, the engines' own reported scores and material on a
+# board (python-chess); no chess judgement.
+#
+# INPUTS, read only: the run's .tuning/sprt_s126_20261205_112159/games.pgn, every game written (745: the 742 fastchess
+# counted and 3 a verdict left half paired), and part A's .tuning/sprt_s124_20261112_060554/games.pgn (24763). The
+# harness's rules: a resignation when both engines report 400 cp or more against one side for three moves, a draw when
+# both report 10 cp or less for eight moves from move 40 (fastchess.sh, unchanged since part A; DEC-371 (10)).
+#
+# WHAT IT READS. The refit's games end by resignation 60.3 % of the time against part A's 51.7 %, the candidate taking
+# 310 of 449 (69.0 %); its score is 0.6589 over the adjudicated games and 0.5000 over the 207 played out, every one a
+# draw. In 187 of the candidate's 310 resignation wins the reference's own report was the last to reach 400 cp. Over
+# the games whose final position lies in an F1 or F2 cell the shares move the same way. The score is the run's; this
+# file says where in the game its decisive results were written, not why.
+#
+# COMMAND, from the worktree's root (~/.venv/chess/bin/python is python-chess's venv):
+#   ~/.venv/chess/bin/python -I adocs/data/S124_adjudication.py \
+#       partA=/home/max/ws/chesso/.tuning/sprt_s124_20261112_060554/games.pgn \
+#       S126=/home/max/ws/chesso/.tuning/sprt_s126_20261205_112159/games.pgn
+# OUTPUT, verbatim:
+partA: 24763 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation        12801  51.7%    6389      0   6412   111.5
+  adj. draw rule           2824  11.4%       0   2824      0   173.7
+  normal, mate                3   0.0%       3      0      0    61.3
+  normal, threefold        6256  25.3%       0   6256      0   104.0
+  normal, fifty-move        860   3.5%       0    860      0   258.0
+  normal, insufficient     1961   7.9%       0   1961      0   184.2
+  normal, stalemate          58   0.2%       0     58      0   173.7
+  resignations the candidate's way: 6389 of 12801, 49.9 %; the candidate's score over every game 0.4996, over games adjudicated 0.4993, over games played out 0.5002
+  resignations won by the candidate (6389): the last to reach 400 the candidate 2225, the reference 4164; mean wait 2.1 plies; the candidate's wait 1.8, the reference's 2.3
+  resignations won by the reference (6412): the last to reach 400 the candidate 4200, the reference 2212; mean wait 2.1 plies; the candidate's wait 2.2, the reference's 1.8
+partA, the final position in an F1 cell (either side strong): 4425 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         2015  45.5%     985      0   1030   150.0
+  adj. draw rule           1364  30.8%       0   1364      0   211.6
+  normal, threefold         389   8.8%       0    389      0   201.6
+  normal, fifty-move        603  13.6%       0    603      0   269.0
+  normal, insufficient       53   1.2%       0     53      0   198.7
+  normal, stalemate           1   0.0%       0      1      0   296.0
+  resignations the candidate's way: 985 of 2015, 48.9 %; the candidate's score over every game 0.4949, over games adjudicated 0.4933, over games played out 0.5000
+  resignations won by the candidate (985): the last to reach 400 the candidate 423, the reference 562; mean wait 2.5 plies; the candidate's wait 2.1, the reference's 2.8
+  resignations won by the reference (1030): the last to reach 400 the candidate 597, the reference 433; mean wait 2.3 plies; the candidate's wait 2.4, the reference's 2.2
+partA, the final position in an F2 cell and none of F1's: 7525 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation         5217  69.3%    2635      0   2582   119.6
+  adj. draw rule            636   8.5%       0    636      0   153.6
+  normal, threefold        1541  20.5%       0   1541      0   131.6
+  normal, fifty-move        116   1.5%       0    116      0   245.4
+  normal, stalemate          15   0.2%       0     15      0   156.5
+  resignations the candidate's way: 2635 of 5217, 50.5 %; the candidate's score over every game 0.5035, over games adjudicated 0.5045, over games played out 0.5000
+  resignations won by the candidate (2635): the last to reach 400 the candidate 983, the reference 1652; mean wait 2.2 plies; the candidate's wait 1.9, the reference's 2.3
+  resignations won by the reference (2582): the last to reach 400 the candidate 1648, the reference 934; mean wait 2.1 plies; the candidate's wait 2.3, the reference's 1.8
+
+S126: 745 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation          449  60.3%     310      0    139   110.0
+  adj. draw rule             89  11.9%       0     89      0   194.5
+  normal, threefold         130  17.4%       0    130      0   110.8
+  normal, fifty-move         29   3.9%       0     29      0   278.9
+  normal, insufficient       47   6.3%       0     47      0   195.4
+  normal, stalemate           1   0.1%       0      1      0   260.0
+  resignations the candidate's way: 310 of 449, 69.0 %; the candidate's score over every game 0.6148, over games adjudicated 0.6589, over games played out 0.5000
+  resignations won by the candidate (310): the last to reach 400 the candidate 123, the reference 187; mean wait 3.2 plies; the candidate's wait 3.8, the reference's 2.8
+  resignations won by the reference (139): the last to reach 400 the candidate 117, the reference 22; mean wait 4.3 plies; the candidate's wait 4.6, the reference's 2.3
+S126, the final position in an F1 cell (either side strong): 138 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation           62  44.9%      44      0     18   151.9
+  adj. draw rule             50  36.2%       0     50      0   231.0
+  normal, threefold           8   5.8%       0      8      0   198.8
+  normal, fifty-move         18  13.0%       0     18      0   284.0
+  resignations the candidate's way: 44 of 62, 71.0 %; the candidate's score over every game 0.5942, over games adjudicated 0.6161, over games played out 0.5000
+  resignations won by the candidate (44): the last to reach 400 the candidate 34, the reference 10; mean wait 5.5 plies; the candidate's wait 6.3, the reference's 2.6
+  resignations won by the reference (18): the last to reach 400 the candidate 16, the reference 2; mean wait 9.9 plies; the candidate's wait 11.0, the reference's 1.0
+S126, the final position in an F2 cell and none of F1's: 234 games
+  kind                    games  share  cand W      D cand L   plies
+  adj. resignation          166  70.9%     109      0     57   120.4
+  adj. draw rule             23   9.8%       0     23      0   156.1
+  normal, threefold          40  17.1%       0     40      0   141.7
+  normal, fifty-move          5   2.1%       0      5      0   278.8
+  resignations the candidate's way: 109 of 166, 65.7 %; the candidate's score over every game 0.6111, over games adjudicated 0.6376, over games played out 0.5000
+  resignations won by the candidate (109): the last to reach 400 the candidate 43, the reference 66; mean wait 3.0 plies; the candidate's wait 3.3, the reference's 2.8
+  resignations won by the reference (57): the last to reach 400 the candidate 52, the reference 5; mean wait 4.3 plies; the candidate's wait 4.5, the reference's 2.2
+

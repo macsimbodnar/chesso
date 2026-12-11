@@ -121,8 +121,8 @@ static constexpr int largest_weight(const int (&mg)[N], const int (&eg)[N])
 // The term costs 4.5 % of a depth 12 search, measured with the weights forced
 // non-zero because at zero the compiler deletes it, DEC-047. Its SPRT was net
 // of that: +17.34 +/- 13.51 Elo over 1584 games, H1 accepted.
-constexpr int passed_pawn_mg[5] = {9, -5, -2, 21, 38};
-constexpr int passed_pawn_eg[5] = {18, 24, 51, 75, 119};
+constexpr int passed_pawn_mg[5] = {47, 18, -33, 61, 230};
+constexpr int passed_pawn_eg[5] = {14, 8, 37, 18, -11};
 constexpr std::array<score_t, 5> passed_pawn_score =
     pack_scores(passed_pawn_mg, passed_pawn_eg);
 
@@ -154,16 +154,16 @@ constexpr std::array<score_t, 5> passed_pawn_score =
 // per-rank weight on the seventh alone would be the signed sum of eight
 // psqt[PAWN] columns again, S134's bucket 5. C stops at the sixth because a
 // pawn on its own seventh is always passed.
-constexpr int passed_free_mg[6] = {2, 8, 2, 7, 28, 76};
-constexpr int passed_free_eg[6] = {23, 3, 14, 13, 5, 6};
-constexpr int passed_safe_mg[6] = {-1, 1, 2, 0, 10, 33};
-constexpr int passed_safe_eg[6] = {8, 6, 10, 22, 51, 53};
-constexpr int passed_king_own_mg[6] = {2, 5, 7, 3, -2, -3};
-constexpr int passed_king_own_eg[6] = {-3, -5, -13, -16, -17, -19};
-constexpr int passed_king_enemy_mg[6] = {-2, -7, -7, -5, 0, 2};
-constexpr int passed_king_enemy_eg[6] = {-3, 3, 9, 15, 18, 23};
-constexpr int candidate_passer_mg[5] = {-6, -16, 4, 10, -2};
-constexpr int candidate_passer_eg[5] = {4, 8, 30, 46, 59};
+constexpr int passed_free_mg[6] = {-3, 2, 11, 10, 20, 98};
+constexpr int passed_free_eg[6] = {7, 5, 3, 8, 5, -14};
+constexpr int passed_safe_mg[6] = {2, 5, 0, 1, 9, 17};
+constexpr int passed_safe_eg[6] = {5, 1, 14, 27, 67, 95};
+constexpr int passed_king_own_mg[6] = {2, 4, 13, -6, -32, -43};
+constexpr int passed_king_own_eg[6] = {-2, -5, -13, -9, -3, -4};
+constexpr int passed_king_enemy_mg[6] = {-11, -9, -8, -6, 1, 7};
+constexpr int passed_king_enemy_eg[6] = {-1, 5, 12, 20, 28, 27};
+constexpr int candidate_passer_mg[5] = {-8, -12, -1, 9, 27};
+constexpr int candidate_passer_eg[5] = {1, 7, 25, 37, 68};
 constexpr std::array<score_t, 6> passed_free_score =
     pack_scores(passed_free_mg, passed_free_eg);
 constexpr std::array<score_t, 6> passed_safe_score =
@@ -258,8 +258,8 @@ enum
 // term with the weights forced non-zero because at zero the compiler deletes
 // them, DEC-047. The SPRT was net of that: +13.05 +/- 11.15 Elo over 2290
 // games, H1 accepted.
-constexpr int pawn_structure_mg[PS_FEATURE_COUNT] = {1, -7, -6};
-constexpr int pawn_structure_eg[PS_FEATURE_COUNT] = {-11, -20, 0};
+constexpr int pawn_structure_mg[PS_FEATURE_COUNT] = {-3, -13, -7};
+constexpr int pawn_structure_eg[PS_FEATURE_COUNT] = {-6, -19, -10};
 constexpr std::array<score_t, PS_FEATURE_COUNT> pawn_structure_score =
     pack_scores(pawn_structure_mg, pawn_structure_eg);
 
@@ -301,20 +301,20 @@ constexpr std::array<score_t, PS_FEATURE_COUNT> pawn_structure_score =
 //
 // The two other groups the screen dropped -- doubled by file, backward by rank
 // -- stay at zero and in no expression.
-constexpr int isolated_backward_mg[1] = {-6};
-constexpr int isolated_backward_eg[1] = {0};
-constexpr int isolated_file_mg[7] = {1, -6, -11, -10, -3, -7, 1};
-constexpr int isolated_file_eg[7] = {-3, -1, -2, 0, -1, 3, 2};
+constexpr int isolated_backward_mg[1] = {-3};
+constexpr int isolated_backward_eg[1] = {8};
+constexpr int isolated_file_mg[7] = {4, -4, -7, -9, 5, -7, 7};
+constexpr int isolated_file_eg[7] = {-12, -5, -8, -7, -9, -5, 0};
 constexpr int doubled_file_mg[7] = {0, 0, 0, 0, 0, 0, 0};
 constexpr int doubled_file_eg[7] = {0, 0, 0, 0, 0, 0, 0};
 constexpr int backward_rank_mg[3] = {0, 0, 0};
 constexpr int backward_rank_eg[3] = {0, 0, 0};
-constexpr int phalanx_mg[6] = {5, 2, 7, 20, 86, 86};
-constexpr int phalanx_eg[6] = {-1, 1, 4, 7, 68, 68};
-constexpr int supported_mg[5] = {8, 5, 7, 32, 187};
-constexpr int supported_eg[5] = {11, 0, 4, 26, -29};
-constexpr int weak_unopposed_mg[1] = {-10};
-constexpr int weak_unopposed_eg[1] = {-6};
+constexpr int phalanx_mg[6] = {4, 6, 10, 22, 85, 85};
+constexpr int phalanx_eg[6] = {-3, -1, 7, 22, 85, 85};
+constexpr int supported_mg[5] = {15, 12, 18, 41, 211};
+constexpr int supported_eg[5] = {8, 5, 10, 34, 7};
+constexpr int weak_unopposed_mg[1] = {-11};
+constexpr int weak_unopposed_eg[1] = {-7};
 constexpr std::array<score_t, 1> isolated_backward_score =
     pack_scores(isolated_backward_mg, isolated_backward_eg);
 constexpr std::array<score_t, 7> isolated_file_score =
@@ -496,10 +496,10 @@ enum
 // ship together and no bisection follows; their speed cost, between S135's
 // cost run's +0.92 % and +3.92 % on g++ 13.3
 // (adocs/data/S135_cost_reading.txt), is inside that verdict.
-constexpr int piece_placement_mg[PL_FEATURE_COUNT] = {-5, 23,  3,  0,
-                                                      0,  -40, -23};
-constexpr int piece_placement_eg[PL_FEATURE_COUNT] = {37, -4,  13, 0,
-                                                      0,  -68, -16};
+constexpr int piece_placement_mg[PL_FEATURE_COUNT] = {22, 45,  18, 0,
+                                                      0,  -85, -69};
+constexpr int piece_placement_eg[PL_FEATURE_COUNT] = {54, -8,  9,  0,
+                                                      0,  -69, -12};
 constexpr std::array<score_t, PL_FEATURE_COUNT> piece_placement_score =
     pack_scores(piece_placement_mg, piece_placement_eg);
 
@@ -2864,22 +2864,23 @@ static bool pawn_entry_is_fresh(const pawn_entry_t* entry)
 // directions the data cannot see, one per type and half (tools/feature_audit
 // lists them). An `--only mobility` fit holds the tables, so it cannot walk
 // them.
-constexpr int mobility_knight_mg[9] = {-9, 10, 15, 15, 17, 20, 22, 29, 42};
-constexpr int mobility_knight_eg[9] = {-46, -15, 3, 7, 8, 9, 8, 0, -19};
-constexpr int mobility_bishop_mg[14] = {11, 20, 29, 38, 44, 48, 52,
-                                        53, 59, 62, 68, 88, 70, 91};
-constexpr int mobility_bishop_eg[14] = {-29, -17, -1, 8,  18, 26, 33,
-                                        33,  35,  32, 32, 21, 35, 7};
-constexpr int mobility_rook_mg[15] = {16, 27, 35, 42, 47, 55, 63, 70,
-                                      75, 84, 88, 94, 97, 97, 99};
-constexpr int mobility_rook_eg[15] = {-48, -8, 3,  9,  12, 13, 18, 17,
-                                      22,  26, 27, 30, 32, 33, 25};
+constexpr int mobility_knight_mg[9] = {29, 47, 55, 60, 67, 70, 75, 85, 87};
+constexpr int mobility_knight_eg[9] = {-97, -80, -50, -39, -34,
+                                       -27, -32, -44, -56};
+constexpr int mobility_bishop_mg[14] = {47, 57, 68, 76,  80,  85,  87,
+                                        89, 91, 96, 100, 106, 106, 127};
+constexpr int mobility_bishop_eg[14] = {-73, -57, -37, -28, -13, -5,  -1,
+                                        1,   4,   1,   -6,  -5,  -10, -19};
+constexpr int mobility_rook_mg[15] = {90,  100, 102, 111, 113, 121, 125, 131,
+                                      132, 140, 144, 140, 147, 156, 215};
+constexpr int mobility_rook_eg[15] = {-110, -77, -71, -58, -52, -50, -43, -43,
+                                      -36,  -36, -34, -26, -27, -32, -71};
 constexpr int mobility_queen_mg[28] = {
-    -13, -13, -12, -9, -7, -6, -2, -1, 3,  6,  7,  9,  8,  7,
-    10,  7,   8,   12, 19, 24, 46, 78, 92, 96, 39, 79, 79, 79};
+    21, 23, 28, 31, 32, 36, 39, 42,  44,  48,  50,  49,  52,  50,
+    51, 50, 48, 53, 67, 63, 85, 110, 141, 196, 136, 353, 353, 353};
 constexpr int mobility_queen_eg[28] = {
-    -57, 18,  11,  6,   38,  44, 49, 65, 76, 89, 89, 96,  102, 111,
-    109, 110, 119, 117, 109, 94, 76, 48, 25, 8,  42, -22, -22, -22};
+    -128, -35, -59, -73, -26, -11, 2,  13,  29,  33,  40,  51,   53,   63,
+    66,   63,  68,  57,  41,  42,  12, -11, -44, -92, -71, -173, -173, -173};
 
 // The widths of the arrays above against the board's, so a cell added or lost
 // in a paste is a build error and not a read past a row.
@@ -2935,20 +2936,20 @@ constexpr std::array<score_t, MOBILITY_CELLS> mobility_score = pack_mobility();
 // corrected by hand. Their speed cost, +4.68 % with all seven live, measured
 // with the weights forced (DEC-047, adocs/data/S101_cost_reading.txt), is
 // inside that verdict and was never priced apart from it.
-constexpr int threat_pawn_mg[4] = {34, 32, 22, 20};
-constexpr int threat_pawn_eg[4] = {10, 33, 33, 1};
-constexpr int threat_piece_mg[5] = {14, 6, 13, 22, 44};
-constexpr int threat_piece_eg[5] = {12, 31, 19, 62, 30};
-constexpr int threat_minor_mg[2] = {14, 12};
-constexpr int threat_minor_eg[2] = {20, 14};
-constexpr int hanging_piece_mg[4] = {16, 12, 10, 15};
-constexpr int hanging_piece_eg[4] = {10, 12, -7, -14};
-constexpr int hanging_pawn_mg[1] = {1};
-constexpr int hanging_pawn_eg[1] = {15};
-constexpr int threat_king_mg[4] = {12, 48, 42, 62};
-constexpr int threat_king_eg[4] = {20, 0, 13, -11};
-constexpr int threat_push_mg[4] = {14, 15, 4, 7};
-constexpr int threat_push_eg[4] = {13, 14, 10, 8};
+constexpr int threat_pawn_mg[4] = {50, 45, 53, 31};
+constexpr int threat_pawn_eg[4] = {15, 44, 7, 19};
+constexpr int threat_piece_mg[5] = {53, 15, 24, 22, 47};
+constexpr int threat_piece_eg[5] = {-15, -2, 11, 76, 13};
+constexpr int threat_minor_mg[2] = {27, 17};
+constexpr int threat_minor_eg[2] = {18, 14};
+constexpr int hanging_piece_mg[4] = {17, 10, 7, 11};
+constexpr int hanging_piece_eg[4] = {9, 9, 5, 3};
+constexpr int hanging_pawn_mg[1] = {4};
+constexpr int hanging_pawn_eg[1] = {17};
+constexpr int threat_king_mg[4] = {95, 59, 59, 86};
+constexpr int threat_king_eg[4] = {-20, -2, 6, -10};
+constexpr int threat_push_mg[4] = {23, 26, 22, 20};
+constexpr int threat_push_eg[4] = {18, 12, 10, 8};
 constexpr std::array<score_t, 4> threat_pawn_score =
     pack_scores(threat_pawn_mg, threat_pawn_eg);
 constexpr std::array<score_t, 5> threat_piece_score =
@@ -3026,9 +3027,9 @@ static bb_t piece_attacks(const bb_tables_t* tables,
 // across several parameters, exactly the way piece_value and the piece-square
 // tables are degenerate by five dimensions. What is fitted is the sum. DEC-044.
 constexpr int king_safety_mg[KS_FEATURE_COUNT] = {18, 13, 5,   30, -27,
-                                                  16, 7,  -47, -25};
+                                                  18, 6,  -38, -20};
 constexpr int king_safety_eg[KS_FEATURE_COUNT] = {-5, -9, 7,  -52, 10,
-                                                  -8, -1, -4, 19};
+                                                  -8, -3, -7, 10};
 constexpr std::array<score_t, KS_FEATURE_COUNT> king_safety_score =
     pack_scores(king_safety_mg, king_safety_eg);
 
@@ -3047,18 +3048,18 @@ constexpr std::array<score_t, KS_FEATURE_COUNT> king_safety_score =
 // (DEC-353 dropped P7). A sign here is no chess statement either: the curve's
 // inputs overlap the linear cells they duplicate, and what is fitted is the
 // sum.
-constexpr int ks_checks_mg[4] = {-56, -11, -84, -14};
-constexpr int ks_checks_eg[4] = {4, -14, 24, -4};
-constexpr int ks_weak_mg[1] = {3};
-constexpr int ks_weak_eg[1] = {4};
+constexpr int ks_checks_mg[4] = {-60, -10, -72, -14};
+constexpr int ks_checks_eg[4] = {0, -16, 16, -11};
+constexpr int ks_weak_mg[1] = {-2};
+constexpr int ks_weak_eg[1] = {1};
 constexpr int ks_defenders_mg[1] = {0};
 constexpr int ks_defenders_eg[1] = {0};
-constexpr int ks_storm_mg[7] = {44, -15, -6, -1, -7, 5, -7};
-constexpr int ks_storm_eg[7] = {7, 3, -1, -2, -11, -7, -2};
-constexpr int ks_curve_mg[12] = {-96, 132, 111, 123, 175, -17,
-                                 55,  55,  30,  73,  73,  0};
-constexpr int ks_curve_eg[12] = {229, -34, -13, -9, -512, 15,
-                                 -39, -25, -1,  39, -5,   0};
+constexpr int ks_storm_mg[7] = {27, -28, -14, -5, -24, 8, 8};
+constexpr int ks_storm_eg[7] = {-4, 1, -1, -1, -10, -12, -14};
+constexpr int ks_curve_mg[12] = {-193, 127, 107, 109, 229, 9,
+                                 52,   89,  58,  75,  50,  0};
+constexpr int ks_curve_eg[12] = {244, -20, -4, -6, -546, 8,
+                                 -51, -24, 7,  37, 4,    0};
 constexpr std::array<score_t, 4> ks_checks_score =
     pack_scores(ks_checks_mg, ks_checks_eg);
 constexpr std::array<score_t, 1> ks_weak_score =

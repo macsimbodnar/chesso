@@ -415,11 +415,16 @@ TEST_SUITE("mate PV completeness")
   // (adocs/data/S294_mw02_reach.txt) -- so MW02 survived the whole fast
   // suite. This cell reaches it on a cold table.
   //
-  // GOLDEN (DEC-142): the cell -- the position, line 101 of
-  // adocs/data/S145_mined_set.tsv (game 3499), at `go nodes 40000` on a cold
-  // table at Hash 16 -- in the run of budgets, 30000 to 60000, where the
+  // GOLDEN (DEC-142): the cell -- the position, line 162 of
+  // adocs/data/S145_mined_set.tsv (game 4593), at `go nodes 220000` on a cold
+  // table at Hash 16 -- in the run of budgets, 180000 to 260000, where the
   // shipped build prints a line that reaches its mate and the build with MW02
-  // applied prints the aborted line short. Since S369 shipped S124's mop-up,
+  // applied prints the aborted line short. Since S126's refit, under which
+  // line 101's run shrank to 30000..50000 and this one opened at
+  // 180000..260000, the longest of the five that separate (5 of 318); the
+  // oracle reads it #+5, its line ending in mate
+  // (adocs/data/S126_goldens.txt). Line 101 (game 3499) at `go nodes 40000`,
+  // run 30000 to 60000, since S369, which shipped S124's mop-up,
   // which left line 244's cell, a rook and king against a lone king, with no
   // completed iteration scoring a mate (`completed->mate_found` red at
   // 150000), so the rule takes this position (2 of 318 positions separate;
@@ -446,8 +451,8 @@ TEST_SUITE("mate PV completeness")
   // (adocs/data/S296_goldens.txt).
   // Re-derive: adocs/data/S294_fallback_cell.py, the four stages in its
   // header (sweep both builds over the mined set, then `pick`).
-  // Margin: 10000 nodes below and 20000 above (20000 each way at S122, 50000
-  // at S101).
+  // Margin: 40000 nodes each way (10000 below and 20000 above at S369, 20000
+  // each way at S122, 50000 at S101).
   // Moves legitimately
   // on: any change that moves the tree, and a change to complete_mate_pv() or
   // to the reporting layer's aborted path, S202's ground. Re-derived by the
@@ -470,8 +475,7 @@ TEST_SUITE("mate PV completeness")
     uci_init();
     initialize_game_const_data(&replay);
 
-    const std::string fen =
-        "4r1k1/R2b3p/1B1p2p1/P2PpP2/7Q/3q1PP1/6PK/8 w - - 2 36";
+    const std::string fen = "6k1/3R4/2R1p1Bp/4P3/6q1/p7/P3KP2/8 w - - 5 39";
 
     {
       stdout_capture_t capture;
@@ -483,7 +487,7 @@ TEST_SUITE("mate PV completeness")
     std::vector<std::string> lines;
     {
       stdout_capture_t capture;
-      uci_process_line("go nodes 40000");
+      uci_process_line("go nodes 220000");
       uci_wait_for_search();
       lines = capture.lines();
     }

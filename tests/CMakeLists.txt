@@ -263,6 +263,24 @@ foreach(family IN LISTS CHESSO_PLANT_FAMILIES)
                           FAIL_REGULAR_EXPRESSION "test cases: +0 [|]")
 endforeach()
 
+# The threats plant's clock, the coordinator's ruling at S126's landing
+# (DEC-393 (3)): since S126's refit its threat_king plant runs 96000 epochs,
+# the smallest measured green (test_tuner_gradient.cpp says why), and the case
+# stays under `fast` with this entry's timeout raised to 240 s where the
+# build's is shorter. Measured standalone in Release while S126's landing was
+# prepared, on the 132-row fixture: 66.2 s with the machine loaded (load average 5.9 to 9.9,
+# another session's six engines beside it), 63 s before the landing
+# (adocs/data/S126_goldens.txt sections 12 and 14); on the 134-row fixture
+# at the landing, 2026-12-11, 39.5 s in Release and 39.8 s in the tune build
+# inside the TESTS command, the machine alone (section 15). Raised and never
+# lowered: a build whose own timeout is longer, Debug's and the sanitizer's
+# 600 s, keeps it (gate_extra's sanitizer stage read 381 s while the landing
+# was prepared, 268.8 s at the landing).
+if(CHESSO_TEST_TIMEOUT LESS 240)
+     set_tests_properties(test_tuner_gradient_plants_threats PROPERTIES
+                          TIMEOUT 240)
+endif()
+
 # Measured under the corpus's load at phase 1: the two curve plants' 112000
 # epochs in 265 s in Release, so an hour's clock covers Debug's budget too.
 foreach(family IN LISTS CHESSO_SLOW_PLANT_FAMILIES)

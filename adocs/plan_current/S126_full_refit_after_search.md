@@ -1,13 +1,13 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt; the landing by route 4 (2026-12-11): src/eval_tables.hpp, src/evaluation.cpp, src/search_params.hpp (the played diff's bytes), tests/ (the goldens and the fixture's two pairs), adocs/data/S126_*, adocs/data/S102_coverage_rows.cpp, adocs/data/S124_coverage_rows.cpp, adocs/data/S170_cases.tsv, adocs/data/README.md, adocs/plan_todo/S399_tuner_split_reads_the_game_id.md, DEV_MANUAL.md, MANUAL.md, this file
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
 paused_by:
-author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 5 (the labels: the corpus's results against the harness's adjudication and the tablebase, read by measurement) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; restart (the L2 filter, the readings before the fit on it, r2 verified) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-03
+author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 5 (the labels: the corpus's results against the harness's adjudication and the tablebase, read by measurement) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; restart (the L2 filter, the readings before the fit on it, r2 verified) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-03; the landing's preparation by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-05; the landing by route 4 by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-10
 done:
 
 ## Amended 2026-10-08, DEC-258 and DEC-259
@@ -2070,3 +2070,147 @@ at its `first_exact` clause, its two drives' preconditions holding; Stockfish re
 `Mate(-1)`. The six mutants the re-mined rows were picked for -- B04, C02, C05, C07, R02, MW02 -- each die in the fast
 suite on an export of the candidate, each in its row's own case (`adocs/data/S126_goldens.txt` sections 8 and 13). So
 nothing of (5) is owed before an H1 beyond the record.
+
+## The SPRT, 2026-12-05, and the landing
+
+**The run: H1.** `adocs/data/S126_sprt.sh` from 11:21, the machine alone, 22 minutes
+(`adocs/data/S126_sprt.log`, the console through `tools/trim_console.py --summary`, nothing omitted;
+`adocs/data/S126_candidate.diff`, the run's `candidate.diff` byte for byte, blob `7e7549ac4688`):
+
+```
+SPRT | cand 162777c+7e7549ac4688 vs ref 162777c, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo
+Elo | 81.53 +/- 19.41, nElo 109.03 +/- 25.00
+LLR | 2.96 (-2.94, 2.94) -> H1
+Games | N: 742 W: 309 L: 138 D: 295, Ptnml [13, 51, 123, 120, 64]
+Wall | 0 h 22 m, 2023.6 games/h, forfeits 0
+Log | adocs/data/S126_sprt.log
+```
+
+The stopping run's figure is upward-biased (DEC-063) and is not the effect; 742 games put a wide interval on it, and
+it is no rating. **The three outcomes, answered.** *H1 accepted*, reached: at 8+0.08 the refit is accepted as gaining,
+H1's 5 nElo preferred to H0's 0 at alpha = beta = 0.05; it lands byte for byte as played once DEC-393 (7)'s conditions
+hold, which this section states one by one. *H0* and *no verdict*: not reached, so the estimate at 32+0.32 they
+pre-register is not owed; DEC-202's 32+0.32 reading is taken at S126's close all the same, the coordinator's, because
+the landing moves `LAZY_EVAL_MARGIN` in `src/search_params.hpp`.
+**The abort rule** (the script's seven items): (1) no `SPRT-RUN-INVALID`, the log ends `SPRT-RUN-DONE`; (2)
+`tools/forfeit_report.py --max-pct 1.0`: 0 forfeits in 745 games for each engine, 0.00 %; (3) the banner is the pin,
+`candidate 162777c + uncommitted changes`, `diff ... blob 7e7549ac4688`, `reference 162777c`, 8+0.08, Hash 16,
+concurrency 12 of 12; (4) DEC-363's bins (`adocs/data/S267_bins.py`): 3 bins, cand/ref -0.01 % over the run, sd 0.02 %,
+none LOW or RATIO, `S267-BINS: STANDS`; (5) mains power, a hang or a reboot: none in the log, the machine's power not
+read by this agent; (6) 22 minutes against the 40 h ceiling; (7) no owner's stop.
+**Read beside the verdict, deciding nothing.** `adocs/data/S126_adjudication.txt` (`S124_adjudication.py` beside part
+A's near-null baseline): resignations end 60.3 % of the games against part A's 51.7 %, the candidate's way in 310 of
+449; the 207 games played out are all drawn. S083's Stockfish check of every adjudicated decisive game's last position
+at depth 16 (`adocs/data/S126_adjud_check.txt`): 449 games, every one at depth 16, the oracle agreeing on the
+winner in all 310 of the candidate's wins and all 139 of its losses, the winner's margin under 200 cp in 4 and 2.
+
+**What the refit fitted, against the goal's words.** The goal says every constant in the evaluation is refitted. The
+played fit refitted 1131 of the 1149 shipped constants: 1125 free columns and 6 tied to their anchors (`fit.log`: "6
+cells tied", "1125 free"). It held 18 shipped constants frozen at their values, each by a ruling or by being
+unread: mop-up's 6 (DEC-387 (2)), the linear five's 10 in both halves (DEC-376 (1)), and `ks_curve.defenders`' 2
+(shipped 0, unread). The 65 columns that do not ship were frozen too. `tools/tuner_groups.hpp`'s own masks count
+83 frozen and 1131 free of 1214.
+
+**The landing's preparation, 2026-12-05, in `../chesso-s126r`** (an Opus 5.5 subagent, briefed by the coordinator; its
+proofs in `.tuning/coord/S126/landing/S126_checks.txt`, its readings in `adocs/data/S126_goldens.txt` section 14), on
+main's `f77fd16`:
+1. **The rebase.** The staged diff saved first, its blob the run's `candidate.diff`'s, and applied with `git apply
+   --3way --index`, clean. `src/` byte-identical to `candidate.diff`'s `src/` part (tree `da365d56`); bench 4299093 in
+   Release and in the tune build.
+2. **DEC-393 (4)**: `test_s368_bounds` green on the paste since S384.
+3. **DEC-393 (2)**: `adocs/data/S126_coverage_rows.cpp`, S121's rule over the curve's 24 parameters: one need open on
+   the 130 rows, parameter 1163; `all_test_fens()` closes none, S083's corpus closes it with one pair (phase 8), its
+   block appended after S102's with its marker (DEC-316's pair for 1132 follows it since the landing); it reproduces,
+   and so do the six programs before it, re-run in order. S124's and S102's exited 1 on their own FLAT clause, 1163 over
+   the rows through their blocks: a block appended after theirs cannot close a parameter on their span. The owner ruled
+   on it (below).
+4. **DEC-393 (3)**: the coordinator's choice of the two -- the threats entry keeps `fast`, its ctest TIMEOUT raised to
+   240 s where the build's is shorter, the measured 66.2 s in the registration's comment.
+5. **M06a and the mutation pass's second phase**, read there on an export of the landing tree: M06a died in
+   `test_engine` at its direct guard, B04, C02, C05, C07 and R02 in `test_search`, MW02 in `test_mate_pv`. Read again on
+   this landing's tree (below).
+6. **What it read, in the difference before S422.** On the 132 rows two cases of `test_tuner_gradient` were red:
+   "gradient() is the derivative of the error it descends", 1.18548e-5 at 1132 (`ks_defenders_eg[0]`, shipped 0, |g|
+   3.03e-9, numeric and analytic 3.6e-14 apart), and "the clamp's derivative is exact where it binds", 6.37971e-6 at
+   1163 at `CLAMP_PUSH` +40, with `S083_tuner_preconditions clamp` answering no push from +10 to +200. Both
+   derivatives were right. S407 found the cause: on a column with a tiny gradient, one rounding of a side's double
+   mean is a large relative error (`adocs/plan_done/S407_debug_reading_of_tuner_gradient.md`). The options put to the
+   owner were each read on that tree: (a) one pair for 1132, (a2) a second for 74, (a3) a third for 1163 from S083's
+   corpus, (b) DEC-361's B2, (c) the floored metric, (d) the reds accepted. S407 read them again in five
+   configurations and proposed route 4; its file and DEC-406 hold the readings.
+7. **Its TESTS command** read 77 of 78 in each build, `test_tuner_gradient` the red, at those two cases.
+
+**The owner's rulings, 2026-12-10 (DEC-406).** On the 1e-6 recurrence, route 4: S422 first, `check_differences()`
+forming each column's difference row by row at the unchanged 1e-6, then this landing with one fixture pair for
+parameter 1132 by `adocs/data/S126_gradient_rows.cpp` (S101's rule, TARGET 1132, MULTIPLE 18), `CLAMP_PUSH` re-derived
+by its script. On the FLAT clause, A: S124's and S102's coverage programs assert no flat column over their own family,
+the whole range staying asserted by S126's coverage program and by `test_tuner_gradient`.
+
+### The landing by route 4, 2026-12-11
+
+In `../chesso-s126l` on `6f9ee521` (S422), by an Opus 5.5 subagent briefed by the coordinator; staged, nothing
+committed. Every command and output in the hand-back's checks file; the readings in `adocs/data/S126_goldens.txt`
+section 15.
+
+1. **The apply.** `S126_landing.diff`, `S126_option_a.diff` (the pair for 1132) and `S126_flat_scope.diff` (ruling A),
+   each by `git apply --3way --index`, in that order. 27 commits lie between `f77fd16` and `6f9ee521`; `git log
+   f77fd16..6f9ee521 -- src/` is empty. One file conflicted, `DEV_MANUAL.md`: the gradient check's paragraph and four
+   rows of the goldens table. Each keeps S422's text and every later row, with this landing's entries added first.
+   `tests/test_tuner_gradient.cpp` applied clean and keeps S422's form whole; the landing changes `CLAMP_PUSH` and the
+   threats budget there.
+2. **The code is the code that was played.** The staged `src/` tree is `da365d56`, the 2026-12-05 preparation's; `diff -r`
+   against the previous worktree's `src/` and against `162777c` with `adocs/data/S126_candidate.diff` applied prints
+   nothing; that diff's blob is `7e7549ac4688`, the run's. Bench 4299093 in Release and in the tune build.
+3. **The goldens, each by its script, over S083's corpus where it reads one.** The seven coverage programs, S121's,
+   S123's, S125's, S101's, S124's, S102's and S126's, each reproduce their block and exit 0; S124's and S102's under
+   ruling A, each printing 1163 as flat before its family and not asserted there. `S101_gradient_rows` and
+   `S126_gradient_rows` each reproduce their pair and exit 0. `S126_gradient_rows`' rule reads the analytic gradient
+   alone: candidate 4 of 4 eligible puts 1132's |g| from 3.03e-9 to 3.087e-5 against the 5.46e-8 it wants; its own copy
+   of the difference, the form before S422, is printed after the pick and is no part of the rule, so it is kept (its
+   header says why). `S083_tuner_preconditions clamp`, clause (3) in S422's form, picks **+80** on the 134 rows: 19 rows
+   bound, every row 28.74 from the kink, finite differences 8.46e-8, as S407 read it (U10); the case carried +40 and
+   exited 2; `CLAMP_PUSH` 40 -> 80. Its walk: 138 gauge rows, every plain shift clearing its floor. `S310_adagrad_step`:
+   onset 4, the rule answers **2**, the case carrying 1 (exit 2); `ADAGRAD_HOLD_STEP` 1 -> 2, then both scripts exit 0.
+   `S124_factor_gradient_rows` reproduces its two pairs (`factor_gradient_rows`). `S368_bounds.py enumerate` reads 8554,
+   29612, 29612 and 9220 of 32767, agreeing. In a second round (2026-12-11, after the review) every golden under
+   `tests/` the landing moves against `6f9ee521` was re-derived by the script its site names, on a scratch clone of the
+   staged tree: 20 sites, all reproducing (`adocs/data/S126_goldens.txt` section 15's table). It found
+   `S192_anchors.py`, whose values are the nine moved evaluation goldens, still carrying S369's anchors: 1 of 10
+   reproduced, exit 1; its anchors moved to the tests' values and it prints 10 of 10, exit 0. Two runs needed a hand
+   step: `S124_phase1_plants.sh` refuses at its patch on this tree, so the cell row was read with the S124_FORCED hunk
+   placed by context, as on 2026-12-04; `S122_killer_slots.cpp`'s guard side is a hand edit by its own header.
+4. **`test_tuner_gradient` in the five configurations** (`adocs/data/S422.sh`, then `S422_tables.py`, kept as
+   `adocs/data/S126_route4_tables.txt`): GCC Release, Debug and portable, clang Release and Debug, two equal runs
+   each, every case green. The gradient case reads 4.0576e-8 at 774 in all five; the factor case 1.07075e-8 at 484
+   (1.07076e-8 in GCC Debug and portable); the clamp case at +80 8.45654e-8 at 1163 (3.8874e-8 at 840 in GCC Debug
+   and portable); the group case 2.1026e-9 at 1222 (2.09369e-9 in GCC Debug and portable). Each is S407's reading of
+   la, the same rows (U4, U11). Every column is within 8.13e-14 of the `__float128` reading; `mean_ulps` at most 1.
+   S422's mutants: m1 (the double sums before S422) and m2 (one rounded mean per side) are killed in all five, each by
+   the gradient case (1.37103e-6 at 74) and the clamp case (1.94297e-5 and 1.87641e-6 at 1163); m3 (`error_range()`
+   over n + 1, GCC Release) by the five mean checks. S407's planted errors: of 84600 plants of 1.5e-6 or more, the
+   row-by-row form reads none green, the form before S422 28. 1132 at -1.5e-6, which S407 named green under D
+   without the pair (U6), reads red in all five with it. S407's la count was 84760: its clamp case, at the +40 la
+   carried, has 815 columns with a gradient against 811 here at +80.
+5. **The FLAT clause, ruling A**, on plants in scratch copies (`analytic[X] = 0`): S124's program reads a flat
+   column inside its family (1171, `MOP_MG_BASE`) red, S102's one inside its own (1193) red; a flat 1163, outside
+   both, leaves each at exit 0, printed "not asserted here" (1163 is flat there without a plant: at 124 and 130 rows
+   S126's pair is not yet in). S126's coverage program reads 1171, 1193 and 1163 red; `test_tuner_gradient`'s first
+   case, in a scratch clone, reads a flat 1163 red at its non-vacuity check (`p := 1163`).
+6. **M06a and the six phase-2 mutants** by `tools/mutation_check.py` on a scratch clone of this tree (Release, the
+   fast label; baseline green, 102 tests, bench 4299093): 7 of 7 killed. M06a dies in `test_engine` at its direct
+   guard ("REQUIRE( first_exact == 4 )" reads 0) and in `test_mate_carry`; B04, C02, C05, C07 and R02 in `test_search`,
+   MW02 in `test_mate_pv`. The threats plant is under `fast` with TIMEOUT 240 (`ctest --show-only=json-v1`). The Debug
+   self-play is carried from the 2026-12-05 staged tree: `src/` is that tree's (item 2).
+7. **The gate**, on the staged tree, the machine alone, 2026-12-11. The TESTS command as `AGENTS.md` states it:
+   103 of 103 in `build` and 103 of 103 in `build-tune`, `./clang-format.sh --check` clean (1073 s; the threats entry
+   39.5 s in Release). `tools/gate_extra.sh`, all six stages: `GATE-EXTRA-DONE 6 stages 2947 s` -- prose and
+   citations ok; debug ok (6 of 6, 413 s); sanitize ok (103 of 103, 1460 s); perft ok (2 of 2, 85 s); clang ok
+   (103 of 103 in Release and in tune, 989 s). Then `tools/plan_prose_check.py` in its five modes, `tests/test_plan_citations.py`,
+   `adocs/data/S414_index_check.py` and `adocs/data/S385_provenance.py` on the staged tree: none flags anything.
+8. **The manuals.** `DEV_MANUAL.md`: the gradient check's paragraph, the coverage blocks', `CLAMP_PUSH`'s,
+   `ADAGRAD_HOLD_STEP`'s and the factor case's rows, the corpus paragraph's chain. `MANUAL.md` checked: the candidate's
+   pawn, `LazyEvalMargin` and `CorrHistMax` rows stand and the UCI surface does not move; no change.
+
+**Still open.** The step closes after the two 2000-game drift points at its close (DEC-258 (3)'s and S374's) and
+DEC-202's 32+0.32 reading (the landing moves `LAZY_EVAL_MARGIN`), the coordinator's; then the release's gauntlet
+(DEC-392 (1)).

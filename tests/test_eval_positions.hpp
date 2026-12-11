@@ -303,10 +303,13 @@ inline const std::vector<std::string> positions = {
     // against this comment's first line), re-checks every row below, and
     // must pick exactly these pairs in this order. Re-derive by its header
     // whenever the counts or the shipped constants move what it reads
-    // (DEC-142, DEC-329 (8)).
+    // (DEC-142, DEC-329 (8)). At S126's refit the rule's first pick is another
+    // all_test_fens() pair, "1k6/8/8/8/8/8/4K1p1/5n1n w" and its mirror, for
+    // "3KB2r/2PP4/8/2k5/8/8/8/8 b" and its; the other three pairs reproduce
+    // (adocs/data/S126_goldens.txt).
     // S123 coverage, closes passed_safe_mg[5] passed_safe_eg[5]
-    "3KB2r/2PP4/8/2k5/8/8/8/8 b - - 0 1",
-    "8/8/8/8/2K5/8/2pp4/3kb2R w - - 0 1",
+    "1k6/8/8/8/8/8/4K1p1/5n1n w - - 1 2",
+    "5N1N/4k1P1/8/8/8/8/8/1K6 b - - 1 2",
     // S123 coverage, closes candidate_passer_mg[1] candidate_passer_eg[1]
     "r3r1k1/pp3pbp/1qp1b1p1/2BP4/2B5/Q1n2N2/P4PPP/3R1K1R b - - 0 18",
     "3r1k1r/p4ppp/q1N2n2/2b5/2bp4/1QP1B1P1/PP3PBP/R3R1K1 w - - 0 18",
@@ -371,7 +374,11 @@ inline const std::vector<std::string> positions = {
     // comment's first line), re-checks every row below, and must pick exactly
     // these
     // pairs in this order. Re-derive by its header whenever the counts or the
-    // shipped constants move what it reads (DEC-142).
+    // shipped constants move what it reads (DEC-142). At S126's refit the rule
+    // closes threat_king[1] with "7N/3Nk1P1/8/8/8/8/8/K7 b" and its mirror,
+    // for "r1nNk2r/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w" and its, and picks it
+    // before threat_minor[0]'s pair; the other four pairs reproduce
+    // (adocs/data/S126_goldens.txt).
     // S101 coverage, closes hanging_piece_mg[3] hanging_piece_eg[3]
     // threat_king_mg[3] threat_king_eg[3]
     "5rk1/pp4pp/4p3/2R3Q1/3n4/2q5/P1P2PPr/5RK1 w - - 0 2",
@@ -382,12 +389,12 @@ inline const std::vector<std::string> positions = {
     // S101 coverage, closes threat_king_mg[0] threat_king_eg[0]
     "4k3/8/1K6/p3Pp1r/Pp5p/6pP/6P1/8 b - - 1 1",
     "8/6p1/6Pp/pP5P/P3pP1R/1k6/8/4K3 w - - 1 1",
+    // S101 coverage, closes threat_king_mg[1] threat_king_eg[1]
+    "7N/3Nk1P1/8/8/8/8/8/K7 b - - 1 1",
+    "k7/8/8/8/8/8/3nK1p1/7n w - - 1 1",
     // S101 coverage, closes threat_minor_mg[0] threat_minor_eg[0]
     "r1N1k2r/ppp1n1pp/1b6/8/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9",
     "r3k2r/pp2bppp/2p5/8/8/1B6/PPP1N1PP/R1n1K2R b KQkq - 2 9",
-    // S101 coverage, closes threat_king_mg[1] threat_king_eg[1]
-    "r1nNk2r/ppp3pp/8/2b5/8/2P5/PP2BPPP/R3K2R w KQkq - 2 9",
-    "r3k2r/pp2bppp/2p5/8/2B5/8/PPP3PP/R1NnK2R b KQkq - 2 9",
     // S101 coverage, closes threat_king_mg[2] threat_king_eg[2]
     "rnbq1k1r/pp1PbBpp/2p5/8/8/8/PPP1N1PP/RNBQK2n b Q - 0 8",
     "rnbqk2N/ppp1n1pp/8/8/8/2P5/PP1pBbPP/RNBQ1K1R w q - 0 8",
@@ -405,8 +412,13 @@ inline const std::vector<std::string> positions = {
     // then, which a revert of S122's paste puts back:
     // "3k4/8/1K6/8/8/8/p1pppppp/RRqRRRRR w - - 0 2" and its mirror
     // (adocs/data/S122_goldens.txt, adocs/data/S122_gradient_options.txt).
-    "1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2",
-    "4k3/8/8/8/8/8/r3p2r/1R2K2R b K - 1 2",
+    // **Re-derived at S126's refit**: the 104 rows read |g| 1.67e-4 at the
+    // same weight there, the rule wants 5.02e-4, and its first pair is S101's
+    // again, below, |g| 6.69e-4 with it. S122's pair until then, which a
+    // revert of S126's paste puts back: "1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2"
+    // and its mirror (adocs/data/S126_goldens.txt).
+    "3k4/8/1K6/8/8/8/p1pppppp/RRqRRRRR w - - 0 2",
+    "rrQrrrrr/P1PPPPPP/8/8/8/1k6/8/3K4 b - - 0 2",
     // S124's endgame family, added at S124's phase 1: each position, then
     // its colour-mirror, picked by adocs/data/S124_coverage_rows.cpp's rule
     // and not by hand. The 106 rows above leave 13 of the family's 19
@@ -429,7 +441,10 @@ inline const std::vector<std::string> positions = {
     // corner pair "8/8/8/2N1K3/2B5/4k3/8/8 b" and its mirror are no longer
     // eligible, and the rule takes "K7/8/8/1N2k3/8/7B/8/8 w" from the corpus
     // for the corner; the other eight pairs reproduce
-    // (adocs/data/S369_goldens.txt).
+    // (adocs/data/S369_goldens.txt). At S126's refit S369's corner pair is
+    // still eligible and the rule takes "K7/8/5k2/1N6/8/7B/8/8 b" from the
+    // corpus before it; the other eight pairs reproduce
+    // (adocs/data/S126_goldens.txt).
     // S124 coverage, closes mopup_mg[0] mopup_eg[0] mopup_mg[1] mopup_eg[1]
     "4k3/r7/8/8/8/8/4K3/8 w - - 0 2",
     "8/4k3/8/8/8/8/R7/4K3 b - - 0 2",
@@ -437,8 +452,8 @@ inline const std::vector<std::string> positions = {
     "1r2k3/N7/8/8/8/8/4K3/8 w - - 1 2",
     "8/4k3/8/8/8/8/n7/1R2K3 b - - 1 2",
     // S124 coverage, closes mopup_mg[2] mopup_eg[2]
-    "K7/8/8/1N2k3/8/7B/8/8 w - - 1 65",
-    "8/8/7b/8/1n2K3/8/8/k7 b - - 1 65",
+    "K7/8/5k2/1N6/8/7B/8/8 b - - 0 64",
+    "8/8/7b/8/1n6/5K2/8/k7 w - - 0 64",
     // S124 coverage, closes endgame_scale[5]
     "8/2p5/8/2P3K1/3P4/7r/8/5k2 w - - 0 70",
     "5K2/8/7R/3p4/2p3k1/8/2P5/8 b - - 0 70",
@@ -475,11 +490,12 @@ inline const std::vector<std::string> positions = {
     // from the 124 rows above this comment (its BASE_ROWS, asserted against
     // this comment's first line), re-checks every row below, and must pick
     // exactly these pairs in this order. Re-derive by its header whenever
-    // the counts or the shipped constants move what it reads (DEC-142).
-    // S102 coverage, closes outpost_mg[3] outpost_eg[3] outpost_mg[4]
-    // outpost_eg[4]
-    "3KN2r/2PP4/8/2k5/8/8/8/8 b - - 0 1",
-    "8/8/8/8/2K5/8/2pp4/3kn2R w - - 0 1",
+    // the counts or the shipped constants move what it reads (DEC-142). At
+    // S126's refit the 124 rows above leave 6 of the 24 open, outpost[3] and
+    // outpost[4] in either half now closed by the rows S126 re-picked above,
+    // and the rule picks the three pairs below: "3KN2r/2PP4/8/2k5/8/8/8/8 b"
+    // and its mirror, which closed those four, leave the list
+    // (adocs/data/S126_goldens.txt).
     // S102 coverage, closes outpost_mg[6] outpost_eg[6]
     "r6r/1b1kb1p1/p2p1n1p/2p1p3/N3Pp2/1P1P1N2/1BP2PPP/R4RK1 b - - 1 19",
     "r4rk1/1bp2ppp/1p1p1n2/n3pP2/2P1P3/P2P1N1P/1B1KB1P1/R6R w - - 1 19",
@@ -489,6 +505,43 @@ inline const std::vector<std::string> positions = {
     // S102 coverage, closes outpost_mg[2] outpost_eg[2]
     "2q1r1k1/1b4pp/p7/3p1p2/2pQpP2/P2n3P/1P2NPP1/1R3RK1 b - - 4 29",
     "1r3rk1/1p2npp1/p2N3p/2PqPp2/3P1P2/P7/1B4PP/2Q1R1K1 w - - 4 29",
+    // S126's king safety curve, added at S126's landing (DEC-393 (2)): each
+    // position, then its colour-mirror, picked by
+    // adocs/data/S126_coverage_rows.cpp's rule and not by hand. At S126's
+    // refit the 130 rows above leave one of the curve's 24 parameters with no
+    // gradient, ks_curve_eg[KSC_QUEEN_ATTACKERS] (parameter 1163): every row
+    // that counts a queen attacker has the curve's endgame x at or under 0, or
+    // a phase that weights the endgame half 0, so max(x, 0)^2 is flat in that
+    // weight there, and on it the gradient case's non-vacuity
+    // (test_tuner_gradient) reads red. The rule is S121's, as the blocks
+    // above have it, a need being a curve parameter no row's score has a
+    // non-zero derivative in at the shipped constants: greedy over
+    // all_test_fens(), which closes none, then S083's corpus, which closes it
+    // after 3209285 rows, so the constructive fallback is not read; each pick
+    // and its mirror at a phase from 1 to 23, a centipawn clear of the lazy
+    // clamp, within 800 cp of level and loadable with either side to move.
+    // Each comment names the parameters its pair closes. Every position is
+    // VALID by python-chess. The program starts from the 130 rows above this
+    // comment (its BASE_ROWS, asserted against this comment's first line),
+    // re-checks every row below, and must pick exactly these pairs in this
+    // order. Re-derive by its header whenever the counts or the shipped
+    // constants move what it reads (DEC-142).
+    // S126 coverage, closes ks_curve_eg[4]
+    "8/8/6PQ/3q4/p5k1/P1P5/1P2K3/8 b - - 10 57",
+    "8/1p2k3/p1p5/P5K1/3Q4/6pq/8/8 w - - 10 57",
+    // DEC-316's pair at S126's refit, for tests/test_tuner_gradient.cpp's
+    // derivative check, the owner's route 4 (DEC-406): the 132 rows above
+    // leave `ks_defenders_eg[0]`'s (parameter 1132) gradient at |g| 3.03e-9,
+    // and its relative error at 1.19e-5 in the difference before S422 and
+    // 8.53e-7 in S422's row-by-row one (S407, U4), an O(h^2) term over too
+    // small a gradient. Picked by
+    // adocs/data/S126_gradient_rows.cpp's rule, S101's with TARGET 1132 and
+    // MULTIPLE 18, not by hand: the first eligible pair of all_test_fens()
+    // that puts that gradient at 18 times the base's; |g| 3.09e-5 with it.
+    // Every position is VALID by python-chess. Re-derive by its header
+    // whenever the shipped constants or the rows above move what it reads.
+    "1r2k2r/8/8/8/3BB3/4K3/8/8 w k - 1 2",
+    "8/8/4k3/3bb3/8/8/8/1R2K2R b K - 1 2",
 };
 
 }  // namespace test_eval_positions

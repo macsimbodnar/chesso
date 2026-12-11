@@ -4490,10 +4490,20 @@ TEST_SUITE("engine: aspiration windows")
     // d9:mate5 d10:mate5`: both mates first appear at 9 and stay at 5, with a
     // centipawn iteration under each (`adocs/data/S286_first_mate.txt`). S099
     // read the same on `6fc7f23` before its H0.
+    //
+    // **S126's refit re-picked the second row by the same script (DEC-142).**
+    // At S126's constants S369's row still has the shape, its mate 5 first at
+    // 9, but a FEN earlier in the rule's order now has it too:
+    // `3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2`, `d8:cp3267 d9:mate4 d10:mate4`;
+    // the engine's line at 10 is 7 plies and checkmate by python-chess, and
+    // Stockfish reads it #+4 at depth 20 and at 5000000 nodes. The first row
+    // reproduces, 9 and 5 (adocs/data/S126_goldens.txt). S369's row, which a
+    // revert of S126's paste restores byte for byte:
+    // `{"1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2", 5, 9}`.
     // clang-format off
     const std::vector<case_t> cases = {
       {"r3r1k1/pp3pbp/1qp1b1p1/1BB5/3P4/Q1n2N2/P4PPP/3R1K1R b - - 5 18", 5, 9},
-      {"1r2k2r/R3P2R/8/8/8/8/8/4K3 w k - 1 2",                          5, 9},
+      {"3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2",                           4, 9},
     };
     // clang-format on
 
@@ -5997,6 +6007,26 @@ TEST_SUITE("engine: mate safety")
   // score clears the margin, and a cutoff there refutes the attacker's mating
   // move.
   //
+  // **Re-picked at S126 (DEC-393 (5)).** On S126's refit S252's row below,
+  // `rbrb2R1/p1p1p2p/P1P1P2P/8/8/6K1/8/7k b - - 3 2` with its ply-2 node
+  // `rbrb1R2/p1p1p2p/P1P1P2P/8/8/6K1/8/6k1 b - - 5 3`, still reports its mate
+  // on the shipped build and reports it under M06a too, so this case stopped
+  // killing the mutant (`test_engine`'s "a root mated in two reports the mate
+  // even where its node could pass" and `test_mate_carry` still did). S252's
+  // profile, tracked as adocs/data/S126_rfp_ply2.py `profile` over the 186
+  // defender nodes of the mate set: 30 separate, and one has S252's shape, the
+  // shipped build reporting `mate -2` at every depth from 4 to 12 and M06a at
+  // none -- the root below, the mate set's row 79 (`rook0_flip_black`, mate in
+  // 5, key g7f7), its third defender node, mated in 2; the ply-2 node is that
+  // row's next. Under M06a the case reads `REQUIRE( first_exact == 4 )`,
+  // `values: REQUIRE( 0 == 4 )` again, its two drives' preconditions holding;
+  // green on the shipped build (adocs/data/S126_goldens.txt). Stockfish at
+  // depth 20 through python-chess reports the root `Mate(-2)` for White, pv
+  // h8g8 f6g6 g8h8 f7f8, and the ply-2 node `Mate(-1)`, pv g8h8 f7f8;
+  // python-chess reports both `is_valid() True`, `is_check() False`, one legal
+  // move at each, neither a capture nor a check. A revert of S126's paste
+  // puts S252's row back. The paragraphs below are S252's, about its row.
+  //
   // Not read off the board (CLAUDE.md). The root is the ply-3 defender node of
   // `adocs/data/S145_mate_set.tsv`'s row 70 (motif `rook0`, mate in 4 by that
   // file's exhaustive AND/OR search, key g1g8), so mated in 2; the ply-2 node
@@ -6025,9 +6055,9 @@ TEST_SUITE("engine: mate safety")
     static constexpr int MATE_MIN_LOCAL = 48000;
     static constexpr int MATE_MAX_LOCAL = 49000;
 
-    const std::string root = "rbrb2R1/p1p1p2p/P1P1P2P/8/8/6K1/8/7k b - - 3 2";
+    const std::string root = "7K/5r2/5k2/8/8/p2p1p1p/P2P1P1P/4BRBR w - - 5 4";
     const std::string ply_two =
-        "rbrb1R2/p1p1p2p/P1P1P2P/8/8/6K1/8/6k1 b - - 5 3";
+        "6K1/5r2/6k1/8/8/p2p1p1p/P2P1P1P/4BRBR w - - 7 5";
 
     REQUIRE(load_FEN(root, &game));
     REQUIRE(position_is_reachable(&game));
@@ -6104,20 +6134,26 @@ TEST_SUITE("engine: mate safety")
     // THE PROPERTY. The root reports the mate against itself, and still at
     // the last of eight iterations; -2 is the oracle's Mate(-2), no golden.
     //
-    // GOLDEN (DEC-142) since S083: 6, the first iteration that reports it.
+    // GOLDEN (DEC-142) since S083: 4, the first iteration that reports it.
     // Until S083 the clause was 4 -- the first iteration that can hold the
     // mate, four plies, the mated side's two moves and the attacker's two,
     // twice the distance as S145's case sets `minimum` -- and no golden. At
     // S083's constants the engine reports `mate -2` first at iteration 6 and
     // holds it to 8, where its parent reports it from 4; the owner set the
-    // clause to 6 with the rest of the case unchanged (DEC-313 (3)).
-    // Re-derive: python3 adocs/data/S083s_rfp_ply2.py build/src/chesso, which
+    // clause to 6 with the rest of the case unchanged (DEC-313 (3)). At
+    // S126's refit the engine reports `mate -2` first at iteration 4 again
+    // and holds it to 8, re-derived by the script below
+    // (adocs/data/S126_goldens.txt).
+    // Re-derive: python3 adocs/data/S126_rfp_ply2.py first build/src/chesso
+    // ROOT, with the case's root, since S126's re-pick (S083's
+    // adocs/data/S083s_rfp_ply2.py holds S252's root as a constant), which
     // drives the root as deepen_scores() does and prints `first_exact`
-    // (`adocs/data/S083s_rfp_ply2.txt`: 6 on S083's tree, 4 on its parent).
+    // (`adocs/data/S083s_rfp_ply2.txt`: 6 on S083's tree, 4 on its parent;
+    // 4 on S126's at either root, and 0 under M06a at the new one).
     // Moves legitimately on: a change to the evaluation or the search that
     // moves the iteration this mate is first seen at. Margin: exact. M06a's
     // kill, S252's `0 == 4` above, is re-read by this tree's mutation pass
-    // (`adocs/data/S083s_mutation.tsv`). A revert of S083 puts 4 back.
+    // (`adocs/data/S083s_mutation.tsv`). A revert of S126 puts 6 back.
     const std::vector<report_t> iterations = deepen_scores(root, 8);
 
     REQUIRE(iterations.size() == 8);
@@ -6130,7 +6166,7 @@ TEST_SUITE("engine: mate safety")
       }
     }
 
-    REQUIRE(first_exact == 6);
+    REQUIRE(first_exact == 4);
     REQUIRE(iterations.back().is_mate);
     REQUIRE(iterations.back().value == -2);
 
