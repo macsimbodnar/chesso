@@ -1,0 +1,15 @@
+# 2026-12-11 11:33:23 CET, clone of c1f26a2295f3, test file 1ee1ce38b44d4de41cdb94e1c4a46febe8455760
+# load { 2.24 2.11 1.77 },  -InternalBattery-0 (id=36307043) 100%; discharging; 13:58 remaining present: true
+== none: exit 0, 12.746 s, 0 FAIL lines
+== extra: exit 1, 14.516 s, 1 FAIL lines
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: 
+== drop_last: exit 1, 14.365 s, 1 FAIL lines
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: 
+== drop_first: exit 1, 14.574 s, 1 FAIL lines
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: 
+== swap: exit 1, 14.456 s, 1 FAIL lines
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: 
+== prefix: exit 1, 14.464 s, 1 FAIL lines
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: 
+# clone status after: [ M tests/test_gate_script.sh|]
+S440-R2-PROOF-DONE

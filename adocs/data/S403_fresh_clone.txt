@@ -1,0 +1,28 @@
+# Output of the run of 2026-12-11 14:34 CET, taken by the same commands typed inline before they were
+# written down as S403_fresh_clone.sh; the clone's HEAD 489780c is a scratch commit holding c1f26a2 plus
+# S440's tree and S403's record, the tree this commit records. Paths of the session's scratch directory cut.
+# fresh clone 489780c of the candidate tree (c1f26a2 + S440 + S403's record), 2026-12-11 14:34:55 CET
+# load { 2.17 2.10 1.95 }, Now drawing from 'Battery Power'  -InternalBattery-0 (id=36307043)	82%; discharging; 16:39 remaining present: true 
+# __pycache__ before: []
+# Apple cache before: 0 .pyc under fresh1
+Cloning into '<scratch>/fresh1/tests/doctest'...
+Submodule path 'tests/doctest': checked out 'ae7a13539fb71f270b87eb2e874fbac80bc8dda2'
+-- Generating done (0.0s)
+-- Build files have been written to: <scratch>/fresh1/build
+[120/121] Building CXX object tools/CMakeFiles/feature_audit.dir/feature_audit.cpp.o
+[121/121] Linking CXX executable tools/feature_audit
+# ctest exit 0
+ 92/106 Test  #93: test_s152_void_anchor ....................***Skipped   0.00 sec
+ 97/106 Test  #98: test_s380_stage ..........................***Skipped   0.11 sec
+ 98/106 Test  #99: test_s380_stage_run ......................***Skipped   0.11 sec
+100% tests passed out of 106
+Total Test time (real) = 690.19 sec
+	 93 - test_s152_void_anchor (Skipped)
+	 98 - test_s380_stage (Skipped)
+	 99 - test_s380_stage_run (Skipped)
+# __pycache__ after: []
+# .pyc anywhere in the clone outside build: 0
+# Apple cache after: 0 .pyc under fresh1
+# git status --short lines: 0
+# load { 1.64 1.84 1.91 }, Now drawing from 'Battery Power'  -InternalBattery-0 (id=36307043)	79%; discharging; 15:09 remaining present: true 
+FRESH-DONE

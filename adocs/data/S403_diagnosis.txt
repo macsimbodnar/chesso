@@ -1,0 +1,37 @@
+# 2026-12-10 19:33:52 CET, clone of c1f26a2295f3 at /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/diag/clone
+# load { 1.72 1.75 1.65 },  -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+# python3 -c sys.pycache_prefix: [/Users/max/Library/Caches/com.apple.python], with -I: [None]
+== R1, case 67
+   r1_before: exit 1, 9.245 s, 3 FAIL lines, last [3 failure(s)]
+     ! FAIL: 67 precondition: the first run's suite did not leave an ignored .pyc under tests/__pycache__/ and tools/__pycache__/
+     ! FAIL: 67/not-a-pyc/ref: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+     ! FAIL: 67/not-a-pyc/message: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+ tests/test_gate_script.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+   @@ -3932 +3932 @@ echo "clang-format.sh \$*" >> "$calls"
+   -python3 -c 'import sys; sys.path[:0] = ["tests", "tools"]; import helper, x'
+   +python3 -c 'import sys; sys.pycache_prefix = None; sys.path[:0] = ["tests", "tools"]; import helper, x'
+   r1_after: exit 0, 9.052 s, 0 FAIL lines, last [ok]
+== R2, case 74 by the tree's names
+   r2_before: exit 1, 14.280 s, 1 FAIL lines, last [1 failure(s)]
+     ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: 
+ tests/test_gate_script.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+   @@ -4628 +4628 @@ else
+   -       || ! grep -qF -f "$tmp/refusal74.txt" "$tmp/out.txt"; then
+   +       || ! grep -F "GATE-FAILED: an index flag hides" "$tmp/out.txt" | cmp -s - "$tmp/refusal74.txt"; then
+   r2_after_names: exit 0, 12.855 s, 0 FAIL lines, last [ok]
+   r2_after_names2: exit 0, 12.512 s, 0 FAIL lines, last [ok]
+   r2_after_names3: exit 0, 12.637 s, 0 FAIL lines, last [ok]
+   r2_after_names4: exit 0, 12.681 s, 0 FAIL lines, last [ok]
+== R3, test_fastchess_script.sh's BARE_FEN=1 case
+   r3_before: exit 1, 87.132 s, 1 FAIL lines, last [/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/diag/clone/fastchess.sh: 1 assertion(s) failed]
+     ! FAIL: BARE_FEN=1: expected four isolated (-I) launches of one snapshot of the tree's relay, two probes and two sides
+ tests/test_fastchess_script.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+   @@ -1520 +1520 @@ elif [[ "$(grep -c -x -- "yes $relay_snap # S272 smoke relay" "$relay_dir/relay_
+   -  || [[ "$(wc -l < "$relay_dir/relay_calls")" != 4 ]]; then
+   +  || [[ "$(wc -l < "$relay_dir/relay_calls" | tr -d ' ')" != 4 ]]; then
+   r3_after: exit 0, 85.258 s, 0 FAIL lines, last [/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/diag/clone/fastchess.sh: 40 properties hold -- reaches fastchess, a]
+# clone status after: []
+S403-DIAGNOSIS-DONE

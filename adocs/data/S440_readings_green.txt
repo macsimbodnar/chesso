@@ -1,0 +1,54 @@
+# 2026-12-11 11:52:57 CET, HEAD c1f26a2295f3, build
+# GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26); Python 3.9.6; ctest version 4.5.1
+# git status --short: [ M DEV_MANUAL.md| M adocs/data/S358_archive_table.py| M adocs/data/S380_causes.py| M adocs/decisions.md| M adocs/plan.md|RM adocs/plan_todo/S403_gate_tree_part_on_the_mac_bash_3_2.md -> adocs/plan_current/S403_gate_tree_part_on_the_mac_bash_3_2.md| M adocs/status.md| M tests/CMakeLists.txt| M tests/test_fastchess_script.sh| M tests/test_gate_script.sh| M tests/test_tuner_box.sh|?? adocs/data/S403_diagnosis.sh|?? adocs/data/S403_diagnosis.txt|?? adocs/data/S403_probe.sh|?? adocs/data/S403_probe.txt|?? adocs/data/S403_probe_repeat.sh|?? adocs/data/S403_probe_repeat.txt|?? adocs/data/S403_pty.py|?? adocs/data/S403_readings.sh|?? adocs/data/S403_readings.txt|?? adocs/data/S403_signing.sh|?? adocs/data/S403_signing.txt|?? adocs/data/S403_suite.sh|?? adocs/data/S403_suite.txt|?? adocs/data/S440_parts.sh|?? adocs/data/S440_pearson.py|?? adocs/data/S440_r2_proof.sh|?? adocs/data/S440_r7_prototype.diff|?? adocs/data/S440_readings.sh|?? adocs/data/S440_suite.sh|?? adocs/plan_current/S440_fast_suite_green_on_macos.md|]
+# load { 1.47 1.87 1.86 },  -InternalBattery-0 (id=36307043) 97%; discharging; 13:18 remaining present: true
+== test_gate_strays: exit 0
+   1/1 Test #64: test_gate_strays .................   Passed    9.05 sec
+== test_gate_names: exit 0
+   1/1 Test #68: test_gate_names ..................   Passed   12.32 sec
+== test_gate_names2: exit 0
+   1/1 Test #69: test_gate_names2 .................   Passed   12.12 sec
+== test_gate_names3: exit 0
+   1/1 Test #70: test_gate_names3 .................   Passed   12.11 sec
+== test_gate_names4: exit 0
+   1/1 Test #71: test_gate_names4 .................   Passed   12.09 sec
+== test_fastchess_script: exit 0
+   1/1 Test #43: test_fastchess_script ............   Passed   23.26 sec
+== test_fastchess_builds: exit 0
+   1/1 Test #44: test_fastchess_builds ............   Passed   24.73 sec
+== test_fastchess_sides: exit 0
+   1/1 Test #45: test_fastchess_sides .............   Passed   28.70 sec
+== test_fastchess_bounds: exit 0
+   1/1 Test #46: test_fastchess_bounds ............   Passed   22.71 sec
+== test_tuner_box: exit 0
+   1/1 Test #16: test_tuner_box ...................   Passed    0.09 sec
+== test_s358_archive_table: exit 0
+   1/1 Test #92: test_s358_archive_table ..........   Passed    1.18 sec
+== test_s152_void_anchor: exit 8
+   1/1 Test #93: test_s152_void_anchor ............***Failed    3.50 sec
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  1. two over the rate: read passes both to the solve, which stops only at the near-mark check: no 'S152-SOLVE-FAILED: 0 kept anchors within 200 of 3000, under the pre-registered 2: void' in:
+   ! FAIL  2. the solve alone, given both names: past the forfeit comparison to the near-mark check: no 'S152-SOLVE-FAILED: 0 kept anchors within 200 of 3000, under the pre-registered 2: void' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  3. three over the rate: void at the count: no '3 engine(s) over the forfeit rate, or another breach; restart from zero' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  4. read refuses a manifest name holding ', ': no 'holds ', '' in:
+   ! FAIL  4. the solve refuses a manifest name holding ', ': no 'holds ', '' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  5. the census ends 1000 s before games.pgn's last write: refused: no 's before the run's end, over 180: the clause cannot be tested' in:
+   ! FAIL  5. and nothing of the run is read: no 'an untestable census; nothing of the run is read' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  6. the census is logged against another process than the run's: refused: no 'is logged against process 65240, not the run's (65241)' in:
+   ! FAIL  6. and nothing of the run is read: no 'an untestable census; nothing of the run is read' in:
+   ! Traceback (most recent call last):
+== test_s380_causes: exit 8
+   1/1 Test #97: test_s380_causes .................***Failed   30.48 sec
+   ! FAIL  cmd_oracle runs end to end (BrokenProcessPool (under /Users/max/.venv/chess/bin/python): cmd_oracle runs end to end (BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.)
+   ! Errors while running CTest
+== direct_fastchess: exit 0, 85.823 s
+S440-READINGS-DONE

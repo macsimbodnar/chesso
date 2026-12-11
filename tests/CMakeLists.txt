@@ -506,10 +506,31 @@ target_include_directories(test_conversion PRIVATE ../tools)
 # only tool that can decide a change (INV-6) and stay broken across a commit.
 # The smoke run plays no games: fastchess is a stub on PATH and the whole run
 # happens in a throwaway git repository.
+#
+# S440: four entries, one a part, as S415 split the gate test, because the
+# whole file took 85 to 89 s on the MacBook against its 60 (S403's R4, 88
+# sandbox commits signed there). `refs` runs cases 1 to 11, `builds` 12 to
+# 21, `sides` 22 to 31, `bounds` 32 to 40; a guard in every part fails when a
+# case is in no part or two, or a part is not registered here once. Under
+# ctest on the MacBook, signing on, 2026-12-11: `refs` 18.2 and 21.1 s
+# (build, build-tune), `builds` 23.7 and 23.2, `sides` 28.1 and 25.9,
+# `bounds` 21.1 and 22.4.
 add_test(NAME test_fastchess_script
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_fastchess_script.sh
-                      ${CMAKE_SOURCE_DIR}/fastchess.sh)
+                      ${CMAKE_SOURCE_DIR}/fastchess.sh refs)
 set_tests_properties(test_fastchess_script PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_fastchess_builds
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_fastchess_script.sh
+                      ${CMAKE_SOURCE_DIR}/fastchess.sh builds)
+set_tests_properties(test_fastchess_builds PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_fastchess_sides
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_fastchess_script.sh
+                      ${CMAKE_SOURCE_DIR}/fastchess.sh sides)
+set_tests_properties(test_fastchess_sides PROPERTIES LABELS "fast" TIMEOUT 60)
+add_test(NAME test_fastchess_bounds
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_fastchess_script.sh
+                      ${CMAKE_SOURCE_DIR}/fastchess.sh bounds)
+set_tests_properties(test_fastchess_bounds PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # The format check is one of the three commands in .moltke.json's
 # step-completion gate, and until S054 it selected tracked files only -- so a
@@ -1080,7 +1101,7 @@ set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # a file changed in place and on a short file held at another path, a unit's
 # spelling and its real path, a unit through any symlink, the restore commands,
 # and `main()` and `render()` driven end to end on the planted folders.
-# 149 checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
+# 150 checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
 # helpers checked to lie in its temporary directory, which is its working
 # directory while it runs; git, the test's and the script's, in an environment
 # built from nothing (the caller's PATH, a planted home, the user's and the
@@ -1098,9 +1119,11 @@ set_tests_properties(test_s358_archive_table PROPERTIES LABELS "fast" TIMEOUT 60
 # took as one engine until 2026-12-02 (DEC-383), voiding a run the rule reads; since S376, `read`'s
 # census is refused when it is cut early or logged against another process than the run's. A
 # fabricated run in a sandbox tree, the scripts copied in; ordo is required on PATH and never run. ~1 s.
+# Skipped (77) where /proc/stat is not readable, the MacBook: the census and the scripts are Linux's
+# (S440, DEC-441).
 add_test(NAME test_s152_void_anchor
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_s152_void_anchor.sh)
-set_tests_properties(test_s152_void_anchor PROPERTIES LABELS "fast" TIMEOUT 60)
+set_tests_properties(test_s152_void_anchor PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_RETURN_CODE 77)
 
 # S375: adocs/data/S375_pooled.py, the extension's pooled reader -- S152's nine and the admitted
 # new anchors in one sweep at each control, read against the owner's bar, R - h >= 3000. A

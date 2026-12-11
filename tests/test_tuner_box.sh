@@ -108,7 +108,11 @@ read -r -a cells <<< "$header"
 # The vector: `#` lines, then one integer a parameter; the factors are the 13
 # before S102's 24, the vector's last block since S102 (tools/tuner_layout.hpp,
 # EGS_BASE to ENDGAME_SCALE_END, then OUT_MG_BASE to SPACE_END).
-mapfile -t vec < <(grep -v '^#' "$work/fit.vec" | tail -n 37 | head -n 13)
+# Read a line at a time, not by `mapfile`, which bash 3.2 (the MacBook's) lacks (S440).
+vec=()
+while IFS= read -r vec_line || [[ -n "$vec_line" ]]; do
+  vec+=("$vec_line")
+done < <(grep -v '^#' "$work/fit.vec" | tail -n 37 | head -n 13)
 [[ ${#vec[@]} -eq 13 ]] || fail "the vector holds ${#vec[@]} trailing factors"
 
 for c in "${!cells[@]}"; do

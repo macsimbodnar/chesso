@@ -1,0 +1,12 @@
+# python 3.9.6; statistics.correlation absent
+# the records against S380_zero.txt's first two solve blocks: largest gap 0.00
+S152 10+0.2 x S152 30+0.6: r 0.778 over 9 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Nawito-22.07, Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess v1.16 BMI2, Stash v30.0), 95 % [0.236, 0.951]
+  r 0.778278050904878, plain-sum formula 0.778278050904878, apart 1.1e-16
+  S380_zero.txt holds it: yes, line 323
+S267 x S152 10+0.2: r 0.601 over 6 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Leorik 2.4, Weiss 1.1, Stash v30.0), 95 % [-0.412, 0.949]
+  r 0.600580676410244, plain-sum formula 0.600580676410244, apart 0.0e+00
+  S380_zero.txt holds it: yes, line 324
+S240 x S152 10+0.2: r 0.913 over 4 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Leorik 2.4), 95 % [-0.394, 0.998]
+  r 0.912785123567200, plain-sum formula 0.912785123567200, apart 0.0e+00
+  S380_zero.txt holds it: yes, line 325
+S440-PEARSON-DONE

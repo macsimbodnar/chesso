@@ -1493,12 +1493,18 @@ def self_test():
         trap_before = tree_digest(trap)
         check('the test runs in its temporary directory', os.path.realpath(os.getcwd()), temp_roots[-1])
         tun = os.path.join(tmp, 'tuning')
+        # A folder of its own for the unit of empty directories (S440), read below at a line it clears on
+        # any filesystem.
+        tun_e = os.path.join(tmp, 'tuning_empty')
         arc = os.path.join(tmp, 'archive')
         repo = os.path.join(tmp, 'repo')
         mkdirs(arc)
         pgn = b'[Event "a"]\n' * 4000
         log = b'log line\n' * 3000
-        diff = b'diff --git\n' * 500
+        # 11000 bytes, three 4 kB blocks: the run it is the only file of clears the 10000-byte line by that
+        # file alone, as it did on ext4 with its directory's 4 kB beside 8 kB; APFS gives a directory no
+        # blocks, and at 5500 bytes the run fell under the line there (S440).
+        diff = b'diff --git\n' * 1000
         # A run held by path under a `.tuning/` root, one binary left out.
         write(os.path.join(tun, 'sprt_s900_20260101_000000', 'games.pgn'), pgn)
         write(os.path.join(tun, 'sprt_s900_20260101_000000', 'fastchess.log'), log)
@@ -1540,7 +1546,8 @@ def self_test():
         write(os.path.join(tun, 'sprt_s924_20260124_000000', 'games.pgn'), b'#' * 20000)
         write(os.path.join(tun, 'sprt_s924_20260124_000000', 'old.log'), b'$' * 20000)
         # Read by scripts, mentioned only, linked into; a ten-character name; hard links across two split
-        # entries; a unit of empty directories; hand-back material and runs under the threshold.
+        # entries; a unit of empty directories (in a folder of its own); hand-back material and runs under the
+        # threshold.
         for n, name in ((930, 'sprt_s930_20260130_000000'), (931, 'sprt_s931_20260131_000000'),
                         (932, 'sprt_s932_20260201_000000'), (933, 'sprt_s933_20260202_000000'),
                         (935, 'sprt_s935_20260204_000000'), (937, 'sprt_s937_20260206_000000'),
@@ -1560,7 +1567,7 @@ def self_test():
         mkdirs(os.path.join(tun, 'coord', 'S929b'))
         hard_link(os.path.join(tun, 'coord', 'S929a', 'f.log'), os.path.join(tun, 'coord', 'S929b', 'f.log'))
         for d in ('a', 'b', 'c'):
-            mkdirs(os.path.join(tun, 'emptyish', d))
+            mkdirs(os.path.join(tun_e, 'emptyish', d))
         write(os.path.join(tun, 'coord', 'S940', 'gate.log'), b'g')
         write(os.path.join(tun, 'coord', 'S941_x.log'), b'Started game 1 of 2\n')
         write(os.path.join(tun, 'coord', 'S946_fit.log'), b'iteration 1 loss 0.08\n')
@@ -1784,6 +1791,13 @@ def self_test():
         cache = inside(os.path.join(tmp, 'cache.json'))   # index_archive writes it and its .tmp
         rows, rests, archives, others = build_rows(tun, arc, repo, read_hold(hold), SPLIT, 10000, cache)
         by = {r['unit']: r for r in rows}
+        # The unit of empty directories holds no regular file, so its size is its directories' blocks alone:
+        # 16384 bytes on ext4, where it was a unit at the 10000 above, and 0 on APFS, where it was an entry
+        # under it. Read in its own folder at a line of -1 bytes, it is a unit on both (S440).
+        rows_e, _, _, _ = build_rows(tun_e, arc, repo, read_hold(hold), SPLIT, -1, cache)
+        by_e = {r['unit']: r for r in rows_e}
+        check('a unit of empty directories, at a line every size clears', sorted((u, by_e[u]['kind']) for u in by_e),
+              [('emptyish', 'unit')])
 
         check('units', sorted(u for u in by if by[u]['kind'] == 'unit'), sorted([
             'coord/S903', 'pool_v9.tsv', 's904', 'sprt_s905_20260105_000000', 'sprt_s906_20260106_000000',
@@ -1794,7 +1808,7 @@ def self_test():
             'sprt_s925_20260125_000000', 'sprt_s926_20260126_000000', 'sprt_s927_20260127_000000',
             'sprt_s930_20260130_000000', 'sprt_s931_20260131_000000', 'sprt_s932_20260201_000000',
             'sprt_s933_20260202_000000', 'sprt_s935_20260204_000000', 'sprt_s937_20260206_000000',
-            'sprt_s941_20260208_000000', 's938', 'coord/S928_files', 'coord/S929a', 'emptyish',
+            'sprt_s941_20260208_000000', 's938', 'coord/S928_files', 'coord/S929a',
             'sprt_s947_20260210_000000']))
         check('entries under the threshold', sorted(u for u in by if by[u]['kind'] == 'small'), sorted([
             'coord/tiny.txt', 'small', 'coord/S913', 'coord/S934_run', 'coord/S936_keep', 's939',
@@ -1932,7 +1946,7 @@ def self_test():
         r = by['sprt_s924_20260124_000000']
         check('changed in place, same path and size', (r['held_files'], r['status']), (0, 'not archived'))
         check('small loose file held at its own path', by['small']['held_files'], 1)
-        r = by['emptyish']
+        r = by_e['emptyish']
         check('no regular file', (r['files'], r['empty'], r['status']), (0, ['a', 'b', 'c'], 'not archived'))
 
         # Reads, mentions and links.
@@ -2011,7 +2025,7 @@ def self_test():
                                  verify(tun, 'sprt_s900_20260101_000000', archives, allow)[1])
                                 for allow in (False, True)],
               [(['sprt_s900_20260101_000000/engine.bin'], False), (['sprt_s900_20260101_000000/engine.bin'], True)])
-        rep, ok = verify(tun, 'emptyish', archives)
+        rep, ok = verify(tun_e, 'emptyish', archives)
         check('verify empty directories', (rep['empty'], ok), (['emptyish/a', 'emptyish/b', 'emptyish/c'], True))
         rep, ok = verify(tun, 'small', archives)
         check('verify a loose file', (rep['path'], ok), (['small'], True))

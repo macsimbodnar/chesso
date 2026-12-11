@@ -1,0 +1,266 @@
+# 2026-12-10 19:43:44 CET, tree c1f26a2295f3, runs: own doubled gitvars
+# TMPDIR=[/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/]; physical [/private/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T]; doubled form [/var//folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/], physical [/private/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T]
+== this checkout before
+   HEAD c1f26a2295f32bc83e829271f63cd24784c4c985
+   status [RM adocs/plan_todo/S403_gate_tree_part_on_the_mac_bash_3_2.md -> adocs/plan_current/S403_gate_tree_part_on_the_mac_bash_3_2.md|?? adocs/data/S403_diagnosis.sh|?? adocs/data/S403_diagnosis.txt|?? adocs/data/S403_probe.sh|?? adocs/data/S403_probe.txt|?? adocs/data/S403_pty.py|?? adocs/data/S403_readings.sh|?? adocs/data/S403_readings.txt|?? adocs/data/S403_signing.sh|?? adocs/data/S403_signing.txt|?? adocs/data/S403_suite.sh|]
+   refs sha256 9f9bc7892ad3b1ee, 19 refs
+   worktrees [worktree /Users/max/ws/chesso|]
+== cmake --build build -j8: exit 0, 0.111 s, last line [[1/55] Stamping the build's commit, arch and configuration]
+== cmake --build build-tune -j8: exit 0, 0.085 s, last line [[1/55] Stamping the build's commit, arch and configuration]
+== ./clang-format.sh --check: exit 1, 0.609 s, [src/data_structures.hpp:640:42: error: code should be clang-formatted [-Wclang-format-violations]|  tt_entry_t entries[TT_CLUSTER_ENTRIES];|                                         ^|]
+== __pycache__ under tools/, tests/, adocs/data/ before: []
+
+== run own: TMPDIR=[/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/]
+-- own, build: TMPDIR=/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/ ctest --test-dir build -L fast --output-on-failure
+   before: load { 2.16 2.07 1.84 }, -InternalBattery-0 (id=36307043) 95%; discharging; 20:00 remaining present: true
+   exit 8, wall 607.214 s, log 436 lines, sha256 e0a3e936ff3379fc
+   90% tests passed, 10 tests failed out of 103
+   Total Test time (real) = 607.18 sec
+   The following tests FAILED:
+   	 16 - test_tuner_box (Failed)                           fast
+   	 43 - test_fastchess_script (Timeout)                   fast
+   	 61 - test_gate_strays (Failed)                         fast
+   	 65 - test_gate_names (Failed)                          fast
+   	 66 - test_gate_names2 (Failed)                         fast
+   	 67 - test_gate_names3 (Failed)                         fast
+   	 68 - test_gate_names4 (Failed)                         fast
+   	 89 - test_s358_archive_table (Failed)                  fast
+   	 90 - test_s152_void_anchor (Failed)                    fast
+   	 94 - test_s380_causes (Failed)                         fast
+   .  16/103 Test  #16: test_tuner_box ...........................***Failed    0.38 sec
+   .  42/103 Test  #43: test_fastchess_script ....................***Timeout  60.22 sec
+   .  60/103 Test  #61: test_gate_strays .........................***Failed    9.22 sec
+   .  64/103 Test  #65: test_gate_names ..........................***Failed   14.09 sec
+   .  65/103 Test  #66: test_gate_names2 .........................***Failed   14.06 sec
+   .  66/103 Test  #67: test_gate_names3 .........................***Failed   14.06 sec
+   .  67/103 Test  #68: test_gate_names4 .........................***Failed   14.20 sec
+   .  88/103 Test  #89: test_s358_archive_table ..................***Failed    1.02 sec
+   .  89/103 Test  #90: test_s152_void_anchor ....................***Failed    3.44 sec
+   .  93/103 Test  #94: test_s380_causes .........................***Failed    6.08 sec
+   .  94/103 Test  #95: test_s380_stage ..........................***Skipped   0.11 sec
+   .  95/103 Test  #96: test_s380_stage_run ......................***Skipped   0.11 sec
+   . 	 95 - test_s380_stage (Skipped)
+   . 	 96 - test_s380_stage_run (Skipped)
+   verdicts: 103 tests, 91 Passed
+   case 30 (test_fastchess_script): 0 lines naming it, test_fastchess_script ***Timeout
+-- own, build-tune: TMPDIR=/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/ ctest --test-dir build-tune -L fast --output-on-failure
+   before: load { 2.38 2.08 1.92 }, -InternalBattery-0 (id=36307043) 93%; discharging; 20:00 remaining present: true
+   exit 8, wall 624.665 s, log 447 lines, sha256 00e3961dc794f4a0
+   89% tests passed, 11 tests failed out of 103
+   Total Test time (real) = 624.64 sec
+   The following tests FAILED:
+   	 16 - test_tuner_box (Failed)                           fast
+   	 43 - test_fastchess_script (Timeout)                   fast
+   	 57 - test_gate_probe (Failed)                          fast
+   	 61 - test_gate_strays (Failed)                         fast
+   	 65 - test_gate_names (Failed)                          fast
+   	 66 - test_gate_names2 (Failed)                         fast
+   	 67 - test_gate_names3 (Failed)                         fast
+   	 68 - test_gate_names4 (Failed)                         fast
+   	 89 - test_s358_archive_table (Failed)                  fast
+   	 90 - test_s152_void_anchor (Failed)                    fast
+   	 94 - test_s380_causes (Failed)                         fast
+   .  16/103 Test  #16: test_tuner_box ...........................***Failed    0.31 sec
+   .  42/103 Test  #43: test_fastchess_script ....................***Timeout  60.07 sec
+   .  56/103 Test  #57: test_gate_probe ..........................***Failed   23.71 sec
+   .  60/103 Test  #61: test_gate_strays .........................***Failed   10.67 sec
+   .  64/103 Test  #65: test_gate_names ..........................***Failed   14.17 sec
+   .  65/103 Test  #66: test_gate_names2 .........................***Failed   14.32 sec
+   .  66/103 Test  #67: test_gate_names3 .........................***Failed   14.22 sec
+   .  67/103 Test  #68: test_gate_names4 .........................***Failed   14.43 sec
+   .  88/103 Test  #89: test_s358_archive_table ..................***Failed    1.05 sec
+   .  89/103 Test  #90: test_s152_void_anchor ....................***Failed    3.67 sec
+   .  93/103 Test  #94: test_s380_causes .........................***Failed    6.06 sec
+   .  94/103 Test  #95: test_s380_stage ..........................***Skipped   0.12 sec
+   .  95/103 Test  #96: test_s380_stage_run ......................***Skipped   0.12 sec
+   . 	 95 - test_s380_stage (Skipped)
+   . 	 96 - test_s380_stage_run (Skipped)
+   verdicts: 103 tests, 90 Passed
+   case 30 (test_fastchess_script): 0 lines naming it, test_fastchess_script ***Timeout
+== __pycache__ under tools/, tests/, adocs/data/ after run own: []
+
+== run doubled: TMPDIR=[/var//folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/]
+-- doubled, build: TMPDIR=/var//folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/ ctest --test-dir build -L fast --output-on-failure
+   before: load { 2.40 2.36 2.18 }, -InternalBattery-0 (id=36307043) 92%; charging; 0:34 remaining present: true
+   exit 8, wall 605.336 s, log 436 lines, sha256 3882827946d6fe6e
+   90% tests passed, 10 tests failed out of 103
+   Total Test time (real) = 605.32 sec
+   The following tests FAILED:
+   	 16 - test_tuner_box (Failed)                           fast
+   	 43 - test_fastchess_script (Timeout)                   fast
+   	 61 - test_gate_strays (Failed)                         fast
+   	 65 - test_gate_names (Failed)                          fast
+   	 66 - test_gate_names2 (Failed)                         fast
+   	 67 - test_gate_names3 (Failed)                         fast
+   	 68 - test_gate_names4 (Failed)                         fast
+   	 89 - test_s358_archive_table (Failed)                  fast
+   	 90 - test_s152_void_anchor (Failed)                    fast
+   	 94 - test_s380_causes (Failed)                         fast
+   .  16/103 Test  #16: test_tuner_box ...........................***Failed    0.11 sec
+   .  42/103 Test  #43: test_fastchess_script ....................***Timeout  60.16 sec
+   .  60/103 Test  #61: test_gate_strays .........................***Failed    9.23 sec
+   .  64/103 Test  #65: test_gate_names ..........................***Failed   14.01 sec
+   .  65/103 Test  #66: test_gate_names2 .........................***Failed   14.16 sec
+   .  66/103 Test  #67: test_gate_names3 .........................***Failed   14.17 sec
+   .  67/103 Test  #68: test_gate_names4 .........................***Failed   14.21 sec
+   .  88/103 Test  #89: test_s358_archive_table ..................***Failed    1.03 sec
+   .  89/103 Test  #90: test_s152_void_anchor ....................***Failed    3.56 sec
+   .  93/103 Test  #94: test_s380_causes .........................***Failed    6.06 sec
+   .  94/103 Test  #95: test_s380_stage ..........................***Skipped   0.12 sec
+   .  95/103 Test  #96: test_s380_stage_run ......................***Skipped   0.11 sec
+   . 	 95 - test_s380_stage (Skipped)
+   . 	 96 - test_s380_stage_run (Skipped)
+   verdicts: 103 tests, 91 Passed
+   case 30 (test_fastchess_script): 0 lines naming it, test_fastchess_script ***Timeout
+-- doubled, build-tune: TMPDIR=/var//folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/ ctest --test-dir build-tune -L fast --output-on-failure
+   before: load { 2.05 2.07 2.12 }, -InternalBattery-0 (id=36307043) 95%; charging; 0:34 remaining present: true
+   exit 8, wall 602.365 s, log 437 lines, sha256 5e9bddb80f5b6ed8
+   90% tests passed, 10 tests failed out of 103
+   Total Test time (real) = 602.34 sec
+   The following tests FAILED:
+   	 16 - test_tuner_box (Failed)                           fast
+   	 43 - test_fastchess_script (Timeout)                   fast
+   	 61 - test_gate_strays (Failed)                         fast
+   	 65 - test_gate_names (Failed)                          fast
+   	 66 - test_gate_names2 (Failed)                         fast
+   	 67 - test_gate_names3 (Failed)                         fast
+   	 68 - test_gate_names4 (Failed)                         fast
+   	 89 - test_s358_archive_table (Failed)                  fast
+   	 90 - test_s152_void_anchor (Failed)                    fast
+   	 94 - test_s380_causes (Failed)                         fast
+   .  16/103 Test  #16: test_tuner_box ...........................***Failed    0.10 sec
+   .  42/103 Test  #43: test_fastchess_script ....................***Timeout  60.13 sec
+   .  60/103 Test  #61: test_gate_strays .........................***Failed    9.15 sec
+   .  64/103 Test  #65: test_gate_names ..........................***Failed   14.08 sec
+   .  65/103 Test  #66: test_gate_names2 .........................***Failed   14.20 sec
+   .  66/103 Test  #67: test_gate_names3 .........................***Failed   13.86 sec
+   .  67/103 Test  #68: test_gate_names4 .........................***Failed   14.24 sec
+   .  88/103 Test  #89: test_s358_archive_table ..................***Failed    1.06 sec
+   .  89/103 Test  #90: test_s152_void_anchor ....................***Failed    3.36 sec
+   .  93/103 Test  #94: test_s380_causes .........................***Failed    6.03 sec
+   .  94/103 Test  #95: test_s380_stage ..........................***Skipped   0.11 sec
+   .  95/103 Test  #96: test_s380_stage_run ......................***Skipped   0.11 sec
+   . 	 95 - test_s380_stage (Skipped)
+   . 	 96 - test_s380_stage_run (Skipped)
+   verdicts: 103 tests, 91 Passed
+   case 30 (test_fastchess_script): 0 lines naming it, test_fastchess_script ***Timeout
+
+== run gitvars: GIT_DIR=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo/.git GIT_WORK_TREE=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo GIT_INDEX_FILE=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo/.git/index on each ctest alone
+   exported in this shell: []
+-- the scratch repository before
+   refs [refs/heads/master 30ad457|refs/heads/side 8f16c8c|refs/tags/t1 8f16c8c|]
+   commits 2, HEAD 30ad457
+   worktrees [worktree /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo|HEAD 30ad45761770191ff521ee6aad75c4baebfb46f4|branch refs/heads/master|worktree /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo.wt|HEAD 8f16c8c6af9331d2a1975fea75cadf4b9eccb978|branch refs/heads/side|]
+   status []
+   index sha256 7829982325b3f89f, objects [6 objects, 24 kilobytes ]
+   config sha256 071478ad01faa9d4, files under .git 38
+-- gitvars, build: GIT_DIR=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo/.git GIT_WORK_TREE=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo GIT_INDEX_FILE=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo/.git/index ctest --test-dir build -L fast --output-on-failure
+   before: load { 2.17 2.02 2.04 }, -InternalBattery-0 (id=36307043) 98%; charging; 0:26 remaining present: true
+   exit 8, wall 601.720 s, log 436 lines, sha256 5b01b0bea9936743
+   90% tests passed, 10 tests failed out of 103
+   Total Test time (real) = 601.70 sec
+   The following tests FAILED:
+   	 16 - test_tuner_box (Failed)                           fast
+   	 43 - test_fastchess_script (Timeout)                   fast
+   	 61 - test_gate_strays (Failed)                         fast
+   	 65 - test_gate_names (Failed)                          fast
+   	 66 - test_gate_names2 (Failed)                         fast
+   	 67 - test_gate_names3 (Failed)                         fast
+   	 68 - test_gate_names4 (Failed)                         fast
+   	 89 - test_s358_archive_table (Failed)                  fast
+   	 90 - test_s152_void_anchor (Failed)                    fast
+   	 94 - test_s380_causes (Failed)                         fast
+   .  16/103 Test  #16: test_tuner_box ...........................***Failed    0.10 sec
+   .  42/103 Test  #43: test_fastchess_script ....................***Timeout  60.06 sec
+   .  60/103 Test  #61: test_gate_strays .........................***Failed    9.09 sec
+   .  64/103 Test  #65: test_gate_names ..........................***Failed   14.13 sec
+   .  65/103 Test  #66: test_gate_names2 .........................***Failed   14.05 sec
+   .  66/103 Test  #67: test_gate_names3 .........................***Failed   14.03 sec
+   .  67/103 Test  #68: test_gate_names4 .........................***Failed   13.95 sec
+   .  88/103 Test  #89: test_s358_archive_table ..................***Failed    1.02 sec
+   .  89/103 Test  #90: test_s152_void_anchor ....................***Failed    3.49 sec
+   .  93/103 Test  #94: test_s380_causes .........................***Failed    6.17 sec
+   .  94/103 Test  #95: test_s380_stage ..........................***Skipped   0.12 sec
+   .  95/103 Test  #96: test_s380_stage_run ......................***Skipped   0.11 sec
+   . 	 95 - test_s380_stage (Skipped)
+   . 	 96 - test_s380_stage_run (Skipped)
+   verdicts: 103 tests, 91 Passed
+   case 30 (test_fastchess_script): 0 lines naming it, test_fastchess_script ***Timeout
+-- gitvars, build-tune: GIT_DIR=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo/.git GIT_WORK_TREE=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo GIT_INDEX_FILE=/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo/.git/index ctest --test-dir build-tune -L fast --output-on-failure
+   before: load { 1.81 1.91 1.99 }, -InternalBattery-0 (id=36307043) 99%; finishing charge; 0:20 remaining present: true
+   exit 8, wall 600.958 s, log 436 lines, sha256 3b1e758177de0073
+   90% tests passed, 10 tests failed out of 103
+   Total Test time (real) = 600.94 sec
+   The following tests FAILED:
+   	 16 - test_tuner_box (Failed)                           fast
+   	 43 - test_fastchess_script (Timeout)                   fast
+   	 61 - test_gate_strays (Failed)                         fast
+   	 65 - test_gate_names (Failed)                          fast
+   	 66 - test_gate_names2 (Failed)                         fast
+   	 67 - test_gate_names3 (Failed)                         fast
+   	 68 - test_gate_names4 (Failed)                         fast
+   	 89 - test_s358_archive_table (Failed)                  fast
+   	 90 - test_s152_void_anchor (Failed)                    fast
+   	 94 - test_s380_causes (Failed)                         fast
+   .  16/103 Test  #16: test_tuner_box ...........................***Failed    0.10 sec
+   .  42/103 Test  #43: test_fastchess_script ....................***Timeout  60.06 sec
+   .  60/103 Test  #61: test_gate_strays .........................***Failed    9.15 sec
+   .  64/103 Test  #65: test_gate_names ..........................***Failed   14.10 sec
+   .  65/103 Test  #66: test_gate_names2 .........................***Failed   14.09 sec
+   .  66/103 Test  #67: test_gate_names3 .........................***Failed   14.22 sec
+   .  67/103 Test  #68: test_gate_names4 .........................***Failed   14.00 sec
+   .  88/103 Test  #89: test_s358_archive_table ..................***Failed    1.04 sec
+   .  89/103 Test  #90: test_s152_void_anchor ....................***Failed    3.42 sec
+   .  93/103 Test  #94: test_s380_causes .........................***Failed    6.12 sec
+   .  94/103 Test  #95: test_s380_stage ..........................***Skipped   0.11 sec
+   .  95/103 Test  #96: test_s380_stage_run ......................***Skipped   0.11 sec
+   . 	 95 - test_s380_stage (Skipped)
+   . 	 96 - test_s380_stage_run (Skipped)
+   verdicts: 103 tests, 91 Passed
+   case 30 (test_fastchess_script): 0 lines naming it, test_fastchess_script ***Timeout
+-- the scratch repository after
+   refs [refs/heads/master 30ad457|refs/heads/side 8f16c8c|refs/tags/t1 8f16c8c|]
+   commits 2, HEAD 30ad457
+   worktrees [worktree /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo|HEAD 30ad45761770191ff521ee6aad75c4baebfb46f4|branch refs/heads/master|worktree /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/suite/scratch_repo.wt|HEAD 8f16c8c6af9331d2a1975fea75cadf4b9eccb978|branch refs/heads/side|]
+   status []
+   index sha256 7829982325b3f89f, objects [6 objects, 24 kilobytes ]
+   config sha256 071478ad01faa9d4, files under .git 38
+   unchanged
+
+== the runs' verdicts compared, per directory
+   build: doubled's verdicts are own's
+   build: gitvars's verdicts are own's
+   build-tune: doubled's verdicts differ from own's:
+   40c40
+   < test_gate_probe ***Failed
+   ---
+   > test_gate_probe Passed
+   build-tune: gitvars's verdicts differ from own's:
+   40c40
+   < test_gate_probe ***Failed
+   ---
+   > test_gate_probe Passed
+== this checkout after
+   HEAD c1f26a2295f32bc83e829271f63cd24784c4c985
+   status [RM adocs/plan_todo/S403_gate_tree_part_on_the_mac_bash_3_2.md -> adocs/plan_current/S403_gate_tree_part_on_the_mac_bash_3_2.md|?? adocs/data/S403_diagnosis.sh|?? adocs/data/S403_diagnosis.txt|?? adocs/data/S403_probe.sh|?? adocs/data/S403_probe.txt|?? adocs/data/S403_probe_repeat.sh|?? adocs/data/S403_pty.py|?? adocs/data/S403_readings.sh|?? adocs/data/S403_readings.txt|?? adocs/data/S403_signing.sh|?? adocs/data/S403_signing.txt|?? adocs/data/S403_suite.sh|]
+   refs sha256 9f9bc7892ad3b1ee, 19 refs
+   worktrees [worktree /Users/max/ws/chesso|]
+# 2026-12-10 20:44:29 CET, load { 1.90 1.82 1.89 }
+S403-SUITE-DONE
+# Apple's python3 bytecode cache for this checkout, ~/Library/Caches/com.apple.python/Users/max/ws/chesso, before the suite's first run (19:46) and after run own:
+2026-10-20 21:55:47 tools/ledger.cpython-39.pyc
+2026-10-20 21:55:48 adocs/data/S024_pair_stats.cpython-39.pyc
+2026-10-20 21:55:48 adocs/data/S105_pairs.cpython-39.pyc
+2026-10-20 21:55:48 adocs/data/S198_pairs.cpython-39.pyc
+2026-11-01 10:20:57 adocs/data/comment_study/comment_lexer.cpython-39.pyc
+2026-11-01 10:44:34 adocs/data/comment_study/count_comments.cpython-39.pyc
+2026-11-01 11:03:01 tools/corpus_split.cpython-39.pyc
+2026-11-01 11:05:13 tools/spsa_driver.cpython-39.pyc
+2026-11-01 11:05:17 tools/depth_vs_eval.cpython-39.pyc
+2026-11-01 11:05:17 tools/error_profile.cpython-39.pyc
+2026-11-01 11:06:03 tools/plan_prose_check.cpython-39.pyc
+2026-11-01 11:46:33 adocs/data/comment_study/literature/benefit_rows.cpython-39.pyc
+2026-11-01 11:56:03 tools/mutation_check.cpython-39.pyc
+2026-11-01 12:52:14 tests/test_comment_budget.cpython-39.pyc
+2026-11-01 14:47:38 tools/comment_budget.cpython-39.pyc
+# after run own: identical

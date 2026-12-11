@@ -1,0 +1,49 @@
+# 2026-12-11 11:57:37 CET, HEAD c1f26a2295f3, test file a67c2e3bd2ba8cb4f167c17f7941d7c682409571
+# GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26); git commit.gpgsign [true]
+== guard
+# load { 1.84 1.99 1.93 },  -InternalBattery-0 (id=36307043) 97%; discharging; 12:48 remaining present: true
+   none: test file differs by 0 lines, CMakeLists.txt by 0
+   none: exit 0, 22.449 s, 0 FAIL lines, 0 of the split
+   nopart: test file differs by 2 lines, CMakeLists.txt by 0
+   nopart: exit 1, 22.393 s, 1 FAIL lines, 1 of the split
+     ! FAIL: the split: case 22 is in no part, so no ctest entry runs it
+   twoparts: test file differs by 2 lines, CMakeLists.txt by 0
+   twoparts: exit 1, 23.786 s, 1 FAIL lines, 1 of the split
+     ! FAIL: the split: case 22 is in more than one part: sides and bounds
+   moved: test file differs by 2 lines, CMakeLists.txt by 0
+   moved: exit 1, 22.500 s, 3 FAIL lines, 3 of the split
+     ! FAIL: the split: case 22's line [if in_part 22; then] is not once in /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/s440/parts2/clone/tests/test_fastchess_script.sh
+     ! FAIL: the split: case 23's line [if in_part 23; then] is not once in /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/s440/parts2/clone/tests/test_fastchess_script.sh
+     ! FAIL: the split: a case's line is not under its own header: case 23's after case 22's header 
+   unregistered: test file differs by 0 lines, CMakeLists.txt by 3
+   unregistered: exit 1, 22.620 s, 2 FAIL lines, 2 of the split
+     ! FAIL: the split: part builds is not registered once in tests/CMakeLists.txt: [refs) sides) bounds) ]
+     ! FAIL: the split: tests/CMakeLists.txt registers this file 3 times, not once a part: [refs) sides) bounds) ]
+   partless: test file differs by 0 lines, CMakeLists.txt by 3
+   partless: exit 1, 22.577 s, 1 FAIL lines, 1 of the split
+     ! FAIL: the split: tests/CMakeLists.txt registers this file 5 times, not once a part: [refs) builds) sides) bounds) ${CMAKE_SOURCE_DIR}/fastchess.sh) ]
+== direct
+# load { 2.05 1.95 1.91 },  -InternalBattery-0 (id=36307043) 96%; discharging; 12:38 remaining present: true
+   refs: exit 0, 23.347 s, 0 FAIL lines, last [/Users/max/ws/chesso/fastchess.sh: part refs, cases 1 2 3 4 5 6 7 8 9 10 11 of the 40 properties hold]
+   builds: exit 0, 24.412 s, 0 FAIL lines, last [/Users/max/ws/chesso/fastchess.sh: part builds, cases 12 13 14 15 16 17 18 19 20 21 of the 40 properties hold]
+   sides: exit 0, 29.280 s, 0 FAIL lines, last [/Users/max/ws/chesso/fastchess.sh: part sides, cases 22 23 24 25 26 27 28 29 30 31 of the 40 properties hold]
+   bounds: exit 0, 22.798 s, 0 FAIL lines, last [/Users/max/ws/chesso/fastchess.sh: part bounds, cases 32 33 34 35 36 37 38 39 40 of the 40 properties hold]
+   all: exit 0, 85.407 s, 0 FAIL lines, last [/Users/max/ws/chesso/fastchess.sh: 40 properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit]
+# load { 1.74 1.92 1.90 },  -InternalBattery-0 (id=36307043) 96%; discharging; 12:43 remaining present: true
+S440-PARTS-DONE
+
+# The ctest reading, from the first run of this script on the same test file less its guard-message fix (the awk line naming a misplaced case), 2026-12-11 11:43 to 11:51:
+== ctest, build
+# load { 2.13 1.96 1.85 },  -InternalBattery-0 (id=36307043) 98%; discharging; 13:38 remaining present: true
+   test_fastchess_script: exit 0, 1/1 Test #43: test_fastchess_script ............   Passed   18.18 sec
+   test_fastchess_builds: exit 0, 1/1 Test #44: test_fastchess_builds ............   Passed   23.66 sec
+   test_fastchess_sides: exit 0, 1/1 Test #45: test_fastchess_sides .............   Passed   28.07 sec
+   test_fastchess_bounds: exit 0, 1/1 Test #46: test_fastchess_bounds ............   Passed   21.14 sec
+== ctest, build-tune
+# load { 2.33 2.10 1.92 },  -InternalBattery-0 (id=36307043) 98%; discharging; 13:18 remaining present: true
+   test_fastchess_script: exit 0, 1/1 Test #43: test_fastchess_script ............   Passed   21.05 sec
+   test_fastchess_builds: exit 0, 1/1 Test #44: test_fastchess_builds ............   Passed   23.22 sec
+   test_fastchess_sides: exit 0, 1/1 Test #45: test_fastchess_sides .............   Passed   25.86 sec
+   test_fastchess_bounds: exit 0, 1/1 Test #46: test_fastchess_bounds ............   Passed   22.38 sec
+# load { 2.27 2.09 1.93 },  -InternalBattery-0 (id=36307043) 97%; discharging; 12:58 remaining present: true
+S440-PARTS-DONE

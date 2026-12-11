@@ -562,8 +562,11 @@ def run_items(items, args, limit, raw_out, head, out, resume, task=_score_item, 
     out('items %d, positions %d, workers %d, limit %s' % (
         len(todo), sum(len(it.get('positions', [1])) for it in todo), args.workers, limit))
     started, done = time.time(), 0
+    # Fork, named (S440, DEC-441): Linux forked by default until Python 3.14 and macOS spawns, and a spawned
+    # worker cannot import this module when a caller loaded it by path (S380_causes.py does).
     with ProcessPoolExecutor(max_workers=args.workers, initializer=_init,
-                             initargs=(worker_config(args, limit, chesso),)) as pool:
+                             initargs=(worker_config(args, limit, chesso),),
+                             mp_context=multiprocessing.get_context('fork')) as pool:
         try:
             for key, records in pool.map(task, todo):
                 write_rows(raw_out, fields, records, append=True)

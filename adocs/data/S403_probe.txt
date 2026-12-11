@@ -1,0 +1,137 @@
+# 2026-12-10 19:32:44 CET, tree c1f26a2295f3
+# bash under test: /bin/bash, 3.2.57(1)-release
+# load { 1.76 1.76 1.64 },  -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+# sandbox /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox
+== precondition: the clean root through the whole chain: exit 0, [GATE-DONE 12345], calls 5
+-- (2b)(i) while the binary hangs, before SIGINT: pid ppid pgid stat command
+   stub: 95286 95284 95284 S    /bin/sh build/src/chesso
+   sh: 95284 95283 95284 S    sh -c echo "$1 pgid $$"; printf "%s\nquit\n" "$2" | "$3" sh gate.sh probe 95238 bench build/src/chesso
+   subshell: 95283 95238 95238 S    bash ./tools/gate.sh
+   gate: 95238 95237 95238 S    bash ./tools/gate.sh
+   sleep: 95288 95286 95284 S    /bin/sleep 20
+[1]+  Interrupt: 2            PATH="$sb/stub" ./tools/gate.sh > "$out/2b_$sig.out" 2> "$out/2b_$sig.err"
+-- (2b)(iii) SIGINT to the gate's PID 95238: exit 130, 0.05 s after the signal; stub 95286 gone, sleep 95288 gone
+   gate stdout: [Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts|]
+   gate stderr: [GATE-FAILED: stopped by SIGINT, exit 130|]
+   calls: [cmake --build build -j8|ctest --test-dir build -L fast --output-on-failure --no-tests=error|cmake --build build-tune -j8|ctest --test-dir build-tune -L fast --output-on-failure --no-tests=error|clang-format.sh --check|]
+-- (2b)(i) while the binary hangs, before SIGTERM: pid ppid pgid stat command
+   stub: 95434 95432 95432 S    /bin/sh build/src/chesso
+   sh: 95432 95431 95432 S    sh -c echo "$1 pgid $$"; printf "%s\nquit\n" "$2" | "$3" sh gate.sh probe 95386 bench build/src/chesso
+   subshell: 95431 95386 95386 S    bash ./tools/gate.sh
+   gate: 95386 95385 95386 S    bash ./tools/gate.sh
+   sleep: 95436 95434 95432 S    /bin/sleep 20
+adocs/data/S403_probe.sh: line 183: 95386 Terminated: 15          PATH="$sb/stub" ./tools/gate.sh > "$out/2b_$sig.out" 2> "$out/2b_$sig.err"
+-- (2b)(iii) SIGTERM to the gate's PID 95386: exit 143, 0.05 s after the signal; stub 95434 gone, sleep 95436 gone
+   gate stdout: [Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts|]
+   gate stderr: [GATE-FAILED: stopped by SIGTERM, exit 143|]
+   calls: [cmake --build build -j8|ctest --test-dir build -L fast --output-on-failure --no-tests=error|cmake --build build-tune -j8|ctest --test-dir build-tune -L fast --output-on-failure --no-tests=error|clang-format.sh --check|]
+-- (2b)(i) while the binary hangs, before SIGHUP: pid ppid pgid stat command
+   stub: 95581 95579 95579 S    /bin/sh build/src/chesso
+   sh: 95579 95578 95579 S    sh -c echo "$1 pgid $$"; printf "%s\nquit\n" "$2" | "$3" sh gate.sh probe 95533 bench build/src/chesso
+   subshell: 95578 95533 95533 S    bash ./tools/gate.sh
+   gate: 95533 95532 95533 S    bash ./tools/gate.sh
+   sleep: 95583 95581 95579 S    /bin/sleep 20
+adocs/data/S403_probe.sh: line 183: 95533 Hangup: 1               PATH="$sb/stub" ./tools/gate.sh > "$out/2b_$sig.out" 2> "$out/2b_$sig.err"
+-- (2b)(iii) SIGHUP to the gate's PID 95533: exit 129, 0.04 s after the signal; stub 95581 gone, sleep 95583 gone
+   gate stdout: [Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts|]
+   gate stderr: [GATE-FAILED: stopped by SIGHUP, exit 129|]
+   calls: [cmake --build build -j8|ctest --test-dir build -L fast --output-on-failure --no-tests=error|cmake --build build-tune -j8|ctest --test-dir build-tune -L fast --output-on-failure --no-tests=error|clang-format.sh --check|]
+-- (2b)(ii) deadline 3 s over the hanging binary: exit 1 after 3.20 s; stub 95727 gone, sleep 95729 gone
+   gate stdout: [Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts|]
+   gate stderr: [GATE-FAILED: [build/src/chesso] did not end 'bench' within the gate's 3 s deadline, and was killed with every process it started (S400)|]
+-- (2c) 'Killed' in the deadline run: stdout 0 lines, stderr 0 lines
+-- (2b)(ii) the same, the gate a job of a set -m subshell: exit 1 after 3.19 s; stub gone, sleep gone; 'Killed' on stdout 0, stderr 0
+   gate stderr: [GATE-FAILED: [build/src/chesso] did not end 'bench' within the gate's 3 s deadline, and was killed with every process it started (S400)|]
+== (2a) precondition, the three probes without a terminal: exit 0, [GATE-DONE 12345 (no functional change)], stubs [HEAD bench  |parent uci  |parent bench|], calls [cmake --build build -j8|ctest --test-dir build -L fast --output-on-failure --no-tests=error|cmake --build build-tune -j8|ctest --test-dir build-tune -L fast --output-on-failure --no-tests=error|clang-format.sh --check|]
+== (2a) session 1: three probes, deadline 60 s, stderr on the terminal
+   shell 96003 before: pid pgid tpgid stat = 96003 96003 96003 Ss+
+   typed: PATH='/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox/stub' ./tools/gate.sh --build-parent &
+   gate 96008: pid pgid tpgid stat = 96008 96008 96003 S
+   t= 0.00 s  shell 96003 96003 96003 Ss+  gate 96008 96008 96003 R  -- tpgid 96003 holds: 96003 96002 96003 96003 Ss+ /bin/bash --noprofile --norc -i
+   t= 3.30 s  marker: GATE-DONE 12345 (no functional change)
+   1 s after the marker: shell 96003 96003 96003 Ss+, gate 
+   stub at its start: HEAD bench 96056 96054 96003 (pid pgid tpgid)
+   stub at its start: parent uci 96092 96090 96003 (pid pgid tpgid)
+   stub at its start: parent bench 96116 96114 96003 (pid pgid tpgid)
+   typed a line after the marker (True): answered [96003 96003 96139]; shell 96003 96003 96003 Ss+, exited: None
+   'Killed' on the terminal: 0 lines
+   transcript (/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/2a_session1.tty):
+   | 
+   | The default interactive shell is now zsh.
+   | To update your account to use zsh, please run `chsh -s /bin/zsh`.
+   | For more details, please visit https://support.apple.com/kb/HT208050.
+   | S403$ stty -a | tr ' ' '\n' | grep -x -e tostop -e -tostop
+   | -tostop
+   | cd '/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox/repo'
+   | S403$ cd '/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba<de-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5                         -5f2f534752fc/scratchpad/<o/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/p                         robe/sandbox/repo'
+   | S403$ PATH='/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8<aude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8b                         a5-5f2f534752fc/scratchpa<sso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad                         /probe/sandbox/stub' ./to<5-5f2f534752fc/scratchpad/probe/sandbox/stub' ./too                         ls/gate.sh --build-parent<probe/sandbox/stub' ./tools/gate.sh --build-parent                          &
+   | [1] 96008
+   | S403$ Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   | GATE-DONE 12345 (no functional change)
+   | echo S403-ALIVE; /bin/ps -o pid=,pgid=,tpgid= -p $$
+   | S403-ALIVE
+   | 96003 96003 96139
+== (2a) session 2: HEAD's binary hangs, deadline 3 s, stderr on the terminal
+   shell 96142 before: pid pgid tpgid stat = 96142 96142 96142 Ss+
+   typed: PATH='/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox/stub' ./tools/gate.sh &
+   gate 96147: pid pgid tpgid stat = 96147 96147 96142 R
+   t= 0.01 s  shell 96142 96142 96142 Ss+  gate 96147 96147 96142 S  -- tpgid 96142 holds: 96142 96002 96142 96142 Ss+ /bin/bash --noprofile --norc -i
+   t= 3.14 s  marker: GATE-FAILED: [build/src/chesso] did not end 'bench' within the gate's 3 s deadline, and was killed with every process it started (S400)
+   1 s after the marker: shell 96142 96142 96142 Ss+, gate 
+   stub at its start: HEAD bench 96195 96193 96142 (pid pgid tpgid)
+   typed a line after the marker (True): answered [96142 96142 96229]; shell 96142 96142 96142 Ss+, exited: None
+   hang.pids 96195: gone
+   hang.pids 96198: gone
+   'Killed' on the terminal: 0 lines
+   transcript (/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/2a_session2.tty):
+   | 
+   | The default interactive shell is now zsh.
+   | To update your account to use zsh, please run `chsh -s /bin/zsh`.
+   | For more details, please visit https://support.apple.com/kb/HT208050.
+   | S403$ stty -a | tr ' ' '\n' | grep -x -e tostop -e -tostop
+   | -tostop
+   | cd '/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox/repo'
+   | S403$ cd '/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba<de-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5                         -5f2f534752fc/scratchpad/<o/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/p                         robe/sandbox/repo'
+   | S403$ PATH='/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8<aude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8b                         a5-5f2f534752fc/scratchpa<sso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad                         /probe/sandbox/stub' ./to<5-5f2f534752fc/scratchpad/probe/sandbox/stub' ./too                         ls/gate.sh &
+   | [1] 96147
+   | S403$ Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   | GATE-FAILED: [build/src/chesso] did not end 'bench' within the gate's 3 s deadline, and was killed with every process it started (S400)
+   | echo S403-ALIVE; /bin/ps -o pid=,pgid=,tpgid= -p $$
+   | S403-ALIVE
+   | 96142 96142 96229
+== (2a) session 3: three probes, deadline 60 s, the gate's stderr in a file (contrast)
+   shell 96233 before: pid pgid tpgid stat = 96233 96233 96233 Ss+
+   typed: PATH='/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox/stub' ./tools/gate.sh --build-parent 2> '/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox/session3.err' &
+   gate 96238: pid pgid tpgid stat = 96238 96238 96233 S
+   t= 0.01 s  shell 96233 96233 96233 Ss+  gate 96238 96238 96233 S  -- tpgid 96233 holds: 96233 96002 96233 96233 Ss+ /bin/bash --noprofile --norc -i
+   t= 3.30 s  marker: GATE-DONE 12345 (no functional change)
+   1 s after the marker: shell 96233 96233 96233 Ss+, gate 
+   stub at its start: HEAD bench 96286 96284 96233 (pid pgid tpgid)
+   stub at its start: parent uci 96322 96320 96233 (pid pgid tpgid)
+   stub at its start: parent bench 96347 96344 96233 (pid pgid tpgid)
+   typed a line after the marker (True): answered [96233 96233 96368]; shell 96233 96233 96233 Ss+, exited: None
+   'Killed' on the terminal: 0 lines
+   transcript (/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/2a_session3.tty):
+   | 
+   | The default interactive shell is now zsh.
+   | To update your account to use zsh, please run `chsh -s /bin/zsh`.
+   | For more details, please visit https://support.apple.com/kb/HT208050.
+   | S403$ stty -a | tr ' ' '\n' | grep -x -e tostop -e -tostop
+   | -tostop
+   | cd '/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/sandbox/repo'
+   | S403$ cd '/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba<de-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5                         -5f2f534752fc/scratchpad/<o/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/p                         robe/sandbox/repo'
+   | S403$ PATH='/private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8<aude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8b                         a5-5f2f534752fc/scratchpa<sso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad                         /probe/sandbox/stub' ./to<5-5f2f534752fc/scratchpad/probe/sandbox/stub' ./too                         ls/gate.sh --build-parent<probe/sandbox/stub' ./tools/gate.sh --build-parent                          2> '/private/tmp/claude-5<s/gate.sh --build-parent 2> '/private/tmp/claude-50                         1/-Users-max-ws-chesso/5c<> '/private/tmp/claude-501/-Users-max-ws-chesso/5c2                         91c54-6bfa-4975-8ba5-5f2f</-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f5                         34752fc/scratchpad/probe/<1c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/probe/s                         andbox/session3.err' &
+   | [1] 96238
+   | S403$ Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   | GATE-DONE 12345 (no functional change)
+   | echo S403-ALIVE; /bin/ps -o pid=,pgid=,tpgid= -p $$
+   | S403-ALIVE
+   | 96233 96233 96368
+   session 3's stderr file: []
+== (2a) driver exit 0
+-- (7d) a shell started by 'nohup ... &' from this script:
+   trap -p in $( ): []
+   trap -p at top level: []
+   python3 there: INT Handlers.SIG_IGN HUP Handlers.SIG_IGN
+# leftovers:
+S403-PROBE-DONE

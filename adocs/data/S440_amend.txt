@@ -1,0 +1,48 @@
+# 2026-12-11 13:38:49 CET, HEAD c1f26a2295f3, red
+# S379_oracle.py sha256 ad097b3ff5adaa90e7b1d4526f0ea0c893d97919f27d3ee01bc62e03f770ae90
+# /usr/bin/python3 3.9.6 default start method spawn
+# /Users/max/.venv/chess/bin/python 3.12.16 default start method spawn
+# load { 2.15 1.70 1.42 },  -InternalBattery-0 (id=36307043) 89%; discharging; 20:00 remaining present: true
+== red, build
+   build test_s380_causes: exit 8, 1/1 Test #97: test_s380_causes .................***Failed   30.46 sec
+     ! FAIL  cmd_oracle runs end to end (BrokenProcessPool (under /Users/max/.venv/chess/bin/python): cmd_oracle runs end to end (BrokenProcessPool: A process in the process pool was terminated abruptly while the future was run
+   build test_s379_oracle: exit 0, 1/1 Test #101: test_s379_oracle .................   Passed   18.25 sec
+S440-AMEND-DONE
+# 2026-12-11 13:39:54 CET, HEAD c1f26a2295f3, green
+# S379_oracle.py sha256 f04a9e6b3d8f6ab661ab6e009eca803a45e5178ba2ddce89d4cdf56138e57934
+# /usr/bin/python3 3.9.6 default start method spawn
+# /Users/max/.venv/chess/bin/python 3.12.16 default start method spawn
+# load { 2.07 1.79 1.47 },  -InternalBattery-0 (id=36307043) 89%; discharging; 20:00 remaining present: true
+== green, build
+   build test_s380_causes: exit 0, 1/1 Test #97: test_s380_causes .................   Passed   31.19 sec
+   build test_s379_oracle: exit 0, 1/1 Test #101: test_s379_oracle .................   Passed   16.66 sec
+   build test_s379_classify: exit 0, 1/1 Test #102: test_s379_classify ...............   Passed    3.70 sec
+   build test_adocs_import_order: exit 0, 1/1 Test #87: test_adocs_import_order ..........   Passed    1.95 sec
+   build test_s380_stage: exit 0, 1/1 Test #98: test_s380_stage ..................***Skipped   0.11 sec
+   build test_s380_stage_run: exit 0, 1/1 Test #99: test_s380_stage_run ..............***Skipped   0.11 sec
+   build test_s152_void_anchor: exit 0, 1/1 Test #93: test_s152_void_anchor ............***Skipped   0.00 sec
+== green, build-tune
+   build-tune test_s380_causes: exit 0, 1/1 Test #97: test_s380_causes .................   Passed   31.50 sec
+   build-tune test_s379_oracle: exit 0, 1/1 Test #101: test_s379_oracle .................   Passed   16.55 sec
+   build-tune test_s379_classify: exit 0, 1/1 Test #102: test_s379_classify ...............   Passed    3.64 sec
+   build-tune test_adocs_import_order: exit 0, 1/1 Test #87: test_adocs_import_order ..........   Passed    1.93 sec
+   build-tune test_s380_stage: exit 0, 1/1 Test #98: test_s380_stage ..................***Skipped   0.11 sec
+   build-tune test_s380_stage_run: exit 0, 1/1 Test #99: test_s380_stage_run ..............***Skipped   0.11 sec
+   build-tune test_s152_void_anchor: exit 0, 1/1 Test #93: test_s152_void_anchor ............***Skipped   0.00 sec
+== R7's guard forced false, in a clone
+   the copy differs from this checkout's test in 2 lines: [> if false; then ]
+   forced: exit 1, 1 ok, 13 FAIL, last [13 failure(s)]
+     ! FAIL  1. two over the rate: read passes both to the solve, which stops only at the near-mark check: no 'S152-SOLVE-FAILE
+     ! FAIL  2. the solve alone, given both names: past the forfeit comparison to the near-mark check: no 'S152-SOLVE-FAILED: 0
+     ! FAIL  3. three over the rate: void at the count: no '3 engine(s) over the forfeit rate, or another breach; restart from 
+     ! FAIL  4. read refuses a manifest name holding ', ': no 'holds ', '' in:
+     ! FAIL  4. the solve refuses a manifest name holding ', ': no 'holds ', '' in:
+     ! FAIL  5. the census ends 1000 s before games.pgn's last write: refused: no 's before the run's end, over 180: the clause
+     ! FAIL  5. and nothing of the run is read: no 'an untestable census; nothing of the run is read' in:
+     ! FAIL  6. the census is logged against another process than the run's: refused: no 'is logged against process 22731, not 
+     ! FAIL  6. and nothing of the run is read: no 'an untestable census; nothing of the run is read' in:
+     ! FAIL  6b. its only block, before the first game, names another process: refused: no 'holds no block logged against the r
+     ! FAIL  6b. and nothing of the run is read: no 'an untestable census; nothing of the run is read' in:
+     ! FAIL  7. a run that recorded no PID (launched before S376): refused before the census: no 'S152-READ-REFUSED: S152 gaunt
+     ! FAIL  8. logged against the second PID recorded (the setsid that forked the stage): it stands and is read: no 'S152-SOLV
+S440-AMEND-DONE

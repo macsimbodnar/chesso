@@ -1,0 +1,77 @@
+# 2026-12-11 11:27:47 CET, HEAD c1f26a2295f3, build
+# GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26); Python 3.9.6; ctest version 4.5.1
+# git status --short: [ M adocs/decisions.md| M adocs/plan.md|RM adocs/plan_todo/S403_gate_tree_part_on_the_mac_bash_3_2.md -> adocs/plan_current/S403_gate_tree_part_on_the_mac_bash_3_2.md| M adocs/status.md|?? adocs/data/S403_diagnosis.sh|?? adocs/data/S403_diagnosis.txt|?? adocs/data/S403_probe.sh|?? adocs/data/S403_probe.txt|?? adocs/data/S403_probe_repeat.sh|?? adocs/data/S403_probe_repeat.txt|?? adocs/data/S403_pty.py|?? adocs/data/S403_readings.sh|?? adocs/data/S403_readings.txt|?? adocs/data/S403_signing.sh|?? adocs/data/S403_signing.txt|?? adocs/data/S403_suite.sh|?? adocs/data/S403_suite.txt|?? adocs/data/S440_readings.sh|?? adocs/plan_current/S440_fast_suite_green_on_macos.md|]
+# load { 1.40 1.57 1.49 },  -InternalBattery-0 (id=36307043) 100%; discharging; 14:48 remaining present: true
+== test_gate_strays: exit 8
+   1/1 Test #61: test_gate_strays .................***Failed    9.03 sec
+   ! FAIL: 67 precondition: the first run's suite did not leave an ignored .pyc under tests/__pycache__/ and tools/__pycache__/
+   ! FAIL: 67/not-a-pyc/ref: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   ! FAIL: 67/not-a-pyc/message: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   ! Errors while running CTest
+== test_gate_names: exit 8
+   1/1 Test #65: test_gate_names ..................***Failed   13.87 sec
+   ! grep: out of memory
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   ! Errors while running CTest
+== test_gate_names2: exit 8
+   1/1 Test #66: test_gate_names2 .................***Failed   14.15 sec
+   ! grep: out of memory
+   ! FAIL: 74/tree from skip-worktree/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   ! Errors while running CTest
+== test_gate_names3: exit 8
+   1/1 Test #67: test_gate_names3 .................***Failed   14.05 sec
+   ! grep: out of memory
+   ! FAIL: 74/tree from skip-worktree/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   ! Errors while running CTest
+== test_gate_names4: exit 8
+   1/1 Test #68: test_gate_names4 .................***Failed   13.94 sec
+   ! grep: out of memory
+   ! FAIL: 74/tree from assume-unchanged/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   ! Errors while running CTest
+== test_fastchess_script: exit 8
+   1/1 Test #43: test_fastchess_script ............***Timeout  60.28 sec
+   ! Errors while running CTest
+== test_tuner_box: exit 8
+   1/1 Test #16: test_tuner_box ...................***Failed    0.09 sec
+   ! /Users/max/ws/chesso/tests/test_tuner_box.sh: line 111: mapfile: command not found
+   ! Errors while running CTest
+== test_s358_archive_table: exit 8
+   1/1 Test #89: test_s358_archive_table ..........***Failed    1.08 sec
+   ! FAIL units: got ['coord/S903', 'coord/S912_files', 'coord/S913_files', 'coord/S928_files', 'coord/S929a', 'coord/s914_debug_selfplay40.log', 'linked', 'pool_v9.tsv', 's904', 's916', 's920', 's938', 'sprt_s900_20260101_000000', 'sprt_s901_20
+   ! FAIL entries under the threshold: got ['coord/S913', 'coord/S929b', 'coord/S934_run', 'coord/S936_keep', 'coord/S940', 'coord/S941_x.log', 'coord/S945', 'coord/S946_fit.log', 'coord/S950', 'coord/tiny.txt', 'emptyish', 'gate_extra_2026-01-0
+   ! FAIL no regular file: got (0, ['a', 'b', 'c'], 'not a run'), want (0, ['a', 'b', 'c'], 'not archived')
+   ! Errors while running CTest
+== test_s152_void_anchor: exit 8
+   1/1 Test #90: test_s152_void_anchor ............***Failed    3.45 sec
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  1. two over the rate: read passes both to the solve, which stops only at the near-mark check: no 'S152-SOLVE-FAILED: 0 kept anchors within 200 of 3000, under the pre-registered 2: void' in:
+   ! FAIL  2. the solve alone, given both names: past the forfeit comparison to the near-mark check: no 'S152-SOLVE-FAILED: 0 kept anchors within 200 of 3000, under the pre-registered 2: void' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  3. three over the rate: void at the count: no '3 engine(s) over the forfeit rate, or another breach; restart from zero' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  4. read refuses a manifest name holding ', ': no 'holds ', '' in:
+   ! FAIL  4. the solve refuses a manifest name holding ', ': no 'holds ', '' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  5. the census ends 1000 s before games.pgn's last write: refused: no 's before the run's end, over 180: the clause cannot be tested' in:
+   ! FAIL  5. and nothing of the run is read: no 'an untestable census; nothing of the run is read' in:
+   ! Traceback (most recent call last):
+   ! FileNotFoundError: [Errno 2] No such file or directory: '/proc/stat'
+   ! FAIL  6. the census is logged against another process than the run's: refused: no 'is logged against process 97557, not the run's (97558)' in:
+   ! FAIL  6. and nothing of the run is read: no 'an untestable census; nothing of the run is read' in:
+   ! Traceback (most recent call last):
+== test_s380_causes: exit 8
+   1/1 Test #94: test_s380_causes .................***Failed    6.15 sec
+   ! FAIL  cmd_zero ran to its end: AttributeError: module 'statistics' has no attribute 'correlation'
+   ! FAIL  zero reads the pooled sixteen at 10+0.2: C3a, C3a (the seven), C4b, C6: []
+   ! FAIL  zero reads the pooled sixteen at 30+0.6: C3a, C3a (the seven), C4b, C6: []
+   ! FAIL  zero writes its file under the method
+   ! Traceback (most recent call last):
+   ! ValueError: substring not found
+   ! Errors while running CTest
+== direct_fastchess: exit 1, 84.748 s
+   ! FAIL: BARE_FEN=1: expected four isolated (-I) launches of one snapshot of the tree's relay, two probes and two sides
+S440-READINGS-DONE

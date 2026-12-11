@@ -1,0 +1,414 @@
+# 2026-12-10 19:21:42 CET, tree c1f26a2295f3, arm64, 10 cores
+# git status --short: [RM adocs/plan_todo/S403_gate_tree_part_on_the_mac_bash_3_2.md -> adocs/plan_current/S403_gate_tree_part_on_the_mac_bash_3_2.md|?? adocs/data/S403_probe.sh|?? adocs/data/S403_pty.py|?? adocs/data/S403_readings.sh|]
+# /bin/bash: GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+# bash on PATH: /bin/bash; sh: /bin/sh -> /bin/bash
+# git version 2.54.0 (Apple Git-157); git -c core.fsync=none: [true|]
+# python3: /usr/bin/python3, Python 3.9.6
+# clang-format: /opt/homebrew/opt/llvm/bin/clang-format, Homebrew clang-format version 23.1.7
+# cmake: cmake version 4.5.1; ctest ctest version 4.5.1
+# ProductName:  macOS ProductVersion:  27.2.1 BuildVersion:  26B131 
+# TMPDIR=[/var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T/]
+# CLANG_FORMAT_MAJOR=[unset]
+# trap -p INT HUP in this script: []
+
+== (1) tree: /bin/bash tests/test_gate_script.sh tools/gate.sh tree
+   before: load { 1.93 1.64 1.53 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 5.304 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (1) audit: /bin/bash tests/test_audit_gate_script.sh tools/gate.sh
+   before: load { 1.77 1.61 1.52 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 5.539 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (6) (8) inputs: /bin/bash tests/test_gate_script.sh tools/gate.sh inputs
+   before: load { 1.71 1.60 1.52 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 8.588 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (7) probe: /bin/bash tests/test_gate_script.sh tools/gate.sh probe
+   before: load { 1.60 1.58 1.51 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 22.628 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (7) stops: /bin/bash tests/test_gate_script.sh tools/gate.sh stops
+   before: load { 1.66 1.59 1.52 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 18.016 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (7d) stops_nohup: nohup /bin/bash tests/test_gate_script.sh tools/gate.sh stops > "$S403_OUT/stops_nohup.inner" 2>&1 & wait $!; s=$?; cat "$S403_OUT/stops_nohup.inner"; exit $s
+   before: load { 1.50 1.56 1.51 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 73.883 s
+   output: 32 lines, sha256 5af3d9fd9f8f9464
+   | FAIL: 72/INT/group: the gate stopped by SIGINT mid-suite did not end 130 with one marker naming the signal and nothing called after the suite's, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345
+   |     the caller went on after the gate, status 0
+   | --- end ---
+   | FAIL: 72/INT/group: the script that ran the gate went on after the Ctrl-C, so the gate did not die of SIGINT
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345
+   |     the caller went on after the gate, status 0
+   | --- end ---
+   | FAIL: 72/INT/group: the gate took 20 s after SIGINT, the suite's stub sleeping 20 s
+   | FAIL: 72/HUP/group: the gate stopped by SIGHUP mid-suite did not end 129 with one marker naming the signal and nothing called after the suite's, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345
+   | --- end ---
+   | FAIL: 72/HUP/group: the gate took 20 s after SIGHUP, the suite's stub sleeping 20 s
+   | FAIL: 72/INT/stderr closed: the gate stopped by SIGINT mid-suite did not end 130 within 5 s with nothing called after the suite's, exit 0 after 20 s: [build:build test:build build:build-tune test:build-tune format bench]
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345
+   |     the caller went on after the gate, status 0
+   | --- end ---
+   | FAIL: 72/INT/stderr closed: the script that ran the gate went on after the Ctrl-C, so the gate with its stderr closed did not die of SIGINT
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345
+   |     the caller went on after the gate, status 0
+   | --- end ---
+   | 7 failure(s)
+   FAIL lines: 7
+   ! FAIL: 72/INT/group: the gate stopped by SIGINT mid-suite did not end 130 with one marker naming the signal and nothing called after the suite's, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   ! FAIL: 72/INT/group: the script that ran the gate went on after the Ctrl-C, so the gate did not die of SIGINT
+   ! FAIL: 72/INT/group: the gate took 20 s after SIGINT, the suite's stub sleeping 20 s
+   ! FAIL: 72/HUP/group: the gate stopped by SIGHUP mid-suite did not end 129 with one marker naming the signal and nothing called after the suite's, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   ! FAIL: 72/HUP/group: the gate took 20 s after SIGHUP, the suite's stub sleeping 20 s
+   ! FAIL: 72/INT/stderr closed: the gate stopped by SIGINT mid-suite did not end 130 within 5 s with nothing called after the suite's, exit 0 after 20 s: [build:build test:build build:build-tune test:build-tune format bench]
+   ! FAIL: 72/INT/stderr closed: the script that ran the gate went on after the Ctrl-C, so the gate with its stderr closed did not die of SIGINT
+   anomaly forms: 0
+   expect yes [72/INT precondition]: 0 lines, RED
+   expect yes [72/HUP precondition]: 0 lines, RED
+
+== (8) links: /bin/bash tests/test_gate_script.sh tools/gate.sh links
+   before: load { 1.62 1.61 1.52 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 10.937 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (8) untracked: /bin/bash tests/test_gate_script.sh tools/gate.sh untracked
+   before: load { 1.60 1.60 1.52 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 6.436 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (8) strays: /bin/bash tests/test_gate_script.sh tools/gate.sh strays
+   before: load { 1.55 1.59 1.52 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 9.049 s
+   output: 13 lines, sha256 96892a3bbff2f0dd
+   | FAIL: 67 precondition: the first run's suite did not leave an ignored .pyc under tests/__pycache__/ and tools/__pycache__/
+   | tests/test_gate_script.sh: line 3963: /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-gate-smoke.wJq3m2/repo8/tests/__pycache__/notes.txt: No such file or directory
+   | FAIL: 67/not-a-pyc/ref: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345
+   | --- end ---
+   | FAIL: 67/not-a-pyc/message: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345 (no src/ change, no signature owed)
+   | --- end ---
+   | 3 failure(s)
+   FAIL lines: 3
+   ! FAIL: 67 precondition: the first run's suite did not leave an ignored .pyc under tests/__pycache__/ and tools/__pycache__/
+   ! FAIL: 67/not-a-pyc/ref: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   ! FAIL: 67/not-a-pyc/message: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   anomaly forms: 1
+   ? 2:tests/test_gate_script.sh: line 3963: /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-gate-smoke.wJq3m2/repo8/tests/__pycache__/notes.txt: No such file or directory
+
+== (8) doctest: /bin/bash tests/test_gate_script.sh tools/gate.sh doctest
+   before: load { 1.78 1.64 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 8.919 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (8) (9) adocs: /bin/bash tests/test_gate_script.sh tools/gate.sh adocs
+   before: load { 1.74 1.63 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 8.768 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (8) import_order: python3 -I -B tests/test_adocs_import_order.py .
+   before: load { 1.87 1.66 1.55 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 1.998 s
+   output: 5 lines, sha256 b43381b2a35f6ce2
+   | ...
+   | ----------------------------------------------------------------------
+   | Ran 3 tests in 1.891s
+   | 
+   | OK
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (9) base: /bin/bash tests/test_gate_script.sh tools/gate.sh base
+   before: load { 1.87 1.66 1.55 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 15.829 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (9) sizes: /bin/bash tests/test_gate_script.sh tools/gate.sh sizes
+   before: load { 1.67 1.63 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 6.609 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (9) numbers: /bin/bash tests/test_gate_script.sh tools/gate.sh numbers
+   before: load { 1.57 1.61 1.53 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 15.206 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (9) refs: /bin/bash tests/test_gate_script.sh tools/gate.sh refs
+   before: load { 1.73 1.64 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 9.501 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+
+== (9) standing: /bin/bash tests/test_gate_script.sh tools/gate.sh standing
+   before: load { 1.70 1.64 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 8.560 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+   expect no [the V2 replay|the C1 replay]: 0 lines, green
+
+== (9) stamps: /bin/bash tests/test_gate_script.sh tools/gate.sh stamps
+   before: load { 1.64 1.63 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 7.605 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+   expect no [44-56 V2 precondition|47-56 C1 precondition|the V2 replay|the C1 replay]: 0 lines, green
+
+== (9) table: /bin/bash tests/test_gate_script.sh tools/gate.sh table
+   before: load { 1.62 1.62 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 8.943 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+   expect no [44-56 V2 precondition|47-56 C1 precondition|the V2 replay|the C1 replay]: 0 lines, green
+
+== (9) overrides: /bin/bash tests/test_gate_script.sh tools/gate.sh overrides
+   before: load { 1.61 1.62 1.54 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 10.030 s
+   output: 1 lines, sha256 dc51b8c96c2d745d
+   | ok
+   FAIL lines: 0
+   anomaly forms: 0
+   expect no [44-56 V2 precondition|47-56 C1 precondition|the V2 replay|the C1 replay]: 0 lines, green
+
+== (12) names: /bin/bash tests/test_gate_script.sh tools/gate.sh names
+   before: load { 1.74 1.65 1.55 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 14.367 s
+   output: 4 lines, sha256 98095b4b2f9fa5ff
+   | grep: out of memory
+   | FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so HEAD is not what the suite would run: [adocs/comment_study.md (assume-unchanged, not its index blob), adocs/data/2026-09-19_technique_ledger.py (assume-unchanged, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (assume-unchanged, not its index blob), adocs/data/S018_match.pgn (assume-unchange
+   | 1 failure(s)
+   FAIL lines: 1
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   anomaly forms: 0
+   expect no [74/tree]: 1 lines, RED
+
+== (12) names2: /bin/bash tests/test_gate_script.sh tools/gate.sh names2
+   before: load { 2.03 1.71 1.57 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 14.276 s
+   output: 4 lines, sha256 d17b989f34bba1c9
+   | grep: out of memory
+   | FAIL: 74/tree from skip-worktree/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so the staged tree is not what the suite would run: [adocs/comment_study.md (skip-worktree, not its index blob), adocs/data/2026-09-19_technique_ledger.py (skip-worktree, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (skip-worktree, not its index blob), adocs/data/S018_match.pgn (skip-worktree
+   | 1 failure(s)
+   FAIL lines: 1
+   ! FAIL: 74/tree from skip-worktree/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   anomaly forms: 0
+   expect no [74/tree]: 1 lines, RED
+
+== (12) names3: /bin/bash tests/test_gate_script.sh tools/gate.sh names3
+   before: load { 2.09 1.74 1.58 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 14.358 s
+   output: 4 lines, sha256 07a00dd7ca0cdb0c
+   | grep: out of memory
+   | FAIL: 74/tree from skip-worktree/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so HEAD is not what the suite would run: [adocs/comment_study.md (skip-worktree, not its index blob), adocs/data/2026-09-19_technique_ledger.py (skip-worktree, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (skip-worktree, not its index blob), adocs/data/S018_match.pgn (skip-worktree, not its i
+   | 1 failure(s)
+   FAIL lines: 1
+   ! FAIL: 74/tree from skip-worktree/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   anomaly forms: 0
+   expect no [74/tree]: 1 lines, RED
+
+== (12) names4: /bin/bash tests/test_gate_script.sh tools/gate.sh names4
+   before: load { 2.21 1.79 1.60 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 14.397 s
+   output: 4 lines, sha256 80c836fe64352c81
+   | grep: out of memory
+   | FAIL: 74/tree from assume-unchanged/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so the staged tree is not what the suite would run: [adocs/comment_study.md (assume-unchanged, not its index blob), adocs/data/2026-09-19_technique_ledger.py (assume-unchanged, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (assume-unchanged, not its index blob), adocs/data/S018_match.pgn (assu
+   | 1 failure(s)
+   FAIL lines: 1
+   ! FAIL: 74/tree from assume-unchanged/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   anomaly forms: 0
+   expect no [74/tree]: 1 lines, RED
+
+== (10) fastchess: /bin/bash tests/test_fastchess_script.sh /Users/max/ws/chesso/fastchess.sh
+   before: load { 2.17 1.80 1.61 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 88.683 s
+   output: 24 lines, sha256 5568da2a0caf4fb1
+   | FAIL: BARE_FEN=1: expected four isolated (-I) launches of one snapshot of the tree's relay, two probes and two sides
+   | --- /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-fastchess-smoke.2ppu4r/out.txt ---
+   |     candidate  217222e  2026-12-10
+   |     reference  f2ec843  2020-01-02
+   |     config     arch native  tune off
+   |     padding    cand off (unrecorded: before S273)  ref off (unrecorded: before S273)
+   |     tc 8+0.08  hash 16  concurrency 10 of 10 cores
+   |     book       noob_3moves.epd
+   |     seed       20261210192811
+   |     relay      bare FEN each move, both sides: tools/bare_fen_relay.py blob b86c7d8229b9 (NOT HEAD's tools/bare_fen_relay.py)
+   |                on /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-fastchess-smoke.2ppu4r/stub/relay_python -I, python-chess 9.9.9-stub
+   |                notes to /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-fastchess-smoke.2ppu4r/out/relay_notes.txt
+   |     bounds     elo0=0 elo1=10 alpha=0.10 beta=0.10
+   |     out        /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-fastchess-smoke.2ppu4r/out
+   |     
+   |     id name    cand-217222e  Chesso 217222e native
+   |     id name    ref-f2ec843  Chesso f2ec843 native
+   |     
+   |     
+   |     === 0 games in /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-fastchess-smoke.2ppu4r/out/games.pgn ===
+   |     relay     0 position line(s) passed unrewritten
+   |     SPRT-RUN-DONE fast /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-fastchess-smoke.2ppu4r/out
+   | --- end ---
+   | /Users/max/ws/chesso/fastchess.sh: 1 assertion(s) failed
+   FAIL lines: 1
+   ! FAIL: BARE_FEN=1: expected four isolated (-I) launches of one snapshot of the tree's relay, two probes and two sides
+   anomaly forms: 0
+   expect no [the sandbox is inside one|the extract the diff is applied in is inside a git checkout|BARE_FEN=1: the args= are not -I]: 0 lines, green
+
+== (10) mutation_check: python3 -B tests/test_mutation_check.py MutationCheckTest
+   before: load { 1.83 1.78 1.62 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 0, wall 46.665 s
+   output: 77 lines, sha256 14a38908d0add4ba
+   | test_a_baseline_summary_counting_to_zero_stops_the_run (__main__.MutationCheckTest)
+   | The same emptiness in the shape that does print a summary: zero ... ok
+   | test_a_baseline_whose_ctest_never_ran_is_not_blamed_on_the_label (__main__.MutationCheckTest)
+   | A missing count has two causes and they are different faults: a ... ok
+   | test_a_bench_that_will_not_read_still_reports_the_kill (__main__.MutationCheckTest)
+   | An engine too broken to print a bench line is a strong signal, not a ... ok
+   | test_a_ceiling_hit_alone_is_unmeasured (__main__.MutationCheckTest)
+   | A busy machine turns a passing test into a Timeout row, and that row ... ok
+   | test_a_ceiling_hit_beside_a_real_red_is_killed (__main__.MutationCheckTest)
+   | M22 is this row on the real tree: it hangs test_uci_surface, which ... ok
+   | test_a_fixture_dirty_outside_src_refused (__main__.MutationCheckTest)
+   | S097 verdict 2's second run: src/ clean, tests/ and adocs/ edited in ... ok
+   | test_a_label_that_selects_no_test_stops_the_run (__main__.MutationCheckTest)
+   | S097 verdict 2's first launch passed `--label S097_v2`, a label no ... ok
+   | test_a_malformed_entry_refused_by_name_before_the_baseline (__main__.MutationCheckTest)
+   | S339's implementer and fast check, beyond that step: an entry ... ok
+   | test_a_mutant_that_does_not_compile_is_stillborn (__main__.MutationCheckTest)
+   | The -Werror class: a mutant that orphans a local does not build in ... ok
+   | test_a_pair_that_breaks_a_later_pair_leaves_nothing_behind (__main__.MutationCheckTest)
+   | validate() checks each anchor against the pristine file, so a mutant ... ok
+   | test_a_pair_that_is_not_two_strings_refused_by_name (__main__.MutationCheckTest)
+   | S338's plant p14: a bare string where a pair goes died on a ... ok
+   | test_a_real_failure_beside_a_skipped_test_is_still_killed (__main__.MutationCheckTest)
+   | The skip takes nothing away from a kill and adds nothing to it: the ... ok
+   | test_a_test_that_did_not_run_is_no_kill_and_the_run_names_it (__main__.MutationCheckTest)
+   | S338 found it on a two-test scratch project: ctest lists a test that ... ok
+   | test_a_test_whose_executable_is_missing_is_no_kill (__main__.MutationCheckTest)
+   | ctest lists it under FAILED as `(Not Run)` and exits non-zero, and ... ok
+   | test_ambiguous_anchor_refused_before_any_write (__main__.MutationCheckTest) ... ok
+   | test_an_own_m_entry_without_pairs_refused_by_name (__main__.MutationCheckTest)
+   | S338's plant p15: a file that brings its own `m` -- the two evidence ... ok
+   | test_an_unmeasured_row_says_why_in_its_note (__main__.MutationCheckTest)
+   | S339's fast check: a row left unmeasured by its suite carried no ... ok
+   | test_ctest_that_failed_to_run_is_not_a_kill (__main__.MutationCheckTest)
+   | A non-zero exit with no failing row parsed is ctest failing, not a ... ok
+   | test_declared_equivalent_reads_equivalent (__main__.MutationCheckTest) ... ok
+   | test_duplicate_id_refused (__main__.MutationCheckTest) ... ok
+   | test_expected_outside_the_two_verdicts_refused (__main__.MutationCheckTest) ... ok
+   | test_file_outside_src_refused (__main__.MutationCheckTest)
+   | `git checkout --` reverts whatever the mutant named, so the tool ... ok
+   | ... (37 more lines in /private/tmp/claude-501/-Users-max-ws-chesso/5c291c54-6bfa-4975-8ba5-5f2f534752fc/scratchpad/readings/mutation_check.out)
+   FAIL lines: 0
+   anomaly forms: 0
+   expect no [the sandbox is inside a git checkout]: 0 lines, green
+
+== (1) all: /bin/bash tests/test_gate_script.sh tools/gate.sh all
+   before: load { 1.58 1.73 1.61 }, -InternalBattery-0 (id=36307043) 96%; discharging; 20:00 remaining present: true
+   exit 1, wall 173.448 s
+   output: 25 lines, sha256 1646cc3ba98e051a
+   | FAIL: 67 precondition: the first run's suite did not leave an ignored .pyc under tests/__pycache__/ and tools/__pycache__/
+   | tests/test_gate_script.sh: line 3963: /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-gate-smoke.aQD8IK/repo8/tests/__pycache__/notes.txt: No such file or directory
+   | FAIL: 67/not-a-pyc/ref: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345
+   | --- end ---
+   | FAIL: 67/not-a-pyc/message: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   | --- out.txt ---
+   |     Standing not checked: HEAD is not d6eaeb0899236ecf1409e1d4caed2d7855b5a0fb or a descendant of it, where S359's rule starts
+   |     GATE-DONE 12345 (no src/ change, no signature owed)
+   | --- end ---
+   | grep: out of memory
+   | FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so HEAD is not what the suite would run: [adocs/comment_study.md (assume-unchanged, not its index blob), adocs/data/2026-09-19_technique_ledger.py (assume-unchanged, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (assume-unchanged, not its index blob), adocs/data/S018_match.pgn (assume-unchange
+   | grep: out of memory
+   | FAIL: 74/tree from skip-worktree/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so the staged tree is not what the suite would run: [adocs/comment_study.md (skip-worktree, not its index blob), adocs/data/2026-09-19_technique_ledger.py (skip-worktree, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (skip-worktree, not its index blob), adocs/data/S018_match.pgn (skip-worktree
+   | grep: out of memory
+   | FAIL: 74/tree from skip-worktree/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so HEAD is not what the suite would run: [adocs/comment_study.md (skip-worktree, not its index blob), adocs/data/2026-09-19_technique_ledger.py (skip-worktree, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (skip-worktree, not its index blob), adocs/data/S018_match.pgn (skip-worktree, not its i
+   | grep: out of memory
+   | FAIL: 74/tree from assume-unchanged/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   | GATE-FAILED: an index flag hides from git a file under adocs/ that the suite reads or imports, so the staged tree is not what the suite would run: [adocs/comment_study.md (assume-unchanged, not its index blob), adocs/data/2026-09-19_technique_ledger.py (assume-unchanged, not its index blob), adocs/data/DEC033_depth_vs_eval.tsv (assume-unchanged, not its index blob), adocs/data/S018_match.pgn (assu
+   | 7 failure(s)
+   FAIL lines: 7
+   ! FAIL: 67 precondition: the first run's suite did not leave an ignored .pyc under tests/__pycache__/ and tools/__pycache__/
+   ! FAIL: 67/not-a-pyc/ref: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   ! FAIL: 67/not-a-pyc/message: [tests/__pycache__/] was not refused by name before the suite in its mode's words, exit 0: [build:build test:build build:build-tune test:build-tune format bench]
+   ! FAIL: 74/tree from assume-unchanged/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   ! FAIL: 74/tree from skip-worktree/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   ! FAIL: 74/tree from skip-worktree/ref: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   ! FAIL: 74/tree from assume-unchanged/message: not refused naming each of the tree's 1030 names, its flag and why, before the suite in its mode's words with the remedy; first name not named [none], exit 1: []
+   anomaly forms: 1
+   ? 2:tests/test_gate_script.sh: line 3963: /var/folders/80/n1vbldrn2h997j2n25t95crw0000gn/T//chesso-gate-smoke.aQD8IK/repo8/tests/__pycache__/notes.txt: No such file or directory
+   expect no [44-56 V2 precondition|47-56 C1 precondition|the V2 replay|the C1 replay|74/tree]: 4 lines, RED
+
+# after: load { 1.75 1.75 1.64 }; git status --short: [RM adocs/plan_todo/S403_gate_tree_part_on_the_mac_bash_3_2.md -> adocs/plan_current/S403_gate_tree_part_on_the_mac_bash_3_2.md|?? adocs/data/S403_probe.sh|?? adocs/data/S403_pty.py|?? adocs/data/S403_readings.sh|?? adocs/data/S403_signing.sh|?? adocs/data/S403_suite.sh|]
+S403-READINGS-DONE

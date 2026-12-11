@@ -3327,6 +3327,28 @@ climbs out of the directory and answers for that checkout: on a dirty tree case
 worktree there, and case 27's `git apply` skipped every path of the diff and
 exited 0.
 
+Since S440 the file runs as four fast entries, one a part, as S415 split the
+gate test: its second argument, after the path of the script under test, is
+the part, `refs` (cases 1 to 11, the entry `test_fastchess_script`), `builds`
+(12 to 21, `test_fastchess_builds`), `sides` (22 to 31,
+`test_fastchess_sides`) or `bounds` (32 to 40, `test_fastchess_bounds`), and
+`all`, the default, runs every case, which is the form to run by hand
+against a past revision. The whole file took 85 to 89 s on the MacBook with
+its sandbox commits signed, against the entry's 60; in S440's final suite
+there (`adocs/data/S440_suite.txt`, `build` and `build-tune`) the four parts
+read 22.8 to 29.5 s under ctest: `refs` 23.5 and 23.2, `builds` 25.2 and 24.7,
+`sides` 29.5 and 29.1, `bounds` 22.8 and 22.8. Case 1's run is read by cases
+12, 13, 18, 23, 30 and 32 as well, so a part that runs one of them and not
+case 1 makes that run first, by case 1's own two lines, and holds as a
+precondition the evidence case 1 asserts, the stub's record that fastchess
+was invoked and an exit of 0 (the S440 fast check). A guard every
+part runs fails when a case is in no part or in two, when a case's `if
+in_part <n>; then` line is not once in the file under its own header, and
+when a part is not registered once in `tests/CMakeLists.txt`; it does not see
+code put between a case's `fi` and the next header, which runs in every
+part. `adocs/data/S440_parts.sh` shows the guard red on each of those plants
+and times the parts.
+
 `test_tuner_gradient` is the fit's own guard and covers two things nothing in
 `tests/` could reach before S100: that the rows `load()` stores are the rows the
 model reads, and that `gradient()` is the derivative of the error it descends.
@@ -7432,6 +7454,8 @@ Its `--self-test`, `S152_probe.py --self-test` and `S152_load_census.py
 over the forfeit rate: `tools/forfeit_report.py` prints them on one line,
 `FORFEIT-RATE-EXCEEDED: A, B`, and `read` and `S152_gauntlet_solve.sh` split it
 on ", " (a manifest name holding ", " is refused), since 2026-12-02 (DEC-383).
+Where `/proc/stat` is not readable (the MacBook) the test exits 77, which ctest
+reads as skipped, so its 14 checks run on Linux only (S440, DEC-441).
 
 ### S375: anchors past the nine, and the interval at both controls
 

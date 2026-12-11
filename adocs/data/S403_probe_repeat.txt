@@ -1,0 +1,13 @@
+# 2026-12-10 20:44:41 CET, tree c1f26a2295f3, 10 runs of the probe part
+run 1: exit 0, 22.279 s, load before { 1.83 1.81 1.88 }
+run 2: exit 0, 21.548 s, load before { 2.05 1.85 1.90 }
+run 3: exit 0, 22.597 s, load before { 1.90 1.83 1.89 }
+run 4: exit 0, 21.698 s, load before { 1.80 1.81 1.88 }
+run 5: exit 0, 21.641 s, load before { 1.57 1.76 1.86 }
+run 6: exit 0, 22.133 s, load before { 2.36 1.94 1.92 }
+run 7: exit 0, 21.607 s, load before { 2.24 1.95 1.92 }
+run 8: exit 0, 22.157 s, load before { 1.84 1.88 1.90 }
+run 9: exit 0, 21.679 s, load before { 1.76 1.86 1.89 }
+run 10: exit 0, 21.369 s, load before { 1.55 1.80 1.87 }
+# 0 of 10 red;  -InternalBattery-0 (id=36307043) 100%; finishing charge; 0:06 remaining present: true
+S403-REPEAT-DONE

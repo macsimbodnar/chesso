@@ -621,6 +621,26 @@ def generalised_q(ys, reps):
     return q, n - 1, mu
 
 
+def pearson(xs, ys):
+    """Pearson's r, as Python 3.10's statistics.correlation computes it (S440): the MacBook's python3 is 3.9,
+    which has no statistics.correlation. Deviations from fsum means, their products and squares summed by
+    fsum; the same refusals, fewer than two points or a constant input."""
+    n = len(xs)
+    if len(ys) != n:
+        raise statistics.StatisticsError('pearson: the two series differ in length')
+    if n < 2:
+        raise statistics.StatisticsError('pearson: fewer than two points')
+    mx = math.fsum(xs) / n
+    my = math.fsum(ys) / n
+    sxy = math.fsum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = math.fsum((x - mx) * (x - mx) for x in xs)
+    syy = math.fsum((y - my) * (y - my) for y in ys)
+    try:
+        return sxy / math.sqrt(sxx * syy)
+    except ZeroDivisionError:
+        raise statistics.StatisticsError('pearson: a constant series has no correlation')
+
+
 def fisher_interval(r, n):
     if n <= 3 or abs(r) >= 1:
         return None
@@ -1251,7 +1271,7 @@ def c1a(out, facts, root):
         pairs.append(('S240 x S152 10+0.2', s240, a['point'], common, False))
     for label, x, y, names, counted in pairs:
         ox, oy = offsets(x, names), offsets(y, names)
-        r = statistics.correlation([ox[n] for n in names], [oy[n] for n in names])
+        r = pearson([ox[n] for n in names], [oy[n] for n in names])
         iv = fisher_interval(r, len(names))
         stat = '%s: r %.3f over %d anchors (%s)%s' % (label, r, len(names), ', '.join(names),
                                                       ', 95 %% [%.3f, %.3f]' % iv if iv else '')

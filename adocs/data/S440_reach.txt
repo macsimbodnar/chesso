@@ -1,0 +1,40 @@
+# 2026-12-11 14:20:00 CET, HEAD c1f26a2295f3, test file a695d188cc2cfd27abecd51cdc5bbb171e363c64, before
+# load { 1.55 1.53 1.60 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 84%; discharging; 18:59 remaining present: true 
+   the clone's test differs from this checkout's by: [>   rm -f "$reached_dir/stub/fastchess" <   # Case 1's evidence, as a precondition: the cases read this run's records, and case 30's "BARE_FEN <   # unset" check passes on a run that never reached fastchess (the S440 fast check). <   if [[ ! -e "$reached_dir/fastchess_invoked" ]] || ((reached_status]
+== before_sides: exit 0, 28.186 s, 0 FAIL lines
+== before_builds: exit 1, 24.542 s, 6 FAIL lines
+   ! FAIL: TC unset: fastchess was not given the default 8+0.08
+   ! FAIL: HASH unset: fastchess was not given the default 16
+   ! FAIL: the resign adjudication did not reach fastchess as '-resign'
+   ! FAIL: the resign adjudication did not reach fastchess as 'movecount=3'
+   ! FAIL: the resign adjudication did not reach fastchess as 'score=400'
+   ! FAIL: the resign adjudication did not reach fastchess as 'twosided=true'
+== before_bounds: exit 0, 22.506 s, 0 FAIL lines
+S440-REACH-DONE
+# 2026-12-11 14:21:23 CET, HEAD c1f26a2295f3, test file a695d188cc2cfd27abecd51cdc5bbb171e363c64, after
+# load { 2.23 1.78 1.69 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 84%; discharging; 18:39 remaining present: true 
+   the clone's test differs from this checkout's by: [>   rm -f "$reached_dir/stub/fastchess" ]
+== after_sides: exit 1, 28.274 s, 1 FAIL lines
+   ! FAIL: reach precondition: case 1's run did not reach fastchess or exited non-zero (exit 1)
+== after_builds: exit 1, 24.728 s, 7 FAIL lines
+   ! FAIL: reach precondition: case 1's run did not reach fastchess or exited non-zero (exit 1)
+   ! FAIL: TC unset: fastchess was not given the default 8+0.08
+   ! FAIL: HASH unset: fastchess was not given the default 16
+   ! FAIL: the resign adjudication did not reach fastchess as '-resign'
+   ! FAIL: the resign adjudication did not reach fastchess as 'movecount=3'
+   ! FAIL: the resign adjudication did not reach fastchess as 'score=400'
+   ! FAIL: the resign adjudication did not reach fastchess as 'twosided=true'
+== after_bounds: exit 1, 22.499 s, 1 FAIL lines
+   ! FAIL: reach precondition: case 1's run did not reach fastchess or exited non-zero (exit 1)
+S440-REACH-DONE
+# 2026-12-11 14:22:47 CET, HEAD c1f26a2295f3, test file a695d188cc2cfd27abecd51cdc5bbb171e363c64, green
+# load { 2.38 1.99 1.78 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 84%; discharging; 18:29 remaining present: true 
+== green_refs: exit 0, 23.025 s, 0 FAIL lines
+== green_builds: exit 0, 24.988 s, 0 FAIL lines
+== green_sides: exit 0, 30.008 s, 0 FAIL lines
+== green_bounds: exit 0, 22.731 s, 0 FAIL lines
+S440-REACH-DONE
+# 2026-12-11 14:24:34 CET, HEAD c1f26a2295f3, test file a695d188cc2cfd27abecd51cdc5bbb171e363c64, green
+# load { 2.01 1.97 1.79 }, Now drawing from 'Battery Power' -InternalBattery-0 (id=36307043) 83%; discharging; 18:09 remaining present: true 
+== green_all: exit 0, 87.203 s, 0 FAIL lines
+S440-REACH-DONE
