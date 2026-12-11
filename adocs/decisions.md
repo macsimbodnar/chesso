@@ -20123,3 +20123,32 @@ Consequences: The next step id is S455 and the next decision DEC-443; DEC-425 to
               S454's step file cites `S423_findings.txt`'s rows by the label they carry there, S440. Ranges
               reserved by word did not hold, since an unpushed allocation is invisible to the other machine:
               how two machines take ids at once is put to the owner.
+
+## DEC-443  2026-12-11  S126's density reading takes the qs rows of the training games that the corpus's preparation admits: none on a held-out position
+Tags:         evaluation, tuning, refit, s126, s122, density, holdout, tuner, dec-371, dec-373, dec-387
+Context:      DEC-371 (1) pre-registered the density reading as "every qs row of the same training games". Read to
+              the letter, that file holds rows on positions of S122's held-out views: S122's `sample` dropped 225877
+              such rows from the corpus (`tools/corpus_split.py`, `position()`), and `tools/tuner.cpp` refuses a
+              corpus that shares a position with `--holdout` ("nothing fitted", after
+              `tuner_split::shared_positions`). The fast check over the readings' script found it on 2026-12-11,
+              before any stage ran: the stage as first written would have ended refused, and without the refusal
+              it would have trained on the positions it is scored on.
+Decision:     By the coordinator under the owner's delegation of engine matters, as DEC-371 was, and his to reverse.
+              The density file is every qs row of the same training games that the corpus's own preparation
+              admits. From S122's `pool.tsv.qs.train` (15857005 rows, 138000 games, sha256 `d8107153...`), in this
+              order: (1) every row of DEC-373's 406 games and of rule H's `corpus` and `pool` sets leaves; (2)
+              every row whose position stands in any of S122's three validation views leaves, a position being
+              the FEN's first four fields, the key of `tuner_split::row_position()` and of `corpus_split.py`'s
+              `position()`, the views pinned by the sha256 S122's `prepared.txt` records (`faef5cd4...`,
+              `c2182a34...`, `9d7d4df3...`); (3) every row of a game with no row in the landed fit's corpus
+              leaves. The stage refuses a kept game set that is not exactly that corpus's 132716 games. The
+              comparison, m = 0.000082 and what a finding does are DEC-371 (1)'s, unchanged.
+Why:          A held-out loss read on positions the fit trained on measures nothing, the tuner refuses it, and the
+              corpus the density is set beside was prepared under the same rule.
+Rejected:     DEC-371's words to the letter: refused by the tuner, and contaminated if forced. Dropping only the
+              positions of `--holdout`, the fixed set's qs view, which is all the tuner checks: the corpus dropped
+              all three views, and the two files are to differ in density alone.
+Consequences: Between about 14.5 M rows (109.5 a game, the fast check's sample of the pool's first million rows)
+              and 15.03 M (113.3 a game, from the preparation's records), against the corpus's 6064697; the run
+              prints each step's counts. Pre-registered in S126's step file, with the script and its estimates,
+              before any stage but `inputs` ran.

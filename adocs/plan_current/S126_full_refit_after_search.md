@@ -1,7 +1,7 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt; the landing by route 4 (2026-12-11): src/eval_tables.hpp, src/evaluation.cpp, src/search_params.hpp (the played diff's bytes), tests/ (the goldens and the fixture's two pairs), adocs/data/S126_*, adocs/data/S102_coverage_rows.cpp, adocs/data/S124_coverage_rows.cpp, adocs/data/S170_cases.tsv, adocs/data/README.md, adocs/plan_todo/S399_tuner_split_reads_the_game_id.md, DEV_MANUAL.md, MANUAL.md, this file
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt; the landing by route 4 (2026-12-11): src/eval_tables.hpp, src/evaluation.cpp, src/search_params.hpp (the played diff's bytes), tests/ (the goldens and the fixture's two pairs), adocs/data/S126_*, adocs/data/S102_coverage_rows.cpp, adocs/data/S124_coverage_rows.cpp, adocs/data/S170_cases.tsv, adocs/data/README.md, adocs/plan_todo/S399_tuner_split_reads_the_game_id.md, DEV_MANUAL.md, MANUAL.md, this file; the close's pre-registration (2026-12-11, no src/, no run but `inputs`): adocs/data/S126_close_readings.sh, adocs/data/README.md, this file
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
@@ -2285,6 +2285,61 @@ conversions at DEC-083's rate; the half-width is the hypot of the two points' ha
 Readings taken at this boundary: the far point by S199's rule (below its band), the near point in the same form (below
 its band), and DEC-202's ratio at 32+0.32 (1.083 +/- 0.044). Each is an estimate, recorded as above.
 
+### The readings at the close, pre-registered, 2026-12-11 21:05 CET
+
+Written before any of the six readings ran; a first version at 20:43 was revised after the fast check, before any ran.
+The one stage of `adocs/data/S126_close_readings.sh` run so far is `inputs`, which hashes the 29 pinned inputs and
+writes nothing; on the script as committed it ended `S126-CLOSE-DONE inputs every input holds its sha256; nothing
+written` (21:16, 29 of 29). DEC-371 pre-registered six readings that the landing did not take, and the coordinator
+ruled on 2026-12-11 that all six are read before the stamp. The script takes each as one stage; its header has the
+rules and the estimates. The coordinator starts every build and every run. Each stage that reads a build first proves
+it is HEAD's candidate: a clean stamp at HEAD's sources, the generated stamp header naming the same commit and no
+binary older than it, bench 4299093, and `.tuning/verify_fit.py` (sha256 `a92b8e0f...`) finding 1214 of 1214 of T0's
+values in the tree. No reading decides anything about the landing, and **no outcome re-opens the H1 or moves a
+shipped constant.**
+
+- `k`: the fit's frozen tuner must first reproduce K 1.3083 at margin 275; then K at the candidate at margin 300.
+  K_start (f75e546's constants, margin 275) over K_cand (margin 300) is the scale reading, with K_start over K_cand at
+  margin 275 on both sides beside it, and the five piece values. A scale reading with no outcome.
+- `exact`: the engine's exact-score loss on the early stop's file (the fixed set's qs view less H's games, DEC-387 (3))
+  at its own constants, required equal game for game to `fit.vector`'s census, beside the start, the float best and the
+  rounded vector. A record with no outcome.
+- `movement`: the per-group table re-derived by `S126_refit.py movement`, byte for byte equal to the fit's own, kept as
+  a data file. A record with no outcome.
+- `audit`: `feature_audit` at the candidate, judged by the rule written before the fit (`S126_audit_check.py`). If the
+  rule fails, the unlisted dependency or collinearity is **a finding** (DEC-371 (5)). If it passes, nothing follows. A
+  crash of the checker is a failed stage, not a finding.
+- `collinear`: DEC-371 (5)'s after-fit check in phase 3's C2 form, taken whole as `S126_phase3.py`'s `pair_table` and
+  `posthoc_groups` compute it, as the coordinator ruled. A pair is a middlegame cell and its endgame cell (598 pairs in
+  the layout). Near-collinear means cos >= 0.80 in the loss's metric, at the start, over the training rows; a pair
+  below 0.80 does not count. Moved apart means |(d_mg - d_eg) - (median(row_mg) - median(row_eg))| >= 200, where d is
+  a cell's move from the start and row_mg, row_eg are the moves of every cell of the pair's middlegame and endgame
+  mobility row or table half (the pawn half without ranks 1 and 8): the difference of the two row medians. A pair in no
+  mobility row or table half, 148 of the 598 with the curve's 12 among them, is compared against 0. Flat gain means
+  fresh |e| <= se after those pairs are collapsed onto their rows (the guard games and the side sample pooled by game,
+  each at its own K). C2 non-empty with fresh |e| <= se is **a finding** (DEC-371 (5)). C2 empty, or |e| > se, means
+  nothing moved apart at flat gain. C1, C3 and C4 are printed beside and decide nothing.
+- `density`: T0's round-2 command byte for byte (its file pinned by sha256 `744aa09e...`), only `--data` and the two
+  outputs changed, by the fit's frozen tuner. The rows are every qs row of the same training games **that the corpus's
+  own preparation admits** (DEC-443, narrowing DEC-371 (1)'s "every qs row"): from S122's `pool.tsv.qs.train` (sha256
+  `d8107153...`, 15857005 rows of 138000 games), (1) DEC-373's 406 games and rule H's `corpus` and `pool` sets leave;
+  (2) every row on a position one of S122's three validation views holds leaves, by the key
+  `tuner_split::row_position` and `corpus_split.py`'s `position` both read, the FEN field's first four fields; (3)
+  every row of a game with no row in T0's corpus leaves, none expected. Refused unless the games kept are exactly the
+  corpus's. About 14.5 M to 15.03 M rows (inferred: 109.5 rows a corpus game in the fast check's sample of the pool's
+  first million rows, 113.3 from the preparation's records). d = loss(T0) - loss(density) on the early stop's file,
+  jackknifed by game. d > 0.000082 is **a finding** (DEC-371 (1)); otherwise 46 a game stands. Expected 1 h 7 m to
+  1 h 35 m if it stops on patience as T0 did.
+- **A stop on the cap.** A stop on the 20000 cap is named CAP and its d decides nothing. The reading is then
+  `density80000`'s: the same stage from the same start with only `--epochs` made 80000 (DEC-371 (5)), refused unless
+  `density` stopped on the 20000 cap. The coordinator orders it, at night if it is four hours or more (DEC-155); it
+  runs past 3 h 51 m and at most 15 h 26 m to 18 h 43 m (inferred). A stop on the 80000 cap stops for the coordinator.
+
+A finding is recorded in this file and goes to the coordinator, who rules on it (a decision, or a new step). The landed
+refit stays as played whatever the readings print. The stamp follows once all six are recorded, with what "Not closed"
+below lists beside them. Not read: `eval_spread` at the candidate, which the research pass named and DEC-371 did not
+take.
+
 ### The accepts at the close, 2026-12-11, one by one
 
 The header's `accepts:` as the 2026-12-01 amendment replaces it clause by clause (DEC-371, DEC-373), with DEC-376,
@@ -2365,7 +2420,8 @@ here. The coordinator's ruling of 2026-12-11: every reading DEC-371 pre-register
 dropped. The step stays in `plan_current/` with no `done:` stamp until all of the following are in the tree.
 
 - **The six readings**, taken at the close by `adocs/data/S126_close_readings.sh`, a script that comes with the close
-  (it is not in the tree yet), with their pre-registration written into this file before the first is run: `k`, K
+  (in the tree with the pre-registration above), with their pre-registration written into this file before the first
+  is run: `k`, K
   re-read at the candidate and its ratio; `exact`, the held-out loss at the rounded vector as the engine's exact score;
   `audit`, `feature_audit` at the candidate; `collinear`, (5)'s after-fit check; `movement`, the per-group table as a
   data file; `density`, DEC-371 (1)'s reading.
