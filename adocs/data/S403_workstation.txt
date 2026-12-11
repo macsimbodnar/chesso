@@ -1,0 +1,203 @@
+# 2026-12-11 21:02:22 CET, HEAD 1abe4024b709, TMPDIR [unset], PYTHONPYCACHEPREFIX [unset]
+# git status --short: [?? adocs/data/S403_workstation.sh|]
+# GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu); Python 3.12.3; git version 2.43.0; cmake version 3.28.3; ctest version 3.28.3
+# c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; Ubuntu clang-format version 22.1.8 (++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80)
+# grep /usr/bin/grep: grep (GNU grep) 3.11; sed: sed (GNU sed) 4.9; awk /usr/bin/awk -> /usr/bin/mawk
+# Linux 7.2.15-76070215-generic, 12 cores; filesystem of the checkout: ext2/ext3; of /tmp: ext2/ext3
+# python3 reads sys.pycache_prefix as [None]
+# git commit.gpgsign []
+# this script's SIGINT and SIGHUP as python3 reads them: <built-in function default_int_handler> 0
+
+=== the two build directories ===
+# build: configured before this run
+# load 0.65 1.04 1.36 of 12
+== build_build: exit 0, 0.210 s: cmake --build build -j8
+   CHESSO_CHESS_PYTHON:FILEPATH=/home/max/.venv/chess/bin/python CHESSO_TUNE:BOOL=OFF CMAKE_BUILD_TYPE:STRING=Release CMAKE_HOME_DIRECTORY:INTERNAL=/home/max/ws/chesso-s403w
+# build-tune: configured before this run
+# load 0.65 1.04 1.36 of 12
+== build_build-tune: exit 0, 0.212 s: cmake --build build-tune -j8
+   CHESSO_CHESS_PYTHON:FILEPATH=/home/max/.venv/chess/bin/python CHESSO_TUNE:BOOL=ON CMAKE_BUILD_TYPE:STRING=Release CMAKE_HOME_DIRECTORY:INTERNAL=/home/max/ws/chesso-s403w
+
+=== the TESTS command, AGENTS.md, as three runs ===
+# load 0.65 1.04 1.36 of 12
+== suite_build: exit 0, 521.914 s: cmake --build build -j8 && ctest --test-dir build -L fast --output-on-failure
+   100% tests passed, 0 tests failed out of 107
+   Total Test time (real) = 521.70 sec
+   slowest: 74.63 test_s380_stage_run
+   slowest: 39.93 test_tuner_gradient_plants_threats
+   slowest: 22.53 test_mate_carry
+   slowest: 18.37 test_mate_breadth
+   slowest: 17.75 test_gate_probe
+   time: test_tuner_box passed 0.04
+   time: test_fastchess_script passed 5.37
+   time: test_fastchess_builds passed 6.45
+   time: test_fastchess_sides passed 8.16
+   time: test_fastchess_bounds passed 5.74
+   time: test_gate_strays passed 4.25
+   time: test_gate_names passed 5.96
+   time: test_gate_names2 passed 7.26
+   time: test_gate_names3 passed 7.01
+   time: test_gate_names4 passed 6.38
+   time: test_ledger passed 10.21
+   time: test_s358_archive_table passed 0.29
+   time: test_s152_void_anchor passed 1.25
+   time: test_s380_causes passed 10.28
+   time: test_s380_stage passed 7.63
+   time: test_s380_stage_run passed 74.63
+   time: test_s379_oracle passed 4.61
+# load 0.87 1.16 1.34 of 12
+== suite_build-tune: exit 0, 456.425 s: cmake --build build-tune -j8 && ctest --test-dir build-tune -L fast --output-on-failure
+   100% tests passed, 0 tests failed out of 107
+   Total Test time (real) = 456.21 sec
+   slowest: 75.59 test_s380_stage_run
+   slowest: 40.39 test_tuner_gradient_plants_threats
+   slowest: 23.08 test_mate_carry
+   slowest: 18.62 test_mate_breadth
+   slowest: 18.31 test_gate_probe
+   time: test_tuner_box passed 0.04
+   time: test_fastchess_script passed 2.26
+   time: test_fastchess_builds passed 2.77
+   time: test_fastchess_sides passed 3.14
+   time: test_fastchess_bounds passed 3.59
+   time: test_gate_strays passed 2.08
+   time: test_gate_names passed 4.20
+   time: test_gate_names2 passed 4.12
+   time: test_gate_names3 passed 4.78
+   time: test_gate_names4 passed 3.44
+   time: test_ledger passed 8.55
+   time: test_s358_archive_table passed 0.29
+   time: test_s152_void_anchor passed 1.25
+   time: test_s380_causes passed 9.21
+   time: test_s380_stage passed 8.26
+   time: test_s380_stage_run passed 75.59
+   time: test_s379_oracle passed 4.54
+# load 0.82 1.20 1.36 of 12
+== format: exit 0, 1.578 s: ./clang-format.sh --check
+
+=== (1) the awk programs of tests/test_fastchess_script.sh ===
+# in the test: [/^# [0-9]+\. / { h = $2; sub(/\.$/, "", h) }]
+# in the test: [/^if in_part [0-9]+; then$/ { n = $3; sub(/;$/, "", n); if (n != h) print "case " n "'"'"'s after case " h "'"'"'s header" }]
+# in the test: [/test_fastchess_script\.sh$/ { getline; print $NF }]
+-- mawk (mawk 1.3.4 20240123)
+   placement, the checkout: exit 0, [ ]
+   placement, case 22's line renamed 23: exit 0, [case 23's after case 22's header ]
+   registration, the checkout: exit 0, [refs) builds) sides) bounds) ]
+   registration, a fifth part: exit 0, [refs) builds) sides) bounds) extra) ]
+-- busybox awk (BusyBox v1.36.1 (Ubuntu 1:1.36.1-6ubuntu3.1) multi-call binary.)
+   placement, the checkout: exit 0, [ ]
+   placement, case 22's line renamed 23: exit 0, [case 23's after case 22's header ]
+   registration, the checkout: exit 0, [refs) builds) sides) bounds) ]
+   registration, a fifth part: exit 0, [refs) builds) sides) bounds) extra) ]
+# gawk: not installed
+# original-awk: not installed
+-- nawk (mawk 1.3.4 20240123)
+   placement, the checkout: exit 0, [ ]
+   placement, case 22's line renamed 23: exit 0, [case 23's after case 22's header ]
+   registration, the checkout: exit 0, [refs) builds) sides) bounds) ]
+   registration, a fifth part: exit 0, [refs) builds) sides) bounds) extra) ]
+# load 0.82 1.20 1.36 of 12
+== fastchess_refs: exit 0, 2.950 s: bash tests/test_fastchess_script.sh /home/max/ws/chesso-s403w/fastchess.sh refs
+   last line: /home/max/ws/chesso-s403w/fastchess.sh: part refs, cases 1 2 3 4 5 6 7 8 9 10 11 of the 40 properties hold
+# load 1.08 1.24 1.37 of 12
+== fastchess_builds: exit 0, 4.033 s: bash tests/test_fastchess_script.sh /home/max/ws/chesso-s403w/fastchess.sh builds
+   last line: /home/max/ws/chesso-s403w/fastchess.sh: part builds, cases 12 13 14 15 16 17 18 19 20 21 of the 40 properties hold
+# load 1.23 1.27 1.38 of 12
+== fastchess_sides: exit 0, 6.941 s: bash tests/test_fastchess_script.sh /home/max/ws/chesso-s403w/fastchess.sh sides
+   last line: /home/max/ws/chesso-s403w/fastchess.sh: part sides, cases 22 23 24 25 26 27 28 29 30 31 of the 40 properties hold
+# load 1.29 1.28 1.38 of 12
+== fastchess_bounds: exit 0, 5.205 s: bash tests/test_fastchess_script.sh /home/max/ws/chesso-s403w/fastchess.sh bounds
+   last line: /home/max/ws/chesso-s403w/fastchess.sh: part bounds, cases 32 33 34 35 36 37 38 39 40 of the 40 properties hold
+# load 1.35 1.30 1.39 of 12
+== fastchess_all: exit 0, 23.480 s: bash tests/test_fastchess_script.sh /home/max/ws/chesso-s403w/fastchess.sh all
+   last line: /home/max/ws/chesso-s403w/fastchess.sh: 40 properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is
+
+=== (2) the names parts, case 74's rows by the tree's names ===
+# load 1.36 1.30 1.39 of 12
+== names: exit 0, 8.355 s: bash tests/test_gate_script.sh tools/gate.sh names
+   last line: ok
+# load 1.33 1.30 1.39 of 12
+== names2: exit 0, 9.579 s: bash tests/test_gate_script.sh tools/gate.sh names2
+   last line: ok
+# load 1.28 1.29 1.38 of 12
+== names3: exit 0, 7.609 s: bash tests/test_gate_script.sh tools/gate.sh names3
+   last line: ok
+# load 1.24 1.28 1.38 of 12
+== names4: exit 0, 5.186 s: bash tests/test_gate_script.sh tools/gate.sh names4
+   last line: ok
+# the index's names in the classes: 1139
+   ref/assume-unchanged: the refusal line 82605 bytes with its newline
+   message/skip-worktree: the refusal line 79199 bytes with its newline
+   ref/skip-worktree: the refusal line 79188 bytes with its newline
+   message/assume-unchanged: the refusal line 82616 bytes with its newline
+   the loop over out74.txt (82640 bytes): held yes, 0.0072 s
+   GNU grep -qF -f over it, for comparison: exit 0, 0.0123 s
+   the loop over out74_more.txt (82673 bytes): held no, 0.0074 s
+   GNU grep -qF -f over it, for comparison: exit 1, 0.0123 s
+
+=== (3) test_s358_archive_table on this filesystem ===
+# load 1.22 1.27 1.37 of 12
+== s358: exit 0, 0.291 s: python3 -I -B adocs/data/S358_archive_table.py --self-test
+   S358-SELF-TEST: 150 checks, 0 failures
+   on /home/max/ws/chesso-s403w/.tuning/s403w/out/s358_blocks, statvfs block size 4096
+   empty_dir                    4096 bytes by disk_usage (the directory itself 4096), under the 10000-byte line: one empty directory
+   emptyish                    16384 bytes by disk_usage (the directory itself 4096), over the 10000-byte line: the fixture's unit of three empty directories (since S440 read at a line of -1)
+   sprt_s908_20260108_000000   16384 bytes by disk_usage (the directory itself 4096), over the 10000-byte line: sprt_s908, its one 11000-byte file (S440's fixture)
+   sprt_s908_before_s440       12288 bytes by disk_usage (the directory itself 4096), over the 10000-byte line: the same at 5500 bytes, the fixture before S440
+   python block exit 0
+
+=== (4) test_s380_causes' C1a on Python 3.12 ===
+# load 1.22 1.27 1.37 of 12
+== s380_causes: exit 0, 10.388 s: python3 -I -B adocs/data/S380_causes.py --self-test
+   ok    C1a: Fisher's interval on n - 3
+   ok    generalised Q with correlation 0.8: d S^-1 d = (100 + 160 + 100) / 36 = 10, near it
+   ok    zero gives C1a, C1b, C2, C3a, C4b, C5c and C6 verdicts
+   last line: 0 failure(s)
+# load 1.18 1.26 1.37 of 12
+== s440_pearson: exit 0, 0.119 s: python3 -I -B adocs/data/S440_pearson.py
+   # python 3.12.3; statistics.correlation present
+   # the records against S380_zero.txt's first two solve blocks: largest gap 0.00
+   S152 10+0.2 x S152 30+0.6: r 0.778 over 9 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Nawito-22.07, Leorik 2.4, Puffin 5.0, Weiss 1.1, FabChess v1.16 BMI2, Stash v30.0), 95 % [0.236, 0.951]
+     r 0.778278050904878, plain-sum formula 0.778278050904878, apart 0.0e+00
+     S380_zero.txt holds it: yes, line 323
+   S267 x S152 10+0.2: r 0.601 over 6 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Leorik 2.4, Weiss 1.1, Stash v30.0), 95 % [-0.412, 0.949]
+     r 0.600580676410244, plain-sum formula 0.600580676410244, apart 0.0e+00
+     S380_zero.txt holds it: yes, line 324
+   S240 x S152 10+0.2: r 0.913 over 4 anchors (Blunder 7.1.0, Leorik 2.1, Blunder 8.5.5, Leorik 2.4), 95 % [-0.394, 0.998]
+     r 0.912785123567200, plain-sum formula 0.912785123567200, apart 0.0e+00
+     S380_zero.txt holds it: yes, line 325
+   S440-PEARSON-DONE
+   S152 10+0.2 x S152 30+0.6: pearson() 0.77827805090487767, statistics.correlation 0.77827805090487778, apart 1.1e-16
+   S267 x S152 10+0.2: pearson() 0.60058067641024393, statistics.correlation 0.60058067641024393, apart 0.0e+00
+   S240 x S152 10+0.2: pearson() 0.91278512356720021, statistics.correlation 0.91278512356720021, apart 0.0e+00
+   python block exit 0
+
+=== (5) case 67 with PYTHONPYCACHEPREFIX unset ===
+# PYTHONPYCACHEPREFIX in this script's environment: [unset]
+# load 1.18 1.26 1.37 of 12
+== strays: exit 0, 4.291 s: env -u PYTHONPYCACHEPREFIX bash tests/test_gate_script.sh tools/gate.sh strays
+   last line: ok
+
+=== test_s152_void_anchor and test_s380_stage, run here ===
+# /proc/stat readable: yes
+# load 1.17 1.26 1.37 of 12
+== s152_void_anchor: exit 0, 1.325 s: bash tests/test_s152_void_anchor.sh
+   ok lines 14, FAIL lines 0, skip lines 0
+# load 1.17 1.26 1.37 of 12
+== s380_stage_checks: exit 0, 7.782 s: python3 -I -B tests/test_s380_stage.py checks
+   ok    a live fastchess refuses the stage before anything
+   0 failure(s)
+# load 0.99 1.22 1.35 of 12
+== s380_stage_run: exit 0, 75.576 s: python3 -I -B tests/test_s380_stage.py run
+   ok    ... and with --supersede the stage passes it to counts and the unit is played (S397)
+   0 failure(s)
+
+=== the gate test's tree part, SIGINT and SIGHUP at their defaults ===
+# load 0.80 1.11 1.30 of 12
+== tree: exit 0, 4.202 s: python3 -I -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); signal.signal(signal.SIGHUP, signal.SIG_DFL); os.execv(sys.argv[1], sys.argv[1:])' /bin/bash tests/test_gate_script.sh tools/gate.sh tree
+   ok
+
+# __pycache__ under tools/, tests/, adocs/data/: []
+# git status --short: [?? adocs/data/S403_workstation.sh|]
+# load 0.98 1.14 1.31 of 12
+# 2026-12-11 21:21:40 CET
+S403-WORKSTATION-DONE

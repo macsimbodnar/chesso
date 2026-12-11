@@ -419,3 +419,122 @@ here unchanged, so that nothing above it moves. It is owed on the MacBook, on a 
   red is a recurrence on the 1e-6 and an owner's stop (DEC-371 (9)); a `mean_ulps` CHECK red names the build's two
   means and is not answered by a larger `MEAN_ULPS`. Either is brought back to the coordinator, with the case, the
   column and the numbers, before the Mac's next gated commit, as (4) does.
+
+## Accept (5) on the workstation, 2026-12-11
+
+By the implementer (Opus 5.5 subagent, briefed by the coordinator, DEC-185), in a worktree of its own detached at
+`1abe4024`, the tree after the merge `a841f010` that brought the MacBook's `aac4f667` (S440) onto the workstation's
+line; the opening books copied in, `tests/doctest` checked out, `build/` and `build-tune/` configured in the
+worktree with the Build section's two lines before the recorded run, which reads them as configured. The workstation: Linux, 12 cores, ext4 (GNU `stat -f` names its
+magic `ext2/ext3`, `df -T` names it `ext4`), bash 5.2.21, Python 3.12.3, git 2.43.0, cmake and ctest 3.28.3, GCC
+13.3.0, clang-format 22.1.8 with `CLANG_FORMAT_MAJOR=22`, GNU grep 3.11, GNU sed 4.9, `awk` the alternative
+`/usr/bin/mawk`; `TMPDIR` and `PYTHONPYCACHEPREFIX` unset, `sys.pycache_prefix` None, `commit.gpgsign` unset.
+
+The data: `adocs/data/S403_workstation.sh` and its output `adocs/data/S403_workstation.txt`, 21:02 to 21:21 CET,
+load 0.6 to 1.4 of 12 before each command, every command at nice 10. The script was run twice, because one check
+of the first run, the script's own check that the awk programs are the test's, compared the programs as the shell
+evaluates them with the test file's quoted text and read "NOT in the test"; the check was changed to compare source
+lines and the whole script run again. The first run's output is not kept in the tree. The record is the second run.
+
+**What changed after the recorded run, and the record's one hand edit.** After the second run ended, `git diff
+--cached --check` refused two trailing blanks in the record. Two edits were then made to the script, and none to
+anything it runs: the line that prints each build directory's four CMakeCache entries joins them with `paste -sd ' '`
+where it joined them with `tr '\n' ' '`, which left a blank at the line's end; and the configure command is built in
+a variable and run as `${configure% }`, so `build/`'s, whose tune option is empty, does not end in a blank (that
+path did not run in the recorded run, both directories being configured). In the record, the blank at the end of
+its two CMakeCache lines -- `CHESSO_CHESS_PYTHON:FILEPATH=... CHESSO_TUNE:BOOL=OFF ... CMAKE_HOME_DIRECTORY:INTERNAL=...`
+after `build_build` and the same with `CHESSO_TUNE:BOOL=ON` after `build_build-tune` -- was removed by hand, and
+nothing else in the file was edited. Those two lines are byte for byte what the staged script prints: its
+`grep ... | paste -sd ' '` line, run by hand over `build/CMakeCache.txt` and `build-tune/CMakeCache.txt`, compared
+with bash's `==` against the record's two lines, read the same for both.
+
+**Accept (5), the workstation's half: green.**
+
+| command | exit | wall | reading |
+|---|---|---|---|
+| `cmake --build build -j8 && ctest --test-dir build -L fast --output-on-failure` | 0 | 521.9 s | 107 of 107 passed, none skipped |
+| `cmake --build build-tune -j8 && ctest --test-dir build-tune -L fast --output-on-failure` | 0 | 456.4 s | 107 of 107 passed, none skipped |
+| `./clang-format.sh --check` | 0 | 1.6 s | clang-format 22.1.8 |
+| `bash tests/test_gate_script.sh tools/gate.sh tree` | 0 | 4.2 s | `ok`, SIGINT and SIGHUP at their defaults |
+
+The slowest entries, in both builds: `test_s380_stage_run` 74.6 and 75.6 s (its limit is 300), then
+`test_tuner_gradient_plants_threats` 39.9 and 40.4 s, `test_mate_carry`, `test_mate_breadth`, `test_gate_probe`
+17.8 to 23.1 s. The entries S440 touched or split, `build` then `build-tune`, seconds: `test_fastchess_script` 5.4
+and 2.3, `_builds` 6.5 and 2.8, `_sides` 8.2 and 3.1, `_bounds` 5.7 and 3.6; `test_gate_strays` 4.3 and 2.1;
+`test_gate_names` to `names4` 3.4 to 7.3; `test_tuner_box` 0.04; `test_s358_archive_table` 0.29;
+`test_s152_void_anchor` 1.25; `test_s380_causes` 10.3 and 9.2; `test_s380_stage` 7.6 and 8.3; `test_s379_oracle`
+4.6 and 4.5; `test_ledger` 10.2 and 8.6. The coordinator's
+gate on the merge, 2026-12-11 19:49 to 20:06, read 107 of 107 in each build with none skipped and the format check
+0 (`GATE-DONE 4299093`); these readings agree with it.
+
+**The five points of S440's "For the workstation to check first", each a reading:**
+
+1. **The guard's two `awk` programs.** The machine's `awk` is mawk 1.3.4 20240123; BusyBox v1.36.1's awk is
+   installed too, and `nawk` is mawk again; gawk and original-awk are not installed. Each program's source lines
+   are in the test as written. Under mawk and BusyBox awk alike: the placement program prints nothing on the
+   checkout and `case 23's after case 22's header` on a copy with case 22's line renamed 23; the registration
+   program prints `refs) builds) sides) bounds)` on `tests/CMakeLists.txt` and the same with `extra)` on a copy
+   with a fifth registration. The `)` is the field the program prints, the part followed by `add_test`'s closing
+   parenthesis, which the test's `grep -c -x "<part>)"` expects. Each part directly, exit 0: `refs` 3.0 s,
+   `builds` 4.0, `sides` 6.9, `bounds` 5.2, `all` 23.5, the last line naming its cases.
+2. **The `names` parts' loop on bash 5.2.** `names` 8.4 s, `names2` 9.6, `names3` 7.6, `names4` 5.2, each exit 0
+   and its last line `ok`, of 60. The index holds 1139 names in the classes here, against 1030 on the MacBook's
+   `c1f26a2`. Case 74's refusal line, rebuilt from the index in the test's words, is 82605 bytes by ref with
+   assume-unchanged, 79199 under `--message` with skip-worktree, 79188 by ref with skip-worktree and 82616 under
+   `--message` with assume-unchanged, newline included. The test's read loop over an output holding the line read
+   it held in 0.0072 s; over one where the line names one name more it read not held, in 0.0074 s. GNU grep's
+   `-qF -f` over the same two files, for comparison: exit 0 and exit 1, 0.012 s each.
+3. **`test_s358_archive_table` on ext4.** The self-test directly: `S358-SELF-TEST: 150 checks, 0 failures`,
+   0.29 s. The fixture's two entries whose side of the 10000-byte line was the filesystem's, made on this
+   filesystem (block size 4096) and read by the tool's own `disk_usage`: one empty directory 4096 bytes;
+   `emptyish`, three empty directories under a fourth, 16384 bytes, which S440 moved to its own folder read at a
+   line of -1, so its side holds whatever its blocks; `sprt_s908`'s directory and its 11000-byte file 16384 bytes,
+   over the line, as S440 reasoned (12288 + 4096); the same directory with the 5500-byte file of the fixture before
+   S440, 12288 bytes, over the line here only by the directory's 4096, which is the APFS failure S440 removed.
+4. **`test_s380_causes`' C1a on Python 3.12.** The self-test directly: 0 failures, 10.4 s, its C1a check (`Fisher's
+   interval on n - 3`) and `zero gives C1a, C1b, C2, C3a, C4b, C5c and C6 verdicts` ok. `S440_pearson.py` here,
+   `statistics.correlation present`: it forms the three C1a stats from the recorded tables, printed to 0.1, as its
+   header says, and not by `c1a()` from ordo's centres; each stat ends one line of `S380_zero.txt`, lines 323 to 325:
+   `0.778 [0.236, 0.951]`, `0.601 [-0.412, 0.949]`, `0.913 [-0.394, 0.998]`. Its plain-sum formula is 0.0 apart from
+   `pearson()` on all three pairs here; on the MacBook's 3.9.6 the first pair, S152 10+0.2 x S152 30+0.6, read
+   1.1e-16 and the other two 0.0. **S440's question, answered by a direct reading:** on the same three pairs,
+   `pearson()` against Python 3.12's `statistics.correlation` is at most 1.1e-16 apart, on S152 10+0.2 x S152
+   30+0.6, and equal on the other two, so the hand-written Pearson stands in for the library's to the printed digits
+   and far below.
+5. **Case 67 with `PYTHONPYCACHEPREFIX` unset.** Unset in the session, read so at the record's top, and the part
+   run under `env -u PYTHONPYCACHEPREFIX`: `strays` exit 0, 4.3 s, `ok`.
+
+**And the three entries the MacBook skips run here.** `/proc/stat` is readable. `bash tests/test_s152_void_anchor.sh`
+directly: exit 0, 1.3 s, 14 `ok` lines, no `FAIL`, no skip line; under ctest passed in both builds, so DEC-441's
+guard passes through where `/proc` exists. `python3 -I -B tests/test_s380_stage.py checks`: exit 0, 7.8 s;
+`... run`: exit 0, 75.6 s; both `0 failure(s)`, over `S380_causes.py` with S440's `pearson()` and `S379_oracle.py`
+with its fork context; under ctest passed in both builds. No `__pycache__/` under `tools/`, `tests/` or
+`adocs/data/` after the run.
+
+**The documents.** `DEV_MANUAL.md` changes in four places. (1) The paragraph on `test_fastchess_script`'s four
+parts gives the workstation's times beside the MacBook's, from the record above. (2) "The gate"'s sentence that
+said INT, TERM and HUP each stop a gate with its binary "observed on bash 5.2, and S403 checks bash 3.2" now names
+the MacBook's reading (`adocs/data/S403_probe.txt`): on bash 3.2.57 each of the three, sent to the gate's PID while
+a stub binary hung, ended the gate in 0.04 to 0.05 s at 130, 143 and 129 with its marker, the stub and its child
+gone, and none of the three risks S400's fast check read from 3.2's source was seen. (3) The sentence that ended
+"the Mac's bash 3.2 is S403's", on case 72, now says the `stops` part, which runs case 72, read green on bash
+3.2.57 (`adocs/data/S403_readings.txt`). (4) The advice to check a shell with `trap -p INT HUP`, and the sentence
+on cases 64's and 72's preconditions that says `trap -p INT` then reads `trap -- '' SIGINT`, now say that this
+holds on bash 5.2 and that the MacBook's bash 3.2.57, started with both signals ignored, printed nothing for either,
+at top level and in `$( )`, while a `python3` started there read both `SIG_IGN` (`S403_probe.txt`, (7d)); so on
+3.2 the check cannot tell, and those preconditions are silent there. (2) is what the pre-registration of (3) owes:
+under "None seen" it asks that the sentences ending "S403 checks bash 3.2" name the Mac's reading. (3) and (4) are
+owed under accept (5)'s "`DEV_MANUAL.md` follows". (4) is also the `trap -p` point that the coordinator's section
+above put to the owner with the close; the coordinator ruled it a correction of a document to a recorded reading.
+All three are written on the workstation from the tracked record. `MANUAL.md` was read for any sentence
+naming the MacBook, bash 3.2, S403 or S440, or a UCI behaviour these readings touch: none, and no UCI surface
+moved, so it needs nothing.
+
+**Not read here, and why.** Nothing of the MacBook's bash 3.2 forms, which are the Mac's half; no fresh clone (the
+worktree's first configure and build stand nearest); no repeat of a timing beyond the script's two runs; no
+`tools/gate_extra.sh`, no match. `tools/gate.sh`, `src/` and every test unchanged.
+
+**What S403 still owes:** item (14), `test_tuner_gradient` in a Debug and a Release build on the MacBook, on a tree
+that holds S422 -- a MacBook reading the workstation cannot take; and item (13) once S420's landing writes it. The
+`DEV_MANUAL.md` sentences the pre-registration and accept (5) owe are written in this commit. The `done:` stamp is
+therefore not written.

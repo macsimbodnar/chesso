@@ -1557,7 +1557,13 @@ case 9 bans the word. The binary runs as a job of its own process group, so a
 Ctrl-C at the terminal reaches the gate and not the binary, and the gate's
 exit trap kills the group on the way out. Stop a gate with INT, TERM or HUP:
 bash runs that trap on each, and the binary goes with the gate -- observed on
-bash 5.2, and S403 checks bash 3.2. A KILL, to the
+bash 5.2, and on the MacBook's bash 3.2.57 by S403 (`adocs/data/S403_probe.txt`):
+each of the three, sent to the gate's PID while a stub binary hung, ended the
+gate in 0.04 to 0.05 s at 130, 143 and 129 with its `stopped by` marker, the
+stub and its child gone, and the deadline's kill reached both; none of the
+three risks S400's fast check read from 3.2's source was seen there -- the
+terminal handed to the gate's group, a probe with no group of its own, a
+`Killed: 9` notice. A KILL, to the
 gate or to its process group, runs no trap and cannot reach the binary's own
 group, so a hung binary keeps running until it ends by itself, where before
 S400 a KILL to the gate's group took it; one still printing dies of SIGPIPE
@@ -1586,8 +1592,10 @@ binary, whose read the signal interrupts. Before S405 such a TERM or HUP
 ended the gate at once and left the suite command running on its own, and an
 INT sent to the PID alone was not acted on at all: bash took it for the
 command's own and carried on. Case 72 holds the three by group, TERM by PID,
-and the caller stopped by the INT; observed on bash 5.2, and the Mac's bash
-3.2 is S403's. With its stderr closed the gate still dies of the signal,
+and the caller stopped by the INT; observed on bash 5.2, and on the MacBook's
+bash 3.2.57, where the `stops` part, which runs case 72, read green (S403,
+`adocs/data/S403_readings.txt`). With its stderr closed the gate still dies of
+the signal,
 since S408: until then the exit trap's `echo` failed under `set -e` and the
 gate exited 1, where the gate before S405 died of it. Both of the trap's
 markers carry `|| true`, and case 72 holds an INT with the gate's stderr
@@ -1609,9 +1617,14 @@ exit 0, 20 s after the signal, while its TERM rows passed. `ctest` restores the
 default for each test it starts (3.28.3 here: `test_gate_stops` and
 `test_gate_tree` green under `bash -c 'ctest ... &'` and under `nohup`), so
 the gate's own suite is not hit; a gate test script run directly and detached
-is, and cases 64 and 72 then fail by name. To check a shell, `trap -p INT HUP`
-in it prints `trap -- '' SIG<name>` for each signal it started with ignored
-and nothing otherwise. A detached gate is stopped by TERM to its group, as above.
+is, and cases 64 and 72 then fail by name. To check a shell on bash 5.2,
+`trap -p INT HUP` in it prints `trap -- '' SIG<name>` for each signal it
+started with ignored and nothing otherwise. Bash 3.2 prints nothing for
+either: the MacBook's 3.2.57, started by `nohup ... &` from a script with both
+ignored, printed nothing at top level or in `$( )`, while a `python3` started
+there read both `SIG_IGN` (S403, `adocs/data/S403_probe.txt`). There the check
+cannot tell; ask a child, as that `python3` did. A detached gate is stopped by
+TERM to its group, as above.
 
 **What the deadline cannot reach, recorded, not handled (S405).** Two edges
 of the binary's process group, each observed with a stub on the workstation
@@ -2249,7 +2262,9 @@ directory already, and those rows are held red by the cuts written for them
 send can reach the gate, and fail by name when not: a shell started under
 `nohup` inherits SIGHUP ignored, one started as a background command of a
 script without job control SIGINT, bash cannot trap a signal ignored at its
-entry, and `trap -p INT` then reads `trap -- '' SIGINT`. `ctest` restores both
+entry, and `trap -p INT` then reads `trap -- '' SIGINT` on bash 5.2; bash 3.2
+prints nothing there, so on the MacBook those preconditions are silent, never
+wrong (S403). `ctest` restores both
 for each test (3.28 here, `bash -c 'ctest ... &'` and under `nohup` both
 green), so this bites only a test script run directly, detached.
 
@@ -3337,7 +3352,9 @@ against a past revision. The whole file took 85 to 89 s on the MacBook with
 its sandbox commits signed, against the entry's 60; in S440's final suite
 there (`adocs/data/S440_suite.txt`, `build` and `build-tune`) the four parts
 read 22.8 to 29.5 s under ctest: `refs` 23.5 and 23.2, `builds` 25.2 and 24.7,
-`sides` 29.5 and 29.1, `bounds` 22.8 and 22.8. Case 1's run is read by cases
+`sides` 29.5 and 29.1, `bounds` 22.8 and 22.8. On the workstation, unsigned,
+the same four read 2.3 to 8.2 s under ctest and the whole file 23.5 s run
+directly (`adocs/data/S403_workstation.txt`, S403). Case 1's run is read by cases
 12, 13, 18, 23, 30 and 32 as well, so a part that runs one of them and not
 case 1 makes that run first, by case 1's own two lines, and holds as a
 precondition the evidence case 1 asserts, the stub's record that fastchess
