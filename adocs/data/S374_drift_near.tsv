@@ -1,0 +1,4 @@
+# S374's near drift series: HEAD against 81db9a3, S267's HEAD, one fixed 1000-pair match at
+# the harness regime, beside DEC-258 (3)'s point against 1680439 on the same HEAD binary
+# (S374 accepts (3)). Appended by adocs/data/S199_drift.py --tsv; NOT A VERDICT (DEC-143, DEC-108).
+date	head	ref	regime	games	elo	elo_95	nelo	nelo_95	ptnml	pair_var	verdicts_since	conversions_since

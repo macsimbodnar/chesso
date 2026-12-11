@@ -1,0 +1,140 @@
+id:         S451
+goal:       every place the harness and its tools name a commit by a short sha spells it one way, so a `REF=<sha>` run finds its cached build, a build stamp equals the name the harness gives its side, and a record written before the abbreviation grew to eight hex digits still compares with one written after
+accepts:    (1) a failing test first, observed red on the tree before the fix: a sandbox repository with `core.abbrev=8` set in its own configuration (the widened repository, simulated) and a valid cached `.ref-builds/<seven-digit sha>`, against which `REF=<that sha> ./fastchess.sh` builds instead of reusing; and a second case in `tests/test_build_info_freshness.sh`'s form where the stamp is read against the name `fastchess.sh` gives the side; (2) the fix, in the form "Choices left open" names (the recommendation, unless the owner rules otherwise), and those tests green; (3) every site the inventory under "Why" names either moved by the fix or stated in this file as left, with the reason; (4) `tools/gate.sh`'s SPRT block check and `tools/ledger.py` shown, by a test, to accept a correct block whose shas are eight digits and to treat a seven-digit and an eight-digit spelling of one verdict as the same verdict; (5) INV-6: `chesso bench` unchanged, `No functional change`; (6) if the fix changes the argv `fastchess.sh` hands fastchess or the bytes of a binary a match plays, it lands inside part II's harness batch and is covered by that batch's one 1000-game A/A (DEC-143); (7) `DEV_MANUAL.md` and `MANUAL.md` checked; both gated builds green and `./clang-format.sh --check` clean
+touches:    fastchess.sh, rating.sh, cmake/build_info.cmake, tools/gate.sh, tools/ledger.py, tests/test_fastchess_script.sh, tests/test_build_info_freshness.sh, tests/test_gate_script.sh, tests/test_ledger.py, DEV_MANUAL.md
+excludes:   editing any script or reader under `adocs/data/` (the directory is append-only: `S199_drift.py`, `S267_reading.sh` and the run scripts keep their bytes, and a new reader is a new file); re-writing any row of a series file or any committed record; setting `core.abbrev` in the owner's global or system git configuration, or in the repository's own; any change to the engine's search or evaluation
+decisions:  DEC-143, DEC-171, DEC-202, DEC-204, DEC-220, DEC-258, DEC-265
+closes:     <!-- none: found by S374's implementer, 2026-12-11, not an audit -->
+blocks:
+paused_by:
+author:
+done:
+
+## Why
+
+**The fact.** On 2026-12-11 `git rev-parse --short` in this repository prints eight hex digits: `16804395` for
+`1680439`, `81db9a3e` for `81db9a3`, `7214ce50` for `7214ce5`, `f548ff4f` for `f548ff4`, and `93889755` for HEAD.
+With `-c core.abbrev=7` it prints `1680439` and `81db9a3`, so those prefixes are still unique at seven: the length
+grew because of the object count, not because of a collision. `git count-objects -v` reads `in-pack: 17834`; git's
+automatic length becomes eight past 2^14 = 16384 objects. Every record before 2026-12-10 carries seven digits.
+
+**The first commit whose short name printed with eight is `2f874677`** (2026-12-10 20:34, "Record the owner's
+rulings of 2026-12-10"). Its build stamp reads eight digits, in the first line of each of two records:
+`adocs/data/S423_symbols.txt` "sources at 2f874677-dirty (RELEASE's build-info header)" and
+`adocs/data/S423_bench6.txt` "built from commit 2f874677". Both are read from `generated/chesso_build_info.hpp`,
+which `cmake/build_info.cmake` `head_sha` fills from `git rev-parse --short HEAD` (its `execute_process`). Its parent `c1f26a22` is cited as `c1f26a2` in `2f874677`'s own diff of
+`adocs/status.md`. S126's SPRT of 2026-12-05 named its sides `cand-162777c` and `ref-162777c` (its run directory's
+PGN). What was printed between 20:34 and the S423 build is not recorded, so `2f874677` is the first commit
+recorded at eight. It may not be the first that printed at eight.
+
+**Inventory, by `git grep` and by reading at `93889755`.** Read, not run, except where marked.
+
+*Places that derive a short name and are run again:*
+
+- `fastchess.sh` `head_sha`, `fastchess.sh` `ref_sha`, `fastchess.sh` `cand_sha` and `fastchess.sh` `ref_cache_ok`
+  (its `at`).
+  Today each is eight digits. The cache directory is `.ref-builds/<eight>`, the PGN names are
+  `cand-<eight>`/`ref-<eight>`, and the banner prints eight.
+  **A `REF=<seven digits>` run today plays a fresh build, not the cached one.** `fastchess.sh` `ref_sha` turns
+  `REF=1680439` into `16804395`, and `build_ref` looks for `.ref-builds/16804395/build/src/chesso`. That path does not exist: the main
+  tree holds `.ref-builds/1680439`, `7214ce5` and `81db9a3`, listed. So it runs `git worktree add` and builds,
+  stamped `16804395`. The code is the right commit's; the bytes are not the bytes a record holds. The rev-parse
+  outputs and the directory listing were run; the path through `build_ref` was read.
+- `rating.sh` `head_sha`: eight digits. Its identity check (`rating.sh` `cand_sha` against `head_sha`) compares by
+  prefix, so it passes, and the PGN and report name `chesso-<eight>`.
+- `cmake/build_info.cmake` `head_sha`: the engine's `id name Chesso <sha> <arch>` now carries eight digits.
+  `tests/test_uci_surface.cpp` `has_id_name_form` accepts `[0-9a-f]{7,}`, so it passes. Every binary built from
+  `2f874677` on differs, by the stamp alone, from a build of the same commit made under seven.
+- `tools/gate.sh` `parent_sha` (`--build-parent`): the parent is cached as `.ref-builds/<eight>` and built afresh
+  once. The identity check after it resolves the stamp to a full sha, so it passes.
+- `tools/ledger.py` `read_commits` (`%h`): used in messages and in a row's `origin`. Rows are keyed by the full sha
+  (`%H`) and the stamp by `tools/ledger.py` `STAMP_SHA`, which is 7.
+- `adocs/data/S126_boundary.sh` and `adocs/data/S374_near_drift.sh` (S374) export `core.abbrev=7`, so they find the
+  2026-12-01 builds.
+- 84 scripts under `adocs/data/` derive a short name with `rev-parse --short` or `%h`, almost all in banners and
+  labels. The ones an open step names are `S083_sprt.sh`, `S122_sprt.sh`, `S126_refit.sh`, `S126_sprt.sh` (S126),
+  `S099_sprt.sh` (S385), `S102_census.sh`, `S124_screen.sh` (S102), `S152_reading.sh` (S371), `S199_drift.sh`,
+  `S267_reading.sh` (S374), `S266_census.sh` (S266) and `S358_archive_table.py` (S424, S432, S435, S438, S439).
+  Of these, `S199_drift.sh` and `S267_reading.sh` hold a reference by name:
+  - `S199_drift.sh` passes `REF=f548ff4`, which plays a fresh `.ref-builds/f548ff4f`.
+  - `adocs/data/S267_reading.sh` `ref_sha256` (its drift and ltc branch, which loops over both sides) checks and
+    holds `.ref-builds/1680439` (its literal `ref`) and `.ref-builds/<HEAD, eight>`. `fastchess.sh` then plays a fresh `.ref-builds/16804395`, which nothing held. Its
+    `banner` stage would then refuse `^reference  1680439  2026-09-26$` after the run has started.
+
+*Places that parse or compare a short name:*
+
+- `tools/gate.sh` `shape` and `tools/gate.sh` `results_line`, DEC-220's block. The SPRT line's `shape` takes
+  `[0-9a-f]{7,40}`. The `results_line` check requires `Results of cand-<block's cand> vs ref-<block's ref>` in the
+  log, compared exactly. **A correct verdict commit for
+  an SPRT played today passes `tools/gate.sh`:** `fastchess.sh` writes the eight-digit names into the log, the block
+  copies them, the shape accepts eight, and the equality holds. The `+<hex>` of a working-tree candidate is the
+  diff's blob id at fixed length, unaffected. Read, not run.
+- `tools/gate.sh` `re_stamp`, the ledger stamp `([0-9a-f]{7})`, exactly seven. `tools/ledger.py` writes it at the
+  fixed `STAMP_SHA = 7`, so the two agree at any repository size. Unaffected.
+- `tools/ledger.py` `BLOCK_RE` takes `{7,40}`. Its `tools/ledger.py` `verdict_key` (built in `parse_block` from the
+  block's `cand` and `ref` strings) drops a verdict carried a second time only when the two strings are equal. The same verdict re-carried with an
+  eight-digit spelling of a seven-digit original would be counted twice. No test covers it.
+- `adocs/data/S199_drift.py` `check`: `--check` differences two rows only when their `ref` strings are equal. A
+  drift row taken by plain `fastchess.sh` today reads `16804395` beside the series' `1680439` and is not
+  differenced. `adocs/data/S199_drift.py` `append` compares against `PIN`, `'f548ff4'`, and only warns.
+- `adocs/data/S267_gauntlet_reading.py` `CANDIDATE` takes `chesso-[0-9a-f]{7,40}`. Unaffected.
+- `fastchess.sh` `check_identity` compares the stamp to the label by prefix. Unaffected.
+- Tests: `tests/test_ledger.py` slices its fixture shas at `[:7]` (`tests/test_ledger.py` `commit_row`,
+  `tests/test_ledger.py` `test_a_short_sha_is_refused`, `tests/test_ledger.py`
+  `test_each_commit_prints_the_ledger_as_it_stood_there`, `tests/test_ledger.py`
+  `test_a_commit_whose_tree_lacks_a_file_is_refused_by_name` and others), and `tests/test_gate_script.sh` case 43
+  plants a seven-digit collision (`tests/test_gate_script.sh` `nonce_x7`, from `adocs/data/S350_prefix_pair.py`). Both run in
+  sandbox repositories with few objects, where `--short` still prints seven, so they pass and do not cover eight.
+  `tests/test_mutation_check.py` `test_the_header_names_the_fixture_sha_and_what_dirties_it` takes `{7,}`. No
+  golden under `tests/` holds a short sha of this repository, apart from shas cited in comments and one fixed path
+  (`tests/test_s380_stage.py` `CLAIM_BIN`).
+
+**What it costs today.**
+
+- Each `REF` run rebuilds its reference once into a new directory.
+- No recorded sha256 of a build made before 2026-12-10 can be held by a plain `fastchess.sh` run. S374's points
+  work around this.
+- Drift rows taken without the workaround stop differencing against the series.
+- A verdict re-carried with the other spelling would count twice in the ledger.
+- No figure a run prints is wrong, and the code each side plays is the commit it names.
+
+## Class (BUGS as DEC-171 scopes it)
+
+**A filler, not a stop.** It is not reachable in ordinary play. On the UCI surface the stamp is longer, which UCI
+and `test_uci_surface` allow. It does not move a reported score, move or line: each side plays its named commit's
+code, and every figure is computed as before. What it breaks are holds by recorded bytes, cache reuse, the drift
+series' differencing and the ledger's deduplication. So it is scheduled behind the next strength step, closed by
+the block boundary it sits in, and named by id in the pre-registration of every run taken while it is open.
+
+## Choices left open (DEC-265)
+
+*Not put to the owner.* The coordinator takes the recommendation below at the step's start -- seven digits asked
+for explicitly wherever the harness derives a name, under the harness batch's one A/A, and the ledger's
+`verdict_key` compared by prefix -- unless the owner rules otherwise. The alternatives and their costs stay here for
+that ruling. The fix can restore the old spelling in the harness, teach the tools to accept both, or do both. They
+differ in whether the binaries and argv a match plays change, which decides whether DEC-143's A/A is owed.
+
+- **A. The harness asks for seven explicitly** wherever it derives a name: `git rev-parse --short=7` (git still
+  answers longer when seven is ambiguous) at `fastchess.sh` `head_sha`, `fastchess.sh` `ref_sha`, `fastchess.sh`
+  `cand_sha`, `fastchess.sh` `ref_cache_ok`, `rating.sh` `head_sha`, `cmake/build_info.cmake` `head_sha` and
+  `tools/gate.sh` `parent_sha`.
+  - It restores the cached directories (`.ref-builds/1680439`, `81db9a3`, `7214ce5`), every recorded sha256 of a
+    build of those commits, and the drift series' `ref` spelling, with no change under `adocs/data/`.
+  - It changes the argv (`name=cand-<seven>`) and the bytes of every binary built after it (the stamp), so it
+    owes DEC-143's A/A: part II's harness batch, under its one A/A.
+  - Cost: seven lines and the tests of (1). Risk: none known beyond the stamp; `test_uci_surface` already accepts
+    both spellings.
+- **B. The tools accept any length of seven or more and compare by prefix:** `tools/ledger.py`'s `verdict_key`,
+  and a new drift reader beside `S199_drift.py`, since that file is not edited.
+  - It changes no argv and no binary, so no A/A is owed.
+  - The cache misses and the lost holds stay. Every reference is rebuilt once under eight digits, and no build
+    recorded before 2026-12-10 can be held again by `fastchess.sh`.
+  - Cost: a few lines and a new reader.
+- **C. Both.** A's restoration, and B's tolerance against the next growth (eight to nine digits comes past 2^16
+  objects). Cost: A's plus B's. It owes the A/A by A.
+
+**Recommendation: A, with B's one-line `verdict_key` change.** A puts everything back to the spelling every record
+uses, and the harness batch's A/A covers it at no extra machine cost. The ledger change closes the one place where
+a mixed spelling could count a verdict twice. It does not need to land before the next `REF` run: no run measures
+anything wrong meanwhile, and S374's scripts hold their references under `core.abbrev=7`. It goes in the harness
+batch (`adocs/plan.md`, "The harness batch"), after S374's points.

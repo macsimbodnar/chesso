@@ -2214,3 +2214,5 @@ section 15.
 **Still open.** The step closes after the two 2000-game drift points at its close (DEC-258 (3)'s and S374's) and
 DEC-202's 32+0.32 reading (the landing moves `LAZY_EVAL_MARGIN`), the coordinator's; then the release's gauntlet
 (DEC-392 (1)).
+
+**The boundary's runs (placed by the coordinator, 2026-12-11).** At S126's close on an H1, the block boundary plays `adocs/data/S126_boundary.sh`, written on 2026-12-11 by S374's implementer on the coordinator's ruling: `drift`, DEC-258 (3)'s point, HEAD against `1680439`, then S374's near point (`adocs/data/S374_near_drift.sh`), then `ltc`, the DEC-202 reading on the drift point's pair at 32+0.32 and Hash 64, on one HEAD with no commit and no compile between. The reading is taken because the paste moves `LAZY_EVAL_MARGIN` from 275 to 300 in `src/search_params.hpp` (DEC-371 (6)), a margin's value in that file. The script's header is the pre-registration of both of its stages: 57 m at 2110 games an hour and 3 h 45 m at 534, ceilings 7200 s and 27360 s. It is an estimate, never a verdict (DEC-202 (3), DEC-108).

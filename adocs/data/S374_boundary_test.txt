@@ -1,0 +1,129 @@
+S374 boundary sandbox test, 2026-12-11 03:21:02 +0100, tree 93889755
+S126_boundary.sh sha256 91cf5743e65443338e5acfc3ab81309abcb89394a94e302c28f91cef60d417c2
+S374_near_drift.sh sha256 936a2434220a61402b5d3d60a45ee130a0e6d111ed12daf003b70784515079dd
+sandbox HEAD 69622b6, candidate stub sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+
+PASS 1 S126 check drift: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/1680439/build/src/chesso: id name Chesso 1680439 native, sha256 cb95391b82372ddc44c53bd46762f79434f6608c52363c603709442c940eb3bc, the pin
+    S126-CHECK-OK drift (nothing played; <sandbox>/clone/.tuning/s126_boundary_checks/check_drift_20261211_032118 holds what this check wrote)
+PASS 2 S126 check ltc, no candidate file yet: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench not run, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/1680439/build/src/chesso: id name Chesso 1680439 native, sha256 cb95391b82372ddc44c53bd46762f79434f6608c52363c603709442c940eb3bc, the pin
+    S126-CHECK-OK ltc (nothing played; <sandbox>/clone/.tuning/s126_boundary_checks/check_ltc_20261211_032120 holds what this check wrote)
+PASS 3 S374 check, no candidate file yet: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench not run, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/81db9a3/build/src/chesso: id name Chesso 81db9a3 native, sha256 c7bee3484686f5d70f8ae65b301ba9b4150f0acbd67bfecb78c2c662d81b61af, the pin
+    S374-CHECK-OK near (nothing played; <sandbox>/clone/.tuning/s374_checks/check_near_20261211_032121 holds what this check wrote)
+PASS 4 S374 near before the drift stage: rc 1
+    SPRT-RUN-FAILED: S374 near: no <sandbox>/clone/.tuning/s126_boundary_candidate.env: S126_boundary.sh drift writes it, and this point plays only the binary that stage played
+PASS 5 S126 ltc before the drift stage: rc 1
+    SPRT-RUN-FAILED: S126 ltc: no <sandbox>/clone/.tuning/s126_boundary_candidate.env: the drift stage writes it, and this stage plays only the binary that stage played
+PASS 6 S126 drift, wrong bench: rc 1
+    SPRT-RUN-FAILED: S126 drift: <sandbox>/clone/.ref-builds/69622b6/build/src/chesso benches '4299093', not 4299092
+PASS 7 a refused drift wrote no candidate file
+PASS 8 S126 drift: reaches fastchess.sh against 1680439: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/1680439/build/src/chesso: id name Chesso 1680439 native, sha256 cb95391b82372ddc44c53bd46762f79434f6608c52363c603709442c940eb3bc, the pin
+    wrote       .tuning/s126_boundary_candidate.env: head=69622b6 bench=4299093 cand_sha256=9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    STUB-FASTCHESS CAND=69622b6 REF=1680439 ROUNDS=1000 TC=unset HASH=unset CONCURRENCY=12 OUT=<sandbox>/clone/.tuning/s126_drift_20261211_032125 cwd=<sandbox>/clone/.tuning/s126_drift_20261211_032125
+    SPRT-RUN-DONE stub <sandbox>/clone/.tuning/s126_drift_20261211_032125
+PASS 9 drift wrote head, bench and the candidate's sha256
+PASS 10 drift's preflight.txt holds the candidate's flags line and the compiler
+PASS 11 S126 drift relaunched on the same HEAD: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/1680439/build/src/chesso: id name Chesso 1680439 native, sha256 cb95391b82372ddc44c53bd46762f79434f6608c52363c603709442c940eb3bc, the pin
+    kept        .tuning/s126_boundary_candidate.env, which already names this binary
+    STUB-FASTCHESS CAND=69622b6 REF=1680439 ROUNDS=1000 TC=unset HASH=unset CONCURRENCY=12 OUT=<sandbox>/clone/.tuning/s126_drift_20261211_032126 cwd=<sandbox>/clone/.tuning/s126_drift_20261211_032126
+    SPRT-RUN-DONE stub <sandbox>/clone/.tuning/s126_drift_20261211_032126
+PASS 12 S374 near, a row appended to S267_drift.tsv after the drift stage: rc 1
+    SPRT-RUN-FAILED: S374 near: tracked files differ from HEAD: adocs/data/S267_drift.tsv
+PASS 13 S126 ltc, a row appended to S267_drift.tsv: rc 1
+    SPRT-RUN-FAILED: S126 ltc: tracked files differ from HEAD: adocs/data/S267_drift.tsv
+PASS 14 S374 near: reaches fastchess.sh against 81db9a3: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/81db9a3/build/src/chesso: id name Chesso 81db9a3 native, sha256 c7bee3484686f5d70f8ae65b301ba9b4150f0acbd67bfecb78c2c662d81b61af, the pin
+    STUB-FASTCHESS CAND=69622b6 REF=81db9a3 ROUNDS=1000 TC=unset HASH=unset CONCURRENCY=12 OUT=<sandbox>/clone/.tuning/s374_near_20261211_032130 cwd=<sandbox>/clone/.tuning/s374_near_20261211_032130
+    SPRT-RUN-DONE stub <sandbox>/clone/.tuning/s374_near_20261211_032130
+PASS 15 S126 ltc, a row appended to S374_drift_near.tsv after the near point: rc 1
+    SPRT-RUN-FAILED: S126 ltc: tracked files differ from HEAD: adocs/data/S374_drift_near.tsv
+PASS 16 S126 ltc: reaches fastchess.sh at 32+0.32, Hash 64: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/1680439/build/src/chesso: id name Chesso 1680439 native, sha256 cb95391b82372ddc44c53bd46762f79434f6608c52363c603709442c940eb3bc, the pin
+    STUB-FASTCHESS CAND=69622b6 REF=1680439 ROUNDS=1000 TC=32+0.32 HASH=64 CONCURRENCY=12 OUT=<sandbox>/clone/.tuning/s126_ltc_20261211_032132 cwd=<sandbox>/clone/.tuning/s126_ltc_20261211_032132
+    SPRT-RUN-DONE stub <sandbox>/clone/.tuning/s126_ltc_20261211_032132
+PASS 17 S126 check ltc, candidate file present: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    held        reference <sandbox>/clone/.ref-builds/1680439/build/src/chesso: id name Chesso 1680439 native, sha256 cb95391b82372ddc44c53bd46762f79434f6608c52363c603709442c940eb3bc, the pin
+    S126-CHECK-OK ltc (nothing played; <sandbox>/clone/.tuning/s126_boundary_checks/check_ltc_20261211_032133 holds what this check wrote)
+PASS 18 S374 near, the file's sha256 not the binary's: rc 1
+    SPRT-RUN-FAILED: S374 near: <sandbox>/clone/.ref-builds/69622b6/build/src/chesso is sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889, not cand_sha256 0000000000000000000000000000000000000000000000000000000000000000 from .tuning/s126_boundary_candidate.env
+PASS 19 S126 ltc, the file's sha256 not the binary's: rc 1
+    SPRT-RUN-FAILED: S126 ltc: <sandbox>/clone/.ref-builds/69622b6/build/src/chesso is sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889, not cand_sha256 0000000000000000000000000000000000000000000000000000000000000000 from .tuning/s126_boundary_candidate.env
+PASS 20 S126 ltc, the file names another HEAD: rc 1
+    SPRT-RUN-FAILED: S126 ltc: <sandbox>/clone/.tuning/s126_boundary_candidate.env names HEAD deadbee and HEAD is 69622b6: a commit landed between the boundary's runs
+PASS 21 S126 drift, the file names another HEAD: rc 1
+    SPRT-RUN-FAILED: S126 drift: <sandbox>/clone/.tuning/s126_boundary_candidate.env names HEAD deadbee and HEAD is 69622b6: a commit landed between the boundary's runs
+PASS 22 S374 near, a fourth key in the file: rc 1
+    SPRT-RUN-FAILED: S374 near: <sandbox>/clone/.tuning/s126_boundary_candidate.env: 'extra=1' is not head=, bench= or cand_sha256= with a bare value
+PASS 23 S126 ltc, TC in the environment: rc 1
+    SPRT-RUN-FAILED: S126 ltc: TC is set in the environment ('4+0.04'); this run is booked without it
+PASS 24 S374 near, GIT_CONFIG_COUNT in the environment: rc 1
+    SPRT-RUN-FAILED: S374 near: GIT_CONFIG_COUNT is set in the environment ('0'); this run is booked without it
+PASS 25 S126 drift, CXXFLAGS in the environment: rc 1
+    SPRT-RUN-FAILED: S126 drift: CXXFLAGS is set in the environment ('-O1'); this run is booked without it
+PASS 26 S374 near, a CCACHE_ variable in the environment: rc 1
+    SPRT-RUN-FAILED: S374 near: CCACHE_DISABLE is set in the environment ('1'); this run is booked without it
+PASS 27 S126 check ltc, LD_RUN_PATH in the environment: rc 1
+    S126-CHECK-FAILED: S126 ltc: LD_RUN_PATH is set in the environment ('/x'); this run is booked without it
+PASS 28 S374 check, ASM-ATT (no shell name) in the environment: rc 1
+    S374-CHECK-FAILED: S374 near: ASM-ATT is set in the environment ('as'); this run is booked without it
+PASS 29 S126 check drift, tools/forfeit_report.py moved: rc 1
+    S126-CHECK-FAILED: S126 drift: the harness or the build recipe moved since 81db9a3 (git log 81db9a3..HEAD -- fastchess.sh tools/forfeit_report.py cmake CMakeLists.txt: 3432d7a); the candidate would not be built and played as the near reference and S267's point were
+PASS 30 S374 near, tools/forfeit_report.py moved: rc 1
+    SPRT-RUN-FAILED: S374 near: the harness or the build recipe moved since 81db9a3 (git log 81db9a3..HEAD -- fastchess.sh tools/forfeit_report.py cmake CMakeLists.txt: 3432d7a); the candidate would not be built and played as the near reference and S267's point were
+PASS 31 S126 check drift, preflight.txt not writable: rc 1
+    S126-CHECK-FAILED: S126 drift: cannot write <sandbox>/clone/.tuning/s126_boundary_checks/check_drift_20261211_032148/preflight.txt
+PASS 32 S374 near, an argument: rc 1
+    SPRT-RUN-FAILED: S374 near: usage: <sandbox>/clone/adocs/data/S374_near_drift.sh near | check | banner <out> <console>
+PASS 33 S126, no stage: rc 1
+    SPRT-RUN-FAILED: S126 ?: usage: <sandbox>/clone/adocs/data/S126_boundary.sh [check] drift <bench> | [check] ltc | banner drift|ltc <out> <console>
+PASS 34 S126 drift, a tracked file edited: rc 1
+    SPRT-RUN-FAILED: S126 drift: tracked files differ from HEAD: DEV_MANUAL.md
+PASS 35 S374 near, an untracked file under src/: rc 1
+    SPRT-RUN-FAILED: S374 near: untracked files under src/, cmake/, tools/ or tests/: src/stray.cpp
+PASS 36 S374 near, the reference one byte longer: rc 1
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    SPRT-RUN-FAILED: S374 near: <sandbox>/clone/.ref-builds/81db9a3/build/src/chesso is sha256 dc12e32daad9fb8e562185022512592185cbda8c283947bb2a3120291a8eee88, not the pinned c7bee3484686f5d70f8ae65b301ba9b4150f0acbd67bfecb78c2c662d81b61af; nothing was played (git worktree remove --force <sandbox>/clone/.ref-builds/81db9a3, and decide before rebuilding: a rebuild is held to the same pin)
+PASS 37 S126 ltc, the reference one byte longer: rc 1
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    SPRT-RUN-FAILED: S126 ltc: <sandbox>/clone/.ref-builds/1680439/build/src/chesso is sha256 bd5ebf684ff77f990c1e36d8c59393f2c092ee7920ad8f978cf04dd615026a85, not the pinned cb95391b82372ddc44c53bd46762f79434f6608c52363c603709442c940eb3bc; nothing was played (git worktree remove --force <sandbox>/clone/.ref-builds/1680439, and decide before rebuilding: a rebuild is held to the same pin)
+PASS 38 S126 drift, the reference configured tune ON: rc 1
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    SPRT-RUN-FAILED: S126 drift: <sandbox>/clone/.ref-builds/1680439/build is not configured arch native, tune OFF; fastchess.sh would rebuild it
+PASS 39 S374 check, reference missing: rc 0
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    to build    reference <sandbox>/clone/.ref-builds/81db9a3/build/src/chesso (by the run, before its first game)
+    S374-CHECK-OK near (nothing played; <sandbox>/clone/.tuning/s374_checks/check_near_20261211_032156 holds what this check wrote)
+PASS 40 S374 near, reference missing, the build fails: rc 1
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    SPRT-RUN-FAILED: S374 near: building reference 81db9a3 failed; <sandbox>/clone/.tuning/s374_near_20261211_032158/build_81db9a3.log
+PASS 41 S374 near, reference missing, built to other bytes: rc 1
+    held        candidate <sandbox>/clone/.ref-builds/69622b6/build/src/chesso: id name Chesso 69622b6 native, bench 4299093, sha256 9e658ce344287bbe99ef210d2743e148a025db5755502878dea6b1f89a5fc889
+    SPRT-RUN-FAILED: S374 near: <sandbox>/clone/.ref-builds/81db9a3/build/src/chesso is sha256 25f38a726b0e82a227ccc56ee376b335907806ed1cf6cf80478ba83630883060, not the pinned c7bee3484686f5d70f8ae65b301ba9b4150f0acbd67bfecb78c2c662d81b61af; nothing was played (git worktree remove --force <sandbox>/clone/.ref-builds/81db9a3, and decide before rebuilding: a rebuild is held to the same pin)
+PASS 42 S374 banner, doctored S267 drift log: rc 0
+    S374-BANNER-OK near /x/s374_near_test head 69622b6
+PASS 43 S374 banner, reference line 1680439: rc 1
+    S374-BANNER-MISMATCH: S374 near: no line matching /^reference  81db9a3  2026-12-01$/ in <sandbox>/near_banner_wrong.console
+PASS 44 S374 banner, a load warning: rc 1
+    S374-BANNER-MISMATCH: S374 near: the harness warned of load in <sandbox>/near_banner_load.console
+PASS 45 S126 banner drift, S267's drift log: rc 0
+    S126-BANNER-OK drift /home/max/ws/chesso/.tuning/s267_drift_20261201_060743 head 81db9a3
+PASS 46 S126 banner ltc, S267's 32+0.32 log: rc 0
+    S126-BANNER-OK ltc /home/max/ws/chesso/.tuning/s267_ltc_20261201_101615 head 81db9a3
+PASS 47 S126 banner ltc given the drift log: rc 1
+    S126-BANNER-MISMATCH: S126 ltc: no line matching /^tc 32\+0\.32  hash 64  concurrency 12 of 12 cores$/ in adocs/data/S267_drift.log
+PASS 48 S126 banner drift, the file's sha256 not the binary's: rc 1
+    S126-BANNER-MISMATCH: S126 drift: <sandbox>/clone/.ref-builds/81db9a3/build/src/chesso is not cand_sha256
+
+S374-TEST: 48 of 48 passed

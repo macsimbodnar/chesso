@@ -19972,3 +19972,15 @@ Decision:     S418's proposals (1)(a) and (2)(a), taken by the owner on 2026-12-
               test without the lines is found by review.
 Why:          A later test author would work it out again, and a gate started from a hook has to follow the
               hook's repository.
+
+## DEC-422  2026-12-11  The boundary's scripts name commits by seven hex digits through git's environment, until S451 settles the harness's spelling
+Tags:         measurement, harness, drift, fastchess, git, s374, s126, s451, dec-258, dec-421
+Decision:     By the coordinator under the owner's delegation of engine matters, 2026-12-11, on S374's
+              implementer's proposal, held by its fast check. `adocs/data/S126_boundary.sh` and
+              `adocs/data/S374_near_drift.sh` export `core.abbrev=7` through `GIT_CONFIG_COUNT`, refusing a
+              caller that already sets git's configuration by the environment. `fastchess.sh` is unchanged
+              (DEC-421): under that setting it finds the references cached on 2026-12-01 under their
+              seven-digit names, each held to its recorded sha256, and builds the candidate with the same
+              spelling in its stamp. It stands until S451 settles how the harness spells a short name.
+Why:          `git rev-parse --short` prints eight digits here since 2026-12-10, and under eight no pinned
+              reference could be held to its recorded sha256 and the series' `ref` column would change.
