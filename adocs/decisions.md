@@ -20092,3 +20092,34 @@ Rejected:     (1) Widening to the two S152 scripts, the coordinator's recommenda
 Consequences: On the MacBook `test_s152_void_anchor`'s checks are not run; the fast suite's skips there are
               three, `test_s380_stage`, `test_s380_stage_run` and it. S152's reading scripts stay GNU-only,
               which no fast test reads red any more.
+
+## DEC-442  2026-12-11  The workstation's refactor step S440 takes the id S454: two machines had allocated S440
+Tags:         plan, ids, merge, macbook, refactor, s423, s440, s454, dec-440, dec-408
+Context:      The MacBook took S440 for its batch step on 2026-12-11, by the owner's word that ids taken there be
+              independent of the workstation's (DEC-440 (6)); DEC-440's Consequences left S422 to S439 to the
+              workstation. The workstation had reserved S440 to S450 for the refactor on 2026-12-10
+              (`81a3f8d5`'s `status.md`), S423 filed them in `93889755` and S451 to S453 came after, none of it
+              pushed, so the Mac's tree did not hold them. The merge of 2026-12-11 (`a841f010`) holds two step
+              files with the id S440: the Mac's, done, and the refactor's first, not started. `AGENTS.md` has
+              an id never reused and never renumbered; with two steps on one id, one of the two clauses gives
+              way.
+Decision:     By the coordinator, under the owner's leaving the merge to it ("lascio a te il merge"), and his to
+              reverse. The refactor's first step takes S454, the next free id after the merge: its file is
+              renamed and the live documents name it S454. The Mac's step keeps S440. Not edited, and to be
+              read with this entry: S423's record (its `plan_done/` file, `adocs/data/S423_findings.py`,
+              `S423_findings.txt`, `S423_refactor_analysis.md`), the sections of `status.md` the workstation
+              wrote on 2026-12-10 and the message of `93889755`. In them "S440" is the step now S454 and
+              "S440 to S450" is S454 and S441 to S450. In the sections of `status.md` written on the MacBook
+              and in the message of `aac4f667`, S440 is the Mac's step; the section on the merge and the
+              merge's message name both. No other id moves.
+Why:          The Mac's S440 is pushed, done and named by its commit's subject, two decisions, sixteen data
+              files, the tests and `DEV_MANUAL.md`; the refactor's is one unstarted file and a dozen lines.
+Rejected:     Renumbering the Mac's: it edits a `plan_done/` file and two of the owner's decisions, and a pushed
+              commit's subject would name another step. Both on one id: `tools/plan_prose_check.py` reads S440
+              as done and `adocs/data/S358_archive_table.py` as not started, each without a word (the merge's
+              fast check), and every later citation is ambiguous. Rewriting S423's record to S454: a done
+              step's record is history, and `S423_findings.txt` is its script's output at a named commit.
+Consequences: The next step id is S455 and the next decision DEC-443; DEC-425 to DEC-439 stay unallocated.
+              S454's step file cites `S423_findings.txt`'s rows by the label they carry there, S440. Ranges
+              reserved by word did not hold, since an unpushed allocation is invisible to the other machine:
+              how two machines take ids at once is put to the owner.

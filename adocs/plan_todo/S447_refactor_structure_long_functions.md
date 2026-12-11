@@ -18,7 +18,7 @@ reach the attack tables, at 14 sites of `src/bitboard.cpp` alone (`adocs/data/S4
 
 ## Order and price
 
-After S440 to S446 and the owner's word at S446's checkpoint; before S448. Nothing pending touches these functions
+After S454, S441 to S446 and the owner's word at S446's checkpoint; before S448. Nothing pending touches these functions
 then.
 
 Counted work: 152 mutants anchor in the S447 rows' lines at `2f874677`, most of them in `negamax_at` and

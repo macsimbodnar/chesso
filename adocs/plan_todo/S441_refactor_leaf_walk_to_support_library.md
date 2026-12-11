@@ -25,10 +25,10 @@ outside `src/` (its loader, "is outside `src/`"), `tools/object_identity.py` bui
 
 ## Order and price
 
-Second, after S440: both edit `src/search.hpp` (S440's comment commit and this step's one comment naming the walk's
+Second, after S454: both edit `src/search.hpp` (S454's comment commit and this step's one comment naming the walk's
 path). It starts after S126's landing and S351 have landed: both of their uncommitted diffs touch
 `tests/CMakeLists.txt`, which this step edits. Of the pending steps whose `touches:` name `src/search.hpp`, only
-S440 comes before it (S444 and S447 follow), and S386, whose `touches:` name `src/` whole, follows it. It creates
+S454 comes before it (S444 and S447 follow), and S386, whose `touches:` name `src/` whole, follows it. It creates
 the support library S446 later fills.
 
 Proof class: a tool change first (a guard test and its killed mutant), then a move, by object identity of every

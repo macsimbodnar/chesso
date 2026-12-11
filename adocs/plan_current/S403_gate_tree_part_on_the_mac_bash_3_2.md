@@ -398,7 +398,8 @@ the pull, and it is also the first reading of S440's forms on bash 5.2, GNU tool
 
 One item, written on the workstation on 2026-12-10 after the MacBook had pulled `c1f26a2`: the session above did
 not have it and took no reading of it. It stood after (12) in the workstation's copy of this file and is set
-here unchanged, so that nothing above it moves. It is owed on the MacBook, on a tree that holds S422.
+here unchanged, so that nothing above it moves. It is owed on the MacBook, on a tree that holds S422. No item
+(13) stands in this file: the number is S420's, and S420's landing writes it.
 
 - (14) S422 made `test_tuner_gradient`'s five finite-difference cases take each column's difference row by row,
   `central_difference()`, and hold the mean of each case's squared residuals within 64 ulps of `error_range()`'s

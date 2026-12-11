@@ -64,7 +64,7 @@ Ten names occur in code of `src/`, `tests/` and `tools/` only at their definitio
 and declaration, and `is_debug` is written and never read (the record's name check). The owner's dead debug helpers
 go and `print_nice_board` and `print_move` stay (DEC-408 (5)); `passed_w_pawns_masks` and `passed_b_pawns_masks`
 are S411's first (its goal derives them), and this step removes them if they are still read by nothing. The search's and the
-transposition table's dead code is S440's and is not repeated here.
+transposition table's dead code is S454's and is not repeated here.
 
 Proof as above: INV-6 at every commit; a comment-only commit by `tools/object_identity.py` instead, and a mutant
 whose anchor a removal moves is re-anchored and shown killed. The rules of `DEV_MANUAL.md`'s "Code style of the
