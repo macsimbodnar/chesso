@@ -1,0 +1,160 @@
+input     start_hpp sha256 c1d4e4ce52ada0f9... /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.hpp
+input     start_vector sha256 04ac8b0f0a25b592... /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.vector
+input     fit_hpp sha256 858d3a6527b9607f... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp
+input     fit_vector sha256 6bc174433ba19b66... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.vector
+input     fit_command sha256 744aa09e04736948... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/command.txt
+input     fit_read sha256 616db753c131685d... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/read.txt
+input     decided sha256 1f5ae3ca1d7c3a3e... /home/max/ws/chesso/.tuning/s126/l2/fit/decided.txt
+input     movement_fit sha256 a8335a25ad14b31b... /home/max/ws/chesso/.tuning/s126/l2/fit/movement.txt
+input     fixed_start sha256 21e0a18f985bead3... /home/max/ws/chesso/.tuning/s126/l2/fit/fixed_start.txt
+input     fixed_cand sha256 95eff70add1e180e... /home/max/ws/chesso/.tuning/s126/l2/fit/fixed_candidate.txt
+input     frozen_tuner sha256 1b42bef6c7367da4... /home/max/ws/chesso/.tuning/s126/l2/fit/bin/tuner
+input     frozen_census sha256 9c97a62b64f21443... /home/max/ws/chesso/.tuning/s126/l2/fit/bin/margin_census
+input     corpus sha256 8edc7167d34657c0... /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv
+input     holdout sha256 bc41d9ae30848944... /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv
+input     ties sha256 27eead627761c9f3... /home/max/ws/chesso/.tuning/s126/l2/pre/ties/ties.txt
+input     audit_pre sha256 300f8d5b48564f43... /home/max/ws/chesso/.tuning/s126/l2/pre/audit/report.txt
+input     set_guard sha256 49995f6b6d47c886... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/guard/sample.tsv
+input     set_side sha256 34fdfd605dec89a2... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/side/sample.tsv
+input     set_fixed sha256 bc41d9ae30848944... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/fixed/sample.tsv
+input     k_guard sha256 2dcd5ebd8dc54f08... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/guard/k.txt
+input     k_side sha256 0dbe5957e4fd12e3... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/side/k.txt
+input     k_fixed sha256 f3345181056e1b09... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/fixed/k.txt
+input     qs_train sha256 d8107153e7bcf663... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.train
+input     view_qs sha256 faef5cd415abfb99... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+input     view_root sha256 c2182a342c447b2b... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.root.validation
+input     view_pv sha256 9d7d4df3657f2ab2... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.pv.validation
+input     ids_dec373 sha256 1312964640a3d2ba... /home/max/ws/chesso/.tuning/s126/corpus/ids.tsv
+input     ids_h sha256 121cea5289398cd8... /home/max/ws/chesso/.tuning/s126/l2/corpus/ids.tsv
+input     verify_fit sha256 a92b8e0fd12809f4... /home/max/ws/chesso/.tuning/verify_fit.py
+S126-CLOSE-DONE inputs every input holds its sha256; nothing written
+input     corpus sha256 8edc7167d34657c0... /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv
+input     holdout sha256 bc41d9ae30848944... /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv
+input     frozen_tuner sha256 1b42bef6c7367da4... /home/max/ws/chesso/.tuning/s126/l2/fit/bin/tuner
+input     start_hpp sha256 c1d4e4ce52ada0f9... /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.hpp
+input     fit_hpp sha256 858d3a6527b9607f... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp
+input     movement_fit sha256 a8335a25ad14b31b... /home/max/ws/chesso/.tuning/s126/l2/fit/movement.txt
+input     verify_fit sha256 a92b8e0fd12809f4... /home/max/ws/chesso/.tuning/verify_fit.py
+build     /home/max/ws/chesso/build-tune: id 'Chesso 2b1d30a2 native tune', built at 2b1d30a2 (sources HEAD 2b1d30a2's), bench 4299093; verify_fit: 1214 parameters compared, 1214 identical to the emitted header
+K at the start, the fit's frozen tuner, margin 275: 1.3083 (reproduces the 1.3083 held)
+K at the candidate, HEAD's tuner, margin 300: 1.3076
+K at the candidate, HEAD's tuner, margin 275, deciding nothing: 1.3077
+scale     K_start (margin 275) / K_cand (margin 300) 1.0005; K_cand / K_start 0.9995
+beside    K_start / K_cand, both at margin 275, deciding nothing: 1.0005
+S122      K_cand / 1.2302 (S122 at 7fe9f89) 1.0629; K_cand / 1.2171 (S122 candidate) 1.0744
+pieces    PAWN 84 -> 99, KNIGHT 371 -> 376, BISHOP 352 -> 345, ROOK 519 -> 525, QUEEN 983 -> 1011
+candidate trace: 6064697 rows, 251382184 entries (41.45 a row), 7.6 s; 0 differ from evaluate(), the clamp binds on 8620
+candidate start: train 0.080553  validation 0.079383
+S126-CLOSE-DONE k K_cand 1.3076 (start 1.3083), /home/max/ws/chesso/.tuning/s126/close/k
+input     holdout sha256 bc41d9ae30848944... /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv
+input     fit_vector sha256 6bc174433ba19b66... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.vector
+input     fit_hpp sha256 858d3a6527b9607f... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp
+input     fit_read sha256 616db753c131685d... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/read.txt
+input     fixed_start sha256 21e0a18f985bead3... /home/max/ws/chesso/.tuning/s126/l2/fit/fixed_start.txt
+input     fixed_cand sha256 95eff70add1e180e... /home/max/ws/chesso/.tuning/s126/l2/fit/fixed_candidate.txt
+input     verify_fit sha256 a92b8e0fd12809f4... /home/max/ws/chesso/.tuning/verify_fit.py
+build     /home/max/ws/chesso/build-tune: id 'Chesso 2b1d30a2 native tune', built at 2b1d30a2 (sources HEAD 2b1d30a2's), bench 4299093; verify_fit: 1214 parameters compared, 1214 identical to the emitted header
+landed    the engine's exact score at its own constants: mse 0.079375 1283495 rows; fit.vector reads the same, game for game
+start     the fit's fixed_start.txt (f75e546's constants, the frozen census): mse 0.081200 1283495 rows
+rounded   the fit's fixed_candidate.txt (fit.vector, the frozen census): mse 0.079375 1283495 rows
+float     the fit's own print: validation 0.081218 -> 0.079386 (start -> float best)
+gain      start -> landed: gain landed +0.00182498 0.00011482 11548 1283495
+beside    at K_cand 1.3076, deciding nothing: mse 0.079371 1283495 rows
+S126-CLOSE-DONE exact mse 0.079375, /home/max/ws/chesso/.tuning/s126/close/exact
+input     corpus sha256 8edc7167d34657c0... /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv
+input     audit_pre sha256 300f8d5b48564f43... /home/max/ws/chesso/.tuning/s126/l2/pre/audit/report.txt
+input     fit_hpp sha256 858d3a6527b9607f... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp
+input     verify_fit sha256 a92b8e0fd12809f4... /home/max/ws/chesso/.tuning/verify_fit.py
+build     /home/max/ws/chesso/build: id 'Chesso 2b1d30a2 native', built at 2b1d30a2 (sources HEAD 2b1d30a2's), bench 4299093; verify_fit: 1214 parameters compared, 1214 identical to the emitted header
+audit-check /home/max/ws/chesso/.tuning/s126/close/audit/report.txt: the rule's whole design 1166 of 1214, the free set 1084 of 1131, nullity 47: 32 dead, 7 gauges, 8 levels
+audit-check: free set read 1131 columns, rank 1084, nullity 47, span 47
+audit-check: 24 collinearity lines, the highest space count at 0.960435
+audit-check: pass
+== identities, the candidate then the pre-fit report
+identities: rank over the rationals exactly 1166 of 1214, nullity 48, every null direction listed above
+identities: the free set under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak: 1131 columns, rank modulo 2^61-1 1084, nullity 47; 32 zero columns, 7 gauges the tuner holds and 8 mobility levels its projection holds span 47 of it: every null direction of the free set is a dead column or one the tuner holds
+pre-fit   identities: rank over the rationals exactly 1166 of 1214, nullity 48, every null direction listed above
+pre-fit   identities: the free set under --free material,psqt,mobility,king_safety.shield,king_safety.files,passed_pawns,pawn_structure,piece_placement.bishop_pair,piece_placement.rook_open,piece_placement.rook_half_open,piece_placement.trapped,passed_advance,passed_kings,candidate_passers,isolated_backward,isolated_files,phalanx,supported,weak_unopposed,threat_pawn,threat_piece,threat_minor,hanging_piece,hanging_pawn,threat_king,threat_push,ks_checks,ks_weak,ks_storm,ks_curve.core,ks_curve.checks,ks_curve.weak: 1131 columns, rank modulo 2^61-1 1084, nullity 47; 32 zero columns, 7 gauges the tuner holds and 8 mobility levels its projection holds span 47 of it: every null direction of the free set is a dead column or one the tuner holds
+== collinearity, the candidate | the pre-fit report
+collinearity: R^2 of a term column on the piece-square columns it overlaps, 202157 rows (every 30th)|collinearity: R^2 of a term column on the piece-square columns it overlaps, 202157 rows (every 30th)
+bishop pair        R^2 0.509137  on bishop psqt, 64 columns|bishop pair        R^2 0.509137  on bishop psqt, 64 columns
+rook open          R^2 0.238495  on rook+pawn psqt, 128 columns|rook open          R^2 0.238495  on rook+pawn psqt, 128 columns
+rook half-open     R^2 0.164978  on rook+pawn psqt, 128 columns|rook half-open     R^2 0.164978  on rook+pawn psqt, 128 columns
+bad bishop         R^2 0.624136  on bishop+pawn psqt, 128 columns|bad bishop         R^2 0.624136  on bishop+pawn psqt, 128 columns
+bishop rammed      R^2 0.164983  on bishop+pawn psqt, 128 columns|bishop rammed      R^2 0.164983  on bishop+pawn psqt, 128 columns
+trapped minor      R^2 0.406374  on knight+bishop+pawn psqt, 192 columns|trapped minor      R^2 0.406374  on knight+bishop+pawn psqt, 192 columns
+trapped rook       R^2 0.177841  on rook+king psqt, 128 columns|trapped rook       R^2 0.177841  on rook+king psqt, 128 columns
+passer bucket 0    R^2 0.225064  on pawn psqt, 64 columns|passer bucket 0    R^2 0.225064  on pawn psqt, 64 columns
+passer bucket 1    R^2 0.219141  on pawn psqt, 64 columns|passer bucket 1    R^2 0.219141  on pawn psqt, 64 columns
+passer bucket 2    R^2 0.288959  on pawn psqt, 64 columns|passer bucket 2    R^2 0.288959  on pawn psqt, 64 columns
+passer bucket 3    R^2 0.305488  on pawn psqt, 64 columns|passer bucket 3    R^2 0.305488  on pawn psqt, 64 columns
+passer bucket 4    R^2 0.694879  on pawn psqt, 64 columns|passer bucket 4    R^2 0.694879  on pawn psqt, 64 columns
+outpost knight 4   R^2 0.182976  on knight+pawn psqt, 128 columns|outpost knight 4   R^2 0.182976  on knight+pawn psqt, 128 columns
+outpost knight 5   R^2 0.255463  on knight+pawn psqt, 128 columns|outpost knight 5   R^2 0.255463  on knight+pawn psqt, 128 columns
+outpost knight 6   R^2 0.273030  on knight+pawn psqt, 128 columns|outpost knight 6   R^2 0.273030  on knight+pawn psqt, 128 columns
+outpost knight 78  R^2 0.081090  on knight+pawn psqt, 128 columns|outpost knight 78  R^2 0.081090  on knight+pawn psqt, 128 columns
+outpost exchange   R^2 0.077026  on knight+pawn psqt, 128 columns|outpost exchange   R^2 0.077026  on knight+pawn psqt, 128 columns
+outpost hole       R^2 0.541334  on knight+pawn psqt, 128 columns|outpost hole       R^2 0.541334  on knight+pawn psqt, 128 columns
+outpost flank      R^2 0.172029  on knight+pawn psqt, 128 columns|outpost flank      R^2 0.172029  on knight+pawn psqt, 128 columns
+outpost bishop     R^2 0.200338  on bishop+pawn psqt, 128 columns|outpost bishop     R^2 0.200338  on bishop+pawn psqt, 128 columns
+outpost reach      R^2 0.119700  on knight+pawn psqt, 128 columns|outpost reach      R^2 0.119700  on knight+pawn psqt, 128 columns
+space count        R^2 0.960435  on pawn psqt, 64 columns|space count        R^2 0.960435  on pawn psqt, 64 columns
+space open         R^2 0.548430  on pawn psqt, 64 columns|space open         R^2 0.548430  on pawn psqt, 64 columns
+space pieces       R^2 0.746164  on pawn psqt, 64 columns|space pieces       R^2 0.746164  on pawn psqt, 64 columns
+S126-CLOSE-DONE audit the rule passes at the candidate, /home/max/ws/chesso/.tuning/s126/close/audit
+input     corpus sha256 8edc7167d34657c0... /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv
+input     start_vector sha256 04ac8b0f0a25b592... /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.vector
+input     fit_vector sha256 6bc174433ba19b66... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.vector
+input     frozen_census sha256 9c97a62b64f21443... /home/max/ws/chesso/.tuning/s126/l2/fit/bin/margin_census
+input     set_guard sha256 49995f6b6d47c886... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/guard/sample.tsv
+input     set_side sha256 34fdfd605dec89a2... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/side/sample.tsv
+input     set_fixed sha256 bc41d9ae30848944... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/fixed/sample.tsv
+input     k_guard sha256 2dcd5ebd8dc54f08... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/guard/k.txt
+input     k_side sha256 0dbe5957e4fd12e3... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/side/k.txt
+input     k_fixed sha256 f3345181056e1b09... /home/max/ws/chesso/.tuning/s126/l2/fit/guard/fixed/k.txt
+input     fit_hpp sha256 858d3a6527b9607f... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp
+input     verify_fit sha256 a92b8e0fd12809f4... /home/max/ws/chesso/.tuning/verify_fit.py
+build     /home/max/ws/chesso/build-tune: id 'Chesso 2b1d30a2 native tune', built at 2b1d30a2 (sources HEAD 2b1d30a2's), bench 4299093; verify_fit: 1214 parameters compared, 1214 identical to the emitted header
+posthoc C1 queen 21-27 pairs onto their row (post hoc): mobility_queen_mg[21] cos 0.854 w 0.416 +32/-59 -> +37/-62; mobility_queen_mg[22] cos 0.874 w 0.408 +49/-69 -> +38/-61; mobility_queen_mg[23] cos 0.906 w 0.379 +100/-100 -> +37/-62; mobility_queen_mg[24] cos 0.906 w 0.373 +97/-113 -> +27/-72; mobility_queen_mg[25] cos 0.943 w 0.351 +274/-151 -> +62/-37; mobility_queen_mg[26] cos 0.912 w 0.351 +274/-151 -> +63/-36; mobility_queen_mg[27] cos 0.969 w 0.328 +274/-151 -> +55/-44
+posthoc C2 near-collinear pairs apart from their row (post hoc): psqt_mg[king][6] cos 0.855 w 0.184 +211/-99 -> -43/-42; psqt_mg[king][7] cos 0.833 w 0.220 -580/+73 -> -72/-70; mobility_queen_mg[25] cos 0.943 w 0.351 +274/-151 -> +62/-37; mobility_queen_mg[26] cos 0.912 w 0.351 +274/-151 -> +63/-36; mobility_queen_mg[27] cos 0.969 w 0.328 +274/-151 -> +55/-44
+posthoc C3 N1's pairs collapsed (post hoc): mobility_queen_mg[25] cos 0.943 w 0.351 +274/-151 -> -2/-2; mobility_queen_mg[26] cos 0.912 w 0.351 +274/-151 -> -2/-2; mobility_queen_mg[27] cos 0.969 w 0.328 +274/-151 -> -11/-11
+posthoc C4 every far pair collapsed (post hoc): psqt_mg[pawn][8] cos 0.639 w 0.295 +255/-165 -> -41/-41; psqt_mg[pawn][9] cos 0.601 w 0.312 +245/-155 -> -30/-30; psqt_mg[pawn][10] cos 0.633 w 0.324 +245/-155 -> -26/-26; psqt_mg[pawn][11] cos 0.673 w 0.318 +308/-139 -> +3/+3; psqt_mg[pawn][12] cos 0.661 w 0.303 +307/-147 -> -10/-10; psqt_mg[pawn][13] cos 0.544 w 0.307 +323/-153 -> -7/-7; psqt_mg[pawn][14] cos 0.519 w 0.313 +318/-180 -> -24/-24; psqt_mg[pawn][15] cos 0.560 w 0.294 +309/-191 -> -44/-44; and 5 more
+counterfactuals: start /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.vector, candidate /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.vector, margin 300
+set guard: /home/max/ws/chesso/.tuning/s126/l2/fit/guard/guard/sample.tsv at K 1.1431; gain candidate-over-start +0.00157327 0.00009970 11690 1297601
+set side: /home/max/ws/chesso/.tuning/s126/l2/fit/guard/side/sample.tsv at K 1.1074; gain candidate-over-start +0.00150765 0.00009875 11568 1270756
+set fixed: /home/max/ws/chesso/.tuning/s126/l2/fit/guard/fixed/sample.tsv at K 1.1239; gain candidate-over-start +0.00169046 0.00010359 11548 1283495
+set fresh (guard+side pooled): gain candidate-over-start +0.00154081 0.00007017 23258 2568357
+
+group C1 queen 21-27 pairs onto their row (post hoc): 14 columns, sum |move| 1894, the largest mobility_queen_mg[25] 79->353, mobility_queen_mg[26] 79->353, mobility_queen_mg[27] 79->353, mobility_queen_eg[25] -22->-173
+   guard    e +0.00000160 +/- 0.00000122  (+1.31 errors)
+   side     e +0.00000006 +/- 0.00000117  (+0.05 errors)
+   fixed    e +0.00000050 +/- 0.00000106  (+0.47 errors)
+   fresh    e +0.00000084 +/- 0.00000085  (+0.99 errors): moved at flat gain; inside 1.645 errors
+
+group C2 near-collinear pairs apart from their row (post hoc): 10 columns, sum |move| 2238, the largest psqt_mg[king][7] 661->81, mobility_queen_mg[25] 79->353, mobility_queen_mg[26] 79->353, mobility_queen_mg[27] 79->353
+   guard    e +0.00000534 +/- 0.00000266  (+2.01 errors)
+   side     e +0.00000600 +/- 0.00000289  (+2.07 errors)
+   fixed    e +0.00001002 +/- 0.00000432  (+2.32 errors)
+   fresh    e +0.00000567 +/- 0.00000196  (+2.89 errors): earns on the fresh samples; past 1.645 errors
+
+group C3 N1's pairs collapsed (post hoc): 6 columns, sum |move| 1275, the largest mobility_queen_mg[25] 79->353, mobility_queen_mg[26] 79->353, mobility_queen_mg[27] 79->353, mobility_queen_eg[25] -22->-173
+   guard    e +0.00000102 +/- 0.00000104  (+0.99 errors)
+   side     e +0.00000021 +/- 0.00000091  (+0.23 errors)
+   fixed    e +0.00000021 +/- 0.00000081  (+0.26 errors)
+   fresh    e +0.00000062 +/- 0.00000069  (+0.90 errors): moved at flat gain; inside 1.645 errors
+
+group C4 every far pair collapsed (post hoc): 26 columns, sum |move| 5833, the largest psqt_mg[king][7] 661->81, psqt_mg[pawn][13] 39->362, psqt_mg[pawn][14] 32->350, psqt_mg[pawn][15] 82->391
+   guard    e +0.00028094 +/- 0.00004499  (+6.24 errors)
+   side     e +0.00034377 +/- 0.00004565  (+7.53 errors)
+   fixed    e +0.00046186 +/- 0.00005020  (+9.20 errors)
+   fresh    e +0.00031203 +/- 0.00003205  (+9.74 errors): earns on the fresh samples; past 1.645 errors
+rule      C2's pairs did not move apart at flat gain:    fresh    e +0.00000567 +/- 0.00000196  (+2.89 errors): earns on the fresh samples; past 1.645 errors
+S126-CLOSE-DONE collinear C2's pairs did not move apart at flat gain:    fresh    e +0.00000567 +/- 0.00000196  (+2.89 errors): earns on the fresh samples; past 1.645 errors
+input     start_hpp sha256 c1d4e4ce52ada0f9... /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.hpp
+input     fit_hpp sha256 858d3a6527b9607f... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp
+input     movement_fit sha256 a8335a25ad14b31b... /home/max/ws/chesso/.tuning/s126/l2/fit/movement.txt
+input     verify_fit sha256 a92b8e0fd12809f4... /home/max/ws/chesso/.tuning/verify_fit.py
+start     pre/k/k.hpp is 162777c's constants: 1214 parameters compared, 1214 identical to the emitted header
+movement: 43 groups, 0 zeroed, 0 frozen moved
+S126-CLOSE-DONE movement movement: 43 groups, 0 zeroed, 0 frozen moved; for the tree: /home/max/ws/chesso/.tuning/s126/close/movement/S126_movement.txt
+S126-CLOSE-CHAIN-DONE

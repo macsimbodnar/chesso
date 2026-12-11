@@ -689,13 +689,22 @@ file_row('src/bitboard.cpp',
               'tests/test_search.cpp writes the same generator out twice more (F10)')
 file_row('src/eval_tables.hpp',
          'written here; piece values and piece-square tables fitted by tools/tuner over '
-         'chesso self-play (S083: 6226944 rows of S082\'s pool, 137998 games at 100000 '
-         'nodes a move), the queen re-anchored by .tuning/reanchor.py',
-         'DEC-016, DEC-105, DEC-304, DEC-307; accept (4) of S385',
+         'chesso self-play: since d011b158 S126\'s T0 fit, tools/tuner built at f75e546 '
+         'over 6064697 qs-leaf rows of 132716 games of S122\'s corpus at 100000 nodes a '
+         'move, less DEC-373\'s games and DEC-381 (4)\'s (adocs/data/S126_l2_filter.txt, '
+         'adocs/data/S126_refit.sh CORPUS_COMMAND), K 1.3083 fitted at the start and held '
+         '(adocs/data/S126_l2_k.log), LAZY_EVAL_MARGIN 300 (src/search_params.hpp), '
+         'held-out error 0.081218 before and 0.079386 at the best epoch on S122\'s fixed '
+         'set\'s qs view less DEC-381 (4)\'s games, the tuner\'s smooth score (S126\'s step '
+         'file, adocs/data/S126_close_short.log)',
+         'DEC-016, DEC-105, DEC-371, DEC-387, DEC-406; accept (4) of S385',
          finding='F18',
-         note='first written by hand from positional principles, fitted since S028; the '
-              'fit header\'s stamp (engine 8555e6d, corpus sha256 2e0e3de9...) read on '
-              'the machine, not tracked. phase_value {0, 1, 1, 2, 4, 0}, summing to '
+         note='first written by hand from positional principles, fitted since S028; from '
+              'S083 to d011b158 S083\'s fit on S082\'s pool, the queen re-anchored by '
+              '.tuning/reanchor.py (DEC-304, DEC-307); T0\'s header (fit.hpp, sha256 '
+              '858d3a65...) is under .tuning/, not tracked, and its stamp\'s engine f75e546 '
+              'and corpus sha256 8edc7167... are in adocs/data/S126_l2_k.log. '
+              'phase_value {0, 1, 1, 2, 4, 0}, summing to '
               'GAME_PHASE_MAX 24, is unfitted and no origin is stated for it anywhere: '
               'written as phase_values by 97e1273 (2026-08-08, S009), moved here by '
               '2fcb15b (2026-08-09) (F18)')

@@ -8977,9 +8977,10 @@ still holds on 2026-11-03. S253's, S117's and S262's (`1ec6e89`, `2900cfe`,
 **A fitted material value only means anything together with its own tables.**
 `QUEEN` read 716 in the second fit's constants, re-anchored, against the 1067
 that shipped before the fit and the 1148 the fit itself produced, and none of
-the three is comparable with the others. S076's paste kept 716. Since S083's
-paste (`01222f3`, 2026-10-25) the file reads 983: S083's fit gave 710, and its
-re-anchoring moved 273 onto it (DEC-307).
+the three is comparable with the others. S076's paste kept 716. From S083's
+paste (`01222f3`, 2026-10-25) the file read 983: S083's fit gave 710, and its
+re-anchoring moved 273 onto it (DEC-307). Since S126's landing (`d011b158`) it
+reads 1011, the fit's own value.
 Since S275 a fit with material and psqt both free holds, per piece, the sum of
 its `psqt_mg` and `psqt_eg` squares together where it started, and the define
 carries any change in what the piece is worth, so a define fitted that way does
@@ -10228,7 +10229,10 @@ executed the run. The first fit was delegated for that single run and recorded
 as DEC-034 rather than left implicit; the second suspension in a day is what
 said the rule did not fit.
 
-That fit is the one in `eval_tables.hpp` today: 1490839 positions, K = 1.1141
+That fit, S028's, was the first in `eval_tables.hpp`; the file's fit today is
+the one the provenance record's row for it names
+(`adocs/data/S385_provenance.py`, `src/eval_tables.hpp`'s row). S028's:
+1490839 positions, K = 1.1141
 fitted from the data, held-out error 0.113852 to 0.108043, stopped at epoch
 11200 on patience. It measured +188.74 +/- 32.21 Elo over 438 games. Both error
 figures were taken under the row-level split S066 replaced, so neither is

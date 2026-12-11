@@ -1,0 +1,74 @@
+# S126's per-group movement (DEC-371 (7)), re-derived 2026-12-11T21:47:23+01:00 by adocs/data/S126_refit.py movement
+# from pre/k/k.hpp (162777c's constants, verify_fit on its src/) to T0's fit.hpp (sha256 858d3a65..., this tree's
+# constants since d011b158, verify_fit 1214 of 1214); byte for byte the fit's own movement.txt
+# (sha256 a8335a25ad14b31bcccf159e685a7e2cd780f8dfb27474d88e675e67f471a243).
+group                             cols         L2  largest  moved>=1  free
+material                             5      33.45       28         5  free
+psqt                               768    1353.47      580       724  free
+mobility                           132     809.53      274       132  free
+king_safety.attackers               10       0.00        0         0  frozen
+king_safety.shield                   4       3.00        2         3  free
+king_safety.files                    4      14.00        9         4  free
+passed_pawns                        10     249.03      192        10  free
+pawn_structure                       6      13.38       10         6  free
+piece_placement.bishop_pair          2      31.91       27         2  free
+piece_placement.rook_open            2      22.36       22         2  free
+piece_placement.rook_half_open       2      15.52       15         2  free
+piece_placement.bad_bishop           4       0.00        0         0  frozen
+piece_placement.trapped              4      64.48       46         4  free
+tempo                                2       0.00        0         0  frozen
+passed_advance                      24      62.35       42        23  free
+passed_kings                        24      57.97       40        21  free
+candidate_passers                   10      32.92       29        10  free
+isolated_backward                    2       8.54        8         2  free
+isolated_files                      14      21.07        9        13  free
+doubled_files                       14       0.00        0         0  frozen
+backward_ranks                       6       0.00        0         0  frozen
+phalanx                             12      29.19       17        12  free
+supported                           10      48.02       36        10  free
+weak_unopposed                       2       1.41        1         2  free
+threat_pawn                          8      51.51       31         8  free
+threat_piece                        10      64.02       39         9  free
+threat_minor                         4      14.07       13         3  free
+hanging_piece                        8      21.75       17         8  free
+hanging_pawn                         2       3.61        3         2  free
+threat_king                          8      97.62       83         8  free
+threat_push                          8      26.91       18         6  free
+ks_checks                            8      17.15       12         7  free
+ks_weak                              2       5.83        5         2  free
+ks_defenders                         2       0.00        0         0  frozen
+ks_storm                            14      36.84       17        13  free
+ks_curve.core                       12     122.29       97        12  free
+ks_curve.checks                      8      46.54       34         8  free
+ks_curve.weak                        2      24.70       23         2  free
+ks_curve.defenders                   2       0.00        0         0  frozen
+mopup                                6       0.00        0         0  frozen
+endgame_scale                       13       0.00        0         0  frozen
+outposts                            18       0.00        0         0  frozen
+space                                6       0.00        0         0  frozen
+pieces    PAWN 84 -> 99, KNIGHT 371 -> 376, BISHOP 352 -> 345, ROOK 519 -> 525, QUEEN 983 -> 1011
+curve     ks_curve_mg[constant] -96 -> -193  free
+curve     ks_curve_mg[knight attackers] 132 -> 127  free
+curve     ks_curve_mg[bishop attackers] 111 -> 107  free
+curve     ks_curve_mg[rook attackers] 123 -> 109  free
+curve     ks_curve_mg[queen attackers] 175 -> 229  free
+curve     ks_curve_mg[zone attacks] -17 -> 9  free
+curve     ks_curve_mg[knight checks] 55 -> 52  free
+curve     ks_curve_mg[bishop checks] 55 -> 89  free
+curve     ks_curve_mg[rook checks] 30 -> 58  free
+curve     ks_curve_mg[queen checks] 73 -> 75  free
+curve     ks_curve_mg[weak] 73 -> 50  free
+curve     ks_curve_mg[defenders] 0 -> 0  frozen
+curve     ks_curve_eg[constant] 229 -> 244  free
+curve     ks_curve_eg[knight attackers] -34 -> -20  free
+curve     ks_curve_eg[bishop attackers] -13 -> -4  free
+curve     ks_curve_eg[rook attackers] -9 -> -6  free
+curve     ks_curve_eg[queen attackers] -512 -> -546  free
+curve     ks_curve_eg[zone attacks] 15 -> 8  free
+curve     ks_curve_eg[knight checks] -39 -> -51  free
+curve     ks_curve_eg[bishop checks] -25 -> -24  free
+curve     ks_curve_eg[rook checks] -1 -> 7  free
+curve     ks_curve_eg[queen checks] 39 -> 37  free
+curve     ks_curve_eg[weak] -5 -> 4  free
+curve     ks_curve_eg[defenders] 0 -> 0  frozen
+movement: 43 groups, 0 zeroed, 0 frozen moved

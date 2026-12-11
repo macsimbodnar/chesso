@@ -20152,3 +20152,47 @@ Consequences: Between about 14.5 M rows (109.5 a game, the fast check's sample o
               and 15.03 M (113.3 a game, from the preparation's records), against the corpus's 6064697; the run
               prints each step's counts. Pre-registered in S126's step file, with the script and its estimates,
               before any stage but `inputs` ran.
+
+## DEC-444  2026-12-11  S126's density finding: the landed refit stays, S126 closes on it, and the full-density fit is filed as S457; whether it is played before the release is the owner's
+Tags:         evaluation, tuning, refit, density, corpus, holdout, sprt, phases, close-out, release, s126, s457,
+              s122, dec-371, dec-443, dec-392, dec-394, dec-265, dec-381
+Context:      DEC-371 (1) pre-registered the density reading, "every qs row of the same training games", deciding
+              nothing "unless it beats 46 a game by more than S083's m, 0.000082, a finding for the coordinator".
+              S126's pre-registration of 2026-12-11 fixed it as the landed fit's own command on those rows, and
+              DEC-443 narrowed the rows to those the corpus's preparation admits. It ran on 2026-12-11 after
+              that pre-registration (`adocs/data/S126_close_readings.sh`, stage
+              `density`; console `adocs/data/S126_close_density.log`): 14550543 rows of exactly the corpus's 132716
+              games, 109.6 a game, against the landed fit's 6064697, which `corpus_split.py`'s `sample` caps at 46
+              a game; the fit's frozen tuner, the same start, K and frozen groups; stopped on patience, best epoch
+              4400 of a 20000 cap. On the early stop's file (1283495 rows of 11548 games) the engine's exact score
+              reads 0.079375 for the landed fit and 0.078629 for the density fit: d = +0.00074526 +/- 0.00010566,
+              jackknifed by game. A finding.
+Decision:     By the coordinator under the owner's delegation of engine matters, as DEC-371 was, and his to reverse.
+              (1) **The landed refit stays as played, and S126 closes on it.** Its SPRT, its landing and its
+              boundary readings are not re-opened.
+              (2) **Nothing lands on the loss figure.** d is a held-out loss over qs rows, not strength. The same
+              file stopped each fit and reads both; that file is itself a view at about 111 rows a game, so the
+              reading cannot by itself tell "more rows help" from "a weighting of games nearer the view's"; and
+              it is one fit from one start.
+              (3) **The finding is filed as its own step, S457**: the full-density fit as a candidate against
+              HEAD, guarded on fresh games as DEC-371 (1) guarded the landed fit, with readings pre-registered
+              that separate rows from weighting, and decided by one SPRT. What each outcome of that SPRT means is S457's pre-registration's to state
+              before a game is played.
+              (4) **S457 is not started by this decision.** DEC-392 (1), the owner's, made S126 the release's
+              only strength work, and DEC-394 (4), written on that ruling, says "the next fit of the hand-crafted
+              evaluation is phase three's". A second strength step before the release changes the first and
+              amends the second, and is his. The question is put to him in DEC-265's form. Until he rules, S457
+              stands in part IV of the Open list, carried out of phase one by name (DEC-394).
+              (5) **The stage's outputs are kept whole** under `.tuning/` until S457 closes or is dropped; the
+              fitted header is named by its sha256 in S126's step file.
+Why:          The reading was pre-registered to be acted on, and a held-out gain nine times its threshold earns
+              a test by games; but strength is decided by games and not by a loss, and which strength work the
+              release takes was ruled by the owner.
+Rejected:     Landing the density fit on the held-out figure: MEASUREMENT. Re-opening S126 for it: the step's
+              SPRT measured the landed fit, and its close owes only the readings. Starting S457 on the general
+              authorization to proceed: that covers the recorded plan, and DEC-392 (1) and DEC-394 (4) are part
+              of it. Dropping
+              the finding: DEC-371 (1) named it one before the data.
+Consequences: S126's close records the reading and cites this decision. S457's step file is written from a
+              design pass and lands in `plan_todo/` with its entry in part IV. The next step id is S458 (S455
+              case 74's counts, S456 S420's filler, S457) and the next decision DEC-445.

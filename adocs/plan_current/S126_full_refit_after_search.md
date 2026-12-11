@@ -1,7 +1,7 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt; the landing by route 4 (2026-12-11): src/eval_tables.hpp, src/evaluation.cpp, src/search_params.hpp (the played diff's bytes), tests/ (the goldens and the fixture's two pairs), adocs/data/S126_*, adocs/data/S102_coverage_rows.cpp, adocs/data/S124_coverage_rows.cpp, adocs/data/S170_cases.tsv, adocs/data/README.md, adocs/plan_todo/S399_tuner_split_reads_the_game_id.md, DEV_MANUAL.md, MANUAL.md, this file; the close's pre-registration (2026-12-11, no src/, no run but `inputs`): adocs/data/S126_close_readings.sh, adocs/data/README.md, this file
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt; the landing by route 4 (2026-12-11): src/eval_tables.hpp, src/evaluation.cpp, src/search_params.hpp (the played diff's bytes), tests/ (the goldens and the fixture's two pairs), adocs/data/S126_*, adocs/data/S102_coverage_rows.cpp, adocs/data/S124_coverage_rows.cpp, adocs/data/S170_cases.tsv, adocs/data/README.md, adocs/plan_todo/S399_tuner_split_reads_the_game_id.md, DEV_MANUAL.md, MANUAL.md, this file; the close's pre-registration (2026-12-11, no src/, no run but `inputs`): adocs/data/S126_close_readings.sh, adocs/data/README.md, this file; the close's readings (2026-12-11, no src/, no run): adocs/data/S126_close_short.log, adocs/data/S126_close_density.log, adocs/data/S126_movement.txt, adocs/data/README.md, adocs/data/S385_provenance.py, DEV_MANUAL.md, MANUAL.md, this file; the comment commit (2026-12-11, comment only): src/eval_tables.hpp, adocs/data/S423_findings.py, adocs/data/S423_findings.txt, adocs/data/README.md, adocs/plan_todo/S386_code_clean_up_before_the_version.md
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
@@ -2340,6 +2340,224 @@ refit stays as played whatever the readings print. The stamp follows once all si
 below lists beside them. Not read: `eval_spread` at the candidate, which the research pass named and DEC-371 did not
 take.
 
+### The readings at the close, taken 2026-12-11
+
+Placed after their pre-registration and before the accepts walk, which cites them. Written from the recorded outputs;
+nothing was re-run for this section.
+
+**The run.** The coordinator ran `adocs/data/S126_close_readings.sh` from the main checkout on HEAD `2b1d30a2` (its
+`src/` is `d011b158`'s), as one detached chain of the stages `inputs`, `k`, `exact`, `audit`, `collinear` and `movement`
+in that order, launched 21:43:19. The chain's console is `adocs/data/S126_close_short.log`, byte for byte (160 lines,
+sha256 `918500ed...`). It ends `S126-CLOSE-CHAIN-DONE`, each stage before it ending `S126-CLOSE-DONE`. `inputs` held
+29 of 29 pinned inputs, the 29th `.tuning/verify_fit.py` (`a92b8e0f...`). Each stage that reads a build printed the same
+proof first: `id 'Chesso 2b1d30a2 native'` (`build`, for `audit`) or `'... native tune'` (`build-tune`, for `k`,
+`exact` and `collinear`), built at `2b1d30a2` with HEAD's sources, bench 4299093, and `verify_fit` 1214 of 1214
+identical to T0's emitted header (`fit.hpp`, sha256 `858d3a65...`). The stage records are under the main checkout's
+`.tuning/s126/close/<stage>/`; each one named below carries its sha256. **None of the five is a finding.**
+
+- **`k`** (DEC-371 (4), (7); `.tuning/s126/close/k/k.txt`, sha256 `5b5dcdba...`, 21:43:23). The fit's frozen tuner
+  (sha256 `1b42bef6...`, built at `f75e546`), zero epochs at margin 275 on the training corpus, gave **1.3083**. That
+  reproduces the K the fit held: `adocs/data/S126_l2_k.log` reads K 1.3083, the clamp binding on 9518 rows, start train
+  0.081926 and validation 0.081219, and the reproduction reads the same four (`.tuning/s126/close/k/reproduce.log`,
+  sha256 `db48220d...`). HEAD's tune build at margin 300, K at the candidate: **K_cand 1.3076**. At margin 275, deciding
+  nothing: 1.3077. The scale reading, K_start (margin 275) over K_cand (margin 300): **1.0005** (K_cand over K_start
+  0.9995). Beside it, both at margin 275: 1.0005. K_cand over S122's 1.2302 (DEC-371's context) is 1.0629, and over
+  S122's candidate's 1.2171 (`adocs/data/S122_kcheck.txt`) is 1.0744. The five piece values from the fit's movement
+  reading: PAWN 84 -> 99, KNIGHT 371 -> 376, BISHOP 352 -> 345, ROOK 519 -> 525, QUEEN 983 -> 1011. At the candidate's
+  own constants the trace reads 0 rows that differ from `evaluate()`, and the clamp binds on 8620 of 6064697 rows
+  (0.142 %, as `adocs/data/S126_goldens.txt` section 3 reads). Before: DEC-379 (c) read the first candidate's global K
+  ratio as 1.002. **Outcome: a scale reading with no outcome, as pre-registered.** What it does not show: the scale by
+  phase. One global K near 1.0005 is compatible with K moving in opposite directions by phase, and the selection's
+  `scale.txt` reads exactly that (below). The 1.0005 also mixes two changes, the margin and the constants; the second
+  ratio, at 275 on both sides, isolates the constants and reads the same.
+- **`exact`** (DEC-371 (7); `.tuning/s126/close/exact/exact.txt`, sha256 `3eb2650e...`, 21:44:46). This is
+  `margin_census` from HEAD's tune build, run on the early stop's file (`fixed_qs.tsv`, the fixed set's qs view less
+  H's games, 1283495 rows of 11548 games) at K 1.3083 and margin 300. At the engine's own constants it reads **mse
+  0.079375**, and `fit.vector`'s census reads the same game for game (the stage requires it). The other figures on the
+  same file:
+
+  | what | read by | mse |
+  |---|---|---|
+  | start, `f75e546`'s constants | the fit's census (`fixed_start.txt`) | 0.081200 |
+  | rounded vector | the fit's census (`fixed_candidate.txt`) | 0.079375 |
+  | start, then the best epoch's float vector | the tuner (`read.txt`) | 0.081218, then 0.079386 |
+
+  The gain from start to landed, jackknifed by game (`adocs/data/S126_refit.py` `gain_of`), is **+0.00182498 +/-
+  0.00011482** over 11548 games, the held-out figure the walk below already gives. At K_cand 1.3076, deciding nothing:
+  0.079371. **Outcome: a record with no outcome, as pre-registered.** The two instruments do not compute the same
+  score. The tuner's figures are `tools/tuner_trace.hpp` `error_range` over `smooth`, the tuner's continuous score. The
+  census's are the engine's integer score, `tools/tuner_trace.hpp` `exact_parts`, held to `evaluate()` row by row. At
+  the start, one vector read by both at K 1.3083, they differ by 0.000018 (0.081218 against 0.081200). At the rounded
+  vector, both at K 1.3076, the smooth score reads 0.079383 (`.tuning/s126/close/k/candidate.log`, sha256 `f783fd7a...`)
+  and the exact 0.079371 (the "beside" line above; `.tuning/s126/close/exact/landed_kcand.log`, sha256 `232f63bc...`),
+  0.000012 apart. So the rounded vector's exact 0.079375 reading 0.000011 under the float best's smooth 0.079386 is
+  about the size of the two scores' difference at one vector, and does not show a gain from rounding. What it does not
+  show: anything outside the fixed set's qs rows, and anything about play.
+- **`audit`** (DEC-371 (5), (7); `.tuning/s126/close/audit/audit.txt`, sha256 `a98eeba2...`; `check.txt`
+  `be651ae5...`; `report.txt` `f10996ca...`; 21:44:56). This is `tools/feature_audit` from HEAD's Release build over
+  the training corpus with the refit's free names, `--no-columns`, judged by `adocs/data/S126_audit_check.py`. The
+  checker read the free set as **1131 columns at rank 1084, nullity 47, spanned by 32 dead columns, 7 gauges and 8
+  levels**, and the whole design as 1166 of 1214. It found 24 collinearity lines; the highest is `space count` at
+  R^2 0.960435, on a frozen group, under 0.99. It printed **`audit-check: pass`**. The rank and nullity lines and
+  every collinearity line read the same as the pre-fit report's (`adocs/data/S126_l2_audit.txt`: rank 1084, nullity
+  47). By `diff`, `report.txt` differs from the pre-fit report in 17 lines only: the trace line's clamp count (8620
+  against 9518), three identities lines (the design check's and the linearisation check's row samples and worst
+  differences, X'X's largest diagonal), and the 13 `endgame_scale` support lines. **Outcome: the rule passes;
+  nothing follows. Not a finding.** What it does not show: how far any column moved (`movement`), whether a move
+  earns (`collinear`), and the linear five against the curve (DEC-371 (14)), which `feature_audit` does not read and
+  which was read before the fit only.
+- **`collinear`** (DEC-371 (5); `.tuning/s126/close/collinear/collinear.txt`, sha256 `e1c4547f...`; `pairs.txt`, 598
+  pairs, `6ff4cd6f...`; 21:46:23). This is `S126_phase3_rows`, compiled against HEAD's tune trace library (binary
+  `3db8e255...`, source `adocs/data/S126_phase3_rows.cpp`, `a13be2c2...`), with the fit's frozen census scoring the
+  counterfactuals at margin 300. The sets are guard (K 1.1431), side (K 1.1074) and fixed (K 1.1239); fresh is guard
+  and side pooled. Over the 598 pairs, **C2** (near-collinear, cos >= 0.80, moved apart by 200 or more against their
+  row) holds **5 pairs, 10 columns**:
+
+  | pair | cos | moves, mg/eg |
+  |---|---|---|
+  | `psqt_mg[king][6]` | 0.855 | +211/-99 |
+  | `psqt_mg[king][7]` | 0.833 | -580/+73 |
+  | `mobility_queen_mg[25]` | 0.943 | +274/-151 |
+  | `mobility_queen_mg[26]` | 0.912 | +274/-151 |
+  | `mobility_queen_mg[27]` | 0.969 | +274/-151 |
+
+  Collapsing them onto their rows, fresh reads **e +0.00000567 +/- 0.00000196 (+2.89 errors)**: |e| > se, so C2, read
+  whole as the rule reads it, did not move apart at flat gain. Beside it, deciding nothing: C1, the queen's pairs 21 to
+  27 collapsed onto their row, prints "(+0.99 errors): moved at flat gain"; C3, the queen's 25 to 27 collapsed outright,
+  prints "(+0.90 errors): moved at flat gain"; C4, every far pair collapsed (13 pairs, 26 columns; the 8 the line prints
+  are pawn-table cells under cos 0.80), +9.74. C1 and C3 collapse C2's three queen pairs (C1 to the same values as C2,
+  +62/-37, +63/-36 and +55/-44, with the queen's 21 to 24 added; C3 outright). So the tables show the queen's three
+  reading flat without the two king squares, which lays C2's margin past one error to `psqt_mg[king][6]` and `[7]`. What
+  they do not show: no group collapses the two king squares alone, and none the queen's three at C2's values without 21
+  to 24, so the split is read across groups that differ by more than the king squares. The rule reads C2 whole; C1 and
+  C3 decide nothing. The candidate over the start on the three sets reads guard +0.00157327 +/- 0.00009970, side
+  +0.00150765 +/- 0.00009875 and fixed +0.00169046 +/- 0.00010359, each equal to the guard reading's
+  (`.tuning/s126/l2/fit/guard/reading.txt`, sha256 `57e90da5...`, which `adocs/data/S126_sprt.sh`'s header quotes for
+  guard and fixed). **Outcome: C2, read whole, is non-empty with |e| > se: by the rule, not a finding.** The rule's
+  words for that case, "nothing moved apart at flat gain", overstate it: the queen's three read flat alone (C3 collapses
+  the three alone, +0.90 errors; C1 holds them with the queen's 21 to 24, +0.99). Before: phase 3 read the first
+  candidate's queen pairs at a cost of +0.0000547 (7.3 errors) and its king squares as flat at a stake under 1e-5
+  (DEC-380 (7)). That was a different vector, so it is set beside this reading and not compared with it. What it does
+  not show: each pair's own worth (one group is collapsed at a time), and any pair below cos 0.80, which does not count
+  by the rule.
+- **`movement`** (DEC-371 (7)). This is `adocs/data/S126_refit.py` `movement` over the start's header (`pre/k/k.hpp`,
+  `verify_fit` against `162777c`'s `src/`, 1214 of 1214) and the candidate's. No build. The result is
+  `adocs/data/S126_movement.txt` in the tree (sha256 `5cd05ab7...`; its header states it is byte for byte the fit's own
+  `movement.txt`, `a8335a25...`, and the stage checks that). It reads **43 groups, 0 zeroed, 0 frozen moved**: psqt
+  L2 1353.47, largest 580, 724 of 768 moved by 1 or more; mobility L2 809.53, largest 274, 132 of 132; every frozen
+  group 0. The five piece values are as in `k`. **Outcome: a record with no outcome, as pre-registered.** It equals
+  what the walk below quoted from the fit's reading. What it does not show: whether a move earns (`collinear`).
+- **`density`** (DEC-371 (1) as DEC-443 narrows it; `.tuning/s126/close/density/density.txt`, sha256 `f08181de...`).
+  Launched 21:48:16 by the coordinator, alone after the chain; it ended at 23:06:12 with `S126-CLOSE-DONE density
+  FINDING`. Its console is `adocs/data/S126_close_density.log`, byte for byte (30 lines, sha256 `677b0c08...`). It reads
+  no build of HEAD. Its two binaries are the fit's frozen tuner (`1b42bef6...`, built at `f75e546`) and frozen census
+  (`9c97a62b...`), and it held all 13 of its pinned inputs, both binaries among them, before writing any output.
+  - **The rows** (`rows.txt`, sha256 `d43277a0...`): the three views 4085841 rows, 2740969 positions; in, 15857005 rows
+    of 138000 games, 225877 of them on a validation position (S122's `sample.txt` dropped 225877); (1) 1208046 rows of
+    5275 listed games leave (5308 ids listed); (2) 98416 rows of the rest leave for a validation position, from 9310
+    games, and 9 games keep no row; (3) 0 rows leave. Kept: **14550543 rows of 132716 games, the corpus's game set
+    exactly**, 109.6 rows a game, inside the inferred 14.5 M to 15.03 M at its low end, as the fast check's sample
+    (109.5) said. The rows file is `.tuning/s126/close/density/qs_train_l2.tsv`, sha256 `0fcee1fb...`.
+  - **The command** is T0's round-2 command (`command.txt`, sha256 `744aa09e...`) with only `--data` and the two outputs
+    changed. The stage builds it so, and compared token by token the two differ in those three paths only: `--holdout`
+    the early stop's file, `--k 1.3083 --margin 300`, Adam at lr 1, `--lambda 0`, `--hold-levels`, the six ties, cap
+    20000, report 100, patience 20, 12 threads.
+  - **The fit** (`fit/fit.log`, sha256 `0c954e94...`): the trace reads 0 of 14550543 rows differing from `evaluate()`,
+    with the clamp binding on 8647; 1125 free, gauges 7 of 7 and levels 8 of 8, as T0. Start: train 0.081488, validation
+    0.081218. Best epoch **4400**: train 0.079044, validation **0.078616**. It stopped on patience at epoch 6400, 20
+    reports after the best, under the 20000 cap, so no `density80000` is owed. Wall time 1 h 17 m 20 s, from the
+    record's header (21:48:50) to the fit's outputs (23:06:09), inside the 1 h 7 m to 1 h 35 m expected. The input
+    checks and the filter before it took 33 s (the launch at 21:48:16 to `rows.txt` at 21:48:49).
+  - **The reading**, by the frozen census on the early stop's file (1283495 rows of 11548 games) at K 1.3083 and margin
+    300 (`density_census.log`, sha256 `899ea7d4...`; `gain.txt`, `0e69ceb2...`). T0 reads mse **0.079375**
+    (`fixed_candidate.txt`) and the density fit **0.078629**. d = loss(T0) - loss(density) is **+0.00074526 +/-
+    0.00010566**, jackknifed by game over 11548 games and 1283495 rows, against S083's m 0.000082.
+
+  T0 beside it, each figure from the fit's own record (T0's `read.txt` and the `exact` stage above). The games are
+  counted by datagen's game id: 132716 is the corpus's count (`adocs/data/S126_l2_filter.txt`, its `after` line), which
+  the density stage's filter matches. T0's own fit log prints 132713 games, because the tuner starts a game where the
+  ply does not rise and never reads the id, so 3 consecutive games whose plies rise across the boundary are merged
+  (S399's step file, "Why"); the density fit's log prints 132716.
+
+  | | T0, `corpus.tsv` | density, `qs_train_l2.tsv` |
+  |---|---|---|
+  | training rows, games by id, rows a game | 6064697, 132716, 45.7 | 14550543, 132716, 109.6 |
+  | start, the tuner: train / validation | 0.081924 / 0.081218 | 0.081488 / 0.081218 |
+  | best epoch, stop | 3800, patience | 4400, patience |
+  | best, the tuner: train / validation | 0.080544 / 0.079386 | 0.079044 / 0.078616 |
+  | the engine's exact score on the early stop's file | 0.079375 | 0.078629 |
+
+  The start's validation is 0.081218 on both sides: the same constants, on the same file, at the same K and margin. The
+  two train figures are on different rows and are not compared. **Outcome: d > 0.000082, so a finding (DEC-371 (1)).**
+  In the marker's words: "the density reading at 20000 epochs beats 46 a game by +0.00074526, more than m 0.000082".
+  **Ruled by DEC-444: the landed refit stays as played and S126 closes on it; the finding is filed as its own step,
+  S457, the full-density fit as a candidate against HEAD, guarded on fresh games and decided by one SPRT. S457 is not
+  started by the decision: whether it is played before the release is put to the owner, since DEC-392 (1) made S126 the
+  release's only strength work and DEC-394 (4) made the next fit of the hand-crafted evaluation phase three's, and until
+  he rules it is carried out of phase one by name (DEC-394).**
+  The density fit's header and vector stay under `.tuning/` for S457 and are not tracked here: `fit/fit.hpp` sha256
+  `f75dfab506dc81875820393138373e5b08faed30432048dad3ca99b847ff6605`, `fit/fit.vector` sha256
+  `283412f5b74f9425c761876d64303fc801dfbb3be07ef92b81dbd88718f9f457`.
+
+  What it does not show:
+  - Strength. It is a held-out loss over qs rows. No game was played with the density fit, and nothing here says how it
+    plays.
+  - A reading independent of the stop. The early stop's file chose each fit's best epoch and then reads both fits. That
+    is the same on both sides, so the comparison is like for like, but neither figure is out of sample for its stop.
+  - Why the density fit reads lower. The early stop's file holds every qs row of its games: 111.1 rows a game (1283495
+    of 11548; S122's whole qs view, 1384182 rows of 12000 games, is 115.3, `adocs/data/S126_l2_filter.txt`). The density
+    file holds 109.6 rows a game. T0's corpus holds at most 46 a game (`corpus_split.py sample --per-game 46`,
+    `adocs/data/S122_corpus.sh`'s `PER_GAME`), 45.7 on average. So T0's corpus weighs its games nearly evenly, while the
+    density file and the file that reads it both weigh each game by its count of qs rows. The reading cannot by itself
+    tell "more rows" from "a weighting of games nearer the view's".
+  - How far a second fit would move it. This is one fit from one start. No seed enters it: with `--holdout` the tuner
+    leaves `--seed` unused (`tools/tuner.cpp`'s usage), and its header's `seed 1` names nothing drawn. The error above
+    is over the reading file's games, not over draws of training games or of fits.
+
+**The three readings that need no run.**
+
+- **K per phase and the score slope** (DEC-379 (3), carried by DEC-387 (6)). This is a copy of a recorded reading,
+  not a new one: the selection's `.tuning/s126/l2/select/fit/scale.txt` (sha256 `1a60281b...`), written 2026-12-04
+  11:37 by `adocs/data/S126_refit.sh` `select` on the tune build at `fbae561`. It covers S122's side sample less H's
+  games and less every row on a training position, 1270756 rows. The start is `f75e546`'s constants, HEAD before the
+  landing; the candidate is T0:
+
+  ```
+  scale fit: 1270756 rows; K on the set: start 1.1195, candidate 1.1375, ratio start/candidate 0.9842
+     phase bucket              0-3     4-7    8-11   12-15   16-19   20-23      24
+     rows share              0.112   0.257   0.138   0.093   0.091   0.174   0.135
+     slope cand on start     0.883   0.947   1.002   1.032   1.057   1.090   1.014
+     K per bucket, start     0.712   1.043   1.371   1.372   1.323   1.278   1.104
+     K per bucket, cand      0.830   1.107   1.360   1.323   1.263   1.194   1.079
+  ```
+
+  The file's remaining four lines are the |score| quantiles and the two gains: each vector at its own single K,
+  +0.00152266 +/- 0.00009915; each at its own K per phase bucket, +0.00096203 +/- 0.00009033, the selection's figure.
+  The candidate's scores fall against the start's at low phase (slope 0.883 at phase 0 to 3) and rise at high phase
+  (1.090 at 20 to 23), the direction DEC-379 (c) read on the first candidate at 0.79 and 1.155.
+- **DEC-371 (7)'s truncation bound.** The bound DEC-371 (7) names is 3.875 (3 x 23/24 + 1 while the curve is live and
+  tempo 0, S122's phase 2), a bound on the raw difference between the tuner's smooth score and the engine's exact one.
+  `adocs/data/S126_goldens.txt` section 10 read it on the paste over S083's corpus (6226944 rows, not T0's corpus):
+  the largest raw difference is 3.736308, under 3.875. The scan's own worst, the taperings' loss alone since DEC-355
+  (`tools/tuner_trace.hpp` `taperings_loss`), is 2.875, with 0 rows past their own bound (`tools/tuner_trace.hpp`
+  `truncation_bound`).
+- **`eval_spread` at the candidate** is not owed by DEC-371's words and was not read; the research pass named it.
+
+**The manuals and the provenance record**, read for K, the pawn's and the queen's values and the fit's corpus. Two
+sentences the landing made false are corrected. In `MANUAL.md`'s known-bugs entry on the reported score, the constants
+"have been refitted twice since" now names S126 as the third refit. In `DEV_MANUAL.md`, "the file reads 983" for
+`QUEEN` now reads 1011 since `d011b158`. Two more were false before the close and are corrected by the coordinator's
+ruling. `DEV_MANUAL.md`'s "That fit is the one in `eval_tables.hpp` today", false since S065, now says it was S028's,
+the first, and that the file's fit today is the one the provenance record's row names. `adocs/data/S385_provenance.py`'s
+row for `src/eval_tables.hpp` named S083's fit and the re-anchored queen; it now names T0's fit (tuner `f75e546`,
+6064697 rows of 132716 games, K 1.3083, `LAZY_EVAL_MARGIN` 300, held out 0.081218 to 0.079386), each figure with
+its tracked source, and keeps S083's fit in its note. `adocs/data/S385_provenance.tsv` is that script's table at
+`7f54092` and stays as written: it no longer reproduces from the script at that commit, and has not since rows
+were added after it. The rest stands: the corpus paragraph "Since S126 the corpus the shipping weights descend from" (K
+1.3083, `f75e546`, 6064697 rows, 132716 games); `MANUAL.md`'s pawn at 99 since S126 in `QsFutilityMargin`'s and
+`ProbCutMargin`'s rows, and `CorrHistMax` 0 to 99; code-style rule 15's "the pawn is 84 at line 17", which is pinned
+to `2f874677`.
+
 ### The accepts at the close, 2026-12-11, one by one
 
 The header's `accepts:` as the 2026-12-01 amendment replaces it clause by clause (DEC-371, DEC-373), with DEC-376,
@@ -2355,9 +2573,12 @@ DEC-387 and DEC-393 read into it. Each against what exists now.
 - *The held-out figure* (DEC-371 (1), DEC-387 (3)): early stopping on the fixed set's qs view less H's games, the fixed
   file read beside it (+0.00182498 +/- 0.00011482 and +0.00203970); S122's side sample beside it (+0.00096203 +/-
   0.00009033 by game in the selection). **Holds.** *The density reading*, every qs row of the same training games, read
-  beside the candidate (DEC-371 (1)): **not taken.** `adocs/data/S126_refit.sh`'s header says "Nor the density reading
-  of DEC-371 (1), every qs row of the training games: unbuilt", phase 2's "Still unbuilt or unrun" says the same, and no
-  later section or run output reads it.
+  beside the candidate (DEC-371 (1)), as DEC-443 narrows it: **read, a finding.** The density fit, on 14550543 rows of
+  exactly the corpus's 132716 games, stopped on patience at best epoch 4400. On the early stop's file it reads 0.078629
+  against T0's 0.079375: d +0.00074526 +/- 0.00010566 by game over 11548 games, more than m 0.000082, **a finding**
+  (DEC-371 (1)), **ruled by DEC-444**: the landed refit stays as played and S126 closes on it; the finding is filed as
+  S457, not started, its place before the release put to the owner (DEC-392 (1)) and carried out of phase one by name
+  until he rules (DEC-394) (`density`, "The readings at the close, taken 2026-12-11").
 - *The provenance stamp* (S077): the emitted header names engine `f75e546`, the corpus's sha256, rows and bytes, K,
   seed, split and freeze list (`fit.hpp`, sha256 `858d3a65...`, named in `adocs/data/S126_goldens.txt`'s header).
   **Holds.**
@@ -2367,29 +2588,34 @@ DEC-387 and DEC-393 read into it. Each against what exists now.
   0.081218 -> 0.079386, train 0.081924 -> 0.080544" (the fit's `read.txt`): converged by patience before the cap.
   **Holds.**
 - *A group driven to zero* (DEC-371 (7)): the fit's movement reading prints "movement: 43 groups, 0 zeroed, 0 frozen
-  moved", and the fit's zeroed-group stop (`S126_refit.sh`, `STOP zeroed`) did not fire. **Holds.**
+  moved", and the fit's zeroed-group stop (`S126_refit.sh`, `STOP zeroed`) did not fire; re-derived at the close as
+  `adocs/data/S126_movement.txt`, the same table byte for byte. **Holds.**
 - *(2) the freeze*: 1125 free, 6 tied, 18 shipped constants frozen and the 65 that do not ship (section "What the refit
   fitted"). **Holds.** *(3) and (12)*: `--hold-levels`, "levels 8 of 8 mobility levels held by projection" in the
   emitted header. **Holds.** *(4)*: K 1.3083 fitted once at HEAD's constants and held (`adocs/data/S126_l2_k.log`); the
   audit before the fit, rank 1084 and nullity 47 as DEC-376 (1) restates it (`adocs/data/S126_l2_audit.txt`). Those
-  clauses hold; the clause "re-read at the candidate as the scale reading" (`kcheck` form) is not taken (see (7)).
-  **(4) does not hold.**
+  clauses hold; the clause "re-read at the candidate as the scale reading" (`kcheck` form) is read at the close:
+  the frozen tuner reproduces 1.3083, K_cand 1.3076 at margin 300, K_start over K_cand 1.0005, beside the five piece
+  values (`k`, "The readings at the close, taken 2026-12-11"). **Holds.**
   *(5) and (14)*: the audit and the linear five's R^2 before the fit (largest 0.9916 on the filtered corpus, frozen, the
-  restart's item 2; phase 2's `adocs/data/S126_ks_r2.txt`) **hold**; after the fit, a near-collinear pair moved apart at
-  flat gain is the coordinator's reading of the movement file by `S126_refit.sh`'s header, and no record of that reading
-  is in the tree. *(13)*: the six shipped ties, 6 cells tied (`adocs/data/S126_ties.txt`). **Holds.** *(6)*: the
-  margin's fixed point, round 1 at 275 picking 300, round 2 holding 300; the clamp binds on 0.142 % of rows against the
-  1.000 % stop (`adocs/data/S126_goldens.txt` section 3). **Holds.**
+  restart's item 2; phase 2's `adocs/data/S126_ks_r2.txt`) **hold**; after the fit, `collinear` read C2's 5 pairs at
+  fresh e +0.00000567 +/- 0.00000196, past one error, so, read whole as the rule reads it, C2 did not move apart at flat
+  gain (the queen's three read flat: C3 collapses them alone, C1 holds them with the queen's 21 to 24, both deciding
+  nothing), and `audit` at the candidate passes the rule written before the fit, rank 1084 and nullity 47 (both in "The
+  readings at the close, taken 2026-12-11"; neither a finding). **Hold.** *(13)*: the six shipped ties, 6 cells tied
+  (`adocs/data/S126_ties.txt`). **Holds.** *(6)*: the
+  margin's fixed point, round 1 at 275 picking 300, round 2 holding 300; the clamp binds on
+  0.142 % of rows against the 1.000 % stop (`adocs/data/S126_goldens.txt` section 3). **Holds.**
 - *(7) Reported before and after.* In the tree: K (held, so no ratio at the fit); the fixed set's loss at the start
   (0.081219 held out, restart section) and the gain at the decided vector; the gain on both side samples by game; the
   five piece values; the margin and its bound share; the truncation bound and `truncation_scan`'s worst
-  (`adocs/data/S126_goldens.txt` section 10: 102 rows past 2.8, worst 2.875, 0 past their own bound). Per group the L2,
-  the largest move and the columns moved by 1 or more exist in the fit's `movement.txt` (gitignored, 43 groups) and not
-  in the tree. **Not read at all:** K re-read at the candidate (`kcheck` form) and so K's ratio (DEC-371 (4), (7)); the
-  held-out loss at the rounded vector as the engine's exact score (`kcheck`'s census); `feature_audit` at the candidate.
-  `S126_refit.sh`'s header lists all three as the paste's ("NOT HERE, the paste's ... K re-read at the candidate
-  (`kcheck`), ... feature_audit at the candidate"), and neither the paste chain of 2026-12-04, the landing's preparation
-  nor this landing read them; no output of them is under the run directory. **Does not hold.**
+  (`adocs/data/S126_goldens.txt` section 10: 102 rows past 2.8, worst 2.875, 0 past their own bound), with the bound
+  3.875 now stated beside them. Read at the close (each in "The readings at the close, taken 2026-12-11"): per group
+  the L2, the largest move and the columns moved by 1 or more, `adocs/data/S126_movement.txt`; K re-read at the
+  candidate and its ratio, 1.3076 and 1.0005 (`k`); the held-out loss at the rounded vector as the engine's exact
+  score, 0.079375 against 0.081200 at the start and the float best's 0.079386 (`exact`); `feature_audit` at the
+  candidate, passing (`audit`); and, from DEC-379 (3), K per phase and the score slope copied from the selection's
+  `scale.txt`. Before the close none of the first four was in the tree. **Holds.**
 - *(8)*: the filter replaces relabelling; the games adjudicated at 2000 cp stay and are counted (phase 5, item 1).
   **Holds.**
 - *(9) Guards*: every golden by its script (`adocs/data/S126_goldens.txt` sections 1 to 15); the owner's stops held
@@ -2413,24 +2639,28 @@ DEC-387 and DEC-393 read into it. Each against what exists now.
   terms' family rule (DEC-259) binds no new term: no term is added (`excludes:`).
 - *`excludes:`*: no term added or changed. **Holds.**
 
-**Not closed.** Three accepts do not hold: DEC-371 (1) (the density reading), (4) (K re-read at the candidate) and (7)
-(K at the candidate and its ratio, the engine's exact-score loss at the rounded vector, `feature_audit` at the
-candidate); and the after-fit collinearity reading of (5) has no record in the tree. They are not re-worded or waived
-here. The coordinator's ruling of 2026-12-11: every reading DEC-371 pre-registered is read before the stamp, none is
-dropped. The step stays in `plan_current/` with no `done:` stamp until all of the following are in the tree.
+**Not closed.** Every accept is read. DEC-371 (1)'s density reading is a finding, ruled by DEC-444 (`density` in "The
+readings at the close, taken 2026-12-11"; the walk's *The held-out figure*). (4), (5)'s after-fit check and (7), which
+did not hold when this walk was first written, are read at the close and hold (above).
+None is re-worded or waived here. The coordinator's ruling of 2026-12-11: every reading DEC-371 pre-registered is read
+before the stamp, none is dropped. The step stays in `plan_current/` with no `done:` stamp until all of the following
+are in the tree.
 
 - **The six readings**, taken at the close by `adocs/data/S126_close_readings.sh`, a script that comes with the close
   (in the tree with the pre-registration above), with their pre-registration written into this file before the first
   is run: `k`, K
   re-read at the candidate and its ratio; `exact`, the held-out loss at the rounded vector as the engine's exact score;
   `audit`, `feature_audit` at the candidate; `collinear`, (5)'s after-fit check; `movement`, the per-group table as a
-  data file; `density`, DEC-371 (1)'s reading.
+  data file; `density`, DEC-371 (1)'s reading. All six are taken and recorded: five are not a finding, and `density` is
+  a finding, ruled by DEC-444 (S457 filed, not started, put to the owner). Taken.
 - **K per phase and the score slope** of DEC-379 (3), carried by DEC-387 (6): the figure copied from the selection's
-  `scale.txt`, with that file's sha256.
-- **(7)'s truncation bound**: one sentence stating it beside `truncation_scan`'s worst.
+  `scale.txt`, with that file's sha256. Copied.
+- **(7)'s truncation bound**: one sentence stating it beside `truncation_scan`'s worst. Written.
 - **The provenance comment above the piece-square tables in `src/eval_tables.hpp`**: it still names S083's fit and a
-  pawn at 78. It is corrected at the close, a comment-only change.
+  pawn at 78. It is corrected at the close, a comment-only change. Prepared, not landed: it lands in a commit of its
+  own once a build proves it changes no object code.
 - **The archive of the three boundary runs**, the coordinator's at the close (DATA, DEC-235), as
-  `chesso_S126_boundary_2026-12-11.tar.xz`.
+  `chesso_S126_boundary_2026-12-11.tar.xz`, and of the close's readings beside it, as
+  `chesso_S126_close_2026-12-11.tar.xz`.
 
 The release's gauntlet is S389's (DEC-392 (1)).

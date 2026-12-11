@@ -1,0 +1,30 @@
+input     qs_train sha256 d8107153e7bcf663... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.train
+input     view_qs sha256 faef5cd415abfb99... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.qs.validation
+input     view_root sha256 c2182a342c447b2b... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.root.validation
+input     view_pv sha256 9d7d4df3657f2ab2... /home/max/ws/chesso/.tuning/s122/prepared/pool.tsv.pv.validation
+input     ids_dec373 sha256 1312964640a3d2ba... /home/max/ws/chesso/.tuning/s126/corpus/ids.tsv
+input     ids_h sha256 121cea5289398cd8... /home/max/ws/chesso/.tuning/s126/l2/corpus/ids.tsv
+input     corpus sha256 8edc7167d34657c0... /home/max/ws/chesso/.tuning/s126/l2/corpus/corpus.tsv
+input     holdout sha256 bc41d9ae30848944... /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv
+input     ties sha256 27eead627761c9f3... /home/max/ws/chesso/.tuning/s126/l2/pre/ties/ties.txt
+input     frozen_tuner sha256 1b42bef6c7367da4... /home/max/ws/chesso/.tuning/s126/l2/fit/bin/tuner
+input     frozen_census sha256 9c97a62b64f21443... /home/max/ws/chesso/.tuning/s126/l2/fit/bin/margin_census
+input     fit_command sha256 744aa09e04736948... /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/command.txt
+input     fixed_cand sha256 95eff70add1e180e... /home/max/ws/chesso/.tuning/s126/l2/fit/fixed_candidate.txt
+views     4085841 rows of the three validation views, 2740969 positions
+in        15857005 rows of 138000 games; 225877 of them on a validation position (S122 sample.txt dropped 225877 for one over the games its sample read)
+(1)       1208046 rows of 5275 listed games leave (5308 ids listed)
+(2)       98416 rows of the rest on a validation position leave, from 9310 games; 9 games keep no row
+(3)       0 rows of 0 games with no row in the corpus leave
+density   /home/max/ws/chesso/.tuning/s126/close/density/qs_train_l2.tsv: 14550543 rows of 132716 games, the corpus game set exactly
+rows      sha256 0fcee1fb0cf7c1bc170fce888272226c39d8ba6f84bdbe772c689abaa0574339
+S126 close density, DEC-371 (1), 2026-12-11T21:48:50+01:00
+tuner     /home/max/ws/chesso/.tuning/s126/l2/fit/bin/tuner sha256 1b42bef6c7367da47d6160787b1f86198111d50c0766ff59f0511436e77ef3e2 (the fit's frozen, f75e546)
+command   tuner --data /home/max/ws/chesso/.tuning/s126/close/density/qs_train_l2.tsv --holdout /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv --only all --freeze mopup,endgame_scale,outposts,space,tempo,piece_placement.bad_bishop,doubled_files,backward_ranks,ks_defenders,ks_curve.defenders,king_safety.attackers --hold-levels --tie /home/max/ws/chesso/.tuning/s126/l2/pre/ties/ties.txt --k 1.3083 --margin 300 --optimiser adam --lr 1 --lambda 0 --epochs 20000 --report 100 --patience 20 --threads 12 --out /home/max/ws/chesso/.tuning/s126/close/density/fit/fit.hpp --vector /home/max/ws/chesso/.tuning/s126/close/density/fit/fit.vector
+trace: 14550543 rows, 582948188 entries (40.06 a row), 18.9 s; 0 differ from evaluate(), the clamp binds on 8647
+best: train 0.079044  validation 0.078616  (start 0.081488 / 0.081218)
+fit /home/max/ws/chesso/.tuning/s126/close/density/fit/fit.log: stopped patience, cap 20000, best epoch 4400, validation 0.081218 -> 0.078616, train 0.081488 -> 0.079044
+T0        mse 0.079375 1283495 rows (fixed_candidate.txt)
+density   mse 0.078629 1283495 rows
+gain      T0 -> density, by game: gain density +0.00074526 0.00010566 11548 1283495; m 0.000082
+S126-CLOSE-DONE density FINDING: the density reading at 20000 epochs beats 46 a game by +0.00074526, more than m 0.000082 (DEC-371 (1)), /home/max/ws/chesso/.tuning/s126/close/density
