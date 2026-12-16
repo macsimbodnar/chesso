@@ -14,9 +14,9 @@ s123/samples	the same for S123's screen; DEC-372 (4)
 s125/samples	the same for S125's screen; DEC-372 (4)
 s135/screen	S135's screen: quarter samples of S083's corpus beside its fits; DEC-372 (4)
 s136/screen	S136's screen: quarter samples of S083's corpus beside its fits; DEC-372 (4)
-s126	S126 is in progress, its landing prepared and held (status.md, 2026-12-06)
-coord/S126	S126 is in progress; its hand-backs and the landing's material
-coord/S351	S351 is written and held for S126
+s126	S126 is done (2026-12-12) and its folder is held whole while S457 is open: DEC-444 (5) keeps `close/density/` until S457 closes or is dropped, and S457 reads `l2/corpus/`, `l2/fit/` (the frozen tools, T0's fit, the guard's records) and `l2/pre/` (S457's step file)
+coord/S126	S126's own folder (S126 done 2026-12-12): its hand-backs, the landing's material and the close's gate and proof logs, which its step file cites by sha256
+coord/S351	S351's hand-back, written and held until S126 closed; S351 is open
 coord/S358	this step's own folder
 coord/NO_COMPILE	the machine's lock while a rated match plays
 coord/S124/keep/s124p2/screen/guard	S124's screen guard rows (`guard.tsv`, 17 MB of labelled positions in the tuner's row format); corpus rows, DEC-372 (4)

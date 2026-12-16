@@ -33,3 +33,17 @@ applied there only with that test re-fixed in the same commit, or the namespace 
 Proof classes: comment-only, then behaviour-neutral. Moving the move ordering touches the search: DEC-141's second
 tier (accept (8)). Agent work two to three days; machine:
 object builds, `search_bench.py`, mutation runs and self-play in compile windows. No step alters play.
+
+## Amendment, 2026-12-12 (the coordinator's ruling at S126's close, on its fast check's fifth round)
+
+A comment block on the clamp of `src/search_params.hpp` `LAZY_EVAL_MARGIN` that the S444 rows of
+`adocs/data/S423_findings.txt` "S444: 7 rows" do not name; nothing above is changed. Read at `f527d633`: the block
+`src/evaluation.hpp` "The largest correction the expensive terms are allowed to apply", between the declarations
+`src/evaluation.hpp` `evaluate_expensive_terms` and `src/evaluation.hpp` `game_phase`, keeps its paragraphs on 184,
+`src/evaluation.hpp` "the clamp still never binds on that corpus" among them, as history ("kept as they were
+measured"); its last value is `src/evaluation.hpp` "275 since S122's phase 2", and it does not say that the margin is
+300 since S126 (DEC-371 (6)). It is stale by omission and log-shaped, S312's class, whose `src/` part the refactor's
+comment steps carry. Accept (2) holds it to rule 10; what it bounds survives where accept (9) puts it, at the current
+value. The false clause in the comment above `src/evaluation.cpp` `expensive_score` is S386's (its amendment of the
+same date). The citations here and in S386's amendment are symbol and phrase citations into these files beside the 13
+counted above, kept or reworded under accept (6).

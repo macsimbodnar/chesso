@@ -223,7 +223,7 @@ SMP sits. It decides nothing and un-parks nothing.
 
 ### 2026-12-01_plan_adversarial-F04 — high — Six landed fits rest on labels DEC-349 found wrong in a fifth of rows; their repair, S126, is sixth in the order, behind three families screened against those frozen constants
 
-Status: planned -- S126, moved ahead of the evaluation tail by DEC-367
+Status: closed -- S126, 2026-12-12: the full refit on the law-correct corpus, its own SPRT, H1 on 2026-12-05, landed in d011b158 (adocs/data/S126_sprt.log); the screens the resolution also names, S102, S266 and S133, were not taken: DEC-394 (4) carried all three out of phase one by name, so none has had its screen taken, against the refit's constants or the frozen ones. Previously: planned -- S126, moved ahead of the evaluation tail by DEC-367
 
 **Evidence.**
 

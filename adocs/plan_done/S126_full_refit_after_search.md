@@ -1,14 +1,14 @@
 id:         S126
 goal:       every constant in the evaluation is refitted once the search that consumes them has stopped moving
 accepts:    a fit over the corpus S082 and S083 produce, with the held-out figure from the by-game splitter S066 fixed; the emitted table carries the provenance stamp S077 added; an SPRT of the whole refit against the incumbent, recorded whatever it comes back as -- S065 is the precedent and it moved 827 constants in one verdict; **early stopping is on the held-out split and not on training loss**, because the documented overfitting signature is loss still falling while strength falls; any parameter group the fit drives to zero is reported as a corpus finding rather than shipped silently as zero, which is the S100 lesson applied forward
-touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt; the landing by route 4 (2026-12-11): src/eval_tables.hpp, src/evaluation.cpp, src/search_params.hpp (the played diff's bytes), tests/ (the goldens and the fixture's two pairs), adocs/data/S126_*, adocs/data/S102_coverage_rows.cpp, adocs/data/S124_coverage_rows.cpp, adocs/data/S170_cases.tsv, adocs/data/README.md, adocs/plan_todo/S399_tuner_split_reads_the_game_id.md, DEV_MANUAL.md, MANUAL.md, this file; the close's pre-registration (2026-12-11, no src/, no run but `inputs`): adocs/data/S126_close_readings.sh, adocs/data/README.md, this file; the close's readings (2026-12-11, no src/, no run): adocs/data/S126_close_short.log, adocs/data/S126_close_density.log, adocs/data/S126_movement.txt, adocs/data/README.md, adocs/data/S385_provenance.py, DEV_MANUAL.md, MANUAL.md, this file; the comment commit (2026-12-11, comment only): src/eval_tables.hpp, adocs/data/S423_findings.py, adocs/data/S423_findings.txt, adocs/data/README.md, adocs/plan_todo/S386_code_clean_up_before_the_version.md
+touches:    tools/tuner.cpp, tools/tuner_trace.hpp, tests/test_tuner_gradient.cpp, src/evaluation.cpp weights, src/eval_tables.hpp; phase 1 (2026-12-01, no src/): tools/tuner_groups.hpp, tools/tuner_optimiser.hpp, tools/tuner.cpp, tools/feature_audit.cpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, .tuning/verify_fit.py, DEV_MANUAL.md, adocs/data/S126_phase1_plants.{sh,patch,txt}, adocs/data/S126_audit_check.py, adocs/data/S126_audit_free.txt, adocs/data/S126_k_head.log, adocs/data/S126_verify_fit_check.txt, adocs/data/README.md, this file; phase 2 (2026-12-01, no src/): tools/tuner_groups.hpp, tests/test_tuner_groups.cpp, tests/test_tuner_gradient.cpp, DEV_MANUAL.md, adocs/data/S126_refit.{sh,py}, adocs/data/S126_filter.{py,txt}, adocs/data/S126_ties.{py,txt}, adocs/data/S126_ks_r2.{cpp,txt}, adocs/data/S126_sprt.sh, adocs/data/S126_phase2_plants.{patch,txt}, adocs/data/S126_sample_smoke.txt, adocs/data/S126_phase2_smoke.txt, adocs/data/S126_audit_filtered.txt, adocs/data/S126_k_filtered.log, adocs/data/README.md, this file; widened 2026-12-01 by DEC-371's consequences (S344): adocs/data/, tests/, src/search_params.hpp, MANUAL.md; phase 3 (2026-12-01, no src/, no fit): adocs/data/S126_phase3.py, adocs/data/S126_phase3_columns.py, adocs/data/S126_phase3_rows.cpp, adocs/data/S126_phase3_adam.cpp, adocs/data/S126_phase3_{guard,scale,counterfactuals,movers,adam,smoke}.txt, adocs/data/S126_refit.{sh,py}, adocs/data/S126_sprt.sh, DEV_MANUAL.md, adocs/data/README.md, this file; phase 5 (2026-12-01, no src/, no fit, no label written): adocs/data/S126_phase5.py, adocs/data/S126_phase5_fit.py, adocs/data/S126_phase5_{games,fit}.txt, adocs/data/README.md, this file; restart (2026-12-03, no src/, no fit): adocs/data/S126_l2_filter.{py,txt}, adocs/data/S126_l2_sample.py, adocs/data/S126_l2_audit.txt, adocs/data/S126_l2_k.log, adocs/data/S126_l2_mopup.txt, adocs/data/S126_refit.sh, adocs/data/README.md, DEV_MANUAL.md, this file; 2026-12-04: adocs/data/S126_sprt.sh, adocs/data/S126_sprt_amend_smoke.txt; the landing by route 4 (2026-12-11): src/eval_tables.hpp, src/evaluation.cpp, src/search_params.hpp (the played diff's bytes), tests/ (the goldens and the fixture's two pairs), adocs/data/S126_*, adocs/data/S102_coverage_rows.cpp, adocs/data/S124_coverage_rows.cpp, adocs/data/S170_cases.tsv, adocs/data/README.md, adocs/plan_todo/S399_tuner_split_reads_the_game_id.md, DEV_MANUAL.md, MANUAL.md, this file; the close's pre-registration (2026-12-11, no src/, no run but `inputs`): adocs/data/S126_close_readings.sh, adocs/data/README.md, this file; the close's readings (2026-12-11, no src/, no run): adocs/data/S126_close_short.log, adocs/data/S126_close_density.log, adocs/data/S126_movement.txt, adocs/data/README.md, adocs/data/S385_provenance.py, DEV_MANUAL.md, MANUAL.md, this file; the comment commit (2026-12-11, comment only): src/eval_tables.hpp, adocs/data/S423_findings.py, adocs/data/S423_findings.txt, adocs/data/README.md, adocs/plan_todo/S386_code_clean_up_before_the_version.md; the close (2026-12-12, no src/): adocs/audit/2026-09-10_adversarial.md and adocs/audit/2026-12-01_plan_adversarial.md (one Status line each), adocs/data/S358_hold.tsv, adocs/plan_todo/S386_code_clean_up_before_the_version.md and adocs/plan_todo/S444_refactor_evaluation_comments_dead_code.md (one dated amendment each), this file
 excludes:   adding or changing any term, which is what every step above this did
 decisions:  DEC-084, DEC-041, DEC-258, DEC-259, DEC-349, DEC-364, DEC-365, DEC-367, DEC-371, DEC-372, DEC-373, DEC-374, DEC-376
 closes:     2026-09-10_adversarial-F24, 2026-12-01_plan_adversarial-F04
 blocks:
 paused_by:
-author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 5 (the labels: the corpus's results against the harness's adjudication and the tablebase, read by measurement) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; restart (the L2 filter, the readings before the fit on it, r2 verified) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-03; the landing's preparation by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-05; the landing by route 4 by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-10
-done:
+author:     the coordinator; phase 0 (research pass) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 1 (the levels' hold, its audit reading, its tests, the verifier) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 2 (the guard games' stage, the filter, the readings before the fit, the fit's, guard's and SPRT's scripts) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 3 (the reading of the fit's two stops, the trial stage, three script items) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; phase 5 (the labels: the corpus's results against the harness's adjudication and the tablebase, read by measurement) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-01; restart (the L2 filter, the readings before the fit on it, r2 verified) by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-03; the landing's preparation by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-05; the landing by route 4 by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-10; the close's readings recorded, the comment's correction and the close by an Opus 5.5 subagent, briefed by the coordinator, 2026-12-11 and 2026-12-12
+done:       2026-12-12 -- H1 at 8+0.08 (742 games, 2026-12-05, adocs/data/S126_sprt.log), landed byte for byte by route 4 in d011b158 (bench 4299093, src/ da365d56 as played; DEC-406); boundary on 0dca1a57: far 355.35 +/- 19.82 below S199's band, near 66.46 +/- 11.67 below its band in the same form (DEC-423), 32+0.32/8+0.08 nElo 1.083 +/- 0.044, estimates (DEC-108, DEC-202 (3)); DEC-371's six readings by adocs/data/S126_close_readings.sh on 2b1d30a2 after their pre-registration, recorded in e1087601 ("The readings at the close, taken 2026-12-11"; consoles adocs/data/S126_close_short.log and adocs/data/S126_close_density.log): k K_cand 1.3076 (1.3083 reproduced, scale ratio 1.0005), exact 0.079375 at the engine's own constants (start 0.081200), audit pass (rank 1084, nullity 47), collinear C2 not at flat gain (+2.89 errors) by the pre-registered rule (the queen's three read flat: C3 collapses them alone, C1 holds them with the queen's 21 to 24, both deciding nothing), movement 43 groups 0 zeroed 0 frozen moved (adocs/data/S126_movement.txt), these five not a finding; density d +0.00074526 +/- 0.00010566 by game over 11548 games against m 0.000082 (the full-density fit 0.078629 against T0's 0.079375 on the early stop's file, patience at best epoch 4400), a finding under DEC-371 (1), ruled by DEC-444: the landed refit stays as played and S126 closes on it, the finding is filed as S457 and not started, whether it is played before the release is the owner's under DEC-392 (1) and DEC-394 (4), and until he rules it is carried out of phase one by name (DEC-394); K per phase copied from the selection's scale.txt; the comment above the piece-square tables corrected in f527d633, comment text only (object identity 21 of 21 objects in each build, bench 4299093 in both, search_bench.py identical to the parent at depths 9 to 12; S423's E10 dropped by its script's own rule, S423_findings.py --rev HEAD rows 101 missing 0; S386's count amended); TESTS: tools/gate.sh exit 0 on e1087601 and on f527d633, 107 of 107 fast tests in both builds each, none skipped, the format check in it; second tier: the landing's record (Debug self-play 8 games at 4+0.04, Assertion 0, on the played src/; gate_extra 6 of 6 on the landing's tree; M06a and six mutants killed), and the close's two commits touch no code (e1087601 no src/, f527d633 comment text with the objects identical), so no new run is owed; DOCS: DEV_MANUAL.md (two stale sentences) and MANUAL.md (one) corrected in e1087601, and both read again at the close by the three searches recorded in "Closed", nothing further owed, the provenance record's row for src/eval_tables.hpp brought to T0's fit; the archives chesso_S126_boundary_2026-12-11.tar.xz (sha256 47a1fcab...) and chesso_S126_close_2026-12-11.tar.xz (e73983d4...) in the owner's archive, each verified by sha256sum -c; adocs/data/S358_hold.tsv's rows s126, coord/S126 and coord/S351 brought to the close, s126 held whole while S457 is open: DEC-444 (5) keeps the density stage's outputs (close/density/) and S457's step file reads l2/corpus/, l2/fit/ and l2/pre/; F24 and plan_adversarial-F04 closed
 
 ## Amended 2026-10-08, DEC-258 and DEC-259
 
@@ -2625,9 +2625,9 @@ DEC-387 and DEC-393 read into it. Each against what exists now.
   self-play on the staged tree before the run (the restart's "2026-12-04, after `gate_extra`" and section 11; the
   landing's own gate_extra, item 7). **Holds.**
 - *(11) `2026-09-10_adversarial-F24`*: on (6) and the tree's clamp: the clamp differentiated exactly since S262,
-  `tests/test_tuner_gradient.cpp` "the clamp's derivative is exact where it binds" green at `CLAMP_PUSH` +80 on 19 bound
-  rows in five configurations (`adocs/data/S126_route4_tables.txt`), the share 0.142 % at the candidate's margin 300.
-  **Holds.**
+  `tests/test_tuner_gradient.cpp` "the clamp's derivative is exact where it binds" green at `CLAMP_PUSH` +80 in five
+  configurations (`adocs/data/S126_route4_tables.txt`), +80 binding 19 rows (`adocs/data/S126_goldens.txt`, section
+  15, "the landing by route 4"), the share 0.142 % at the candidate's margin 300. **Holds.**
 - *`2026-12-01_plan_adversarial-F04`* (`closes:`): its resolution, the full refit on the law-correct corpus as its own
   SPRT, is the SPRT above, landed in `d011b158`. **Holds.**
 - *The second tier* (DEC-141; the landing moves `src/search_params.hpp`'s `LAZY_EVAL_MARGIN`, which the search reads):
@@ -2636,31 +2636,62 @@ DEC-387 and DEC-393 read into it. Each against what exists now.
   landed `src/` tree `da365d56` (`adocs/data/S126_goldens.txt` section 11; item 2 above); `tools/gate_extra.sh`, all six
   stages, `GATE-EXTRA-DONE 6 stages 2947 s` on the landing's staged tree (item 7). No pruning, reduction or extension
   rule is added, so no new guard or mutant is owed; M06a and the six phase-2 mutants killed (item 6). The evaluation
-  terms' family rule (DEC-259) binds no new term: no term is added (`excludes:`).
+  terms' family rule (DEC-259) binds no new term: no term is added (`excludes:`). The close's two commits touch no code:
+  `e1087601` no `src/`, `f527d633` comment text only with the object code identical (below), so they owe no second-tier
+  run of their own; the record above covers the code that ships. **Holds.**
 - *`excludes:`*: no term added or changed. **Holds.**
 
-**Not closed.** Every accept is read. DEC-371 (1)'s density reading is a finding, ruled by DEC-444 (`density` in "The
-readings at the close, taken 2026-12-11"; the walk's *The held-out figure*). (4), (5)'s after-fit check and (7), which
-did not hold when this walk was first written, are read at the close and hold (above).
-None is re-worded or waived here. The coordinator's ruling of 2026-12-11: every reading DEC-371 pre-registered is read
-before the stamp, none is dropped. The step stays in `plan_current/` with no `done:` stamp until all of the following
-are in the tree.
+**Closed, 2026-12-12.** Every accept is read. DEC-371 (1)'s density reading is a finding, ruled by DEC-444 (`density` in
+"The readings at the close, taken 2026-12-11"; the walk's *The held-out figure*). (4), (5)'s after-fit check and (7),
+which did not hold when this walk was first written, are read at the close and hold (above). None is re-worded or waived
+here. The coordinator's ruling of 2026-12-11: every reading DEC-371 pre-registered is read before the stamp, none is
+dropped. Each item it set before the stamp is in the tree or made:
 
 - **The six readings**, taken at the close by `adocs/data/S126_close_readings.sh`, a script that comes with the close
-  (in the tree with the pre-registration above), with their pre-registration written into this file before the first
-  is run: `k`, K
-  re-read at the candidate and its ratio; `exact`, the held-out loss at the rounded vector as the engine's exact score;
-  `audit`, `feature_audit` at the candidate; `collinear`, (5)'s after-fit check; `movement`, the per-group table as a
-  data file; `density`, DEC-371 (1)'s reading. All six are taken and recorded: five are not a finding, and `density` is
-  a finding, ruled by DEC-444 (S457 filed, not started, put to the owner). Taken.
+  (in the tree with the pre-registration above), with their pre-registration written into this file before the first is
+  run: `k`, K re-read at the candidate and its ratio; `exact`, the held-out loss at the rounded vector as the engine's
+  exact score; `audit`, `feature_audit` at the candidate; `collinear`, (5)'s after-fit check; `movement`, the per-group
+  table as a data file; `density`, DEC-371 (1)'s reading. All six are taken and recorded in `e1087601`: five are not a
+  finding, and `density` is a finding, ruled by DEC-444 (S457 filed, not started, put to the owner). Taken.
 - **K per phase and the score slope** of DEC-379 (3), carried by DEC-387 (6): the figure copied from the selection's
   `scale.txt`, with that file's sha256. Copied.
 - **(7)'s truncation bound**: one sentence stating it beside `truncation_scan`'s worst. Written.
-- **The provenance comment above the piece-square tables in `src/eval_tables.hpp`**: it still names S083's fit and a
-  pawn at 78. It is corrected at the close, a comment-only change. Prepared, not landed: it lands in a commit of its
-  own once a build proves it changes no object code.
-- **The archive of the three boundary runs**, the coordinator's at the close (DATA, DEC-235), as
-  `chesso_S126_boundary_2026-12-11.tar.xz`, and of the close's readings beside it, as
-  `chesso_S126_close_2026-12-11.tar.xz`.
+- **The provenance comment above the piece-square tables in `src/eval_tables.hpp`**, which named S083's fit and a pawn
+  at 78: corrected in `f527d633`, "Correct the fit comment above the piece-square tables", a comment-only commit on
+  `e1087601`. Its proof, taken by the coordinator 2026-12-11 23:52:03 to 23:53:38 on the parent
+  (`.tuning/coord/S126/close/proof.log`, sha256 `d3f0157c...`): `tools/object_identity.py` "release objects
+  byte-identical: 21 of 21", "tune objects byte-identical: 21 of 21", "OBJECT-IDENTITY: identical", exit 0; bench
+  4299093 in the release and the tune build; `tools/search_bench.py` the same nodes and best moves as the parent's
+  binary at depths 9, 10, 11 and 12. That binary, `.tuning/coord/S126/close/chesso_parent` (sha256 `4d2ac440...`),
+  carries the id `Chesso 35720267-dirty native` (read by `strings`). Its mtime, 2026-12-11 23:36:12, falls in the build
+  that `.tuning/coord/S126/close/gate_b4.log` (sha256 `0099a233...`) opens at 23:36:08, which links `src/chesso` at its
+  step 7 of 55. That gate ran on the readings' commit message with the readings staged, where `tools/gate.sh` refuses
+  unstaged changes, and read no `src/` change, so the build compiled `35720267`'s `src/`, tree `da365d56`, which
+  `e1087601` holds unchanged. The file's birth time, 23:51:48, with the mtime kept, makes it a copy made after the gate,
+  the coordinator's, of which no log exists. That it is that build's binary is read from these times and not recorded;
+  object identity and the bench do not use it. After it, `adocs/data/S423_findings.py --rev HEAD` reads "rows 101,
+  missing 0", exit 0. Landed.
+- **The archives**, the coordinator's at the close (DATA, DEC-235), in the owner's archive since 2026-12-12 00:09, each
+  verified there by `sha256sum -c` against its sidecar: `chesso_S126_boundary_2026-12-11.tar.xz`, the three boundary
+  runs (8148824 bytes, sha256 `47a1fcabbeecf32d740c74cb52d4f882de0c2df39dd8a78221885f654dcafe2f`), and
+  `chesso_S126_close_2026-12-11.tar.xz`, the close's readings, every file of their stage directories and both consoles
+  but the 1.1 GB density rows (103 files, 2632044 bytes, sha256
+  `e73983d4501926f4295f5a1f5cdf57a846645c3eff161bfe2f22101fa3896b72`). Made.
+- **The gates**, `tools/gate.sh` by the coordinator, both builds' fast suites and the format check: on `e1087601`,
+  2026-12-11 23:36:08 to 23:51:25, 107 of 107 in each build, none skipped, `GATE-DONE 4299093 (no src/ change, no
+  signature owed)`, exit 0 (`.tuning/coord/S126/close/gate_b4.log`, sha256 `0099a233...`); on `f527d633`, 23:53:48 to
+  2026-12-12 00:08:53, 107 of 107 in each build, none skipped, `GATE-DONE 4299093 (no functional change)`, exit 0
+  (`.tuning/coord/S126/close/gate_comment.log`, sha256 `b42afc1d...`). Green.
+- **The manuals**, read again at the close, 2026-12-12, at `f527d633`, each search a `git grep -n -E` over
+  `DEV_MANUAL.md` and `MANUAL.md`:
+  `S126.*(in progress|plan_current|stays open|is open|owed|until|pending|not yet|will )|(in progress|plan_current|owed|until|pending).*S126`,
+  then `S457|DEC-444|DEC-445|full-density|density reading`, then `S083's fit|a pawn at 78|pawn 78|78 cp`. Of the 108
+  lines of `DEV_MANUAL.md` and 8 of `MANUAL.md` that name S126, the first matches 13 in `DEV_MANUAL.md` (twelve rows of
+  the goldens table, each a golden S126 moved, held or read, and "From S083 until S126 the corpus ...") and two option
+  rows in `MANUAL.md` (`LmrDeeperMargin`'s, whose "99 since S126's" stands beside "until 2026-09-18", and
+  `LazyEvalMargin`'s "275 until S126's refit decided 300"), each a past or current fact and none saying the step is open
+  or owes anything; the second matches nothing; the third finds only `DEV_MANUAL.md`'s histories of S083's paste and
+  fit, no quote of the comment `f527d633` corrects. The close changes no flag, default, output or command, so nothing
+  further is owed. Read.
 
 The release's gauntlet is S389's (DEC-392 (1)).

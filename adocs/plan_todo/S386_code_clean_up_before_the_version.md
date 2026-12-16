@@ -73,3 +73,17 @@ engine (`src/`)" bind it.
 Amendment, 2026-12-11 (the coordinator's ruling at S126's close): S423's row E10 in `src/eval_tables.hpp`, "A pawn
 priced at 78", is closed by S126's comment commit, "Correct the fit comment above the piece-square tables", which
 rewrote the sentence; the false statements in `src/eval_tables.hpp` are 0 (0), one row fewer than the count above.
+
+Amendment, 2026-12-12 (the coordinator's ruling at S126's close, on its fast check's fifth round): the comment above
+`src/evaluation.cpp` `expensive_score` reads "It costs nothing in real play. Over 149084 positions of S028 self-play
+mobility ran p99 81 and a maximum of 143, so the clamp does not bind there at all; it binds only in the promotion
+pile-ups where the number was never meaningful anyway". The clause after the semicolon (`src/evaluation.cpp` "it
+binds only in the promotion pile-ups") is false: `expensive_score` clamps mobility, threats and king safety together
+to `src/search_params.hpp` `LAZY_EVAL_MARGIN`, 300 since S126, and at 300 the clamp binds on 8620 of the 6064697 rows
+of S126's corpus (`adocs/data/S126_close_short.log` "the clamp binds on 8620"), 3412 of them in the census's graded
+set (`adocs/data/S126_goldens.txt` "LazyEvalMargin 300: the fit's own fixed point", its section 3), where the set is
+`tools/margin_census.cpp` "either king with three or more attackers, a queen among them", with a safe check. S423's
+rows do not hold it, and `adocs/data/S423_findings.py` is not changed, since it records S423's pass at `2f874677`.
+With it the false statements in `src/evaluation.cpp` are 6, one more than the count above. The rest of that comment,
+like every comment of the file, is held to rule 10 by S444's accept (2), and the block in `src/evaluation.hpp` on the
+same clamp is S444's (its amendment of the same date).

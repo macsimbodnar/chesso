@@ -20196,3 +20196,72 @@ Rejected:     Landing the density fit on the held-out figure: MEASUREMENT. Re-op
 Consequences: S126's close records the reading and cites this decision. S457's step file is written from a
               design pass and lands in `plan_todo/` with its entry in part IV. The next step id is S458 (S455
               case 74's counts, S456 S420's filler, S457) and the next decision DEC-445.
+
+## DEC-445  2026-12-12  S457's design: the margin held at 300 and no fit, the weighting readings as records, fresh guard games without the density file's positions, a strict `src/` freeze, nothing more on H0, a block boundary on H1; nothing starts
+Tags:         evaluation, tuning, refit, density, guard, margin, sprt, block-boundary, design, s457, s126, dec-444,
+              dec-371, dec-373, dec-376, dec-379, dec-380, dec-381, dec-387, dec-392, dec-394, dec-258, dec-333,
+              dec-368, dec-202, dec-423, dec-424
+Context:      DEC-444 (3) filed S126's density finding as S457, the full-density fit as a candidate against HEAD,
+              and left what each outcome means to S457's pre-registration; DEC-444 (4) did not start it. S126's
+              rules -- DEC-371, as DEC-373, DEC-376, DEC-379, DEC-380, DEC-381, DEC-387 and DEC-394 (2) amend it --
+              were written for a fit still to be made, and S457's candidate is already fitted: the density stage's
+              outputs, under `.tuning/` and kept by DEC-444 (5). A read-only design pass wrote S457's step file and
+              seven recommendations where those rules do not fit a fitted candidate, and the fast check reviewed it
+              (its review under `.tuning/coord/S457/`). The coordinator ruled the seven on 2026-12-11; this records
+              them.
+Decision:     By the coordinator under the owner's delegation of engine matters, and his to reverse. This decision
+              rules the design S457 is filed with and starts nothing: S457 stays in part IV, not started, until the
+              owner answers on DEC-392 (1) and DEC-394 (4), the question put to him on 2026-12-12, and that answer
+              is a later decision. DEC-371, as DEC-373, DEC-376, DEC-379, DEC-380, DEC-381, DEC-387 and DEC-394 (2)
+              amend it, carries to S457 unless named below, already moved by a later decision, or without an object
+              for a candidate already fitted: DEC-392 (1) moves DEC-371 (10)'s "then S127" and DEC-379 (4)'s S127
+              lane on H1, and DEC-394 (4) moves DEC-371 (1)'s answer to a failed guard, regeneration by HEAD, to
+              phase three. A rule timed before the fit is read before the first SPRT game instead, the fit having
+              run. Among the rules carried are DEC-333 (6)'s 1.0 % clamp stop, DEC-379 (3)'s scale by phase as
+              DEC-387 (6) carries it, and DEC-376 (6)'s clean build at the fit tuner's commit, `f75e546`.
+              (1) **The margin stays HEAD's 300, and no fit is made inside S457.** The fit's frozen census at the
+              candidate over the density rows, at K 1.3083, must read `MARGIN 300` at round 1, with no clamp `STOP`;
+              otherwise S457 stops for the coordinator before any game. This replaces DEC-371 (6)'s fixed point from
+              275 for this candidate. Reason: the SPRT measures the density fit alone, and a margin round is a new
+              fit, which DEC-394 (4) puts in phase three.
+              (2) **The weighting readings are records and decide nothing; the guard on fresh games decides whether
+              the SPRT is played.** Reason: no record says which weighting play rewards.
+              (3) **The guard plays 12000 fresh games of HEAD at unused seeds**, [2027160000, 2027172000), checked
+              by the `seeds` form, after the fit: DEC-371 (1)'s "before the fit" cannot hold for a fit already made;
+              they are HEAD's games, which the fit did not change, and stay unread until this candidate's guard, as
+              DEC-387 (5) kept its own. Reason: S126's 2027140000 sample is "read for one fit only" (its read
+              record, DEC-387 (5)'s precedent), and `f75e546` played it.
+              (4) **Every set the guard reads drops every position the density file holds**, DEC-379 (1)'s
+              population rule applied to this candidate's training rows. Reason: otherwise the density fit would be
+              read on positions it trained on.
+              (5) **No `src/` change lands from S457's REF to its verdict, and on H1 to its landing, but the
+              paste's.** Reason: an H1 lands byte for byte as played, as DEC-394 (2) held S126.
+              (6) **On H0 or no verdict nothing more is played**: no 32+0.32 estimate and no bisection; 46 rows a
+              game stands, recorded as zero or unresolved with the diff kept. This replaces DEC-371 (10)'s estimate
+              and DEC-379 (4)'s next candidate on H0 or no verdict for this candidate. Reason: no standing rule owes
+              the estimate to an evaluation change (DEC-368 owes it to search features and keeps evaluation families
+              at the harness); S126's was DEC-371 (10)'s. DEC-379 (4)'s next candidate is a new fit, phase three's
+              by DEC-394 (4).
+              (7) **On H1 S457's close is a block boundary**: DEC-258 (3)'s point against `1680439` and S374's near
+              point against `81db9a3` on one HEAD (DEC-424 (1)), read side by side as DEC-423 (4) asks; DEC-202's
+              32+0.32 reading is not owed. Reason: the landing changes the engine both drift series measure, and
+              DEC-202 (2) does not bind evaluation weights, the margin held by (1).
+Why:          The design keeps every rule of S126's that reads or guards the candidate except those that would make
+              a new fit or take a reading no standing rule owes an evaluation change (DEC-368), which it replaces.
+Rejected:     **A margin round from 275, or a fit continued from HEAD's constants** -- each a new fit, phase three's
+              (DEC-394 (4)), and a second change inside the verdict. **The weighting readings as a gate before the
+              SPRT** -- no record says which weighting play rewards, so a gate on them could stop a strong candidate
+              or pass a weak one. **S126's 2027140000 guard games re-read for this candidate** -- the binding their
+              record states. **Fillers landing during the freeze with INV-6 proofs** -- an H1 would then land a tree
+              other than the one played. **The 32+0.32 estimate on H0** -- 3.75 h for a reading no standing rule
+              owes an evaluation change (DEC-368). **No drift points on H1** -- the engine both series measure would
+              change unread before the release gauntlet.
+Consequences: S457's step file lands in `plan_todo/` with these clauses cited by number, and its part IV entry names
+              this decision. Nothing starts and nothing holds the machine. The owner's answer on DEC-392 (1) and
+              DEC-394 (4) is a later decision: on his word S457 moves to part I and "What this costs" gains its row,
+              6.3 / 18.4 / 27.4 machine-hours to the verdict and 2.7 / 6.7 / 9.8 more on H1, DEC-371 (10)'s
+              Stockfish check of the adjudicated games among them; on his refusal it stays carried, or is dropped on
+              his word. He may reverse any clause here, and a change to (1), (3), (6) or (7) moves the step's
+              figures. `adocs/data/S358_hold.tsv`'s rows are re-worded in the commit that closes S126 and lands this
+              decision: the `s126` row holds S126's run folder whole while S457 is open. The next decision is
+              DEC-446.

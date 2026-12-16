@@ -845,7 +845,7 @@ magnitude. `tests/test_tuner_gradient.cpp:357` and `:580-585` choose a fixture
 where no row is clamped, so the finite-difference check has **zero coverage** of
 the region where the gradient is knowingly not the derivative.
 
-Status: planned — S126, in plan_todo/, whose `closes:` names this finding (DEC-170); moved by S328, 2026-11-03. Previously: open (this report's header: open on all of them).
+Status: closed — S126, 2026-12-12: the clamp differentiated exactly since S262; tests/test_tuner_gradient.cpp "the clamp's derivative is exact where it binds" green at CLAMP_PUSH +80 in five configurations (adocs/data/S126_route4_tables.txt), +80 binding 19 rows (adocs/data/S126_goldens.txt, section 15, "the landing by route 4"); the share 0.142 % at the candidate's margin 300 (adocs/data/S126_goldens.txt section 3, read again at the close: 8620 of 6064697 rows, adocs/data/S126_close_short.log); S126's accept (11). Previously: planned — S126, in plan_todo/, whose `closes:` names this finding (DEC-170); moved by S328, 2026-11-03; open (this report's header: open on all of them).
 
 **F25 low `tools/eval_spread`'s candidate margins are `{150, 200, 250, 300,
 400}`** (`tools/eval_spread.cpp:32-35`) and do not include the 184 that has

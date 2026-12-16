@@ -5,7 +5,20 @@ state. The filesystem beats this file: on disagreement, `plan_current/` wins.
 Nothing generates it since moltke v1 (DEC-109), so a stale line here is a
 missed edit and not a tool's opinion.
 
-Updated: 2026-12-11, by hand.
+Updated: 2026-12-16, by hand.
+
+## 2026-12-16 22:28: S126 closed; F24 and plan_adversarial-F04 closed; S457 filed with its design (DEC-445), not started, the owner's
+
+- **S126 is closed** (`plan_done/S126_full_refit_after_search.md`, this commit; its stamp was written on 2026-12-12, and the commit waited until 2026-12-16, the agents' usage limit and the machine's shutdown between them): H1 at 8+0.08 on 2026-12-05, landed in `d011b158` by route 4 (DEC-406), its boundary read on `0dca1a57` (DEC-423). DEC-371's six readings were taken at the candidate and recorded in `e1087601`; five are not a finding and the density reading is one, ruled by DEC-444: the refit stays as played. The comment above the piece-square tables was corrected in `f527d633` and points at the provenance record, whose row for the file names T0's fit (object identity 21 of 21 objects in each build, bench 4299093 in both, `search_bench.py` identical to the parent at depths 9 to 12; `S423_findings.py --rev HEAD` rows 101, missing 0). Both commits' gates read 107 of 107 in each build, none skipped. The boundary's and the close's runs are in the owner's archive as two `tar.xz` files, each verified there by `sha256sum -c`.
+- **S457 is filed and not started** (`plan_todo/S457_density_refit_candidate.md`, part IV of the Open list): the full-density fit of S126's density reading as a candidate against HEAD, guarded on fresh games and decided by one SPRT. DEC-445 records the design it is filed with, seven rulings of the coordinator, and starts nothing. Whether it is played before the release is the owner's, because DEC-392 (1) made S126 the release's only strength work and DEC-394 (4) made the next fit of the hand-crafted evaluation phase three's. **The question was put to him on 2026-12-12 and is not answered**: played before the release, carried to phase three, or dropped; and, if carried, whether its files stay on disk. Until he names it, S457 does not start.
+- **What S457 keeps on disk:** DEC-444 (5) keeps the density stage's outputs, and `adocs/data/S358_hold.tsv`'s `s126` row now holds S126's run folder whole while S457 is open; S439 removes nothing of it.
+- **Audit:** `2026-09-10_adversarial-F24` and `2026-12-01_plan_adversarial-F04` are closed by S126; only their `Status:` lines moved.
+- **Two comments on the evaluation's clamp**, found by the close's fast check and not this step's, are carried by dated amendments to the steps that own them: the false clause in the comment above `expensive_score` in `src/evaluation.cpp` by S386, the block in `src/evaluation.hpp` that stops at 275 by S444. Neither is reachable in play or moves a score (DEC-171).
+- **In `plan_current/` now:** S385 and S403. S403 waits for a day session on the MacBook (item (14), and (13) once S420 lands).
+- **Next on the machine:** S420's runs, about three hours on an idle machine, then its fast check, gate and commit; then S351 and the `src/` fillers in the Open list's order. No strength run is scheduled.
+- **Worktrees:** S126's own are removed at this close, each one's staged text saved first, but `chesso-s126r` (branch `s126r`): it holds drafts from before route 4 that are in no commit, and its removal waits for the owner's word.
+- **For the owner, none blocking:** the S457 question above; `chesso-s126r`; DEC-442 to DEC-445 are the coordinator's and his to reverse; fourteen commits wait for his push after this one.
+- **Next free ids:** S458, DEC-446.
 
 ## 2026-12-11 23:35: S126's six close readings recorded; the density reading is a finding, ruled by DEC-444 and filed as S457, which waits for the owner
 
