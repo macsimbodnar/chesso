@@ -78,6 +78,8 @@ The sets:
     dropped (Y01), widened to its data files (Y02), unanchored at its start
     (Y03), without the underscore that ends the step's id (Y04), and widened
     to its sibling steps' files (Y05).
+  Z01 to Z03: S438's rule, its register read as no record: the exclusion
+    dropped (Z01), unanchored at its start (Z02) or at its end (Z03).
 
 Not cut, and why:
   - the git guard's call where the planted environment is set up, and its
@@ -636,6 +638,15 @@ MUTANTS = [
     ("Y05 S406's exclusion widened to its sibling steps",
      "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)",
      "EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S40[0-9]_'),)"),
+    ("Z01 S438's register read as a record",
+     "EXCLUDE += (re.compile(r'^adocs/register\\.md$'),)",
+     "EXCLUDE += ()"),
+    ("Z02 the register's exclusion unanchored at its start",
+     "EXCLUDE += (re.compile(r'^adocs/register\\.md$'),)",
+     "EXCLUDE += (re.compile(r'adocs/register\\.md$'),)"),
+    ("Z03 the register's exclusion unanchored at its end",
+     "EXCLUDE += (re.compile(r'^adocs/register\\.md$'),)",
+     "EXCLUDE += (re.compile(r'^adocs/register\\.md'),)"),
 ]
 
 

@@ -121,3 +121,64 @@ Code path: `adocs/plan_done/` holds ids past S099 (S422, S428); `S0nn` names onl
 -| what a completed change cost and bought | `adocs/plan_done/S0nn_*.md` |
 +| what a completed change cost and bought | `adocs/plan_done/S<nnn>_*.md` |
 ```
+
+## Amendment, 2026-12-17 (S438's hunks, carried here by the coordinator)
+
+Drafted by S438 and not applied. Nothing above is changed.
+
+S438's accept (6). Drafted, not applied. Hunk A is written on top of S434's hunk on the same bullet ("one
+sentence"). If S437 states each rule once, hunk C holds the rule and hunks A and B only point to it.
+
+**A. The base bullet in `## Keep the memory current`: "Index on top" points to the register.**
+
+```diff
+ - `decisions.md`: a choice a future reader would re-derive gets a `DEC-<nnn>`
+-  entry when it is made, not after. Index on top, newest entry last, ids never
+-  reused. Format: heading, `Tags:`, `Decision:` (and by whom), `Why:` (one
+-  sentence). Decisions belong to the user; agents propose.
++  entry when it is made, not after. Newest entry last, ids never reused; the
++  index is `adocs/register.md`, generated, never edited by hand. Format:
++  heading, `Tags:`, `Decision:` (and by whom), `Why:` (one sentence).
++  Decisions belong to the user; agents propose.
+```
+
+**B. The closing routine, the Finish bullet in `## The plan`.**
+
+```diff
+ - **Finish**: `accepts` holds and the TESTS and DOCS rules are satisfied; then
+   write the `done:` stamp, move the file to `plan_done/`, update `plan.md`
+-  (out of Open, into the last-five Done list) and `status.md`, and commit per
+-  COMMITS. Completing a blocking child clears the parent's `paused_by:`.
++  (out of Open, into the last-five Done list) and `status.md`, regenerate the
++  register, and commit per COMMITS. Completing a blocking child clears the
++  parent's `paused_by:`.
+```
+
+**C. In `## Project rules`, at the end of S434's MEMORY bullet, so a moltke upgrade re-applies it (DEC-109).**
+
+```diff
+   `tests/test_document_size.py` holds both.
++  `adocs/register.md` is the index of decisions and step ids: a commit that
++  changes `decisions.md` or adds, moves or edits a step file runs
++  `python3 -B tools/register.py` and takes what it writes, a new decision
++  included; after a merge it is regenerated, never merged by hand.
++  `test_register` holds it (DEC-409 (4)).
+```
+
+Reading for the owner, one line: the "Index on top" rule had no index behind it; it now names the generated
+register, and the closing routine and every new decision regenerate it (DEC-409 (4)).
+
+**D. Group two, not ruled: lands only on a yes that names it.** In `## Project rules`, directly after hunk C's
+lines, so a moltke upgrade re-applies it (DEC-109). It keeps the register's reading of "explicit marks" true for
+new decisions (S438's fast check). S437's accept (2) list gains D as a group-two item; the owner's reading gives
+D its own line, marked not ruled.
+
+```diff
+   `test_register` holds it (DEC-409 (4)).
++  A decision that changes another says "amends DEC-n" in its `Decision:`,
++  or marks the old entry with a `**VOID` line; wording the register does
++  not read leaves the old entry reading `in force`.
+```
+
+Reading for the owner, D: not ruled; a decision that changes another says "amends DEC-n" or voids it by a
+banner, so the register shows the change (S438's fast check).

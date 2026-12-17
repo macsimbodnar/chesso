@@ -28,7 +28,8 @@ the `.tuning/<split>/S<nnn>/` its records were written with in a worktree
 a token (`bare_candidates`). S358's own outputs and step file are not records,
 nor S406's step file (S406's records under `adocs/data/` are), nor
 `adocs/plan.md`, `adocs/status.md` and `adocs/decisions.md`, which the
-coordinator rewrites at every close with lists copied from the step files.
+coordinator rewrites at every close with lists copied from the step files, nor
+`adocs/register.md`, which `tools/register.py` writes from them (S438).
 
 THE READ. A tracked script, `*.py` or `*.sh` at the top level or under
 `adocs/data/`, `tools/` or `tests/`, reads an entry when its code names it by
@@ -132,6 +133,9 @@ EXCLUDE = (re.compile(r'^adocs/data/S358_'), re.compile(r'^adocs/plan_[a-z]+/S35
 # step's record would keep a unit off the list, and its sections name runs it classes. Its records under
 # `adocs/data/` (the runs it names and archives, the trees it rebuilds, its rulings) stay records.
 EXCLUDE += (re.compile(r'^adocs/plan_[a-z]+/S406_'),)
+# S438's register, a view generated from `decisions.md` and the step files whose goals it copies, rewritten at
+# every decision and step move: what it copies, the step files hold (DEC-403 (3)). Its script stays a read.
+EXCLUDE += (re.compile(r'^adocs/register\.md$'),)
 BARE_MIN = 10
 CONTENT_MIN = 1024
 PLAN_DIRS = (('plan_done', 'done'), ('plan_current', 'current'), ('plan_todo', 'todo'))
@@ -1923,6 +1927,10 @@ def self_test():
             'adocs/data/S406_unnamed_runs.tsv', 'adocs/plan_todo/S4060_x.md', 'tests/adocs/plan_todo/S406_x.md',
             'adocs/plan_todo/S405_x.md', 'adocs/plan_todo/S407_x.md')],
             [True, True, True, False, False, False, False, False])
+        check("S438's register is no record, its script and near names are", [excluded(q) for q in (
+            'adocs/register.md', 'adocs/register.md.orig', 'tests/adocs/register.md', 'adocs/data/register.md',
+            'tools/register.py', 'adocs/specs.md')],
+            [True, False, False, False, False, False])
         check('no record', r['status'], 'no record')
         r = by['sprt_s907_20260107_000000']
         check('open step', (r['open'], r['status']), ('S907 is current', 'open'))

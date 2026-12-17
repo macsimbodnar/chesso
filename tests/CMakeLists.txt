@@ -1126,7 +1126,7 @@ set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # a file changed in place and on a short file held at another path, a unit's
 # spelling and its real path, a unit through any symlink, the restore commands,
 # and `main()` and `render()` driven end to end on the planted folders.
-# 150 checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
+# 151 checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
 # helpers checked to lie in its temporary directory, which is its working
 # directory while it runs; git, the test's and the script's, in an environment
 # built from nothing (the caller's PATH, a planted home, the user's and the
@@ -1418,6 +1418,17 @@ add_test(NAME test_document_size
          COMMAND python3 -I -B ${CMAKE_CURRENT_SOURCE_DIR}/test_document_size.py
                  ${CMAKE_SOURCE_DIR})
 set_tests_properties(test_document_size PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# S438: adocs/register.md, the register of the decisions and the step ids
+# (DEC-409 (4)), is byte for byte what tools/register.py writes from the tree's
+# decisions.md and step files; the red prints the command that regenerates it.
+# Each reading rule (the state only from explicit marks, the stamp's date, the
+# anomalies) is shown on planted trees in temporary directories. ~0.3 s,
+# stdlib only, no git, nothing built, nothing written into the tree.
+add_test(NAME test_register
+         COMMAND python3 -I -B ${CMAKE_CURRENT_SOURCE_DIR}/test_register.py
+                 ${CMAKE_SOURCE_DIR})
+set_tests_properties(test_register PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # Perft. Not a doctest binary: it has its own main() and reports through the
 # process exit code. Minutes, not seconds, so it carries the "slow" label and
