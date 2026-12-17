@@ -6,8 +6,8 @@ excludes:   `adocs/data/S380_stage.sh` and `adocs/data/S380_causes.py`; any S380
 decisions:  DEC-171
 closes:
 paused_by:
-author:
-done:
+author:     Opus 5.5 subagent, briefed by the coordinator: written 2026-12-17 on `b6db09e4` in `chesso-s398`
+done:       2026-12-17 -- on `b6db09e4` with this tree (`chesso-s398`), no build: P1 and P2 red first at the base, `FileNotFoundError` and `IndexError` from the `pend` read, as S351 saw; with this tree both fail the named wait check and the abandon check, no traceback; P3 passed the TERM check at the base on a launch that never ran and fails by name now; the green `run` part 0 failures, the rows in 1.7 to 3.1 s at loads 1.1 to 5.6, the deadline 90 s from them; P4 named `paths_path`'s poll, which fails by name, so unchanged; no assertion relaxed or removed; every run through a driver that kept E2 and E3 from starting the claim's binary, so `test_s380_stage_run` under ctest is left to the landing gate: the landing commit is made only on a green `tools/gate.sh`, which runs TESTS in both builds and the format check on the tree it holds; no file under `src/`, no bench; the Debug self-play and `tools/mutation_check.py` not owed, no `make_move`, generator or search change and no pruning rule; `DEV_MANUAL.md` and `MANUAL.md` checked, no change; S463 filed
 
 ## Why
 
@@ -52,3 +52,48 @@ shape and are what accept (4) asks to name: in `run_path`, the one before the gr
 second `launch` row and the stub's pid file (the reads after it, `ledger()` and the pid file's `open()` inside a
 `try`, are guarded); and in `paths_path`, the one before the stub engine is taken away (its reads are guarded by
 `os.path.exists`). Whether either can fail the same way is this step's reading, not this note's.
+
+## Work
+
+2026-12-17 from 08:12, on `b6db09e4`, the machine held by others (`NO_COMPILE` present; another agent's gate
+scripts and a `chesso bench` ran meanwhile). No build: the test is Python over stub engines, a stub fastchess and
+git. Run at `nice -n 10`, one run at a time, with `TMPDIR` in a scratch directory, through a driver that imports the
+test and points `CLAIM_BIN` at nothing. So `paths_path` skips E2 and E3, the only launches that start a real engine
+(the claim's `uci` answer), and the `run` part exits 77 where nothing failed. Each plant is a copy of the test with
+one edit, run against this tree. Loads are the one-minute figure read at each run's start, on 12 threads.
+
+**The change**, in `run_path` only. `LAUNCH_WAIT`, 90 s, replaces the two waits' `range(300)`. A helper,
+`reached()`, polls until the ledger holds what the launch must record or the deadline passes, then checks it by name
+and prints the seconds it took. The first launch's `pend` read and the abandon that uses it run only when that check
+holds; otherwise the abandon check fails, "not reached". The TERM check now also needs its wait to have held.
+
+**The plants.** P1: the first launch held at the stage's load gate (`S380_LOAD_MAX` 0) past the wait. P2: P1 and an
+empty ledger planted before it. P3: the TERM launch held the same way. P4: `paths_path`'s guard launch held the same
+way.
+
+| run | tree | load | result |
+|---|---|---|---|
+| `run` | base | 1.04 | 0 failures, 65.2 s |
+| P1 | base | 0.99 | `FileNotFoundError` at the `pend` read, the line S351 met, 31.5 s |
+| P2 | base | 0.94 | `IndexError` at the same read, 31.2 s |
+| P3 | base | 4.72 | TERM check `ok` (0.0 s) on a launch that never ran; R5 and F1 fail two checks later |
+| P1 | this, deadline 120 s | 2.09 | named wait FAIL at 120.0 s, the console tail `load max 0`; abandon FAIL "not reached"; nothing else |
+| P2 | this | 1.06 | named wait FAIL at 90.0 s; abandon "not reached"; two more FAILs from a foreign `chesso bench` (S463) |
+| P3 | this | 5.63 | named wait FAIL at 90.1 s; the TERM check FAIL; R5 and F1 fail after it, as at the base |
+| P4 | this | 1.46 (end) | the guard check FAIL by name, ledger empty, no traceback; 614.6 s, the stage's own ten-minute gate |
+| `run` | this, 120 s | 3.53 | 0 failures, rows in 1.8 and 1.7 s, 61.7 s |
+| `run` | this | 4.33 | 0 failures, rows in 1.8 and 1.7 s, 63.4 s |
+
+**The deadline.** The row took 1.7 to 1.8 s at loads 1.1 to 4.3 and 3.1 s at 5.6; no idle reading, the machine never
+fell below 0.9. S351's wait ran out at 30 s with the load at 2.3 to 2.8 and another agent compiling, so the tail is
+long and these readings do not bound it. 90 s is three times the wait that ran out. The `run` part takes about 65 s,
+so two waits that both run out end near 245 s, inside the ctest `TIMEOUT` of 300 s that lets the named failure print.
+
+**The other polls (accept (4)).** The TERM wait in `run_path` has the same shape. It does not crash, its reads are
+guarded, but P3 shows it passes the TERM check on a launch that never ran. Fixed with the same helper. The poll in
+`paths_path` before the stub engine is taken away has the same shape too. P4 shows that check fails by name when
+the row never comes, with no crash and no false pass. Not changed. Its `p.wait()` has no bound, which P4 met only
+because the plant holds the stage at its own gate.
+
+**Found, outside the step.** `main()` checks for live engines once, at the start. A `chesso` process started during
+the run makes the stage refuse, and a check fails on a cause it does not name. Filed as S463.

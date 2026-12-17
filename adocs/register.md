@@ -448,7 +448,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-438 step files, S001 to S461: 370 done, 2 current, 66 todo; 23 ids with no file. 50 done stamps open with no date.
+439 step files, S001 to S463: 371 done, 2 current, 66 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -849,7 +849,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S395 | todo | - | `datagen`, `feature_audit` and `margin_census` refuse a number they cannot read whole, as S365... |
 | S396 | done | 2026-12-05 | `adocs/data/S368_bounds.py --self-test` kills a model whose mop-up reach forgets the negative... |
 | S397 | done | 2026-12-05 | `adocs/data/S380_causes.py`'s `count` and `counts` refuse scripts that are not HEAD's blobs and... |
-| S398 | todo | - | `tests/test_s380_stage.py`'s `run_path` fails a named check when the launch it waits for never... |
+| S398 | done | 2026-12-17 | `tests/test_s380_stage.py`'s `run_path` fails a named check when the launch it waits for never... |
 | S399 | todo | - | `game_starts()` starts the tuner's game blocks where datagen's game id changes as well as where... |
 | S400 | done | 2026-12-06 | `tools/gate.sh` judges the tree a commit will hold: no file the build compiles escapes its tree... |
 | S401 | todo | - | the move picker returns, at every pick, the move it returns today -- the first highest score in... |
@@ -913,6 +913,8 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S459 | done | 2026-12-17 | a lone carriage return ends a UCI line as a newline does, as the protocol text allows |
 | S460 | done | 2026-12-17 | a move played from a fullmove number of 65535 with Black to move never leaves the counter at 0... |
 | S461 | done | 2026-12-17 | `pgn_to_positions` writes a promotion's long-algebraic column with its piece letter, `a7a8q`, as... |
+| S462 | no file | - | retirement: none found |
+| S463 | todo | - | `tests/test_s380_stage.py` tells a stage refused by a `chesso` process started after its own... |
 
 ## The 25 step ids with no file at 2f87467
 
@@ -943,10 +945,10 @@ Read once by S438 from `decisions.md` and `git log`; "today" is this tree.
 | S316 | no file | DEC-341 | DEC-341: "Their ids stay spent" |
 | S317 | no file | DEC-341 | DEC-341: "Their ids stay spent" |
 | S318 | no file | DEC-341 | DEC-341: "Their ids stay spent" |
-| S398 | todo | none found | not retired: its file landed later, in 59377168 |
+| S398 | done | none found | not retired: its file landed later, in 59377168 |
 | S399 | todo | none found | not retired: its file landed later, in d011b158 |
 
-Ids with no file today beyond those: none.
+Ids with no file today beyond those: S462.
 
 ## Anomalies
 

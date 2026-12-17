@@ -191,6 +191,10 @@ def planted_repo(t, book, names):
 NINE = ('Blunder 7.1.0', 'Leorik 2.1', 'Blunder 8.5.5', 'Nawito-22.07', 'Leorik 2.4', 'Puffin 5.0', 'Weiss 1.1',
         'FabChess v1.16 BMI2', 'Stash v30.0')
 SEVEN = ('Inanis 1.5.0', 'Drofa 3.1.0', 'Marvin 3.5.0', 'Altair', 'Counter 3.7', 'Topple 0.7.5', 'Bread Engine 1.6.0')
+# How long run_path waits for a launch it does not wait on to reach S380's ledger. 30 s ran out once on a busy
+# machine (S351, 2026-12-05); the row took 1.7 to 3.1 s at one-minute loads of 1.1 to 5.6 (S398). 90 s is three
+# times the wait that ran out, and two waits that both run out leave the rest of the test inside ctest's 300 s.
+LAUNCH_WAIT = 90
 
 
 def run_path(book, fails):
@@ -251,20 +255,31 @@ def run_path(book, fails):
                                    'unit', '--method', sh or sha] + args, capture_output=True, text=True,
                                   env=en or env, cwd=rt or root)
 
+        def reached(what, ready, con):
+            """Waits up to LAUNCH_WAIT for a launch not waited on to reach `ready`, and checks that it did (S398):
+            a launch that never gets there fails here by name, not in a read further on."""
+            start = _t.time()
+            while not ready() and _t.time() - start < LAUNCH_WAIT:
+                _t.sleep(0.1)
+            took, ok = _t.time() - start, ready()
+            check('%s within %d s (%.1f s)' % (what, LAUNCH_WAIT, took), ok, open(con).read()[-300:])
+            return ok
+
         # SIGKILL mid-unit: nothing can write the ledger; `abandon` closes it, reading the console the launch recorded.
         p, con = launch(['run', 'e1-nine', sha], {'S380_STUB_SLEEP': '30'}, wait=False)
-        for _ in range(300):
-            if 'launch' in ledger('e1-nine:Leorik 2.1'):
-                break
-            _t.sleep(0.1)
+        killed = reached('the launch to be killed records its launch in S380\'s ledger',
+                         lambda: 'launch' in ledger('e1-nine:Leorik 2.1'), con)
         _t.sleep(1.0)
         os.killpg(p.pid, signal.SIGKILL)
         p.wait()
-        pend = [l for l in open(os.path.join(root, '.tuning', 's380', 'ledger.tsv')).read().splitlines()
-                if '\tlaunch\t' in l][-1].split('\t')[7]
-        q = unit_cli(['--unit', 'e1-nine:Leorik 2.1', '--event', 'abandon', '--note', pend])
-        check('a killed launch is closed by abandon, from the console its launch recorded',
-              q.returncode == 0 and ledger('e1-nine:Leorik 2.1')[-1] == 'abandon', q.stdout + q.stderr)
+        name = 'a killed launch is closed by abandon, from the console its launch recorded'
+        if killed:   # the pending launch is read only once its row is there
+            pend = [l for l in open(os.path.join(root, '.tuning', 's380', 'ledger.tsv')).read().splitlines()
+                    if '\tlaunch\t' in l][-1].split('\t')[7]
+            q = unit_cli(['--unit', 'e1-nine:Leorik 2.1', '--event', 'abandon', '--note', pend])
+            check(name, q.returncode == 0 and ledger('e1-nine:Leorik 2.1')[-1] == 'abandon', q.stdout + q.stderr)
+        else:
+            check(name, False, 'not reached: the launch has no row to abandon')
         # A whole launch: every hub played, none valid; a standing census records them valid.
         p, con = launch(['run', 'e1-nine', sha])
         out = out_of(con)
@@ -334,10 +349,11 @@ def run_path(book, fails):
         started = _t.time()
         p, con = launch(['run', 'e1-nine', sha2], {'S380_STUB_SLEEP': '60', 'S380_STUB_PIDFILE': pidfile}, wait=False,
                         where=two[:3])
-        for _ in range(300):
-            if ledger('e1-nine:Leorik 2.1', root2).count('launch') >= 2 and os.path.exists(pidfile):
-                break
-            _t.sleep(0.1)
+        # Without its launch row and fastchess the TERM below would meet a stage that had launched nothing, and the
+        # check after it pass on the void an earlier read recorded (S398).
+        termed = reached('the launch to be stopped records its launch and starts fastchess',
+                         lambda: ledger('e1-nine:Leorik 2.1', root2).count('launch') >= 2 and os.path.exists(pidfile),
+                         con)
         _t.sleep(1.0)
         hit = _t.time()
         os.killpg(p.pid, signal.SIGTERM)      # the ruled stop: TERM to the stage's process group (review 4)
@@ -351,7 +367,7 @@ def run_path(book, fails):
             pass
         q = unit_cli(['--unit', 'e1-nine:Leorik 2.1', '--event', 'query'], root2, sha2, env2)
         check('a group TERM ends the stage within seconds (%.1f s), no child left, the unit void from the trap (R2)'
-              % took, took < 10 and not stub_alive and ledger('e1-nine:Leorik 2.1', root2)[-1] == 'void',
+              % took, termed and took < 10 and not stub_alive and ledger('e1-nine:Leorik 2.1', root2)[-1] == 'void',
               open(con).read()[-300:] + q.stdout + q.stderr)
         p, con = launch(['run', 'e1-nine', sha2], {'S380_STUB_SHORT': '1'}, where=two[:3])   # Leorik 2.1 void twice
         check('a short PGN is voided before played, with its reason (R5)',
