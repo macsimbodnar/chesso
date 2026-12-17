@@ -213,6 +213,15 @@ add_test(NAME test_corpus_tool_options
 set_tests_properties(test_corpus_tool_options PROPERTIES LABELS "fast"
                      TIMEOUT ${CHESSO_TEST_TIMEOUT})
 
+# S465: margin_census reads a row's game id whole or refuses the corpus with
+# the line named, as tools/tuner_split.hpp reads it. Three corpora of two
+# rows, each loaded in well under a second.
+add_test(NAME test_margin_census_game_id
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_margin_census_game_id.sh
+                      $<TARGET_FILE:margin_census>)
+set_tests_properties(test_margin_census_game_id PROPERTIES LABELS "fast"
+                     TIMEOUT ${CHESSO_TEST_TIMEOUT})
+
 # S331: datagen plays on past the second occurrence of a position, and its
 # closing `repetition:` line and `--games-out` file are the games and rows it
 # actually wrote -- the counts the rule before S331 is read by. Six games at

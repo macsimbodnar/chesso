@@ -6156,7 +6156,10 @@ the share of kings whose curve sum is positive in each half. `--games FILE` writ
 ply, so two pools joined in one file whose ids both start at 0 stay apart, and
 prints the games and rows it wrote; for pairing two vectors by game
 (`adocs/data/S122_screen.py side-read`, which refuses two files whose games
-differ in id or rows, line for line). It decides nothing;
+differ in id or rows, line for line). The id is the fifth field, read whole as
+the tuner reads it: one that is not a whole number of nine digits at most refuses
+the corpus with its line named (S465), where `7x` was game 7 and `x` game 0. A
+row of four fields has none, and `--games` refuses it. It decides nothing;
 `adocs/data/S122_screen.sh margin` acts on it.
 
 The two distributions on record differ in weights as well as corpus, so quote

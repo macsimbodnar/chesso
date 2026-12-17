@@ -67,6 +67,7 @@
 #include "evaluation.hpp"
 #include "option_number.hpp"
 #include "tuner_layout.hpp"
+#include "tuner_split.hpp"
 #include "tuner_target.hpp"
 #include "tuner_trace.hpp"
 
@@ -147,7 +148,9 @@ bool read_vector(const std::string& path,
 
 // Each row's graded flag and game, from the FENs in load()'s order: blank
 // lines skipped, as load() skips them. The game is datagen's fifth column, -1
-// on a row without one.
+// on a row without one. An id is read whole, as tools/tuner_split.hpp reads
+// it: strtoll() took `7x` as 7 and `x` as 0, which joins two games or splits
+// one in --games. S465.
 bool graded_rows(const std::string& path,
                  size_t rows,
                  unsigned threads,
@@ -176,7 +179,13 @@ bool graded_rows(const std::string& path,
     std::string field;
     int64_t game = -1;
     for (int column = 0; std::getline(fields, field, '\t'); ++column) {
-      if (column == 4) { game = strtoll(field.c_str(), nullptr, 10); }
+      if (column != 4) { continue; }
+      uint32_t id = 0;
+      if (!tuner_split::whole_number(field, &id)) {
+        *error = "unusable game id column: " + line;
+        return false;
+      }
+      game = id;
     }
     game_of->push_back(game);
   }
