@@ -217,29 +217,26 @@ stage_citations()
 }
 
 # INV-2 and INV-4, the PV assert in src/search.cpp, and every other assert( in
-# src/. The six binaries are the list the owner fixed in DEC-167 (2). Each
-# drives make_move and unmake_move, and they are not the only ones that do: at
-# this tree eight more registered fast-label binaries make moves or search --
-# test_leaf_walk, test_datagen, test_audit_datagen_mate_on_hundredth,
-# test_audit_fen_semantics, test_en_passant_key, test_audit_go_infinite,
-# test_invariants and test_uci_surface -- as do the two script tests that run
-# tools/datagen, test_datagen_exit and test_datagen_repetition, and the slow
-# label's test_perft, which stage 5 runs in Release. None of them runs in a
-# Debug build anywhere, since both gated builds are Release
-# (2026-12-01_tools_methods-F11). The three mate binaries are out on cost --
-# test_mate_breadth alone is about 697 s in Debug (DEC-167 question 2). Whether
-# the list widens is the owner's question; S362 measured the Debug cost of the
-# others for it (adocs/data/S362_debug_times.txt).
+# src/. Both gated builds are Release, so this is the only place they run. The
+# tests are the ones tests/CMakeLists.txt gives the label `debug`, beside each
+# registration, so a new test joins where it is written (DEC-416 (c), DEC-406):
+# DEC-167 (2)'s six, the seven cheap fast binaries and the two datagen script
+# tests S362 found making moves, and test_tuner_gradient's main entry, which
+# S407 read red in GCC Debug while the gated Release build read it green.
 #
-# The regex is anchored because an unanchored `test_search` also matches
-# test_search_params.
+# Out on cost: test_leaf_walk, 297 s in Debug under load (S362), half the
+# 600 s Debug limit; and the three mate binaries, test_mate_breadth alone about
+# 697 s (DEC-167). test_perft is stage 5's, in Release.
+#
+# ctest -L takes a regex, so the label is anchored: a bare `debug` would also
+# select a label such as debug_slow.
 stage_debug()
 {
   configure_and_verify build-debug "CMAKE_BUILD_TYPE:STRING=Debug" \
       -DCMAKE_BUILD_TYPE=Debug \
     && cmake --build "$repo/build-debug" -j"$jobs_n" \
     && ctest --test-dir "$repo/build-debug" --output-on-failure --no-tests=error \
-         -R '^(test_chesso|test_openings|test_movegen|test_evaluation|test_search|test_engine)$'
+         -L '^debug$'
   return $?
 }
 

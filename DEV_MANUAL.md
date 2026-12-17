@@ -3033,11 +3033,11 @@ The debug build asserts the same two things inside `make_move` and
 `unmake_move` themselves, which is a stricter place to catch them: the assert
 fires at the entry and exit of the call rather than after it returns. That half
 is **not** in the automatic gate — both gated build directories are Release,
-where every `assert` is dead. It is stage 3 of `tools/gate_extra.sh` below; by
-hand it is:
+where every `assert` is dead. It is stage 3 of `tools/gate_extra.sh` below,
+over the tests labelled `debug`; by hand it is:
 
 ```bash
-cmake --build build-debug -j12 && ctest --test-dir build-debug -L fast
+cmake --build build-debug -j12 && ctest --test-dir build-debug -L '^debug$'
 ```
 
 ### The extra gate, `tools/gate_extra.sh`
@@ -3072,7 +3072,7 @@ five units short in each):
 |---|---|---|---|
 | 1 | `prose` | stale tense in `adocs/plan.md`, `tools/plan_prose_check.py --prose` — the one mode of that tool the fast label does not run | 0 s |
 | 2 | `citations` | nothing the automatic gate cannot — `--citations` is in the fast label as `test_plan_citation_freshness` since S187 (DEC-159). It costs a second and re-asserts it outside the sanitizer build; the `accepts:` named both modes and it is kept for that | 0 s |
-| 3 | `debug` | INV-2 and INV-4 and every other `assert(` in `src/`, over the six binaries the owner named in DEC-167 (2) — `test_chesso`, `test_openings`, `test_movegen`, `test_evaluation`, `test_search`, `test_engine`. Both gated builds are Release, where those asserts are dead. The six drive `make_move` and are not all that do: eight more registered fast binaries, the two script tests that run `tools/datagen` and the slow label's `test_perft` do too, and none of them runs in a Debug build (2026-12-01_tools_methods-F11; the comment above `stage_debug()` names them, `adocs/data/S362_debug_times.txt` has their Debug cost) | 364 s |
+| 3 | `debug` | INV-2 and INV-4 and every other `assert(` in `src/`, over the tests `tests/CMakeLists.txt` labels `debug` beside their registrations, selected by `ctest -L '^debug$'` (DEC-416 (c), DEC-406). Both gated builds are Release, where those asserts are dead. Sixteen: DEC-167 (2)'s six (`test_chesso`, `test_openings`, `test_movegen`, `test_evaluation`, `test_search`, `test_engine`); the seven cheap fast binaries S362 found making moves (`test_datagen`, `test_audit_datagen_mate_on_hundredth`, `test_audit_fen_semantics`, `test_en_passant_key`, `test_audit_go_infinite`, `test_invariants`, `test_uci_surface`); the two script tests that run `tools/datagen` (`test_datagen_exit`, `test_datagen_repetition`); and `test_tuner_gradient`'s main entry at its 1e-6, which S407 read red in GCC Debug on a tree the Release gate read green. Out on cost: `test_leaf_walk`, 297 s in Debug under load (`adocs/data/S362_debug_times.txt`), and the three mate binaries. A new test joins by taking the label where it is registered | 455 s, the sixteen, 2026-12-17 (S430; the six read 364 s on 2026-10-30) |
 | 4 | `sanitize` | out-of-bounds reads, use-after-free, signed overflow, bad shifts, misaligned loads, and leaks on Linux — ASan and UBSan over the `fast` label, plus `bench` | 632 s |
 | 5 | `perft` | INV-1 at the depths the fast label does not reach, `ctest -L slow` | 52 s |
 | 6 | `clang` | a compile break only clang reports — the whole tree under clang and libc++, Release and tune, then both `fast` labels (S297, S298). Both gated builds are GCC, and the owner's Mac builds with Apple clang | 274 s |
@@ -3236,18 +3236,23 @@ GATE-EXTRA-FAILED: <stage> <stage>... <outdir>
 ```
 
 `tests/test_gate_extra_script.sh` is the guard on all of that, in the `fast`
-label at about 4.6 s on the workstation (4.50 and 4.66 s under ctest in the
-two gated builds, 2026-12-05; the seventeen-case version read 4.98 to 6.01 s
-and the eleven-case one 1.01 to 1.80 s there, 2026-10-30): eighteen cases
-over a sandbox whose `PATH` holds stubs for `cmake`, `ctest`, `python3`,
-`nproc`, `ninja` and the compilers the clang stage asks for, so no stage does
-any real work. Both `fastchess.sh` and
-`rating.sh` shipped with a path that printed no marker at
+label at about 7 s on the workstation (7.17 s under ctest in a Debug build,
+2026-12-17, S430; 4.50 and 4.66 s in the two gated builds before case 19,
+2026-12-05; the seventeen-case version
+read 4.98 to 6.01 s and the eleven-case one 1.01 to 1.80 s there,
+2026-10-30): nineteen cases over a sandbox whose `PATH` holds stubs for
+`cmake`, `ctest`, `python3`, `nproc`, `ninja` and the compilers the clang
+stage asks for, so no stage does any real work. Case 19 alone hands the Debug
+stage's call to the real `ctest`, over four shell tests labelled `debug`,
+`fast`, `debug_slow` and `nodebug`: only the first may run, so the label is
+anchored at both ends, and that test red turns the stage red (S430). Both
+`fastchess.sh` and `rating.sh` shipped with a path that printed no marker at
 all and both were found after the fact (S167, S177); this one is checked from
 the day the script exists. The sixteen cuts the first ten cases were observed
 red under are `adocs/data/S197_script_mutants.py`, all sixteen still killed at
-S225; case 11 was observed red against the script as it stood before its fix,
-and case 18 the same way (S381).
+S225; M4's anchor, the six-name regex, went with S430, whose three cuts of the
+label and the stage's return are in its step file. Case 11 was observed red
+against the script as it stood before its fix, and case 18 the same way (S381).
 The clang stage's cuts are `adocs/data/S298_script_mutants.py`, one per thing
 the stage claims, each naming the case meant to kill it: all 16 killed, each by
 the case it names, and S197's sixteen still killed, on 2026-10-29

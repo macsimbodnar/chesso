@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-442 step files, S001 to S465: 378 done, 3 current, 61 todo; 23 ids with no file. 50 done stamps open with no date.
+443 step files, S001 to S467: 379 done, 3 current, 61 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -882,7 +882,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S427 | todo | - | the eight rampart fixtures under `tests/assets/test_jsons/` are upstream's current MIT files... |
 | S428 | done | 2026-12-17 | the comment study quotes no system prompt its own sources label as extracted or leaked (the... |
 | S429 | todo | - | the inherited `src/` lines the 2026-09-10 audit recorded no comparison for are compared with the... |
-| S430 | todo | - | the weekly Debug stage runs every cheap fast test that makes moves, chosen by a ctest label, and... |
+| S430 | done | 2026-12-17 | the weekly Debug stage runs every cheap fast test that makes moves, chosen by a ctest label, and... |
 | S431 | todo | - | three- and four-man endgame tables computed by the engine's own retrograde generator and probed... |
 | S432 | done | 2026-12-17 | `adocs/status.md` becomes the view `AGENTS.md` describes -- last done, in progress, next... |
 | S433 | done | 2026-12-17 | the false statements S419 found in the manuals are fixed, and every statement about a flag, a... |
@@ -918,6 +918,8 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S463 | done | 2026-12-17 | `tests/test_s380_stage.py` tells a stage refused by a `chesso` process started after its own... |
 | S464 | todo | - | `parse_line` in `tools/tuner_trace.hpp` reads a row's result and stored phase whole, a finite... |
 | S465 | todo | - | `margin_census` reads a row's game id whole, as `tools/tuner_split.hpp` does since S399, or... |
+| S466 | no file | - | retirement: none found |
+| S467 | todo | - | the tests registered since S362 that make moves or search have their Debug time measured, and... |
 
 ## The 25 step ids with no file at 2f87467
 
@@ -951,7 +953,7 @@ Read once by S438 from `decisions.md` and `git log`; "today" is this tree.
 | S398 | done | none found | not retired: its file landed later, in 59377168 |
 | S399 | done | none found | not retired: its file landed later, in d011b158 |
 
-Ids with no file today beyond those: none.
+Ids with no file today beyond those: S466.
 
 ## Anomalies
 

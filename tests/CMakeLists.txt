@@ -90,6 +90,15 @@ add_doctest_target(test_evaluation)
 add_doctest_target(test_search)
 add_doctest_target(test_engine)
 
+# The label `debug` puts a test in tools/gate_extra.sh's Debug stage, the only
+# run in which src/'s asserts are live. It goes to a test that makes moves or
+# searches and is cheap in Debug (DEC-416 (c)), or that reads differently there
+# (test_tuner_gradient, DEC-406), and is set beside its registration. These six
+# are DEC-167 (2)'s.
+set_property(TEST test_chesso test_openings test_movegen test_evaluation
+                  test_search test_engine
+             APPEND PROPERTY LABELS debug)
+
 # S028 wrote this as the check on the tuner's hand-written model of evaluate(),
 # tools/eval_model.hpp: a model that drifts from the engine tunes the wrong
 # function and nothing downstream notices. Since S262 the tuner fits the
@@ -129,7 +138,8 @@ target_include_directories(test_tuner_split PRIVATE ../tools)
 # FEN alone is one quiescence stands pat at -- and a walk its ply bound stops
 # refused as truncated rather than recorded, over the JSON suites' positions.
 # tools/mutants/S082_leaf_walk.py lists the mutants it kills. No dataset, so it
-# is a fast test like the rest.
+# is a fast test like the rest. Not in the `debug` label: 297 s in Debug under
+# load (S362), half the Debug limit, so out on cost (DEC-416 (c)).
 add_doctest_target(test_leaf_walk)
 
 # S331: what ends a datagen self-play game, tools/datagen_rules.hpp's
@@ -140,6 +150,7 @@ add_doctest_target(test_leaf_walk)
 # test like the rest.
 add_doctest_target(test_datagen)
 target_include_directories(test_datagen PRIVATE ../tools)
+set_property(TEST test_datagen APPEND PROPERTY LABELS debug)
 
 # S352: a mate whose move takes the halfmove clock to 100 ends the datagen game
 # as a win, as the search has played it since S162, and not as the draw
@@ -149,6 +160,8 @@ target_include_directories(test_datagen PRIVATE ../tools)
 # it is a fast test like the rest.
 add_doctest_target(test_audit_datagen_mate_on_hundredth)
 target_include_directories(test_audit_datagen_mate_on_hundredth PRIVATE ../tools)
+set_property(TEST test_audit_datagen_mate_on_hundredth
+             APPEND PROPERTY LABELS debug)
 
 # S082: tools/corpus_split.py, which builds the fixed validation set every later
 # fit and screen reads (DEC-259) and samples the corpora fitted against it. No
@@ -167,6 +180,7 @@ add_test(NAME test_datagen_exit
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_datagen_exit.sh
                       $<TARGET_FILE:datagen>)
 set_tests_properties(test_datagen_exit PROPERTIES LABELS "fast" TIMEOUT 60)
+set_property(TEST test_datagen_exit APPEND PROPERTY LABELS debug)
 
 # S124: tools/tuner boxes every endgame scale factor to [0, F] after each step
 # and its ties. A 48-row fit whose step drives one cell to 0 and one to F, read
@@ -207,6 +221,7 @@ add_test(NAME test_datagen_repetition
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_datagen_repetition.sh
                       $<TARGET_FILE:datagen>)
 set_tests_properties(test_datagen_repetition PROPERTIES LABELS "fast" TIMEOUT 60)
+set_property(TEST test_datagen_repetition APPEND PROPERTY LABELS debug)
 
 # S331: adocs/data/S331_measure.sh, the measurement's wrapper, over a stub
 # datagen: its arguments reach datagen intact, a finished run is read again and
@@ -274,6 +289,10 @@ target_include_directories(test_tuner_gradient PRIVATE ../tools)
 set_tests_properties(test_tuner_gradient PROPERTIES
                      PROCESSORS ${CHESSO_FIT_THREADS}
                      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+
+# The main entry alone, not the plants: S407 read it red in GCC Debug on a
+# tree the gated Release build read green (DEC-406).
+set_property(TEST test_tuner_gradient APPEND PROPERTY LABELS debug)
 
 foreach(family IN LISTS CHESSO_PLANT_FAMILIES)
      add_test(NAME test_tuner_gradient_plants_${family}
@@ -378,6 +397,7 @@ target_include_directories(test_eval_spread PRIVATE ../tools)
 # No dataset and no search -- it loads FENs and counts flags -- so it is a fast
 # test like the rest.
 add_doctest_target(test_audit_fen_semantics)
+set_property(TEST test_audit_fen_semantics APPEND PROPERTY LABELS debug)
 
 # S042: the en-passant square is kept only when a pawn of the side to move can
 # capture it. 2026-09-11_adversarial (DEC-187) -- make_move_impl keyed the
@@ -387,6 +407,7 @@ add_doctest_target(test_audit_fen_semantics)
 # no deep search -- one fixed-depth search over a handful of plies and a
 # handful of load_FEN/make_move calls -- so it is a fast test like the rest.
 add_doctest_target(test_en_passant_key)
+set_property(TEST test_en_passant_key APPEND PROPERTY LABELS debug)
 
 # S175: the Polyglot key on an edge-file en-passant square.
 # 2026-09-03_adversarial-F01 -- get_key() looked for the capturing pawn with
@@ -421,6 +442,7 @@ add_doctest_target(test_audit_san_parser)
 # dataset, three short searches and three held-open ones, so it is a fast test
 # like the rest.
 add_doctest_target(test_audit_go_infinite)
+set_property(TEST test_audit_go_infinite APPEND PROPERTY LABELS debug)
 
 # S351: a `position` whose base token the engine does not know changes nothing.
 # 2026-12-01_adversarial-F05 wrote this file at d10092f and observed it red --
@@ -465,6 +487,7 @@ add_doctest_target(test_audit_fen_numeric_fields)
 # shared 60 s / 600 s timeouts of add_doctest_target hold both with room and
 # it needs no timeout of its own.
 add_doctest_target(test_invariants)
+set_property(TEST test_invariants APPEND PROPERTY LABELS debug)
 
 # S073: the tunable search parameters. Compiled in both configurations and the
 # same file in both -- the release build and the tune build each hold their live
@@ -489,6 +512,7 @@ endforeach()
 
 # The surface guard reads MANUAL.md out of the source tree.
 add_doctest_target(test_uci_surface)
+set_property(TEST test_uci_surface APPEND PROPERTY LABELS debug)
 
 # S393: a `setoption name Hash` the machine cannot allocate in full says so on
 # stdout. The linker makes the failure: --wrap sends the engine's mmap() and

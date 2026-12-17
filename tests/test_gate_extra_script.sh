@@ -60,6 +60,11 @@
 #      environment of the stages — stages 4 and 6 run the `fast` label, where
 #      a test driving adocs/data/S152_reading.sh is refused a caller's OUT and
 #      went red 12 times (2026-12-04, S381)
+#  19. the Debug stage selects by the label `debug`, read by the real ctest
+#      over a CTestTestfile.cmake of four shell tests: the one labelled `debug`
+#      runs, and one labelled only `fast`, one `debug_slow` and one `nodebug`
+#      do not, so the label is anchored at both ends; and that test red turns
+#      the stage red (S430)
 #
 # Cases 4 and 5 exist because a first version of this file asserted only that
 # the comparison had run, and a cut replacing its condition with `false`
@@ -67,9 +72,10 @@
 #
 # No stage does any real work: cmake, ctest, python3 and the compilers are stubs
 # that record their arguments, and the two engine binaries are one-line scripts
-# printing a bench signature. Nothing is built and no test binary runs, so the
-# whole thing is seconds and belongs in the fast label even though what it
-# covers does not.
+# printing a bench signature. Nothing is built and no test binary runs; case 19
+# hands the Debug stage's ctest call to the real ctest, over four tests that
+# each touch a file. So the whole thing is seconds and belongs in the fast
+# label even though what it covers does not.
 #
 # Usage: test_gate_extra_script.sh <gate_extra.sh>
 
@@ -101,6 +107,9 @@ for util in bash sh cat tail head ls date mkdir rm printf grep sed tr awk expr; 
   path="$(command -v "$util")" || { echo "FAIL: no $util on this machine" >&2; exit 1; }
   ln -s "$path" "$tmp/stub/$util"
 done
+# Case 19 hands one call to the real ctest. This test runs under ctest, so
+# there is one.
+real_ctest="$(command -v ctest)" || { echo "FAIL: no ctest on this machine" >&2; exit 1; }
 
 # The script derives the repository root from its own location, so it has to sit
 # one directory below the sandbox root.
@@ -213,9 +222,23 @@ make_stub ninja 'exit 0'
 # asks for it by touching the flag file. It also records whether STAGES was in
 # its environment, which is all case 11 needs: a nested gate_extra.sh driven
 # from inside a ctest sees exactly this environment. OUT likewise, for case 18.
+# With use_real_ctest, a call on build-debug gets case 19's tests and the real
+# ctest, so the label is read as ctest reads it.
 make_stub ctest "
 echo \"STAGES=\${STAGES-unset}\" >> \"$ctest_env\"
 echo \"OUT=\${OUT-unset}\" >> \"$ctest_out\"
+if [ -f \"$tmp/use_real_ctest\" ]; then
+  d=''
+  prev=''
+  for a in \"\$@\"; do
+    if [ \"\$prev\" = --test-dir ]; then d=\"\$a\"; fi
+    prev=\"\$a\"
+  done
+  if [ \"\${d##*/}\" = build-debug ]; then
+    cat \"$tmp/debug_tests.cmake\" > \"\$d/CTestTestfile.cmake\"
+    exec \"$real_ctest\" \"\$@\"
+  fi
+fi
 if [ -f \"$tmp/fail_ctest_fast\" ]; then
   for a in \"\$@\"; do
     if [ \"\$a\" = fast ]; then exit 1; fi
@@ -340,9 +363,13 @@ if ((prose_at > 0 && slow_at > 0)); then
   fi
 fi
 
-# The Debug ctest regex is anchored, or it also selects test_search_params.
-if ! grep -F -q '^(test_chesso|test_openings|test_movegen|test_evaluation|test_search|test_engine)$' "$calls"; then
-  fail "1: the Debug stage's ctest -R is not the anchored six-binary regex"; show
+# The Debug stage selects by its label and keeps no list of names; case 19
+# reads what the label selects.
+if ! grep -q -- 'ctest --test-dir [^ ]*/build-debug .*-L ' "$calls"; then
+  fail "1: the Debug stage's ctest selects by no label"; show
+fi
+if grep -q -- 'ctest --test-dir [^ ]*/build-debug .*-R ' "$calls"; then
+  fail "1: the Debug stage's ctest keeps a -R list beside its label"; show
 fi
 # The Debug directory is configured Debug, or the stage runs the six binaries
 # with every assert( in src/ compiled out -- which is the whole reason it exists.
@@ -793,6 +820,59 @@ if grep -qv '^OUT=unset$' "$ctest_out"; then
   fail "18: OUT reached a stage's environment ($(sort -u "$ctest_out" | tr '\n' ' '))," \
        "so a fast test that refuses a caller's OUT goes red"; show
 fi
+
+# 19. What the Debug stage's label selects, read by the real ctest. Four tests,
+#     each touching a file in ran/ when it runs: only the one labelled `debug`
+#     may run. `debug_slow` and `nodebug` are there because ctest -L takes a
+#     regex, so `debug` alone, or anchored at one end, selects one of them.
+#     Then that test red: the stage, and the run, must be red.
+fixture_test()
+{
+  echo "add_test($1 \"$tmp/stub/sh\" \"-c\" \": > '$tmp/ran/$1' && test ! -f '$tmp/red_$1'\")"
+  echo "set_tests_properties($1 PROPERTIES LABELS \"$2\")"
+}
+{
+  fixture_test labelled 'fast;debug'
+  fixture_test unlabelled 'fast'
+  fixture_test prefixed 'fast;debug_slow'
+  fixture_test suffixed 'fast;nodebug'
+} > "$tmp/debug_tests.cmake"
+mkdir -p "$tmp/ran"
+: > "$tmp/use_real_ctest"
+outer_stages="debug"
+
+rm -f "$tmp/ran/"*
+status="$(run_sandbox)"
+if [[ "$status" -ne 0 ]]; then
+  fail "19: exited $status with the labelled test green"; show
+fi
+if ! grep -q '^GATE-EXTRA-DONE 1 stages ' "$tmp/out.txt"; then
+  fail "19: no DONE marker naming the one debug stage"; show
+fi
+if [[ ! -f "$tmp/ran/labelled" ]]; then
+  fail "19: the test labelled debug did not run"; show
+fi
+for name in unlabelled prefixed suffixed; do
+  if [[ -f "$tmp/ran/$name" ]]; then
+    fail "19: the test $name ran, which is not labelled debug"; show
+  fi
+done
+
+: > "$tmp/red_labelled"
+rm -f "$tmp/ran/"*
+status="$(run_sandbox)"
+rm -f "$tmp/red_labelled"
+if [[ "$status" -eq 0 ]]; then
+  fail "19: exited 0 with the labelled test red"; show
+fi
+if ! grep -q '^GATE-EXTRA-FAILED: debug ' "$tmp/out.txt"; then
+  fail "19: the labelled test red did not fail the debug stage"; show
+fi
+if [[ ! -f "$tmp/ran/labelled" ]]; then
+  fail "19: the labelled test red never ran"; show
+fi
+outer_stages=""
+rm -f "$tmp/use_real_ctest"
 
 if [[ $failures -ne 0 ]]; then
   echo "$failures failure(s)" >&2
