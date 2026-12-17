@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S363's close.
+Updated: 2026-12-17, by hand, at S451's close.
 
-## Last close: 2026-12-17 16:48, S363
+## Last close: 2026-12-17 17:05, S451
 
-- **S363 closed** (`plan_done/S363_*`): an SPRT stopped with TERM or Ctrl-C resumes with `RESUME=<its run directory>
-  ./fastchess.sh`, on the same binaries and with the same void checks; any other end is still void.
-- **Before it, 2026-12-17:** S355, S427, S378, S361, S356, S425, S468, S377, S371, S465, S464, S430, S463, S424, S395,
-  S399, S365 and S455, each in its `plan_done/` file; the older ones are in `git log`. Two things to know: a commit
-  that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the
-  MacBook's gate lists one entry as skipped.
+- **S451 closed** (`plan_done/S451_*`): the harness, the stamp and the ledger name a commit by seven hex digits again,
+  so a cached reference is found under the name it was built with.
+- **Before it, 2026-12-17:** S363, S355, S427, S378, S361, S356, S425, S468, S377, S371, S465, S464, S430, S463, S424,
+  S395, S399, S365 and S455, each in its `plan_done/` file; the older ones are in `git log`. Two things to know: a
+  commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only,
+  so the MacBook's gate lists one entry as skipped.
 
 ## In progress
 
@@ -31,9 +31,10 @@ Updated: 2026-12-17, by hand, at S363's close.
 ## Next
 
 - **On the machine:** S426's match, at night, after the answer to Q1. The harness batch
-  goes on meanwhile: that match plays its own reference's `fastchess.sh`, and the batch's A/A comes after its last step.
+  has ended with S451 (DEC-448), and its one 1000-game A/A, 28 minutes, is next; S426's match does not wait for it,
+  since it plays its own reference's `fastchess.sh`.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
-- **Next free ids:** S469 and DEC-448. DEC-425 to DEC-439 stay
+- **Next free ids:** S469 and DEC-449. DEC-425 to DEC-439 stay
   unallocated (DEC-442).
 
 ## Blocked
@@ -204,7 +205,7 @@ Not asked now: each is put to you, whole, when its trigger arrives.
 
 ### The coordinator's decisions, yours to reverse
 
-DEC-422, DEC-423, DEC-442, DEC-443, DEC-444, DEC-445 and DEC-446 were taken by the coordinator under your delegation
+DEC-422, DEC-423 and DEC-442 to DEC-448 were taken by the coordinator under your delegation
 since your last ratification; each stands unless you reverse it. That ratification, DEC-419, covered DEC-398 to
 DEC-404 only. Earlier rulings of the coordinator that were shown to you and never ratified, DEC-364 to DEC-368 among
 them, stay yours to reverse too. With no decision, the coordinator also corrected `DEV_MANUAL.md`'s advice to check

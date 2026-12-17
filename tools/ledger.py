@@ -513,16 +513,30 @@ def diff_in_commit(sha, diff_blob, repo=REPO):
                       % (sha, diff_blob))
 
 
+def same_verdict(key, other):
+    """Two verdict keys name one verdict: one log, one diff, and each side's
+    sha the other's or a prefix of it. `--short` printed eight digits here
+    from 2026-12-10 and seven before, so a block carried again may spell a
+    side either way (S451)."""
+    (cand, ref, log), (cand2, ref2, log2) = key, other
+    sha, _, diff = cand.partition("+")
+    sha2, _, diff2 = cand2.partition("+")
+    return (log == log2 and diff == diff2
+            and (sha.startswith(sha2) or sha2.startswith(sha))
+            and (ref.startswith(ref2) or ref2.startswith(ref)))
+
+
 def drop_repeated_verdicts(rows):
     """One row per verdict. A removal that closes a verdict may carry the
     record commit's block again (S235's db1b6fa did), and history is never
     rewritten, so the first commit to carry a pair and log is the row."""
-    seen, kept = set(), []
+    seen, kept = [], []
     for row in rows:
         key = row.get("verdict_key")
-        if key is not None and key in seen:
-            continue
-        seen.add(key)
+        if key is not None:
+            if any(same_verdict(key, earlier) for earlier in seen):
+                continue
+            seen.append(key)
         kept.append(row)
     return kept
 

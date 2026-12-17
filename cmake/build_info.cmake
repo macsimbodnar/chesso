@@ -26,6 +26,11 @@
 # not a short sha and does not compare against the `git rev-parse --short` that
 # `fastchess.sh` labels each side with. The value wanted is the abbreviation
 # both ends produce. S212.
+#
+# Seven digits, asked for, as `fastchess.sh` asks: a bare `--short` widens with
+# the object count and printed eight here from 2026-12-10, so a build of one
+# commit was stamped two ways. Git still answers longer where seven is
+# ambiguous. S451.
 
 set(sha "unknown")
 
@@ -46,7 +51,7 @@ if(TUNE)
 endif()
 
 execute_process(
-     COMMAND git -C ${SOURCE_DIR} rev-parse --short HEAD
+     COMMAND git -C ${SOURCE_DIR} rev-parse --short=7 HEAD
      OUTPUT_VARIABLE head_sha
      OUTPUT_STRIP_TRAILING_WHITESPACE
      RESULT_VARIABLE sha_status

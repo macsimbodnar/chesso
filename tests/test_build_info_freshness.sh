@@ -44,6 +44,9 @@
 #      chesso_build_info)`. Drop ALL, move the call to configure time or drop
 #      the dependency and cases 1 to 5 stay green while the stale header F02
 #      is about comes straight back
+#   7. where git abbreviates to eight digits, the stamp is seven, and it is the
+#      name fastchess.sh's `head_sha` line gives the side, run in the sandbox
+#      (S451)
 #
 # Observed red against .tuning/coord/S228_stale_build_info.cmake, a copy that
 # captures the whole stamp on its first run the way a configure-time capture
@@ -59,7 +62,7 @@
 # label even though what it covers is the build system.
 #
 # Usage: test_build_info_freshness.sh <build_info.cmake> <cmake>
-#        <top-level CMakeLists.txt> <src/CMakeLists.txt>
+#        <top-level CMakeLists.txt> <src/CMakeLists.txt> <fastchess.sh>
 
 set -uo pipefail
 
@@ -67,6 +70,7 @@ script="${1:?path to cmake/build_info.cmake}"
 cmake_bin="${2:?path to the cmake executable}"
 top_cmake="${3:?path to the top-level CMakeLists.txt}"
 src_cmake="${4:?path to src/CMakeLists.txt}"
+fastchess="${5:?path to fastchess.sh}"
 failures=0
 
 fail()
@@ -75,7 +79,7 @@ fail()
   failures=$((failures + 1))
 }
 
-for readable in "$script" "$top_cmake" "$src_cmake"; do
+for readable in "$script" "$top_cmake" "$src_cmake" "$fastchess"; do
   if [[ ! -r "$readable" ]]; then
     echo "FAIL: no readable file at $readable" >&2
     exit 1
@@ -486,6 +490,36 @@ elif ! python3 "$tmp/wiring.py" "$top_cmake" "$src_cmake" \
   while IFS= read -r problem; do
     fail "6: $problem"
   done < "$tmp/wiring.txt"
+fi
+
+# 7. Seven digits where git's own abbreviation is longer (S451). Git widens
+#    `--short` with the object count: this repository printed eight from
+#    2026-12-10, and every record before then names a commit by seven. The
+#    sandbox sets core.abbrev=8 in its own configuration to stand for that.
+#    The label is fastchess.sh's own command, read from its `head_sha` line,
+#    so a stamp and a label that change apart are caught here.
+git -C "$repo" config core.abbrev 8
+label_cmd="$(sed -n 's/^head_sha="\$(git \(rev-parse [^)]*\))"$/\1/p' "$fastchess")"
+if [[ -z "$label_cmd" || "$label_cmd" == *$'\n'* ]]; then
+  fail "7: no single \`head_sha=\"\$(git rev-parse ...)\"\` line in $fastchess to read the label from"
+  label_cmd=""
+fi
+sha_eight="$(git -C "$repo" rev-parse --short HEAD)"
+sha_seven="$(git -C "$repo" rev-parse --short=7 HEAD)"
+if ((${#sha_eight} != 8 || ${#sha_seven} != 7)) || ! git -C "$repo" diff --quiet HEAD; then
+  fail "7: the sandbox does not print eight digits [$sha_eight] beside seven [$sha_seven] over a clean tree, so the case means nothing"
+elif generate "$header" "$repo" avx2 OFF; then
+  got="$(defined "$header" CHESSO_BUILD_COMMIT)"
+  if [[ "$got" != "$sha_seven" ]]; then
+    fail "7: under core.abbrev=8 the stamp is '$got', not the seven digits '$sha_seven'"; show
+  fi
+  if [[ -n "$label_cmd" ]]; then
+    # Unquoted: the command's words, as fastchess.sh runs them.
+    label="$(git -C "$repo" $label_cmd)"
+    if [[ "$got" != "$label" ]]; then
+      fail "7: the stamp is '$got' and fastchess.sh's 'git $label_cmd' names the side '$label'"; show
+    fi
+  fi
 fi
 
 if [[ $failures -ne 0 ]]; then

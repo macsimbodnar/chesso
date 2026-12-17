@@ -1097,7 +1097,8 @@ else
 fi
 
 if ((build_parent == 1)); then
-  parent_sha="$(git rev-parse --short "$parent")"
+  # Seven digits, as fastchess.sh names its cache: one directory a commit (S451).
+  parent_sha="$(git rev-parse --short=7 "$parent")"
   parent_dir="$repo/.ref-builds/$parent_sha"
   parent_binary="$parent_dir/build/src/chesso"
 

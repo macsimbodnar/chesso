@@ -20301,3 +20301,13 @@ Decision:     By the coordinator, under the owner's delegation and his to revers
               is the one taken; the script's docstring says both. S426 lands in three commits: the neutral change,
               the documents, then the weights, played as one `{-5, 0}` SPRT against the neutral commit (DEC-413).
 Why:          A total kept because it was the old vector's sum would carry the unstated origin DEC-413 removes.
+
+## DEC-448  2026-12-17  The run record and the night queue (S372) leave phase one; the harness batch ends with S451, then its one A/A
+Tags:         planning, harness, machine, s372, s451, s453, s361, dec-394, dec-143, dec-377
+Decision:     By the coordinator, under the owner's delegation and his to reverse, 2026-12-17: S372 is carried out of
+              phase one by name, to the start of phase two, whose data generation and training runs are the nights it
+              serves; nothing of it is built now. The harness batch is S371, S377, S361, S356, S363, S355 and S451, and
+              the batch's one 1000-game A/A (DEC-143) follows S451. S453 edits nothing a match plays, so it is not held
+              by that A/A: it is written with the next boundary's own scripts, on what S361 and S451 already hold.
+Why:          S372 mends no defect, its own ten-night reading cannot be taken on the few long runs phase one has left,
+              and it would add three tools to a harness the owner wants simple.

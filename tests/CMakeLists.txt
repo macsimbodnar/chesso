@@ -973,12 +973,16 @@ set_tests_properties(test_trim_console PROPERTIES LABELS "fast" TIMEOUT 60)
 # with all four values, no configure-time execute_process() or configure_file()
 # names the script or the header, and chesso_engine still depends on the
 # target. Delete ALL or the dependency and cases 1 to 5 stay green.
+#
+# A seventh reads fastchess.sh's `head_sha` line and holds the stamp to the
+# name it gives the side where git abbreviates to eight digits (S451).
 add_test(NAME test_build_info_freshness
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_build_info_freshness.sh
                       ${CMAKE_SOURCE_DIR}/cmake/build_info.cmake
                       ${CMAKE_COMMAND}
                       ${CMAKE_SOURCE_DIR}/CMakeLists.txt
-                      ${CMAKE_SOURCE_DIR}/src/CMakeLists.txt)
+                      ${CMAKE_SOURCE_DIR}/src/CMakeLists.txt
+                      ${CMAKE_SOURCE_DIR}/fastchess.sh)
 set_tests_properties(test_build_info_freshness
                      PROPERTIES LABELS "fast" TIMEOUT 60)
 

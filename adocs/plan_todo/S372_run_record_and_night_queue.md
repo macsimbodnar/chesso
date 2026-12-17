@@ -91,3 +91,8 @@ none are counted apart, and say whether the list rather than the queue is the li
   bypassing the wrapper (S347 (2)).
 - *Unmeasured:* whether ready runs exist to fill the nights; S347's 8 to 13 hours a day is its own assumption (the
   study, proposal 2).
+
+## Amendment, 2026-12-17 (DEC-448, by the coordinator)
+
+Carried out of phase one by name, to the start of phase two. The harness batch and its one A/A no longer wait for this
+step. When it returns, its inventory of exit paths is taken again: S371, S361, S363 and S355 changed them.

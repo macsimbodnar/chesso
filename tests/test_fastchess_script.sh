@@ -143,6 +143,9 @@
 #      final state off the pooled PGN is refused
 #  53. a run that ends well ends on SPRT-RUN-DONE after a HUP passed on, and
 #      when the group empties between end_group's `kill -0` and its kill
+#  54. where git abbreviates to eight digits, REF and CAND, spelled with seven
+#      or eight, name each side and find its cached build by seven; a cache
+#      left under eight digits is neither played nor cleared (S451)
 #
 # No game is played and no engine is compiled. `fastchess` is a stub on PATH,
 # the candidate and the reference are one-line shell scripts, and the whole run
@@ -196,12 +199,12 @@ fail()
 # Each part and its cases, in the order `all` runs them.
 fastchess_parts=(
   "refs|1 2 3 4 5 6 7 8 9 10 11 44 47 49 53"
-  "builds|12 13 14 15 16 17 18 19 20 21 45 46 48 50"
+  "builds|12 13 14 15 16 17 18 19 20 21 45 46 48 50 54"
   "sides|22 23 24 25 26 27 28 29 30 31 42 43 51"
   "bounds|32 33 34 35 36 37 38 39 40 41 52"
 )
 # The highest case number; the split's guard and the summary read it.
-last_case=53
+last_case=54
 part_cases=""
 part_names=""
 for row in "${fastchess_parts[@]}"; do
@@ -3177,8 +3180,84 @@ elif ((race_status != 0)) || [[ "$(tail -1 "$race_dir/out.txt")" != SPRT-RUN-DON
 fi
 fi
 
+# 54. Each side is named, and its cached build found, by seven hex digits when
+#     git abbreviates longer (S451). `git rev-parse --short` prints eight here
+#     since 2026-12-10, so REF=<seven> looked for `.ref-builds/<eight>` and
+#     built again a reference cached under seven. The sandbox sets
+#     core.abbrev=8 in its own configuration to stand for that. A cache left
+#     under eight digits is neither played nor cleared.
+if in_part 54; then
+abbrev_dir="$(make_sandbox "$script_under_test")"
+stub_cmake "$abbrev_dir" ok
+git -C "$abbrev_dir" config core.abbrev 8
+abbrev_head="$(git -C "$abbrev_dir" rev-parse --short=7 HEAD)"
+abbrev_ref="$(git -C "$abbrev_dir" rev-parse --short=7 HEAD~1)"
+abbrev_head8="$(git -C "$abbrev_dir" rev-parse --short HEAD)"
+abbrev_ref8="$(git -C "$abbrev_dir" rev-parse --short HEAD~1)"
+if ((${#abbrev_head} != 7 || ${#abbrev_ref} != 7 || ${#abbrev_head8} != 8 || ${#abbrev_ref8} != 8)) \
+  || [[ "$abbrev_ref8" != "$abbrev_ref"* || ! -x "$abbrev_dir/.ref-builds/$abbrev_ref/build/src/chesso" ]]; then
+  fail "54 precondition: the sandbox does not print eight digits [$abbrev_head8 $abbrev_ref8] beside seven [$abbrev_head $abbrev_ref], or holds no .ref-builds/$abbrev_ref"
+else
+  abbrev_status="$(run_sandbox "$abbrev_dir" "$abbrev_ref")"
+  if ((abbrev_status != 0)); then
+    fail "54 (REF=$abbrev_ref): the script exited $abbrev_status"
+    show "$abbrev_dir"
+  elif [[ -e "$abbrev_dir/cmake_invoked" ]] || ! grep -q -x -- "ref-build $abbrev_ref" "$abbrev_dir/fastchess_engines"; then
+    fail "54 (REF=$abbrev_ref): the reference cached at .ref-builds/$abbrev_ref was not the one played, unbuilt"
+    show "$abbrev_dir"
+  elif ! grep -q -x -- "name=cand-$abbrev_head" "$abbrev_dir/fastchess_args" \
+    || ! grep -q -x -- "name=ref-$abbrev_ref" "$abbrev_dir/fastchess_args"; then
+    fail "54 (REF=$abbrev_ref): fastchess was not handed name=cand-$abbrev_head and name=ref-$abbrev_ref: [$(grep '^name=' "$abbrev_dir/fastchess_args" | tr '\n' ' ')]"
+  fi
+
+  # CAND and REF spelled with eight digits are named and found by seven.
+  rm -rf "$abbrev_dir/out" "$abbrev_dir/cmake_invoked"
+  abbrev_status="$(CAND="$abbrev_head8" run_sandbox "$abbrev_dir" "$abbrev_ref8")"
+  if ((abbrev_status != 0)); then
+    fail "54 (CAND=$abbrev_head8 REF=$abbrev_ref8): the script exited $abbrev_status"
+    show "$abbrev_dir"
+  elif [[ -e "$abbrev_dir/cmake_invoked" ]] \
+    || [[ "$(grep '^ref-build ' "$abbrev_dir/fastchess_engines" | tr '\n' ' ')" != "ref-build $abbrev_head ref-build $abbrev_ref " ]]; then
+    fail "54 (CAND=$abbrev_head8 REF=$abbrev_ref8): the two builds cached under seven digits were not the ones played, unbuilt"
+    show "$abbrev_dir"
+  elif ! grep -q -x -- "name=cand-$abbrev_head" "$abbrev_dir/fastchess_args" \
+    || ! grep -q -x -- "name=ref-$abbrev_ref" "$abbrev_dir/fastchess_args"; then
+    fail "54 (CAND=$abbrev_head8 REF=$abbrev_ref8): fastchess was not handed name=cand-$abbrev_head and name=ref-$abbrev_ref: [$(grep '^name=' "$abbrev_dir/fastchess_args" | tr '\n' ' ')]"
+  fi
+fi
+
+# A reference cached under eight digits only, as a run between 2026-12-10 and
+# S451 left one: the seven-digit build is made beside it, and it is left whole.
+abbrev8_dir="$(make_sandbox "$script_under_test")"
+stub_cmake "$abbrev8_dir" ok
+git -C "$abbrev8_dir" config core.abbrev 8
+abbrev8_ref="$(git -C "$abbrev8_dir" rev-parse --short=7 HEAD~1)"
+abbrev8_long="$(git -C "$abbrev8_dir" rev-parse --short HEAD~1)"
+git -C "$abbrev8_dir" worktree remove --force "$abbrev8_dir/.ref-builds/$abbrev8_ref"
+git -C "$abbrev8_dir" worktree add --detach -q "$abbrev8_dir/.ref-builds/$abbrev8_long" HEAD~1
+mkdir -p "$abbrev8_dir/.ref-builds/$abbrev8_long/build/src"
+printf 'CHESSO_ARCH:STRING=native\nCHESSO_TUNE:BOOL=OFF\n' > "$abbrev8_dir/.ref-builds/$abbrev8_long/build/CMakeCache.txt"
+stub_engine "$abbrev8_dir/.ref-builds/$abbrev8_long/build/src/chesso" "$abbrev8_long" "ref-build $abbrev8_long"
+if ((${#abbrev8_long} != 8)) || [[ -e "$abbrev8_dir/.ref-builds/$abbrev8_ref" ]]; then
+  fail "54 precondition: [$abbrev8_long] is not eight digits, or .ref-builds/$abbrev8_ref is still there"
+else
+  abbrev_status="$(run_sandbox "$abbrev8_dir" "$abbrev8_ref")"
+  if ((abbrev_status != 0)); then
+    fail "54 (eight-digit cache): the script exited $abbrev_status"
+    show "$abbrev8_dir"
+  elif ! grep -q -x -- "fresh-build $abbrev8_ref" "$abbrev8_dir/fastchess_engines"; then
+    fail "54 (eight-digit cache): the reference was not built afresh under .ref-builds/$abbrev8_ref"
+    show "$abbrev8_dir"
+  elif [[ ! -x "$abbrev8_dir/.ref-builds/$abbrev8_long/build/src/chesso" ]] \
+    || ! git -C "$abbrev8_dir" worktree list --porcelain | grep -q -x -E "worktree .*/\.ref-builds/$abbrev8_long"; then
+    fail "54 (eight-digit cache): .ref-builds/$abbrev8_long was not left whole and registered"
+    show "$abbrev8_dir"
+  fi
+fi
+fi
+
 # Each sandbox by name; a part made only its own cases' (S440).
-for sandbox in hup_dir race_dir unbroken_dir term_dir twice_dir refuse_dir direct_dir void_dir skew_dir docs_dir stale_dir aa_note_dir type_dir short_dir stamp_dir reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
+for sandbox in abbrev_dir abbrev8_dir hup_dir race_dir unbroken_dir term_dir twice_dir refuse_dir direct_dir void_dir skew_dir docs_dir stale_dir aa_note_dir type_dir short_dir stamp_dir reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
   relay_dir nochess_dir badfen_dir noted_dir \
   pad_dir pad_ref_dir pad_cand_dir \
   wt_dir clean_wt_dir untracked_dir \
@@ -3202,4 +3281,4 @@ if [[ "$part" != all ]]; then
   echo "$script_under_test: part $part, cases${part_cases% } of the $last_case properties hold"
   exit 0
 fi
-echo "$script_under_test: $last_case properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, with neither set hands fastchess the argv it was handed before S284 in every mode, leaves no engine of a fastchess killed by a signal running, refuses a stamp under 7 characters or a -dirty its own test does not bear out, refuses HEAD against a tree whose change reaches no binary, refuses a candidate that is not a plain Release build and prints its build type and compiler, rebuilds a reference that is not one or whose compiler changed, refuses an A/A across commits that differ in nothing that reaches the binary, and refuses a binary older than a source"
+echo "$script_under_test: $last_case properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, with neither set hands fastchess the argv it was handed before S284 in every mode, leaves no engine of a fastchess killed by a signal running, refuses a stamp under 7 characters or a -dirty its own test does not bear out, refuses HEAD against a tree whose change reaches no binary, refuses a candidate that is not a plain Release build and prints its build type and compiler, rebuilds a reference that is not one or whose compiler changed, refuses an A/A across commits that differ in nothing that reaches the binary, refuses a binary older than a source, and names each side and finds its cached build by seven hex digits where git abbreviates to eight"

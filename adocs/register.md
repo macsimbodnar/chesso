@@ -13,7 +13,7 @@ DEC-033, DEC-067, DEC-075, DEC-082, DEC-125, DEC-138, DEC-185, DEC-190, DEC-197,
 
 ## Decisions
 
-427 entries, DEC-001 to DEC-447: 389 in force, 21 in force + amended, 3 in force + part void, 14 void.
+428 entries, DEC-001 to DEC-448: 390 in force, 21 in force + amended, 3 in force + part void, 14 void.
 
 No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
@@ -446,10 +446,11 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | DEC-445 | 2026-12-12 | in force | S457's design: the margin held at 300 and no fit, the weighting readings as... | evaluation, tuning, refit, density, guard... |  |
 | DEC-446 | 2026-12-16 | in force | Three of the owner's open points ruled: `test_ledger` is split only if the... | tests, timeout, macbook, decisions... |  |
 | DEC-447 | 2026-12-17 | in force | The phase weights are `{0, 2, 2, 3, 6, 0}` over 40, the derivation's, and 24... | evaluation, phase, constants, provenance... |  |
+| DEC-448 | 2026-12-17 | in force | The run record and the night queue (S372) leave phase one; the harness batch... | planning, harness, machine, s372, s451, s453... |  |
 
 ## Steps
 
-444 step files, S001 to S468: 391 done, 3 current, 50 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 392 done, 3 current, 49 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -903,7 +904,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S448 | todo | - | the engine's data and hot paths are made leaner where the change is simpler or measured faster... |
 | S449 | todo | - | a fast test holds `src/` to the rules of its code style that a script can check, so the... |
 | S450 | todo | - | the refactored engine is shown not to play worse than the engine it started from, by one... |
-| S451 | todo | - | every place the harness and its tools name a commit by a short sha spells it one way, so a... |
+| S451 | done | 2026-12-17 | every place the harness and its tools name a commit by a short sha spells it one way, so a... |
 | S452 | todo | - | every golden site under `tests/` names a script that runs as written on the tree... |
 | S453 | todo | - | the next block boundary's launch script holds the toolchain that builds its candidate, as it... |
 | S454 | todo | - | the search's and the transposition table's files hold only the comments the code cannot say and... |

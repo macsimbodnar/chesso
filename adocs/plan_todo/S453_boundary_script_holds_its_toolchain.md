@@ -41,3 +41,17 @@ records ccache only as `CMAKE_CXX_COMPILER_LAUNCHER`'s value, `ccache`, with no 
 line: on 2026-12-11 the hand checks held. It can move what a boundary's runs play only if `PATH` resolves another
 tool, which nothing checks. It goes in the harness batch beside S451, and it must land before the next boundary
 that builds a candidate.
+
+## Amendment, 2026-12-17 (DEC-448, by the coordinator)
+
+Written with the next boundary's own scripts and not held by the harness batch's A/A. Two facts since 2026-12-11:
+
+- **The harness holds part of this already.** S361's `ref_cache_ok` compares a cached reference's compiler, its
+  `--version` line and its release flags with the candidate's build and rebuilds it on a difference, and both scripts
+  refuse a `build/` that is not plain Release. What stays this step's is `PATH` itself, ccache, the linker and the
+  other tools, and the tracked reading of `preflight.txt`.
+- **The compiler moved.** The machine's g++ went from `13.3.0-6ubuntu2~24.04.1` to `.2` on 2026-12-16 at 22:22, and
+  the cached `1680439`, `7214ce5`, `81db9a3` and `0dca1a5` are builds of `.1`, each with a recorded sha256. A run on
+  one of those names rebuilds it, so a hold on the recorded bytes refuses from now on. Before the next reading of the
+  drift series: the pinned reference is built by both compilers, their code compared without the comment section, and
+  the new sha256 pinned beside the old with that reading. The four `.1` binaries are kept aside on the workstation.

@@ -190,6 +190,28 @@ class BlockParser(unittest.TestCase):
         self.assertEqual([row["origin"] for row in rows],
                          ["commit b13ecc6", "commit abc1234"])
 
+    def test_a_verdict_carried_again_at_eight_digits_is_one_row(self):
+        # S451. `--short` printed eight digits here from 2026-12-10, so a
+        # verdict recorded at seven can be carried again at eight, and a block
+        # at eight parses. Two blocks alike in seven digits and apart in the
+        # eighth are two verdicts: a prefix, not a cut at seven.
+        def spelt(sha, cand, ref):
+            return ledger.parse_block(
+                sha, SUBJECT,
+                body(bend="SPRT | cand %s vs ref %s, 8+0.08, Hash=16, "
+                          "noob_3moves.epd, {0, 5} nElo" % (cand, ref)))
+        first = spelt("b13ecc6", "8d60551", "efdbc9b")
+        again = spelt("db1b6fa", "8d605510", "efdbc9b2")
+        token = spelt("c0ffee1", "8d605510+0123456789ab", "efdbc9b2")
+        self.assertEqual(again["verdict_key"][:2], ("8d605510", "efdbc9b2"))
+        rows = ledger.drop_repeated_verdicts([first, again, token])
+        self.assertEqual([row["origin"] for row in rows],
+                         ["commit b13ecc6", "commit c0ffee1"])
+        apart = spelt("abc1234", "8d605511", "efdbc9b2")
+        rows = ledger.drop_repeated_verdicts([again, apart])
+        self.assertEqual([row["origin"] for row in rows],
+                         ["commit db1b6fa", "commit abc1234"])
+
     def test_a_working_tree_candidate_parses_with_its_diff_token(self):
         # S256. fastchess.sh names a candidate played from a dirty tree
         # `cand-<HEAD>+<hex>`, the hex the start of its saved diff's blob id,

@@ -7,8 +7,8 @@ decisions:  DEC-143, DEC-171, DEC-202, DEC-204, DEC-220, DEC-258, DEC-265
 closes:     <!-- none: found by S374's implementer, 2026-12-11, not an audit -->
 blocks:
 paused_by:
-author:
-done:
+author:     Opus 5.5 subagent, briefed by the coordinator: written 2026-12-17 on `d2cdeccc` in `chesso-s451`
+done:       2026-12-17 -- on `d2cdeccc` (S363 and S355 on S361): option A with B's `verdict_key` change, the coordinator's ruling; (1) `tests/test_fastchess_script.sh` case 54, a sandbox at `core.abbrev=8` printing eight, red first on `d2cdeccc`'s script for the reason it names, `REF=<seven>` built again, then green, and `tests/test_build_info_freshness.sh` case 7, the stamp eight where seven is asked, red first then green, the stamp equal to the name `fastchess.sh`'s `head_sha` line gives; (2) the seven sites ask `--short=7`; (3) every site of the inventory moved or stated below as left, with what is new since it; (4) `tests/test_gate_script.sh` case 75 and `tests/test_ledger.py` `test_a_verdict_carried_again_at_eight_digits_is_one_row`, the latter red first; five mutants each killed by a named case; (5) no file under `src/` changes; (6) the argv differs in the two `name=` values only and every binary built after it in its stamp, so it lands in part II's harness batch under its one A/A (DEC-143); (7) `DEV_MANUAL.md` changed where it names a short sha or S451, `MANUAL.md` checked, no change; the landing commit is made only on a green `tools/gate.sh`, which runs TESTS in both builds and the format check on the tree it holds; no step filed
 
 ## Why
 
@@ -143,3 +143,83 @@ uses, and the harness batch's A/A covers it at no extra machine cost. The ledger
 a mixed spelling could count a verdict twice. It does not need to land before the next `REF` run: no run measures
 anything wrong meanwhile, and S374's scripts hold their references under `core.abbrev=7`. It goes in the harness
 batch (`adocs/plan.md`, "The harness batch"), after S374's points.
+
+## Work
+
+2026-12-17, 15:19 to 15:45, on `d2cdeccc` in `chesso-s451`. Text and stub runs only: no engine built, no ctest,
+no match. Each script test run by hand at `nice -n 10`, one at a time, through a runner that refuses to start
+beside a `test_s380_stage.py`.
+
+**The change.** `git rev-parse --short=7` at `fastchess.sh` `head_sha`, `ref_sha`, `cand_sha` and `ref_cache_ok`'s
+`at`, `rating.sh` `head_sha`, `cmake/build_info.cmake` `head_sha` and `tools/gate.sh` `parent_sha`. Git still
+answers longer where seven is ambiguous; every comparison then sees the same longer name. `tools/ledger.py`
+`drop_repeated_verdicts` drops a row whose `verdict_key` is `same_verdict` as an earlier one: one log, one diff, and
+each side's sha equal to the other's or a prefix of it, so two eight-digit shas alike in seven stay two verdicts.
+
+**The inventory again**, `git grep` over the root scripts, `cmake/`, `tools/` and `tests/` at `d2cdeccc`. The
+derivation sites are the step's, at new line numbers. New against it:
+
+- `tools/mutation_check.py` `fixture_state` takes `rev-parse --short HEAD`; it was there at `93889755` too and the
+  inventory missed it. Left: it is a label in the report's header, compared with nothing, and
+  `tests/test_mutation_check.py` takes `{7,}`.
+- S363's record: `fastchess.sh` `record` writes `run tag <tag> cand <name> ref ref-<sha>` once at launch, and a
+  resume takes the names from it (`recorded run`) and from `config.json`; `check_state` and `pgn_pairs` compare them
+  with the PGN. Nothing re-derives a name, so a record written at eight still reads. A run stopped before S451 is
+  not resumed by the new script at all: the resume holds the script's sha256 (DEC-362 (2)) and refuses.
+- S356 `check_identity` compares stamp and label by prefix and refuses a stamp under 7; a binary stamped at eight
+  plays under a seven label. Its comment now names `--short=7`.
+- S361 `ref_cache_ok` adds the compiler checks after `at`; S355's list check names no commit. S456 and S393 touched
+  no site: S456 moved `tests/test_ledger.py` `WorkingTreeDiff`'s cleanup, S393 added UCI refusal lines.
+
+**Left, with the reason.** `tools/ledger.py` `read_commits`'s `%h`: messages and a row's `origin` only, rows keyed by
+`%H`. `tools/gate.sh` `shape` and `results_line`: `{7,40}`, and the block is held to the names its log carries,
+eight included (case 75). `tools/gate.sh` `re_stamp` and `tools/ledger.py` `STAMP_SHA`: seven already.
+`tools/ledger.py` `BLOCK_RE`: `{7,40}`. `fastchess.sh` `check_identity`: prefix. The tests' sandboxes derive names
+with plain `--short` over a few objects, where it prints seven; `tests/test_ledger.py`'s `[:7]` fixtures,
+`tests/test_gate_script.sh` case 43 and `tests/test_uci_surface.cpp` `has_id_name_form` are unaffected. Under
+`adocs/data/`, nothing is edited (excludes): with the harness at seven, `S199_drift.sh`'s `REF=f548ff4` and
+`S267_reading.sh`'s `1680439` name `.ref-builds/<seven>` again, and the `ref` an `S199_drift.py` row reads off
+the banner is seven again, so `--check` differences it against the series.
+
+**What the step claimed about the cached builds, corrected.** "It restores the cached directories ... every
+recorded sha256 of a build of those commits" is not true on this tree. Since S361 `ref_cache_ok` clears a cached
+reference whose cache names a compiler and holds no `chesso_cxx_version.txt`, or one whose line differs.
+`.ref-builds/0dca1a5`, `1680439`, `7214ce5` and `81db9a3` in the main checkout name `/usr/bin/c++` and hold no such
+file, read 2026-12-17; the machine's `g++` answers `13.3.0-6ubuntu2~24.04.2`. So `REF=1680439` now finds
+`.ref-builds/1680439`, clears it and builds afresh there. A restores the names and the cache key from now on, not
+the recorded bytes. Holding a recorded reference by its bytes is S453's question.
+
+**A directory cached under eight digits**, as a run of 2026-12-10 to S451 left one: `build_ref` is asked only for
+the seven-digit name, so `.ref-builds/<eight>` is never looked at. It is neither played nor cleared, and stays a
+registered worktree; the reference is built under seven beside it. Case 54's third run shows it. Were
+`ref_cache_ok` ever handed one, its `at` would read seven and it would be cleared.
+
+**Tests.** `tests/test_fastchess_script.sh` case 54, `builds` part: a sandbox at `core.abbrev=8`, the precondition
+that `--short` prints eight beside seven; `REF=<seven>` plays the cached `.ref-builds/<seven>` unbuilt, named
+`cand-<seven>` and `ref-<seven>`; `CAND=<eight> REF=<eight>` plays both seven-digit caches, named by seven; a cache
+under eight only is left whole and the reference built under seven. `tests/test_build_info_freshness.sh` case 7,
+the fifth argument `fastchess.sh` (`tests/CMakeLists.txt` passes it): at `core.abbrev=8` the stamp is seven, and
+equals what `fastchess.sh`'s `head_sha` command prints in the sandbox. `tests/test_gate_script.sh` case 75, `base`
+part: a whole block at eight digits over a log naming its sides so passes. `tests/test_ledger.py`
+`test_a_verdict_carried_again_at_eight_digits_is_one_row`: a block at eight parses, a verdict re-carried at eight is
+one row, one with a diff token is another, and two eight-digit shas alike in seven are two.
+
+**Red on `d2cdeccc`'s scripts**: case 54, 3 `FAIL` lines, "Building reference <eight>" in the first run's output;
+case 7, 1 `FAIL`, the stamp eight; the ledger test, `db1b6fa` kept as a second row. Case 75 green on the old gate
+too, as the inventory read: it guards the shape. **Green**: the four `fastchess` parts, 54 properties; case 7;
+`tests/test_ledger.py` whole; `tests/test_gate_script.sh` `all` but cases 64 and 72's SIGINT checks, whose
+precondition reads SIGINT ignored under the runner's background start, then the `tree` and `stops` parts green with
+SIGINT restored to its default; `tests/test_rating_script.sh`, `tests/test_audit_fastchess_candidate.sh`,
+`tests/test_audit_gate_script.sh`.
+
+**Mutants**, each killed: M1 `ref_sha` back to `--short` (case 54, 3 `FAIL`); M2 `ref_cache_ok`'s `at` back to
+`--short` (case 54, 2 `FAIL`); M3 the stamp back to `--short` (case 7, 2 `FAIL`); M4 `same_verdict` cut at seven
+(the ledger test); M5 the gate's SPRT shape at `{7}` (case 75).
+
+**The command line.** One sandbox at `core.abbrev=8`, `REF=<seven>`, `SRAND=424242`, the old and the new script:
+the argv differs in `name=cand-<eight>` to `name=cand-<seven>` and `name=ref-<eight>` to `name=ref-<seven>` and
+nothing else; the old one also built its reference. The stamp of every binary built after this changes with it.
+Both owe DEC-143's A/A, taken once for part II's harness batch.
+
+Size: `fastchess.sh` +12 -7, `rating.sh` +1 -1, `cmake/build_info.cmake` +6 -1, `tools/gate.sh` +2 -1,
+`tools/ledger.py` +18 -4; tests +171 -8.

@@ -6292,6 +6292,20 @@ the run with `SPRT-RUN-FAILED: building the candidate <sha> ...` before a game
 is played rather than handing fastchess a path to a binary that was never
 produced.
 
+**A commit's short name is seven hex digits, asked for.** `fastchess.sh` names
+each side, its banner line and its `.ref-builds/<sha>` by `git rev-parse
+--short=7`, and `rating.sh`, `tools/gate.sh --build-parent` and the build stamp
+ask the same, so one commit has one name in a label, a cache directory and `id
+name`. Git gives more digits only where seven are ambiguous. A bare `--short`
+widens with the object count: it printed eight here from 2026-12-10 until S451,
+so a run of those days named its sides and its cache by eight. A directory it
+left under eight digits is neither played nor cleared; the reference is built
+again under seven beside it. Its log still reads: the gate holds a block to the
+names its log carries, eight digits included, and `tools/ledger.py` takes a
+verdict carried at seven and at eight as one. A binary stamped with eight
+digits still passes the identity check, which compares stamp and label by
+prefix.
+
 **Both sides are snapshotted, in either mode, into the run's directory** (and
 the relay, under `BARE_FEN=1`, below). Each is copied to a `mktemp` file in
 `OUT` before the first game, `chesso-candidate.<6>` and `chesso-reference.<6>`,
@@ -6829,9 +6843,11 @@ the first launch to the last run's end: after the first two runs only their
 readings and `S199_drift.py ... --dry-run` run, and both rows are appended
 after the last run is read. The scripts export `core.abbrev=7` through
 `GIT_CONFIG_COUNT` (DEC-422), so `fastchess.sh` finds the references cached
-under seven-digit names and the sha256 holds pass; that stands until S451
-settles how the harness spells a short name. Each script's `check` mode runs
-every check without a game. `S126_boundary.sh`'s header is the
+under seven-digit names; since S451 it asks for seven itself, so the export
+no longer decides its names. The references' sha256 holds do not pass again by
+that: a cached reference with no record of its compiler's version, as every
+build before S361 is, is cleared and built afresh (S361). Each script's `check`
+mode runs every check without a game. `S126_boundary.sh`'s header is the
 pre-registration of its two stages; the near point's is in S374's step file,
 "Pre-registration", and `S374_near_drift.sh`'s header points there. The
 scripts hold S126's pins and file names.
@@ -9818,7 +9834,8 @@ target sits in the top-level `CMakeLists.txt` rather than in `tools/`.
 file and commits it, and asserts the stamp followed both times and that an
 unchanged tree leaves the header alone — and it reads the two CMake files as
 text to pin the wiring that runs the script on every build, which no run of the
-script can show.
+script can show. Where git abbreviates to eight digits it asserts the stamp is
+seven and is the name `fastchess.sh`'s `head_sha` line gives the side (S451).
 
 Tables emitted before S077 carry no stamp — `.tuning/tuned_v2*.hpp` and
 everything under `adocs/data/S075_fits/` and `S076_fits/`. They are evidence,

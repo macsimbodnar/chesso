@@ -851,15 +851,19 @@ if [[ -n "${ROUNDS:-}" ]]; then
   sprt_args=""
 fi
 
-head_sha="$(git rev-parse --short HEAD)"
-ref_sha="$(git rev-parse --short "$REF")"
+# Seven digits, asked for: git widens a bare `--short` with the object count,
+# eight here from 2026-12-10, and every record, cached build and stamp before
+# then names a commit by seven. Git still answers longer where seven is
+# ambiguous. cmake/build_info.cmake and tools/gate.sh ask the same (S451).
+head_sha="$(git rev-parse --short=7 HEAD)"
+ref_sha="$(git rev-parse --short=7 "$REF")"
 
 # Empty unless CAND was set, and that emptiness is what every branch below
 # reads to tell the two modes apart. Resolved beside the other two so a typo
 # costs a message rather than a build.
 cand_sha=""
 if [[ -n "$CAND" ]]; then
-  cand_sha="$(git rev-parse --short "$CAND")"
+  cand_sha="$(git rev-parse --short=7 "$CAND")"
 fi
 
 # IS THE TREE DIRTY, ASKED ONCE, AND AS THE BUILD SEES IT. The tree is what
@@ -1237,7 +1241,7 @@ ref_cache_ok()
     return 1
   fi
 
-  at="$(git -C "$dir" rev-parse --short HEAD 2> /dev/null || true)"
+  at="$(git -C "$dir" rev-parse --short=7 HEAD 2> /dev/null || true)"
   if [[ "$at" != "$sha" ]]; then
     echo "Cached reference $sha: its worktree is at '$at'." >&2
     return 1
@@ -1667,10 +1671,11 @@ check_identity()
     || fail "the $label says 'id name $got', whose stamp '$bare' is under 7 characters, too short to name a commit; $redo"
 
   # An abbreviation against an abbreviation: the engine's comes from
-  # `git rev-parse --short` at build time and the label's from the same command
+  # `git rev-parse --short=7` at build time and the label's from the same command
   # in this script, so they are the same length on the same repository.
-  # Compared as prefixes anyway, so a changed core.abbrev is a longer answer
-  # and not a refused run.
+  # Compared as prefixes anyway, so a build stamped with eight digits, as
+  # every build from 2026-12-10 until S451 was, is a longer answer and not a
+  # refused run.
   if [[ "$bare" != "$want"* && "$want" != "$bare"* ]]; then
     fail "the $label says it was built from '$bare', but this run labelled that side '$want' -- the binary is not the commit the banner claims"
   fi

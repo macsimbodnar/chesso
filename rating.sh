@@ -284,7 +284,7 @@ chmod +x "$snapshot"
 # compared the working tree with the index, so a fully staged tree read
 # clean; S349 saw it. Every step fails loudly: an unknown answer must not
 # read as clean.
-head_sha="$(git -C "$repo" rev-parse --short HEAD)" \
+head_sha="$(git -C "$repo" rev-parse --short=7 HEAD)" \
   || fail "git cannot read HEAD in $repo, so the commit to rate is unknown"
 stamp_status=0
 git -C "$repo" diff --quiet HEAD || stamp_status=$?

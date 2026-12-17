@@ -51,6 +51,8 @@
 #                                                           -> GATE-FAILED each
 #  17. the same commit with no `SPRT |` line                -> GATE-DONE, and
 #                                                              no block check
+#  75. a whole block whose shas are eight digits, over a log naming its sides
+#      so (S451)                                            -> GATE-DONE
 #
 # DEC-235's size line, S241. A commit adds no file over 20 MB; S240's reports
 # reached GitHub at 59 MB each:
@@ -376,7 +378,7 @@
 #         names3|names4]
 #
 # Twenty-one ctest entries share this file, each under the fast label's 60 s
-# limit: `base` runs cases 1 to 8, 10 to 17, 21 to 28 and 9, `sizes` 18 to
+# limit: `base` runs cases 1 to 8, 10 to 17, 75, 21 to 28 and 9, `sizes` 18 to
 # 20, 29, 36 and 37, `numbers` 30 to 35, `refs` 38 to 43, `standing` the
 # sixth sandbox and cases 48, 45, 46, 49 and 50, `stamps` 44, `table` 47, 52,
 # 54 and 55, `overrides` 51, 53 and 56, `tree` 57 to 59, 63 and 64, `links`
@@ -1004,6 +1006,28 @@ fi
 if grep -q 'SPRT block' "$tmp/out.txt"; then
   fail "17: the gate checked a block that is not there"; show
 fi
+
+# 75. A whole block whose shas are eight digits, over a log that names its
+#     sides so, as fastchess.sh did from 2026-12-10 until S451 asked git for
+#     seven: the block copies the log's names, and the gate accepts them.
+write_log "$tmp/repo/adocs/data/S451_eight_sprt.log" 1a2b3c4d
+sed -i.bak 's/ref-5d6e7f8\([^0-9a-f]\)/ref-5d6e7f80\1/g' "$tmp/repo/adocs/data/S451_eight_sprt.log"
+rm -f "$tmp/repo/adocs/data/S451_eight_sprt.log.bak"
+git -C "$tmp/repo" add adocs/data/S451_eight_sprt.log
+git -C "$tmp/repo" commit -q -m "a run log naming its sides by eight digits"
+line_SPRT="SPRT | cand 1a2b3c4d vs ref 5d6e7f80, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo"
+line_Log="Log | adocs/data/S451_eight_sprt.log"
+commit "$(block)" docs/manual.md
+status="$(run_gate)"
+if ! grep -q '^Results of cand-1a2b3c4d vs ref-5d6e7f80 ' "$tmp/repo/adocs/data/S451_eight_sprt.log"; then
+  fail "75 precondition: the log does not name its sides by eight digits"
+elif [[ "$status" -ne 0 || "$(done_markers)" -ne 1 || "$(failed_markers)" -ne 0 ]]; then
+  fail "75: a whole block with eight-digit shas over its own log exited $status"; show
+elif ! grep -q 'SPRT block checked: cand 1a2b3c4d vs ref 5d6e7f80' "$tmp/out.txt"; then
+  fail "75: the gate does not say it checked the eight-digit block"; show
+fi
+line_SPRT="SPRT | cand 1a2b3c4 vs ref 5d6e7f8, 8+0.08, Hash=16, noob_3moves.epd, {0, 5} nElo"
+line_Log="Log | adocs/data/S999_sprt.log"
 
 fi
 
