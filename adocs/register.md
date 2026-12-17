@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-440 step files, S001 to S463: 372 done, 3 current, 65 todo; 23 ids with no file. 50 done stamps open with no date.
+440 step files, S001 to S463: 373 done, 3 current, 64 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -907,7 +907,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S452 | todo | - | every golden site under `tests/` names a script that runs as written on the tree... |
 | S453 | todo | - | the next block boundary's launch script holds the toolchain that builds its candidate, as it... |
 | S454 | todo | - | the search's and the transposition table's files hold only the comments the code cannot say and... |
-| S455 | todo | - | `DEV_MANUAL.md`'s paragraph on what case 74's rows by the tree's names do not hold states its... |
+| S455 | done | 2026-12-17 | `DEV_MANUAL.md`'s paragraph on what case 74's rows by the tree's names do not hold states its... |
 | S456 | done | 2026-12-17 | a fast test whose sandbox fails while it is being built leaves no directory in `TMPDIR`... |
 | S457 | todo | - | the full-density refit -- T0's command run on every admitted qs row of T0's 132716 training... |
 | S458 | todo | - | `test_ledger` is read on the MacBook on a tree holding S420 and, if it still reads above nine... |

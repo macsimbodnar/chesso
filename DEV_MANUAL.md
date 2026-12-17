@@ -2497,15 +2497,19 @@ every row.
 
 What the rows do not hold: any cut that still asks every name the tree holds
 today. Such a cut asks every file the rows plant, so it passes them, whatever
-its form: a list -- `adocs/plan_current/*.md` as the literal names of the two
-step files there and the two planted ones; a pattern that happens to cover
-them -- `adocs/data/[Sp]*.txt`, since every tracked `.txt` there starts with
-`S` and the planted one with `p`; a bound above their count -- the gate
-naming at most 1100 flagged entries under `adocs/`, where the rows flag 1028.
-Each of the three passed every part and the audit gate test (S417's step
-file). Today each leaves nothing unasked; the list starts to when a step file
-lands in `plan_current/`, the pattern when a tracked `.txt` there starts with
-another letter, the bound when the classes hold more than 1100 names. No test
+its form. At S417's commit `c1f26a22`, read by the command in S455's step
+file: a list -- `adocs/plan_current/*.md` as the literal names of the two
+step files there, S126's and S385's, and the two planted ones; a pattern that
+happens to cover them -- `adocs/data/[Sp]*.txt`, since every tracked `.txt`
+there starts with `S` and the planted one with `p`; a bound above their count
+-- the gate naming at most 1100 flagged entries under `adocs/`, where the rows
+flag 1030. Each of the three passed every part and the audit gate test (S417's
+step file). At `c1f26a22` each left nothing unasked. The list starts to when
+a step file it does not name lands in `plan_current/`, the pattern when a
+tracked `.txt` there starts with another letter, the bound when the classes
+hold more than 1100 names. At `b6db09e4` the list's and the bound's
+conditions hold, with S403's step file beside S385's and 1145 names; the
+pattern's does not. No test
 here holds that kind. A test comparing the gate's source text with a list
 kept in the test would, and it is excluded: it would be red on every edit of
 those lines, right or wrong, and say nothing about what the gate refuses. The

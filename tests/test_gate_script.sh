@@ -4631,7 +4631,7 @@ else
     } > "$tmp/refusal74.txt"
     # A line of the output holding the refusal, as `grep -qF -f` asked until
     # S440: BSD grep refuses a pattern line over 65536 bytes ("out of
-    # memory", exit 2), and this one is about 75 kB at 1030 names.
+    # memory", exit 2), and this one grows with the tree's names past that.
     IFS= read -r want74t < "$tmp/refusal74.txt"
     held74t=no
     while IFS= read -r line74t || [[ -n "$line74t" ]]; do

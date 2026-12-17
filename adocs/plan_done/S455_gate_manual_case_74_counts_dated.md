@@ -6,8 +6,8 @@ excludes:   any assertion, case or part of `tests/test_gate_script.sh`; `tools/g
 decisions:  DEC-135, DEC-171
 closes:     <!-- none: found by S403's workstation half, 2026-12-11, and its fast check, not an audit -->
 paused_by:
-author:
-done:
+author:     Opus 5.5 subagent, briefed by the coordinator: written 2026-12-17 on `b6db09e4` in `chesso-s455`
+done:       2026-12-17 -- on `b6db09e4` with this tree (`chesso-s455`): the class count read by the command below, 1027 at `0bb210f`, 1030 at `c1f26a22`, 1145 at `b6db09e4`, and 1145 again by the gate's own eleven pathspecs over the clean index at `b6db09e4`; the paragraph "What the rows do not hold" rewritten, its counts dated to `c1f26a22` and the three conditions read at `b6db09e4`, the list's and the bound's holding and the pattern's not; case 74's comment names no count, the test's diff one comment line, `bash -n` clean; no claim that the rows kill a cut, (5) not taken, no mutant run; `--citations` and `--prose` green; the full suites are left to the landing gate: the landing commit is made only on a green `tools/gate.sh`, which runs TESTS in both builds and the format check on the tree it holds; no file under `src/` changes, so no bench; `DEV_MANUAL.md` changed, `MANUAL.md` checked, no change; no step filed
 
 ## Why
 
@@ -60,3 +60,44 @@ Documents only, beside S428. It should come before S435, which reorders `DEV_MAN
 history out, and could otherwise carry the stale paragraph along or drop it. No machine time beyond the gate, which
 the test comment puts in play: (1) and (2) are git reads that take seconds, and there is no mutant run unless (5)
 is argued.
+
+## Work
+
+2026-12-17 from 09:07, on `b6db09e4`: text only, no build and no run, the machine held by others.
+
+**(1) The count**, by case 74's classes written as one pattern over the commit's tracked names:
+
+```
+for c in 0bb210f c1f26a22 b6db09e4; do
+  git ls-tree -r -z --name-only $c -- adocs | tr '\0' '\n' \
+    | grep -cE '^adocs/((plan_todo/|plan_current/)?[^/]*\.md|data/([^/]*\.(py|sh|tsv|txt|pgn|json|cpp)|S219_aa_calibration\.log))$'
+done
+```
+
+It printed 1027 at `0bb210f`, 1030 at `c1f26a22` and 1145 at `b6db09e4`. The first two are the counts the same
+section and S417's MacBook read name; no commit read gives 1028. As a cross-check, `git ls-files` with the gate's
+eleven pathspecs (`tools/gate.sh`, the `inputs_flagged` call under "WHAT THE SUITE READS UNDER adocs/") over the
+clean index at `b6db09e4` also counts 1145.
+
+**(2) The three conditions**, each by a git read:
+
+- The bound: the count above against 1100. 1030 at `c1f26a22`, 1145 at `b6db09e4`: holds at the start.
+- The list: `git ls-tree --name-only <c> adocs/plan_current/`, the `.md` names. At `c1f26a22` S126's and S385's; at
+  `b6db09e4` S385's and S403's. The count is two at both, but a list written at `c1f26a22` names S126's and not
+  S403's. So the paragraph now states the condition as "a step file it does not name lands", which is what leaves a
+  name unasked; by that it holds at the start. Two against two alone would have read "does not hold" and been wrong.
+- The pattern: `git ls-tree --name-only <c> adocs/data/`, the `.txt` names not starting `adocs/data/S`. None at
+  `0bb210f`, `c1f26a22` or `b6db09e4`: does not hold at the start.
+
+The paragraph keeps its opening "every name the tree holds today": S417's account, excluded, and it names the tree at
+whatever moment a cut is written, no count that can be outgrown. From its start to "No test here holds that kind."
+it grows from 12 lines to 16 and from 154 words to 196: the dated counts, the list's two names and the conditions
+read at `b6db09e4`.
+
+**(3)** The comment at case 74's read loop said "about 75 kB at 1030 names". It now says the line grows with the
+tree's names past BSD grep's 65536 bytes, and names no count. `git diff` of `tests/test_gate_script.sh` is that one
+line; `bash -n` parses the file.
+
+**(4), (5)** No kill is claimed. (5) is not taken: a reader of the paragraph needs to know whether a cut's condition
+holds, which a git read settles; whether the rows then refuse the cut is a mutant's behaviour, which this step leaves
+unmeasured.
