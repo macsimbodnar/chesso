@@ -1,0 +1,15 @@
+S411 accept (2), 2026-12-17 06:36 CET, c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, c++ -std=c++20 -O2 -Wall -Wextra -Werror
+derived: src/bb_tables.hpp as staged on 9983b966, blob 3404e13db54f671e3286b10d9948cb94318bdb8c
+literal: 9983b966:src/bb_tables.hpp, blob dfa3bfd2fa8079778c4c59f59a1a11f7c1a2579e
+program: compare.cpp and parent_tables.cpp, kept out of the tree
+method: parent_tables.cpp includes the parent's header and returns its five arrays with their sizes and type
+alignments; compare.cpp includes this tree's header and compares the 320 values with ==, one by one
+f6f2035203fbd9bc86c7d4ae1f5e95f61b9bcb2fe58ef9f19210d11f6ba23465  compare.cpp
+1c3036376236733b1056342fdcd31407513b3a31e920db4aeb99511eb45c5979  parent_tables.cpp
+file_masks             64 of 64 equal; derived: 512 bytes, alignof 8; literal: 512 bytes, alignof 8
+rank_masks             64 of 64 equal; derived: 512 bytes, alignof 8; literal: 512 bytes, alignof 8
+isolated_file_masks    64 of 64 equal; derived: 512 bytes, alignof 8; literal: 512 bytes, alignof 8
+passed_w_pawns_masks   64 of 64 equal; derived: 512 bytes, alignof 8; literal: 512 bytes, alignof 8
+passed_b_pawns_masks   64 of 64 equal; derived: 512 bytes, alignof 8; literal: 512 bytes, alignof 8
+S411 comparison: 320 of 320 equal
+exit 0

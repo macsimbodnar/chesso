@@ -1055,3 +1055,86 @@ TEST_SUITE("movegen: attack tables")
     }
   }
 }
+
+
+// S411 derived the five pawn masks of src/bb_tables.hpp from the geometry.
+// These cases state each mask in square names (index_to_str): a file is the
+// name's letter and a rank its digit, so they say what a mask is as a player
+// would, and share nothing with the rows and columns the header builds from.
+// Each asks every (square, other) pair once; nothing is stored, so there is no
+// golden to re-derive (DEC-142).
+namespace
+{
+
+// Whether `other` is in table[square], for all 4096 pairs, against `defined`,
+// which is given the file and the rank step from the square's name to the
+// other's: rank_step > 0 is toward the eighth rank, White's way forward. The
+// table is taken by its first element so a typed array reads the same.
+void require_mask_everywhere(const char* name,
+                             const bb_t* table,
+                             bool (*defined)(int file_step, int rank_step))
+{
+  for (int square = 0; square < 64; ++square) {
+    const std::string from = index_to_str(static_cast<index_t>(square));
+
+    for (int other = 0; other < 64; ++other) {
+      const std::string to = index_to_str(static_cast<index_t>(other));
+      const int file_step = to[0] - from[0];
+      const int rank_step = to[1] - from[1];
+      const bool in_mask = (table[square] & (BB_1 << other)) != BB_0;
+
+      REQUIRE_MESSAGE(in_mask == defined(file_step, rank_step),
+                      (std::string(name) + "[" + from + "] at " + to));
+    }
+  }
+}
+
+}  // namespace
+
+TEST_SUITE("movegen: square masks")
+{
+  TEST_CASE("a file mask is the eight squares of its file")
+  {
+    require_mask_everywhere("file_masks", &file_masks[0],
+                            [](int file_step, int) { return file_step == 0; });
+  }
+
+  TEST_CASE("a rank mask is the eight squares of its rank")
+  {
+    require_mask_everywhere("rank_masks", &rank_masks[0],
+                            [](int, int rank_step) { return rank_step == 0; });
+  }
+
+  // A pawn is isolated when no pawn of its side stands on these squares: the
+  // whole files beside its own, one file only beside the a- and h-files.
+  TEST_CASE("an isolated-pawn mask is the two files beside its own")
+  {
+    require_mask_everywhere(
+        "isolated_file_masks", &isolated_file_masks[0],
+        [](int file_step, int) { return std::abs(file_step) == 1; });
+  }
+
+  // A pawn is passed when no enemy pawn stands on these squares: ahead of it,
+  // up to the last rank, on its own file and the two beside it.
+  TEST_CASE(
+      "a white passed-pawn mask is every square ahead on its file and the two "
+      "beside it")
+  {
+    require_mask_everywhere("passed_w_pawns_masks", &passed_w_pawns_masks[0],
+                            [](int file_step, int rank_step) {
+                              return (std::abs(file_step) <= 1) &&
+                                     (rank_step > 0);
+                            });
+  }
+
+  TEST_CASE(
+      "a black passed-pawn mask is every square ahead on its file and the two "
+      "beside it")
+  {
+    require_mask_everywhere("passed_b_pawns_masks", &passed_b_pawns_masks[0],
+                            [](int file_step, int rank_step) {
+                              return (std::abs(file_step) <= 1) &&
+                                     (rank_step < 0);
+                            });
+  }
+}

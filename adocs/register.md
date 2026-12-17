@@ -448,7 +448,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-438 step files, S001 to S461: 369 done, 2 current, 67 todo; 23 ids with no file. 50 done stamps open with no date.
+438 step files, S001 to S461: 370 done, 2 current, 66 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -862,7 +862,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S408 | done | 2026-12-07 | the suite's reading of `adocs/` made safe from what git does not see, by S404's D-a ruling... |
 | S409 | todo | - | the portable arch, which `build_release.sh portable` ships, has a scripted test path: a weekly... |
 | S410 | todo | - | `test_tuner_gradient`'s clamp case counts a curve input as heard only above a stated floor, so a... |
-| S411 | todo | - | the five mask tables typed into `src/bb_tables.hpp` -- `file_masks`, `rank_masks`... |
+| S411 | done | 2026-12-17 | the five mask tables typed into `src/bb_tables.hpp` -- `file_masks`, `rank_masks`... |
 | S412 | done | 2026-12-06 | `tests/assets/perft_json/` states where each file's positions and counts come from, beside the... |
 | S413 | done | 2026-12-06 | the doctest submodule fetches without a key: `.gitmodules` names doctest's public https URL in... |
 | S414 | done | 2026-12-06 | every file under `adocs/data/` is named by a row of `adocs/data/README.md`, so the index the... |

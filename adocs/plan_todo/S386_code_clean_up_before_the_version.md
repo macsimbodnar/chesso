@@ -93,3 +93,11 @@ Amendment, 2026-12-17 (the coordinator's ruling on S383's fast check): `src/tran
 pass a value past it: every store passes `TT_EVAL_NONE`, an int16 read back from the table, or `evaluate()`, which
 `src/evaluation.cpp` `cheap_score` holds within +/-INT16_MAX, and the tests seed it in range. Rule 8 removes it; the
 assert above it stays as its guard, run by the Debug binaries (DEC-141's self-play and `tools/gate_extra.sh`).
+
+## Amendment, 2026-12-17 (S411)
+
+S411 derives the five mask tables of `src/bb_tables.hpp` from the geometry. With the two dead tables,
+`passed_w_pawns_masks` and `passed_b_pawns_masks`, go their two builders, `passed_w_pawns_mask_of` and
+`passed_b_pawns_mask_of`, and the two cases of `tests/test_movegen.cpp`'s suite `movegen: square masks` that read
+them; `squares_in` and `mask_table` stay for the three tables still read. `adocs/data/S423_findings.py`'s two B01 rows
+anchor the typed form and read MISSING from S411 on.
