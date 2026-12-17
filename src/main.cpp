@@ -4,6 +4,26 @@
 #include "uci.hpp"
 
 
+// A line ends at '\n' or at '\r', so "\r\n" and "\n\r" read as a line and an
+// empty one. Each byte is taken as it arrives: a line ending in '\r' is handed
+// over at once, never after the byte that follows it.
+static bool read_line(std::string* line)
+{
+  line->clear();
+
+  char c;
+
+  while (std::cin.get(c)) {
+    if (c == '\n' || c == '\r') { return true; }
+
+    line->push_back(c);
+  }
+
+  // The input ended: a last line with no line end is still a line.
+  return !line->empty();
+}
+
+
 int main(int argc, char** argv)
 {
   uci_init();
@@ -29,9 +49,9 @@ int main(int argc, char** argv)
   while (uci_is_running()) {
     std::string input;
 
-    // On EOF getline leaves input empty and keeps failing. Without this the
+    // At the end of the input read_line() keeps failing. Without this the
     // loop would spin forever on a closed pipe.
-    if (!std::getline(std::cin, input)) {
+    if (!read_line(&input)) {
       LOG_I << "stdin closed" << END_I;
       break;
     }

@@ -1284,6 +1284,24 @@ add_test(NAME test_bare_fen_relay
 set_tests_properties(test_bare_fen_relay PROPERTIES LABELS "fast" TIMEOUT 60
                      SKIP_RETURN_CODE 77)
 
+# S459: a UCI line ends at `\n` or at `\r`, as UCI.txt allows. The real binary
+# is driven over a pipe in four line ends -- `\n`, a lone `\r`, `\r\n`, `\n\r`
+# -- and each answers as the `\n` form: a session whose every reply is awaited
+# while the input is open, as a GUI awaits it, a `quit`, and the end of the
+# input with and without a last line end. A reply not seen in 30 s is read as
+# never coming, and the input is then closed: on the green path it comes in
+# milliseconds and the wait decides nothing, and the test is 17 engine starts;
+# the red path waits out the 30 s once per case that hangs, so the timeout is
+# raised to 240 s and never lowered: Debug's and the sanitizer's 600 s stay.
+# Stdlib only.
+add_test(NAME test_uci_line_ends
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_uci_line_ends.py $<TARGET_FILE:chesso>)
+set_tests_properties(test_uci_line_ends PROPERTIES LABELS "fast"
+                     TIMEOUT ${CHESSO_TEST_TIMEOUT})
+if(CHESSO_TEST_TIMEOUT LESS 240)
+     set_tests_properties(test_uci_line_ends PROPERTIES TIMEOUT 240)
+endif()
+
 # S379: adocs/data/S379_oracle.py and S379_classify.py, the study's driver and its no-engine classifier,
 # both needing python-chess through CHESSO_CHESS_PYTHON as test_bare_fen_relay does (skipped, 77, where no
 # python has it). The driver: the sample's seeds re-derived in the test from pools larger than the sample,

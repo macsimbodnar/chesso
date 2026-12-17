@@ -328,6 +328,20 @@ command in three forms -- single spaces, tabs, runs of mixed white space with a
 run at each end -- and compares the tokens, and the answers wherever a command
 prints or changes something.
 
+**A line ends at `\n` or at `\r`, since 2026-12-17, S459.** `main()` reads
+stdin with `read_line()` (`src/main.cpp`), a byte at a time through
+`std::cin`, and ends a line at either byte, as UCI.txt allows: "'\n' can be
+0x0d or 0x0a0d or any combination depending on your OS". So `\n`, a lone `\r`,
+`\r\n` and `\n\r` each end a line. A pair reads as a line and then an empty
+one, in which `uci_process_line()` finds no token: no command, no reply, no
+effect on a running search. A line is handed over at its end byte and the byte
+after it is never awaited, so a line ending in a lone `\r` is answered while
+the input stays open. At the end of the input a last line with no line end is
+still read. Input whose lines end in `\n` alone reads as it did with
+`std::getline`. `tests/test_uci_line_ends.py` drives the binary over a pipe in
+the four line ends, each reply awaited while the input is open, and compares
+the replies with the `\n` form's.
+
 **`id name` says which build answered, since 2026-09-13, S212.** The reply is
 `id name Chesso <sha>[-dirty] <arch>[ tune]`: the short commit the binary was
 compiled from, `-dirty` when tracked files were modified at build time, the

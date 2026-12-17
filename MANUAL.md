@@ -317,11 +317,20 @@ of a refusal is the only confirmation the value was taken.
 Standard UCI: `uci`, `debug`, `isready`, `setoption`, `register`, `ucinewgame`,
 `position`, `go`, `stop`, `ponderhit`, `quit`.
 
+**A line ends at `\n` or at `\r`**, as UCI allows ("'\n' can be 0x0d or 0x0a0d
+or any combination depending on your OS"): `\n`, a lone `\r`, `\r\n` and `\n\r`
+each end a line. A pair reads as a line and then an empty one, and an empty line
+is no command and gets no reply. A line is read when its end arrives, so a line
+ending in a lone `\r` is answered at once, not when a next byte comes. When the
+input ends, a last line with no line end is still read. Neither byte is ever
+inside a line: `isready\rfen` is the two lines `isready` and `fen`.
+
 **Tokens are separated by any run of white space**, as UCI allows ("arbitrary
 white space between tokens is allowed"): a space, a tab, or any of `\n`, `\v`,
 `\f` and `\r`, the six bytes C's `isspace` counts, and a run at either end of a
-line is dropped. `go<TAB>depth<TAB>5` is `go depth 5`, and the `\r` of a Windows
-line end is never part of the last token. A command that reads several tokens
+line is dropped. `go<TAB>depth<TAB>5` is `go depth 5`. A line read from the input
+holds no `\n` or `\r`, since either byte ends it (above), so the `\r` of a
+Windows line end never reaches a token. A command that reads several tokens
 as one text -- `setoption`'s name and value, `position fen`'s fields -- puts
 them back together with one space each, so a run of white space inside it, a
 tab included, reads as one space: `setoption name Book File value

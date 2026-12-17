@@ -448,7 +448,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-438 step files, S001 to S461: 364 done, 2 current, 72 todo; 23 ids with no file. 50 done stamps open with no date.
+438 step files, S001 to S461: 365 done, 2 current, 71 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -910,7 +910,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S456 | todo | - | a fast test whose sandbox fails while it is being built leaves no directory in `TMPDIR`... |
 | S457 | todo | - | the full-density refit -- T0's command run on every admitted qs row of T0's 132716 training... |
 | S458 | todo | - | `test_ledger` is read on the MacBook on a tree holding S420 and, if it still reads above nine... |
-| S459 | todo | - | a lone carriage return ends a UCI line as a newline does, as the protocol text allows |
+| S459 | done | 2026-12-17 | a lone carriage return ends a UCI line as a newline does, as the protocol text allows |
 | S460 | todo | - | a move played from a fullmove number of 65535 with Black to move never leaves the counter at 0... |
 | S461 | todo | - | `pgn_to_positions` writes a promotion's long-algebraic column with its piece letter, `a7a8q`, as... |
 
