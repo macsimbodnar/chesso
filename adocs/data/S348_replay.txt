@@ -1,0 +1,11 @@
+# S348_replay.py sha256 1c03b005c85408cd2e11b18688b4df917a4979e6827b8e17258703391f9cf63c, 2026-12-17T04:44:01+01:00
+# OLD /home/max/ws/chesso/.tuning/coord/S348/base/build/tools/pgn_to_positions sha256 e2db71a4e6c99c5ea3441137a727b77c084d4c293cf66fde47c2fb3bb8fa3ba5
+# NEW /home/max/ws/chesso-s348/build/tools/pgn_to_positions sha256 bc1c63a1148a00e452d72d521c76aba8594c1a3a6e662c6ca78795722cacc3fd
+# python-chess 1.11.2
+PGN /home/max/ws/chesso-s348/books/8moves_v3.pgn sha256 5835239f88cc2c7511b177c32392a69f3ede21819cf0616f80a7f907cd21d17e games 34700 plies 555200 old-refused 0 new-refused 0 differs 0 oracle 0
+PGN /home/max/ws/chesso-s348/adocs/data/S018_match.pgn sha256 5b1456d9ba4592cf39869e657e3dbbad9e9077bee86ba6a9cd098ef760b9b873 games 210 plies 30379 old-refused 0 new-refused 0 differs 0 oracle 0
+PGN /home/max/ws/chesso-s348/adocs/data/S028_match.pgn sha256 ae4c9930e5ff23a54673eea7feb0de788480d54507dbf42ee64d77cfd0705088 games 120 plies 15549 old-refused 0 new-refused 0 differs 0 oracle 0
+PGN /home/max/ws/chesso/.tuning/s152_gauntlet_20261202_133616/games.pgn sha256 b3dbdfcc60cb72d89e0b465d3a90dc8a57425edab3579189b700646160899e60 games 6012 plies 700518 old-refused 0 new-refused 0 differs 0 oracle 0
+PGN /home/max/ws/chesso/.tuning/s152_second_20261202_175610/games.pgn sha256 5e06ee3936fa36c8c26f52e38c5e39e7200ec345829890694afc6ca4f5f5620d games 6012 plies 717530 old-refused 0 new-refused 0 differs 0 oracle 0
+PGN /home/max/ws/chesso/.tuning/s375_ext_10_0.2_20261203_125817/games.pgn sha256 5c28c99476756e91e6a8d86bb02e1916c2e46ccc98a6ea7aff9517e83757e945 games 4676 plies 607819 old-refused 0 new-refused 0 differs 0 oracle 0
+S348-REPLAY-DONE games 51730 plies 2626995 old-refused 0 new-refused 0 differs 0 oracle 0

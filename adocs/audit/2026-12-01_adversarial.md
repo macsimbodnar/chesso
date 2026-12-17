@@ -69,7 +69,7 @@ shipped protocol text that the command reader does not follow.
 
 ### 2026-12-01_adversarial-F01 — medium — the SAN parser returns `O-O` and `O-O-O` without asking whether castling is legal, and both tools then apply the move
 
-Status: planned -- S348
+Status: closed -- S348, 2026-12-17: algebraic_to_move() returns the one generated legal move a token names, castling included, or 0 with a reason; tests/test_audit_san_parser.cpp, red at `1840df9c` in its castling case, 7 of 7 refusals, green; `printf 'O-O\n' | pgn_to_positions` exits 1 and prints no position. Previously: planned -- S348
 
 **Evidence.** `src/bitboard.cpp:2793-2838`: `algebraic_to_move()` matches the
 two castling tokens first and returns
@@ -188,7 +188,7 @@ Add the case to `tests/test_rating_script.sh`.
 
 ### 2026-12-01_adversarial-F03 — low — the SAN parser drops a file-and-rank disambiguation, so `Qh4e1` comes back as another queen's move
 
-Status: planned -- S348
+Status: closed -- S348, 2026-12-17: the origin is read back from the destination, so a file and rank given together both filter the scan; `Qh4e1` reads h4e1, red at `1840df9c` and green in the audit's case, the grammar table and the round trip over every legal move of seventeen positions. Previously: planned -- S348
 
 **Evidence.** `src/bitboard.cpp:2903-2915`: the disambiguation walk stops at
 the first file letter that is followed by a rank digit, taking it for the

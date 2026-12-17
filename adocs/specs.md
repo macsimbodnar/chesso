@@ -679,20 +679,29 @@ legal pawn push `f2f3` where the token means `g1f3`, which `make_move()`
 applied and no caller could see. `1 .Nf3` is legal PGN import format, so a
 book could be built from a wrong board with `games cut short 0`; characters
 after the first stay as tolerated as they were, `N.f3` giving `g1f3`
-(DEC-148). **Since S178 the splitter also reads a move
-number indication glued to the move it introduces** (`1.e4`, `2...Nc6`), **and
-since S200 the whitespace form as well** (`1 . e4`, `1 .e4`, `1. ... e5`) --
-all of it PGN import format, 8.2.2.1 -- so a hand-written PGN builds the same
-book as its export form twin, and a cut-short message quotes the token as the
-PGN wrote it, `2.Qxf7` rather than the `Qxf7` that matches every line playing
-the move somewhere (DEC-147); `books/8moves_v3.pgn` carries no such token, so
-the digest above is unchanged and the engine binary with it. It replaced
-a 2610256-byte, 163141-entry book inherited from the `bitboard` branch whose
-origin no document, commit or person could establish -- that book is deleted,
-which is the ruling DEC-131 records. `OwnBook` defaults false and no measurement
-on record has ever played a book move, so the swap alters no verdict; INV-6
-holds it to that. `polyglot_randoms[781]` is unaffected and stays what DEC-121
-made it, format-defining specification rather than a copied table.
+(DEC-148). **The parser returns only a move the generator produced**: the
+token is read into a piece, a destination, an origin file and rank when given,
+a capture mark and a promotion, and the one legal move that matches is
+returned; none, or more than one, is a refusal whose reason both tools print.
+`O-O` and `O-O-O` are read only where castling is legal
+(2026-12-01_adversarial-F01), and a file and rank given together name the
+piece, `Qh4e1` among three queens (F03): the origin is the first file and the
+first rank met walking back from the destination. The one form newly read is a
+full origin square after a stray character, `Q1b2d4`. **Since S178 the
+splitter also reads a move number indication glued to the move it introduces**
+(`1.e4`, `2...Nc6`), **and since S200 the whitespace form as well** (`1 . e4`,
+`1 .e4`, `1. ... e5`) -- all of it PGN import format, 8.2.2.1 -- so a
+hand-written PGN builds the same book as its export form twin, and a cut-short
+message quotes the token as the PGN wrote it, `2.Qxf7` rather than the `Qxf7`
+that matches every line playing the move somewhere (DEC-147);
+`books/8moves_v3.pgn` carries no such token, so the digest above is unchanged
+and the engine binary with it. It replaced a 2610256-byte, 163141-entry book
+inherited from the `bitboard` branch whose origin no document, commit or
+person could establish -- that book is deleted, which is the ruling DEC-131
+records. `OwnBook` defaults false and no measurement on record has ever played
+a book move, so the swap alters no verdict; INV-6 holds it to that.
+`polyglot_randoms[781]` is unaffected and stays what DEC-121 made it,
+format-defining specification rather than a copied table.
 
 There is one build that is not the product. `-DCHESSO_TUNE=ON` turns the
 parameters in `src/search_params.hpp` from constants the compiler folds into

@@ -448,7 +448,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-437 step files, S001 to S460: 362 done, 2 current, 73 todo; 23 ids with no file. 50 done stamps open with no date.
+438 step files, S001 to S461: 363 done, 2 current, 73 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -799,7 +799,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S345 | done | 2026-12-06 | the three low-priced steps at the end of the order are kept, retired or replaced on a reading... |
 | S346 | done | 2026-12-01 | `plan.md`'s cost section and its "Where chesso stands" say what the record says on the day S267... |
 | S347 | done | 2026-12-01 | the owner can rule on measurement capacity from priced options, and every schedule on the plan... |
-| S348 | todo | - | the SAN parser returns a move only if it is legal in the position and is the move the text... |
+| S348 | done | 2026-12-17 | the SAN parser returns a move only if it is legal in the position and is the move the text... |
 | S349 | done | 2026-12-01 | `rating.sh` refuses to rate a binary that is not the commit it reports, as `fastchess.sh` has... |
 | S350 | done | 2026-12-05 | `tools/gate.sh` never compares a commit's `Bench:` line with a binary built from another tree... |
 | S351 | done | 2026-12-17 | a `position` command whose base token is neither `startpos` nor `fen` leaves the board as it was... |
@@ -912,6 +912,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S458 | todo | - | `test_ledger` is read on the MacBook on a tree holding S420 and, if it still reads above nine... |
 | S459 | todo | - | a lone carriage return ends a UCI line as a newline does, as the protocol text allows |
 | S460 | todo | - | a move played from a fullmove number of 65535 with Black to move never leaves the counter at 0... |
+| S461 | todo | - | `pgn_to_positions` writes a promotion's long-algebraic column with its piece letter, `a7a8q`, as... |
 
 ## The 25 step ids with no file at 2f87467
 

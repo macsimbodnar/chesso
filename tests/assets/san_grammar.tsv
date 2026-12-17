@@ -1,0 +1,95 @@
+# FEN, token, algebraic_to_move() by hand, python-chess's reading, note. Written by adocs/data/S348_san_oracle.py write; --check re-derives it.
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Nf3	g1f3	g1f3	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Ngf3	g1f3	g1f3	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	N1f3	g1f3	g1f3	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Ng1f3	g1f3	g1f3	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Ng1-f3	g1f3	g1f3	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	N.f3	g1f3	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148)
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	N*f3	g1f3	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148)
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e4	e2e4	e2e4	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e2e4	e2e4	e2e4	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e2-e4	e2e4	e2e4	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e4!?	e2e4	refused: InvalidMoveError	annotation marks are dropped; python-chess refuses them
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e4+	e2e4	e2e4	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e4#	e2e4	e2e4	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Nxf3	refused: no legal move matches it	g1f3	the capture mark must match the move; python-chess ignores it
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	O-O	refused: no legal move matches it	refused: IllegalMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	O-O-O	refused: no legal move matches it	refused: IllegalMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	0-0	refused: not a SAN move	refused: IllegalMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	g1f3	refused: no legal move matches it	g1f3	a UCI move is not SAN; python-chess reads it
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	e4e5	refused: no legal move matches it	refused: IllegalMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Pe4	refused: not a SAN move	refused: InvalidMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	nf3	refused: not a SAN move	refused: InvalidMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	.Nf3	refused: not a SAN move	refused: InvalidMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	-e4	refused: not a SAN move	e2e4	a first character that is not a piece or file letter, DEC-148
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	NNf3	g1f3	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148)
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	NQf3	g1f3	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148)
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	N0f3	g1f3	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148)
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Nf3.	refused: not a SAN move	refused: InvalidMoveError	-
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	--	refused: not a SAN move	0000	a null move; the tools cannot apply one
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	Z0	refused: not a SAN move	0000	a null move; the tools cannot apply one
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	0000	refused: not a SAN move	0000	a null move; the tools cannot apply one
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	O-O	e1g1	e1g1	-
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	O-O-O	e1c1	e1c1	-
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	0-0	refused: not a SAN move	e1g1	castling is read with letters only; python-chess reads zeros too
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	0-0-0	refused: not a SAN move	e1c1	castling is read with letters only; python-chess reads zeros too
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	O-O+	e1g1	e1g1	-
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	O-O-O#	e1c1	e1c1	-
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	Kg1	refused: no legal move matches it	refused: IllegalMoveError	-
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	OO	refused: not a SAN move	refused: InvalidMoveError	-
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1	O-O-O-O	refused: not a SAN move	refused: InvalidMoveError	-
+r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1	O-O	e8g8	e8g8	-
+r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1	O-O-O	e8c8	e8c8	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8=Q	a7a8q	a7a8q	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8Q	refused: not a SAN move	a7a8q	a promotion is read after `=` only; python-chess reads it without
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8=N	a7a8n	a7a8n	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8=Q+	a7a8q	a7a8q	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	axb8=N	a7b8n	a7b8n	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	axb8N	refused: not a SAN move	a7b8n	a promotion is read after `=` only; python-chess reads it without
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8(Q)	refused: not a SAN move	refused: InvalidMoveError	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8	refused: no legal move matches it	refused: IllegalMoveError	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	ab8=Q	refused: no legal move matches it	a7b8q	the capture mark must match the move; python-chess ignores it
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8=K	refused: no legal move matches it	refused: IllegalMoveError	-
+1n2k3/P7/8/8/8/8/8/4K3 w - - 0 1	a8=q	refused: no legal move matches it	a7a8q	a promotion letter is upper case; python-chess reads lower case too
+4k3/8/8/8/8/8/p7/1N2K3 b - - 0 1	a1=Q	a2a1q	a2a1q	-
+4k3/8/8/8/8/8/p7/1N2K3 b - - 0 1	axb1=R	a2b1r	a2b1r	-
+4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1	exd6	e5d6	e5d6	-
+4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1	exd6+	e5d6	e5d6	-
+4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1	ed6	refused: no legal move matches it	e5d6	the capture mark must match the move; python-chess ignores it
+4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1	xd6	refused: not a SAN move	refused: IllegalMoveError	-
+4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1	exd6e.p.	refused: not a SAN move	refused: InvalidMoveError	-
+4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1	e.p.	refused: not a SAN move	refused: InvalidMoveError	-
+4k3/8/8/8/3Pp3/8/8/4K3 b - d3 0 1	exd3	e4d3	e4d3	-
+4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1	Nd2	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1	N1d2	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1	Nbd2	b1d2	b1d2	-
+4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1	Nfd2	f1d2	f1d2	-
+4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1	Nb1d2	b1d2	b1d2	-
+4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1	Nfbd2	b1d2	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148): the file nearest the destination counts
+4k3/8/8/b7/8/2N3N1/8/4K3 w - - 0 1	Ne4	g3e4	g3e4	-
+4k3/8/8/b7/8/2N3N1/8/4K3 w - - 0 1	Nge4	g3e4	g3e4	-
+4k3/8/8/b7/8/2N3N1/8/4K3 w - - 0 1	Ng3e4	g3e4	g3e4	-
+4k3/8/8/b7/8/2N3N1/8/4K3 w - - 0 1	Nce4	refused: no legal move matches it	refused: IllegalMoveError	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Qh4e1	h4e1	h4e1	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Qh4-e1	h4e1	h4e1	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Qee1	e4e1	e4e1	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Q1e1	h1e1	h1e1	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Qe1	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Qhe1	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Q4e1	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1	Qh4xe1	refused: no legal move matches it	h4e1	the capture mark must match the move; python-chess ignores it
+k7/8/1Q3Q2/8/8/8/1Q3Q2/7K w - - 0 1	Qb2d4	b2d4	b2d4	-
+k7/8/1Q3Q2/8/8/8/1Q3Q2/7K w - - 0 1	Q1b2d4	b2d4	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148): the rank nearest the destination counts
+k7/8/1Q3Q2/8/8/8/1Q3Q2/7K w - - 0 1	Qfb2d4	b2d4	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148): the file nearest the destination counts
+k7/8/3n3n/8/3n3n/8/8/K7 b - - 0 1	Nd4f5	d4f5	d4f5	-
+k7/8/3n3n/8/3n3n/8/8/K7 b - - 0 1	Nd46f5	d6f5	refused: InvalidMoveError	after the first character, what is not a file, a rank or `x` before the destination is skipped (DEC-148): the rank nearest the destination counts
+k7/8/3n3n/8/3n3n/8/8/K7 b - - 0 1	Nh6f5	h6f5	h6f5	-
+k7/8/3n3n/8/3n3n/8/8/K7 b - - 0 1	Nf5	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+k7/8/3n3n/8/3n3n/8/8/K7 b - - 0 1	Ndf5	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+k7/8/3n3n/8/3n3n/8/8/K7 b - - 0 1	N4f5	refused: more than one legal move matches it	refused: AmbiguousMoveError	-
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2	exd5	e4d5	e4d5	-
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2	exd5+	e4d5	e4d5	-
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2	ed5	refused: no legal move matches it	e4d5	the capture mark must match the move; python-chess ignores it
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2	ed5x	e4d5	refused: InvalidMoveError	`x` after the first character marks a capture wherever it stands (DEC-148)
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2	xd5	refused: not a SAN move	refused: IllegalMoveError	-
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2	Exd5	refused: not a SAN move	refused: InvalidMoveError	-

@@ -377,6 +377,16 @@ add_doctest_target(test_en_passant_key)
 # rest.
 add_doctest_target(test_audit_polyglot_key)
 
+# S348: the SAN parser returns the one generated move a token names, or 0.
+# 2026-12-01_adversarial-F01 and -F03 wrote this file at d10092f and observed it
+# red -- `O-O` came back as castling where castling was not legal, and `Qh4e1`
+# as another queen's move -- and left it out of this file for the fix to
+# register. S348 added a grammar table, a round trip over python-chess's SAN for
+# every legal move of seventeen positions and one over the engine's own, both
+# tables under tests/assets/. No dataset and no search, so it is a fast test
+# like the rest.
+add_doctest_target(test_audit_san_parser)
+
 # S210: `go infinite` answers `stop` and nothing else.
 # 2026-09-04_adversarial-F01 wrote this file and observed it red at 36b9f36 --
 # a root whose tree collapses (insufficient material, a stalemate, a checkmate)
@@ -1276,6 +1286,15 @@ set_tests_properties(test_s379_oracle PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_R
 add_test(NAME test_s379_classify
          COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S379_classify.py --self-test ${CHESSO_CHESS_PYTHON})
 set_tests_properties(test_s379_classify PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_RETURN_CODE 77)
+
+# S348: the two SAN tables test_audit_san_parser reads are python-chess's, so
+# adocs/data/S348_san_oracle.py re-derives them and compares byte for byte, and
+# refuses a row where the parser's contract and python-chess disagree without a
+# note. Through CHESSO_CHESS_PYTHON as test_bare_fen_relay (skipped, 77, where
+# no python has python-chess). Nothing built. ~0.3 s.
+add_test(NAME test_s348_san_oracle
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S348_san_oracle.py --check ${CHESSO_CHESS_PYTHON})
+set_tests_properties(test_s348_san_oracle PROPERTIES LABELS "fast" TIMEOUT 60 SKIP_RETURN_CODE 77)
 
 # The four runs of tools/plan_prose_check.py below are the tool itself, run by
 # ctest with no test file around it, so the caller's repository is kept out

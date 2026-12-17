@@ -2761,288 +2761,143 @@ std::string move_to_algebraic(game_t* game,
 }
 
 
-move_t algebraic_to_move(std::string notation, game_t* game)
+// What a SAN token says about its move. Whether that move exists is the
+// generator's to say.
+struct san_move_t
+{
+  piece_t piece = EMPTY;
+  index_t to = 0;
+  int from_file = -1;  // -1 when the token does not name the origin's file
+  int from_rank = -1;  // or rank
+  promotion_t promotion = TO_NONE;
+  bool capture = false;
+  bool castling = false;
+};
+
+
+// False when the token is not SAN. Trailing marks are dropped; after the first
+// character every `x` marks a capture, and a character before the destination
+// that is neither a file nor a rank is skipped.
+static bool parse_san(const std::string& notation,
+                      color_t color,
+                      san_move_t* san)
+{
+  static const std::string piece_letters = "NBRQK";     // W_KNIGHT to W_KING
+  static const std::string promotion_letters = "NBRQ";  // TO_KNIGHT to TO_QUEEN
+  static const index_t castling_to[2][2] = {{g1, c1}, {g8, c8}};
+
+  std::string token = notation;
+
+  while (!token.empty() && (token.back() == '+' || token.back() == '#' ||
+                            token.back() == '!' || token.back() == '?')) {
+    token.pop_back();
+  }
+
+  if (token == "O-O" || token == "O-O-O") {
+    san->piece = static_cast<piece_t>(W_KING + 6 * color);
+    san->to = castling_to[color][token.size() == 5];
+    san->castling = true;
+    return true;
+  }
+
+  if (token.empty()) { return false; }
+
+  const size_t letter = piece_letters.find(token[0]);
+  const bool pawn = letter == std::string::npos;
+
+  if (pawn && (token[0] < 'a' || token[0] > 'h')) { return false; }
+  san->piece =
+      static_cast<piece_t>(W_PAWN + (pawn ? 0 : 1 + letter) + 6 * color);
+
+  std::string body;
+  for (size_t i = pawn ? 0 : 1; i < token.size(); ++i) {
+    if (token[i] == 'x') {
+      san->capture = true;
+    } else {
+      body += token[i];
+    }
+  }
+
+  // The character after the first `=` is the promotion; the rest is dropped.
+  const size_t equals = body.find('=');
+  if (equals != std::string::npos && equals + 1 < body.size()) {
+    const size_t promotion = promotion_letters.find(body[equals + 1]);
+    if (promotion != std::string::npos) {
+      san->promotion = static_cast<promotion_t>(TO_KNIGHT + promotion);
+    }
+    body.resize(equals);
+  }
+
+  const size_t end = body.size();
+
+  if (end < 2 || body[end - 2] < 'a' || body[end - 2] > 'h' ||
+      body[end - 1] < '1' || body[end - 1] > '8') {
+    return false;
+  }
+  san->to = position_to_index(body[end - 2] - 'a', body[end - 1] - '1');
+
+  // Walking back from the destination, the first file and the first rank met
+  // are the origin's.
+  for (size_t i = end - 2; i > 0; --i) {
+    const char c = body[i - 1];
+
+    if (san->from_rank < 0 && c >= '1' && c <= '8') {
+      san->from_rank = c - '1';
+    }
+    if (san->from_file < 0 && c >= 'a' && c <= 'h') {
+      san->from_file = c - 'a';
+    }
+  }
+
+  return true;
+}
+
+
+// The tools apply what this returns with make_move(), which does not check
+// legality, so it returns a move the generator produced or 0.
+move_t algebraic_to_move(const std::string& notation,
+                         game_t* game,
+                         std::string* reason)
 {
   assert(game != nullptr);
-  board_t* board = &game->board;
 
-  static const std::unordered_map<char, uint8_t> char_to_file_map = {
-      {'a', 0}, {'b', 1}, {'c', 2}, {'d', 3},
-      {'e', 4}, {'f', 5}, {'g', 6}, {'h', 7}};
-  static const std::unordered_map<char, uint8_t> char_to_rank_map = {
-      {'1', 0}, {'2', 1}, {'3', 2}, {'4', 3},
-      {'5', 4}, {'6', 5}, {'7', 6}, {'8', 7}};
+  san_move_t san;
 
-  const std::string original_notation = notation;
-
-  unpacked_move_t result(BB_0);
-
-  const color_t color = board->active_color;
-
-  // Make a working copy of the move string.
-  bool is_capture = false;
-
-  // TODO: Use this
-  // bool is_check = false;
-  // bool is_mate = false;
-  // if (notation.back() == '+') { is_check = true; }
-  // if (notation.back() == '#') { is_mate = true; }
-
-  // Remove trailing check ('+'), checkmate ('#') and PGN suffix annotation
-  // ('!', '?') marks. None of them says anything about the move itself, and
-  // published PGN writes them in that order: `Qxf7+!?`. S174: before it, the
-  // annotation stayed in the token and the token matched no legal move.
-  while (!notation.empty() &&
-         (notation.back() == '+' || notation.back() == '#' ||
-          notation.back() == '!' || notation.back() == '?')) {
-    notation.pop_back();
-  }
-
-  // Parse castling
-  if (notation == "O-O-O") {
-    result.castling = true;
-    switch (color) {
-      case BLACK:
-        result.from = e8;
-        result.to = c8;
-        result.piece = B_KING;
-        break;
-      case WHITE:
-        result.from = e1;
-        result.to = c1;
-        result.piece = W_KING;
-        break;
-      default:
-        assert(false);
-        break;
-    }
-
-    return NEW_MOVE(result.from, result.to, result.piece, result.promoted_to,
-                    result.capture, result.double_push, result.en_passant,
-                    result.castling);
-  }
-
-  if (notation == "O-O") {
-    result.castling = true;
-
-    switch (color) {
-      case BLACK:
-        result.from = e8;
-        result.to = g8;
-        result.piece = B_KING;
-        break;
-      case WHITE:
-        result.from = e1;
-        result.to = g1;
-        result.piece = W_KING;
-        break;
-      default:
-        assert(false);
-        break;
-    }
-
-    return NEW_MOVE(result.from, result.to, result.piece, result.promoted_to,
-                    result.capture, result.double_push, result.en_passant,
-                    result.castling);
-  }
-
-
-  // S201. A move that is not castling begins with a piece letter or a file
-  // letter and with nothing else: PGN 8.2.3 gives SAN no other first
-  // character, and the two castling forms and the suffix marks are already
-  // out. Without this gate the pawn branch below took any other leading
-  // character, and the disambiguation walk -- which records only `a`-`h` and
-  // `1`-`8` -- then swallowed the real piece letter on its way to the
-  // destination square: `.Nf3` came back as the legal pawn push f2f3 where the
-  // token means g1f3, and the caller applied it and was told nothing. That is
-  // reachable, because `1 .Nf3` is legal PGN import format (8.2.2.1).
-  //
-  // Narrow by decision (DEC-148): characters *after* the first stay as
-  // tolerated as they were, since `N.f3` gives g1f3 -- lenient, and correct.
-  if (notation.empty() ||
-      !((notation[0] >= 'a' && notation[0] <= 'h') || notation[0] == 'K' ||
-        notation[0] == 'Q' || notation[0] == 'R' || notation[0] == 'B' ||
-        notation[0] == 'N')) {
-    LOG_E << "Wrong formatting. Invalid Algebraic notation: "
-          << original_notation << END_E;
+  if (!parse_san(notation, game->board.active_color, &san)) {
+    LOG_E << "Not a SAN move: " << notation << END_E;
+    if (reason != nullptr) { *reason = "not a SAN move"; }
     return 0;
   }
 
-  // Parse non-castling moves
-  size_t pos = 0;
-  piece_t moving_piece;
-
-  // If the move begins with a piece letter (K, Q, R, B, N), then use it.
-  if (pos < notation.size() && std::isupper(notation[pos])) {
-    char piece_char = notation[pos];
-    switch (piece_char) {
-      case 'K':
-        moving_piece = (color == WHITE) ? W_KING : B_KING;
-        break;
-      case 'Q':
-        moving_piece = (color == WHITE) ? W_QUEEN : B_QUEEN;
-        break;
-      case 'R':
-        moving_piece = (color == WHITE) ? W_ROOK : B_ROOK;
-        break;
-      case 'B':
-        moving_piece = (color == WHITE) ? W_BISHOP : B_BISHOP;
-        break;
-      case 'N':
-        moving_piece = (color == WHITE) ? W_KNIGHT : B_KNIGHT;
-        break;
-      default:
-        moving_piece = EMPTY;
-        break;
-    }
-    ++pos;
-  } else {
-    // If no piece letter then it's a pawn move.
-    moving_piece = (color == WHITE) ? W_PAWN : B_PAWN;
-  }
-  result.piece = moving_piece;
-
-  // We now extract any disambiguation info.
-  // This may be a file letter, a rank digit, or both.
-  std::optional<char> disambiguous_file;
-  std::optional<char> disambiguous_rank;
-
-  // Look ahead for an 'x' (capture marker) or destination square.
-  // We will also later remove any 'x' from the string.
-  size_t temp_pos = pos;
-  while (temp_pos < notation.size() && notation[temp_pos] != 'x' &&
-         !(notation[temp_pos] >= 'a' && notation[temp_pos] <= 'h' &&
-           (temp_pos + 1 < notation.size() && notation[temp_pos + 1] >= '1' &&
-            notation[temp_pos + 1] <= '8'))) {
-    // Assume any character here is part of disambiguation.
-    char d = notation[temp_pos];
-    if (d >= 'a' && d <= 'h')
-      disambiguous_file = d;
-    else if (d >= '1' && d <= '8')
-      disambiguous_rank = d;
-    ++temp_pos;
-  }
-
-  // Remove capture marker(s) from the string.
-  std::string cleaned;
-  for (char ch : notation.substr(pos)) {
-    if (ch != 'x') {
-      cleaned.push_back(ch);
-    } else {
-      is_capture = true;
-    }
-  }
-
-  // Look for promotion: if there is an '=' then the following char is the
-  // promotion piece.
-  promotion_t promo = TO_NONE;
-  size_t promo_pos = cleaned.find('=');
-  if (promo_pos != std::string::npos && promo_pos + 1 < cleaned.size()) {
-    char promo_char = cleaned[promo_pos + 1];
-    switch (promo_char) {
-      case 'Q':
-        promo = TO_QUEEN;
-        break;
-      case 'R':
-        promo = TO_ROOK;
-        break;
-      case 'B':
-        promo = TO_BISHOP;
-        break;
-      case 'N':
-        promo = TO_KNIGHT;
-        break;
-      default:
-        promo = TO_NONE;
-        break;
-    }
-    cleaned = cleaned.substr(0, promo_pos);
-  }
-  result.promoted_to = promo;
-
-  // The destination square is the last two characters of the cleaned string.
-  //
-  // S174 (2026-09-03_adversarial-F02): every failure below returns 0, in every
-  // build. These paths used to be `assert(false)` with no return, so the
-  // Release build fell through to NEW_MOVE() with whatever the partial parse
-  // had left in `result` and the caller applied a fabricated move. A token
-  // that does not parse is input, not an invariant, and 0 is what every
-  // caller already tests for.
-  if (cleaned.size() < 2) {
-    LOG_E << "Wrong formatting. Invalid Algebraic notation: "
-          << original_notation << END_E;
-    return 0;
-  }
-
-  const std::string dest_square = cleaned.substr(cleaned.size() - 2, 2);
-
-  // str_to_index() asserts its input is a square and, with the assert off,
-  // wraps an unsigned index off the board -- the same reason load_FEN() checks
-  // the en-passant field before calling it.
-  if (dest_square[0] < 'a' || dest_square[0] > 'h' || dest_square[1] < '1' ||
-      dest_square[1] > '8') {
-    LOG_E << "Invalid destination square. Invalid Algebraic notation: "
-          << original_notation << END_E;
-    return 0;
-  }
-
-  result.to = str_to_index(dest_square);
-
-  if (is_capture) {
-    // Attempt to use the destination as capture piece
-    result.capture = true;
-  }
-
-  // Any remaining characters between our initial pos and the destination
-  // have been interpreted as disambiguation.
-  // (In many SAN moves the disambiguation is omitted if unneeded.)
-  // Here we already extracted potential disambiguation earlier.
-
-  // Generate legal moves and search the compatible one
   move_t moves[MAX_MOVES];
-  const size_t moves_count = generate_moves(game_tables(), &game->board, moves);
+  const size_t count = generate_moves(game_tables(), &game->board, moves);
 
-  bool found = false;
-  for (size_t i = 0; i < moves_count; ++i) {
-    if (!is_move_legal(game, moves[i])) { continue; }
+  move_t named = 0;
+  size_t matches = 0;
 
-    const unpacked_move_t legal_move(moves[i]);
+  for (size_t i = 0; i < count; ++i) {
+    const move_t move = moves[i];
+    const position_t from = index_to_position(MOVE_FROM(move));
 
-    if (legal_move.to == result.to && legal_move.piece == result.piece &&
-        legal_move.promoted_to == result.promoted_to &&
-        legal_move.capture == result.capture &&
-        legal_move.castling == result.castling) {
-      // Check for disambiguous
-      const position_t legal_from_pos = index_to_position(legal_move.from);
-
-      if (disambiguous_file.has_value()) {
-        const uint8_t file = char_to_file_map.at(disambiguous_file.value());
-
-        if (file != legal_from_pos.file) { continue; }
-      }
-
-      if (disambiguous_rank.has_value()) {
-        const uint8_t rank = char_to_rank_map.at(disambiguous_rank.value());
-
-        if (rank != legal_from_pos.rank) { continue; }
-      }
-
-      // We found the move
-      found = true;
-      result = legal_move;
-      break;
+    if (MOVE_PIECE(move) == san.piece && MOVE_TO(move) == san.to &&
+        MOVE_PROMOTED(move) == san.promotion &&
+        (MOVE_CAPTURE(move) != 0) == san.capture &&
+        (MOVE_CASTLING(move) != 0) == san.castling &&
+        (san.from_file < 0 || from.file == san.from_file) &&
+        (san.from_rank < 0 || from.rank == san.from_rank)) {
+      named = move;
+      ++matches;
     }
   }
 
-  if (!found) {
-    LOG_E << "No legal move found. Invalid Algebraic notation: "
-          << original_notation << END_E;
-    return 0;
-  }
+  if (matches == 1) { return named; }
 
-  return NEW_MOVE(result.from, result.to, result.piece, result.promoted_to,
-                  result.capture, result.double_push, result.en_passant,
-                  result.castling);
+  LOG_E << "No single legal move for SAN: " << notation << END_E;
+  if (reason != nullptr) {
+    *reason = (matches == 0) ? "no legal move matches it"
+                             : "more than one legal move matches it";
+  }
+  return 0;
 }
 
 

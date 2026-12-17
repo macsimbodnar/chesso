@@ -29,10 +29,12 @@ int main()
   while (std::cin >> token) {
     const std::string fen_before = generate_FEN(&game.board);
     const int phase = game_phase(&game.board);
-    const move_t move = algebraic_to_move(token, &game);
+    std::string reason;
+    const move_t move = algebraic_to_move(token, &game, &reason);
 
     if (move == 0) {
-      fprintf(stderr, "could not parse '%s' at ply %d\n", token.c_str(), ply);
+      fprintf(stderr, "could not parse '%s' at ply %d: %s\n", token.c_str(),
+              ply, reason.c_str());
       return 1;
     }
 

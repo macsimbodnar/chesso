@@ -1128,10 +1128,11 @@ ctest --test-dir build -L fast    # correctness, must stay green, about 80 s
 ctest --test-dir build -L slow    # deep perft, minutes
 ```
 
-**Three fast tests need python-chess**: `test_bare_fen_relay`, because the relay
-it tests imports it, and `test_s379_oracle` and `test_s379_classify`, because
-their scripts import it. The interpreter is the CMake cache variable
-`CHESSO_CHESS_PYTHON`, `~/.venv/chess/bin/python` by default (TOOLCHAIN.md);
+**Four fast tests need python-chess**: `test_bare_fen_relay`, because the relay
+it tests imports it, and `test_s379_oracle`, `test_s379_classify` and
+`test_s348_san_oracle`, because their scripts import it. The interpreter is
+the CMake cache variable `CHESSO_CHESS_PYTHON`, `~/.venv/chess/bin/python` by
+default (TOOLCHAIN.md);
 pass `-DCHESSO_CHESS_PYTHON=<python>` at configure on a machine that keeps it
 elsewhere. The system `python3` starts each test and it re-runs itself under
 that interpreter; when neither imports python-chess it prints why and exits
@@ -8168,14 +8169,32 @@ letter, because a leading `.` or `-` used to fall to the pawn branch and the
 disambiguation walk then swallowed the piece letter, turning `.Nf3` into the
 legal pawn push `f2f3` -- and strips PGN suffix annotations (`!`, `?`, `!?`,
 `?!`, `!!`, `??`) as it strips `+` and `#`; `build` exits non-zero and writes nothing when any game was
-cut short, naming the game and the token on stderr (the first twenty). The
-token is quoted as the PGN wrote it, so a glued move number is part of the
-quote: `cannot parse '2.Qxf7' at ply 2` names the one line that holds it where
-`Qxf7` would name every line that plays the move somewhere (S200).
+cut short, naming the game, the token and the reason on stderr (the first
+twenty). The token is quoted as the PGN wrote it, so a glued move number is part
+of the quote: `cannot parse '2.Qxf7' at ply 2` names the one line that holds it
+where `Qxf7` would name every line that plays the move somewhere (S200).
 `--allow-cut-short` is the deliberate form of the old behaviour: such a game is
 dropped from the bad token on and the count is reported.
 `tests/test_make_book_tools.sh` holds all of it, and the shipped book rebuilt
 through the gated tool is byte-identical to the committed file.
+
+**The parser returns only a move the generator produced.** It reads the token
+into a piece, a destination, an origin file and rank, a capture mark and a
+promotion, scans the legal moves, and returns the one that matches; none, or
+more than one, is a refusal, and its reason closes the tool's message: `not a
+SAN move`, `no legal move matches it` or `more than one legal move matches it`.
+So `O-O` is read only where castling is legal (2026-12-01_adversarial-F01) and
+an ambiguous `Nd2` is refused. The origin is the first file and the first rank
+met walking back from the destination, so `Qh4e1` names the queen on h4 (F03).
+After the first character an `x` anywhere marks a capture, and a character
+before the destination that is neither a file nor a rank is skipped: `N.f3` and
+`NNf3` read `g1f3` (DEC-148). `0-0`, `a8Q` and `Nf3.` are refused.
+`tests/test_audit_san_parser.cpp` holds it: a grammar table,
+`tests/assets/san_grammar.tsv`, whose third column is the contract written by
+hand with python-chess's reading beside it, and a round trip over every legal
+move of seventeen positions, `tests/assets/san_round_trip.tsv`. Both are
+written by `adocs/data/S348_san_oracle.py`; `test_s348_san_oracle` re-derives
+them.
 
 **Move numbers are read in every PGN form.** `movetext_to_san` drops a move
 number indication whether it stands alone, which is export format (`1. e4 e5`,
@@ -8228,8 +8247,9 @@ Never by reading it. See `CLAUDE.md` and DEC-023.
 
 ```bash
 # SAN moves, one per line or whitespace separated, no move numbers. Suffix
-# annotations (e4!?) are fine; a token the parser cannot read exits 1 naming
-# the ply instead of printing a position that never occurred (S174).
+# annotations (e4!?) are fine; a token that names no single legal move exits 1
+# naming the ply and the reason. The lines printed before it stay in the output,
+# so check the exit status before reading positions.tsv.
 build/tools/pgn_to_positions < moves.txt > positions.tsv
 tools/analyse_game.py positions.tsv --engine ~/.local/bin/stockfish --depth 18
 ```

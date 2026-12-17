@@ -396,7 +396,8 @@ int build(const build_options_t& options)
 
       const color_t mover = game.board.active_color;
       const uint64_t key = get_key(&game.board);
-      const move_t move = algebraic_to_move(token.move, &game);
+      std::string reason;
+      const move_t move = algebraic_to_move(token.move, &game, &reason);
 
       if (move == 0 || !make_move(&game, move)) {
         // One unparseable token poisons every position after it, so the game is
@@ -408,7 +409,8 @@ int build(const build_options_t& options)
         report_cut_short(
             rejected_games, games + 1,
             (std::string(move == 0 ? "cannot parse '" : "cannot play '") +
-             token.as_written + "' at ply " + std::to_string(ply))
+             token.as_written + "' at ply " + std::to_string(ply) +
+             (move == 0 ? ": " + reason : std::string()))
                 .c_str());
         break;
       }

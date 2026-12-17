@@ -49,6 +49,17 @@
 #  13. a cut-short message quotes the token as the PGN wrote it, `2.Qxf7` and
 #      not `Qxf7`
 #
+# S348 added two more, over 2026-12-01_adversarial-F01 and -F03: the parser
+# returned castling without asking whether it was legal, and read `Qh4e1` as
+# another queen's move. Each refusal now says why.
+#
+#  14. castling the position does not allow is refused by both tools: the
+#      build names the token and the reason and writes nothing, and
+#      pgn_to_positions on `O-O` from the start position exits non-zero and
+#      prints no position
+#  15. from a FEN tag with three queens on e1's lines, `Qh4e1` builds the book
+#      entry h4e1, and `Qe1`, which names three moves, is refused as such
+#
 # Everything happens in a throwaway directory. No engine is searched.
 #
 # Usage: test_make_book_tools.sh <make_book> <pgn_to_positions>
@@ -90,6 +101,11 @@ write_pgn '1 . e4 e5 2 . Nf3 Nc6 *' "$tmp/spaced_dots.pgn"
 write_pgn '1 .e4 e5 2 .Nf3 2 ...Nc6 *' "$tmp/spaced_glued.pgn"
 write_pgn '1. e4 1. ... e5 *' "$tmp/spaced_black.pgn"
 write_pgn '1.e4 e5 2.Qxf7 *' "$tmp/glued_illegal.pgn"
+write_pgn '1. e4 e5 2. O-O Nc6 *' "$tmp/illegal_castle.pgn"
+printf '[Event "fixture"]\n[FEN "2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1"]\n[Result "*"]\n\n%s\n' \
+  '1. Qh4e1 *' > "$tmp/queens.pgn"
+printf '[Event "fixture"]\n[FEN "2k5/8/8/8/4Q2Q/8/8/K6Q w - - 0 1"]\n[Result "*"]\n\n%s\n' \
+  '1. Qe1 *' > "$tmp/queens_ambiguous.pgn"
 
 # 1. The control.
 if ! "$make_book" build "$tmp/control.pgn" --out "$tmp/control.bin" \
@@ -235,6 +251,38 @@ grep -q "cannot parse '2.Qxf7' at ply 2" "$tmp/glued_illegal.out" \
 # Without this the property passes on a substring of the bare form.
 grep -q "cannot parse 'Qxf7'" "$tmp/glued_illegal.out" \
   && fail "glued_illegal: the report still quotes the bare move: $(cat "$tmp/glued_illegal.out")"
+
+# 14. Castling the position does not allow, through both tools.
+"$make_book" build "$tmp/illegal_castle.pgn" --out "$tmp/illegal_castle.bin" \
+  > "$tmp/illegal_castle.out" 2>&1
+status=$?
+[[ $status -ne 0 ]] || fail "illegal_castle: build exited 0"
+[[ ! -e "$tmp/illegal_castle.bin" ]] || fail "illegal_castle: a book was written at --out"
+grep -q "cannot parse 'O-O' at ply 2: no legal move matches it" "$tmp/illegal_castle.out" \
+  || fail "illegal_castle: the report does not name the token and the reason: $(cat "$tmp/illegal_castle.out")"
+printf 'O-O\n' | "$pgn_to_positions" > "$tmp/p_castle.tsv" 2> "$tmp/p_castle.err"
+status=$?
+[[ $status -ne 0 ]] || fail "positions castle: exited 0"
+[[ ! -s "$tmp/p_castle.tsv" ]] || fail "positions castle: printed a position: $(cat "$tmp/p_castle.tsv")"
+grep -q "could not parse 'O-O' at ply 0: no legal move matches it" "$tmp/p_castle.err" \
+  || fail "positions castle: stderr does not name the token and the reason: $(cat "$tmp/p_castle.err")"
+
+# 15. File and rank together name the queen; the bare destination names three.
+if ! "$make_book" build "$tmp/queens.pgn" --out "$tmp/queens.bin" \
+    > "$tmp/queens.out" 2>&1; then
+  fail "queens: build exited non-zero: $(cat "$tmp/queens.out")"
+fi
+grep -q 'entries written      1' "$tmp/queens.out" \
+  || fail "queens: expected 1 entry: $(cat "$tmp/queens.out")"
+"$make_book" dump "$tmp/queens.bin" --top 1 > "$tmp/queens.dump" 2>&1
+grep -q ' h4e1 ' "$tmp/queens.dump" \
+  || fail "queens: the entry is not h4e1: $(cat "$tmp/queens.dump")"
+"$make_book" build "$tmp/queens_ambiguous.pgn" --out "$tmp/queens_ambiguous.bin" \
+  > "$tmp/queens_ambiguous.out" 2>&1
+status=$?
+[[ $status -ne 0 ]] || fail "queens_ambiguous: build exited 0"
+grep -q "cannot parse 'Qe1' at ply 0: more than one legal move matches it" "$tmp/queens_ambiguous.out" \
+  || fail "queens_ambiguous: the report does not say why: $(cat "$tmp/queens_ambiguous.out")"
 
 # 5. pgn_to_positions, annotated against clean.
 printf 'e4 e5 Nf3 Nc6\n' | "$pgn_to_positions" > "$tmp/p_control.tsv" \
