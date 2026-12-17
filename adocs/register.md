@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 384 done, 3 current, 57 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 385 done, 3 current, 56 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -877,7 +877,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S422 | done | 2026-12-10 | `check_differences()` in `tests/test_tuner_gradient.cpp` forms each column's difference row by... |
 | S423 | done | 2026-12-10 | the refactor of the engine's code starts from a record: the owner's rules written down, the... |
 | S424 | done | 2026-12-17 | S358's archive table reads the owner's rulings on finished readings from a tracked list, so the... |
-| S425 | todo | - | the files of `.tuning/coord/S119_files` and `.tuning/coord/S101` that are not binaries are in... |
+| S425 | done | 2026-12-17 | the files of `.tuning/coord/S119_files` and `.tuning/coord/S101` that are not binaries are in... |
 | S426 | current | - | the game-phase weights are derived from the engine's own fitted material values, at one... |
 | S427 | todo | - | the eight rampart fixtures under `tests/assets/test_jsons/` are upstream's current MIT files... |
 | S428 | done | 2026-12-17 | the comment study quotes no system prompt its own sources label as extracted or leaked (the... |
