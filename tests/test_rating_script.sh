@@ -70,6 +70,26 @@
 #      `unrecorded` there (S361, 2026-12-01_tools_methods-F02)
 #  25. a candidate older than a file under src/, cmake/ or CMakeLists.txt is
 #      refused, with `cmake --build build --clean-first` in the words (S361)
+#  26. tools/ccrl_rating.py's request carries `User-agent: rating-list-reader/1.0`,
+#      and nothing that names the project (S355)
+#  27. a rated run with no copy of today's list, only yesterday's, and a site
+#      that does not answer is refused before a game, the remedy in the words
+#  28. a site that answers: the list is fetched once, read before a game, kept
+#      as today's copy and the run's page, its "Computed on" on the banner
+#      with the CCRL_LIST_URL it was read from
+#  29. a second run that day reads today's copy and asks the site nothing
+#  30. a page that names no anchor is refused and not kept; a copy of today's
+#      with no "Computed on" line is refused by name
+#  31. a page already in the run directory is the run's list, the site unasked
+#  32. a run that crosses midnight is solved on the page it started with, and
+#      the site is asked once in all
+#
+# 2026-12-17, S355: cases 26 to 30 and 32 were red on fa2d6525's rating.sh
+# and tools/ccrl_rating.py -- the request sent `User-agent: chesso-S087`, no
+# list was read before a game, and case 32's end asked the fake site's proxy
+# for computerchess.org.uk:443 after midnight -- and every other case green
+# there; case 31 is how S152's and S267's scripts hand a page over, green
+# before and after.
 #
 # 2026-12-17, S361: case 24 was red on S356's rating.sh, every refusal played
 # and no `build` line, and every other case green there; case 25 red on the
@@ -154,6 +174,95 @@ fi
 cp "$trim_tool" "$tmp/tools/trim_console.py"
 chmod +x "$tmp/tools/trim_console.py"
 
+# The list tool and the forfeit report, from the same tree: a rated run reads
+# the list and, past its games, the PGN (cases 21 and 26 to 32).
+for tool in ccrl_rating.py forfeit_report.py; do
+  if [[ ! -r "$(dirname "$rating_script")/tools/$tool" ]]; then
+    echo "FAIL: no tools/$tool beside $rating_script" >&2
+    exit 1
+  fi
+  cp "$(dirname "$rating_script")/tools/$tool" "$tmp/tools/$tool"
+  chmod +x "$tmp/tools/$tool"
+done
+
+# THE LIST'S SITE IS A FAKE ON 127.0.0.1, AND NOTHING LEAVES THE MACHINE (S355).
+# It logs every request it is sent, line and headers, and answers the page in
+# site/page.html or 503, as site/mode says. Every sandboxed run points the list
+# tool at it through CCRL_LIST_URL, and its proxy at it too: a request for any
+# other host -- the real list, from a tool that ignores CCRL_LIST_URL -- reaches
+# the fake as a CONNECT, which is logged and refused, and goes no further.
+mkdir -p "$tmp/site"
+cat > "$tmp/fake_site.py" << 'PY'
+import http.server, os, sys
+site = sys.argv[1]
+class Handler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+    def record(self):
+        with open(os.path.join(site, 'requests.log'), 'a') as f:
+            f.write('%s %s\n' % (self.command, self.path))
+            for key, value in self.headers.items():
+                f.write('  %s: %s\n' % (key, value))
+    def do_GET(self):
+        self.record()
+        with open(os.path.join(site, 'mode')) as f:
+            mode = f.read().strip()
+        if mode != 'page':
+            self.send_error(503)
+            return
+        with open(os.path.join(site, 'page.html'), 'rb') as f:
+            body = f.read()
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+    def do_CONNECT(self):
+        self.record()
+        self.send_error(403)
+server = http.server.HTTPServer(('127.0.0.1', 0), Handler)
+with open(os.path.join(site, 'port.part'), 'w') as f:
+    f.write(str(server.server_address[1]))
+os.rename(os.path.join(site, 'port.part'), os.path.join(site, 'port'))
+server.serve_forever()
+PY
+echo page > "$tmp/site/mode"
+python3 -I "$tmp/fake_site.py" "$tmp/site" > /dev/null 2>&1 &
+site_pid=$!
+trap 'kill "$site_pid" 2> /dev/null; rm -rf "$tmp"' EXIT
+for _ in $(seq 100); do
+  [[ -s "$tmp/site/port" ]] && break
+  sleep 0.05
+done
+if [[ ! -s "$tmp/site/port" ]]; then
+  echo "FAIL: the fake list site on 127.0.0.1 did not start" >&2
+  exit 1
+fi
+site_url="http://127.0.0.1:$(cat "$tmp/site/port")"
+
+# A list page: the "Computed on" line, then one row per CCRL name given.
+list_page()
+{
+  local name
+  echo '<html><p>Computed on November 28, 2026 with Bayeselo</p><table>'
+  for name in "$@"; do
+    printf '<tr><td>1</td><td>%s 64-bit</td><td>2500</td><td>+10</td><td>-10</td><td>668</td></tr>\n' "$name"
+  done
+  echo '</table></html>'
+}
+list_page alpha-ccrl bravo-ccrl charlie-ccrl > "$tmp/site/page.html"
+asked() { grep -c '^[A-Z]' "$tmp/site/requests.log" 2> /dev/null; }
+asked_outside() { grep -c -v -E '^(GET /| )' "$tmp/site/requests.log" 2> /dev/null; }
+
+# The day is a file, so a case can move it past midnight: `date +%F` and
+# `date +%Y-%m-%d` read it, every other `date` is the machine's.
+real_date="$(command -v date)"
+rm -f "$tmp/stub/date"
+printf '#!/bin/sh\ncase "$*" in\n  +%%F | +%%Y-%%m-%%d) cat "%s/today" ;;\n  *) exec "%s" "$@" ;;\nesac\n' \
+  "$tmp" "$real_date" > "$tmp/stub/date"
+chmod +x "$tmp/stub/date"
+echo 2030-01-15 > "$tmp/today"
+
 # What the script derives from its own location: a candidate, a manifest and
 # the book. Three stub engines answer `uci` with the name the manifest gives
 # them, which is all identify() asks. The candidate is written once the
@@ -210,13 +319,22 @@ plant_candidate "Chesso $head_sha smoke"
 # Runs the sandboxed script and prints its exit status; output lands in
 # out.txt inside the sandbox. PATH is the stub directory and nothing else.
 # `--bracket` unless an argument is given; an empty one is a rated run. The
-# run directory is emptied first, so a file in it is this run's.
+# run directory is emptied first, so a file in it is this run's; then, when
+# `sandbox_page` names a file, it is put there as the run's list page. The
+# list's site and every proxy are the fake on 127.0.0.1.
 run_sandbox()
 {
   local mode_arg="${1-${sandbox_mode---bracket}}"
   rm -rf "$tmp/out/run"
+  if [[ -n "${sandbox_page-}" ]]; then
+    mkdir -p "$tmp/out/run"
+    cp -p "$sandbox_page" "$tmp/out/run/ccrl_list.html"
+  fi
   (
     cd "$tmp" || exit 127
+    export CCRL_LIST_URL="$site_url/ccrl/404/rating_list_all.html"
+    export http_proxy="$site_url" https_proxy="$site_url" HTTP_PROXY="$site_url" HTTPS_PROXY="$site_url"
+    export no_proxy=127.0.0.1 NO_PROXY=127.0.0.1
     export PATH="$tmp/stub" OUT="$tmp/out/run" TMPDIR="$tmp/out"
     # Unquoted on purpose: an empty mode is no argument, a rated run.
     ./rating.sh $mode_arg
@@ -785,6 +903,195 @@ if [[ ! -r "$tmp/fastchess_args" ]]; then
   fail "25 (control): a binary newer than every source did not play"; show
 fi
 rm -rf "$tmp/src"
+
+# Cases 26 to 32 (S355): the list's request names nobody, and a rated run reads
+# the list before its first game. Until S355 the tool sent `User-Agent:
+# chesso-S087`, and rating.sh first asked for the list after the games, so a
+# site that did not answer cost a finished run.
+day_cache="$tmp/.tuning/ccrl/ccrl_list_$(cat "$tmp/today").html"
+run_page="$tmp/out/run/ccrl_list.html"
+fresh_site()
+{
+  echo "$1" > "$tmp/site/mode"
+  : > "$tmp/site/requests.log"
+}
+
+# 26. The tool's request, caught by a stub in place of urlopen: one request,
+#     its client string generic, and nothing in its URL, headers or body that
+#     names the project.
+tool="$(dirname "$rating_script")/tools/ccrl_rating.py"
+fresh_site page
+(
+  export http_proxy="$site_url" https_proxy="$site_url" HTTP_PROXY="$site_url" HTTPS_PROXY="$site_url"
+  unset CCRL_LIST_URL
+  python3 -I - "$tool" "$tmp/request_26" "$tmp/site/page.html" "$tmp/cache_26.html" << 'PY'
+import importlib.util, sys, urllib.request
+tool, out, page, cache = sys.argv[1:5]
+spec = importlib.util.spec_from_file_location('ccrl_rating', tool)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+asked = []
+class Answer:
+    def read(self):
+        with open(page, 'rb') as f:
+            return f.read()
+    def __enter__(self):
+        return self
+    def __exit__(self, *args):
+        return False
+def urlopen(request, *args, **kwargs):
+    asked.append(request)
+    return Answer()
+urllib.request.urlopen = urlopen
+sys.argv = ['ccrl_rating.py', '--cache', cache, 'alpha-ccrl']
+status = module.main()
+with open(out, 'w') as f:
+    for request in asked:
+        f.write('url %s\n' % request.full_url)
+        for key, value in request.header_items():
+            f.write('header %s: %s\n' % (key, value))
+        f.write('data %r\n' % (request.data,))
+    f.write('asked %d status %d\n' % (len(asked), status))
+PY
+) > /dev/null 2>&1
+if ! grep -q -x 'asked 1 status 0' "$tmp/request_26" 2> /dev/null || [[ "$(asked)" -ne 0 ]]; then
+  fail "26: precondition: the stub should be asked once, the fake site never, and the tool exit 0"
+  sed 's/^/    /' "$tmp/request_26" >&2 2> /dev/null
+fi
+if ! grep -q -x 'header User-agent: rating-list-reader/1.0' "$tmp/request_26" 2> /dev/null \
+   || grep -q -i 'chesso' "$tmp/request_26" 2> /dev/null; then
+  fail "26: the list's request does not carry 'User-agent: rating-list-reader/1.0', or names the project"
+  sed 's/^/    /' "$tmp/request_26" >&2 2> /dev/null
+fi
+
+sandbox_mode=""
+
+# 27. No copy of today's list, only yesterday's, and a site that answers 503:
+#     refused before a game, the remedy in the words, after the fake site was
+#     really asked once; nothing is left that a retry would take for today's.
+mkdir -p "$tmp/.tuning/ccrl"
+rm -f "$day_cache" "$day_cache.part"
+cp "$tmp/site/page.html" "$tmp/.tuning/ccrl/ccrl_list_2030-01-14.html"
+fresh_site down
+expect_refused "27 (site down, no copy of today's)" \
+  "could not be read before the first game" "nothing was played" "run again once the site answers"
+if [[ "$(asked)" -ne 1 || "$(asked_outside)" -ne 0 ]]; then
+  fail "27: the fake site was asked $(asked) time(s), $(asked_outside) for another host, where once for the list is the precondition"
+fi
+if [[ -e "$day_cache" || -e "$day_cache.part" ]]; then
+  fail "27: a refused fetch left $day_cache or its .part behind"
+fi
+
+# 28. The site answers: the list is fetched once, as the run's first request,
+#     read whole by the tool before a game, kept as today's copy and as the
+#     run's own page, and its "Computed on" date is on the banner.
+fresh_site page
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ "$(asked)" -ne 1 || "$(asked_outside)" -ne 0 ]] \
+   || ! grep -q -x '  User-Agent: rating-list-reader/1.0' "$tmp/site/requests.log"; then
+  fail "28: the fake site was asked $(asked) time(s), $(asked_outside) for another host, or not as 'rating-list-reader/1.0', where once is expected"
+  sed 's/^/    /' "$tmp/site/requests.log" >&2
+fi
+if [[ ! -r "$tmp/fastchess_args" ]]; then
+  fail "28: a run whose list was read did not play"; show
+fi
+if ! cmp -s "$tmp/site/page.html" "$day_cache" || ! cmp -s "$tmp/site/page.html" "$run_page"; then
+  fail "28: the page is not kept as today's copy $day_cache and as the run's $run_page"; show
+fi
+if ! grep -q -x "list        ccrl_list.html beside this report, Computed on November 28, 2026, CCRL_LIST_URL=$site_url/ccrl/404/rating_list_all.html" "$tmp/out/run/report.txt" 2> /dev/null; then
+  fail "28: the report's banner does not carry the list's 'Computed on' date and the CCRL_LIST_URL it was read from"; show
+fi
+if ! grep -q $'^alpha-ccrl\t2500\t' "$tmp/out/run/anchors.tsv" 2> /dev/null; then
+  fail "28: anchors.tsv was not read from the list before the games"; show
+fi
+
+# 29. A second run the same day, the site down: today's copy is read and the
+#     site never asked.
+fresh_site down
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ "$(asked)" -ne 0 ]]; then
+  fail "29: the site was asked $(asked) time(s) though today's copy is there"
+fi
+if [[ ! -r "$tmp/fastchess_args" ]] || ! cmp -s "$day_cache" "$run_page"; then
+  fail "29: today's copy did not play as the run's page"; show
+fi
+
+# 30. A page that is not the list is not taken: one the site serves that
+#     names no anchor -- a challenge page, say -- refused and not kept; and a
+#     copy of today's without a "Computed on" line, refused and named, the
+#     site never asked.
+rm -f "$day_cache"
+echo '<html><p>Just a moment...</p></html>' > "$tmp/site/not_the_list.html"
+cp "$tmp/site/page.html" "$tmp/site/the_list.html"
+cp "$tmp/site/not_the_list.html" "$tmp/site/page.html"
+fresh_site page
+expect_refused "30 (a page with no anchor)" "does not name every anchor" "nothing was played"
+if [[ "$(asked)" -ne 1 || -e "$day_cache" || -e "$day_cache.part" ]]; then
+  fail "30: the site was asked $(asked) time(s), where once, or the page was kept as today's"
+fi
+cp "$tmp/site/the_list.html" "$tmp/site/page.html"
+list_page alpha-ccrl bravo-ccrl charlie-ccrl | grep -v 'Computed on' > "$day_cache"
+fresh_site down
+expect_refused "30 (no 'Computed on')" "no 'Computed on' line" "$day_cache" "nothing was played"
+if [[ "$(asked)" -ne 0 ]]; then
+  fail "30: the site was asked $(asked) time(s) though today's copy is there"
+fi
+rm -f "$day_cache"
+
+# 31. A page already in the run directory, as S152's and S267's scripts hand
+#     it over, is the run's list: no copy of today's, the site down, and the
+#     run plays without asking it.
+sandbox_page="$tmp/site/the_list.html"
+fresh_site down
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" || "$(asked)" -ne 0 || -e "$day_cache" ]]; then
+  fail "31: a run handed its page did not play on it alone: asked $(asked) time(s)"; show
+fi
+unset sandbox_page
+
+# 32. Midnight: a run fetches before its first game, the day turns while it
+#     plays, and the site stops answering. The end solves on the run's own
+#     page and asks nothing: one request in all, and the run ends DONE. The
+#     fastchess here writes one game and a log, moves the day on, and counts
+#     what the site has been asked at that moment.
+cp "$tmp/stub/fastchess" "$tmp/fastchess_before_32"
+cat > "$tmp/stub/fastchess" << STUB
+#!/bin/sh
+prev=""
+for arg in "\$@"; do
+  [ "\$prev" = "-pgnout" ] && pgn="\${arg#file=}"
+  [ "\$prev" = "-log" ] && log="\${arg#file=}"
+  prev="\$arg"
+done
+printf '%s\n' "\$@" > "$tmp/fastchess_args"
+printf '[Event "s355"]\n[White "chesso"]\n[Black "alpha"]\n[Result "1-0"]\n[Termination "normal"]\n\n1. e4 1-0\n' > "\$pgn"
+echo "S355 log" > "\$log"
+echo 2030-01-16 > "$tmp/today"
+echo down > "$tmp/site/mode"
+grep -c '^[A-Z]' "$tmp/site/requests.log" > "$tmp/asked_at_midnight"
+exit 0
+STUB
+chmod +x "$tmp/stub/fastchess"
+fresh_site page
+rm -f "$tmp/fastchess_args" "$tmp/asked_at_midnight"
+status="$(run_sandbox)"
+if [[ "$(cat "$tmp/asked_at_midnight" 2> /dev/null)" != 1 ]]; then
+  fail "32: precondition: the site should be asked once before the games, read $(cat "$tmp/asked_at_midnight" 2> /dev/null)"; show
+fi
+if [[ "$(asked)" -ne 1 || "$(asked)" != "$(cat "$tmp/asked_at_midnight" 2> /dev/null)" ]]; then
+  fail "32: the site was asked $(asked) time(s) in all, $(asked_outside) for another host, $(cat "$tmp/asked_at_midnight" 2> /dev/null) of them before midnight: the end asked after it"
+  sed 's/^/    /' "$tmp/site/requests.log" >&2
+fi
+if [[ "$status" -ne 0 ]] || ! grep -q '^RATING-RUN-DONE rated OK ' "$tmp/out.txt" \
+   || ! grep -q '^anchored on alpha at 2500 (CCRL alpha-ccrl):' "$tmp/out/run/report.txt" 2> /dev/null; then
+  fail "32: a run that crossed midnight did not end DONE, solved on the list read before its first game"; show
+fi
+cp "$tmp/fastchess_before_32" "$tmp/stub/fastchess"
+echo 2030-01-15 > "$tmp/today"
+unset sandbox_mode
 
 # Cases 22 and 23 (S371). fastchess ends its engines when it finishes, stops
 # on an exception or catches SIGINT, and on nothing else: on 2026-12-02 a

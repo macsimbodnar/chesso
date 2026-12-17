@@ -441,6 +441,41 @@ changed_tracked="$(git -C "$repo" diff --name-only HEAD | awk 'END { print NR }'
 changed_untracked="$(git -C "$repo" ls-files --others --exclude-standard -- ':/' | awk 'END { print NR }')" \
   || fail "git ls-files --others failed, so what is uncommitted is unknown"
 
+# THE LIST IS READ BEFORE THE FIRST GAME, AND ONLY THEN (S355, DEC-369 (2)).
+# Until S355 a rated run first asked for the CCRL list after its games, so a
+# site that did not answer cost a finished run. The page is today's copy under
+# .tuning/ccrl/, fetched by tools/ccrl_rating.py when there is none -- the
+# tool keeps a download only when it names every anchor -- or a page already
+# in the run directory, as S152's and S267's scripts hand theirs over. It is
+# read whole by the tool that reads it at the end, and must carry the list's
+# "Computed on" date, which goes on the banner. The run keeps its own copy and
+# the end reads that copy and fetches nothing, so a run that crosses midnight
+# is solved on the list it started with.
+if [[ "$mode" == "rated" ]]; then
+  cache="$outdir/ccrl_list.html"
+  anchors="$outdir/anchors.tsv"
+  list_from="$cache"
+  if [[ ! -s "$cache" ]]; then
+    list_from="$repo/.tuning/ccrl/ccrl_list_$(date +%F).html"
+    mkdir -p "${list_from%/*}" || fail "cannot make ${list_from%/*} for today's copy of the CCRL list"
+    list_status=0
+    "$repo/tools/ccrl_rating.py" --cache "$list_from" "${ccrl_names[@]}" > /dev/null || list_status=$?
+    if ((list_status == 2)); then
+      fail "the CCRL list could not be read before the first game, and no copy of today's is at $list_from; nothing was played -- run again once the site answers"
+    fi
+    ((list_status == 0)) \
+      || fail "the CCRL list does not name every anchor, see above; nothing was played -- correct the CCRL name in $manifest, or remove $list_from if it is not the list, and run again"
+  fi
+  computed="$(grep -o 'Computed on [A-Z][a-z]* [0-9]*, [0-9]*' "$list_from" | head -1 || true)"
+  [[ -n "$computed" ]] \
+    || fail "$list_from has no 'Computed on' line, so it is not the list; nothing was played -- remove it and run again"
+  if [[ "$list_from" != "$cache" ]]; then
+    cp -p "$list_from" "$cache" || fail "cannot copy $list_from to $cache"
+  fi
+  "$repo/tools/ccrl_rating.py" --cache "$cache" "${ccrl_names[@]}" > "$anchors" \
+    || fail "the list page $cache does not name every anchor, see above; nothing was played -- remove it and run again"
+fi
+
 # The one-minute load average against the core count, and not the sum of
 # `ps -A -o %cpu=`, which is each process's average over its own lifetime: at a
 # load average of 0.79 that sum read 255 here, so the guard fired on every run
@@ -495,6 +530,9 @@ done
   echo "tc $tc  hash ${hash_mb}MB  concurrency $concurrency of $all_cores cores"
   echo "rounds $rounds  -> $((rounds * ${#names[@]} * 2)) games"
   echo "book        $(basename "$book")"
+  if [[ "$mode" == "rated" ]]; then
+    echo "list        ccrl_list.html beside this report, $computed${CCRL_LIST_URL:+, CCRL_LIST_URL=$CCRL_LIST_URL}"
+  fi
   echo "output      $outdir"
   echo "console     console.txt beside this report, fastchess's output unfiltered; the report"
   echo "            drops the blocks it prints when a PV runs past a threefold repetition or the"
@@ -656,15 +694,16 @@ if [[ "$mode" == "bracket" ]]; then
   exit 0
 fi
 
-# Rated: anchors read from the list at run time, never hardcoded.
-cache="$outdir/ccrl_list.html"
-anchors="$outdir/anchors.tsv"
+# Rated: anchors read from the list at run time, never hardcoded, and from the
+# page read before the first game: without it the tool would fetch a new one.
+[[ -s "$cache" ]] \
+  || fail "the run's list page $cache is gone, and the end fetches nothing; the games are in $pgnfile -- put the page back and solve them by hand"
 "$repo/tools/ccrl_rating.py" --cache "$cache" "${ccrl_names[@]}" > "$anchors" \
   || fail "an anchor is not on the CCRL list, see above"
 
 {
   echo
-  echo "=== anchors, read from the CCRL Blitz list today ==="
+  echo "=== anchors, from the CCRL Blitz list read before the first game, $computed ==="
   cat "$anchors"
   echo
   echo "=== chesso's solved rating, once per anchor choice ==="

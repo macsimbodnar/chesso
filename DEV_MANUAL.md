@@ -7534,6 +7534,35 @@ matched with " 64-bit" stripped, so a version the list carries both as 64-bit
 and as 32-bit -- `Zahak 7.1`, at 2972 and 2900 -- resolves to whichever row
 comes first; no anchor in the set has a twin.
 
+**The request names nobody, and a rated run reads the list before its first game
+(S355, DEC-369 (2)).** The tool sends `User-Agent: rating-list-reader/1.0`,
+which says what it is and names nobody; until S355 it sent `chesso-S087`. It
+exits 2, with a sentence, when the list cannot be downloaded, and keeps a
+download in its `--cache` file only when the page names every engine asked for,
+so a page that is not the list is never kept. `CCRL_LIST_URL` replaces the
+list's address; `tests/test_rating_script.sh` points it at a fake site on
+127.0.0.1, and when it is set the banner's `list` line names it, so a rating is
+never solved on another address unseen. Before the banner, a rated run takes the
+page already at `<outdir>/ccrl_list.html` when there is one, as S152's and
+S267's scripts hand theirs over; else today's copy,
+`.tuning/ccrl/ccrl_list_<YYYY-MM-DD>.html`, which the tool fetches when it is
+not there. It refuses before a game, the run's one `RATING-RUN-FAILED` line
+saying what to do next, when the site does not answer and there is no copy of
+today's ("run again once the site answers"), when the page does not name every
+anchor, and when it has no "Computed on" line. Yesterday's copy is never read.
+The page is copied into the run directory and read whole by the tool, into
+`anchors.tsv`; the banner's `list` line carries its "Computed on" date. The end
+reads the run's own copy and fetches nothing, so a run that crosses midnight is
+solved on the list it started with, and a site that stops answering cannot cost
+a finished run. A bracket run reads no list.
+
+Every other outside request the tree makes sends nothing about the project:
+`books/fetch_book.sh` and the record scripts `adocs/data/S152_reading.sh` and
+`adocs/data/S267_reading.sh` call `curl` with its own client string, and
+`adocs/data/S403_fresh_clone.sh` runs `git submodule update --init`, which asks
+`.gitmodules`' doctest URL on GitHub, unless the clone points it at a local
+path, with git's.
+
 `option.Threads` is deliberately not sent, and chesso's is `min 1 max 1`. The
 four S087 and S088 engines and Nawito 22.07 do not expose it; Weiss 1.1, Stash
 v30.0, Puffin 5.0, FabChess 1.16 and S375's seven do, with a default of 1 (Bread
@@ -7596,7 +7625,8 @@ four-line block fastchess prints when an engine's PV runs past a threefold
 repetition or the fifty-move rule, and the block of the same shape it prints
 when a move in an engine's PV is illegal, `Warning; Illegal PV move`, and
 counts them per rule or warning and engine where the output ends),
-`forfeits.txt`, `anchors.tsv` and the `ordo` outputs.
+`forfeits.txt`, the list page `ccrl_list.html`, `anchors.tsv` and the `ordo`
+outputs.
 `adocs/data/` takes the reading and `report.txt`; the run directory goes to
 the owner's archive, a Synckeeper folder named in `.moltke.local.md` on this
 machine -- on another, ask the owner -- as a `tar.xz` with a `.sha256`

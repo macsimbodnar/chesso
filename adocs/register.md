@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 389 done, 3 current, 52 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 390 done, 3 current, 51 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -807,7 +807,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S352 | done | 2026-12-01 | datagen labels a checkmate delivered on the hundredth halfmove a win, as the laws and the search... |
 | S353 | done | 2026-12-17 | a FEN whose fullmove number does not fit the board's field is refused or carried whole, never... |
 | S354 | done | 2026-12-17 | the UCI reader splits a line on tabs as on spaces, as the protocol text allows |
-| S355 | todo | - | no request this tree sends to an outside site names the project, and the rating run learns... |
+| S355 | done | 2026-12-17 | no request this tree sends to an outside site names the project, and the rating run learns... |
 | S356 | done | 2026-12-17 | `fastchess.sh`'s identity check has the holes S349 closed in `rating.sh` closed too |
 | S357 | done | 2026-12-10 | a game `datagen` stops at its ply cap has its last position read, so a mate or a stalemate on... |
 | S358 | done | 2026-12-06 | every finished run under `.tuning/` that a record names is in the owner's archive under DEC-235... |
