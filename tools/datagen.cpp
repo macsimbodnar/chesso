@@ -62,6 +62,7 @@
 #include <array>
 #include <atomic>
 #include <cinttypes>
+#include <climits>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -76,6 +77,7 @@
 #include "datagen_rules.hpp"
 #include "evaluation.hpp"
 #include "leaf_walk.hpp"
+#include "option_number.hpp"
 #include "search.hpp"
 #include "transposition_table.hpp"
 
@@ -623,23 +625,40 @@ void usage()
   fprintf(
       stderr,
       "datagen --out FILE [options]\n"
-      "  --games N          games to play (default 1000)\n"
-      "  --nodes N          node budget per move (default 5000)\n"
-      "  --random-plies N   uniform random opening moves (default 8)\n"
-      "  --max-plies N      give up on a game after this many (default 400)\n"
-      "  --opening-limit N  discard an opening scored beyond this (400)\n"
-      "  --resign-score N   adjudicate at this margin (default 2000)\n"
-      "  --resign-plies N   ... held for this many plies (default 6)\n"
-      "  --quiet-limit N    do not record beyond this score (default 1000)\n"
+      "  --games N          games to play, 0 or more (default 1000)\n"
+      "  --nodes N          node budget per move, 1 or more (default 5000)\n"
+      "  --random-plies N   uniform random opening moves, 0 or more\n"
+      "                     (default 8)\n"
+      "  --max-plies N      give up on a game after this many, 0 or more\n"
+      "                     (default 400)\n"
+      "  --opening-limit N  discard an opening scored beyond this, -1 or\n"
+      "                     more; -1 discards every opening (default 400)\n"
+      "  --resign-score N   adjudicate at this margin, 0 or more (default\n"
+      "                     2000)\n"
+      "  --resign-plies N   ... held for this many plies, 1 or more\n"
+      "                     (default 6)\n"
+      "  --quiet-limit N    do not record beyond this score, 0 or more\n"
+      "                     (default 1000)\n"
       "  --leaf LIST        which position a row names, comma separated:\n"
       "                     root, qs (default) or pv; more than one writes\n"
       "                     FILE.root, FILE.qs, FILE.pv from the same games\n"
-      "  --threads N        worker threads (default: every hardware thread)\n"
-      "  --seed N           rng seed (default 1)\n"
-      "  --hash N           transposition table MB per thread (default 16)\n"
+      "  --threads N        worker threads, 1 to 1024 (default: every\n"
+      "                     hardware thread)\n"
+      "  --seed N           rng seed, 0 to 2^64 - 1 (default 1)\n"
+      "  --hash N           transposition table MB per thread, %d to %d\n"
+      "                     (default 16)\n"
       "  --games-out FILE   one line a game: game, result, first ply, ply of\n"
-      "                     the first recurrence or -1, last ply\n");
+      "                     the first recurrence or -1, last ply\n"
+      "Every number is read whole and in its range or refused (S395).\n",
+      TT_MIN_MB, TT_MAX_MB);
 }
+
+// The options main() reads a value for, space-delimited: every one but
+// --help, so a value missing at the end of the line is named. S395.
+const std::string VALUE_OPTIONS =
+    " --out --games --nodes --random-plies --max-plies --opening-limit "
+    "--resign-score --resign-plies --quiet-limit --leaf --threads --seed "
+    "--hash --games-out ";
 
 }  // namespace
 
@@ -651,46 +670,71 @@ int main(int argc, char** argv)
 
   for (int i = 1; i < argc; ++i) {
     const std::string arg = argv[i];
-    const bool has_value = (i + 1 < argc);
 
     if (arg == "--help") {
       usage();
       return 0;
     }
 
-    if (!has_value) {
+    // Named only when it is an option: an unknown word at the end of the
+    // line gets the usage alone, as an unknown word anywhere does.
+    if (i + 1 >= argc) {
+      if (VALUE_OPTIONS.find(" " + arg + " ") != std::string::npos) {
+        fprintf(stderr, "%s: no value follows it\n", arg.c_str());
+      }
       usage();
       return 1;
     }
 
     const std::string value = argv[++i];
 
+    // S395: every number read whole and in its range, or refused here by name
+    // with the text it was given (tools/option_number.hpp), before any file
+    // is opened. Where no range was stated it is the widest the games take
+    // without hanging, wrapping or labelling a game wrong.
+    const auto whole = [&](uint64_t low, uint64_t high, auto* out) {
+      return option_number::whole(arg.c_str(), value.c_str(), low, high, out);
+    };
+
     if (arg == "--out") {
       opts.out = value;
     } else if (arg == "--games") {
-      opts.games = strtoull(value.c_str(), nullptr, 10);
+      // The top keeps a worker's attempt cap, share * 100 + 1000, from
+      // wrapping.
+      if (!whole(0, (UINT64_MAX - 1000) / 100, &opts.games)) { return 1; }
     } else if (arg == "--nodes") {
-      opts.nodes = strtoull(value.c_str(), nullptr, 10);
+      // 0 is the search's NODE_BUDGET_UNLIMITED: one uncapped iteration a
+      // move, under a banner that says 0 nodes.
+      if (!whole(1, UINT64_MAX, &opts.nodes)) { return 1; }
     } else if (arg == "--random-plies") {
-      opts.random_plies = atoi(value.c_str());
+      if (!whole(0, INT_MAX, &opts.random_plies)) { return 1; }
     } else if (arg == "--max-plies") {
-      opts.max_plies = atoi(value.c_str());
+      if (!whole(0, INT_MAX, &opts.max_plies)) { return 1; }
     } else if (arg == "--opening-limit") {
-      opts.opening_limit = atoi(value.c_str());
+      // -1 discards every opening, as any value below 0 did.
+      if (!option_number::integer(arg.c_str(), value.c_str(), -1, INT_MAX,
+                                  &opts.opening_limit)) {
+        return 1;
+      }
     } else if (arg == "--resign-score") {
-      opts.resign_score = atoi(value.c_str());
+      if (!whole(0, INT_MAX, &opts.resign_score)) { return 1; }
     } else if (arg == "--resign-plies") {
-      opts.resign_plies = atoi(value.c_str());
+      // 0 adjudicated every game at its first move, as lost by White when
+      // neither side was ahead.
+      if (!whole(1, INT_MAX, &opts.resign_plies)) { return 1; }
     } else if (arg == "--quiet-limit") {
-      opts.quiet_limit = atoi(value.c_str());
+      if (!whole(0, INT_MAX, &opts.quiet_limit)) { return 1; }
     } else if (arg == "--leaf") {
       leaf_list = value;
     } else if (arg == "--threads") {
-      opts.threads = static_cast<unsigned>(atoi(value.c_str()));
+      // The tuner's cap, S365's choice: a count the system cannot start makes
+      // std::thread throw and the run abort.
+      if (!whole(1, 1024, &opts.threads)) { return 1; }
     } else if (arg == "--seed") {
-      opts.seed = strtoull(value.c_str(), nullptr, 10);
+      if (!whole(0, UINT64_MAX, &opts.seed)) { return 1; }
     } else if (arg == "--hash") {
-      opts.tt_mb = atoi(value.c_str());
+      // tt_resize()'s own range, which it clamped any other value to.
+      if (!whole(TT_MIN_MB, TT_MAX_MB, &opts.tt_mb)) { return 1; }
     } else if (arg == "--games-out") {
       opts.games_out = value;
     } else {

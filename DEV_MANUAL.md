@@ -9621,6 +9621,16 @@ option's range. `--epochs 0` is still read, the zero-epoch K probe the screens
 record. `tests/test_audit_tuner_options.sh` (fast, both builds) holds a row per
 rule and per option.
 
+**`datagen`, `feature_audit` and `margin_census` read their numbers the same way
+since S395**, with the same parser and message. Until then `datagen --nodes 1e5`
+ran at a budget of 1 node a move, `--threads -1` asked for 4294967295 threads,
+`feature_audit --sample 0` divided by zero, and `margin_census --k O.7` read 0
+and fell back to the vector's K without a word; the vector's K is now read only
+when `--k` is absent. Each usage text states the ranges. Three keep a meaning
+at their low end: `datagen --opening-limit -1` discards every opening,
+`--games 0` plays none, and `margin_census --threads 0` is every hardware thread.
+`tests/test_corpus_tool_options.sh` (fast) holds a row per rule and per option.
+
 **The validation split is cut between games, not between rows.** Without
 `--holdout` (above, S082), `--validation F`
 holds out that fraction of the corpus and `--seed N` seeds the shuffle; what is

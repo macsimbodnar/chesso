@@ -6,8 +6,9 @@
 // (2026-12-01_tools_methods-F09). Here a value is taken only when the whole
 // text is the number and the number is in the option's range; anything else is
 // one line on stderr naming the option and the text, and false. The caller
-// exits 1. Written for tools/tuner.cpp and kept apart so S395's three tools
-// take the same check rather than a second one.
+// exits 1. Written for tools/tuner.cpp and kept apart so S395's three tools,
+// datagen, feature_audit and margin_census, take the same check rather than a
+// second one.
 #pragma once
 
 #include <cctype>
@@ -41,6 +42,36 @@ bool whole(const char* option,
       value > high) {
     fprintf(stderr,
             "%s: cannot read '%s' as a whole number in [%" PRIu64 ", %" PRIu64
+            "]\n",
+            option, text, low, high);
+    return false;
+  }
+
+  *out = static_cast<T>(value);
+  return true;
+}
+
+
+// whole() for the one range below 0 an option has: datagen's --opening-limit,
+// where -1 discards every opening (tests/test_datagen_exit.sh). S395. The
+// first character after a sign has to be a digit, since strtoll skips spaces.
+template <typename T>
+bool integer(const char* option,
+             const char* text,
+             int64_t low,
+             int64_t high,
+             T* out)
+{
+  const char* digits = (text[0] == '-' || text[0] == '+') ? text + 1 : text;
+  const bool digit_first = std::isdigit(static_cast<unsigned char>(digits[0]));
+  char* end = nullptr;
+  errno = 0;
+  const long long value = std::strtoll(text, &end, 10);
+
+  if (!digit_first || *end != '\0' || errno == ERANGE || value < low ||
+      value > high) {
+    fprintf(stderr,
+            "%s: cannot read '%s' as a whole number in [%" PRId64 ", %" PRId64
             "]\n",
             option, text, low, high);
     return false;

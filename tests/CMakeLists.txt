@@ -188,6 +188,17 @@ add_test(NAME test_audit_tuner_options
 set_tests_properties(test_audit_tuner_options PROPERTIES LABELS "fast"
                      TIMEOUT ${CHESSO_TEST_TIMEOUT})
 
+# S395: datagen, feature_audit and margin_census read every number whole and
+# in its range or refuse it by name, with S365's parser. One row per rule and
+# option, each run at a missing output or corpus, so no row plays a game or
+# loads a corpus.
+add_test(NAME test_corpus_tool_options
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_corpus_tool_options.sh
+                      $<TARGET_FILE:datagen> $<TARGET_FILE:feature_audit>
+                      $<TARGET_FILE:margin_census>)
+set_tests_properties(test_corpus_tool_options PROPERTIES LABELS "fast"
+                     TIMEOUT ${CHESSO_TEST_TIMEOUT})
+
 # S331: datagen plays on past the second occurrence of a position, and its
 # closing `repetition:` line and `--games-out` file are the games and rows it
 # actually wrote -- the counts the rule before S331 is read by. Six games at

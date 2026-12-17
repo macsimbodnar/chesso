@@ -84,6 +84,7 @@
 //                is written here and derived from nothing outside this
 //                repository.
 #include <algorithm>
+#include <cfloat>
 #include <cinttypes>
 #include <cmath>
 #include <cstdio>
@@ -99,6 +100,7 @@
 #include "audit_design.hpp"
 #include "bitboard.hpp"
 #include "evaluation.hpp"
+#include "option_number.hpp"
 #include "tuner_groups.hpp"
 #include "tuner_layout.hpp"
 #include "tuner_target.hpp"
@@ -1617,13 +1619,23 @@ void usage()
       "                     [--sample N] [--free GROUP] [--no-columns]\n"
       "                     [--no-identities] [--no-occurrence] "
       "[--no-collinearity]\n"
+      "  --plant-k K    the sigmoid's scale the planted labels are read at,\n"
+      "                 above 0 (default 0.7624)\n"
+      "  --sample N     rows the design and linearisation checks and the\n"
+      "                 collinearity pass read, 1 or more (default 200000)\n"
       "  --free GROUP   the tuner `--only` group the identity report is read\n"
       "                 for (default all), or a comma-separated list of\n"
       "                 them, their union (S123); S121's eight mobility\n"
       "                 levels are held where it freezes one side of each,\n"
       "                 or, where it frees every cell and square of one, by\n"
-      "                 the tuner's projection (S126, tuner --hold-levels)\n");
+      "                 the tuner's projection (S126, tuner --hold-levels)\n"
+      "Every number is read whole and in its range or refused (S395).\n");
 }
+
+// The options main() reads a value for, space-delimited, so a value missing at
+// the end of the line is named only for one of them. S395.
+const std::string VALUE_OPTIONS =
+    " --data --plant --plant-group --plant-k --sample --free ";
 
 }  // namespace
 
@@ -1636,6 +1648,13 @@ int main(int argc, char** argv)
     const std::string arg = argv[i];
     const bool has_value = (i + 1 < argc);
 
+    if (!has_value &&
+        VALUE_OPTIONS.find(" " + arg + " ") != std::string::npos) {
+      fprintf(stderr, "%s: no value follows it\n", arg.c_str());
+      usage();
+      return 1;
+    }
+
     if (arg == "--data" && has_value) {
       opts.data = argv[++i];
     } else if (arg == "--plant" && has_value) {
@@ -1643,9 +1662,19 @@ int main(int argc, char** argv)
     } else if (arg == "--plant-group" && has_value) {
       opts.plant_group = argv[++i];
     } else if (arg == "--plant-k" && has_value) {
-      opts.plant_k = atof(argv[++i]);
+      // S395: read whole or refused by name (tools/option_number.hpp). At 0
+      // every planted label is 0.5 and no planted weight reaches one; below
+      // 0 the labels run against the score.
+      if (!option_number::real(arg.c_str(), argv[++i], std::nextafter(0.0, 1.0),
+                               DBL_MAX, "(0, +inf)", &opts.plant_k)) {
+        return 1;
+      }
     } else if (arg == "--sample" && has_value) {
-      opts.sample = static_cast<size_t>(atoll(argv[++i]));
+      // 0 divided the row count by zero, first in the identity pass.
+      if (!option_number::whole(arg.c_str(), argv[++i], 1, SIZE_MAX,
+                                &opts.sample)) {
+        return 1;
+      }
     } else if (arg == "--free" && has_value) {
       opts.free_group = argv[++i];
     } else if (arg == "--no-columns") {

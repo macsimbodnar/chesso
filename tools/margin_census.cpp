@@ -52,6 +52,7 @@
 // LazyEvalMargin's ceiling of 2000, is printed as `pick`. The procedure that
 // acts on it is adocs/data/S122_screen.sh margin.
 #include <algorithm>
+#include <cfloat>
 #include <cinttypes>
 #include <cmath>
 #include <cstdio>
@@ -64,6 +65,7 @@
 #include "bitboard.hpp"
 #include "eval_spread_margins.hpp"
 #include "evaluation.hpp"
+#include "option_number.hpp"
 #include "tuner_layout.hpp"
 #include "tuner_target.hpp"
 #include "tuner_trace.hpp"
@@ -254,16 +256,24 @@ void usage()
           "  --data FILE     a `fen result score phase ...` corpus\n"
           "  --vector FILE   a fit's vector, tools/tuner --vector (default:\n"
           "                  the weights this build ships)\n"
-          "  --k VALUE       the sigmoid's scale (default: the vector's `K`\n"
-          "                  line; required without one)\n"
-          "  --threads N     worker threads (default: every hardware thread)\n"
+          "  --k VALUE       the sigmoid's scale, above 0 (default: the\n"
+          "                  vector's `K` line; required without one)\n"
+          "  --threads N     worker threads, 0 to 1024; 0, the default, is\n"
+          "                  every hardware thread\n"
           "  --also LIST     margins printed beside the candidates, comma\n"
-          "                  separated\n"
+          "                  separated, each 1 to 2000\n"
           "  --games FILE    write `index game rows sse` a game at\n"
           "                  --loss-margin, a game a run of one id and a\n"
           "                  rising ply\n"
-          "  --loss-margin M the clamp --games reads (default: the build's)\n");
+          "  --loss-margin M the clamp --games reads, 1 to 2000 (default: the\n"
+          "                  build's)\n"
+          "Every number is read whole and in its range or refused (S395).\n");
 }
+
+// The options main() reads a value for, space-delimited: every one but
+// --help, so a value missing at the end of the line is named. S395.
+const std::string VALUE_OPTIONS =
+    " --data --vector --k --threads --also --games --loss-margin ";
 
 }  // namespace
 
@@ -280,38 +290,58 @@ int main(int argc, char** argv)
       return 0;
     }
 
+    // Named only when it is an option: an unknown word at the end of the
+    // line gets the usage alone, as an unknown word anywhere does.
     if (i + 1 >= argc) {
+      if (VALUE_OPTIONS.find(" " + arg + " ") != std::string::npos) {
+        fprintf(stderr, "%s: no value follows it\n", arg.c_str());
+      }
       usage();
       return 1;
     }
 
     const std::string value = argv[++i];
 
+    // S395: every number read whole and in its range, or refused here by name
+    // with the text it was given (tools/option_number.hpp), before any file
+    // is opened.
     if (arg == "--data") {
       opts.data = value;
     } else if (arg == "--vector") {
       opts.vector = value;
     } else if (arg == "--k") {
-      opts.k = atof(value.c_str());
+      // At 0 or below it fell back to the vector's K without a word; the
+      // vector's K is now read only when --k is not given.
+      if (!option_number::real(arg.c_str(), value.c_str(),
+                               std::nextafter(0.0, 1.0), DBL_MAX, "(0, +inf)",
+                               &opts.k)) {
+        return 1;
+      }
     } else if (arg == "--threads") {
-      opts.threads = static_cast<unsigned>(atoi(value.c_str()));
+      // 0 is every hardware thread, the default; 1024 is the tuner's cap.
+      if (!option_number::whole(arg.c_str(), value.c_str(), 0, 1024,
+                                &opts.threads)) {
+        return 1;
+      }
     } else if (arg == "--also") {
-      std::istringstream list(value);
-      std::string item;
-      while (std::getline(list, item, ',')) {
-        const int margin = atoi(item.c_str());
-        if (margin <= 0 || margin > 2000) {
-          fprintf(stderr, "--also takes margins in 1 to 2000\n");
+      // Every item between two commas, so an empty one is refused too.
+      for (size_t start = 0;;) {
+        const size_t comma = value.find(',', start);
+        const std::string item = value.substr(start, comma - start);
+        int margin = 0;
+        if (!option_number::whole(arg.c_str(), item.c_str(), 1, 2000,
+                                  &margin)) {
           return 1;
         }
         opts.also.push_back(margin);
+        if (comma == std::string::npos) { break; }
+        start = comma + 1;
       }
     } else if (arg == "--games") {
       opts.games = value;
     } else if (arg == "--loss-margin") {
-      opts.loss_margin = atoi(value.c_str());
-      if (opts.loss_margin <= 0 || opts.loss_margin > 2000) {
-        fprintf(stderr, "--loss-margin takes a margin in 1 to 2000\n");
+      if (!option_number::whole(arg.c_str(), value.c_str(), 1, 2000,
+                                &opts.loss_margin)) {
         return 1;
       }
     } else {

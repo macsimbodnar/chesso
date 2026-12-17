@@ -1,0 +1,68 @@
+ok      datagen --games 120  3 sites, first S352_compare.sh:82
+ok      datagen --games 12000  10 sites, first S083_corpus.sh:540
+ok      datagen --games 150000  5 sites, first S082_pool.log:11
+ok      datagen --games 24  2 sites, first S331_measure.sh:96
+ok      datagen --games 2400  7 sites, first S331_measure.sh:96
+ok      datagen --games 27252  1 sites, first S082_pool.log:25
+ok      datagen --games 3000  1 sites, first S122_census.sh:174
+ok      datagen --games 36  1 sites, first S126_sample_smoke.txt:89
+ok      datagen --games 600  3 sites, first S082_recipe.sh:354
+ok      datagen --games 9000  1 sites, first S122_census.sh:180
+ok      datagen --nodes 10000  2 sites, first S331_measure.sh:96
+ok      datagen --nodes 100000  30 sites, first S082_pool.log:11
+ok      datagen --nodes 2000  4 sites, first S352_compare.sh:82
+ok      datagen --quiet-limit 30000  25 sites, first S122_census.sh:174
+ok      datagen --resign-plies 100000  4 sites, first S352_compare.sh:82
+ok      datagen --seed 20261013  4 sites, first S082_pool.log:11
+ok      datagen --seed 2026102000  1 sites, first S082_pool.log:25
+ok      datagen --seed 2026102100  2 sites, first S083_corpus.sh:417
+ok      datagen --seed 2026110201  1 sites, first S122_census.sh:174
+ok      datagen --seed 2026110202  1 sites, first S122_census.sh:180
+ok      datagen --seed 2026400331  4 sites, first S331_measure.sh:96
+ok      datagen --seed 2026410331  2 sites, first S331_measure.sh:96
+ok      datagen --seed 2026500349  2 sites, first S126_refit.sh:352
+ok      datagen --seed 2026700349  3 sites, first S122_screen.sh:945
+ok      datagen --seed 2027126000  1 sites, first S357_count.txt:19
+ok      datagen --seed 2027140000  3 sites, first S126_refit.sh:637
+ok      datagen --seed 2027352000  4 sites, first S352_compare.sh:82
+ok      datagen --seed 2027352100  3 sites, first S352_compare.sh:82
+ok      datagen --seed 990126000  1 sites, first S126_sample_smoke.txt:89
+ok      datagen --threads 12  32 sites, first S082_pool.log:11
+ok      datagen --threads 2  2 sites, first S331_measure.sh:96
+ok      margin_census --also 184  1 sites, first S122_screen.sh:616
+ok      margin_census --also 275  2 sites, first S126_refit.sh:1198
+ok      margin_census --k 1.3083  3 sites, first S126_close_readings.sh:454
+ok      margin_census --loss-margin 184  1 sites, first S122_screen.sh:1028
+ok      margin_census --loss-margin 275  14 sites, first S122_kcheck.sh:104
+ok      margin_census --loss-margin 300  4 sites, first S126_close_readings.sh:454
+ok      margin_census --threads 12  19 sites, first S122_kcheck.sh:104
+not fed, a run's own value: S083_corpus.sh:540 datagen --seed $seed"
+not fed, a run's own value: S083_corpus.sh:545 datagen --seed "$seed"
+not fed, a run's own value: S122_generate.sh:175 datagen --games $games_run
+not fed, a run's own value: S122_generate.sh:175 datagen --nodes $NODES
+not fed, a run's own value: S122_generate.sh:175 datagen --threads $THREADS
+not fed, a run's own value: S122_generate.sh:175 datagen --seed $seed_run
+not fed, a run's own value: S122_generate.sh:176 datagen --games "$games_run"
+not fed, a run's own value: S122_generate.sh:176 datagen --nodes "$NODES"
+not fed, a run's own value: S122_generate.sh:176 datagen --threads "$THREADS"
+not fed, a run's own value: S122_generate.sh:176 datagen --seed "$seed_run"
+not fed, a run's own value: S122_kcheck.sh:104 margin_census --k "$k"
+not fed, a run's own value: S122_screen.sh:750 margin_census --also "$M"
+not fed, a run's own value: S122_screen.sh:1015 margin_census --k "$k"
+not fed, a run's own value: S122_screen.sh:1015 margin_census --loss-margin "$M"
+not fed, a run's own value: S122_screen.sh:1028 margin_census --k "$k"
+not fed, a run's own value: S122_screen.sh:1347 margin_census --k "$(cat
+not fed, a run's own value: S124_kcheck.sh:127 margin_census --k "$k"
+not fed, a run's own value: S124_screen.sh:526 margin_census --k "$k"
+not fed, a run's own value: S126_close_readings.sh:471 margin_census --k "$kc"
+not fed, a run's own value: S126_refit.sh:1223 margin_census --k "$k"
+not fed, a run's own value: S126_refit.sh:1225 margin_census --k "$k"
+not fed, a run's own value: S126_refit.sh:1232 margin_census --k "$k"
+not fed, a run's own value: S126_refit.sh:1235 margin_census --k "$k"
+not fed, a run's own value: S126_refit.sh:1320 margin_census --k "$k"
+not fed, a run's own value: S126_refit.sh:1322 margin_census --k "$k"
+not fed, a run's own value: S332_merge_smoke.sh:70 datagen --games $games
+not fed, a run's own value: S332_merge_smoke.sh:70 datagen --seed $seed
+not fed, a run's own value: S332_merge_smoke.sh:71 datagen --games "$games"
+not fed, a run's own value: S332_merge_smoke.sh:71 datagen --seed "$seed"
+S395 recorded values: 38 pairs fed, 0 refused, 29 not fed

@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-441 step files, S001 to S464: 375 done, 3 current, 63 todo; 23 ids with no file. 50 done stamps open with no date.
+442 step files, S001 to S465: 376 done, 3 current, 63 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -847,7 +847,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S392 | todo | - | phase one is closed: the release commit carries the local annotated tag `v1.0.0` for the owner... |
 | S393 | done | 2026-12-17 | a `setoption name Hash` inside the advertised range that the machine cannot allocate in full is... |
 | S394 | todo | - | the tuner fixture's thin-margin goldens are re-derived by their own scripts on the tree S126... |
-| S395 | todo | - | `datagen`, `feature_audit` and `margin_census` refuse a number they cannot read whole, as S365... |
+| S395 | done | 2026-12-17 | `datagen`, `feature_audit` and `margin_census` refuse a number they cannot read whole, as S365... |
 | S396 | done | 2026-12-05 | `adocs/data/S368_bounds.py --self-test` kills a model whose mop-up reach forgets the negative... |
 | S397 | done | 2026-12-05 | `adocs/data/S380_causes.py`'s `count` and `counts` refuse scripts that are not HEAD's blobs and... |
 | S398 | done | 2026-12-17 | `tests/test_s380_stage.py`'s `run_path` fails a named check when the launch it waits for never... |
@@ -917,6 +917,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S462 | todo | - | `tools/error_profile.py --from-raw` bands a raw file on the phase total it was written under... |
 | S463 | todo | - | `tests/test_s380_stage.py` tells a stage refused by a `chesso` process started after its own... |
 | S464 | todo | - | `parse_line` in `tools/tuner_trace.hpp` reads a row's result and stored phase whole, a finite... |
+| S465 | todo | - | `margin_census` reads a row's game id whole, as `tools/tuner_split.hpp` does since S399, or... |
 
 ## The 25 step ids with no file at 2f87467
 
