@@ -924,6 +924,10 @@ static_assert(TT_DEPTH_QS < 0,
 static_assert(MATE_MAX - MATE_MIN > MAX_PLY,
               "a mate score must not decay out of the mate band");
 
+// evaluate() stays within +/-INT16_MAX (cheap_score() in evaluation.cpp), so a
+// static score is never read as a mate distance.
+static_assert(INT16_MAX < MATE_MIN, "a static score can reach the mate band");
+
 
 bool tt_entry_answers(const tt_entry_t* entry,
                       int depth,
@@ -1922,16 +1926,12 @@ static int negamax_at(int alpha0,
   // thing that bound cannot respect: a static evaluation is never a mate score,
   // and in this engine it cannot approach one.
   //
-  // **What bounds it is the material and table sums, not the lazy clamp.** The
-  // clamp inside evaluate_expensive() bounds one stage -- mobility and king
-  // safety -- to +/-LAZY_EVAL_MARGIN, and until S213 this comment named it as
-  // the whole reason, which it never was: evaluate_cheap() carries material,
-  // the two tapered piece-square sums and the pawn terms, and the clamp says
-  // nothing about any of them. They are bounded by their own arithmetic
-  // instead. Each is a sum of table entries and piece values over at most
-  // sixteen men a side -- the load boundary refuses a seventeenth -- and every
-  // one of those constants is a two- or three-digit number, so the total is
-  // thousands of centipawns where MATE_MIN is 48000.
+  // **What bounds it is the clamp at the end of cheap_score().** The clamp
+  // inside evaluate_expensive() bounds one stage -- mobility and king safety --
+  // to +/-LAZY_EVAL_MARGIN; cheap_score() holds the other -- material, the
+  // tapered tables and the pawn terms -- to INT16_MAX less that margin, so the
+  // score stays within +/-INT16_MAX where MATE_MIN is 48000. The sums alone do
+  // not: at weights the asserts admit, fifteen men a side pass INT16_MAX.
   //
   // Asserted rather than argued, because an argument from the size of some
   // constants is exactly the kind that a refit walks through: test_evaluation

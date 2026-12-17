@@ -2709,7 +2709,13 @@ static inline int cheap_score(const board_t* board, const pawn_entry_t* entry)
   // to the side to move, which from White's side is +1 or -1 of it.
   EVAL_TRACE(TERM_TEMPO, 0, (board->active_color == WHITE) ? 1 : -1);
 
-  return ((board->active_color == WHITE) ? score : -score) + tempo;
+  // Held here so that stage two, within LAZY_EVAL_MARGIN, still lands inside
+  // tt_entry_t::eval's int16 and out of the mate band: the weights alone do
+  // not keep fifteen men a side under it.
+  const int limit = INT16_MAX - LAZY_EVAL_MARGIN;
+  const int side = ((board->active_color == WHITE) ? score : -score) + tempo;
+
+  return std::clamp(side, -limit, limit);
 }
 
 

@@ -1,0 +1,33 @@
+== HEAD (72bf2048): QUEEN 1011, LazyEvalMargin default 300, top 2000, tempo 0
+   stage_one_with_mopup 29612
+   present  mg 44777, eg 31499; |M + half| + tempo 44777
+   present    at margin  300:  45077, room -12310 under INT16_MAX,   2923 under MATE_MIN; growth to INT16_MAX x0.725
+   present    at margin 2000:  46777, room -14010 under INT16_MAX,   1223 under MATE_MIN; growth to INT16_MAX x0.687
+   joint    mg 43467, eg 25688; |M + half| + tempo 43467
+   joint      at margin  300:  43767, room -11000 under INT16_MAX,   4233 under MATE_MIN; growth to INT16_MAX x0.747
+   joint      at margin 2000:  45467, room -12700 under INT16_MAX,   2533 under MATE_MIN; growth to INT16_MAX x0.708
+   per-man  mg: a pawn's share -402 to 1418, a piece's 5 to 1562
+   per-man  eg: a pawn's share -90 to 712, a piece's 195 to 1022
+   per-man  mg 29991, eg 16918; |M + half| + tempo 29991
+   per-man    at margin  300:  30291, room   2476 under INT16_MAX,  17709 under MATE_MIN; growth to INT16_MAX x1.083
+   per-man    at margin 2000:  31991, room    776 under INT16_MAX,  16009 under MATE_MIN; growth to INT16_MAX x1.026
+   per-sq   mg 29557, eg 16441; |M + half| + tempo 29557
+   per-sq     at margin  300:  29857, room   2910 under INT16_MAX,  18143 under MATE_MIN; growth to INT16_MAX x1.098
+   per-sq     at margin 2000:  31557, room   1210 under INT16_MAX,  16443 under MATE_MIN; growth to INT16_MAX x1.041
+
+== f243861 (f243861c): QUEEN 983, LazyEvalMargin default 275, top 2000, tempo 0
+   stage_one_with_mopup 18913
+   present  mg 33658, eg 32156; |M + half| + tempo 33658
+   present    at margin  275:  33933, room  -1166 under INT16_MAX,  14067 under MATE_MIN; growth to INT16_MAX x0.965
+   present    at margin 2000:  35658, room  -2891 under INT16_MAX,  12342 under MATE_MIN; growth to INT16_MAX x0.914
+   joint    mg 32042, eg 26307; |M + half| + tempo 32042
+   joint      at margin  275:  32317, room    450 under INT16_MAX,  15683 under MATE_MIN; growth to INT16_MAX x1.014
+   joint      at margin 2000:  34042, room  -1275 under INT16_MAX,  13958 under MATE_MIN; growth to INT16_MAX x0.960
+   per-man  mg: a pawn's share -84 to 801, a piece's 45 to 1440
+   per-man  eg: a pawn's share -142 to 858, a piece's 145 to 1022
+   per-man  mg 24844, eg 17805; |M + half| + tempo 24844
+   per-man    at margin  275:  25119, room   7648 under INT16_MAX,  22881 under MATE_MIN; growth to INT16_MAX x1.308
+   per-man    at margin 2000:  26844, room   5923 under INT16_MAX,  21156 under MATE_MIN; growth to INT16_MAX x1.238
+   per-sq   mg 24664, eg 17151; |M + half| + tempo 24664
+   per-sq     at margin  275:  24939, room   7828 under INT16_MAX,  23061 under MATE_MIN; growth to INT16_MAX x1.317
+   per-sq     at margin 2000:  26664, room   6103 under INT16_MAX,  21336 under MATE_MIN; growth to INT16_MAX x1.247

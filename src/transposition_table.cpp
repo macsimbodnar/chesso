@@ -279,10 +279,9 @@ int16_t tt_eval_to_store(const tt_entry_t* entry, uint64_t hash, int eval)
 {
   assert(entry != nullptr);
 
-  // Clamped rather than truncated, and asserted rather than trusted. Nothing
-  // the evaluation can return comes near the bound (see tt_entry_t), so the
-  // clamp is there to make a future term that does a wrong score instead of a
-  // wrapped one.
+  // Clamped rather than truncated, and asserted rather than trusted. No caller
+  // passes a value past the bound: evaluate() stays inside int16, held there by
+  // cheap_score() (see tt_entry_t).
   assert(eval == TT_EVAL_NONE || (eval > TT_EVAL_NONE && eval <= INT16_MAX));
 
   if (eval == TT_EVAL_NONE) {

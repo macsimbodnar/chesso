@@ -4,7 +4,8 @@
 #include "search_params.hpp"  // LAZY_EVAL_MARGIN
 
 // Positive means the side to move is better, whatever colour that is. Callers
-// use the number as it comes; there is no sign to apply.
+// use the number as it comes; there is no sign to apply. Every form below
+// stays within +/-INT16_MAX: cheap_score() in evaluation.cpp holds it there.
 //
 // The full score, every term, no shortcut. The tuner fits this one and not the
 // lazy form below: since S262 through its own trace (src/eval_trace.hpp), and

@@ -20,6 +20,7 @@
 #include "search.hpp"
 #include "search_params.hpp"
 #include "test_helpers.hpp"
+#include "transposition_table.hpp"
 
 
 static game_t game;
@@ -929,9 +930,29 @@ TEST_SUITE("evaluation: score")
   // The placements below are the other end of the range the load boundary
   // admits, where a piece value or a table entry multiplied by fifteen is the
   // thing that could reach 48000.
+  //
+  // Since S383 cheap_score() clamps stage one, so the score cannot reach the
+  // band at all; what a refit can still do is push a board into that clamp,
+  // where it would be flattened in silence. So both populations are also held
+  // under the clamp at LazyEvalMargin's declared top, the lowest it reaches.
   TEST_CASE_FIXTURE(eval_fixture_t,
                     "the static score never reaches the mate band")
   {
+    int margin_top = -1;
+
+    for (size_t i = 0; i < search_param_count(); ++i) {
+      if (std::string("LazyEvalMargin") == search_param_info(i).name) {
+        margin_top = search_param_info(i).max_value;
+      }
+    }
+
+    REQUIRE(margin_top >= LAZY_EVAL_MARGIN);
+
+    const int clamp_floor = INT16_MAX - margin_top;
+    const std::string at_clamp =
+        "evaluate_cheap() at the clamp in cheap_score(): a refit has pushed "
+        "this board past what the clamp may hold silently. FEN: ";
+
     int corpus_max = 0;
     size_t corpus_checked = 0;
 
@@ -941,6 +962,8 @@ TEST_SUITE("evaluation: score")
       const int score = std::abs(evaluate(&game.board));
 
       REQUIRE_MESSAGE(score < MATE_MIN_LOCAL, ("FEN: " + fen));
+      REQUIRE_MESSAGE(std::abs(evaluate_cheap(&game.board)) < clamp_floor,
+                      (at_clamp + fen));
 
       corpus_max = std::max(corpus_max, score);
       corpus_checked++;
@@ -1025,6 +1048,8 @@ TEST_SUITE("evaluation: score")
         const int score = std::abs(evaluate(&game.board));
 
         REQUIRE_MESSAGE(score < MATE_MIN_LOCAL, ("FEN: " + fen));
+        REQUIRE_MESSAGE(std::abs(evaluate_cheap(&game.board)) < clamp_floor,
+                        (at_clamp + fen));
 
         if (score > pathological_max) {
           pathological_max = score;
@@ -1053,6 +1078,97 @@ TEST_SUITE("evaluation: score")
                        << " accepted, max |evaluate()| " << pathological_max
                        << " on " << worst_fen << "; MATE_MIN "
                        << MATE_MIN_LOCAL);
+  }
+
+  // S383: the clamp at the end of cheap_score(), on a board pushed past it. No
+  // board load_FEN accepts reaches it at the shipped weights, so the material
+  // accumulator is planted, 100000 either way, which moves stage one by that
+  // much: fifteen queens hold the phase at its top, where material enters
+  // whole whatever the endgame factor. Every form of the score must then sit
+  // inside tt_entry_t::eval's int16, the cheap one on the clamp itself, and the
+  // table must store what evaluate() returned. The tune build runs it at the
+  // margin's floor, its shipped value and its declared top.
+  TEST_CASE_FIXTURE(eval_fixture_t, "a static score is held inside int16")
+  {
+    const std::string fen =
+        "8/1QQQQQ2/1Q3Q2/1Q1k1Q2/1Q3Q2/1QQQQ3/8/7K b - - 0 1";
+    auto table = std::make_unique<pawn_table_t>();
+    size_t planted_boards = 0;
+
+    const auto held = [&](int planted) {
+      REQUIRE(load_FEN(fen, &game));
+      REQUIRE_EQ(game_phase(&game.board), GAME_PHASE_MAX);
+
+      // Unplanted the board is inside the clamp, so the plant is what takes
+      // it past.
+      const int limit = INT16_MAX - LAZY_EVAL_MARGIN;
+      REQUIRE(std::abs(evaluate_cheap(&game.board)) < limit);
+
+      game.board.material += planted;
+      planted_boards++;
+
+      // Black to move: White's planted material is Black's loss.
+      const int cheap = evaluate_cheap(&game.board);
+      CHECK_EQ(cheap, (planted > 0) ? -limit : limit);
+
+      const int full = evaluate(&game.board);
+      CHECK(std::abs(full) <= INT16_MAX);
+      CHECK(std::abs(full - cheap) <= LAZY_EVAL_MARGIN);
+      CHECK_EQ(evaluate(&game.board, table.get()), full);
+
+      bool exact = false;
+      CHECK_EQ(evaluate_lazy(&game.board, -SEARCH_SCORE_INF, SEARCH_SCORE_INF,
+                             &exact, table.get()),
+               full);
+      CHECK(exact);
+
+      // Both shortcuts, which hand back the cheap score moved by the margin.
+      const int beta = cheap - LAZY_EVAL_MARGIN;
+      const int at_beta = evaluate_lazy(&game.board, beta - 1, beta, &exact);
+      CHECK_FALSE(exact);
+      CHECK_EQ(at_beta, beta);
+      CHECK(std::abs(at_beta) <= INT16_MAX);
+
+      const int alpha = cheap + LAZY_EVAL_MARGIN;
+      const int at_alpha =
+          evaluate_lazy(&game.board, alpha, alpha + 1, &exact, table.get());
+      CHECK_FALSE(exact);
+      CHECK_EQ(at_alpha, alpha);
+      CHECK(std::abs(at_alpha) <= INT16_MAX);
+
+      tt_entry_t entry{};
+      CHECK_EQ(tt_eval_to_store(&entry, game.board.hash, full), full);
+    };
+
+#ifdef CHESSO_TUNE
+    int margin_top = -1;
+
+    for (size_t i = 0; i < search_param_count(); ++i) {
+      if (std::string("LazyEvalMargin") == search_param_info(i).name) {
+        margin_top = search_param_info(i).max_value;
+      }
+    }
+
+    REQUIRE(margin_top > 0);
+
+    // Put back on every exit, so a failure here moves no later case.
+    struct margin_restore_t
+    {
+      int shipped = LAZY_EVAL_MARGIN;
+      ~margin_restore_t() { search_param_set("LazyEvalMargin", shipped); }
+    } restore;
+
+    for (const int margin : {0, restore.shipped, margin_top}) {
+      REQUIRE(search_param_set("LazyEvalMargin", margin));
+      held(100000);
+      held(-100000);
+    }
+#else
+    held(100000);
+    held(-100000);
+#endif
+
+    REQUIRE(planted_boards >= 2);
   }
 }
 

@@ -87,3 +87,9 @@ rows do not hold it, and `adocs/data/S423_findings.py` is not changed, since it 
 With it the false statements in `src/evaluation.cpp` are 6, one more than the count above. The rest of that comment,
 like every comment of the file, is held to rule 10 by S444's accept (2), and the block in `src/evaluation.hpp` on the
 same clamp is S444's (its amendment of the same date).
+
+Amendment, 2026-12-17 (the coordinator's ruling on S383's fast check): `src/transposition_table.cpp`
+`tt_eval_to_store`'s release clamp, `std::clamp(eval, TT_EVAL_NONE + 1, ...)`, is dead since S383. No caller can
+pass a value past it: every store passes `TT_EVAL_NONE`, an int16 read back from the table, or `evaluate()`, which
+`src/evaluation.cpp` `cheap_score` holds within +/-INT16_MAX, and the tests seed it in range. Rule 8 removes it; the
+assert above it stays as its guard, run by the Debug binaries (DEC-141's self-play and `tools/gate_extra.sh`).

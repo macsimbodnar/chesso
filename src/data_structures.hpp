@@ -592,13 +592,9 @@ struct tt_entry_t
   // position and not of the visit that recorded it. Across a key change it is
   // erased -- see tt_eval_to_store(). S108.
   //
-  // 16 bits is not a constraint anything real approaches. evaluate() is
-  // untapered material, plus the tapered tables, pawn terms and piece
-  // placement, plus mobility and king safety, tapered and clamped: S213's case
-  // measured a maximum |evaluate()|
-  // of 22945 over 66430 accepted generated placements (fifteen queens against
-  // a lone king among them), against the 32767 this holds -- 1.4x headroom,
-  // and the case asserts the score stays below MATE_MIN's 48000.
+  // evaluate() always fits and never reads as TT_EVAL_NONE: cheap_score()
+  // clamps stage one to +/-(INT16_MAX - LAZY_EVAL_MARGIN) and stage two adds
+  // at most the margin, whatever the margin is set to.
   int16_t eval;
 
   int16_t depth;
