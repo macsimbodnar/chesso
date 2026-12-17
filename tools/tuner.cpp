@@ -31,8 +31,9 @@
 // under a second instead of ten million searches:
 //
 //   score_white = sum(coef * piece_value) + sum over each taper of
-//                 (sum(coef * w_mg) * phase + sum(coef * w_eg) * (24 - phase))
-//                 / 24, mobility plus king safety clamped to the lazy margin
+//                 (sum(coef * w_mg) * phase + sum(coef * w_eg) * (T - phase))
+//                 / T, T = GAME_PHASE_MAX, mobility plus king safety clamped
+//                 to the lazy margin
 //
 // Every row is also scored the engine's way -- integer weights, truncating
 // tapers -- and the run refuses a corpus where that differs from evaluate() on

@@ -1182,9 +1182,11 @@ TEST_SUITE("eval counts: the engine against the walk and by hand")
 
       if (evaluate(&game.board) != 0) { non_zero++; }
 
+      // The low end a quarter of a full board or less, the high end eleven
+      // twelfths or more.
       const int phase = game_phase(&game.board);
-      if (phase <= 6) { seen_low_phase = true; }
-      if (phase >= 22) { seen_high_phase = true; }
+      if (4 * phase <= GAME_PHASE_MAX) { seen_low_phase = true; }
+      if (12 * phase >= 11 * GAME_PHASE_MAX) { seen_high_phase = true; }
       phases_seen++;
     }
 
@@ -2729,8 +2731,24 @@ const endgame_case_t endgame_cases[] = {
      {NONE, NONE},
      {{0, 0, 0}, {0, 0, 0}}},
     {"8/8/8/8/8/4K3/6k1/3B4 w - - 0 1",
-     "KBvK: dead, and one phase unit",
+     "KBvK: dead, and one minor",
      {NONE, NONE},
+     {{0, 0, 0}, {0, 0, 0}}},
+    {"8/8/8/8/8/4K3/6k1/3N4 w - - 0 1",
+     "KNvK: dead, and one minor",
+     {NONE, NONE},
+     {{0, 0, 0}, {0, 0, 0}}},
+    {"8/8/4k3/8/8/3K4/8/Q7 w - - 0 1",
+     "KQvK, the king on e6: centre 1, the kings 3 + 1 apart",
+     {NONE, NONE},
+     {{1, 10, 0}, {0, 0, 0}}},
+    {"4k2r/8/8/8/8/8/8/1NB1K3 w - - 0 1",
+     "KBNvKR: P 0, d 0 for White and for Black",
+     {ENDGAME_CELL_P0_D0, ENDGAME_CELL_P0_D0},
+     {{0, 0, 0}, {0, 0, 0}}},
+    {"1nb1k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+     "KQvKBN: P 0, d 2 for White, d -2 for Black",
+     {ENDGAME_CELL_P0_D2, ENDGAME_CELL_P0_D0},
      {{0, 0, 0}, {0, 0, 0}}},
     {"4k3/8/8/8/3b4/8/4P3/R3K3 w - - 0 1",
      "KRPvKB: P 1 d 1 for White, P 0 d -1 for Black",
@@ -2825,6 +2843,47 @@ TEST_SUITE("eval counts: S124's endgame family")
     MESSAGE("endgame family walk: " << checked << " positions; the rarest "
                                     << "cell or count is non-zero on "
                                     << fewest);
+  }
+
+  // One definition of the phase: the phase evaluate() tapers on is both
+  // sides' men in the walk's own units, which the cells' and mop-up's counts
+  // above are held to as well, so phase_value and the walk cannot part unseen.
+  TEST_CASE_FIXTURE(counts_fixture_t,
+                    "the phase is both sides' men in the walk's phase units")
+  {
+    std::vector<std::string> fens = threat_population();
+    for (const std::string& fen : test_endgame_positions::population()) {
+      fens.push_back(fen);
+    }
+    for (const endgame_case_t& item : endgame_cases) {
+      fens.push_back(item.fen);
+    }
+    fens.push_back(DEFAULT_POSITION);
+
+    bool seen[GAME_PHASE_MAX + 1] = {};
+    for (const std::string& fen : fens) {
+      CAPTURE(fen);
+      REQUIRE(load_FEN(fen, &game));
+
+      walked_counts::endgame_family_walk_t walk;
+      REQUIRE(walked_counts::endgame_family_features(
+          fen.substr(0, fen.find(' ')), &walk));
+
+      const int phase = game_phase(&game.board);
+      CHECK(phase == std::min(walk.units[0] + walk.units[1], GAME_PHASE_MAX));
+      seen[phase] = true;
+    }
+
+    // The precondition: both ends are read, and phases enough between them
+    // that every weight is.
+    int distinct = 0;
+    for (int phase = 0; phase <= GAME_PHASE_MAX; ++phase) {
+      distinct += seen[phase] ? 1 : 0;
+    }
+    CAPTURE(distinct);
+    CHECK(seen[0]);
+    CHECK(seen[GAME_PHASE_MAX]);
+    CHECK(2 * distinct > GAME_PHASE_MAX);
   }
 
   // Each hand case as written and as its colour mirror, where White's cell

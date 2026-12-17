@@ -258,8 +258,9 @@ TEST_SUITE("evaluation: score")
     // was really claiming, and it is what is claimed now -- everything that
     // reads the board cancels in it and twice the bonus is left.
     //
-    // The queen alone is phase 4 of 24, so the taper is mostly the endgame
-    // weight and neither weight can be read off this on its own.
+    // The queen alone is a small share of GAME_PHASE_MAX, so the taper is
+    // mostly the endgame weight and neither weight can be read off this on its
+    // own.
     const int tempo =
         ((tempo_mg * phase) + (tempo_eg * (GAME_PHASE_MAX - phase))) /
         GAME_PHASE_MAX;
@@ -849,8 +850,9 @@ TEST_SUITE("evaluation: score")
 
     // With a full board the king belongs at home; with nothing left it belongs
     // in the middle. Same two squares, opposite verdicts. The middlegame case
-    // needs an actual full board: with one queen each the phase is already 8 of
-    // 24, which is mostly endgame and the tables correctly say so.
+    // needs an actual full board: with one queen each the phase is already
+    // under half of GAME_PHASE_MAX, which is mostly endgame and the tables
+    // correctly say so.
     REQUIRE(load_FEN(DEFAULT_POSITION, &game));
     const int home_mg = evaluate(&game.board);
 

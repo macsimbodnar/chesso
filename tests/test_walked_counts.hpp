@@ -1766,12 +1766,20 @@ inline bool king_danger_features(const std::string& placement,
 // its four squares, a corner's as the nearer of the two of the bishop's
 // colour, found by asking all four. `cell` is the candidate pair, WHITE's
 // being strong first, ENDGAME_CELL_NONE for none; `mopup` per side, WHITE
-// first, the side with men's counts and the other's zero.
+// first, the side with men's counts and the other's zero; `units` per side,
+// the men in this walk's own phase units.
 struct endgame_family_walk_t
 {
   int cell[2];
   int mopup[2][MOPUP_FEATURE_COUNT];
+  int units[2];
 };
+
+
+// The phase units, pawn to queen, written here and not read from the engine:
+// the definition npm[s] states, so a change to phase_value that this walk
+// does not make shows. A minor is one knight's.
+inline constexpr int PHASE_UNITS[5] = {0, 1, 1, 2, 4};
 
 
 inline bool endgame_family_features(const std::string& placement,
@@ -1819,10 +1827,13 @@ inline bool endgame_family_features(const std::string& placement,
   int units[2];
   int all_men[2];
   for (int side = 0; side < 2; ++side) {
-    units[side] =
-        men[side][1] + men[side][2] + 2 * men[side][3] + 4 * men[side][4];
+    units[side] = 0;
+    for (int kind = 0; kind < 5; ++kind) {
+      units[side] += PHASE_UNITS[kind] * men[side][kind];
+    }
     all_men[side] = men[side][0] + men[side][1] + men[side][2] + men[side][3] +
                     men[side][4];
+    out->units[side] = units[side];
   }
 
   const bool lone[2] = {all_men[0] == 0, all_men[1] == 0};
@@ -1855,19 +1866,20 @@ inline bool endgame_family_features(const std::string& placement,
       }
     } else if (p <= 2) {
       const int d = units[strong] - units[weak];
-      cell = 3 * p + ((d <= 0) ? 0 : ((d == 1) ? 1 : 2));
+      cell = 3 * p + ((d <= 0) ? 0 : ((d <= PHASE_UNITS[1]) ? 1 : 2));
     }
 
     out->cell[strong] = cell;
   }
 
-  // Mop-up: exactly one side lone, the other with no pawn, two phase units
-  // or more, and not knights alone.
+  // Mop-up: exactly one side lone, the other with no pawn, more phase units
+  // than a minor, and not knights alone.
   if (lone[0] != lone[1]) {
     const int side = lone[0] ? 1 : 0;
     const int other = 1 - side;
 
-    if (men[side][0] == 0 && units[side] >= 2 && units[side] != men[side][1]) {
+    if (men[side][0] == 0 && units[side] > PHASE_UNITS[1] &&
+        units[side] != PHASE_UNITS[1] * men[side][1]) {
       const int lone_square = king_square[other];
       const int row = lone_square / 8;
       const int file = lone_square % 8;

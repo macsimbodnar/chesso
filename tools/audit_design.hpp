@@ -25,11 +25,11 @@ using tuner_trace::dataset_t;
 // S134. One row of the design: GAME_PHASE_MAX times the derivative of the
 // score with respect to every parameter, the stage-two clamp left out, so the
 // identities reported are the linear score's. The scale is what keeps every
-// entry an integer -- the taper weights are phase / 24 and (24 - phase) / 24
-// -- so the Gram matrix below is summed exactly.
+// entry an integer -- the taper weights are phase / T and (T - phase) / T, T
+// = GAME_PHASE_MAX -- so the Gram matrix below is summed exactly.
 //
 // Since S276 the row is the trace's: each coefficient evaluate() recorded,
-// times 24 for a piece value, which is untapered, and times the phase and 24
+// times T for a piece value, which is untapered, and times the phase and T
 // minus the phase for a tapered pair's two halves. Until S276 it was the same
 // derivative taken from the mirror's features, with the clamp left out the
 // same way, which the mirror's gradient did too.
@@ -156,8 +156,8 @@ inline std::string local_form_refusal(const tuner_trace::model_t& model)
 
 // S124: whether every scale factor is at F in `params`. There the factor's
 // chain rule leaves every material and positional column as it was, and a
-// cell's own column is d(score)/d(f_c) = E1 w_eg / F: times 24, and the 1 / F
-// dropped as a factor common to the column, the integer E1 (24 - phase) on
+// cell's own column is d(score)/d(f_c) = E1 w_eg / F: times T, and the 1 / F
+// dropped as a factor common to the column, the integer E1 (T - phase) on
 // the rows whose E1 picks that cell (E1 an integer at integer weights). Off F
 // the material and positional endgame columns carry f / F row by row, and
 // this design has no exact integer row for them.
@@ -324,13 +324,12 @@ private:
 // ------------------------------------------- the columns against the score
 //
 // S124's phase 2a. What a design column is, as a multiple of d(score)/d(param)
-// at the weights read: 24 for every linear one (the taper weights times 24,
-// a piece value 24 times its 1), 24 F for a scale factor at F (its 1 / F
-// dropped), and for a group's input 24 divisor / 2 in the local form, 24
-// divisor / (2 x) in the shared form at a live half's shared x. A parameter
-// the design row has no entry for is a zero column.
-// The divisor of the group whose input `param` is, and which half; 0 when
-// it is no group's.
+// at the weights read, T = GAME_PHASE_MAX: T for every linear one (the taper
+// weights times T, a piece value T times its 1), T F for a scale factor at F
+// (its 1 / F dropped), and for a group's input T divisor / 2 in the local
+// form, T divisor / (2 x) in the shared form at a live half's shared x. A
+// parameter the design row has no entry for is a zero column. The divisor of
+// the group whose input `param` is, and which half; 0 when it is no group's.
 inline double group_divisor(size_t param, bool* mg_half)
 {
   for (const tuner_trace::group_t& group : tuner_trace::engine_model().groups) {

@@ -2706,10 +2706,11 @@ TEST_CASE("a planted vector comes back: king_safety")
 // rest giving those parameters nothing.
 //
 // **Mop-up's corner pair is one direction, not two.** The corner count is
-// non-zero on king, bishop and knight against a king alone, whose phase is
-// always 2, so its middlegame and endgame columns are 2 and 22 times one count
-// on every row: the score sees 2 mg + 22 eg and nothing else (feature_audit
-// lists the dependency). The fit returns that sum and an arbitrary split --
+// non-zero on king, bishop and knight against a king alone, whose phase p is
+// always a knight's and a bishop's weight, so its middlegame and endgame
+// columns are p and GAME_PHASE_MAX - p times one count on every row: the score
+// sees that one combination and nothing else (feature_audit lists the
+// dependency). The fit returns that sum and an arbitrary split --
 // 12.348 and 14.696 against the 9 and 15 planted, 348.0 either way -- so the
 // pair is held to its sum here and each of the other four halves to its
 // plant. The middlegame halves come back slowly, phases of 2 to 6 giving them
@@ -2812,12 +2813,16 @@ TEST_CASE("a planted vector comes back: endgame")
     CHECK(std::fabs(fitted[MOP_EG_BASE + i] - plant[1][i]) < 0.5);
   }
 
-  // The corner at phase 2: 2 mg + 22 eg, over 24 so it is in centipawns.
+  // The corner at king, bishop and knight's phase p: p mg + (T - p) eg, over T
+  // = GAME_PHASE_MAX so it is in centipawns.
+  const double t = GAME_PHASE_MAX;
+  const double kbn = phase_value[W_KNIGHT] + phase_value[W_BISHOP];
   const double corner_planted =
-      (2.0 * plant[0][MOPUP_CORNER] + 22.0 * plant[1][MOPUP_CORNER]) / 24.0;
-  const double corner_fitted = (2.0 * fitted[MOP_MG_BASE + MOPUP_CORNER] +
-                                22.0 * fitted[MOP_EG_BASE + MOPUP_CORNER]) /
-                               24.0;
+      (kbn * plant[0][MOPUP_CORNER] + (t - kbn) * plant[1][MOPUP_CORNER]) / t;
+  const double corner_fitted =
+      (kbn * fitted[MOP_MG_BASE + MOPUP_CORNER] +
+       (t - kbn) * fitted[MOP_EG_BASE + MOPUP_CORNER]) /
+      t;
   CAPTURE(fitted[MOP_MG_BASE + MOPUP_CORNER]);
   CAPTURE(fitted[MOP_EG_BASE + MOPUP_CORNER]);
   CHECK(std::fabs(corner_fitted - corner_planted) < 0.5);

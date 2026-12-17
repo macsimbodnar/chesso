@@ -48,7 +48,8 @@ struct bench_position_t
   const char* fen;
 };
 
-// Phase in the engine's own game_phase() terms runs 24 down to 0 across these.
+// Phase in the engine's own game_phase() terms runs GAME_PHASE_MAX down to 0
+// across these.
 const std::vector<bench_position_t> POSITIONS = {
     {"start", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"},
     {"kiwipete",

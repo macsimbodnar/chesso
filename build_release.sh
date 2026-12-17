@@ -29,8 +29,9 @@ set -euo pipefail
 #     branch that matters in an endgame is not the branch that matters in a
 #     middlegame, and a profile from one is a profile against the other.
 #
-# The workload is 16 positions from each of the 25 values of the engine's own
-# game_phase(), 400 in all, drawn from adocs/data/S018_raw.tsv -- 13522 positions
+# The workload is 16 positions from each of the 25 values of the phase column
+# S018 recorded, the engine's own game_phase() under that file's phase weights,
+# 400 in all, drawn from adocs/data/S018_raw.tsv -- 13522 positions
 # chesso actually reached in 210 of its own games. Stratifying by phase is what
 # stops the middlegame answering for the endgame; it is the same sampling
 # S021_aspiration_sweep.py uses and for the same reason.

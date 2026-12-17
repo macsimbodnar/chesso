@@ -38,16 +38,26 @@ MATE = 100000
 # this. Stated in the report, because it is a choice and not a fact.
 CLAMP_CP = 1000
 
-# GAME_PHASE_MAX in src/evaluation.hpp. 24 is a full board; 0 is kings and
-# pawns. The engine emits this value itself, through pgn_to_positions, so a
-# finding here names the same quantity the tapered evaluation tapers on.
+# GAME_PHASE_MAX in src/evaluation.hpp, a full board; 0 is kings and pawns.
+# The engine emits the phase itself, through pgn_to_positions, so a finding
+# here names the same quantity the tapered evaluation tapers on. A copy, not a
+# read, because this file runs outside the tree too. A --from-raw file written
+# by an engine with another total is bucketed wrongly.
 GAME_PHASE_MAX = 24
 
-# Lower bound, inclusive, of each band. Bands are contiguous and cover 0..24.
+
+def _at_least(share_num, share_den):
+    """The smallest phase at or above that share of GAME_PHASE_MAX."""
+    return -(-share_num * GAME_PHASE_MAX // share_den)
+
+
+# Lower bound, inclusive, of each band, as a share of a full board's phase.
+# Bands are contiguous and cover 0..GAME_PHASE_MAX; the endgame starts at any
+# piece at all.
 PHASE_BANDS = [
-    (22, "opening"),
-    (14, "early middlegame"),
-    (7, "late middlegame"),
+    (_at_least(11, 12), "opening"),
+    (_at_least(7, 12), "early middlegame"),
+    (_at_least(7, 24), "late middlegame"),
     (1, "endgame"),
     (0, "pawn endgame"),
 ]

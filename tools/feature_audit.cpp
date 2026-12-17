@@ -90,6 +90,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <numeric>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -810,7 +811,8 @@ void report_identities(const dataset_t& data,
 
   printf(
       "identities: S124's factor columns at F: each cell's the integer E1 "
-      "(24 - phase) on the rows whose E1 picks it, the 1/F a common factor\n");
+      "(%d - phase) on the rows whose E1 picks it, the 1/F a common factor\n",
+      GAME_PHASE_MAX);
 
   if (slopes.local) {
     printf(
@@ -910,8 +912,8 @@ void report_identities(const dataset_t& data,
         }
 
         // The design is the score's own: on a row where the clamp does not
-        // bind, x . params / 24 is the trace's smooth score itself, which
-        // sums the same entries by site rather than by parameter.
+        // bind, x . params / GAME_PHASE_MAX is the trace's smooth score itself,
+        // which sums the same entries by site rather than by parameter.
         if (row % stride != 0) { continue; }
 
         audit_design::check_row(data, row, x, slopes, &moved, &linear[t]);
@@ -1214,19 +1216,27 @@ void report_identities(const dataset_t& data,
   }
 
   // S124's: mop-up's corner count is non-zero on king, bishop and knight
-  // against a king alone, whose phase is always 2, so on every row its
-  // middlegame column is 2 times the count and its endgame column 22 times
-  // it: 11 times the one less the other is zero. The score sees 2 mg + 22 eg
-  // of the pair and no other combination.
+  // against a king alone, whose phase is always a knight's and a bishop's p,
+  // so on every row its middlegame column is p times the count and its
+  // endgame column GAME_PHASE_MAX - p times it: (GAME_PHASE_MAX - p) times the
+  // one less p times the other is zero, both divided by their common factor.
+  // The score sees that one combination of the pair and no other.
   {
     const size_t mg = tuner_layout::MOP_MG_BASE + MOPUP_CORNER;
     const size_t eg = tuner_layout::MOP_EG_BASE + MOPUP_CORNER;
+    const int p = phase_value[W_KNIGHT] + phase_value[W_BISHOP];
+    const int common = std::gcd(GAME_PHASE_MAX - p, p);
+    const int a = (GAME_PHASE_MAX - p) / common;
+    const int b = p / common;
 
     if (!dropped[mg] && !dropped[eg]) {
       known_t k;
-      k.what = "11 " + column_name(mg) + " - " + column_name(eg) +
-               " = 0, king, bishop and knight alone always at phase 2 (S124)";
-      k.vector = {{mg, 11}, {eg, -1}};
+      k.what = std::to_string(a) + " " + column_name(mg) + " - " +
+               ((b == 1) ? std::string() : std::to_string(b) + " ") +
+               column_name(eg) +
+               " = 0, king, bishop and knight alone always at phase " +
+               std::to_string(p) + " (S124)";
+      k.vector = {{mg, a}, {eg, -b}};
       k.drop = mg;
       known.push_back(k);
     }
@@ -1763,20 +1773,26 @@ int main(int argc, char** argv)
 
   // ----------------------------------------------------------- occurrence
   if (opts.occurrence) {
-    // Seven bands rather than a histogram of 25: the taper is what the bands
-    // are about, and phase 0 is its own band because mg_weight is exactly zero
-    // there and a middlegame weight gets no gradient at all from those rows.
+    // Seven bands rather than a histogram of every phase: the taper is what
+    // the bands are about, and phase 0 is its own band because mg_weight is
+    // exactly zero there and a middlegame weight gets no gradient at all from
+    // those rows. The other six split 1 to GAME_PHASE_MAX evenly.
     struct band_t
     {
-      const char* name;
+      std::string name;
       int lo;
       int hi;
     };
 
-    static const band_t bands[] = {
-        {"0", 0, 0},       {"1-4", 1, 4},     {"5-8", 5, 8},    {"9-12", 9, 12},
-        {"13-16", 13, 16}, {"17-20", 17, 20}, {"21-24", 21, 24}};
-    constexpr size_t BAND_COUNT = sizeof(bands) / sizeof(bands[0]);
+    constexpr size_t BAND_COUNT = 7;
+    band_t bands[BAND_COUNT] = {{"0", 0, 0}};
+    for (size_t b = 1; b < BAND_COUNT; ++b) {
+      const int six = static_cast<int>(BAND_COUNT) - 1;
+      bands[b].lo = static_cast<int>(b - 1) * GAME_PHASE_MAX / six + 1;
+      bands[b].hi = static_cast<int>(b) * GAME_PHASE_MAX / six;
+      bands[b].name =
+          std::to_string(bands[b].lo) + "-" + std::to_string(bands[b].hi);
+    }
 
     // A column is one feature of the trace: a row's coefficient for it, the
     // White-minus-Black count its weight multiplies.
@@ -1830,7 +1846,7 @@ int main(int argc, char** argv)
     printf("\noccurrence: percent of rows with a non-zero differential\n");
     printf("%-22s %8s", "column", "all");
     for (size_t b = 0; b < BAND_COUNT; ++b) {
-      printf(" %8s", bands[b].name);
+      printf(" %8s", bands[b].name.c_str());
     }
     printf("\n");
     printf("%-22s %8.2f", "rows (millions)",
@@ -1872,14 +1888,14 @@ int main(int argc, char** argv)
 
     // S121's support report: per mobility cell and half, the rows on which the
     // cell's coefficient is non-zero and the half's taper weight is too --
-    // phase above 0 for the middlegame half, below 24 for the endgame one --
-    // and how many games those rows come from, games being where the labels
-    // are independent (S066's boundaries, tools/tuner_split.hpp). A half with
-    // no such row is a zero column of the identity report. One line a column,
-    // `support <name> rows N games G`, which adocs/data/S121_screen.py ties
-    // reads to tie the cells under its pre-registered threshold. S123 reads
-    // the same lines for its family's cells (adocs/data/S123_screen.py ties),
-    // printed after the mobility block under a heading of their own, and
+    // phase above 0 for the middlegame half, below GAME_PHASE_MAX for the
+    // endgame one -- and how many games those rows come from, games being where
+    // the labels are independent (S066's boundaries, tools/tuner_split.hpp). A
+    // half with no such row is a zero column of the identity report. One line a
+    // column, `support <name> rows N games G`, which adocs/data/S121_screen.py
+    // ties reads to tie the cells under its pre-registered threshold. S123
+    // reads the same lines for its family's cells (adocs/data/S123_screen.py
+    // ties), printed after the mobility block under a heading of their own, and
     // S125 for its family's (adocs/data/S125_screen.py ties) under another.
     {
       std::vector<uint32_t> starts;
@@ -1972,10 +1988,10 @@ int main(int argc, char** argv)
               "space (S102)");
 
       // S124's cells have no feature: a cell's support is the rows whose E1
-      // at the shipped weights picks it, at a phase below 24 (its column is
-      // E1 w_eg), and a row whose E1 is zero has none; beside them, the rows
-      // where either candidate is the cell, which a refit that moved the
-      // sign could reach. One line a cell, `support endgame_scale[c] rows N
+      // at the shipped weights picks it, at a phase below GAME_PHASE_MAX (its
+      // column is E1 w_eg), and a row whose E1 is zero has none; beside them,
+      // the rows where either candidate is the cell, which a refit that moved
+      // the sign could reach. One line a cell, `support endgame_scale[c] rows N
       // games G candidate_rows M`.
       {
         std::vector<double> shipped(PARAM_COUNT, 0.0);
@@ -2027,10 +2043,10 @@ int main(int argc, char** argv)
 
         printf(
             "\nendgame scale (S124) support: rows whose E1 at the shipped "
-            "weights picks the cell at a phase below 24, the games they come "
+            "weights picks the cell at a phase below %d, the games they come "
             "from, %zu games in all, and the rows where either candidate is "
             "the cell\n",
-            starts.size());
+            GAME_PHASE_MAX, starts.size());
 
         for (size_t c = 0; c < width; ++c) {
           printf("support %s rows %" PRIu64 " games %" PRIu64

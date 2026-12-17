@@ -62,7 +62,10 @@ KS = {  # king_safety_feature_t's order
 # Every count below was derived by hand from the position and is White relative
 # where a sign appears:
 #
-#  phase      sum of phase_value over both sides' pieces
+#  men        both sides' knights, bishops, rooks and queens; the phase is
+#             their sum in src/eval_tables.hpp's phase_value, clamped to
+#             src/evaluation.hpp's GAME_PHASE_MAX, read from the tree like the
+#             weights
 #  psqt       (type, square, sign); Black's pieces read the mirrored square
 #  material   (name, signed count)
 #  passed     bucket -> signed count
@@ -143,7 +146,7 @@ CASES = [
         fen="4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
         anchors={"evaluate": 106},   # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
-        phase=0,
+        men=(0, 0, 0, 0),
         material=[("PAWN", 1)],
         psqt=[(PAWN, sq("e2"), 1), (KING, sq("e1"), 1), (KING, sq("e1"), -1)],
         passed={0: 1},  # no black pawns at all, so e2 passes: 6 - (52 >> 3) = 0
@@ -176,7 +179,7 @@ CASES = [
         fen="4k3/8/8/8/8/8/8/1N2K3 w - - 0 1",
         anchors={"evaluate": 254},   # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
-        phase=1,
+        men=(1, 0, 0, 0),
         material=[("KNIGHT", 1)],
         psqt=[(KNIGHT, sq("b1"), 1), (KING, sq("e1"), 1), (KING, sq("e1"), -1)],
         passed={},
@@ -199,7 +202,7 @@ CASES = [
         fen="4k3/8/8/8/8/8/8/2B1K3 w - - 0 1",
         anchors={"evaluate": 314},   # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
-        phase=1,
+        men=(0, 1, 0, 0),
         material=[("BISHOP", 1)],
         psqt=[(BISHOP, sq("c1"), 1), (KING, sq("e1"), 1), (KING, sq("e1"), -1)],
         passed={},
@@ -215,7 +218,7 @@ CASES = [
         # diagonals (d7 c6 b5 a4, f7 g6 h5) or in its zone; d2 is in e1's
         # zone, one defender
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=1, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={})},
-        mopup=None,  # S124: one phase unit, under the domain's two
+        mopup=None,  # S124: one minor, not past it as the domain needs
         cells={"w": None, "b": None},  # LONE
     ),
     dict(
@@ -224,7 +227,7 @@ CASES = [
         anchors={"evaluate": 777, "cheap": 814},   # test_evaluation.cpp "each piece is worth what the tables say";
         # test_search.cpp "a quiet position stands pat" and eight more sites
         stm="w",
-        phase=2,
+        men=(0, 0, 1, 0),
         material=[("ROOK", 1)],
         psqt=[(ROOK, sq("d1"), 1), (KING, sq("e1"), 1), (KING, sq("e1"), -1)],
         passed={},
@@ -242,7 +245,7 @@ CASES = [
         # white class on it, and e1, White's own: no safe check. d7 and d8,
         # in e8's zone, no black man defends: two weak squares
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 0], weak=2, defenders=0, storm={})},
-        # S124: Black lone on e8 against two phase units and no pawn; e8 is 0
+        # S124: Black lone on e8 against a rook, past a minor, and no pawn; e8 is 0
         # files from the e file and 3 ranks from the fifth, so centre 3; e1 to e8
         # is 7, so kings 14 - 7 = 7; no knight, so corner 0
         mopup=("w", 3, 7, 0),
@@ -253,7 +256,7 @@ CASES = [
         fen="4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
         anchors={"evaluate": 1347},  # test_evaluation.cpp "each piece is worth what the tables say"
         stm="w",
-        phase=4,
+        men=(0, 0, 0, 1),
         material=[("QUEEN", 1)],
         psqt=[(QUEEN, sq("d1"), 1), (KING, sq("e1"), 1), (KING, sq("e1"), -1)],
         passed={},
@@ -272,7 +275,7 @@ CASES = [
         # h5 and e2, empty, outside the ring and unguarded: three safe queen
         # checks. d7 and d8 are weak, as for the rook
         danger={"w": dict(checks=[0, 0, 0, 0], weak=0, defenders=0, storm={}), "b": dict(checks=[0, 0, 0, 3], weak=2, defenders=0, storm={})},
-        mopup=("w", 3, 7, 0),  # S124: as the rook's, four phase units
+        mopup=("w", 3, 7, 0),  # S124: as the rook's, a queen past a minor
         cells={"w": None, "b": None},  # LONE
     ),
     dict(
@@ -280,7 +283,7 @@ CASES = [
         fen="4k3/8/8/8/8/8/8/4K3 w - - 0 1",
         anchors={"evaluate": 0},
         stm="w",
-        phase=0,
+        men=(0, 0, 0, 0),
         material=[],
         psqt=[(KING, sq("e1"), 1), (KING, sq("e1"), -1)],
         passed={},
@@ -304,7 +307,7 @@ CASES = [
         fen="4R1k1/5ppp/8/8/q7/8/8/4R1K1 b - - 0 1",
         anchors={"evaluate": 271},   # test_search.cpp "a side in check may not stand pat"
         stm="b",
-        phase=8,  # two white rooks and one black queen
+        men=(0, 0, 2, 1),  # two white rooks and one black queen
         material=[("ROOK", 2), ("QUEEN", -1), ("PAWN", -3)],
         psqt=[
             (ROOK, sq("e8"), 1),
@@ -351,8 +354,8 @@ CASES = [
         danger={"w": dict(checks=[0, 0, 0, 3], weak=0, defenders=0, storm={}),
                 "b": dict(checks=[0, 0, 0, 0], weak=2, defenders=0, storm={})},
         mopup=None,  # S124: no lone king
-        # S124: White strong would read P 0 (no white pawn) and d = 4 - 4 = 0,
-        # two rooks against a queen: P=0 d<=0, cell 0. Black strong reads P 3,
+        # S124: White strong would read P 0 (no white pawn) and d = 0, two
+        # rooks weighing a queen in phase_value: P=0 d<=0, cell 0. Black strong reads P 3,
         # past two with no bishop a side: no cell. E1's sign picks
         cells={"w": 0, "b": None},
     ),
@@ -363,7 +366,7 @@ CASES = [
         fen="8/7k/8/8/8/8/R7/K7 b - - 3 2",
         anchors={"evaluate": -628},  # test_search.cpp "the losing side takes an available repetition"
         stm="b",
-        phase=2,
+        men=(0, 0, 1, 0),
         material=[("ROOK", 1)],
         psqt=[(ROOK, sq("a2"), 1), (KING, sq("a1"), 1), (KING, sq("h2"), -1)],
         passed={},
@@ -407,7 +410,7 @@ LEAVES = [
         fen="4rk2/8/8/8/8/8/8/3K4 b - - 1 1",
         anchors={},
         stm="b",
-        phase=2,
+        men=(0, 0, 1, 0),
         material=[("ROOK", -1)],
         psqt=[(ROOK, sq("e1"), -1), (KING, sq("f1"), -1), (KING, sq("d1"), 1)],
         passed={},
@@ -436,7 +439,7 @@ LEAVES = [
         fen="4rk2/8/8/8/8/8/3K4/8 b - - 1 1",
         anchors={},
         stm="b",
-        phase=2,
+        men=(0, 0, 1, 0),
         material=[("ROOK", -1)],
         psqt=[(ROOK, sq("e1"), -1), (KING, sq("f1"), -1), (KING, sq("d2"), 1)],
         passed={},
@@ -460,7 +463,7 @@ LEAVES = [
         fen="4rk2/8/8/8/8/8/8/5K2 b - - 1 1",
         anchors={},
         stm="b",
-        phase=2,
+        men=(0, 0, 1, 0),
         material=[("ROOK", -1)],
         psqt=[(ROOK, sq("e1"), -1), (KING, sq("f1"), -1), (KING, sq("f1"), 1)],
         passed={},
@@ -483,7 +486,7 @@ LEAVES = [
         fen="4rk2/8/8/8/8/8/5K2/8 b - - 1 1",
         anchors={},
         stm="b",
-        phase=2,
+        men=(0, 0, 1, 0),
         material=[("ROOK", -1)],
         psqt=[(ROOK, sq("e1"), -1), (KING, sq("f1"), -1), (KING, sq("f2"), 1)],
         passed={},
@@ -536,6 +539,19 @@ def weights(source):
     return w
 
 
+def phase_constants():
+    # The phase weights and their total, from the tree: the weights header a
+    # refit emits carries neither, and the phase is not fitted with the tables.
+    tables = open(os.path.join(REPO, "src", "eval_tables.hpp")).read()
+    found = re.findall(r"^static constexpr int phase_value\[6\] = \{([^}]*)\};", tables, re.M)
+    header = open(os.path.join(REPO, "src", "evaluation.hpp")).read()
+    total = re.findall(r"^#define GAME_PHASE_MAX (\d+)$", header, re.M)
+    if len(found) != 1 or len(total) != 1:
+        sys.exit("src/: expected one phase_value and one GAME_PHASE_MAX, found %d and %d"
+                 % (len(found), len(total)))
+    return [int(v) for v in found[0].split(",")], int(total[0])
+
+
 def lazy_eval_margin():
     # The engine clamps stage two at this parameter's shipped default; reading it
     # here keeps the script from clamping at a number the engine no longer uses
@@ -560,8 +576,8 @@ def trunc_div(numerator, denominator):
 
 
 def score(case, w, margin):
-    MAX = 24
-    phase = case["phase"]
+    MAX = w["GAME_PHASE_MAX"]
+    phase = min(MAX, sum(n * v for n, v in zip(case["men"], w["phase_value"][1:5])))
     endgame = MAX - phase
     stm = 1 if case["stm"] == "w" else -1
 
@@ -593,7 +609,7 @@ def score(case, w, margin):
 
     # S124: mop-up joins the same pair, signed for the side with men, and the
     # factor scales E1, the material and the pair's endgame half, inside the
-    # one division: (F X + (f - F) E1 (24 - phase)) / (24 F), the cell the one
+    # one division: (F X + (f - F) E1 (MAX - phase)) / (MAX F), the cell the one
     # E1's sign picks, none at E1 = 0
     mop_mg = mop_eg = 0
     if case["mopup"] is not None:
@@ -698,6 +714,7 @@ def score(case, w, margin):
 def main():
     source = sys.argv[1] if len(sys.argv) > 1 else None
     w = weights(source)
+    w["phase_value"], w["GAME_PHASE_MAX"] = phase_constants()
     margin = lazy_eval_margin()
     print("weights from %s" % (source or "src/eval_tables.hpp + src/evaluation.cpp"))
     print("stage two clamped at +/-%d, LAZY_EVAL_MARGIN in src/search_params.hpp" % margin)

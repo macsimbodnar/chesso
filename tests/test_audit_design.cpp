@@ -31,9 +31,9 @@
 //     same in both forms.
 //
 // The scales are written here from the definitions, not read from the
-// header: a piece value's or a tapered half's column is 24 times its
-// derivative, a scale factor's 24 F, the curve's 24 divisor / 2 in the local
-// form and 24 divisor / (2 x) in the shared one.
+// header: a piece value's or a tapered half's column is T times its
+// derivative, a scale factor's T F, the curve's T divisor / 2 in the local
+// form and T divisor / (2 x) in the shared one, T = GAME_PHASE_MAX.
 
 namespace
 {

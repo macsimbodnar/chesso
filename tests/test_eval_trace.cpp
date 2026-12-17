@@ -257,22 +257,22 @@ std::vector<std::string> positions_with_truncation_rows()
 // The bound the cases here hold a row to is tuner_trace::truncation_bound(),
 // per row, the one definition tools/truncation_scan reads too, so the scan
 // and these cases cannot disagree on a row's bound. S124, DEC-350 (1): a row
-// whose cell is off F divides stage one once by 24 F = 3072, which loses up
-// to 3071/3072 where taper()'s 24 lost 23/24, so its smooth and exact scores
-// part by at most 2 x 23/24 + 3071/3072 = 2.9163 with tempo at zero; a row at
-// F, every row of a landing at the identity, keeps 3 x 23/24 = 2.875. Fitted
-// tempo adds 23/24 to either. DEC-355: S122's curve is read off the row's own
-// difference, tuner_trace::curve_residual() C, the two kings' rounding losses
-// in T(x) through king safety's taper with their sign -- under 1, and exactly
-// 0 at the curve's seed -- so every row is held as |smooth - exact - C|,
-// tuner_trace::taperings_loss(), to the taperings' bound alone. Until
-// 2026-11-06 the curve added a flat 1 to the bound on every row while it was
-// live, looser than the error it bounds on every row and blind to a residual
-// under it (plants 9 and 10, the S124 step file); for a few hours that day it
-// added |C|, a bound that held but left 2|C| unused where C and the
+// whose cell is off F divides stage one once by M F, M = GAME_PHASE_MAX, which
+// loses up to (M F - 1) / (M F) where taper()'s M lost (M - 1) / M, so its
+// smooth and exact scores part by at most 2 (M - 1) / M + (M F - 1) / (M F)
+// with tempo at zero; a row at F, every row of a landing at the identity,
+// keeps 3 (M - 1) / M. Fitted tempo adds (M - 1) / M to either. DEC-355: S122's
+// curve is read off the row's own difference, tuner_trace::curve_residual() C,
+// the two kings' rounding losses in T(x) through king safety's taper with their
+// sign -- under 1, and exactly 0 at the curve's seed -- so every row is held as
+// |smooth - exact - C|, tuner_trace::taperings_loss(), to the taperings' bound
+// alone. Until 2026-11-06 the curve added a flat 1 to the bound on every row
+// while it was live, looser than the error it bounds on every row and blind to
+// a residual under it (plants 9 and 10, the S124 step file); for a few hours
+// that day it added |C|, a bound that held but left 2|C| unused where C and the
 // taperings' loss part in sign (the fast check's finding 2).
 //
-// That reading is exactly the taperings' loss, on the 1/24 lattice at F,
+// That reading is exactly the taperings' loss, on the 1/M lattice at F,
 // wherever stage two's clamp does not bind, and the difference itself at the
 // curve's seed.
 double taperings_loss(const dataset_t& data,
@@ -563,11 +563,12 @@ TEST_CASE_FIXTURE(trace_fixture_t,
 // (the S124 step file, adocs/data/S124_phase1_plants.sh).
 //
 // Beside it, the smooth score against the exact one at those cells, inside
-// DEC-350 (1)'s bound: a row in a cell divides once by 24 F = 3072, losing up
-// to 3071/3072 where taper()'s 24 lost 23/24, so with tempo at zero the
-// arithmetic maximum is 2 x 23/24 + 3071/3072 = 2.9163 on such a row and 3 x
-// 23/24 = 2.875 on any other, each with the row's own curve residual on top
-// (DEC-355, tuner_trace::truncation_bound()).
+// DEC-350 (1)'s bound: a row in a cell divides once by T F, T =
+// GAME_PHASE_MAX, losing up to (T F - 1) / (T F) where taper()'s T lost
+// (T - 1) / T, so with tempo at zero the arithmetic maximum is 2 (T - 1) / T +
+// (T F - 1) / (T F) on such a row and 3 (T - 1) / T on any other, each with
+// the row's own curve residual on top (DEC-355,
+// tuner_trace::truncation_bound()).
 TEST_CASE_FIXTURE(trace_fixture_t,
                   "the factor's integer arithmetic is reconstructed at cells "
                   "that move it")
@@ -593,10 +594,11 @@ TEST_CASE_FIXTURE(trace_fixture_t,
   // worst_scaled, each cell row's taperings_loss(), so a cell row passes it
   // exactly where it passes the bound a row at F would have in its place
   // (DEC-355), and by more than tuner_trace::LATTICE_MARGIN, which a row
-  // exactly at 69/24 does not (the fast check's finding 1).
+  // exactly at 3 (T - 1) / T does not (the fast check's finding 1).
   const bool tempo_unfitted = (tempo_mg == 0) && (tempo_eg == 0);
+  const double t = GAME_PHASE_MAX;
   const double plain_bound =
-      3.0 * 23.0 / 24.0 + (tempo_unfitted ? 0.0 : 23.0 / 24.0);
+      3.0 * (t - 1.0) / t + (tempo_unfitted ? 0.0 : (t - 1.0) / t);
   double worst_scaled = 0.0;
 
   size_t checked = 0;
@@ -1177,19 +1179,19 @@ TEST_CASE_FIXTURE(trace_fixture_t, "the positions reach every curve input")
 
 // What the fit descends against what the engine computes. The smooth score
 // drops the four truncating divisions, each of which loses under one
-// centipawn, so the two can part by at most 23/24 per division that rounds:
-// three while tempo ships at zero, whose division then truncates 0 / 24
-// exactly. Clamping is 1-Lipschitz and only narrows the gap. S122's curve adds
-// what its own truncations lose: each king's T truncates in each half, and the
-// two kings' losses in one half, one taken off and one added, go through king
-// safety's taper as that row's curve residual, under 1. The bound is the
-// one tests/test_eval_model.cpp held the mirror to until S276 (DEC-053), which
-// is the point: the trace's smooth score is the function the mirror computed.
-// Since S124 it is taken per row: a row whose scale factor is off F trades
-// taper()'s 23/24 for 3071/3072, DEC-350 (1)'s arithmetic; and since DEC-355
-// (2026-11-06) the curve's share is the row's own residual, not a flat 1 on
-// every row while the curve is live -- tuner_trace::truncation_bound(), the
-// definition tools/truncation_scan reads.
+// centipawn, so the two can part by at most (M - 1) / M per division that
+// rounds, M = GAME_PHASE_MAX: three while tempo ships at zero, whose division
+// then truncates 0 / M exactly. Clamping is 1-Lipschitz and only narrows the
+// gap. S122's curve adds what its own truncations lose: each king's T truncates
+// in each half, and the two kings' losses in one half, one taken off and one
+// added, go through king safety's taper as that row's curve residual, under 1.
+// The bound is the one tests/test_eval_model.cpp held the mirror to until S276
+// (DEC-053), which is the point: the trace's smooth score is the function the
+// mirror computed. Since S124 it is taken per row: a row whose scale factor is
+// off F trades taper()'s (M - 1) / M for (M F - 1) / (M F), DEC-350 (1)'s
+// arithmetic; and since DEC-355 (2026-11-06) the curve's share is the row's own
+// residual, not a flat 1 on every row while the curve is live --
+// tuner_trace::truncation_bound(), the definition tools/truncation_scan reads.
 TEST_CASE_FIXTURE(trace_fixture_t,
                   "the smooth score is within the truncation bound of the "
                   "exact one")
@@ -1202,10 +1204,11 @@ TEST_CASE_FIXTURE(trace_fixture_t,
 
   // Every position of the shared list, and since S083 the four pinned rows and
   // their mirrors, which no longer live in that list (below); since S124 the
-  // row that reaches past 3 x 23/24 when its cell is off F, and its mirror.
-  // The bound is per row since S124 (truncation_bound(), DEC-350 (1)): at the
-  // identity every row is at F and the bound is 3 x 23/24 throughout, with
-  // the row's curve residual on top since DEC-355.
+  // row that reaches past three taperings' loss when its cell is off F, and
+  // its mirror. The bound is per row since S124 (truncation_bound(), DEC-350
+  // (1)): at the identity every row is at F and the bound is 3 (T - 1) / T
+  // throughout, T = GAME_PHASE_MAX, with the row's curve residual on top since
+  // DEC-355.
   std::vector<std::string> fens = positions_with_truncation_rows();
   for (const std::string& fen : cell_truncation_positions) {
     fens.push_back(fen);
@@ -1261,30 +1264,30 @@ TEST_CASE_FIXTURE(trace_fixture_t,
 // exercising the bound and the tolerance is untested again.
 //
 // 2.0 is the threshold the arithmetic gives and not a round number. Each of
-// the three divisions loses less than one unit, at most 23/24, so two of them
-// together cannot reach past 46/24 = 1.9167. A residual over 2.0 = 48/24 is
-// therefore proof that all three divisions truncated on that position, which
-// is what "this position exercises the bound" means; a position below it may
-// be exercising only two. Every position pinned sits at 69/24 = 2.875, all
-// three losing their maximum at once.
+// the three divisions loses less than one unit, at most (T - 1) / T with
+// T = GAME_PHASE_MAX, so two of them together cannot reach 2.0. A residual
+// over 2.0 is therefore proof that all three divisions truncated on that
+// position, which is what "this position exercises the bound" means; a
+// position below it may be exercising only two. Every position pinned sits at
+// 3 (T - 1) / T, all three losing their maximum at once.
 //
 // The precondition is the tempo weights, because the count of *effective*
 // truncations depends on them: at tempo_mg == tempo_eg == 0 the tempo
-// division truncates 0 / 24 exactly and three of the four divisions can round,
-// bounding the gap at 3 x 23/24 = 2.875. Fit tempo to anything non-zero and
-// the fourth division starts rounding too, the bound becomes 4 x 23/24 =
-// 3.833, and the four pinned here have to be re-derived against it. S038; in
+// division truncates 0 / T exactly and three of the four divisions can round,
+// bounding the gap at 3 (T - 1) / T. Fit tempo to anything non-zero and the
+// fourth division starts rounding too, the bound becomes 4 (T - 1) / T, and
+// the four pinned here have to be re-derived against it. S038; in
 // tests/test_eval_model.cpp against the mirror's score until S276.
 //
 // **S122's curve is read per row (DEC-355, 2026-11-06).** Its four
 // truncations add that row's own curve residual, tuner_trace::curve_residual(),
 // so the difference less it is what the three taperings lost, and the numbers
-// are 2.0, 2.8 and 2.875 as written above, read on that: two taperings reach
-// at most 46/24 past the row's residual, and a row past 48/24 has all three
-// truncated. At the curve's seed the residual is zero and nothing is read
-// differently. From S122's landing to 2026-11-06 the curve took a flat 1 on
-// every row while live, so the proof read past 72/24 = 3.0 and the top clause
-// 3.6 against 3.875, the four picked past 3.0 by
+// are 2.0, 2.8 and 3 (T - 1) / T as written above, read on that: two
+// taperings reach under 2.0 past the row's residual, and a row past 2.0 has
+// all three truncated. At the curve's seed the residual is zero and nothing is
+// read differently. From S122's landing to 2026-11-06 the curve took a flat 1
+// on every row while live, so the proof read past 72/24 = 3.0 and the top
+// clause 3.6 against 3.875, the four picked past 3.0 by
 // adocs/data/S083_truncation_pick.py's S122 amendment.
 TEST_CASE_FIXTURE(trace_fixture_t,
                   "the pinned positions reach the truncation bound")
@@ -1295,8 +1298,8 @@ TEST_CASE_FIXTURE(trace_fixture_t,
 
   CHECK_MESSAGE(tempo_unfitted,
                 "tempo is fitted, so all four taperings can truncate: the "
-                "bound is now 4 x 23/24 = 3.833 and the four pinned positions "
-                "have to be re-derived against it");
+                "bound is now four taperings' loss and the four pinned "
+                "positions have to be re-derived against it");
 
   std::vector<double> params(tuner_layout::PARAM_COUNT, 0.0);
   tuner_layout::starting_params(params.data());

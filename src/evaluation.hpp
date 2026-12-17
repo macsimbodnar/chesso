@@ -634,8 +634,9 @@ void king_danger_counts(const board_t* board, king_danger_t* out);
 //             five material/table gauges stay null: c on a piece's value and
 //             c off its tables moves no E1 (DEC-350 (1)).
 //   strong    WHITE when E1 > 0, BLACK when E1 < 0, none at 0.
-//   npm[s]    a side's men in phase units, knight 1, bishop 1, rook 2, queen
-//             4 (phase_value), so no boundary below moves with a refit.
+//   npm[s]    a side's men in phase units, phase_value's, so the boundaries
+//             below move with phase_value and with nothing a refit fits; a
+//             minor is one knight's or bishop's.
 //   P, d      the strong side's pawns, and npm[strong] - npm[weak].
 //
 // A position's cell, the first that holds:
@@ -650,26 +651,26 @@ void king_danger_counts(const board_t* board, king_danger_t* out);
 //             PURE, no knight, rook or queen on the board, cell by P <= 2, 3
 //             to 4, >= 5; ROOK, one rook a side and no knight or queen, one
 //             cell; any other: no cell (the record's removed general case).
-//   PAWNS     a strong side with P <= 2: cell by P, 0 to 2, and d <= 0, 1,
-//             >= 2; P >= 3, or no strong side: no cell.
+//   PAWNS     a strong side with P <= 2: cell by P, 0 to 2, and d <= 0, d up
+//             to a minor, d past a minor; P >= 3, or no strong side: no cell.
 //
 // Thirteen cells, numbered ENDGAME_CELL_* below; ENDGAME_CELL_NONE is f = F.
 // The factor f_c, an integer in [0, F] with F = ENDGAME_SCALE_ONE = 128,
 // multiplies E1 inside stage one's one taper (reading A, stage two
 // untouched): stage one's integer is
 //
-//   material + (F X + (f_c - F) E1 (24 - phase)) / (24 F)
+//   material + (F X + (f_c - F) E1 (T - phase)) / (T F),  T = GAME_PHASE_MAX
 //
 // X being the numerator taper() divides, truncating once as taper() does, so
 // at f_c = F it is taper()'s integer exactly. F is unscaled, and f >= 0 never
 // flips E1's sign. 0 removes E1's share and no more: what stage one keeps is
-// (material + the pair's middlegame half) phase / 24, which is 0, a draw, at
+// (material + the pair's middlegame half) phase / T, which is 0, a draw, at
 // phase 0, a board of kings and pawns, and elsewhere only where the two
 // cancel. F is DEC-134 form (b): a unit of f moves the score by under E1 /
-// 128, under 8 cp up to E1 of 1000, and 24 F = 3072 is one constant divisor.
-// **The truncation bound moves once a cell leaves F**: 3072 loses up to
-// 3071/3072 where 24 lost 23/24 (DEC-350 (1); tests/test_eval_trace.cpp states
-// the arithmetic).
+// 128, under 8 cp up to E1 of 1000, and T F is one constant divisor.
+// **The truncation bound moves once a cell leaves F**: T F loses up to
+// (T F - 1) / (T F) where T lost (T - 1) / T; tests/test_eval_trace.cpp states
+// the arithmetic.
 //
 // **The cell is a function of the counts and of E1's sign**, and the sign
 // moves whenever a fit moves material or the tables, so the trace records
@@ -677,8 +678,8 @@ void king_danger_counts(const board_t* board, king_danger_t* out);
 // and the tuner picks by the sign it computes (tools/tuner_trace.hpp).
 //
 // Mop-up, in stage one's positional pair, signed for the side with men. Its
-// domain is a lone king against a side with no pawn and men of two phase
-// units or more, knights alone excepted. Its three counts, the side with
+// domain is a lone king against a side with no pawn and men of more phase
+// units than a minor, knights alone excepted. Its three counts, the side with
 // men's own:
 //
 //   centre    the lone king's Manhattan distance to the four centre squares,
@@ -1114,9 +1115,9 @@ void evaluate_expensive_terms(const board_t* board,
 // the parameters the tune build exposes over UCI. What it means stays here,
 // because it is a claim about the evaluation rather than about the search.
 
-// How far into the game the position is: 24 with a full set of pieces, 0 once
-// only kings and pawns remain. Tapered terms interpolate on it. Pawns and kings
-// do not count toward it, and promotions cannot push it above 24.
+// How far into the game the position is: GAME_PHASE_MAX with a full set of
+// pieces, 0 once only kings and pawns remain. Tapered terms interpolate on it.
+// Pawns and kings do not count toward it, and promotions cannot push it past.
 int game_phase(const board_t* board);
 
 #define GAME_PHASE_MAX 24

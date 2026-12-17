@@ -4,13 +4,13 @@
 //
 // `tests/test_eval_trace.cpp` pins four positions whose smooth score -- the one
 // the tuner descends, every taper exact in floating point -- and evaluate()'s
-// integer score part by 69/24 = 2.875, the arithmetic maximum of three
-// truncating divisions, so that the bound in "the smooth score is within the
-// truncation bound of the exact one" is asserted against positions that
-// actually reach it. Its comment states the rule this tool serves: **a
-// residual belongs to the weights, not to the position**, so the list is
-// re-measured whenever the constants are refitted rather than carried forward.
-// DEC-057.
+// integer score part by 3 (T - 1) / T, T = GAME_PHASE_MAX, the arithmetic
+// maximum of three truncating divisions, so that the bound in "the smooth score
+// is within the truncation bound of the exact one" is asserted against
+// positions that actually reach it. Its comment states the rule this tool
+// serves: **a residual belongs to the weights, not to the position**, so the
+// list is re-measured whenever the constants are refitted rather than carried
+// forward. DEC-057.
 //
 // It had been re-measured twice by hand, at S038 and at S065, each time from a
 // script in a session scratchpad that no longer exists -- the shape
@@ -31,13 +31,13 @@
 // the trace's factor and the engine's disagree -- a candidate cell recorded
 // wrong, the material left out of E1, the wrong divisor, the strong side
 // read from anything but E1 -- is refused here. On such a build the
-// positional division is by 24 F = 3072 on every row in a cell, losing up to
-// 3071/3072 where 24 lost 23/24, so the maximum on those rows is 2 x 23/24 +
-// 3071/3072 = 2.916 while tempo is zero; at F, every build that ships at its
-// identity, the factor is taper()'s integer and the maximum stays 2.875. A
-// stale pick is invisible here -- the scan reads at the engine's own weights,
-// where the stored and the current signs agree -- and the tuner's tests hold
-// that (tests/test_tuner_gradient.cpp).
+// positional division is by T F on every row in a cell, losing up to
+// (T F - 1) / (T F) where T lost (T - 1) / T, so the maximum on those rows is
+// 2 (T - 1) / T + (T F - 1) / (T F) while tempo is zero; at F, every build
+// that ships at its identity, the factor is taper()'s integer and the maximum
+// stays 3 (T - 1) / T. A stale pick is invisible here -- the scan reads at the
+// engine's own weights, where the stored and the current signs agree -- and the
+// tuner's tests hold that (tests/test_tuner_gradient.cpp).
 //
 // **It is S102's identity check too** (DEC-351 (8)): the outposts and space
 // sit in stage one's positional pair, so on a build whose weights are off
@@ -52,9 +52,9 @@
 // that row's tuner_trace::curve_residual() C into smooth - exact, under 1 in
 // size and zero at the curve's seed, so the number printed, counted past 2.0
 // and against --min, and reported as the worst, is |smooth - exact - C|,
-// tuner_trace::taperings_loss(): exactly what the taperings lost, on the 1/24
+// tuner_trace::taperings_loss(): exactly what the taperings lost, on the 1/T
 // lattice, wherever stage two's clamp does not bind, and bounded by the same
-// where it does, against 2.875 at F and 2.916 off F -- the reading and the
+// where it does, against the two maxima above -- the reading and the
 // bounds tests/test_eval_trace.cpp holds rows to. A row counts past 2.0 or
 // past --min only by more than tuner_trace::LATTICE_MARGIN, so a row exactly
 // on a lattice value is not counted past it by an ulp. From S122's landing to
@@ -112,6 +112,9 @@ std::string side_to_move_of(const std::string& fen)
 
 void usage()
 {
+  const double t = GAME_PHASE_MAX;
+  const double tf = GAME_PHASE_MAX * ENDGAME_SCALE_ONE;
+
   fprintf(stderr,
           "truncation_scan --data FILE [options]\n"
           "  --data FILE   a `fen result score phase` corpus, or one FEN per\n"
@@ -119,10 +122,12 @@ void usage()
           "  --min VALUE   print positions whose taperings' loss, the\n"
           "                difference less the row's signed curve residual,\n"
           "                passes this by more than 1e-6 (default 2.8; the\n"
-          "                maximum is 69/24 = 2.875, or 2.916 on a row whose\n"
+          "                maximum is %d/%d = %.3f, or %.3f on a row whose\n"
           "                scale factor is off F)\n"
           "  --limit N     stop after N rows (default 0, everything)\n"
-          "  --report N    print at most N hits (default 0, all of them)\n");
+          "  --report N    print at most N hits (default 0, all of them)\n",
+          3 * (GAME_PHASE_MAX - 1), GAME_PHASE_MAX, 3.0 * (t - 1.0) / t,
+          2.0 * (t - 1.0) / t + (tf - 1.0) / tf);
 }
 
 }  // namespace

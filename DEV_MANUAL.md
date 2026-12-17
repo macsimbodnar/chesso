@@ -422,9 +422,10 @@ be built; S274's, 2026-10-12, is the last on record before the gap. S302 ran
 
 **The workload is the part that decides whether PGO is worth anything.** It is a
 fixed-depth search — depth 10, `PGO_DEPTH` overrides — over **400 positions, 16
-from each of the 25 values of the engine's own `game_phase()`**, drawn from
-`adocs/data/S018_raw.tsv`, which is 13522 positions chesso actually reached in
-210 of its own games. The script prints the workload's size as it runs: the
+from each of the 25 values of the phase column `adocs/data/S018_raw.tsv`
+recorded**, the engine's own `game_phase()` under that file's phase weights;
+the file is 13522 positions chesso actually reached in 210 of its own games.
+The script prints the workload's size as it runs: the
 sum over the positions of the last `info ... nodes` each search reports, and
 the instrumented pass's wall time. It moves with every change to the search;
 on 2026-10-12 at `298788b` (S274) it read 21219197 nodes in 20 s. Two things

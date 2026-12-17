@@ -32,10 +32,10 @@
 // below: the same sum with every taper exact in floating point instead of
 // truncated, and the clamp kept. Truncation is dropped because a step function
 // has no derivative to descend; it moves a row by less than one centipawn per
-// taper that rounds, four at most (3 x 23/24 = 2.875 while tempo is zero, 4 x
-// 23/24 = 3.833 once it is not). The clamp is kept, and differentiated exactly
-// -- gradient() below has why, and that it reverses the treatment the tuner
-// had before S262.
+// taper that rounds, four at most (3 (T - 1) / T while tempo is zero,
+// 4 (T - 1) / T once it is not, T = GAME_PHASE_MAX). The clamp is kept, and
+// differentiated exactly -- gradient() below has why, and that it reverses the
+// treatment the tuner had before S262.
 //
 // S124's endgame scale factor (DEC-350 (5)) is a product, f_c times E1, and
 // carried here in full: the row's two candidate cells, a byte each, picked by
@@ -668,7 +668,7 @@ inline exact_parts_t exact_parts(const dataset_t& data,
   // S124's factor, the engine's integer form (src/evaluation.hpp): E1 is the
   // material and the positional endgame sum, its sign picks the cell, and
   // the factor's share joins taper()'s numerator before the one division by
-  // 24 F. Exactly taper()'s integer at f = F.
+  // GAME_PHASE_MAX F. Exactly taper()'s integer at f = F.
   parts.e1 = parts.material + eg[SITE_POSITIONAL];
   parts.cell = picked_cell(data, row, static_cast<double>(parts.e1));
 
@@ -716,7 +716,7 @@ inline int64_t exact_score(const dataset_t& data, size_t row, const int64_t* w)
 // (x^2 mod divisor) / divisor in each half where the smooth score keeps it, so
 // a half's two kings, one taken off and one added, leave d_h = the group's
 // signed difference of the two remainders over the divisor, and king safety's
-// taper turns them into C = (d_mg phase + d_eg (24 - phase)) / 24, under 1 in
+// taper turns them into C = (d_mg phase + d_eg (T - phase)) / T, under 1 in
 // size. Zero at the curve's seed, where both kings' x is the constant. Read
 // from the same side entries and the same x as exact_parts().
 inline double curve_residual(const dataset_t& data,
@@ -770,7 +770,7 @@ inline double curve_residual(const dataset_t& data,
 // What a row's taperings lost: |smooth - exact - C|, `smooth_less_exact` the
 // row's smooth score less its exact one and C its curve_residual(). Wherever
 // stage two's clamp does not bind it is exactly the taperings' loss, on the
-// 1/24 lattice at F; where the clamp binds it is bounded by the same
+// 1/T lattice at F; where the clamp binds it is bounded by the same
 // (truncation_bound(), below) and off the lattice. The reading
 // tests/test_eval_trace.cpp and tools/truncation_scan hold to that bound.
 inline double taperings_loss(const dataset_t& data,
@@ -780,25 +780,26 @@ inline double taperings_loss(const dataset_t& data,
 { return std::fabs(smooth_less_exact - curve_residual(data, row, w)); }
 
 
-// A reading past a value on the 1/24 lattice by no more than this is on it:
-// a row exactly at 69/24 reads past 2.875 by an ulp (the fast check's finding
-// 1, 2026-11-06), so a pick or a precondition that needs a row past a lattice
-// bound asks for this much more. adocs/data/S136_screen.py's margin.
+// A reading past a value on the 1/T lattice by no more than this is on it:
+// a row exactly at 3 (T - 1) / T reads past it by an ulp (the fast check's
+// finding 1, 2026-11-06), so a pick or a precondition that needs a row past a
+// lattice bound asks for this much more. adocs/data/S136_screen.py's margin.
 inline constexpr double LATTICE_MARGIN = 1e-6;
 
 
 // The most taperings_loss() can read on a row at integer weights `w`:
 // tests/test_eval_trace.cpp holds every row it reads to it and
 // tools/truncation_scan every corpus row, the one definition both read
-// (DEC-355). Each truncating taper loses under one unit, at most 23/24: three
-// while tempo's weights are zero, whose division then truncates 0 / 24
-// exactly, four once they are not (DEC-053). A row whose S124 cell is off F at
-// `w` divides stage one once by 24 F = 3072 and loses up to 3071/3072 there
-// in place of 23/24 (DEC-350 (1)). S122's curve is read off the difference
-// with its sign, not added to the bound. Where the clamp binds on both sides
-// the reading is |t_pos - C|, and on one side the clamp's integer step lies
-// between 0 and the clamped sum's own difference t + C, so the reading less
-// t_pos lies between -C and t: neither passes 23/24 + 46/24.
+// (DEC-355). Each truncating taper loses under one unit, at most (T - 1) / T,
+// T = GAME_PHASE_MAX: three while tempo's weights are zero, whose division
+// then truncates 0 / T exactly, four once they are not (DEC-053). A row whose
+// S124 cell is off F at `w` divides stage one once by T F and loses up to
+// (T F - 1) / (T F) there in place of (T - 1) / T (DEC-350 (1)). S122's curve
+// is read off the difference with its sign, not added to the bound. Where the
+// clamp binds on both sides the reading is |t_pos - C|, and on one side the
+// clamp's integer step lies between 0 and the clamped sum's own difference t +
+// C, so the reading less t_pos lies between -C and t: neither passes three
+// taperings' loss.
 inline double truncation_bound(const dataset_t& data,
                                size_t row,
                                const int64_t* w)
@@ -806,12 +807,14 @@ inline double truncation_bound(const dataset_t& data,
   const exact_parts_t parts = exact_parts(data, row, w);
   const bool tempo_unfitted = (w[tuner_layout::TEMPO_MG_BASE] == 0) &&
                               (w[tuner_layout::TEMPO_EG_BASE] == 0);
-  const double tempo = tempo_unfitted ? 0.0 : 23.0 / 24.0;
+  const double t = GAME_PHASE_MAX;
+  const double tf = GAME_PHASE_MAX * ENDGAME_SCALE_ONE;
+  const double tempo = tempo_unfitted ? 0.0 : (t - 1.0) / t;
   const bool off_f =
       parts.cell != eval_trace::NO_CELL &&
       w[tuner_layout::EGS_BASE + parts.cell] != ENDGAME_SCALE_ONE;
 
-  return (off_f ? 2.0 * 23.0 / 24.0 + 3071.0 / 3072.0 : 3.0 * 23.0 / 24.0) +
+  return (off_f ? 2.0 * (t - 1.0) / t + (tf - 1.0) / tf : 3.0 * (t - 1.0) / t) +
          tempo;
 }
 

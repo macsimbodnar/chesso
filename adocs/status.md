@@ -7,7 +7,7 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S398's close.
+Updated: 2026-12-17, by hand, at S426's first landing.
 
 ## Last close: 2026-12-17 08:41, S398
 
@@ -21,6 +21,8 @@ Updated: 2026-12-17, by hand, at S398's close.
 
 ## In progress
 
+- **S426**, the game-phase weights: the neutral change is in the tree; the pre-registration lands next, then one match of
+  12 to 20 hours decides the weights. The match waits for Q1, since S457's fit was made under today's weights.
 - **S385**, the provenance audit before the version: (1) to (5) read at `7f54092`; (6) is owed at the commit S392
   names.
 - **S403**, the gate on the MacBook's bash 3.2: owes items (13), S420's form and times, (14), `test_tuner_gradient`
@@ -29,8 +31,7 @@ Updated: 2026-12-17, by hand, at S398's close.
 
 ## Next
 
-- **On the machine:** S426 in three landings: the neutral change, the pre-registration, then one match of 12 to 20
-  hours that decides the weights and waits for Q1. The tuner's and the tests' fillers go on beside it; the harness
+- **On the machine:** S426's pre-registration, then its match. The tuner's and the tests' fillers go on beside it; the harness
   batch comes after the match, since it ends in an A/A.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
 - **Next free ids:** S464 and DEC-447; S462 is taken by S426's next landing. DEC-425 to DEC-439 stay

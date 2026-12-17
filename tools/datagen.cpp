@@ -171,12 +171,14 @@ std::atomic<uint64_t> incomplete{0};
 // (DEC-237): rows by the phase of the position written and the band the
 // sampled position's score falls in. A print and not a resampling. The bands
 // are reporting edges, not fitted values.
-constexpr int PHASE_BANDS = 5;  // 0-4, 5-9, 10-14, 15-19, 20-24
+// Five equal bands over 0 to GAME_PHASE_MAX, the last taking what is left.
+constexpr int PHASE_BANDS = 5;
+constexpr int PHASE_BAND_WIDTH = (GAME_PHASE_MAX + 1) / PHASE_BANDS;
 constexpr int SCORE_BANDS = 5;  // |score| below 50, 150, 300, 600, the rest
 constexpr int SCORE_BAND_EDGES[SCORE_BANDS - 1] = {50, 150, 300, 600};
 
 int phase_band(int phase)
-{ return std::min(std::max(phase, 0) / 5, PHASE_BANDS - 1); }
+{ return std::min(std::max(phase, 0) / PHASE_BAND_WIDTH, PHASE_BANDS - 1); }
 
 int score_band(int score)
 {
@@ -841,8 +843,10 @@ int main(int argc, char** argv)
             KIND_NAMES[kind], "phase", "<50", "<150", "<300", "<600", "rest");
 
     for (int phase = 0; phase < PHASE_BANDS; ++phase) {
-      fprintf(stderr, "  %5d to %2d", phase * 5,
-              (phase == PHASE_BANDS - 1) ? GAME_PHASE_MAX : phase * 5 + 4);
+      fprintf(stderr, "  %5d to %2d", phase * PHASE_BAND_WIDTH,
+              (phase == PHASE_BANDS - 1)
+                  ? GAME_PHASE_MAX
+                  : phase * PHASE_BAND_WIDTH + PHASE_BAND_WIDTH - 1);
 
       for (int band = 0; band < SCORE_BANDS; ++band) {
         fprintf(stderr, " %10" PRIu64, stats.coverage[phase][band].load());

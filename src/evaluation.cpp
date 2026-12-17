@@ -2382,11 +2382,11 @@ static constexpr int stage_one_with_mopup =
 static_assert(stage_one_with_mopup <= 32767,
               "stage one's packed sum with mop-up can overflow a 16-bit half");
 
-// The factor's numerator, F X + (f - F) E1 (24 - phase), in int32: |X| is at
-// most 24 times a half's bound and |E1| at most fifteen of the dearest piece
-// and a half, the most a side beside its king can hold and the pair, so the
-// sum stays under 2^31 with room to spare at any weights the asserts above
-// admit.
+// The factor's numerator, F X + (f - F) E1 (T - phase) with T =
+// GAME_PHASE_MAX, in int32: |X| is at most T times a half's bound and |E1| at
+// most fifteen of the dearest piece and a half, the most a side beside its
+// king can hold and the pair, so the sum stays under 2^31 with room to spare
+// at any weights the asserts above admit.
 static_assert(
     int64_t{ENDGAME_SCALE_ONE} * GAME_PHASE_MAX *
             (int64_t{stage_one_with_mopup} +
@@ -2401,14 +2401,27 @@ static inline bool one_square(bb_t squares)
 { return squares != 0 && (squares & (squares - 1)) == 0; }
 
 
-// A side's men in phase units, phase_value's: knight 1, bishop 1, rook 2,
-// queen 4. `base` is the side's W_PAWN or B_PAWN.
+// One definition of the phase: the start's men come to the whole of it.
+static_assert(2 * (2 * phase_value[W_KNIGHT] + 2 * phase_value[W_BISHOP] +
+                   2 * phase_value[W_ROOK] + phase_value[W_QUEEN]) ==
+                  GAME_PHASE_MAX,
+              "GAME_PHASE_MAX is not the start's sum of phase_value");
+
+// A minor's weight in phase units. Mop-up's gate and the endgame cells read a
+// side's men against it, so a knight and a bishop must weigh the same.
+static constexpr int MINOR_UNITS = phase_value[W_KNIGHT];
+static_assert(phase_value[W_BISHOP] == MINOR_UNITS,
+              "a knight and a bishop weigh differently in the phase");
+
+
+// A side's men in phase units, phase_value's. `base` is the side's W_PAWN or
+// B_PAWN.
 static inline int men_in_phase_units(const bb_t* bitboards, int base)
 {
-  return count_bits(bitboards[base + W_KNIGHT]) +
-         count_bits(bitboards[base + W_BISHOP]) +
-         2 * count_bits(bitboards[base + W_ROOK]) +
-         4 * count_bits(bitboards[base + W_QUEEN]);
+  return phase_value[W_KNIGHT] * count_bits(bitboards[base + W_KNIGHT]) +
+         phase_value[W_BISHOP] * count_bits(bitboards[base + W_BISHOP]) +
+         phase_value[W_ROOK] * count_bits(bitboards[base + W_ROOK]) +
+         phase_value[W_QUEEN] * count_bits(bitboards[base + W_QUEEN]);
 }
 
 
@@ -2465,7 +2478,7 @@ static inline int endgame_cell(const board_t* board, int strong)
 
   const int d =
       men_in_phase_units(bitboards, own) - men_in_phase_units(bitboards, other);
-  const int column = (d <= 0) ? 0 : ((d == 1) ? 1 : 2);
+  const int column = (d <= 0) ? 0 : ((d <= MINOR_UNITS) ? 1 : 2);
 
   return ENDGAME_CELL_P0_D0 + 3 * pawns + column;
 }
@@ -2508,7 +2521,7 @@ static inline int mopup_counts(const board_t* board,
   const int knights = count_bits(bitboards[base + W_KNIGHT]);
   const int units = men_in_phase_units(bitboards, base);
 
-  if (units < 2 || units == knights) { return -1; }
+  if (units <= MINOR_UNITS || units == knights * MINOR_UNITS) { return -1; }
 
   const int lone = get_lsb_index(bitboards[white_lone ? W_KING : B_KING]);
   const int own = get_lsb_index(bitboards[base + W_KING]);
@@ -2520,7 +2533,7 @@ static inline int mopup_counts(const board_t* board,
   // King, bishop and knight alone: a8 and h1 are on one_colour, h8 and a1
   // are not.
   const bb_t bishop = bitboards[base + W_BISHOP];
-  if (knights == 1 && units == 2 && one_square(bishop)) {
+  if (knights == 1 && units == 2 * MINOR_UNITS && one_square(bishop)) {
     const bool on_one = (bishop & one_colour) != 0;
     const int nearer = on_one
                            ? std::min(chebyshev(lone, a8), chebyshev(lone, h1))
@@ -2553,11 +2566,11 @@ static inline int mopup_counts(const board_t* board,
 
 
 // Stage one's positional integer with the factor: taper()'s numerator X and
-// E1's share, one division by 24 F, as src/evaluation.hpp writes it. The pick
-// is one expression for both libraries, so the line the trace build's identity
-// checks is the line the shipped engine runs; the trace build only records both
-// candidates beside it. Unneeded in the engine library while every cell's
-// factor is F, its identity; clang says so unless told.
+// E1's share, one division by GAME_PHASE_MAX F, as src/evaluation.hpp writes
+// it. The pick is one expression for both libraries, so the line the trace
+// build's identity checks is the line the shipped engine runs; the trace build
+// only records both candidates beside it. Unneeded in the engine library while
+// every cell's factor is F, its identity; clang says so unless told.
 [[maybe_unused]] static inline int scaled_taper(const board_t* board,
                                                 score_t pair,
                                                 int phase)
@@ -2661,7 +2674,7 @@ static inline int cheap_score(const board_t* board, const pawn_entry_t* entry)
   // Summed into the accumulated pair before the interpolation rather than
   // tapered on its own. One integer division instead of two, on a function that
   // costs 1.36 ns in total, and one truncation towards zero instead of two --
-  // which keeps one more 23/24 out of the bound test_eval_trace holds the
+  // which keeps one more truncation out of the bound test_eval_trace holds the
   // tuner's smooth score to. Both are packed, so the sum is one add and taper()
   // takes the halves apart after it.
   //
@@ -2691,14 +2704,14 @@ static inline int cheap_score(const board_t* board, const pawn_entry_t* entry)
   // score and one truncation cheaper -- the comment over the pair above is
   // exactly that argument, made for the pawn terms -- and it is not done here.
   // It would entangle this term's truncation with the board's: the two sides'
-  // scores would then sum to trunc((P + T) / 24) - trunc((P - T) / 24), which
-  // is not twice the bonus, so the one property this term can be tested on
-  // stops being exactly true. See test_eval_model, "the move is worth the same
-  // to either side".
+  // scores would then sum to trunc((P + T) / M) - trunc((P - T) / M), M being
+  // GAME_PHASE_MAX, which is not twice the bonus, so the one property this
+  // term can be tested on stops being exactly true. See test_eval_model, "the
+  // move is worth the same to either side".
   //
   // What that costs is a second truncating division, under one centipawn more
-  // against the tuner's smooth score -- test_eval_trace's bound is 3 x 23/24
-  // with tempo at zero and 4 x 23/24 fitted -- and seven instructions,
+  // against the tuner's smooth score -- test_eval_trace's bound is three
+  // truncations with tempo at zero and four fitted -- and seven instructions,
   // measured: evaluate_cheap() disassembles to 164 at these zero weights and
   // 171 with them forced, the extra six being the taper and only one of them
   // the add. At zero the compiler deletes all seven, DEC-047, which is why the
