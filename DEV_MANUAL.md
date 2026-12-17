@@ -1223,6 +1223,55 @@ starts it** (S418), in three respects its caller's environment used to reach.
   test or gate notices. A test or tool run by hand without `-B` still writes
   them.
 
+**Nor does the caller's git configuration reach a sandbox** (S420). Every fast
+test that makes a sandbox repository, but the two named below, runs its git,
+and the programs it starts, with **`GIT_CONFIG_GLOBAL=/dev/null` and
+`GIT_CONFIG_NOSYSTEM=1`**, the form `tests/test_src_starts_no_process.py` has:
+exported at the top of each shell test and set in `os.environ` at the top of
+each Python test, beside S418's unset, and at the start of the self-test of the
+four `adocs/data/` scripts above; `tests/test_src_starts_no_process.py` and
+`tests/test_object_identity.py` pass it with each git call. On the tree before
+it (`c1f26a2`, 103 fast tests), in a scratch clone, a global file holding an
+identity and `core.hooksPath` at hooks that fail turned 32 of 103 fast tests
+red, one with `commit.gpgSign=true` and no key 29, and one with a
+`core.attributesFile` filter 24; on the tree after it, none, and no hook or
+filter ran. Each sandbox sets the identity it commits under itself (on the tree
+before it the suite was green with a global file holding only
+`user.useConfigOnly=true`), and no verdict moved with `init.defaultBranch`.
+`tests/test_build_info_freshness.sh` keeps its own form, `HOME` and
+`XDG_CONFIG_HOME` in its sandbox and `git init --template=` an empty
+directory, which also keeps the default attribute and ignore files and a
+caller's template, listed below, out of its sandbox; `adocs/data/S358_archive_table.py` builds
+git's whole environment, `GIT_ATTR_NOSYSTEM=1` among it. Five tests run git on
+the source checkout only. Four of them (`test_s331_measure`,
+`test_plan_touches`, `test_plan_citations`, `test_plan_citation_freshness`)
+read the caller's configuration as before, and so do `tools/gate.sh`,
+`fastchess.sh` and `rating.sh` when run by hand; the fifth,
+`test_mutant_anchors`, is `tests/test_mutation_check.py`'s `MutantAnchorsTest`
+and runs its `git rev-parse` calls under that file's form. **Not held**
+(probed at S420, git 2.43), each with what would hold it: the default
+attribute and ignore files, `$XDG_CONFIG_HOME/git/attributes` and `ignore`, or
+`$HOME/.config/git/attributes` and `ignore` without `XDG_CONFIG_HOME`, still
+read (held by `HOME` and `XDG_CONFIG_HOME` at a sandbox directory); the system
+attributes file, which `git var GIT_ATTR_SYSTEM` still names under the form
+(`/etc/gitattributes`, absent on the workstation; held by
+`GIT_ATTR_NOSYSTEM=1`, which makes it print nothing); a caller's
+`GIT_TEMPLATE_DIR`, which `git rev-parse --local-env-vars` does not list, so
+`git init` still copies its template's hooks and `config` into a sandbox (a
+template's failing `pre-commit` hook failed the sandbox's commit, and its
+`user.name` was read from `.git/config`; held by unsetting the variable or by
+`git init --template=`), while an `init.templateDir` in a global file is held,
+the file not being read; and a wrapper named `git` earlier on `PATH`, which
+still runs (held only by a `PATH` of the test's own). S420 does not extend the
+form to these: its accepts name the form, and another form is a new design
+that needs its own control. Not probed: `GIT_EXEC_PATH`, and a git older than
+2.32: git's release notes for 2.32.0 introduce `GIT_CONFIG_GLOBAL`. On the MacBook, whose global
+configuration sets `commit.gpgsign true`, every sandbox commit was signed,
+about 0.19 s a commit (`adocs/data/S403_signing.txt`), and S440's times for the
+parts of `tests/test_fastchess_script.sh` were taken so; the form keeps that
+key out of the sandboxes as it kept `commit.gpgSign` out of the probe above,
+which S403's item (13) reads on the MacBook.
+
 ### The gate, `tools/gate.sh`
 
 One command runs the TESTS rule's whole chain and then checks the commit's

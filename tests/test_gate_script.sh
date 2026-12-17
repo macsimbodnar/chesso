@@ -401,6 +401,9 @@ set -uo pipefail
 # The caller's repository stays out (S418): every variable git lists as naming
 # a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
 unset $(git rev-parse --local-env-vars)
+# And none of the caller's git configuration (S420): no global and no system
+# file, for git here and in every program this starts. DEV_MANUAL.md, "Test".
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 
 gate_script="${1:?path to gate.sh}"
 part="${2:-all}"
@@ -4553,12 +4556,11 @@ else
     esac
     [[ -e "$tmp/repo8/$path" ]] || echo "tree $path" > "$tmp/repo8/$path"
   done
-  # Without the fsync a caller's git config may ask for each object
-  # (core.fsync=added made this add take 7 s on one machine). The empty
-  # commit on top keeps the gate by ref from sizing every planted file.
-  r8 -c core.fsync=none add -- adocs
-  r8 -c core.fsync=none commit -q -m "the tree's names in each class"
-  r8 -c core.fsync=none commit -q --allow-empty -m "after the tree's names"
+  # The empty commit on top keeps the gate by ref from sizing every
+  # planted file.
+  r8 add -- adocs
+  r8 commit -q -m "the tree's names in each class"
+  r8 commit -q --allow-empty -m "after the tree's names"
   if [[ -n "$(r8 status --porcelain --untracked-files=no)" ]]; then
     fail "74/tree precondition: the sandbox is not clean after committing the tree's names"
   fi

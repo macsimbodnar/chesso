@@ -1346,6 +1346,9 @@ def self_test(argv):
     for name in subprocess.run(['git', 'rev-parse', '--local-env-vars'], check=True,
                                stdout=subprocess.PIPE, text=True).stdout.split():
         os.environ.pop(name, None)
+    # And none of the caller's git configuration (S420): no global and no system file, for
+    # git here and in every program the self-test starts. DEV_MANUAL.md, "Test".
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
     try:
         import chess  # noqa: F401
     except ImportError:

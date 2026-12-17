@@ -479,7 +479,7 @@ for name, digest in (
         ('S380_e1_sixteen.txt',
          '9b44453f10a1b8f7ff4c6b1021e2fd14828578b868dce73103f451fbd83ed376'),
         ('S380_causes.py',
-         'cfaac3b52044238c5dc8adcc47c8054a161b8e165baf3fb5900355c1ff41d20c'),
+         '202e72ff1f9a46408f86457eb8d7d01d1cb84d8e92d03c5e04bf64e51d9af36e'),
         ('S152_probe_fabchess.txt',
          '1ddd72797fce7721d9f8f903b2de17fa1b0dd09a48d6a9dca05f9d3594eff729'),
         ('S152_probe_nawito.txt',

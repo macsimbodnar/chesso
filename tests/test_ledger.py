@@ -32,6 +32,9 @@ import unittest
 for _name in subprocess.run(["git", "rev-parse", "--local-env-vars"], check=True,
                             stdout=subprocess.PIPE, text=True).stdout.split():
     os.environ.pop(_name, None)
+# And none of the caller's git configuration (S420): no global and no system
+# file, for git here and in every program this starts. DEV_MANUAL.md, "Test".
+os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(ROOT, "tools", "ledger.py")

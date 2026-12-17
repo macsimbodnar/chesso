@@ -133,6 +133,9 @@ set -uo pipefail
 # The caller's repository stays out (S418): every variable git lists as naming
 # a repository is cleared before anything here runs git. DEV_MANUAL.md, "Test".
 unset $(git rev-parse --local-env-vars)
+# And none of the caller's git configuration (S420): no global and no system
+# file, for git here and in every program this starts. DEV_MANUAL.md, "Test".
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 
 script_under_test="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/fastchess.sh}"
 part="${2:-all}"

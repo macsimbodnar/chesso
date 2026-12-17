@@ -2790,6 +2790,9 @@ def self_test(keep=None):
     for name in subprocess.run(['git', 'rev-parse', '--local-env-vars'], check=True,
                                stdout=subprocess.PIPE, text=True).stdout.split():
         os.environ.pop(name, None)
+    # And none of the caller's git configuration (S420): no global and no system file, for
+    # git here and in every program the self-test starts. DEV_MANUAL.md, "Test".
+    os.environ.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
     saved = (B, PERM_DRAWS, PERM_ALL_MAX, dict(ROUNDS))
     B = 40
     ROUNDS.update({'e1-nine': 20, 'e1-seven': 20, 'e2': 25, 'e3': 25})   # planted stages, small

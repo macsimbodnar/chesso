@@ -538,3 +538,42 @@ worktree's first configure and build stand nearest); no repeat of a timing beyon
 that holds S422 -- a MacBook reading the workstation cannot take; and item (13) once S420's landing writes it. The
 `DEV_MANUAL.md` sentences the pre-registration and accept (5) owe are written in this commit. The `done:` stamp is
 therefore not written.
+
+## Amendment, 2026-12-11 (S420, by the coordinator's brief), placed after (14) at S420's landing
+
+One item added, the (13) the amendment above leaves to S420's landing; it stands after (14) because (14) came in
+at the merge. Nothing above is changed.
+
+- (13) S420 gave every fast test that commits in a sandbox `GIT_CONFIG_GLOBAL=/dev/null` and
+  `GIT_CONFIG_NOSYSTEM=1`: exported at the top of `tests/test_gate_script.sh`, `test_audit_gate_script.sh`,
+  `test_fastchess_script.sh` (above its part table, so its four parts and `all` all run under it),
+  `test_rating_script.sh` and `test_clang_format_script.sh`, set in `os.environ` in `tests/test_mutation_check.py`,
+  `test_ledger.py` and `test_s380_stage.py` and at the start of the self-tests of `adocs/data/S379_census.py`,
+  `S379_oracle.py`, `S379_classify.py` and `S380_causes.py`. It was read on the workstation only, bash 5.2, GNU
+  tools and git 2.43. **Already read on the MacBook, before S420, by this step's session of 2026-12-10**
+  (`adocs/data/S403_signing.txt`, `S403_readings.txt`): git 2.54.0 (Apple Git-157), so `GIT_CONFIG_GLOBAL`,
+  which git's release notes for 2.32.0 introduce, is known to it; the global configuration sets
+  `commit.gpgsign true` with `gpg.program` at Homebrew's gpg 2.5.24, and every sandbox commit of the fast tests
+  was signed, without a prompt, about 0.19 s a commit (ten in 1.99 s against 0.13 s with `-c
+  commit.gpgsign=false`), 5 in the gate test's `probe` part and 88 in `tests/test_fastchess_script.sh`; and (12)'s
+  `git -c core.fsync=none` gave no warning there. S420 removed those three uses from case 74, so that form drops
+  out of (12)'s list. **Still owed there, on a tree that holds S420**, the tree's sha recorded first: (a) the
+  form holds on the Mac's git, read at the global scope alone (`--global`), so that the checkout's own
+  configuration cannot answer for it: in a scratch directory under `.tuning/`, a file `g.cfg` holding `[user]
+  name = FromGlobal`, `env GIT_CONFIG_GLOBAL=$PWD/g.cfg git config --global --show-origin --get user.name` prints
+  `file:<that directory>/g.cfg`, a tab and `FromGlobal`, and exits 0 (the control), and `env
+  GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 git config --global --show-origin --get user.name` prints
+  nothing and exits 1; then `git config --global --get commit.gpgsign` with the owner's configuration as it is
+  prints `true` and exits 0, and `env GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 git config --global --get
+  commit.gpgsign` prints nothing and exits 1 (read so on the workstation's git 2.43 at S420's carry-over); (b) the signing gone: `adocs/data/S403_signing.sh`'s (b) readings again, `GIT_TRACE` counting the `gpg`
+  git starts in the `probe` part and in the whole of `tests/test_fastchess_script.sh` (the script runs it with no
+  part, which is `all`), none expected, where the session above counted 5 and 88; (c) the fast label in both builds with the owner's
+  configuration as it is, the line `100% tests passed, ...` and the skips recorded (S440's three expected), and
+  the times of the four `test_fastchess_*` entries, `test_ledger` and `test_mutation_check` set beside
+  `adocs/data/S440_suite.txt`'s, and of `test_gate_names` to `test_gate_names4` beside (12)'s 14.3 to 14.4 s and
+  S440's 12.1 to 12.3 s, read and not asserted; (d) whether `~/.config/git/attributes` or
+  `~/.config/git/ignore` exists there, by listing and not by reading, since S420 does not hold them
+  (`DEV_MANUAL.md`, "Nor does the caller's git configuration reach a sandbox"). The new shell is one line, `export
+  GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1`, a form bash 3.2 has; no BSD tool is added. Each output and
+  exit is recorded under `adocs/data/` beside the others and named in the step file. A red outcome, or a `gpg`
+  start counted in (b), comes back to the coordinator before the Mac's next gated commit, as (4) does.
