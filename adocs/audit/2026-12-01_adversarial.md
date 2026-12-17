@@ -360,7 +360,7 @@ the clock only when the side to move is not mated. Register the test.
 
 ### 2026-12-01_adversarial-F07 — low — a FEN fullmove number above 65535 is truncated without a word
 
-Status: planned -- S353
+Status: closed -- S353, 2026-12-17: `load_FEN` refuses a fullmove number above 65535 instead of cutting it to 16 bits; tests/test_audit_fen_numeric_fields.cpp, red at `59377168` in 2 of 3 cases, green. Previously: planned -- S353
 
 **Evidence.** `src/bitboard.cpp:2180`:
 `board->fullmove_counter = static_cast<int>(std::stoul(full_move));` into a

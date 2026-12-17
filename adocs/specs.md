@@ -396,6 +396,11 @@ saturates at 255** rather than wrapping: 256 reversible plies took it to 0 and
 switched off the `>= 100` fifty-move test and `classify_repetition()`'s window
 together (F17); the field stays 8 bits because `history_entry_t` is exactly 16
 bytes (DEC-208), and `load_FEN` still refuses a clock above 255.
+**A fullmove number above 65535 is refused too, since S353**: `board_t`
+holds it in 16 bits and `load_FEN` cut a larger one to its low bits without
+a word, so 70000 loaded as 4464 (2026-12-01_adversarial-F07). The field is
+not widened, so no struct changes; both clocks are read as digits only, and a
+refusal is `position fen`'s `does not load`.
 
 **A `moves` list is never applied to a board the line did not load, since
 2026-12-17, S351.** The bases are `startpos`, `fen` with its fields, and the

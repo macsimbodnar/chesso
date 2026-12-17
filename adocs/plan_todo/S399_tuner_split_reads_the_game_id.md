@@ -1,7 +1,7 @@
 id:         S399
 goal:       `game_starts()` starts the tuner's game blocks where datagen's game id changes as well as where the ply does not rise, so two consecutive games are never counted or split as one
 accepts:    (1) the defect first, observed and not assumed: a minimized test in `tests/test_tuner_split.cpp`, two games of two rows each under two ids, the second game's first ply above the first game's last, asserts two blocks and is seen red on this step's starting tree (one block) before the fix; (2) `parse_line` reads datagen's game id column where the row carries one and `dataset_t` keeps it beside the ply; `game_starts` starts a block where the id changes between consecutive rows or the ply does not rise, and on the ply alone where the corpus carries no id, with S066's existing cases green unchanged; the id is read for its change only, never as a game's name, so two pools that number their games from 0 alike are still cut, as `tools/margin_census.cpp` defines a game; (3) the count the tuner prints equals the corpus's distinct game ids on S126's L2 corpus, the shipped fit's: 132716 (132713 today), shown by the header the tuner prints on it with no fit kept, the awk counts below re-run beside it; as a second check, 137618 on DEC-373's corpus (137614 today); (4) what the three merged pairs changed in S126's shipped fit is stated in the stamp, from the code by symbol and that fit's own log: it ran under `--holdout`, and there `main` in `tools/tuner.cpp` trains on every corpus row and reads the blocks only for `starts.size()` in its header, so the merges changed no row it fitted on; the fit is not re-run and no shipped constant moves; (5) `tools/tuner_split.hpp`'s header, which says the corpus carries no game id, says what is read now; (6) the fast suite green in both builds
-touches:    tools/tuner_split.hpp (`game_starts`), tools/tuner_trace.hpp (`line_t`, `parse_line`, `dataset_t`), tools/tuner.cpp (the `game_starts` call), tests/test_tuner_split.cpp, DEV_MANUAL.md where it describes the split
+touches:    tools/tuner_split.hpp (`game_starts`, `row_ply`), tools/tuner_trace.hpp (`line_t`, `parse_line`, `dataset_t`), tools/tuner.cpp (the `game_starts` call), tests/test_tuner_split.cpp, DEV_MANUAL.md where it describes the split
 excludes:   any re-fit, and any change to a shipped constant; S365's option parser; datagen's row format; `tools/margin_census.cpp`, which already reads the id
 decisions:  DEC-171
 closes:
@@ -69,3 +69,8 @@ that cut by block; whether a merged pair falls in those rows is unmeasured, and 
 not a candidate. Under the by-game split a merged pair is one indivisible block that lands wholly on one side. That
 coarsens the split by 3 of 132716 games on the L2 corpus (0.0023 %) and contaminates nothing; the rows held out can
 differ by those games' rows. It closes inside its block, beside S365 and S394.
+
+**Amended 2026-12-17 by S353.** `row_ply()` reads a row's fullmove field with `atoi`, which stops at the first bad
+character, takes a sign and is undefined past `INT_MAX`. This step also reads it whole, by the digit loop `row_ply()`
+uses for the ply column, or refuses the row; `parse_line`'s `atoi` and `atof` beside it are the same class and are
+named. Inert today: `tools/tuner_trace.hpp` passes every row through `load_FEN` after `parse_line`.

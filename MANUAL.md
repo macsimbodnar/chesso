@@ -372,8 +372,13 @@ accept too; reading stops at `moves`. A FEN with fewer than four fields, or one
 that does not load, is **refused and ends the command there**, with the engine
 on the position it had -- board, history and every move applied since the last
 `position` -- so the moves after a refused FEN are never applied to a board they
-were not meant for. The refusal is one `info string` line on stdout, in one of
-the six shapes below -- two from S176, two from S208 and two from S223:
+were not meant for. The two clocks are digits only, no sign. A fullmove number
+of 0 does not load, and neither does a halfmove clock above 255 or a fullmove
+number above 65535: the board holds the clocks in 8 and 16 bits, and a number
+they cannot hold is refused, never cut down. Until S353 a larger fullmove number
+was cut to its low 16 bits, so 70000 loaded as 4464 without a word. The refusal
+is one `info string` line on stdout, in one of the six shapes below -- two from
+S176, two from S208 and two from S223:
 
 ```
 info string refused [position fen] <fen>, fewer than four fields

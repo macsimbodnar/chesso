@@ -2177,7 +2177,16 @@ bool load_FEN(const std::string& FEN, game_t* game, std::string* reason)
   }
 
   try {
-    board->fullmove_counter = static_cast<int>(std::stoul(full_move));
+    const unsigned long number = std::stoul(full_move);
+
+    // The field is 16 bits: a larger number is refused, never truncated.
+    if (number > UINT16_MAX) {
+      LOG_E << "Fullmove number out of range [" << full_move
+            << "]. FEN: " << FEN << END_E;
+      return false;
+    }
+
+    board->fullmove_counter = static_cast<uint16_t>(number);
   } catch (std::exception& e) {
     LOG_E << "Can't convert Fullmove number to integer. What: "
           << std::string(e.what()) << " FEN: " << FEN << END_E;

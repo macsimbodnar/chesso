@@ -406,6 +406,14 @@ add_doctest_target(test_audit_position_unknown_base)
 # waits out a 3 s rescue by design, so it is a fast test like the rest.
 add_doctest_target(test_audit_tab_separator)
 
+# S353: a FEN's numeric fields are read whole or refused.
+# 2026-12-01_adversarial-F07 -- load_FEN() stored the fullmove number through a
+# cast into its 16-bit field, so 70000 loaded as 4464 without a word. S353 wrote
+# this file before the fix and observed it red at 59377168: the audit's case and
+# a table over every numeric field, each row through load_FEN() and `position
+# fen`. No dataset and no search, so it is a fast test like the rest.
+add_doctest_target(test_audit_fen_numeric_fields)
+
 # S190: INV-2 and INV-4 in the Release gate. Both gated builds are Release, so
 # the assert(squares_match_bitboards) / assert(eval_accumulators_match) pairs in
 # src/bitboard.cpp are dead in the only builds the gate runs, and neither
