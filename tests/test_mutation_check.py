@@ -318,6 +318,15 @@ class Sandbox:
 
     def __init__(self):
         self.root = tempfile.mkdtemp(prefix="chesso-mutation-check.")
+        # A caller registers close() only once this returns, so a build that
+        # raises removes the root itself (S456).
+        try:
+            self.build()
+        except BaseException:
+            self.close()
+            raise
+
+    def build(self):
         self.repo = os.path.join(self.root, "repo")
         self.worktree = os.path.join(self.root, "wt")
         self.stubs = os.path.join(self.root, "stub")

@@ -261,8 +261,12 @@ class WorkingTreeDiff(unittest.TestCase):
     """
 
     def setUp(self):
+        import shutil
         import tempfile
         self.repo = tempfile.mkdtemp(prefix="chesso-ledger-")
+        # Before the first git command: a cleanup runs when setUp raises, a
+        # tearDown does not (S456).
+        self.addCleanup(shutil.rmtree, self.repo)
         os.makedirs(os.path.join(self.repo, "adocs", "data"))
         self.git("init", "-q")
         self.git("config", "user.email", "smoke@example.invalid")
@@ -278,10 +282,6 @@ class WorkingTreeDiff(unittest.TestCase):
         self.git("rm", "-q", "adocs/data/S997_candidate.diff")
         self.git("commit", "-q", "-m", "without it")
         self.without_diff = self.git("rev-parse", "--short", "HEAD").strip()
-
-    def tearDown(self):
-        import shutil
-        shutil.rmtree(self.repo)
 
     def git(self, *args):
         return subprocess.run(["git", "-C", self.repo] + list(args),

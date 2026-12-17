@@ -7,17 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S426's first landing.
+Updated: 2026-12-17, by hand, at S456's close.
 
-## Last close: 2026-12-17 08:41, S398
+## Last close: 2026-12-17 09:36, S456
 
-- **S398 closed** (`plan_done/S398_*`): S380's run test fails by name when a launch never reaches the ledger; S463
-  filed.
+- **S456 closed** (`plan_done/S456_*`): a git failure while a test sandbox is built leaves nothing in `TMPDIR`.
 - **The weekly `gate_extra.sh` is green** on `b6db09e4`, all six stages, over part II's `src/` fillers.
-- **Before it, 2026-12-17:** S411, S461, S382, S383, S460, S459, S393, S348, S438, S353, S354, S433, S434, S428, S351,
-  S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two things to know: a commit that moves a step or
-  adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the MacBook's gate lists one
-  entry as skipped.
+- **Before it, 2026-12-17:** S398, S411, S461, S382, S383, S460, S459, S393, S348, S438, S353, S354, S433, S434, S428,
+  S351, S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two things to know: a commit that moves a
+  step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the MacBook's gate
+  lists one entry as skipped.
 
 ## In progress
 
