@@ -6525,9 +6525,20 @@ Everything else that parallelises follows the same policy: `-j12` for a build,
 and `datagen` and `tuner` default to every hardware thread rather than to a
 number written into the source.
 
-**A resignation needs both engines to agree, and that is not fastchess's
-default.** `twosided=true` is passed by both scripts since S212; without it the
-losing side's own score alone ends the game. What the omission was worth,
+**Resignation is two-sided, and that is not fastchess's default; two-sided does
+not mean the engines agree.** `twosided=true` is passed by both scripts since
+S212; without it the losing side's own score alone ends the game. With it, in
+the installed fastchess (`daa3ea2`), `ResignTracker::update` in
+`app/src/matchmaking/match/match.hpp` counts each ply whose mover's score is
+400 or more in magnitude, of either sign, or a mate;
+`ResignTracker::resignable` waits for `movecount` such moves from each engine
+in a row; then `Match::adjudicate` in `match.cpp` gives the loss to the engine
+that just moved, on its own first score below zero. Both must report large
+scores, and their signs are never compared (`2026-12-03_claim-F03`). In S152's
+two runs 9 of 12024 games fired without three moves of agreement, 5 of 4721
+decisive adjudications at 10+0.2 and 4 of 4613 at 30+0.6, and in each both
+engines' last scores agree with the result. `adocs/data/S377_agreement.py`
+counts them, per pairing, in a run's PGN. What the omission was worth,
 counted from the tracked PGNs rather than argued: 76 % of the A/A's games and
 84 % of the S088 rating run's ended by adjudication, and of the decisive ones
 **11 of 676 were one-sided in self-play (1.6 %) against 514 of 2627 (19.6 %) in
@@ -7306,8 +7317,9 @@ already wrong for the four engines DEC-069 installed.
 
 **Resignation is adjudicated two-sided here, and this is the harness where
 that matters most.** `twosided=true` since S212; the comment above the setting
-had claimed the property since the script was written, and the flag that
-provides it was missing (`2026-09-10_adversarial-F04`, DEC-174). Re-scored from
+had claimed agreement since the script was written, and the flag was missing
+(`2026-09-10_adversarial-F04`, DEC-174). The flag makes both engines report
+large scores, not agree on their sign (`2026-12-03_claim-F03`). Re-scored from
 `S088_rated_c6.pgn`, the run that produced the 2559: **514 of 2627 decisive
 adjudications were one-sided, 19.6 %** — chesso conceding alone 311 times and
 its opponents 203, and opponent-specific in direction. Against Leorik 2.1 and

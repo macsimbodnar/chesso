@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 382 done, 3 current, 59 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 383 done, 3 current, 58 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -829,7 +829,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S374 | done | 2026-12-11 | at the next block boundary the drift series gains one 1000-pair point against `81db9a3`, S267's... |
 | S375 | done | 2026-12-04 | the anchor set grows past S152's nine by a rule written first, and one reading on S152's engine... |
 | S376 | done | 2026-12-03 | the load census reads `S152-LOAD: STANDS` only for a census that covers the run it is read for... |
-| S377 | todo | - | `rating.sh` and `fastchess.sh` state the resign adjudication fastchess actually implements, and... |
+| S377 | done | 2026-12-17 | `rating.sh` and `fastchess.sh` state the resign adjudication fastchess actually implements, and... |
 | S378 | todo | - | `tools/spsa_driver.py` ends the engines of an iteration's match on every exit path, as S371... |
 | S379 | done | 2026-12-05 | where the gauntlet's games are lost, every chess statement from Stockfish or the tablebase: in a... |
 | S380 | done | 2026-12-05 | the nine anchors' disagreement, Cochran's Q 71.80 on 8 df at 10+0.2 and 42.89 at 30+0.6, is... |

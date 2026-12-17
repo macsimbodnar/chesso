@@ -289,13 +289,19 @@ concurrency="${CONCURRENCY:-$all_cores}"
 
 # Adjudication cuts dead games and gets to a verdict faster.
 #
-# RESIGNATION IS TWO-SIDED, AND THAT IS NOT THE DEFAULT. `twosided=true` makes
-# a resignation need *both* engines to agree for `movecount` moves. Without it
-# the losing side's own score alone ends the game -- the installed harness says
-# so in its own --help, "twosided - if true, enables two-sided resignation.
-# Defaults to false" (alpha 1.8.1 20260720-daa3ea2) -- and this script passed
-# `-resign movecount=3 score=400` and nothing else until S212, while
-# rating.sh's comment claimed the opposite property in the sentence that
+# RESIGNATION IS TWO-SIDED, AND THAT IS NOT THE DEFAULT. Two-sided does not
+# mean the engines agree. In the installed fastchess, `ResignTracker::update`
+# in app/src/matchmaking/match/match.hpp counts each ply whose mover's score is
+# `score` or more in magnitude, of either sign, or a mate, and
+# `ResignTracker::resignable` waits for `movecount` such moves from each engine
+# in a row; then `Match::adjudicate` in match.cpp gives the loss to the engine
+# that just moved, on its own first score below zero. Both must report large
+# scores; their signs are never compared (2026-12-03_claim-F03). Without the
+# flag the losing side's own score alone ends the game -- the installed
+# harness says so in its own --help, "twosided - if true, enables two-sided
+# resignation. Defaults to false" (alpha 1.8.1 20260720-daa3ea2) -- and this
+# script passed `-resign movecount=3 score=400` and nothing else until S212,
+# while rating.sh's comment claimed the opposite property in the sentence that
 # justified the setting.
 #
 # What that was worth, counted from the tracked PGNs rather than argued

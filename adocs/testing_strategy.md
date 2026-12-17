@@ -255,9 +255,9 @@ adjudication is the OpenBench default and not a local choice. The criticism on
 record is Stockfish#1904 (2018): shallow STC scores make adjudication favour
 "certain eval characteristics"; no maintainer resolution followed
 (https://github.com/official-stockfish/Stockfish/issues/1904). Both flags are
-two-sided by construction in fastchess -- a resign needs both engines to agree
--- so an evaluation on a different scale cannot trigger one alone (`rating.sh`
-header). The S162 census (DEC-107) is the project's own evidence that the
+two-sided by construction in fastchess -- a resign needs large scores from both
+engines, though not that they agree on the loser (S377) -- so an evaluation on a
+different scale cannot trigger one alone (`rating.sh` header). The S162 census (DEC-107) is the project's own evidence that the
 100-halfmove zone is reached in about 3 % of games and matters in none.
 
 **Time losses.** fastchess forfeits only when `time_left < -timemargin` and

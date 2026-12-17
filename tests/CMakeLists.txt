@@ -1319,6 +1319,15 @@ add_test(NAME test_s380_stage_run
          COMMAND python3 -I -B ${CMAKE_CURRENT_SOURCE_DIR}/test_s380_stage.py run)
 set_tests_properties(test_s380_stage_run PROPERTIES LABELS "fast" TIMEOUT 300 SKIP_RETURN_CODE 77)
 
+# S377, 2026-12-03_claim-F03: adocs/data/S377_agreement.py, which counts a run's decisive adjudications fired without
+# three moves of agreement, since `twosided=true` compares no signs. Eight planted games, each read otherwise by a
+# reader counting by another rule: agreement at exactly 4.00, the loser reporting a win, a ply sent with no score,
+# an engine with two scored moves, a drawn adjudication, a mate, a FEN with Black to move, a depth-1 score of the
+# wrong sign; and a reason its Result header contradicts, refused. ~0.1 s, stdlib only, nothing built, no engine.
+add_test(NAME test_s377_agreement
+         COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S377_agreement.py --self-test)
+set_tests_properties(test_s377_agreement PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S272: tools/bare_fen_relay.py, which S272's validation match launches both
 # engines through (`BARE_FEN=1 ./fastchess.sh`). A session fastchess sent one
 # engine, recorded, and two games sent a position at every ply are replayed

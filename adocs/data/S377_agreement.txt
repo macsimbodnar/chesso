@@ -1,0 +1,40 @@
+# S377's accept (3), 2026-12-17 12:47 CET: this tree's adocs/data/S377_agreement.py over S152's two runs, run from the main checkout's root.
+# games.pgn sha256: 10+0.2 b3dbdfcc60cb72d89e0b465d3a90dc8a57425edab3579189b700646160899e60,
+# 30+0.6 5e06ee3936fa36c8c26f52e38c5e39e7200ec345829890694afc6ca4f5f5620d. The audit's counts: 5 of 4721, 4 of 4613.
+$ python3 -I -B adocs/data/S377_agreement.py --list .tuning/s152_gauntlet_20261202_133616/games.pgn
+.tuning/s152_gauntlet_20261202_133616/games.pgn
+  pairing                                             decisive without agreement
+  Blunder 7.1.0 vs chesso-0178dd8                          638                 0
+  Blunder 8.5.5 vs chesso-0178dd8                          594                 0
+  FabChess v1.16 BMI2 vs chesso-0178dd8                    432                 0
+  Leorik 2.1 vs chesso-0178dd8                             596                 0
+  Leorik 2.4 vs chesso-0178dd8                             536                 0
+  Nawito-22.07 vs chesso-0178dd8                           551                 5
+  Puffin 5.0 vs chesso-0178dd8                             435                 0
+  Stash v30.0 vs chesso-0178dd8                            474                 0
+  Weiss 1.1 vs chesso-0178dd8                              465                 0
+  all                                                     4721                 5
+  round 499  Nawito-22.07 - chesso-0178dd8  0-1  white [457, -460, -726]  black [1269, 1535, 1740]
+  round 580  Nawito-22.07 - chesso-0178dd8  0-1  white [-1000, 942, -1000]  black [1000, 1000, 1000]
+  round 697  chesso-0178dd8 - Nawito-22.07  1-0  white [1000, 1000, 1000]  black [428, -1000, -1000]
+  round 1102  Nawito-22.07 - chesso-0178dd8  0-1  white [-531, 407, -528]  black [493, 491, 478]
+  round 2587  chesso-0178dd8 - Nawito-22.07  1-0  white [740, 758, 774]  black [-656, 1051, -656]
+rc 0
+$ python3 -I -B adocs/data/S377_agreement.py --list .tuning/s152_second_20261202_175610/games.pgn
+.tuning/s152_second_20261202_175610/games.pgn
+  pairing                                             decisive without agreement
+  Blunder 7.1.0 vs chesso-0178dd8                          645                 0
+  Blunder 8.5.5 vs chesso-0178dd8                          573                 0
+  FabChess v1.16 BMI2 vs chesso-0178dd8                    400                 1
+  Leorik 2.1 vs chesso-0178dd8                             577                 0
+  Leorik 2.4 vs chesso-0178dd8                             525                 0
+  Nawito-22.07 vs chesso-0178dd8                           577                 3
+  Puffin 5.0 vs chesso-0178dd8                             399                 0
+  Stash v30.0 vs chesso-0178dd8                            439                 0
+  Weiss 1.1 vs chesso-0178dd8                              478                 0
+  all                                                     4613                 4
+  round 953  chesso-0178dd8 - FabChess v1.16 BMI2  0-1  white [425, 557, -1242]  black [-534, -574, 1560]
+  round 1480  Nawito-22.07 - chesso-0178dd8  0-1  white [481, -1183, -1340]  black [1159, 1207, 1229]
+  round 2452  Nawito-22.07 - chesso-0178dd8  0-1  white [910, -1000, -1000]  black [1000, 1000, 1000]
+  round 2956  chesso-0178dd8 - Nawito-22.07  1-0  white [2026, 2325, 1000]  black [463, -1000, -1000]
+rc 0

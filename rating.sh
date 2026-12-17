@@ -75,15 +75,22 @@ all_cores="$(sysctl -n hw.physicalcpu 2> /dev/null || nproc 2> /dev/null || true
 [[ -n "$all_cores" ]] || fail "cannot count cores: neither sysctl nor nproc on PATH"
 concurrency="${CONCURRENCY:-$all_cores}"
 
-# Adjudication, as fastchess.sh. Both are two-sided -- a resign needs both
-# engines to agree for movecount moves -- so an engine whose evaluation is on a
-# different scale cannot trigger one alone.
+# Adjudication, as fastchess.sh. Both pass `twosided=true`, and in the
+# installed fastchess (daa3ea2) that does not make the engines agree.
+# `ResignTracker::update` in app/src/matchmaking/match/match.hpp counts each
+# ply whose mover's score is 400 or more in magnitude, of either sign, or a
+# mate; `ResignTracker::resignable` waits for movecount such moves from each
+# engine in a row; then `Match::adjudicate` in match.cpp gives the loss to the
+# engine that just moved, on its own first score below zero. So an engine whose
+# evaluation is on a different scale cannot trigger a resign alone only in that
+# both must report large scores: their signs are never compared. 9 of S152's
+# 12024 games fired without three moves of agreement (2026-12-03_claim-F03);
+# adocs/data/S377_agreement.py counts them in a run's PGN.
 #
-# THE SENTENCE ABOVE BECAME TRUE ON 2026-09-13 AND WAS WRITTEN BEFORE THAT.
-# `twosided` defaults to false in fastchess and this line did not pass it, so
-# the property the comment named -- the one this whole script depends on,
-# since chesso plays three independently scaled evaluations -- was exactly the
-# property that was missing (2026-09-10 adversarial F04). Re-scored from
+# UNTIL 2026-09-13 EVEN THAT WAS MISSING, though this whole script depends on
+# it, since chesso plays three independently scaled evaluations: `twosided`
+# defaults to false in fastchess, this line did not pass it, and one engine's
+# own score alone ended a game (2026-09-10 adversarial F04). Re-scored from
 # `S088_rated_c6.pgn`, the run that produced the 2559: **514 of 2627 decisive
 # adjudications were one-sided, 19.6 %**, chesso conceding alone 311 times and
 # its opponents 203, and the direction is opponent-specific -- against Leorik
