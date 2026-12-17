@@ -7,16 +7,17 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S432's close.
+Updated: 2026-12-17, by hand, at S351's close.
 
-## Last close: 2026-12-17 02:11, S432
+## Last close: 2026-12-17 02:29, S351
 
-- **S432 closed** (`plan_done/S432_status_md_becomes_the_view.md`): this file is the view (DEC-409 (1)), 2804
-  lines cut to about 220; one list of the owner's open questions, re-derived by `adocs/data/S432_status_view.py`.
-  DEC-446 rules three points he had open and keeps DEC-440 to DEC-445 in the long form; S458 is filed by it.
-- **Before it:** S420 closed on 2026-12-17: the fast suite's sandboxes read no git configuration of their
-  caller, 406 of 406 mutants killed on `a68d02b9`; S456 filed. S126 closed on 2026-12-16: the refit stays as played
-  (DEC-444); S457, the density fit, waits for Q1.
+- **S351 closed** (`plan_done/S351_position_with_an_unknown_base_changes_nothing.md`): a `position` line that loads no
+  base is refused with one `info string` and the game untouched; before, its `moves` were played on the old board
+  (2026-12-01_adversarial-F05). Every line that loads a base plays as before, bench 4299093. `gate_extra.sh` not run
+  for it: it runs once over part II's `src/` fillers. S398, a flaky wait in a test, joins the Open list.
+- **Before it, the same night:** S432 closed, this file is the view (DEC-409 (1)), DEC-446 and S458 with it; S420
+  closed, the fast suite's sandboxes read no git configuration of their caller, S456 filed. S126 closed on
+  2026-12-16 (DEC-444); S457, the density fit, waits for Q1.
 
 ## In progress
 
@@ -28,8 +29,8 @@ Updated: 2026-12-17, by hand, at S432's close.
 
 ## Next
 
-- **On the machine:** S351, written and run, lands next; then part II's `src/` fillers in the Open list's order, S458
-  among the gate's. No strength run is scheduled.
+- **On the machine:** part II's `src/` fillers in the Open list's order, S354 first, then the gate's. No strength run is
+  scheduled.
 - **Agent work:** part III's clean-up in the Open list's order, S433 and S434 first.
 - **Next free ids:** S459 and DEC-447. DEC-425 to DEC-439 stay unallocated (DEC-442).
 

@@ -389,6 +389,14 @@ add_doctest_target(test_audit_polyglot_key)
 # like the rest.
 add_doctest_target(test_audit_go_infinite)
 
+# S351: a `position` whose base token the engine does not know changes nothing.
+# 2026-12-01_adversarial-F05 wrote this file at d10092f and observed it red --
+# `position startpoz moves e7e5` after 1. e4 dropped the token and played e7e5
+# on the board the engine was already on -- and left it out of this file for
+# the fix to register. No dataset, and its three searches are a `go depth 1`
+# and two `go infinite` stopped at once, so it is a fast test like the rest.
+add_doctest_target(test_audit_position_unknown_base)
+
 # S190: INV-2 and INV-4 in the Release gate. Both gated builds are Release, so
 # the assert(squares_match_bitboards) / assert(eval_accumulators_match) pairs in
 # src/bitboard.cpp are dead in the only builds the gate runs, and neither

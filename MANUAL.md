@@ -387,6 +387,39 @@ hole, with nothing said about it in the shipped binary, so `position` could end
 on a board the GUI had not sent and every later `bestmove` was answered for a
 position the engine had not been given.
 
+**A `moves` list is never applied to a board the line did not load** (S351). A
+token that is not a base -- not `startpos`, `fen` with its fields, or one of the
+names under "Non-standard position shortcuts" -- is ignored, as UCI asks, so a
+line that loads a base anywhere in it plays exactly as it always did:
+`position startpos junk moves e2e4` plays e2e4 from the start position, and
+`position junk startpos` is the start position. After `fen` a token is a FEN
+field, not a stray one, until `moves` or six fields: `position fen <four
+fields> junk moves ...` reads `junk` as the halfmove clock and is refused as a
+FEN that does not load, as it always was. A line that reaches `moves`, or its
+end, with **no base loaded** is **refused whole**, with the engine on the
+position it had before the command, and the refusal is one `info string` line
+on stdout, in one of two shapes:
+
+```
+info string refused [position] <token>, not a base
+info string refused [position] <token>, no base given
+```
+
+The first names the first token that is not a base, the one the line most
+likely meant as its base: a misspelling such as `startpoz`, or `Fen` (the
+protocol makes only option names case-insensitive, so `Fen` is not `fen`). The
+second is for a line with no such token: `position moves ...`, which names no
+board to play the list on and is not a form the protocol has, and a bare
+`position`, where `<token>` reads `(none)`. A bare `position` leaves a running
+search alone, as it always did; every other refused line stops it first, as
+any `position` does, so a `go infinite` answers its `bestmove` at the refusal.
+Until S351 a line that loaded no base said nothing, and its `moves` were
+applied to the board the engine was already on: after `position startpos moves
+e2e4`, `position startpoz moves e7e5` left the position after 1. e4 e5
+(2026-12-01_adversarial-F05). UCI says to ignore an unknown token, which
+covers dropping it, not playing the list that follows it on a board the line
+never named.
+
 **Nothing else the command would have changed is changed either.** A refused
 `position` does not move the base the engine remembers and does not put the
 opening book back on for the line it refused. The remembered base is the

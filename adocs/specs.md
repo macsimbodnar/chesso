@@ -376,6 +376,31 @@ switched off the `>= 100` fifty-move test and `classify_repetition()`'s window
 together (F17); the field stays 8 bits because `history_entry_t` is exactly 16
 bytes (DEC-208), and `load_FEN` still refuses a clock above 255.
 
+**A `moves` list is never applied to a board the line did not load, since
+2026-12-17, S351.** The bases are `startpos`, `fen` with its fields, and the
+seven shortcuts `mate2w`, `mate2b`, `3frep`, `kiwipete`, `killer`, `blocked`,
+`fine70`. A line that reaches `moves`, or its end, with no base loaded is
+refused: the board, the history and every move applied since the last
+`position` exactly as they were, and `initial_position` and `still_in_opening`
+unmoved, since the refusal returns before `commit_position_base()`. One `info
+string` line in two shapes (`MANUAL.md` has them): `<token>, not a base` names
+the first token that was no base, and `<token>, no base given` is `position
+moves ...` and a bare `position`, which reads `(none)`. A bare `position`, as
+before, does not stop a running search; every other refused line stops it
+first, as any `position` does, so a `go infinite` answers its `bestmove` at the
+refusal. Any other token that is no base is ignored, before or after the base,
+as before S351, so a line that loads a base plays exactly as it did: `position
+startpos junk moves e2e4` plays e2e4 from the start position. After `fen` a
+token is a FEN field until `moves` or six fields, so `position fen <four
+fields> junk moves ...` reads `junk` as the halfmove clock and is refused as a
+FEN that does not load, as before. Tokens compare case-sensitively, so `Fen` is not
+`fen`. Before S351 a line that loaded no base played its `moves` on the board
+the engine was already on: after `position startpos moves e2e4`, `position
+startpoz moves e7e5` left the position after 1. e4 e5
+(2026-12-01_adversarial-F05). `tests/test_audit_position_unknown_base.cpp`
+holds the refused lines, the accepted forms against the game their plain forms
+leave, and the running search at a refusal, bare and not.
+
 **No `position` clears the transposition table since 2026-10-10, S271
 (DEC-264).** A new base -- a FEN other than `initial_position` -- moves
 `initial_position` and re-arms `still_in_opening`, and nothing else; the table

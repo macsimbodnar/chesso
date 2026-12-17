@@ -149,6 +149,17 @@ static const std::vector<std::string> expected_refusal_templates = {
     "colour (<n> white, <n> black)",
     "info string refused [position fen] <fen>, the side not to move is in "
     "check",
+    // S351: the base half of the same command, 2026-12-01_adversarial-F05 -- a
+    // line that loaded no base, its base token misspelled or missing, played
+    // its `moves` list on the board the engine was already on. MANUAL.md and
+    // specs.md described them before these lines were added (SURFACE).
+    // Re-derive from the binary rather than from here:
+    //   printf 'position startpoz moves e7e5\nquit\n' | ./build/src/chesso
+    //   printf 'position moves e2e4\nquit\n'          | ./build/src/chesso
+    // The concrete lines are asserted verbatim in
+    // tests/test_audit_position_unknown_base.cpp.
+    "info string refused [position] <token>, not a base",
+    "info string refused [position] <token>, no base given",
     // S194: the book draw's seed from the environment, refused when it is not
     // an unsigned 64-bit decimal integer -- startup surface in every build,
     // not a UCI option. MANUAL.md and specs.md described it before this line

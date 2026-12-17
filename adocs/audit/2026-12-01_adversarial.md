@@ -277,7 +277,7 @@ makes), or build `<ref>` in a worktree. Give `--build-parent` the checks of
 
 ### 2026-12-01_adversarial-F05 — low — a `position` whose base token is unknown applies its `moves` to the board the engine was already on
 
-Status: planned -- S351
+Status: closed -- S351, 2026-12-17: a `position` that reaches `moves`, or its end, with no base loaded is refused and the game left as it was; tests/test_audit_position_unknown_base.cpp, red at `a68d02b9` in 5 of 7 cases, green. Previously: planned -- S351
 
 **Evidence.** `src/chesso.cpp:1947-2051`: `command_position()` loops over its
 tokens and acts on `startpos`, the seven shortcuts, `fen` and `moves`. Any

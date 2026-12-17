@@ -1899,7 +1899,12 @@ bool command_position(std::queue<std::string>& args)
 {
   LOG_I << "Command [position]. Args: " << args << END_I;
 
-  if (args.size() == 0) { return false; }
+  // Refused here, before stop_and_join_search(): a bare position must leave a
+  // running search alone, which the refusal after the loop would not.
+  if (args.size() == 0) {
+    uci_reply("info string refused [position] (none), no base given");
+    return false;
+  }
 
   stop_and_join_search();
 
@@ -1934,12 +1939,20 @@ bool command_position(std::queue<std::string>& args)
     return false;
   };
 
+  // A token that is no base is ignored, as UCI says, but a line that loads no
+  // base is refused: its moves would land on the board the engine was on.
+  // The refusal names the first such token, most likely the misspelled base.
+  bool base_given = false;
+  std::string first_unknown;
+  std::string unbased_at = "(none)";
+
   // A shortcut token that loads is the line's base so far. A later token in the
   // same line replaces it, and only the last one survives to the commit.
-  const auto load_base = [&pending_base](const std::string& fen) {
+  const auto load_base = [&pending_base, &base_given](const std::string& fen) {
     if (!load_position(fen)) { return false; }
 
     pending_base = fen;
+    base_given = true;
 
     return true;
   };
@@ -1951,16 +1964,23 @@ bool command_position(std::queue<std::string>& args)
     // `empty` was here until S223, loading a bare board. The load boundary
     // requires one king of each colour from that step on, so the shortcut
     // named a position the engine no longer accepts. DEC-197.
-    if (token == "startpos") { load_base(DEFAULT_POSITION); }
-    if (token == "mate2w") { load_base(MATE_IN_2_W_POS); }
-    if (token == "mate2b") { load_base(MATE_IN_2_B_POS); }
-    if (token == "3frep") { load_base(THREE_FOLD_REP_POS); }
-    if (token == "kiwipete") { load_base(KIWIPETE_POS); }
-    if (token == "killer") { load_base(KILLER_POS); }
-    if (token == "blocked") { load_base(BLOCKED_CENTRE_POS); }
-    if (token == "fine70") { load_base(FINE_70_POS); }
-
-    if (token == "fen") {
+    if (token == "startpos") {
+      load_base(DEFAULT_POSITION);
+    } else if (token == "mate2w") {
+      load_base(MATE_IN_2_W_POS);
+    } else if (token == "mate2b") {
+      load_base(MATE_IN_2_B_POS);
+    } else if (token == "3frep") {
+      load_base(THREE_FOLD_REP_POS);
+    } else if (token == "kiwipete") {
+      load_base(KIWIPETE_POS);
+    } else if (token == "killer") {
+      load_base(KILLER_POS);
+    } else if (token == "blocked") {
+      load_base(BLOCKED_CENTRE_POS);
+    } else if (token == "fine70") {
+      load_base(FINE_70_POS);
+    } else if (token == "fen") {
       // S176. Four to six fields. The clocks are optional in practice --
       // Stockfish, cutechess and python-chess all accept the short form -- and
       // default to `0 1`. Reading stops at `moves`, which used to be swallowed
@@ -2005,9 +2025,12 @@ bool command_position(std::queue<std::string>& args)
       }
 
       LOG_I << "Set fen " << fen << END_I;
-    }
+    } else if (token == "moves") {
+      if (!base_given) {
+        unbased_at = token;
+        break;
+      }
 
-    if (token == "moves") {
       // Every token from here is a move and every one of them has to play. A
       // token that does not parse, one that is not legal on the board it
       // arrives at, and one the history has no room for each end the command
@@ -2047,7 +2070,18 @@ bool command_position(std::queue<std::string>& args)
 
         LOG_I << "Applied move [" << move_str << "]" << END_I;
       }
+    } else if (first_unknown.empty()) {
+      first_unknown = token;
     }
+  }
+
+  // Nothing to restore: with no base loaded no move has played, and a shortcut
+  // that fails to load puts the game back itself.
+  if (!base_given) {
+    uci_reply("info string refused [position] " +
+              (first_unknown.empty() ? unbased_at + ", no base given"
+                                     : first_unknown + ", not a base"));
+    return false;
   }
 
   // The commit. Every refusal above returned before reaching it, so a command
