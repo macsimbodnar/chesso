@@ -7,15 +7,15 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S451's close.
+Updated: 2026-12-17, by hand, at S409's close.
 
-## Last close: 2026-12-17 17:05, S451
+## Last close: 2026-12-17 17:24, S409
 
-- **S451 closed** (`plan_done/S451_*`): the harness, the stamp and the ledger name a commit by seven hex digits again,
-  so a cached reference is found under the name it was built with.
-- **Before it, 2026-12-17:** S363, S355, S427, S378, S361, S356, S425, S468, S377, S371, S465, S464, S430, S463, S424,
-  S395, S399, S365 and S455, each in its `plan_done/` file; the older ones are in `git log`. Two things to know: a
-  commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only,
+- **S409 closed** (`plan_done/S409_*`): the weekly check has a seventh stage, `portable`, that builds the release for
+  processors without FMA and runs every fast test on it: 121 of 121 green.
+- **Before it, 2026-12-17:** S451, S363, S355, S427, S378, S361, S356, S425, S468, S377, S371, S465, S464, S430, S463,
+  S424, S395, S399, S365 and S455, each in its `plan_done/` file; the older ones are in `git log`. Two things to know:
+  a commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only,
   so the MacBook's gate lists one entry as skipped.
 
 ## In progress
@@ -31,8 +31,9 @@ Updated: 2026-12-17, by hand, at S451's close.
 ## Next
 
 - **On the machine:** S426's match, at night, after the answer to Q1. The harness batch
-  has ended with S451 (DEC-448), and its one 1000-game A/A, 28 minutes, is next; S426's match does not wait for it,
-  since it plays its own reference's `fastchess.sh`.
+  has ended with S451 (DEC-448), and its one 1000-game A/A, 28 minutes, is next, read by
+  `adocs/data/S451_batch_aa.txt`; S426's match does not wait for it, since it plays its own reference's
+  `fastchess.sh`.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
 - **Next free ids:** S469 and DEC-449. DEC-425 to DEC-439 stay
   unallocated (DEC-442).
@@ -226,7 +227,8 @@ they stay as committed, because entries are never rewritten, and every entry fro
 ## Machine notes in force
 
 - **Weekly `gate_extra` (the Watching line):** the last full run, `GATE-EXTRA-DONE 6 stages 3085 s`, 2026-12-17, on
-  `b6db09e4`, over part II's `src/` fillers. The next is due by 2026-12-24.
+  `b6db09e4`, over part II's `src/` fillers. The next is due by 2026-12-24 and
+  has seven stages: S409 added `portable`, 538 s alone.
 - **Kept on disk for S457:** the density stage's outputs (DEC-444 (5)); `adocs/data/S358_hold.tsv`'s `s126` row
   holds S126's run folder whole while S457 is open, and S439 removes nothing of it.
 - **Short shas:** `git rev-parse --short` prints eight hex digits here since 2026-12-10; the boundary scripts spell
@@ -251,7 +253,7 @@ holds, each named in S432's step file; their full text is in `git show a68d02b9:
     row and every older guard is unproved on a tree that has moved three
     times since it was killed. 128 mutants at about 240 s each is 8.5 h;
     schedule it for a night the machine has no run, or fold it into
-    `tools/gate_extra.sh`'s weekly run as a sixth stage if the tool learns to
+    `tools/gate_extra.sh`'s weekly run as an eighth stage if the tool learns to
     run in the background of nothing. The two mined-row mutants outside S188's
     pass (S095's J row, S230's R01) are re-proved targeted before S188 lands.
   - **The enrichment pass continues as filler**, one file at a time as a step nears the top of the Open list,

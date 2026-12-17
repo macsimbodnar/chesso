@@ -21,8 +21,8 @@ tables say"; `tests/test_search.cpp` `QUIET_ROOK_EVAL` and `QUIET_ROOK_EVAL_CHEA
 pat", "quiescence stands pat on the stored score where the bound allows it", "a stand pat that is itself a bound is
 still capped" and "the losing side takes an available repetition". The script holds them in each case's `anchors`
 dict and in `QUIESCE_IN_CHECK` (`adocs/data/S192_anchors.py`). No ctest entry names it (`tests/CMakeLists.txt`),
-`tools/gate.sh` does not, and the six stages of `tools/gate_extra.sh` `all_stages` (`prose citations debug sanitize
-perft clang`) do not; the two test files cite it in comments only. S126's paste moved nine of those goldens and not
+`tools/gate.sh` does not, and the seven stages of `tools/gate_extra.sh` `all_stages` (`prose citations debug sanitize
+perft clang portable`) do not; the two test files cite it in comments only. S126's paste moved nine of those goldens and not
 the anchors, so on round one's staged tree it printed `1 of 10 reproduced` and exited 1 while the TESTS command read
 103 of 103 in both builds and gate_extra all six stages ok. Round two moved the anchors; it now prints `10 of 10
 reproduced`. It ran in well under a second there. A fast ctest entry is proposed over a gate_extra stage because the

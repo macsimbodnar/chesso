@@ -10,7 +10,7 @@
 # the day the script exists.
 #
 #   1. every stub succeeds: exit 0, exactly one marker and it is DONE, and the
-#      six stages ran in the documented order with the documented commands
+#      seven stages ran in the documented order with the documented commands
 #   2. the fast label goes red under the sanitizer: exit non-zero, exactly one
 #      marker, FAILED naming sanitize -- and the later stages still ran, which
 #      is what "every stage runs even after one fails" means
@@ -65,6 +65,12 @@
 #      runs, and one labelled only `fast`, one `debug_slow` and one `nodebug`
 #      do not, so the label is anchored at both ends; and that test red turns
 #      the stage red (S430)
+#  20. the portable stage, read by the real ctest over a CTestTestfile.cmake
+#      of shell tests in its directory under OUT: the fast ones run and a slow
+#      one does not; one fast test red, skipped by its SKIP_RETURN_CODE,
+#      DISABLED, or with no executable each turns the stage red, the skip and
+#      the disabled one although ctest exits 0 for them; and a cache that is
+#      not CHESSO_ARCH=portable is refused and not built (S409)
 #
 # Cases 4 and 5 exist because a first version of this file asserted only that
 # the comparison had run, and a cut replacing its condition with `false`
@@ -72,9 +78,9 @@
 #
 # No stage does any real work: cmake, ctest, python3 and the compilers are stubs
 # that record their arguments, and the two engine binaries are one-line scripts
-# printing a bench signature. Nothing is built and no test binary runs; case 19
-# hands the Debug stage's ctest call to the real ctest, over four tests that
-# each touch a file. So the whole thing is seconds and belongs in the fast
+# printing a bench signature. Nothing is built and no test binary runs; cases 19
+# and 20 hand the Debug and portable stages' ctest calls to the real ctest, over
+# shell tests that each touch a file. So the whole thing is seconds and belongs in the fast
 # label even though what it covers does not.
 #
 # Usage: test_gate_extra_script.sh <gate_extra.sh>
@@ -107,8 +113,8 @@ for util in bash sh cat tail head ls date mkdir rm printf grep sed tr awk expr; 
   path="$(command -v "$util")" || { echo "FAIL: no $util on this machine" >&2; exit 1; }
   ln -s "$path" "$tmp/stub/$util"
 done
-# Case 19 hands one call to the real ctest. This test runs under ctest, so
-# there is one.
+# Cases 19 and 20 hand one call each to the real ctest. This test runs under
+# ctest, so there is one.
 real_ctest="$(command -v ctest)" || { echo "FAIL: no ctest on this machine" >&2; exit 1; }
 
 # The script derives the repository root from its own location, so it has to sit
@@ -148,7 +154,8 @@ make_stub()
 # stub whatever the configure asked for -- the vacuous green case 12 exists for.
 # With stale_clang_flags, the cache line that file names is left out: the
 # generator or the libc++ flags in both clang directories, or CHESSO_TUNE in
-# build-clang-tune alone -- case 15.
+# build-clang-tune alone -- case 15. With stale_portable_cache the CHESSO_ARCH
+# line is left out, as from a configure that did not take the arch -- case 20.
 make_stub cmake "
 b=''
 prev=''
@@ -176,6 +183,12 @@ if [ -n \"\$b\" ]; then
         if [ ! -f \"$tmp/stale_sanitize_cache\" ]; then
           echo \"SANITIZER:BOOL=\${a#-DSANITIZER=}\" >> \"\$b/CMakeCache.txt\"
         fi ;;
+      -DCHESSO_ARCH=*)
+        if [ ! -f \"$tmp/stale_portable_cache\" ]; then
+          echo \"CHESSO_ARCH:STRING=\${a#-DCHESSO_ARCH=}\" >> \"\$b/CMakeCache.txt\"
+        fi ;;
+      -DCHESSO_PGO=*)
+        echo \"CHESSO_PGO:STRING=\${a#-DCHESSO_PGO=}\" >> \"\$b/CMakeCache.txt\" ;;
       -DCHESSO_TUNE=*)
         case \"\$drop:\$b\" in
           CHESSO_TUNE:*/build-clang-tune) ;;
@@ -223,7 +236,8 @@ make_stub ninja 'exit 0'
 # its environment, which is all case 11 needs: a nested gate_extra.sh driven
 # from inside a ctest sees exactly this environment. OUT likewise, for case 18.
 # With use_real_ctest, a call on build-debug gets case 19's tests and the real
-# ctest, so the label is read as ctest reads it.
+# ctest, so the label is read as ctest reads it, and a call on build-portable
+# case 20's.
 make_stub ctest "
 echo \"STAGES=\${STAGES-unset}\" >> \"$ctest_env\"
 echo \"OUT=\${OUT-unset}\" >> \"$ctest_out\"
@@ -236,6 +250,10 @@ if [ -f \"$tmp/use_real_ctest\" ]; then
   done
   if [ \"\${d##*/}\" = build-debug ]; then
     cat \"$tmp/debug_tests.cmake\" > \"\$d/CTestTestfile.cmake\"
+    exec \"$real_ctest\" \"\$@\"
+  fi
+  if [ \"\${d##*/}\" = build-portable ]; then
+    cat \"$tmp/portable_tests.cmake\" > \"\$d/CTestTestfile.cmake\"
     exec \"$real_ctest\" \"\$@\"
   fi
 fi
@@ -288,7 +306,7 @@ run_sandbox()
     cd "$tmp" || exit 127
     export PATH="$tmp/stub" OUT="$tmp/out" TMPDIR="$tmp"
     # The caller's shell may carry STAGES (someone typed `export STAGES=...`
-    # before ctest); every case but 11 expects the default six stages, so only
+    # before ctest); every case but 11 expects the default seven stages, so only
     # the case that asks for a subset gets one.
     unset STAGES
     # Case 11 drives the script the way its header documents the subset, with
@@ -324,8 +342,8 @@ fi
 if [[ "$(markers)" -ne 1 ]]; then
   fail "1: expected exactly one marker, got $(markers)"; show
 fi
-if ! grep -q '^GATE-EXTRA-DONE 6 stages ' "$tmp/out.txt"; then
-  fail "1: no DONE marker naming six stages"; show
+if ! grep -q '^GATE-EXTRA-DONE 7 stages ' "$tmp/out.txt"; then
+  fail "1: no DONE marker naming seven stages"; show
 fi
 
 prose_at="$(call_line 'python3 .*--prose')"
@@ -388,7 +406,7 @@ if ! grep -rq 'INV-6 across builds: both 12345 nodes' "$tmp/out"; then
   fail "1: the sanitize stage did not compare the two bench totals"; show
 fi
 
-# The clang stage, S298, sixth and last: both directories configured as the
+# The clang stage, S298, sixth: both directories configured as the
 # Mac's build -- clang, libc++, Release, Ninja -- and the second with
 # CHESSO_TUNE=ON; each built with Ninja's keep-going, so every error reaches
 # the log, then its fast label. The sandbox's c++ is the workstation's g++, so
@@ -423,12 +441,39 @@ done
 if ((slow_at > 0 && tfast_at > 0)); then
   if ! ((slow_at < cconf_at && cconf_at < cbuild_at && cbuild_at < cfast_at \
          && cfast_at < tconf_at && tconf_at < tbuild_at && tbuild_at < tfast_at)); then
-    fail "1: the clang stage is not last, or its halves ran out of order (slow" \
+    fail "1: the clang stage is not after perft, or its halves ran out of order (slow" \
          "$slow_at, build-clang configure $cconf_at, build $cbuild_at, fast" \
          "$cfast_at, build-clang-tune configure $tconf_at, build $tbuild_at," \
          "fast $tfast_at)"
     show
   fi
+fi
+
+# The portable stage, S409, seventh and last: configured as build_release.sh
+# portable configures, in a directory of its own under OUT and not in the
+# tree, built, then its fast label.
+pdir="$tmp/out/build-portable"
+for want in '-DCMAKE_BUILD_TYPE=Release' '-DCHESSO_ARCH=portable' '-DCHESSO_TUNE=OFF' \
+            '-DCHESSO_PGO=off'; do
+  if ! grep -q -- "cmake -S [^ ]* -B $pdir .*$want" "$calls"; then
+    fail "1: $pdir is not configured with $want"; show
+  fi
+done
+pconf_at="$(call_line "cmake -S [^ ]* -B $pdir ")"
+pbuild_at="$(call_line "cmake --build $pdir -j")"
+pfast_at="$(call_line "ctest --test-dir $pdir -L fast .*--no-tests=error")"
+for var in pconf_at pbuild_at pfast_at; do
+  eval "[[ -n \"\${$var}\" ]] || $var=0"
+done
+if ((pconf_at == 0 || pbuild_at == 0 || pfast_at == 0)); then
+  fail "1: the portable stage did not configure, build and run the fast label in $pdir" \
+       "(configure $pconf_at, build $pbuild_at, fast $pfast_at)"; show
+elif ! ((tfast_at < pconf_at && pconf_at < pbuild_at && pbuild_at < pfast_at)); then
+  fail "1: the portable stage is not last, or ran out of order (build-clang-tune fast" \
+       "$tfast_at, configure $pconf_at, build $pbuild_at, fast $pfast_at)"; show
+fi
+if grep -q -- "-B $tmp/build-portable" "$calls"; then
+  fail "1: the portable stage configured a directory in the tree, not under OUT"; show
 fi
 
 # 2. The fast label is red under the sanitizer: one FAILED marker naming
@@ -456,11 +501,12 @@ if ((slow_at == 0)); then
 elif ((slow_at < sfast_at)); then
   fail "2: the slow label ran before the stage that failed"; show
 fi
-# The stub's fast label is red in the clang directories too, so the clang stage
-# fails beside sanitize -- and inside it the same rule holds: build-clang-tune
-# is still configured, built and tested after build-clang's fast label failed.
-if ! grep -q '^GATE-EXTRA-FAILED: sanitize clang ' "$tmp/out.txt"; then
-  fail "2: the marker does not name exactly sanitize and clang"; show
+# The stub's fast label is red in the clang and portable directories too, so
+# those two stages fail beside sanitize -- and inside clang the same rule holds:
+# build-clang-tune is still configured, built and tested after build-clang's
+# fast label failed.
+if ! grep -q '^GATE-EXTRA-FAILED: sanitize clang portable ' "$tmp/out.txt"; then
+  fail "2: the marker does not name exactly sanitize, clang and portable"; show
 fi
 cfast_at="$(call_line 'ctest --test-dir [^ ]*/build-clang ')"
 tfast_at="$(call_line 'ctest --test-dir [^ ]*/build-clang-tune ')"
@@ -689,8 +735,8 @@ compiler_stub cc "$gcc_said"
 if [[ "$status" -ne 0 ]]; then
   fail "13: exited $status on the Mac's compilers"; show
 fi
-if ! grep -q '^GATE-EXTRA-DONE 6 stages ' "$tmp/out.txt"; then
-  fail "13: no DONE marker naming six stages on the Mac's compilers"; show
+if ! grep -q '^GATE-EXTRA-DONE 7 stages ' "$tmp/out.txt"; then
+  fail "13: no DONE marker naming seven stages on the Mac's compilers"; show
 fi
 for dir in build-clang build-clang-tune; do
   for want in '-DCMAKE_CXX_COMPILER=[^ ]*/c++' '-DCMAKE_C_COMPILER=[^ ]*/cc'; do
@@ -804,11 +850,11 @@ status="$(run_sandbox)"
 if [[ "$status" -ne 0 ]]; then
   fail "18: exited $status with OUT set and every stub succeeding"; show
 fi
-if ! awk -v d="$tmp/out" '/^GATE-EXTRA-DONE 6 stages / && $NF == d { f = 1 } END { exit !f }' \
+if ! awk -v d="$tmp/out" '/^GATE-EXTRA-DONE 7 stages / && $NF == d { f = 1 } END { exit !f }' \
        "$tmp/out.txt"; then
   fail "18: the DONE marker does not name the directory OUT names ($tmp/out)"; show
 fi
-for name in 01_prose 02_citations 03_debug 04_sanitize 05_perft 06_clang; do
+for name in 01_prose 02_citations 03_debug 04_sanitize 05_perft 06_clang 07_portable; do
   if [[ ! -f "$tmp/out/$name.log" ]]; then
     fail "18: no $name.log in the directory OUT names"; show
   fi
@@ -870,6 +916,91 @@ if ! grep -q '^GATE-EXTRA-FAILED: debug ' "$tmp/out.txt"; then
 fi
 if [[ ! -f "$tmp/ran/labelled" ]]; then
   fail "19: the labelled test red never ran"; show
+fi
+outer_stages=""
+rm -f "$tmp/use_real_ctest"
+
+# 20. The portable stage's fast label, read by the real ctest over shell tests
+#     in its directory under OUT: the two labelled fast run and the one labelled
+#     slow does not. Then a fourth test, fast, in each way a test fails to pass:
+#     red; exiting its SKIP_RETURN_CODE; DISABLED; and with no executable, which
+#     ctest reports as Not Run. Each turns the stage and the run red. The skip
+#     and the disabled test leave ctest's exit 0, so those two are red only
+#     because the stage reads what ctest says did not run. Last, a cache without
+#     CHESSO_ARCH=portable: refused by name and not built.
+portable_fixture()
+{
+  local mode="$1" name
+  {
+    for name in fast_one fast_two slow_one; do
+      echo "add_test($name \"$tmp/stub/sh\" \"-c\" \": > '$tmp/ran/$name'\")"
+    done
+    echo "set_tests_properties(fast_one PROPERTIES LABELS \"fast\")"
+    echo "set_tests_properties(fast_two PROPERTIES LABELS \"fast;debug\")"
+    echo "set_tests_properties(slow_one PROPERTIES LABELS \"slow\")"
+    case "$mode" in
+      red)      echo "add_test(planted \"$tmp/stub/sh\" \"-c\" \": > '$tmp/ran/planted'; exit 1\")" ;;
+      skip)     echo "add_test(planted \"$tmp/stub/sh\" \"-c\" \": > '$tmp/ran/planted'; exit 77\")" ;;
+      disabled) echo "add_test(planted \"$tmp/stub/sh\" \"-c\" \": > '$tmp/ran/planted'\")" ;;
+      notrun)   echo "add_test(planted \"$tmp/no_such_test_binary\")" ;;
+    esac
+    case "$mode" in
+      red|notrun) echo "set_tests_properties(planted PROPERTIES LABELS \"fast\")" ;;
+      skip)       echo "set_tests_properties(planted PROPERTIES LABELS \"fast\" SKIP_RETURN_CODE 77)" ;;
+      disabled)   echo "set_tests_properties(planted PROPERTIES LABELS \"fast\" DISABLED TRUE)" ;;
+    esac
+  } > "$tmp/portable_tests.cmake"
+}
+: > "$tmp/use_real_ctest"
+outer_stages="portable"
+
+portable_fixture green
+rm -f "$tmp/ran/"*
+status="$(run_sandbox)"
+if [[ "$status" -ne 0 ]]; then
+  fail "20: exited $status with every fast test green"; show
+fi
+if ! grep -q '^GATE-EXTRA-DONE 1 stages ' "$tmp/out.txt"; then
+  fail "20: no DONE marker naming the one portable stage"; show
+fi
+for name in fast_one fast_two; do
+  if [[ ! -f "$tmp/ran/$name" ]]; then
+    fail "20: the fast test $name did not run"; show
+  fi
+done
+if [[ -f "$tmp/ran/slow_one" ]]; then
+  fail "20: the test labelled slow ran, so the stage does not select the fast label"; show
+fi
+
+for mode in red skip disabled notrun; do
+  portable_fixture "$mode"
+  rm -f "$tmp/ran/"*
+  status="$(run_sandbox)"
+  if [[ "$status" -eq 0 ]]; then
+    fail "20: exited 0 with a fast test $mode"; show
+  fi
+  if ! grep -q '^GATE-EXTRA-FAILED: portable ' "$tmp/out.txt"; then
+    fail "20: a fast test $mode did not fail the portable stage"; show
+  fi
+  # The red means something only if the fixture's other fast tests ran: then
+  # it is the planted test's.
+  if [[ ! -f "$tmp/ran/fast_one" ]]; then
+    fail "20: with a fast test $mode the other fast tests never ran"; show
+  fi
+done
+
+: > "$tmp/stale_portable_cache"
+portable_fixture green
+status="$(run_sandbox)"
+rm -f "$tmp/stale_portable_cache"
+if [[ "$status" -eq 0 ]]; then
+  fail "20: exited 0 with build-portable configured without CHESSO_ARCH=portable"; show
+fi
+if ! grep -q 'build-portable/CMakeCache.txt carries no CHESSO_ARCH:STRING=portable' "$tmp/out.txt"; then
+  fail "20: the refusal does not name CHESSO_ARCH:STRING=portable"; show
+fi
+if grep -q -- 'cmake --build [^ ]*/build-portable' "$calls"; then
+  fail "20: build-portable was built with its cache carrying no CHESSO_ARCH=portable"; show
 fi
 outer_stages=""
 rm -f "$tmp/use_real_ctest"

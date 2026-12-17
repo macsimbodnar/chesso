@@ -3068,14 +3068,14 @@ search completes, and otherwise weekly. The date and sha of the last
 week is visible.
 
 ```bash
-tools/gate_extra.sh                             # all six stages
+tools/gate_extra.sh                             # all seven stages
 STAGES="sanitize perft" tools/gate_extra.sh     # a subset, after a fix
 JOBS=6 OUT=/tmp/run tools/gate_extra.sh         # override cores and outdir
 ```
 
 `JOBS` defaults to `nproc`, then `sysctl -n hw.logicalcpu`; `OUT` defaults to
 `/tmp/chesso_gate_extra_<stamp>` and holds one log per stage,
-`NN_<stage>.log`. The six stages run in the order below, and **every stage runs
+`NN_<stage>.log`. The seven stages run in the order below, and **every stage runs
 even after one fails** — the weekly run's value is the whole picture in one
 pass, so the marker names every stage that failed rather than the first. The
 wall times are one full run on the workstation, 2026-10-30, on `f91d60b` with
@@ -3093,6 +3093,7 @@ five units short in each):
 | 4 | `sanitize` | out-of-bounds reads, use-after-free, signed overflow, bad shifts, misaligned loads, and leaks on Linux — ASan and UBSan over the `fast` label, plus `bench` | 632 s |
 | 5 | `perft` | INV-1 at the depths the fast label does not reach, `ctest -L slow` | 52 s |
 | 6 | `clang` | a compile break only clang reports — the whole tree under clang and libc++, Release and tune, then both `fast` labels (S297, S298). Both gated builds are GCC, and the owner's Mac builds with Apple clang | 274 s |
+| 7 | `portable` | a red only the shipped fallback arch reads — the `fast` label in Release with `CHESSO_ARCH=portable` (x86-64-v2, no FMA), in `<OUT>/build-portable`, red when a test fails, is skipped, disabled or does not run (S409). Both gated builds are native; S407 read `test_tuner_gradient` red in this arch on `49af12c` | 538 s, 2026-12-17, one-minute load 0.75 to 8.46 (S409): the 121 fast entries 470.47 s, the rest the configure and the build of every target in an empty directory |
 
 **Stage 4 also asserts INV-6 across builds** (DEC-167): the sanitizer build's
 `bench` total must equal `build/src/chesso`'s. The two directories differ only
@@ -3120,9 +3121,9 @@ configures `build-clang` (Release) and `build-clang-tune` (the same with
 with `-k 0` and runs the `fast` label in each. `ninja` is required, as it is
 for the owner's Mac build, and a machine without it is refused by name. The second directory is built
 and tested even when the first fails, for the reason the driver runs every
-stage. It is last so that no stage was renumbered: stages 3 and 4 are cited by
-number above, in `adocs/specs.md` and in finished step files. It is a compile
-check, never a measured binary, and no bench total is read from it.
+stage. It came after the others so that no stage was renumbered, and stage 7
+came after it the same way: stages 3 and 4 are cited by number above, in
+`adocs/specs.md` and in finished step files. It is a compile check, never a measured binary, and no bench total is read from it.
 
 **It asks a compiler what it is rather than trusting its name.** It takes the
 first of three pairs whose C++ and C drivers are both on `PATH` and both answer
@@ -3149,6 +3150,44 @@ CMake did not do what it was told. The hazards that make such a directory — a
 `CXX` in the environment, which a directory that already exists ignores, and
 DEC-052's VS Code writing a compiler into one uninvited — belong to S297's
 hand recipe, which passed the compiler that way.
+
+**Stage 7, `portable`, runs the tests of the arch the release falls back to**
+(S409). `build_release.sh portable` ships a binary built with
+`CHESSO_ARCH=portable`, `-march=x86-64-v2`, which has no FMA, and both gated
+builds are native. S407 read `test_tuner_gradient` red in that arch on
+`49af12c`, 6.53854e-6 at parameter 484 against its 1e-6, while the gated
+builds read it green, and no script would have found it. The stage configures
+`<OUT>/build-portable` as that script does, Release and `CHESSO_ARCH=portable`
+with `CHESSO_TUNE` left at `OFF`, and passes `CHESSO_PGO=off`; it refuses a
+cache that carries anything else, builds every target and runs the `fast`
+label. The directory is under `OUT` and not in the tree, so a run starts from
+nothing unless `OUT` names an old one, and ccache makes the rebuild cheap. By
+hand:
+
+```bash
+export CLANG_FORMAT_MAJOR=22             # this machine only, DEC-146
+STAGES=portable tools/gate_extra.sh      # configures, builds and tests <OUT>/build-portable
+ctest --test-dir <OUT>/build-portable -L fast --output-on-failure
+```
+
+It differs from the shipped binary in three ways. No PGO: the script builds
+`chesso` twice, `generate` then `use`, so the engine's layout and inlining
+differ, though not its arithmetic, since x86-64-v2 has no FMA to contract
+into. Every target, not `chesso` alone. And ccache as the launcher. On an arm64
+Mac the stage is red at its configure, because `cmake/arch.cmake` refuses
+`-march=x86-64-v2` there; the release is not built there either.
+
+**A skipped test is red in this stage.** ctest exits 0 when a test exits its
+`SKIP_RETURN_CODE` or is `DISABLED`, and lists it under "The following tests
+did not run:". The stage writes ctest's output to
+`build-portable/ctest_fast.log`, copies it into its log and reads that line. A
+test whose executable is missing ctest already counts as failed. Some `fast`
+tests skip on purpose: `test_s380_stage` and `test_s380_stage_run` exit 77
+while a process their orphan check matches is alive (a real engine,
+Stockfish, fastchess, or any program whose name ends in `chesso`), and the
+four tests that need python-chess exit 77 where `CHESSO_CHESS_PYTHON` names no
+python that has it; on the workstation its default, the venv, does. So the
+stage wants a quiet machine, as every stage does.
 
 A red `citations` stage means fix the citation in the step file, by symbol
 (DEC-135) — never relax the check. A red anything else is a bug and the BUGS
@@ -3253,16 +3292,23 @@ GATE-EXTRA-FAILED: <stage> <stage>... <outdir>
 ```
 
 `tests/test_gate_extra_script.sh` is the guard on all of that, in the `fast`
-label at about 7 s on the workstation (7.17 s under ctest in a Debug build,
-2026-12-17, S430; 4.50 and 4.66 s in the two gated builds before case 19,
+label at 2 to 7 s on the workstation (7.08 s inside the portable stage's label and 1.76 s alone
+under ctest in the same build, 2026-12-17, S409, the load 1.20 at the sample nearest the first: the logs do not
+say what the 5 s between them is; 7.17 s under ctest in a Debug build before case 20, 2026-12-17,
+S430; 4.50 and 4.66 s in the two gated builds before case 19,
 2026-12-05; the seventeen-case version
 read 4.98 to 6.01 s and the eleven-case one 1.01 to 1.80 s there,
-2026-10-30): nineteen cases over a sandbox whose `PATH` holds stubs for
+2026-10-30): twenty cases over a sandbox whose `PATH` holds stubs for
 `cmake`, `ctest`, `python3`, `nproc`, `ninja` and the compilers the clang
-stage asks for, so no stage does any real work. Case 19 alone hands the Debug
+stage asks for, so no stage does any real work. Case 19 hands the Debug
 stage's call to the real `ctest`, over four shell tests labelled `debug`,
 `fast`, `debug_slow` and `nodebug`: only the first may run, so the label is
-anchored at both ends, and that test red turns the stage red (S430). Both
+anchored at both ends, and that test red turns the stage red (S430). Case 20
+does the same for the portable stage, in its directory under `OUT`: two `fast`
+tests run and a `slow` one does not, and a fourth `fast` test red, exiting its
+`SKIP_RETURN_CODE`, `DISABLED` or with no executable each turns the stage red;
+a cache without `CHESSO_ARCH=portable` is refused and not built (S409, whose
+six cuts of the stage are in its step file). Both
 `fastchess.sh` and `rating.sh` shipped with a path that printed no marker at
 all and both were found after the fact (S167, S177); this one is checked from
 the day the script exists. The sixteen cuts the first ten cases were observed

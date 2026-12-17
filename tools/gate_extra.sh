@@ -3,7 +3,7 @@ set -uo pipefail
 
 # The second tier of the gate. S197, DEC-141 clause 3, DEC-167.
 #
-#   tools/gate_extra.sh                    all six stages
+#   tools/gate_extra.sh                    all seven stages
 #   STAGES="sanitize perft" tools/gate_extra.sh    a subset, after a fix
 #   JOBS=6 OUT=/tmp/run tools/gate_extra.sh        override cores and outdir
 #
@@ -22,6 +22,9 @@ set -uo pipefail
 #   * a clang build of the whole tree against libc++, Release and tune: both
 #     gated builds are GCC, which reads -Wall -Wextra -Werror differently from
 #     the Apple clang the owner's Mac builds with (S297, S298);
+#   * the fast label in the portable arch, CHESSO_ARCH=portable, which
+#     build_release.sh ships and both gated builds, native, never compile
+#     (S409);
 #   * tools/plan_prose_check.py --prose, the one mode the fast label does not
 #     already run. --citations is in it as test_plan_citation_freshness since
 #     S187 (DEC-159); stage 2 re-asserts it here for a second's cost rather
@@ -163,15 +166,18 @@ if ! command -v python3 > /dev/null; then fail "python3 not on PATH"; fi
 # cmake is idempotent and costs about a second on a correct cache, so the
 # configure always runs; a directory whose compiler has changed makes it fail
 # here by name instead of later and elsewhere. `expect` is the grep-ready
-# strings the cache must carry, one per argument, before the shift.
+# strings the cache must carry, one per argument, before the shift. <dir> is
+# under the repository unless it is absolute: the portable stage's is under OUT.
 configure_and_verify()
 {
-  local dir="$1" expect="$2"
+  local dir="$1" expect="$2" path
   shift 2
+  path="$repo/$dir"
+  [[ "$dir" == /* ]] && path="$dir"
   # shellcheck disable=SC2086
-  cmake -S "$repo" -B "$repo/$dir" "$@" $launcher || return $?
+  cmake -S "$repo" -B "$path" "$@" $launcher || return $?
 
-  local cache="$repo/$dir/CMakeCache.txt"
+  local cache="$path/CMakeCache.txt"
   if [[ ! -f "$cache" ]]; then
     echo "$dir has no CMakeCache.txt after configuring it" >&2
     return 1
@@ -180,7 +186,7 @@ configure_and_verify()
   for want in $expect; do
     if ! grep -q -- "$want" "$cache"; then
       echo "$dir is not the directory this stage needs: $cache carries no $want" >&2
-      echo "remove $repo/$dir and run again" >&2
+      echo "remove $path and run again" >&2
       return 1
     fi
   done
@@ -415,9 +421,10 @@ clang_half()
 # every stage.
 #
 # A compile check, never a measured binary: no bench total is read from either
-# directory (DEV_MANUAL.md "Build"). Last in the order so that no stage before
-# it was renumbered -- stages 3 and 4 are cited by number in DEV_MANUAL.md,
-# adocs/specs.md and finished step files.
+# directory (DEV_MANUAL.md "Build"). Added after the others so that no stage
+# before it was renumbered -- stages 3 and 4 are cited by number in
+# DEV_MANUAL.md, adocs/specs.md and finished step files -- and stage 7 after it
+# the same way.
 stage_clang()
 {
   local status=0
@@ -433,17 +440,65 @@ stage_clang()
   return $status
 }
 
+# The fast label as build_release.sh portable compiles it: Release and
+# CHESSO_ARCH=portable, -march=x86-64-v2, so no FMA. S407 read
+# test_tuner_gradient red there, 6.53854e-6 at parameter 484 on 49af12c, while
+# both gated builds, native, read it green; no script ran the shipped arch's
+# tests (S409).
+#
+# Read from build_release.sh, which passes CMAKE_BUILD_TYPE and CHESSO_ARCH and
+# leaves CHESSO_TUNE at its default. The stage passes those three and
+# CHESSO_PGO=off, so a cache with anything else is refused. It differs from the
+# shipped binary in three ways: no PGO, where the script builds twice,
+# generate then use, so the engine's code layout and inlining differ, though
+# not its arithmetic: x86-64-v2 has no FMA to contract into; every target and
+# not chesso alone; and ccache as the launcher. On an arm64 Mac the configure
+# itself is red: cmake/arch.cmake refuses -march=x86-64-v2 there, and the
+# release is never built there either.
+#
+# The directory is under OUT, fresh each run unless OUT names an old one, so
+# nothing configured by hand is reused. ctest exits 0 on a test that exits its
+# SKIP_RETURN_CODE or is DISABLED, and lists it under "The following tests did
+# not run:", so that line is read: a skipped test is red here, as is one that
+# did not run at all, which ctest already counts as failed. The fast label
+# holds tests that skip on purpose -- test_s380_stage and test_s380_stage_run
+# while a real engine, Stockfish or fastchess is alive -- so run it on a quiet
+# machine, which a weekly run of this script asks for anyway.
+stage_portable()
+{
+  local dir="$outdir/build-portable" expect status
+  [[ "$dir" == /* ]] || dir="$PWD/$dir"
+  expect="CMAKE_BUILD_TYPE:STRING=Release CHESSO_ARCH:STRING=portable"
+  expect="$expect CHESSO_TUNE:BOOL=OFF CHESSO_PGO:STRING=off"
+  configure_and_verify "$dir" "$expect" \
+      -DCMAKE_BUILD_TYPE=Release -DCHESSO_ARCH=portable -DCHESSO_TUNE=OFF -DCHESSO_PGO=off \
+    && cmake --build "$dir" -j"$jobs_n" \
+    || return $?
+
+  # To a file and then read, not piped into grep: grep -q would end ctest by
+  # SIGPIPE at its first match.
+  ctest --test-dir "$dir" -L fast --output-on-failure --no-tests=error > "$dir/ctest_fast.log" 2>&1
+  status=$?
+  cat "$dir/ctest_fast.log"
+  ((status == 0)) || return $status
+  if grep -q 'The following tests did not run:' "$dir/ctest_fast.log"; then
+    echo "a fast test was skipped or disabled under portable, listed above: every entry must run" >&2
+    return 1
+  fi
+  return 0
+}
+
 # ---------------------------------------------------------------------------
 # Driver
 # ---------------------------------------------------------------------------
 
-all_stages="prose citations debug sanitize perft clang"
+all_stages="prose citations debug sanitize perft clang portable"
 stages="${STAGES:-$all_stages}"
 
 # Read once, then taken out of the environment before any stage runs. Stages 4
 # and 6 run the whole `fast` label, and tests/test_gate_extra_script.sh is in
 # it: that test drives a nested gate_extra.sh over a fake tree and its cases
-# expect the default six stages. Inherited, `STAGES="sanitize" tools/gate_extra.sh`
+# expect the default seven stages. Inherited, `STAGES="sanitize" tools/gate_extra.sh`
 # gave the nested script one stage, nine of its checks over two cases went red,
 # and the documented subset invocation failed its own gate with a green C++
 # build. `unset`, not `export -n`: the variable is only exported when it was

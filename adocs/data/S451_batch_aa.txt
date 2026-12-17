@@ -1,0 +1,29 @@
+# THE HARNESS BATCH'S ONE A/A (DEC-143, DEC-394 (2), DEC-448), WRITTEN BEFORE IT IS PLAYED, 2026-12-17.
+#
+# What moved since the last match on these scripts (S126's SPRT, 2026-12-11): fastchess.sh, by S371 (its engines end
+# with the run), S377 (the resign rule's wording and count), S361 (what may be played against what), S356 (a binary
+# must answer its own sha), S363 (a stopped run resumes; both sides play from snapshots in the run's directory) and S451
+# (seven hex digits); rating.sh by S371, S377, S361, S355 and S451; and the compiler, g++ 13.3.0-6ubuntu2~24.04.1 -> .2
+# (2026-12-16). fastchess (alpha 1.8.1 20260720-daa3ea2), the book (noob_3moves.epd) and the kernel (7.2.15) did not.
+# Each step showed its fastchess argument list unchanged but for the two `cmd=` paths (S363) and the two `name=` values
+# (S451). This run asks whether the whole measures as before.
+#
+# THE RUN, the coordinator's, on a clean tree at the commit that holds this file, the machine idle, no agent working:
+#   AA=1 ROUNDS=500 OUT=<a new directory> ./fastchess.sh
+# 1000 games, 8+0.08, Hash 16, concurrency 12: 28 to 30 minutes. Fixed rounds: no bounds, never a verdict on the engine.
+#
+# THE RULE. It passes when all five hold.
+#   1. The console ends in `SPRT-RUN-DONE`, 1000 games, with no `SPRT-RUN-INVALID` and no warning of the script's own.
+#   2. `tools/forfeit_report.py --max-pct 1.0` over the PGN exits 0.
+#   3. The pair-score variance (`adocs/data/S105_pairs.py`) lies within two combined standard errors of 0.2311 +/-
+#      0.0033, S369's 9848 pairs on the old scripts (2026-12-02, pentanomial [548, 2347, 4005, 2409, 539], two sides
+#      1 Elo apart): with 500 pairs, about 0.201 to 0.261.
+#   4. The mean pair score lies within three standard errors of 1: about 0.934 to 1.066. The two sides are one commit,
+#      so a mean outside it is a side treated differently. By chance alone it fails 3 times in 1000.
+#   5. At least 1900 games an hour, so that the hours quoted for later runs stand.
+#
+# IF 3 OR 4 FAILS: the same A/A is played once with `ba1cad68`'s fastchess.sh, the last before the batch and the one
+# S126 was played on, before any change is blamed: the engine has been refitted since S369 (S126's H1), and the rule for 3 was read on
+# the engine before it. If the old scripts pass where the new ones fail, the batch is bisected by change. IF 1, 2 OR 5
+# FAILS: the cause is read from the console and the log first. Until this passes no verdict is taken on these scripts.
+# S426's match is not held: it plays its own reference's fastchess.sh (`adocs/data/S426_sprt.sh`).

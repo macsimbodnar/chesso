@@ -450,7 +450,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 392 done, 3 current, 49 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 393 done, 3 current, 48 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -862,7 +862,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S406 | done | 2026-12-06 | the units S358 left held or unnamed are settled, in three parts: (a) the trees in... |
 | S407 | done | 2026-12-06 | the Debug build's reading of `test_tuner_gradient`'s endgame-factor case explained by tool, on... |
 | S408 | done | 2026-12-07 | the suite's reading of `adocs/` made safe from what git does not see, by S404's D-a ruling... |
-| S409 | todo | - | the portable arch, which `build_release.sh portable` ships, has a scripted test path: a weekly... |
+| S409 | done | 2026-12-17 | the portable arch, which `build_release.sh portable` ships, has a scripted test path: a weekly... |
 | S410 | todo | - | `test_tuner_gradient`'s clamp case counts a curve input as heard only above a stated floor, so a... |
 | S411 | done | 2026-12-17 | the five mask tables typed into `src/bb_tables.hpp` -- `file_masks`, `rank_masks`... |
 | S412 | done | 2026-12-06 | `tests/assets/perft_json/` states where each file's positions and counts come from, beside the... |
