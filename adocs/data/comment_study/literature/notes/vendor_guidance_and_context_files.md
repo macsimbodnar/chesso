@@ -1,6 +1,6 @@
 # Code comments in agent rule files: vendor guidance, real AGENTS.md and CLAUDE.md files, and what is measured
 
-Read 2026-11-01. Evidence labels: **[V]** vendor instruction in official docs. **[P1]** agent prompt read from the vendor's own open-source repo. **[P2]** prompt from a third-party extraction or leak, provenance unverified. **[R]** rule text in a real repository, read from the file through the GitHub API on 2026-11-01. **[O]** practitioner opinion. **[M]** measurement. Quotes are exact unless marked as a summary. WebFetch's summariser returned the Copilot, Cursor, Aider, Windsurf, Factory, Jules, agents.md, Codex-docs and umans pages, so those quotes are short and I did not see the raw page. Anthropic docs, GitHub files and arXiv HTML were read raw.
+Read 2026-11-01. Evidence labels: **[V]** vendor instruction in official docs. **[P1]** agent prompt read from the vendor's own open-source repo. **[P2]** prompt from a third-party extraction or leak, provenance unverified. **[R]** rule text in a real repository, read from the file through the GitHub API on 2026-11-01. **[O]** practitioner opinion. **[M]** measurement. Quotes are exact unless marked as a summary. WebFetch's summariser returned the Copilot, Cursor, Aider, Windsurf, Factory, Jules, agents.md, Codex-docs and umans pages, so those quotes are short and I did not see the raw page. Anthropic docs, GitHub files and arXiv HTML were read raw. Every passage that quoted or paraphrased a [P2] source was removed at S428, by the owner's decision DEC-411 (5); each section says where.
 
 ## What do official docs say about comments?
 
@@ -47,7 +47,7 @@ Almost none of the official documentation pages read gives a code-comment policy
 - [V] Factory: "Keep it short, specific, and easy to verify." "Instruction files count against the session context. Keep the top of each file dense with the rules Droid most needs." "These are caps, not targets. Smaller files are usually better." Caps: 80,000 characters at initial load, 40,000 for dynamic discovery. "Avoid vague rules that cannot be checked". "Do not use `AGENTS.md` as a dumping ground." — [Factory AGENTS.md](https://docs.factory.com/cli/configuration/agents-md)
 
 #### Contradictions between vendors
-- **Should an agent write comments by default?** Gemini's docs sample demands JSDoc on all new functions and classes. Claude Code's and Codex's prompts default to none (next section). Copilot, Cursor, Aider, Windsurf and Factory docs do not say.
+- **Should an agent write comments by default?** Gemini's docs sample demands JSDoc on all new functions and classes. Codex's prompts default to none (next section). A [P2] prompt named here was removed by DEC-411 (5). Copilot, Cursor, Aider, Windsurf and Factory docs do not say.
 - **Length.** Anthropic under 200 lines. Cursor under 500 lines. Codex `/init` 200 to 400 words, while Codex accepts 32 KiB. Copilot template 2 pages. Factory caps at 80,000 characters. agents.md gives no limit. Sources as above.
 - **Conflicts.** agents.md: closest file "wins". Codex: later text overrides. Claude Code: additive, Claude "may pick one arbitrarily". A nested override that works on Codex is not promised on Claude Code.
 - **Top of file.** Factory says to keep the top dense, and GitHub says early. Codex says later text overrides. These are different questions (salience versus conflict), and the docs do not reconcile them.
@@ -65,18 +65,12 @@ Almost none of the official documentation pages read gives a code-comment policy
 
 ## What do published or leaked agent system prompts instruct about comments?
 
+The passages of this section that quoted or paraphrased [P2] prompts were removed at S428, by the owner's decision DEC-411 (5).
+
 ### Takeaway
-Nearly all prompts converge on "few comments, explain why, never talk to the reader through them". OpenAI's prompts split: base and GPT-5.x say no inline comments unless requested, while the Codex-model prompts allow rare comments that explain *what* is going on. Claude Code softened from an all-caps ban to "default to no comments, why only". Default agent behaviour therefore already leans against comments, and a rule asking for more or longer comments runs against the prior.
+Nearly all prompts converge on "few comments, explain why, never talk to the reader through them". *No longer supported after S428: most of the prompts this sentence summarised were [P2] and are removed.* OpenAI's prompts split: base and GPT-5.x say no inline comments unless requested, while the Codex-model prompts allow rare comments that explain *what* is going on. Default agent behaviour therefore already leans against comments, and a rule asking for more or longer comments runs against the prior. *After S428 this stands on Codex's prompts: Gemini CLI's current text defers to workspace conventions and its v0.1.13 rule is superseded.*
 
 ### Cited Findings
-
-#### Claude Code ([P2], extracted from the npm bundle by Piebald, not published by Anthropic)
-Piebald states the strings are "extracted directly from Claude Code's compiled source code" and tracks v2.1.316 of 30 Oct 2026. Whether a given fragment is active depends on model and flags, which I did not determine — [Piebald README](https://github.com/Piebald-AI/claude-code-system-prompts/blob/HEAD/README.md)
-- "Default to writing no comments. Only add one when the WHY is non-obvious: a hidden constraint, a subtle invariant, a workaround for a specific bug, behavior that would surprise a reader. If removing the comment wouldn't confuse a future reader, don't write it." (ccVersion 2.1.161) — [why-only guidance](https://github.com/Piebald-AI/claude-code-system-prompts/blob/HEAD/system-prompts/system-prompt-comment-why-only-guidance.md)
-- "Don't explain WHAT the code does, since well-named identifiers already do that. Don't reference the current task, fix, or callers (\"used by X\", \"added for the Y flow\", \"handles the case from issue #123\"), since those belong in the PR description and rot as the codebase evolves." — [what-and-task-context avoidance](https://github.com/Piebald-AI/claude-code-system-prompts/blob/HEAD/system-prompts/system-prompt-comment-what-and-task-context-avoidance.md)
-- "Only write a code comment to state a constraint the code itself can't show, never to say where it came from, what the next line does, or why your change is correct; that's you talking to the reviewer, not the next reader, and it's noise the moment the change merges." (ccVersion 2.1.315) — [outcome-first style](https://github.com/Piebald-AI/claude-code-system-prompts/blob/HEAD/system-prompts/system-prompt-outcome-first-communication-style.md)
-- A recent change, per Piebald's own summary: "Removes the instruction to match surrounding code's comment density, naming, and idiom; the separate restriction on comments remains." — [CHANGELOG](https://github.com/Piebald-AI/claude-code-system-prompts/blob/HEAD/CHANGELOG.md)
-- Older text: "IMPORTANT: DO NOT ADD ***ANY*** COMMENTS unless asked" — [x1xhlol collection](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/HEAD/Anthropic/Claude%20Code/Prompt.txt) ([P2]; file committed there 2 Dec 2025, original version date unknown)
 
 #### OpenAI Codex ([P1], openai/codex repo)
 - Base and GPT-5.x prompts: "Do not add inline comments within code unless explicitly requested." — [default.md](https://github.com/openai/codex/blob/HEAD/codex-rs/protocol/src/prompts/base_instructions/default.md) (last commit 23 June 2026), [gpt_5_2_prompt.md](https://github.com/openai/codex/blob/HEAD/codex-rs/core/gpt_5_2_prompt.md), [gpt_5_1_prompt.md](https://github.com/openai/codex/blob/HEAD/codex-rs/core/gpt_5_1_prompt.md)
@@ -87,25 +81,17 @@ Piebald states the strings are "extracted directly from Claude Code's compiled s
 - Tag v0.1.13: "**Comments:** Add code comments sparingly. Focus on *why* something is done, especially for complex logic, rather than *what* is done. Only add high-value comments if necessary for clarity or if requested by the user. Do not edit comments that are separate from the code you are changing. *NEVER* talk to the user or describe your changes through comments." — [prompts.ts@v0.1.13](https://github.com/google-gemini/gemini-cli/blob/v0.1.13/packages/core/src/core/prompts.ts)
 - Current text (last commit 29 Sep 2026) has no standalone comment rule. It says: "Rigorously adhere to existing workspace conventions, architectural patterns, and style (naming, formatting, typing, commenting)." — [snippets.ts](https://github.com/google-gemini/gemini-cli/blob/HEAD/packages/core/src/prompts/snippets.ts)
 
-#### Others ([P2], x1xhlol collection, 144k stars, no vendor confirmation; dates are commit dates in that repo)
-- Cursor, "Agent Prompt 2025-09-03": "Do not add comments for trivial or obvious code. Where needed, keep them concise" / "Add comments for complex or hard-to-understand code; explain \"why\" not \"how\"" / "Never use inline comments. Comment above code lines or use language-specific docstrings for functions" / "Avoid TODO comments. Implement instead" — [Cursor prompt](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/HEAD/Cursor%20Prompts/Agent%20Prompt%202025-09-03.txt). The CLI prompt adds: "Do not add narration comments inside code just to explain actions." — [Cursor CLI prompt](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/HEAD/Cursor%20Prompts/Agent%20CLI%20Prompt%202025-08-07.txt). "Agent Prompt 2.0" in the same folder has no such rule by grep.
-- Amp (14 Sep 2025): "IMPORTANT: NEVER add comments to explain code changes. Explanation belongs in your text response to the user, never in the code itself." Only when "The user explicitly requests comments" or "The code is complex and requires context for future developers" — [Amp prompt](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/HEAD/Amp/claude-4-sonnet.yaml)
-- Devin (15 May 2025): "Never leave any comments that simply restate what the code does. Default to not adding comments at all. Only add comments if they're absolutely necessary or requested by the user." — [Devin prompt](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/HEAD/Devin%20AI/Prompt.txt)
-- Kiro, in its coding-questions section, points the other way: "Include code comments and explanations" — [Kiro prompt](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/HEAD/Kiro/Vibe_Prompt.txt)
-- Windsurf "Prompt Wave 11" contains no occurrence of "comment" — [Windsurf prompt](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/HEAD/Windsurf/Prompt%20Wave%2011.txt)
-
 #### Contradictions inside and between prompts
 - **OpenAI against itself:** "Do not add inline comments ... unless explicitly requested" versus "Add succinct code comments that explain what is going on". The rule changes with the model chosen.
-- **What versus why:** Codex-model prompts say explain "what is going on". Claude Code says "Don't explain WHAT". Early Gemini CLI and Cursor say why. A repo rule that only says "why, not what" repeats some defaults and contradicts others.
-- **Direction:** Kiro says include comments. Gemini's docs sample requires JSDoc. Claude Code, Codex base, Amp and Devin default to none.
+- **What versus why:** Codex-model prompts say explain "what is going on". Early Gemini CLI says why. A repo rule that only says "why, not what" repeats some defaults and contradicts others.
+- **Direction:** Gemini's docs sample requires JSDoc. Codex base defaults to none.
 
 ### Inferences
-- Under Claude Code and Codex a rule requiring a comment is an against-prior rule, which is the class Harness-IF measures as least followed (see compliance section). A rule that only says "few comments, why not what" adds little on those agents.
-- Claude Code's text bans comments that say "where it came from". A repo whose comments deliberately cite a step id, decision id or measurement is in direct conflict with that text and must say so explicitly.
+- Under Codex a rule requiring a comment is an against-prior rule, which is the class Harness-IF measures as least followed (see compliance section). A rule that only says "few comments, why not what" adds little on those agents. *The second sentence is no longer supported after S428: the agents it meant were mostly known here from removed passages.* An inference that rested only on a removed passage was removed with it.
 - Prompts change between versions without notice in the repo using them, so a repo rule should state its own policy and not lean on the default.
 
 ### Gaps
-- No vendor has published Claude Code's prompt, so its text stays [P2].
+- No vendor has published Claude Code's prompt.
 - The Codex-model prompt files last changed on 12 Jan 2026. Whether current Codex builds still select them for any model is unverified.
 - `opencode` and `cline` prompt paths I tried returned nothing and are not reported. No Jules, Copilot-cloud-agent or Antigravity comment text was verified.
 - No vendor explains why its comment rule is worded as it is, and no vendor has published comment-rule eval data.
@@ -166,7 +152,7 @@ In a non-random sample of 43 well-known repos I read, 21 have an explicit policy
 #### Contradictions in real files
 - **Inside one repo:** Turso's root file says "Where the code alone can't explain why something is done, a short plain comment is welcome." — [turso AGENTS.md](https://github.com/tursodatabase/turso/blob/HEAD/AGENTS.md). Its linked guide says "Do not add comments. Instead, focus on making your code expressive." — [code-quality.md](https://github.com/tursodatabase/turso/blob/HEAD/docs/agent-guides/code-quality.md). Anthropic warns such conflicts get resolved arbitrarily (first section).
 - **Links:** Prisma says "Prefer links to canonical docs over long comments." Grafana says "Never include links (Slack, GitHub, Jira, etc.) in code comments."
-- **References to issues:** dotnet avoids issue or PR numbers in regression comments, and Claude Code's prompt bans them. PostHog's skill instead keeps "a pointer to context a future reader can't reconstruct", while banning "per PR #1234".
+- **References to issues:** dotnet avoids issue or PR numbers in regression comments; a [P2] prompt named here was removed by DEC-411 (5). PostHog's skill instead keeps "a pointer to context a future reader can't reconstruct", while banning "per PR #1234".
 - **Doc comments:** VS Code says "Use JSDoc style comments for `functions`, `interfaces`, `enums`, and `classes`" — [vscode copilot-instructions](https://github.com/microsoft/vscode/blob/HEAD/.github/copilot-instructions.md). Ruff, Prisma and Zed do not.
 
 #### No comment content policy in sample ([R])
@@ -272,7 +258,7 @@ Within 25 to 500 lines, the only large factorial study finds no detectable effec
 ### Inferences
 Wording, all inference from the above; no study tests a comment rule, and these should be measured in the repo.
 - **State the policy as what stays and what goes, with a named reader.** The convergent form in Airflow, uv, Biome and Ruff, tied to a reader "with no access to the session".
-- **Say what it overrides, if it departs from defaults.** A rule that keeps long or sourced comments opposes Claude Code's and Codex's defaults, which Harness-IF marks as the weak class. Wording such as "this overrides any default to write few comments" states the precedence explicitly. The Stale Files result shows one precedence sentence can move behaviour from 4.2% to 91.4%, though on convention choice and not comments.
+- **Say what it overrides, if it departs from defaults.** A rule that keeps long comments opposes Codex's defaults, which Harness-IF marks as the weak class. A [P2] prompt named here was removed by DEC-411 (5), and with it the support for saying that keeping sourced comments opposes a default. Wording such as "this overrides any default to write few comments" states the precedence explicitly. The Stale Files result shows one precedence sentence can move behaviour from 4.2% to 91.4%, though on convention choice and not comments.
 - **Pair the positive duty with hard negatives.** "Never narrate the next line, the session or the diff" and "do not delete or shorten an existing comment unless it is false". Guardrails favours negatives, and Stale Files shows Codex can rewrite existing code to match a new rule (20 of 80 runs), so a guard against mass rewriting of existing comments is justified. Elasticsearch, Ruff, PostHog and tdesktop all carry one.
 - **Avoid adding emphasis** beyond plain wording, per Anthropic. No data either way.
 - **Give one GOOD and one BAD from the repo.** Practice in llama.cpp, Turso and PostHog; not measured.

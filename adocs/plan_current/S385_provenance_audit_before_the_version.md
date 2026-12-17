@@ -250,8 +250,8 @@ constants only. A decision, proposed, covering `src/` and `tests/`. Shows it:
 of 120 characters or more; among its sources are agent system prompts it labels [P2], "prompt from a third-party
 extraction or leak, provenance unverified": Claude Code's, "extracted from the npm bundle", and Cursor's, Amp's,
 Devin's and Kiro's from a third-party collection. `adocs/comment_study.md` quotes [P2] text too (lines 76, 108,
-110 and 126, for example "Default to writing no comments" and "Never to say where it came from"). Quoted a
-sentence or two each. Question Q5. Shows it: `grep -n '\[P2\]'` on both files.
+110 and 126, two of them Claude Code's comment rules). Quoted a sentence or two each; removed at S428 (DEC-411 (5)).
+Question Q5. Shows it: `git grep -n '\[P2\]' 7f54092 --` on both files.
 
 **F12 (low). `LICENSE` says "Copyright (c) 2021 Maksym Bodnar"; the first commit is 2025-02-26.** No other
 tracked file names a copyright holder; `tests/debug_perft_app.cpp` carries a bare `@copyright Copyright (c) 2025`

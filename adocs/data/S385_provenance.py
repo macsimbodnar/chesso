@@ -411,13 +411,14 @@ for path, digest, what in (
 file_row(
     'adocs/data/comment_study/literature/notes/vendor_guidance_and_context_files.md',
     'written here (2026-11-01): a literature note; it quotes third-party texts with '
-    'their sources, among them system-prompt text the note labels "[P2] prompt from '
-    'a third-party extraction or leak, provenance unverified"',
-    'DEC-341 (the comment study\'s sources kept)',
+    'their sources; the passages that quoted or paraphrased prompts it labels "[P2] '
+    'prompt from a third-party extraction or leak, provenance unverified" were removed '
+    'at S428',
+    'DEC-341 (the comment study\'s sources kept); DEC-411 (5)',
     party='various: vendor documentation, agent prompts published by their vendors, '
-          'and the third-party prompt collections the note links',
+          'rule files of public repositories, papers and blogs',
     licence='not stated for the quoted texts',
-    pin='sha256:4f3979423475d6d67fa0d10ecb7582244533a3111c7cdb3d9c947b119923a17a',
+    pin='sha256:a799a328915369739e9dfa6b57fe107526dbf5bd2df13bb19ad86f7e92fac44c',
     finding='F11')
 
 # --- added by S385's second reading (2026-12-06): ids from R079 --------------------
@@ -555,13 +556,13 @@ for name, digest, book in (
         pin='sha256:' + digest, later=True)
 file_row(
     'adocs/comment_study.md',
-    'written here (DEC-335, DEC-341): the comment study\'s report; quotes [P2] prompt '
-    'text it labels "prompt da estrazione di terzi, provenienza non verificata" '
-    '(lines 76, 108, 110, 126)',
-    'DEC-335, DEC-341',
-    party='the quoted prompts\' owners, through third-party extractions',
+    'written here (DEC-335, DEC-341): the comment study\'s report; the [P2] prompt text '
+    'it quoted or paraphrased, labelled "prompt da estrazione di terzi, provenienza non '
+    'verificata", was removed at S428',
+    'DEC-335, DEC-341, DEC-411 (5)',
+    party='the quoted texts\' owners, as their vendors and authors publish them',
     licence='not stated for the quoted texts',
-    pin='sha256:3a9aa8030e6056dcdf1fe3148c911313b9b073809147db5d6be730a3f1895e87', finding='F11', later=True)
+    pin='sha256:ad3e3b7d4f07de55a26a05594815f25b218eeecd7eea0626e262dda18ef65fa2', finding='F11', later=True)
 file_row(
     'adocs/testing_strategy.md',
     'written here: the testing strategy; quotes two items of Stockfish source (an option '

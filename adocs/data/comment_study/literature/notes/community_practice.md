@@ -62,8 +62,7 @@ No first-hand account from the large agent-first teams that could be read (OpenA
 | Elsewhere | knowledge belongs in commits, ADRs, a docs store | proposals; one synthetic benchmark |
 
 **Camp: fewer comments**
-- [O,V] Claude Code prompt, ccVersion 2.1.161, community extraction: "Default to writing no comments. Only add one when the WHY is non-obvious: a hidden constraint, a subtle invariant, a workaround for a specific bug, behavior that would surprise a reader." — [archive](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-comment-why-only-guidance.md). Whether this still ships is unconfirmed; see the July 2026 reversal in §1.
-- [O,V] Same archive: "Don't reference the current task, fix, or callers ("used by X", "added for the Y flow", "handles the case from issue #123"), since those belong in the PR description and rot as the codebase evolves." — [archive](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-comment-what-and-task-context-avoidance.md)
+- Two quotations from a prompt extraction that `vendor_guidance_and_context_files.md` labels [P2] stood here; removed at S428 by DEC-411 (5).
 - [O,V] Codex prompts, undated repo files: "Usage of these comments should be rare." — [openai/codex](https://github.com/openai/codex/blob/main/codex-rs/core/gpt-5.2-codex_prompt.md). Gemini CLI, legacy prompt snippet: "Add code comments sparingly... *NEVER* talk to the user or describe your changes through comments." — [gemini-cli](https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/prompts/snippets.legacy.ts)
 - [R] 2026-08-21, HN bryanlarsen: "Those massive comments generally refer to intermediate states that never shipped". — [HN](https://news.ycombinator.com/item?id=49393682). hamandcheese: "The story of how the code got to a certain state belongs primarily in git commit messages, not in comments." — [HN](https://news.ycombinator.com/item?id=49393920)
 - [R] 2026-08-23, fooster: "hugely verbose trash that immediately becomes outdated and brittle and confusing for humans and Claude alike." — [HN](https://news.ycombinator.com/item?id=49406196). iammrpayments reports the same comments send Claude to irrelevant files. — [HN](https://news.ycombinator.com/item?id=49406067). fooster also calls this the thread's consensus, which the dissent below contradicts. — [HN](https://news.ycombinator.com/item?id=49411258)
@@ -174,11 +173,13 @@ Synthesis, not a finding of any source:
 
 | Kind of knowledge | Best-supported home | For | Contested by |
 |---|---|---|---|
-| What changed, per step | commit message, step file | kernel, Clean Code journal objection, Claude prompt, HN majority | Ousterhout via notes: comments, not commit log |
-| Local reason or hazard | comment at the line | Google, Ousterhout, why-only rule; in context without a decision to look | rot; agent-invented reasons |
+| What changed, per step | commit message, step file | kernel, Clean Code journal objection, HN majority | Ousterhout via notes: comments, not commit log |
+| Local reason or hazard | comment at the line | Google, Ousterhout; in context without a decision to look | rot; agent-invented reasons |
 | Rule that cannot bend | lint, test, hook with a fix message | Claude docs, Lopopolo, Hashimoto | hard for subjective rules |
 | Cross-cutting decision, rejected alternative | decision log, reached by an always-loaded index | Nygard, Lopopolo, Adelina benchmark (§4) | pornel; retrieval misses |
 | Repo overview | short, or omit | Gloaguen | Lulla's efficiency gain |
+
+Two cells of this table named [P2] prompts; the names were removed at S428 (DEC-411 (5)).
 
 - The mechanism behind "comment beats doc" is that a comment arrives without the agent deciding to fetch it. Vercel's 56% and CharlieDigital's "may or may not activate" point the same way. A pointer *inside* a comment needs that decision again, so it may behave like the optional skill and not like the comment. Untested.
 - A context file and a code comment differ here: Gloaguen measures always-loaded text and finds a cost. A comment costs only when its region is read.
@@ -197,7 +198,7 @@ Reports split by form. Inline tombstones are widely disliked; a structured recor
 ### Cited Findings
 
 **Tombstones and rejected ideas**
-- [O,V] Claude Code prompt, ccVersion 2.1.53, extraction: "Avoid backwards-compatibility hacks like renaming unused _vars, re-exporting types, adding // removed comments for removed code". — [archive](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-doing-tasks-no-compatibility-hacks.md)
+- A quotation from a prompt extraction that `vendor_guidance_and_context_files.md` labels [P2] stood here; removed at S428 by DEC-411 (5).
 - [R] 2026-07-30, troupo: agents write "This was code that did X, it was now removed". — [HN](https://news.ycombinator.com/item?id=49114657). 2026-07-27, nickm12: it "falsely implies that you somehow need to know these details about the removed code". — [HN](https://news.ycombinator.com/item?id=49065957). 2026-08-21, eloisant: "just talk about the current state of the code!" — [HN](https://news.ycombinator.com/item?id=49393822)
 - [R] **Direct clash, same thread.** 2026-08-22, bryanlarsen: "If you put a comment "don't do foo" in your code, you're biasing future readers, human or artificial, to think about foo". — [HN](https://news.ycombinator.com/item?id=49400199). skeledrew: "It's about biasing thought about foo in a particular direction. And I've seen it work multiple times". — [HN](https://news.ycombinator.com/item?id=49400409)
 - [M] 2026-07-28, Adelina, six models, nine tasks per run, synthetic fixtures, LLM judge: baseline Opus 4.8 violated prior rejections on 3–4 of 9 tasks per run; "Zero re-proposals in 159 of 159 tasks" with rejections as a structured delivered field; Mem0 retrieval dropped the veto from 38% of contexts; a choices-only CONVENTIONS.md leaked on 4 of 6 models. Author: "the n is small". Hosted at robrain.dev, ownership not shown, so possibly interested. Tests delivered context, not comments. — [Substack](https://theailead.substack.com/p/why-does-your-ai-coding-agent-keep)
@@ -220,13 +221,13 @@ Reports split by form. Inline tombstones are widely disliked; a structured recor
 
 **Pointer comments citing tickets or decisions**
 - [O] **For:** Akita template: "Reference issue numbers / commit SHAs when a line exists because of a specific bug or upstream constraint." — [akitaonrails.com](https://akitaonrails.com/en/2026/04/20/clean-code-for-ai-agents/). CharlieDigital: "point is to a specific issue number or PR". — [HN](https://news.ycombinator.com/item?id=49800381)
-- [O,V] **Against:** Claude Code prompt, §2: "handles the case from issue #123 ... rot as the codebase evolves". Comment-analyzer: "Avoid comments that reference temporary states or transitional implementations". — [plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/agents/comment-analyzer.md)
+- [O,V] **Against:** a [P2] quotation that stood first was removed at S428 (DEC-411 (5)). Comment-analyzer: "Avoid comments that reference temporary states or transitional implementations". — [plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/agents/comment-analyzer.md)
 - [R] Pointer rot observed: rfx PR had to fix references to deleted scripts (§5). `/doctor prompt-audit` exists to flag instructions that "point at files that no longer exist". — [docs](https://code.claude.com/docs/en/best-practices)
 - [M,V] Pointers plus verification: Copilot checks citations at read time and rewrites on contradiction; seeded false memories were caught. The only measured pointer scheme found. — [GitHub](https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/)
 - [O] Classic form, **unverified**: a search snippet of a Goodreads reader highlight has Ousterhout documenting cross-module issues "in a central file called designNotes". The Goodreads pages rendered empty when fetched, so neither the page nor the wording is pinned; check the book. A third-party skill describes the same pattern, labeled sections with short pointer comments in code (snippet). — [clairvoyance skill](https://www.claudepluginhub.com/skills/codybrom-clairvoyance/comments-docs)
 
 ### Inferences
-- The prompt's objection is to references that die with the task. A stable, never-reused decision id resolves in the repository itself, closer to designNotes than to an issue link. That distinction is untested, but the "for" and "against" quotes do not address the same object.
+- A stable, never-reused decision id resolves in the repository itself, closer to designNotes than to an issue link; untested. The rest of this inference compared it with a removed [P2] passage and is withdrawn (S428, DEC-411 (5)).
 - Rejections appear to work when delivered, and fail when retrieval has to find them. That argues for an index or a local comment over a store the agent must query. The benchmark is thin, so hold this loosely.
 - A hazard stated in a comment informs; it does not bind. For the reader's 44% class, a hazard that has a test or a lint behind it survives an agent that ignores or strips the comment. #49743 shows the stripping happens.
 - Removing history logs risks losing an embedded hazard. A log line may be the only record of a reason, so classify before deleting.
@@ -304,8 +305,8 @@ The classics disagree with each other too: Martin treats comments as failure, Ou
 | History is there if you look | Clean Code on VCS; kernel on changelog | Fetching costs a decision and tool calls; agents are told to ([Young](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)) | Unmeasured |
 
 ### Inferences
-- "Why, not what" survives the change of reader; every side quotes it, from the kernel's "possibly WHY" to the Claude prompt. Its justification changes: from saving a human's time to avoiding a wrong reconstruction.
-- Ousterhout's "comments, not the commit log" and the prompt's "PR description" point opposite ways for the same text. They can be reconciled by kind: durable reason at the line, change story in the commit. That reconciliation is this writer's, not stated by either.
+- "Why, not what" survives the change of reader; every side quotes it, the kernel's "possibly WHY" among them (a [P2] example removed at S428, DEC-411 (5)). Its justification changes: from saving a human's time to avoiding a wrong reconstruction.
+- An inference here set a removed [P2] passage against Ousterhout; it is withdrawn with the passage (S428, DEC-411 (5)).
 - The most consequential shift for the reader is the last-but-one row. Classic guidance assumes reasons are true because the author knows them. Where agents wrote the reasons and hazards (the reader's 44% of comment bytes), some unknown share may be confabulated, and neither AST checks nor age can reveal which.
 
 ### Gaps

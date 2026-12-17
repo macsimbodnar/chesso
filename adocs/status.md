@@ -7,17 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S351's close.
+Updated: 2026-12-17, by hand, at S428's close.
 
-## Last close: 2026-12-17 02:29, S351
+## Last close: 2026-12-17 02:46, S428
 
-- **S351 closed** (`plan_done/S351_position_with_an_unknown_base_changes_nothing.md`): a `position` line that loads no
-  base is refused with one `info string` and the game untouched; before, its `moves` were played on the old board
-  (2026-12-01_adversarial-F05). Every line that loads a base plays as before, bench 4299093. `gate_extra.sh` not run
-  for it: it runs once over part II's `src/` fillers. S398, a flaky wait in a test, joins the Open list.
-- **Before it, the same night:** S432 closed, this file is the view (DEC-409 (1)), DEC-446 and S458 with it; S420
-  closed, the fast suite's sandboxes read no git configuration of their caller, S456 filed. S126 closed on
-  2026-12-16 (DEC-444); S457, the density fit, waits for Q1.
+- **S428 closed** (`plan_done/S428_*`): the comment study quotes no prompt its own notes label as extracted or leaked
+  (DEC-411 (5)); 38 passages removed, the conclusions that rested on them marked in place.
+- **Before it, the same night:** S351, a `position` line that loads no base is refused and the game untouched
+  (2026-12-01_adversarial-F05), bench 4299093, `gate_extra.sh` owed once over part II's `src/` fillers; S432, this file
+  is the view, DEC-446 and S458 with it; S420, the fast suite's sandboxes read no git configuration of their caller,
+  S456 filed. S126 closed on 2026-12-16 (DEC-444); S457, the density fit, waits for Q1.
 
 ## In progress
 
@@ -166,7 +165,9 @@ since your last ratification; each stands unless you reverse it. That ratificati
 DEC-404 only. Earlier rulings of the coordinator that were shown to you and never ratified, DEC-364 to DEC-368 among
 them, stay yours to reverse too. With no decision, the coordinator also corrected `DEV_MANUAL.md`'s advice to check
 a shell with `trap -p INT HUP`, which holds on bash 5.2 only (bash 3.2 prints nothing for a signal ignored at entry,
-S403's reading); that correction is yours to reverse too.
+S403's reading); that correction is yours to reverse too. So is S428's keeping of one line of the comment study, a
+third party's report of text an agent injects, read through a logging proxy and not labelled as leaked, which DEC-411
+(5) does not name.
 
 DEC-446 rules three points that were open to you. `test_ledger`, 54.7 to 54.9 s of its 60 s on the MacBook on
 battery, is split into parts (S458), as you chose for `test_fastchess_script`, if the MacBook still reads it above
