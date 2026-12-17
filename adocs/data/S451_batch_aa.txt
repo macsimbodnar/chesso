@@ -27,3 +27,33 @@
 # the engine before it. If the old scripts pass where the new ones fail, the batch is bisected by change. IF 1, 2 OR 5
 # FAILS: the cause is read from the console and the log first. Until this passes no verdict is taken on these scripts.
 # S426's match is not held: it plays its own reference's fastchess.sh (`adocs/data/S426_sprt.sh`).
+#
+# THE READING, 2026-12-17 18:20. IT PASSES: all five hold, so the batch measures as before and no bisection is owed.
+# `AA=1 ROUNDS=500` at `72af7d6`, seed 20261217175109, 17:51:10 to 18:20, governor powersave; the two binaries read one
+# sha256, f5193f66. A first launch at 17:49 ended before a game, refused by S356's check: `build/` had been built by the
+# gate before the commit and answered `66e97db-dirty`. It was rebuilt at the commit and launched again.
+#   1. `SPRT-RUN-DONE full`, 1000 games, no `SPRT-RUN-INVALID`, no warning of the script's own: holds.
+#   2. forfeit_report.py --max-pct 1.0: 0 of 1000 on each side, exit 0: holds.
+#   3. Pair-score variance 0.2213 +/- 0.0140 against 0.2311 +/- 0.0033, z -0.68: holds.
+#   4. Mean pair score 1.0150, z +0.71: holds.
+#   5. 1000 games in 28 m 55 s, 2075 an hour: holds.
+# Beside, deciding nothing: Elo +5.21 +/- 14.34 between two copies of one binary; pentanomial [31, 96, 225, 123, 25];
+# draws 50.3 %; white won both games of 5.8 % of the pairs; 620 games adjudicated.
+# The run without its two binaries: chesso_S451_batch_aa_2026-12-17.tar.xz in the owner's archive; games.pgn sha256
+# 8f2e1603158e12163c00d4061f9471d77a6d3d3770b198c5a358a32848cee386.
+#
+$ ~/.venv/chess/bin/python -I -B adocs/data/S105_pairs.py games.pgn
+games            1000
+draws            503, 50.3 %
+decisive         497, 49.7 %
+plies per game   mean 130.0, median 115
+seconds per game mean 20.1, median 19
+seconds per ply  0.1545
+complete pairs   500
+  pair score 0.0     31    6.2 %
+  pair score 0.5     96   19.2 %
+  pair score 1.0    225   45.0 %
+  pair score 1.5    123   24.6 %
+  pair score 2.0     25    5.0 %
+white won both   29 of 500, 5.8 %  (the pair Pohl's floor is about)
+pair score       mean 1.0150, variance 0.2213, sd 0.4704

@@ -31,9 +31,8 @@ Updated: 2026-12-17, by hand, at S409's close.
 ## Next
 
 - **On the machine:** S426's match, at night, after the answer to Q1. The harness batch
-  has ended with S451 (DEC-448), and its one 1000-game A/A, 28 minutes, is next, read by
-  `adocs/data/S451_batch_aa.txt`; S426's match does not wait for it, since it plays its own reference's
-  `fastchess.sh`.
+  has ended with S451 (DEC-448), and its one 1000-game A/A passed on 2026-12-17, all five clauses
+  (`adocs/data/S451_batch_aa.txt`): a verdict may be taken on these scripts.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
 - **Next free ids:** S469 and DEC-449. DEC-425 to DEC-439 stay
   unallocated (DEC-442).
