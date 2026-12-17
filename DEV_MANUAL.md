@@ -8266,6 +8266,13 @@ the engine's own `algebraic_to_move`, so there is no `python-chess` dependency.
 It also emits the engine's own `game_phase()` as a fifth column, which
 `error_profile.py` reads and this script ignores.
 
+`positions.tsv` has one tab-separated row per move: the ply from 0, the token
+as given, the move as UCI writes it, the FEN before the move, and the phase. The
+UCI form comes from the engine's own printer: `e2e4`, castling as the king's
+move `e1g1`, and a promotion with its piece in lower case, `a7a8q` or `a7a8n`
+(S461; before it the letter was missing). One last row holds the position after
+the final move, with `-` in both move columns.
+
 **It refuses rather than defaulting** (S214, `2026-09-10_adversarial-F28`). A
 position the engine answered without one `info` line carrying both a score and a
 `pv` exits 1 naming the ply, the move and the FEN; so does an engine that closes

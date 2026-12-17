@@ -60,6 +60,15 @@
 #  15. from a FEN tag with three queens on e1's lines, `Qh4e1` builds the book
 #      entry h4e1, and `Qe1`, which names three moves, is refused as such
 #
+# S461 added one more. pgn_to_positions built its third column from the two
+# squares alone, so `a8=Q` and `a8=N` both printed `a7a8`.
+#
+#  16. the third column is the move as UCI writes it: a promotion and an
+#      under-promotion print `a7a8q` and `a7a8n`, a capture-promotion and a
+#      Black under-promotion carry their letter too, in lower case, and every
+#      other move, pawn captures and a push to the seventh rank among them,
+#      carries none
+#
 # Everything happens in a throwaway directory. No engine is searched.
 #
 # Usage: test_make_book_tools.sh <make_book> <pgn_to_positions>
@@ -305,6 +314,31 @@ first="$(head -n 1 "$tmp/p_control.tsv" | cut -f1-4)"
 printf 'e4 e5 Qxf7\n' | "$pgn_to_positions" > "$tmp/p_illegal.tsv" 2> "$tmp/p_illegal.err"
 status=$?
 [[ $status -ne 0 ]] || fail "positions illegal: exited 0"
+
+# 16. The whole third column of four games, so a letter missing, in the wrong
+#     case, or printed on a move that is no promotion all fail. The games are
+#     constructions that reach a promotion in a few moves; each expected column
+#     is python-chess 1.11.2's `Move.uci()` for every move of the line, the
+#     moves parsed by its `Board.parse_san` from the start position, then the
+#     final row's `-`.
+lan_column()
+{
+  local name="$1" moves="$2" want="$3" got
+  if ! printf '%s\n' "$moves" | "$pgn_to_positions" > "$tmp/p_$name.tsv" 2> "$tmp/p_$name.err"; then
+    fail "lan $name: exited non-zero: $(cat "$tmp/p_$name.err")"
+    return
+  fi
+  got="$(cut -f3 "$tmp/p_$name.tsv" | paste -sd' ' -)"
+  [[ "$got" == "$want" ]] || fail "lan $name: third column is '$got', expected '$want'"
+}
+lan_column queen 'b4 a5 bxa5 Ra6 h3 Rb6 a6 Rb5 a7 Rb4 a8=Q' \
+  'b2b4 a7a5 b4a5 a8a6 h2h3 a6b6 a5a6 b6b5 a6a7 b5b4 a7a8q -'
+lan_column knight 'b4 a5 bxa5 Ra6 h3 Rb6 a6 Rb5 a7 Rb4 a8=N' \
+  'b2b4 a7a5 b4a5 a8a6 h2h3 a6b6 a5a6 b6b5 a6a7 b5b4 a7a8n -'
+lan_column capture 'b4 a5 bxa5 Ra6 h3 Rb6 a6 Rb5 a7 Rb4 axb8=R' \
+  'b2b4 a7a5 b4a5 a8a6 h2h3 a6b6 a5a6 b6b5 a6a7 b5b4 a7b8r -'
+lan_column black 'a4 b5 h3 bxa4 h4 a3 h5 axb2 h6 bxc1=N' \
+  'a2a4 b7b5 h2h3 b5a4 h3h4 a4a3 h4h5 a3b2 h5h6 b2c1n -'
 
 if [[ $failures -ne 0 ]]; then
   echo "$failures failure(s)" >&2

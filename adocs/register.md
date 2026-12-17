@@ -448,7 +448,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-438 step files, S001 to S461: 368 done, 2 current, 68 todo; 23 ids with no file. 50 done stamps open with no date.
+438 step files, S001 to S461: 369 done, 2 current, 67 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -912,7 +912,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S458 | todo | - | `test_ledger` is read on the MacBook on a tree holding S420 and, if it still reads above nine... |
 | S459 | done | 2026-12-17 | a lone carriage return ends a UCI line as a newline does, as the protocol text allows |
 | S460 | done | 2026-12-17 | a move played from a fullmove number of 65535 with Black to move never leaves the counter at 0... |
-| S461 | todo | - | `pgn_to_positions` writes a promotion's long-algebraic column with its piece letter, `a7a8q`, as... |
+| S461 | done | 2026-12-17 | `pgn_to_positions` writes a promotion's long-algebraic column with its piece letter, `a7a8q`, as... |
 
 ## The 25 step ids with no file at 2f87467
 
