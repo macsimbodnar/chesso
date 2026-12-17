@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 388 done, 3 current, 53 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 389 done, 3 current, 52 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -879,7 +879,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S424 | done | 2026-12-17 | S358's archive table reads the owner's rulings on finished readings from a tracked list, so the... |
 | S425 | done | 2026-12-17 | the files of `.tuning/coord/S119_files` and `.tuning/coord/S101` that are not binaries are in... |
 | S426 | current | - | the game-phase weights are derived from the engine's own fitted material values, at one... |
-| S427 | todo | - | the eight rampart fixtures under `tests/assets/test_jsons/` are upstream's current MIT files... |
+| S427 | done | 2026-12-17 | the eight rampart fixtures under `tests/assets/test_jsons/` are upstream's current MIT files... |
 | S428 | done | 2026-12-17 | the comment study quotes no system prompt its own sources label as extracted or leaked (the... |
 | S429 | todo | - | the inherited `src/` lines the 2026-09-10 audit recorded no comparison for are compared with the... |
 | S430 | done | 2026-12-17 | the weekly Debug stage runs every cheap fast test that makes moves, chosen by a ctest label, and... |

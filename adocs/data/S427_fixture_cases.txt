@@ -1,0 +1,92 @@
+== 1. the files, base 254ea3ad551e0242e36650f661e55c8d27417c81 against the working tree
+castling    bytes 150328 -> 164812  cases 58 -> 59  final newline False -> True
+            sha256 102df88a95c42231bfb5a277eff1b90b9525d678cb35a929b4bd9c4852252693 -> 7ee3348a6da60b658b3578c33db7daf6a858b262b9afe83198fc8c952cc78a9a
+            keys only after ['testCases.[].expected.[].x-fen', 'testCases.[].expected.[].x=fen'], only before []
+checkmates  bytes   1712 ->   1713  cases  8 ->  8  final newline False -> True
+            sha256 ca6ed2e127ba063c1ff39d0bd19c1e227e20f672d3c43d226ab4e5fdfce4fe89 -> 908db92587ce8e93e340e9575f08f4e6b573c9945b173304bef7fba83a0fc105
+famous      bytes  11884 ->  12284  cases  2 ->  2  final newline False -> True
+            sha256 7fa6d7f6c07730fbb0a7b9578ec7252c85a4bd26de4f0bb8c78157b753af6250 -> 947188b72cd9642aec8d7d9238e665d20565254bb1f6fd9234ed250d71ed4286
+            keys only after ['testCases.[].expected.[].x-fen'], only before []
+pawns       bytes   7908 ->   7909  cases  8 ->  8  final newline False -> True
+            sha256 14bf836ffd38854088faaf1dd2e5d824b981b9bb38be2ffc083353788ca0d43c -> 60f080450667a7da3dc159d4efde7e1ae4e1825bbb62517c66a6f9d09069ca2c
+promotions  bytes  35764 ->  35765  cases 16 -> 16  final newline False -> True
+            sha256 927aa1909860c2fe08f24a77a651abadb65092fba16fe2092002b469c0e752b8 -> a03beb080ac50daf64d55dbf8048150337ef35db007c8388585027681b00e352
+stalemates  bytes   2104 ->   2105  cases 12 -> 12  final newline False -> True
+            sha256 40b2251ba05cd231c6979d2eb0b431516d94f2f282929f3d171e8d92c030cbba -> a23c81408ba233582229925d555c2f6f728ae9969615e56c5ace39486e7094a0
+standard    bytes   6788 ->   7863  cases  2 ->  2  final newline False -> True
+            sha256 f78b1151d11e038ab438e4c0be3fb63bd91b197d983ac6b5984c546faad02d05 -> 6fc3a1050e298b3049d75f1c6fc00f65aa4d6ddc2623a3822a7d368dc04e62ea
+            keys only after ['testCases.[].expected.[].x-fen'], only before []
+taxing      bytes 113450 -> 113451  cases 22 -> 22  final newline False -> True
+            sha256 105af7e823639a37b783b2b73d7c0186dad03eaa6b1f81ed7e3a7ac43972be96 -> 8048462fae2c29692b9f02faaf424a505c8e58cd91fd86e50875a83913e92fe5
+
+== 2. case by case, by index in testCases
+castling[58] ADDED: start rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8, 44 expected moves, description 'White should be able to castle kingside despite the black knight on f2'
+castling: differ by the x-fen field alone, index (fields): 34 (4), 35 (4), 36 (4, one spelled x=fen), 37 (4), 38 (4), 39 (4), 40 (5), 41 (5), 42 (5), 43 (5), 44 (5), 45 (5), 46 (5), 47 (5), 48 (5), 49 (5), 50 (4), 51 (4), 52 (4), 53 (4), 54 (4), 55 (4), 56 (5), 57 (5)
+famous: differ by the x-fen field alone, index (fields): 0 (2), 1 (3)
+standard: differ by the x-fen field alone, index (fields): 0 (8), 1 (5)
+
+== 3. all_test_fens()
+positions 2696 -> 2741, added 45, gone 0
+  + 2113 rnBq1k1r/pp2bppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R b KQ - 0 8
+  + 2117 rnNq1k1r/pp2bppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R b KQ - 0 8
+  + 2121 rnQq1k1r/pp2bppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R b KQ - 0 8
+  + 2125 rnRq1k1r/pp2bppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R b KQ - 0 8
+  + 2188 rnbq1k1r/pp1PbBpp/2p5/8/8/8/PPP1NnPP/RNBQK2R b KQ - 0 8
+  + 2196 rnbq1k1r/pp1Pbppp/2p1B3/8/8/8/PPP1NnPP/RNBQK2R b KQ - 2 8
+  + 2200 rnbq1k1r/pp1Pbppp/2p4B/8/2B5/8/PPP1NnPP/RN1QK2R b KQ - 2 8
+  + 2204 rnbq1k1r/pp1Pbppp/2p5/1B6/8/8/PPP1NnPP/RNBQK2R b KQ - 2 8
+  + 2208 rnbq1k1r/pp1Pbppp/2p5/3B4/8/8/PPP1NnPP/RNBQK2R b KQ - 2 8
+  + 2212 rnbq1k1r/pp1Pbppp/2p5/3Q4/2B5/8/PPP1NnPP/RNB1K2R b KQ - 2 8
+  + 2216 rnbq1k1r/pp1Pbppp/2p5/6B1/2B5/8/PPP1NnPP/RN1QK2R b KQ - 2 8
+  + 2220 rnbq1k1r/pp1Pbppp/2p5/8/1PB5/8/P1P1NnPP/RNBQK2R b KQ b3 0 8
+  + 2225 rnbq1k1r/pp1Pbppp/2p5/8/2B2B2/8/PPP1NnPP/RN1QK2R b KQ - 2 8
+  + 2226 rnbq1k1r/pp1Pbppp/2p5/8/2B2N2/8/PPP2nPP/RNBQK2R b KQ - 2 8
+  + 2233 rnbq1k1r/pp1Pbppp/2p5/8/2B3P1/8/PPP1Nn1P/RNBQK2R b KQ g3 0 8
+  + 2238 rnbq1k1r/pp1Pbppp/2p5/8/2B4P/8/PPP1NnP1/RNBQK2R b KQ h3 0 8
+  + 2242 rnbq1k1r/pp1Pbppp/2p5/8/2B5/1P6/P1P1NnPP/RNBQK2R b KQ - 0 8
+  + 2246 rnbq1k1r/pp1Pbppp/2p5/8/2B5/2N5/PPP1NnPP/R1BQK2R b KQ - 2 8
+  + 2247 rnbq1k1r/pp1Pbppp/2p5/8/2B5/2N5/PPP2nPP/RNBQK2R b KQ - 2 8
+  + 2254 rnbq1k1r/pp1Pbppp/2p5/8/2B5/2P5/PP2NnPP/RNBQK2R b KQ - 0 8
+  + 2258 rnbq1k1r/pp1Pbppp/2p5/8/2B5/3Q4/PPP1NnPP/RNB1K2R b KQ - 2 8
+  + 2263 rnbq1k1r/pp1Pbppp/2p5/8/2B5/4B3/PPP1NnPP/RN1QK2R b KQ - 2 8
+  + 2264 rnbq1k1r/pp1Pbppp/2p5/8/2B5/6N1/PPP2nPP/RNBQK2R b KQ - 2 8
+  + 2271 rnbq1k1r/pp1Pbppp/2p5/8/2B5/6P1/PPP1Nn1P/RNBQK2R b KQ - 0 8
+  + 2275 rnbq1k1r/pp1Pbppp/2p5/8/2B5/7P/PPP1NnP1/RNBQK2R b KQ - 0 8
+  + 2290 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NKPP/RNBQ3R b - - 0 8
+  + 2291 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQ1K1R b - - 2 8
+  + 2292 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQ1RK1 b - - 2 8
+  + 2293 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK1R1 b Q - 2 8
+  + 2295 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8
+  + 2296 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQKR2 b Q - 2 8
+  + 2297 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP2nPP/RNBQK1NR b KQ - 2 8
+  + 2304 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPBNnPP/RN1QK2R b KQ - 2 8
+  + 2307 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPKNnPP/RNBQ3R b - - 2 8
+  + 2311 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPNNnPP/R1BQK2R b KQ - 2 8
+  + 2315 rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPPQNnPP/RNB1K2R b KQ - 2 8
+  + 2319 rnbq1k1r/pp1Pbppp/2p5/8/2B5/N7/PPP1NnPP/R1BQK2R b KQ - 2 8
+  + 2323 rnbq1k1r/pp1Pbppp/2p5/8/2B5/P7/1PP1NnPP/RNBQK2R b KQ - 0 8
+  + 2324 rnbq1k1r/pp1Pbppp/2p5/8/2BN4/8/PPP2nPP/RNBQK2R b KQ - 2 8
+  + 2331 rnbq1k1r/pp1Pbppp/2p5/8/2BQ4/8/PPP1NnPP/RNB1K2R b KQ - 2 8
+  + 2335 rnbq1k1r/pp1Pbppp/2p5/8/8/1B6/PPP1NnPP/RNBQK2R b KQ - 2 8
+  + 2339 rnbq1k1r/pp1Pbppp/2p5/8/8/3B4/PPP1NnPP/RNBQK2R b KQ - 2 8
+  + 2343 rnbq1k1r/pp1Pbppp/2p5/8/P1B5/8/1PP1NnPP/RNBQK2R b KQ a3 0 8
+  + 2347 rnbq1k1r/pp1Pbppp/2pQ4/8/2B5/8/PPP1NnPP/RNB1K2R b KQ - 2 8
+  + 2352 rnbq1k1r/pp1Pbppp/B1p5/8/8/8/PPP1NnPP/RNBQK2R b KQ - 2 8
+
+== 4. tests/test_eval_positions.hpp rows of all_test_fens() at or past index 2113
+  line 25: index 2649 -> 2694, 45 added before it: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+  line 261: index 2120 -> 2123, 3 added before it: rnRq1k1r/pp2bppp/2p5/8/2B5/8/PPP1N1PP/RNBQK2n b Q - 0 8
+  line 264: index 2137 -> 2141, 4 added before it: rnb1k2N/ppp1n1pp/3q4/2b5/8/2P5/PP1pBPPP/RNBQ1K1R w q - 2 9
+  line 399: index 2182 -> 2186, 4 added before it: rnbq1k1r/pp1PbBpp/2p5/8/8/8/PPP1N1PP/RNBQK2n b Q - 0 8
+
+== 5. python-chess on every case of the tree's files
+python-chess 1.11.2
+castling[58] h4 no x-fen given; legal form rnbq1k1r/pp1Pbppp/2p5/8/2B4P/8/PPP1NnP1/RNBQK2R b KQ - 0 8
+castling[58] g4 no x-fen given; legal form rnbq1k1r/pp1Pbppp/2p5/8/2B3P1/8/PPP1Nn1P/RNBQK2R b KQ - 0 8
+castling[58] b4 no x-fen given; legal form rnbq1k1r/pp1Pbppp/2p5/8/1PB5/8/P1P1NnPP/RNBQK2R b KQ - 0 8
+castling[58] a4 no x-fen given; legal form rnbq1k1r/pp1Pbppp/2p5/8/P1B5/8/1PP1NnPP/RNBQK2R b KQ - 0 8
+cases 129, moves 2666, x-fen fields 126: 0 disagreements, 4 results with no x-fen where the forms differ
+
+== 6. en-passant fields not "-", starts and results, with repeats
+base: 138, of which 126 have no pseudo-legal en passant
+tree: 142, of which 130 have no pseudo-legal en passant

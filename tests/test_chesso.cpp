@@ -244,9 +244,11 @@ int make_random_move(int depth, game_t* g)
 // S042 moved en-passant to the X-FEN convention: load_FEN keeps a parsed
 // en-passant square only when a pawn of the side to move could capture on it
 // (src/bitboard.cpp's en_passant_is_capturable). test_files' rampart fixtures
-// predate that and record a square after every double push, capturable or
-// not -- 126 of the 138 non-"-" fourth fields across the eight files disagree
-// with python-chess's xfen oracle (script run at S042's hand-off, not kept).
+// record in `fen` a square after every double push, capturable or not -- 126
+// of the 138 non-"-" fourth fields across the eight files disagree with
+// python-chess's xfen oracle (script run at S042's hand-off, not kept), 130 of
+// 142 in upstream's files since S427 (adocs/data/S427_fixture_cases.py), whose
+// `x-fen` field no case here reads.
 // Three examples, confirmed uncapturable with python-chess 1.11.2
 // (`chess.Board(fen).has_pseudo_legal_en_passant()` is False on all three):
 //   castling.json rnbq1k1r/pp1Pbppp/2p5/8/P1B5/8/1PP1N1PP/RNBQK2n b Q a3 0 8

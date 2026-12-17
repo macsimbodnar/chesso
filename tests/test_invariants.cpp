@@ -33,10 +33,11 @@ struct invariants_fixture_t
 
 TEST_SUITE("invariants: accumulators and squares")
 {
-  // Depth 2 over 2696 FENs, not the 3 the step file first asked for: depth 3
-  // is 53,975,914 make_move calls and about 34 s with the compares, which no
-  // fast test can hold. Owner's decision of 2026-09-09. One constant, so
-  // S197's deeper gate can raise it in one place.
+  // Depth 2 over the JSON suites' FENs (2696 then, 2741 since S427), not the 3
+  // the step file first asked for: depth 3 was 53,975,914 make_move calls and
+  // about 34 s with the compares, which no fast test can hold. Owner's decision
+  // of 2026-09-09. One constant, so S197's deeper gate can raise it in one
+  // place.
   static constexpr int CORPUS_DEPTH = 2;
 
   // Census counters. Their floors below are goldens (DEC-142).
@@ -239,7 +240,11 @@ TEST_SUITE("invariants: accumulators and squares")
 
     // GOLDEN (DEC-142): the five census floors below, at about half the census
     // of 2026-09-09 -- 2,132,167 makes, 15,023 castlings, 181 en passants,
-    // 221,928 promotions, 206,212 capture promotions.
+    // 221,928 promotions, 206,212 capture promotions. Re-derived at S427 on
+    // upstream's current rampart files, 45 FENs more: 2,197,562 makes, 16,105
+    // castlings, 181 en passants, 227,000 promotions, 210,768 capture
+    // promotions, and the script's rule moves the castling floor 7000 -> 8000
+    // (adocs/data/S427_goldens.txt).
     // Re-derive: python3 adocs/data/S190_walk_census.py, which counts the same
     // tree with python-chess. Moves legitimately on: a corpus edit or a change
     // to either depth -- re-run it whenever one moves.
@@ -254,7 +259,7 @@ TEST_SUITE("invariants: accumulators and squares")
     // DEV_MANUAL.md gives is a grep for that exact string, and a golden the
     // listing misses is one nobody re-derives.
     REQUIRE(makes >= 1000000);
-    REQUIRE(castlings >= 7000);
+    REQUIRE(castlings >= 8000);
     REQUIRE(en_passants >= 90);
     REQUIRE(promotions >= 100000);
     REQUIRE(capture_promotions >= 100000);

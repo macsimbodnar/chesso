@@ -281,38 +281,44 @@ file_row(
     finding='F6', note=PERFT_NOTE)
 
 RAMPART = [
-    ('castling', '102df88a95c42231bfb5a277eff1b90b9525d678cb35a929b4bd9c4852252693'),
-    ('checkmates', 'ca6ed2e127ba063c1ff39d0bd19c1e227e20f672d3c43d226ab4e5fdfce4fe89'),
-    ('famous', '7fa6d7f6c07730fbb0a7b9578ec7252c85a4bd26de4f0bb8c78157b753af6250'),
-    ('pawns', '14bf836ffd38854088faaf1dd2e5d824b981b9bb38be2ffc083353788ca0d43c'),
-    ('promotions', '927aa1909860c2fe08f24a77a651abadb65092fba16fe2092002b469c0e752b8'),
-    ('stalemates', '40b2251ba05cd231c6979d2eb0b431516d94f2f282929f3d171e8d92c030cbba'),
-    ('standard', 'f78b1151d11e038ab438e4c0be3fb63bd91b197d983ac6b5984c546faad02d05'),
-    ('taxing', '105af7e823639a37b783b2b73d7c0186dad03eaa6b1f81ed7e3a7ac43972be96'),
+    ('castling', '7ee3348a6da60b658b3578c33db7daf6a858b262b9afe83198fc8c952cc78a9a'),
+    ('checkmates', '908db92587ce8e93e340e9575f08f4e6b573c9945b173304bef7fba83a0fc105'),
+    ('famous', '947188b72cd9642aec8d7d9238e665d20565254bb1f6fd9234ed250d71ed4286'),
+    ('pawns', '60f080450667a7da3dc159d4efde7e1ae4e1825bbb62517c66a6f9d09069ca2c'),
+    ('promotions', 'a03beb080ac50daf64d55dbf8048150337ef35db007c8388585027681b00e352'),
+    ('stalemates', 'a23c81408ba233582229925d555c2f6f728ae9969615e56c5ace39486e7094a0'),
+    ('standard', '6fc3a1050e298b3049d75f1c6fc00f65aa4d6ddc2623a3822a7d368dc04e62ea'),
+    ('taxing', '8048462fae2c29692b9f02faaf424a505c8e58cd91fd86e50875a83913e92fe5'),
 ]
+# S427 moved the eight rows and their pins to upstream's MIT files; S385 read the
+# bytes of 703e7dc80cf0, copied 2025-03-05 (8ba815f) while upstream stated no licence.
 for name, digest in RAMPART:
     file_row(
         'tests/assets/test_jsons/%s.json' % name,
-        'third party, copied 2025-03-05 (8ba815f): byte-identical to upstream commit '
-        '703e7dc80cf0 (2024-10-23), the last before the copy; today\'s upstream adds '
-        'fields (x-fen) and a final newline',
-        'tests/assets/test_jsons/README.md, a credit line naming the repository; no '
-        'decision',
+        'third party: upstream\'s bytes at commit b88859772f35 (2026-03-31), fetched '
+        '2026-12-17 by S427; from 2025-03-05 (8ba815f) until S427 the bytes of 703e7dc80cf0 '
+        '(2024-10-23), when upstream stated no licence',
+        'DEC-411 (6), S427: tests/assets/test_jsons/README.md names the commit and each '
+        'file\'s sha256 and quotes upstream\'s licence text',
         party='rampart (Mark Schnitzius)',
+        version='b88859772f35973d28b27fa4f7dbeeda5e09d6b5',
         source='https://github.com/schnitzi/rampart src/main/resources/testcases/'
-               '%s.json (read 2026-12-06)' % name,
-        licence='at 703e7dc none: no LICENSE in its tree, none stated in its README.md or '
-                'pom.xml (read 2026-12-06); MIT upstream since 2025-11-03 (LICENSE added in '
-                'eb9e2bcf74, "Copyright (c) 2025 Mark Schnitzius"); no licence text in this '
-                'tree',
+               '%s.json at b88859772f35 (read 2026-12-17)' % name,
+        licence='MIT, "Copyright (c) 2025 Mark Schnitzius": upstream\'s LICENSE at '
+                'b88859772f35 (added in eb9e2bcf74, 2025-11-03), its text quoted in '
+                'tests/assets/test_jsons/README.md',
         pin='sha256:' + digest,
         finding='F4')
 
 file_row(
     'tests/assets/test_jsons/README.md',
-    'written here (5fafe26, 2025-03-05): one line crediting the source repository',
-    'git history',
-    pin='sha256:b82840aec91fd64dce5ab0cca83d7c4fc3cad9e4623ffc5cf4271dcca0196892',
+    'written here (5fafe26, 2025-03-05; rewritten by S427): the fixtures\' source, commit, '
+    'URL and sha256s, and upstream\'s MIT licence text quoted whole',
+    'git history; S427, DEC-411 (6)',
+    party='the quoted licence text: rampart (Mark Schnitzius)',
+    licence='the quoted text is upstream\'s MIT notice, which the licence requires in '
+            'every copy',
+    pin='sha256:ed479512660ec74d2fe6604746a9e5371e2775812fee65d7c6cf3ecba141c49f',
     finding='F4')
 
 file_row(

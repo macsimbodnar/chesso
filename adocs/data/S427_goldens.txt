@@ -1,0 +1,77 @@
+# S427: what upstream's current rampart files move among the goldens and readings scripts derive from them
+# (DEC-142), each by its script. 2026-12-17, the worktree chesso-s427 on 254ea3ad with S427's diff staged; the
+# files are upstream's bytes at b88859772f35 (tests/assets/test_jsons/README.md). The case-by-case comparison is
+# adocs/data/S427_fixture_cases.txt. Python under -I -B, python-chess 1.11.2.
+
+== 1. test_invariants' five census floors: ~/.venv/chess/bin/python -I -B adocs/data/S190_walk_census.py, 12 s a run
+-- base, 254ea3ad's eight files (the main checkout's copy of the script and its files, both HEAD's):
+   census
+     makes                2132167
+     castlings            15023
+     en_passants          181
+     promotions           221928
+     capture_promotions   206212
+   floors (half, rounded down to one significant figure)
+     makes                1000000
+     castlings            7000
+     en_passants          90
+     promotions           100000
+     capture_promotions   100000
+   stderr: corpus: 2696 FENs at depth 2
+   The census of 2026-09-09 the test's comment quotes, to the move.
+-- this tree:
+   census
+     makes                2197562
+     castlings            16105
+     en_passants          181
+     promotions           227000
+     capture_promotions   210768
+   floors (half, rounded down to one significant figure)
+     makes                1000000
+     castlings            8000
+     en_passants          90
+     promotions           100000
+     capture_promotions   100000
+   stderr: corpus: 2741 FENs at depth 2
+-- MOVED: the castling floor, 7000 -> 8000 by the script's rule (half of 16105, rounded down to one significant
+   figure). Held: makes 1000000, en passants 90, promotions 100000, capture promotions 100000.
+
+== 2. unmoved by construction, not re-run
+-- test_engine's first-mate rows, adocs/data/S369_first_mate_mine.py: row 1 is a fixed FEN; row 2 is the first FEN
+   in file and written order with the shape, and the landed pick, "3rk2r/2P3P1/8/8/8/4K3/8/8 w k - 1 2", is
+   a result in castling.json testCases[29], ahead of the one added case, testCases[58], in that order. The walk
+   reads the `fen` keys alone, so the `x-fen` fields add no candidate.
+-- test_datagen's stalemate, "k7/1R6/2K5/8/8/8/8/8 b - - 0 1", stalemates.json testCases[0]: the file's cases are
+   the base's, the final newline aside.
+-- test_search's LATE_CAPTURE_POS: adocs/data/S261_mine_late_capture.py's pool takes every FEN of adocs/data and of
+   the fixtures, 45 more here; the golden names the search changes that move it, and the pool has grown with every
+   adocs/data file since S261 without a re-mine. Not re-mined.
+
+== 3. the coverage programs of tests/test_eval_positions.hpp and DEC-316's two pairs, which scan all_test_fens() in
+   order. Section 4 of adocs/data/S427_fixture_cases.txt lists the three landed picks with added positions sorted
+   ahead of them: line 261 (S121's queen 2, 3 ahead), line 264 (S121's queen 14, 4 ahead) and line 399 (S101's
+   threat_king[2], 4 ahead). Read by S427's part two, 2026-12-17 14:09 to 14:20 CET, under the machine's lock: each
+   program built by its header's line against the worktree's libchesso_engine_trace.a, run in S126's landing order
+   over S083's corpus (.tuning/s083/curve/s0/cand_6226944_s1.tsv, sha256
+   2e0e3de9a4beb0e42f13062b748c7dcb86111a74eb0ea7d7f051351f80872c53), first on 254ea3ad's eight files put back in the
+   worktree, then on these.
+   base S121_coverage_rows: reproduces, 38 of 38; both ways 2856 positions, 0 not moved; exit 0
+   base S123_coverage_rows: reproduces, 8 of 8; both ways 2872 positions, 0 not moved; exit 0
+   base S125_coverage_rows: reproduces, 4 of 4; both ways 2880 positions, 0 not moved; exit 0
+   base S101_coverage_rows: reproduces, 12 of 12; both ways 2904 positions, 0 not moved; exit 0
+   base S124_coverage_rows: reproduces, 18 of 18; both ways 2944 positions, 0 not moved; exit 0
+   base S102_coverage_rows: reproduces, 6 of 6; both ways 2956 positions, 0 not moved; exit 0
+   base S126_coverage_rows: reproduces, 2 of 2; both ways 2960 positions, 0 not moved; exit 0
+   base S101_gradient_rows: reproduces the landed pair; exit 0
+   base S126_gradient_rows: reproduces the landed pair; exit 0
+   tree S121_coverage_rows: reproduces, 38 of 38; both ways 2901 positions, 0 not moved; exit 0
+   tree S123_coverage_rows: reproduces, 8 of 8; both ways 2917 positions, 0 not moved; exit 0
+   tree S125_coverage_rows: reproduces, 4 of 4; both ways 2925 positions, 0 not moved; exit 0
+   tree S101_coverage_rows: reproduces, 12 of 12; both ways 2949 positions, 0 not moved; exit 0
+   tree S124_coverage_rows: reproduces, 18 of 18; both ways 2989 positions, 0 not moved; exit 0
+   tree S102_coverage_rows: reproduces, 6 of 6; both ways 3001 positions, 0 not moved; exit 0
+   tree S126_coverage_rows: reproduces, 2 of 2; both ways 3005 positions, 0 not moved; exit 0
+   tree S101_gradient_rows: reproduces the landed pair; exit 0
+   tree S126_gradient_rows: reproduces the landed pair; exit 0
+-- HELD: every program reproduces its landed block on both sides, and each "check both ways" count is the base's plus
+   45, the added positions. No pick moved.
