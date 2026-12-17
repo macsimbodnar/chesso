@@ -17,6 +17,7 @@
 #include <unistd.h>
 #include <algorithm>
 #include <cerrno>
+#include <climits>
 #include <csignal>
 #include <cstdint>
 #include <cstdio>
@@ -27,6 +28,7 @@
 #include <vector>
 #include "bitboard.hpp"
 #include "openings.hpp"
+#include "option_number.hpp"
 #include "uci.hpp"  // trim_whitespace
 #include "utils.hpp"
 
@@ -747,9 +749,23 @@ int main(int argc, char** argv)
   if (mode == "dump") {
     size_t top = 10;
 
-    for (int i = 3; i + 1 < argc; i += 2) {
-      if (std::string(argv[i]) == "--top") {
-        top = static_cast<size_t>(std::stoul(argv[i + 1]));
+    // S468: every word read, as build's are below; the pairwise loop skipped
+    // any word but --top, and a last one with nothing after it.
+    for (int i = 3; i < argc; i += 2) {
+      const std::string flag = argv[i];
+
+      if (i + 1 >= argc) {
+        fprintf(stderr, "flag '%s' needs a value\n", flag.c_str());
+        return 1;
+      }
+
+      if (flag != "--top") {
+        fprintf(stderr, "unknown flag '%s'\n", flag.c_str());
+        return 1;
+      }
+
+      if (!option_number::whole(flag.c_str(), argv[i + 1], 0, SIZE_MAX, &top)) {
+        return 1;
       }
     }
 
@@ -785,9 +801,17 @@ int main(int argc, char** argv)
     if (flag == "--out") {
       options.out = value;
     } else if (flag == "--max-ply") {
-      options.max_ply = std::stoi(value);
+      // S468: read whole or refused by name (tools/option_number.hpp). At 0
+      // the book is empty, a file the engine's loader refuses.
+      if (!option_number::whole(flag.c_str(), value.c_str(), 1, INT_MAX,
+                                &options.max_ply)) {
+        return 1;
+      }
     } else if (flag == "--min-games") {
-      options.min_games = static_cast<uint32_t>(std::stoul(value));
+      if (!option_number::whole(flag.c_str(), value.c_str(), 0, UINT32_MAX,
+                                &options.min_games)) {
+        return 1;
+      }
     } else {
       fprintf(stderr, "unknown flag '%s'\n", flag.c_str());
       return 1;

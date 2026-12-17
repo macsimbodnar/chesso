@@ -9707,6 +9707,19 @@ at their low end: `datagen --opening-limit -1` discards every opening,
 `--games 0` plays none, and `margin_census --threads 0` is every hardware thread.
 `tests/test_corpus_tool_options.sh` (fast) holds a row per rule and per option.
 
+**Six more tools read their numbers the same way since S468**: `truncation_scan`,
+`eval_spread`, `magic_gen`, `make_book`, `mate_trace` and `node_share_census`.
+Until then `make_book --max-ply x16` aborted on an uncaught exception, and
+`mate_trace --hash 16MB` or `node_share_census --depth 12x` ran at 16 or 12
+without a word. Each range is what the tool does with the value: `make_book
+--max-ply` from 1, since at 0 the book is empty and the engine refuses it;
+`mate_trace --needed` below `MAX_PLY` and `--stride` from 1 to
+`POSITION_MAX_PLIES`; each `--hash` in the Hash option's range;
+`node_share_census --depth` in `go depth`'s, 1 to `MAX_DEPTH`;
+`truncation_scan --min` any finite number, a negative one printing every row.
+`make_book dump` refuses a word it does not take, as `build` does. The same
+test holds a row per option of the six.
+
 **A corpus row's result and stored phase are read whole too, since S464.** Until
 then `atof` read a result of `1.0x` as 1 and let `nan` through the range test,
 and `atoi` read a phase of `18x` as 18. Now a result that is not a number in

@@ -8,7 +8,8 @@
 # divided by zero, and `margin_census --k O.7` read 0 and took the vector's K
 # without a word.
 #
-#   bash tests/test_corpus_tool_options.sh <datagen> <feature_audit> <margin_census>
+#   bash tests/test_corpus_tool_options.sh <datagen> <feature_audit> <margin_census> \
+#     <truncation_scan> <eval_spread> <magic_gen> <make_book> <mate_trace> <node_share_census>
 #
 # Every row runs one tool with its output or its corpus in a directory that
 # does not exist, so no row plays a game, loads a corpus or starts a thread on
@@ -18,14 +19,27 @@
 # the others' `could not load`, or margin_census's `cannot read` of a missing
 # vector -- and nothing else printed. Every option a usage text names has a
 # row, checked against the usage itself.
+#
+# S468 added six more tools in one table, a row per numeric option their option
+# loops read: a value not read whole and one outside the range, each refused,
+# and one read. Each runs at a missing input, or for magic_gen and mate_trace
+# without the mode or the FEN, where the run ends as a bare run of the tool
+# does. Their usage texts are not checked against the table.
 
 set -uo pipefail
 
 datagen="${1:-}"
 feature_audit="${2:-}"
 margin_census="${3:-}"
-for binary in "$datagen" "$feature_audit" "$margin_census"; do
-  [[ -n "$binary" && -x "$binary" ]] || { echo "FAIL: three binaries needed, '$binary' is not executable" >&2; exit 1; }
+truncation_scan="${4:-}"
+eval_spread="${5:-}"
+magic_gen="${6:-}"
+make_book="${7:-}"
+mate_trace="${8:-}"
+node_share_census="${9:-}"
+for binary in "$datagen" "$feature_audit" "$margin_census" "$truncation_scan" "$eval_spread" "$magic_gen" \
+  "$make_book" "$mate_trace" "$node_share_census"; do
+  [[ -n "$binary" && -x "$binary" ]] || { echo "FAIL: nine binaries needed, '$binary' is not executable" >&2; exit 1; }
 done
 
 failures=0
@@ -54,8 +68,15 @@ run()
     datagen) set -- "$datagen" --out "$absent/$name.tsv" "$@" ;;
     feature_audit) set -- "$feature_audit" --data "$absent/$name.tsv" "$@" ;;
     margin_census) set -- "$margin_census" --data "$absent/$name.tsv" "$@" ;;
+    truncation_scan) set -- "$truncation_scan" --data "$absent/$name.tsv" "$@" ;;
+    eval_spread) set -- "$eval_spread" --data "$absent/$name.tsv" "$@" ;;
+    magic_gen) set -- "$magic_gen" none "$@" ;;
+    make_book) set -- "$make_book" build "$absent/$name.pgn" --out "$absent/$name.bin" "$@" ;;
+    make_book_dump) set -- "$make_book" dump "$absent/$name.bin" "$@" ;;
+    mate_trace) set -- "$mate_trace" "$@" ;;
+    node_share_census) set -- "$node_share_census" --fens "$absent/$name.txt" "$@" ;;
   esac
-  ${limit[@]+"${limit[@]}"} "$@" > "$work/$name.log" 2>&1
+  ${limit[@]+"${limit[@]}"} "$@" > "$work/$name.log" 2>&1 < /dev/null
   echo $?
 }
 
@@ -72,12 +93,20 @@ refused()
 accepted()
 {
   # accepted <tool> <name> <options...>
-  local tool="$1" name="$2" status want
+  local tool="$1" name="$2" status want want_status=1
   shift 2
-  want="could not load $absent/$name.tsv: cannot read $absent/$name.tsv"
-  [[ "$tool" == datagen ]] && want="cannot write $absent/$name.tsv"
+  case "$tool" in
+    datagen) want="cannot write $absent/$name.tsv" ;;
+    feature_audit | margin_census) want="could not load $absent/$name.tsv: cannot read $absent/$name.tsv" ;;
+    truncation_scan) want="cannot read $absent/$name.tsv" ;;
+    eval_spread) want="could not read $absent/$name.tsv" ;;
+    make_book) want="cannot open '$absent/$name.pgn'" ;;
+    make_book_dump) want="cannot open '$absent/$name.bin'" ;;
+    node_share_census) want="cannot read $absent/$name.txt" want_status=2 ;;
+    magic_gen | mate_trace) want="$("${!tool}" 2>&1 < /dev/null)"; want_status=$? ;;
+  esac
   status="$(run "$tool" "$name" "$@")"
-  if [[ "$status" != 1 || "$(cat "$work/$name.log")" != "$want" ]]; then
+  if [[ "$status" != "$want_status" || "$(cat "$work/$name.log")" != "$want" ]]; then
     fail "$name: $tool $* exited $status: $(tail -1 "$work/$name.log")"
   fi
 }
@@ -184,6 +213,39 @@ accepted margin_census census_high --k 1.3083 --threads 1024 --also 325,2000 --l
 status="$(run margin_census census_strings --k 1 --vector "$absent/fit.vector" --games "$absent/games.txt")"
 if [[ "$status" != 1 || "$(cat "$work/census_strings.log")" != "cannot read $absent/fit.vector" ]]; then
   fail "census_strings: --vector --games exited $status: $(tail -1 "$work/census_strings.log")"
+fi
+
+# S468's six. A row: the tool, the option, a value not read whole, one outside
+# the range, one read.
+while read -r tool option bad outside good; do
+  refused "$tool" "${tool}_${option#--}_bad" "$option" "$bad"
+  refused "$tool" "${tool}_${option#--}_outside" "$option" "$outside"
+  accepted "$tool" "${tool}_${option#--}_good" "$option" "$good"
+done << 'EOF'
+truncation_scan   --min       2.8x  inf         -1
+truncation_scan   --limit     x200  -1          200000
+truncation_scan   --report    20x   -1          20
+eval_spread       --limit     2e5   -1          200000
+magic_gen         --seed      1O    -1          20260904
+make_book         --max-ply   x16   0           16
+make_book         --min-games x2    4294967296  2
+make_book_dump    --top       10x   -1          10
+mate_trace        --start     40x   -1          40
+mate_trace        --stride    2x    0           2
+mate_trace        --needed    18x   128         127
+mate_trace        --hash      16MB  0           4096
+node_share_census --depth     12x   127         126
+node_share_census --hash      16MB  4097        1
+EOF
+
+# make_book dump read only --top, skipping any other word and a last one.
+status="$(run make_book_dump dump_unknown --tpo 5)"
+if [[ "$status" != 1 || "$(cat "$work/dump_unknown.log")" != "unknown flag '--tpo'" ]]; then
+  fail "dump_unknown: dump --tpo 5 exited $status: $(tail -1 "$work/dump_unknown.log")"
+fi
+status="$(run make_book_dump dump_no_value --top)"
+if [[ "$status" != 1 || "$(cat "$work/dump_no_value.log")" != "flag '--top' needs a value" ]]; then
+  fail "dump_no_value: dump --top exited $status: $(tail -1 "$work/dump_no_value.log")"
 fi
 
 # A value at the end of the line with nothing after it, and an unknown word

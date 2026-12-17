@@ -205,11 +205,14 @@ set_tests_properties(test_audit_tuner_options PROPERTIES LABELS "fast"
 # S395: datagen, feature_audit and margin_census read every number whole and
 # in its range or refuse it by name, with S365's parser. One row per rule and
 # option, each run at a missing output or corpus, so no row plays a game or
-# loads a corpus.
+# loads a corpus. S468 added six more tools, a row per numeric option.
 add_test(NAME test_corpus_tool_options
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_corpus_tool_options.sh
                       $<TARGET_FILE:datagen> $<TARGET_FILE:feature_audit>
-                      $<TARGET_FILE:margin_census>)
+                      $<TARGET_FILE:margin_census> $<TARGET_FILE:truncation_scan>
+                      $<TARGET_FILE:eval_spread> $<TARGET_FILE:magic_gen>
+                      $<TARGET_FILE:make_book> $<TARGET_FILE:mate_trace>
+                      $<TARGET_FILE:node_share_census>)
 set_tests_properties(test_corpus_tool_options PROPERTIES LABELS "fast"
                      TIMEOUT ${CHESSO_TEST_TIMEOUT})
 

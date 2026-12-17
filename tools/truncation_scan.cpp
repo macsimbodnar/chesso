@@ -66,6 +66,7 @@
 // definition the tests read: a row past it is counted, the first named, and
 // the scan exits 1.
 #include <algorithm>
+#include <cfloat>
 #include <cinttypes>
 #include <cmath>
 #include <cstdio>
@@ -76,6 +77,7 @@
 #include <vector>
 #include "bitboard.hpp"
 #include "evaluation.hpp"
+#include "option_number.hpp"
 #include "tuner_layout.hpp"
 #include "tuner_trace.hpp"
 
@@ -152,14 +154,27 @@ int main(int argc, char** argv)
 
     const std::string value = argv[++i];
 
+    // S468: every number read whole and in its range, or refused here by name
+    // (tools/option_number.hpp).
     if (arg == "--data") {
       opts.data = value;
     } else if (arg == "--min") {
-      opts.min = atof(value.c_str());
+      // Any finite value: the loss is never below 0, so a negative --min
+      // prints every row, as S124's rebase readings ran it.
+      if (!option_number::real(arg.c_str(), value.c_str(), -DBL_MAX, DBL_MAX,
+                               "(-inf, +inf)", &opts.min)) {
+        return 1;
+      }
     } else if (arg == "--limit") {
-      opts.limit = strtoull(value.c_str(), nullptr, 10);
+      if (!option_number::whole(arg.c_str(), value.c_str(), 0, UINT64_MAX,
+                                &opts.limit)) {
+        return 1;
+      }
     } else if (arg == "--report") {
-      opts.report = strtoull(value.c_str(), nullptr, 10);
+      if (!option_number::whole(arg.c_str(), value.c_str(), 0, UINT64_MAX,
+                                &opts.report)) {
+        return 1;
+      }
     } else {
       usage();
       return 1;

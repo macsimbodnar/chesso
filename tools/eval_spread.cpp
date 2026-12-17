@@ -48,6 +48,7 @@
 #include "data_structures.hpp"
 #include "eval_spread_margins.hpp"
 #include "evaluation.hpp"
+#include "option_number.hpp"
 
 namespace
 {
@@ -141,7 +142,11 @@ int main(int argc, char** argv)
     if (arg == "--data") {
       opts.data = value;
     } else if (arg == "--limit") {
-      opts.limit = strtoull(value.c_str(), nullptr, 10);
+      // S468: read whole or refused by name (tools/option_number.hpp).
+      if (!option_number::whole(arg.c_str(), value.c_str(), 0, SIZE_MAX,
+                                &opts.limit)) {
+        return 1;
+      }
     } else {
       usage();
       return 1;

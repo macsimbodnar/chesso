@@ -29,6 +29,7 @@
 #include "bb_tables.hpp"
 #include "bitboard.hpp"
 #include "data_structures.hpp"
+#include "option_number.hpp"
 
 // Defined in bitboard.cpp. Not in the header because nothing in the engine
 // needs them at runtime - only this tool and the tests.
@@ -299,7 +300,10 @@ int main(int argc, char** argv)
   for (int i = 2; i < argc; ++i) {
     const std::string arg = argv[i];
     if (arg == "--seed" && i + 1 < argc) {
-      seed = strtoull(argv[++i], nullptr, 10);
+      // S468: read whole or refused by name (tools/option_number.hpp).
+      if (!option_number::whole(arg.c_str(), argv[++i], 0, UINT64_MAX, &seed)) {
+        return 1;
+      }
       have_seed = true;
     } else {
       usage();

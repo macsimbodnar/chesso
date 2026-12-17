@@ -37,6 +37,7 @@
 #include <string>
 #include <vector>
 #include "data_structures.hpp"
+#include "option_number.hpp"
 #include "uci.hpp"
 
 namespace
@@ -114,10 +115,19 @@ int main(int argc, char** argv)
   for (int i = 1; i < argc; ++i) {
     const bool has_value = (i + 1 < argc);
 
+    // S468: every number read whole and in its range, or refused by name
+    // (tools/option_number.hpp), in `go depth`'s range and the Hash option's.
     if (strcmp(argv[i], "--depth") == 0 && has_value) {
-      depth = atoi(argv[++i]);
+      if (!option_number::whole(argv[i], argv[i + 1], 1, MAX_DEPTH, &depth)) {
+        return 1;
+      }
+      ++i;
     } else if (strcmp(argv[i], "--hash") == 0 && has_value) {
-      hash_mb = atoi(argv[++i]);
+      if (!option_number::whole(argv[i], argv[i + 1], TT_MIN_MB, TT_MAX_MB,
+                                &hash_mb)) {
+        return 1;
+      }
+      ++i;
     } else if (strcmp(argv[i], "--fens") == 0 && has_value) {
       fens_path = argv[++i];
     } else {
@@ -127,11 +137,6 @@ int main(int argc, char** argv)
               argv[0]);
       return 2;
     }
-  }
-
-  if (depth < 1) {
-    fprintf(stderr, "--depth must be at least 1\n");
-    return 2;
   }
 
   std::vector<std::string> fens;

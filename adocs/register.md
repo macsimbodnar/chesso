@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 383 done, 3 current, 58 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 384 done, 3 current, 57 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -920,7 +920,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S465 | done | 2026-12-17 | `margin_census` reads a row's game id whole, as `tools/tuner_split.hpp` does since S399, or... |
 | S466 | no file | - | retirement: none found |
 | S467 | todo | - | the tests registered since S362 that make moves or search have their Debug time measured, and... |
-| S468 | todo | - | `truncation_scan`, `eval_spread`, `magic_gen`, `make_book`, `mate_trace` and `node_share_census`... |
+| S468 | done | 2026-12-17 | `truncation_scan`, `eval_spread`, `magic_gen`, `make_book`, `mate_trace` and `node_share_census`... |
 
 ## The 25 step ids with no file at 2f87467
 

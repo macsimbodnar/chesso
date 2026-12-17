@@ -27,6 +27,7 @@
 #include <vector>
 #include "bitboard.hpp"
 #include "data_structures.hpp"
+#include "option_number.hpp"
 #include "transposition_table.hpp"
 #include "uci.hpp"
 #include "utils.hpp"
@@ -274,18 +275,31 @@ int main(int argc, char** argv)
     } else if (strcmp(arg, "--final") == 0 && has_value) {
       final_go = argv[++i];
     } else if (strcmp(arg, "--needed") == 0 && has_value) {
-      needed = strtoul(argv[++i], nullptr, 10);
+      // S468: every number read whole and in its range, or refused by name
+      // (tools/option_number.hpp). complete_mate_pv() walks no line of
+      // MAX_PLY plies or more.
+      if (!option_number::whole(arg, argv[++i], 0, MAX_PLY - 1, &needed)) {
+        return 1;
+      }
     } else if (strcmp(arg, "--start") == 0 && has_value) {
-      start = strtoul(argv[++i], nullptr, 10);
+      if (!option_number::whole(arg, argv[++i], 0, SIZE_MAX, &start)) {
+        return 1;
+      }
     } else if (strcmp(arg, "--stride") == 0 && has_value) {
-      stride = strtoul(argv[++i], nullptr, 10);
-
       // A stride of 0 never advances the replay loop below, so it would search
-      // one position forever. The guard test refuses the same value when it
-      // reads it from a row.
-      if (stride == 0) { usage(); }
+      // one position forever; the guard test refuses the same value when it
+      // reads it from a row. Past POSITION_MAX_PLIES a stride searches the
+      // start ply alone, as that one does, and near 2^64 it wraps the ply.
+      if (!option_number::whole(arg, argv[++i], 1, POSITION_MAX_PLIES,
+                                &stride)) {
+        return 1;
+      }
     } else if (strcmp(arg, "--hash") == 0 && has_value) {
-      hash_mb = atoi(argv[++i]);
+      // The Hash option's range, which the engine clamps any other value to.
+      if (!option_number::whole(arg, argv[++i], TT_MIN_MB, TT_MAX_MB,
+                                &hash_mb)) {
+        return 1;
+      }
     } else {
       usage();
     }
