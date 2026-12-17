@@ -7,15 +7,15 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S355's close.
+Updated: 2026-12-17, by hand, at S363's close.
 
-## Last close: 2026-12-17 16:29, S355
+## Last close: 2026-12-17 16:48, S363
 
-- **S355 closed** (`plan_done/S355_*`): the rating tool's request names nobody, and `rating.sh` reads the rating list
-  before its first game, so a site that does not answer no longer costs a finished run.
-- **Before it, 2026-12-17:** S427, S378, S361, S356, S425, S468, S377, S371, S465, S464, S430, S463, S424, S395, S399,
-  S365 and S455, each in its `plan_done/` file; the older ones are in `git log`. Two things to know: a commit that
-  moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the
+- **S363 closed** (`plan_done/S363_*`): an SPRT stopped with TERM or Ctrl-C resumes with `RESUME=<its run directory>
+  ./fastchess.sh`, on the same binaries and with the same void checks; any other end is still void.
+- **Before it, 2026-12-17:** S355, S427, S378, S361, S356, S425, S468, S377, S371, S465, S464, S430, S463, S424, S395,
+  S399, S365 and S455, each in its `plan_done/` file; the older ones are in `git log`. Two things to know: a commit
+  that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the
   MacBook's gate lists one entry as skipped.
 
 ## In progress
@@ -41,6 +41,8 @@ Updated: 2026-12-17, by hand, at S355's close.
 - **S457** waits for the owner's answer to Q1.
 - **S403** waits for a day session on the MacBook, after the owner's push; S458's first reading waits for the same
   session.
+- **S454** stands still on its own stop rule until the answer to Q7; S441 and the refactor's later
+  steps wait for it.
 - **S447 and S448** start only on the owner's word at S446's checkpoint (DEC-408); **S437** lands only on his yes
   over its diff (DEC-409 (3)).
 
@@ -144,6 +146,19 @@ Italian.
   command the list gives; 15 binaries of S263's folder do not, and are rebuilt from the commit.
 - *Yes to the ten only:* the three stay. *No:* nothing is removed, and the disk keeps 2.15 GB less.
 - *What could go wrong:* the archive folder is on the same disk, so until it is copied elsewhere a disk failure takes it.
+
+**Q7. The comment cut of the search's files (S454): go on with one more reading, cut less, or leave the comments?**
+Asked on 2026-12-17; the step stands still until you answer.
+- *Why it is asked:* the step's own rule stops it for you when a clean reader finds more than one false or lost comment
+  per 1000 old lines after the corrections. The first reader found 6 over 2375 lines, and the author then 7 more; the
+  second, after the fixes, found 3 new ones and one the old text already had, over 2437: 1.23 per 1000, 1.64 with it.
+- *What it means:* comment lines in the five files go from 2437 to 527 and no code changes, shown by stripping the
+  comments. A false comment cannot change a move; it can mislead whoever edits that line later.
+- *A, recommended:* the four are fixed and a third reader reads it all again; it lands at 1 per 1000 or less, and each
+  later step of the refactor gets two readers from the start. About an hour of agents each time, no machine time.
+- *B:* only history, measurements and ids go, and the remaining sentences stay whole: safer, two to three times as many
+  comment lines as A (an estimate).
+- *C:* these comments stay as they are and only the dead code goes: nothing to risk, and not the cut you asked for.
 
 ### Later, each when its moment comes
 

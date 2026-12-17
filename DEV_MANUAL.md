@@ -6221,7 +6221,7 @@ BARE_FEN=1 ./fastchess.sh       # both sides through the bare-FEN relay (S272)
 ```
 
 The reference is built from a git ref into a worktree under `.ref-builds/`, so
-a result is always attributable to a commit range, and the candidate binary is
+a result is always attributable to a commit range, and both binaries are
 snapshotted before the first game. Both exist because an SPRT once reported
 +301 Elo and meant nothing — DEC-020.
 
@@ -6236,6 +6236,8 @@ it was asked who it is:
 candidate  eaad88b  2026-08-22  + uncommitted changes
 diff       <repo>/.tuning/sprt_fast_20260822_101500/candidate.diff  blob 3f1c09d2a7b4
 reference  eaad88b  2026-08-22
+sha256     cand <64 hex>  <out>/chesso-candidate.<6>
+sha256     ref  <64 hex>  <out>/chesso-reference.<6>
 config     arch native  tune off
 build      type Release  cxx /usr/bin/c++
 padding    cand on  ref on
@@ -6290,15 +6292,15 @@ the run with `SPRT-RUN-FAILED: building the candidate <sha> ...` before a game
 is played rather than handing fastchess a path to a binary that was never
 produced.
 
-**Only the candidate is snapshotted, in either mode** (and the relay, under
-`BARE_FEN=1`, below). It is copied to a
-`mktemp` file before the first game, so a rebuild of `build/` — or of its
-`.ref-builds/<sha>` worktree under `CAND` — cannot swap it under the match.
-The **reference is not**: it is played straight from
-`.ref-builds/<sha>/build/src/chesso`, so clearing or rebuilding that worktree
-while a match is running does swap the reference. `fastchess.sh` never does so
-itself, which is why a stale cached reference is cleared before a run starts
-and never during one.
+**Both sides are snapshotted, in either mode, into the run's directory** (and
+the relay, under `BARE_FEN=1`, below). Each is copied to a `mktemp` file in
+`OUT` before the first game, `chesso-candidate.<6>` and `chesso-reference.<6>`,
+so a rebuild of `build/` or of a `.ref-builds/<sha>` worktree cannot swap
+either under the match. The banner's two `sha256` lines name them, and the exit
+trap leaves them, because a resume plays them (S363, below). Until S363 only the
+candidate was copied, to TMPDIR, and removed on exit, and the reference was
+played from `.ref-builds/<sha>/build/src/chesso`. The two copies are the
+directory's weight: about 3.2 MB each for chesso.
 
 **`BARE_FEN=1` plays both sides through `tools/bare_fen_relay.py`** (S272),
 which replaces every `position ... moves ...` line fastchess sends with
@@ -6313,8 +6315,8 @@ says so. What it does to the run:
   side. `RELAY_PYTHON` names the python, `~/.venv/chess/bin/python` by
   default; one that cannot import python-chess under `-I` stops the run
   before anything is built, and a `BARE_FEN` other than `1` is refused.
-- The relay is copied into a `mktemp -d` directory of its own, like the
-  candidate's snapshot, and the banner prints its blob, whether it is
+- The relay is copied into a `mktemp -d` directory of its own under TMPDIR,
+  and the banner prints its blob, whether it is
   `HEAD's`, and the notes file below:
 
   ```
@@ -6943,19 +6945,63 @@ filter, a watcher or another run -- and the group is named by its id,
 fastchess's PID, never by a process name; the kernel gives that id to no new
 process while the group has a member.
 
-**To stop a run so it can be resumed, `kill -INT <fastchess's PID>`**, S267's
-procedure: fastchess saves `config.json`, ends its engines and exits, and the
-script prints its marker. Any TERM ends fastchess without that save, so DEC-362
-cannot resume it; TERM to the script's group is the stop for a void run, and
-`run_reaped` passes it on, as it passes INT (a Ctrl-C) and HUP. Not passed on:
-a signal the script started with ignored (INT under `... &` from a script, HUP
-under `nohup`); a signal to the script's PID alone, which ends the script and,
-as before S371, not fastchess; and a KILL to the script's group, which before
-S371 took fastchess with it and now leaves it playing the match on, unwatched,
-when its output is a file. On a TERM to the script's group the marker can come
-up to two seconds before the last engine is gone. A run started at a terminal
-with `stty tostop` stops at fastchess's first line with no marker, its group
-not the terminal's, so a run is launched detached.
+**A stopped run is resumed by the script: `RESUME=<its OUT> ./fastchess.sh`
+(S363, `2026-12-01_tools_methods-F04`).** It replaces S267's hand procedure.
+The first launch appends a record to `<OUT>/preflight.txt`, after any lines a
+wrapper wrote there, each line starting `fastchess.sh `: the tag and the side
+names, the sha256 of both snapshots, of the `fastchess` on `PATH`, of the book
+and of the script, the kernel release, cores and CPU governor, and `segment 1`.
+fastchess runs in `OUT`, so its saved state, `config.json`, is there too.
+
+**The one stop a resume takes is TERM to the script, its PID or its group, or
+a Ctrl-C at its terminal.** The script records `stopped <signal>`, sends
+fastchess SIGINT, on which it saves its state and ends its engines, waits up
+to 20 s for it (0.2 s measured, 2.2 s with an engine thinking past its clock),
+ends its group as S371 does, records the sha256 of `config.json` and
+`games.pgn` on a `saved` line, and prints, last,
+`SPRT-RUN-FAILED: stopped by SIGTERM; resume it with RESUME=<OUT> ./fastchess.sh`.
+INT sent from a script started with `... &` is ignored, so TERM is the stop.
+**Every other end is void, as DEC-362 keeps it**, and a resume refuses it by
+name: a KILL, a power cut, a crash, a fastchess dead of a signal, and SIGINT
+sent to fastchess itself, which exits 1 as on its own fatal errors. The run
+restarts from zero in a new directory.
+
+A resume refuses, before a game and with no file changed: a setting or a mode
+beside `RESUME` (the state is what plays); a directory with no record, as every
+run before S363 has; a run that ended; a `BARE_FEN` run, whose relay copy was
+in TMPDIR; no `stopped` and `saved` lines after the last `segment` line, or a
+`config.json` or `games.pgn` whose digest is not the `saved` line's; any other
+digest that moved, or another kernel, core count or governor (DEC-362 (2)); a
+`run.lock` left by another resume, which says how to clear it; and a state
+whose games are not twice its pairs, or whose nine counts are not those of
+`games.pgn`'s counted games (DEC-362 (3)).
+
+fastchess counts a game when its pair, one Round's two games, completes, and
+resumes at the round after its count. So the resume keeps the stopped PGN as
+`games.stop<n>.pgn`, cuts `games.pgn` to the counted games, moves the others
+to `games.stop<n>.uncounted.pgn`, records `stop <n>` with the counted games,
+the pairs and the rounds that will be played twice or never, and
+`segment <n+1>`, and runs `fastchess -config file=<OUT>/config.json`. At
+concurrency 1 the counted pairs are rounds 1 to P and the resumed run plays the
+games of an unbroken one. Above it a few rounds complete out of order, so a
+few are played twice and a few never: S363's reviewer saw rounds 88 and 89
+twice and 81 and 87 never at concurrency 4. The counts are fastchess's and the
+SPRT is not harmed; the openings differ a little.
+
+It ends as a first launch does: the census over `games.pgn`, the crash void
+over the uncounted games too, and the marker. A run of two segments or more
+also holds fastchess's final state to the pooled `games.pgn` and prints a
+`segments` line with the games each segment starts after. DEC-363's bins
+(`adocs/data/S267_bins.py`) and DEC-362 (4)'s comparison of the segments are
+read by hand from `games.pgn`, as the bins always were. A reader that pairs by
+Round over the whole file, `adocs/data/S105_pairs.py`, reads one segment at a
+time. DEC-369 (5) keeps a gauntlet out: `rating.sh` restarts from zero.
+
+**HUP is passed on to fastchess's group and is no stop.** Not passed on: a
+KILL to the script's group, which before S371 took fastchess with it and now
+leaves it playing the match on, unwatched, when its output is a file. A run
+started at a terminal with `stty tostop` stops at fastchess's first line with
+no marker, its group not the terminal's, so a run is launched detached.
 `tests/test_fastchess_script.sh` case 41 and `tests/test_rating_script.sh`
 cases 22 and 23 hold the ending, each with a bystander of the engine's name
 and a watcher that must outlive the run.

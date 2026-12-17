@@ -73,7 +73,8 @@
 #      the sides are told where to note a line they pass unchanged, a stale
 #      notes file is emptied at the start, and the census counts the notes;
 #      the snapshot's directory is gone after the run. Unset, nothing of it
-#      reaches fastchess or the banner (S272)
+#      reaches fastchess or the banner (S272). A relative RELAY_PYTHON is
+#      handed to fastchess absolute, which runs in OUT (S363)
 #  31. BARE_FEN=1 with a python that cannot import python-chess, and a
 #      BARE_FEN other than 1, stop the run before fastchess; a relay that
 #      notes a position it passed unchanged voids the run (S272)
@@ -130,6 +131,18 @@
 #      CMakeLists.txt is refused before anything is written, even where its
 #      stamp and `git diff HEAD` agree, with a command that clears it under
 #      Ninja whatever the file is (S361)
+#  49. TERM to the group stops a run on its marker, the state saved and its
+#      digests recorded; RESUME plays the kept snapshots in OUT to the
+#      unbroken run's games and census (S363)
+#  50. TERM to the script's PID stops it the same way; a run stopped twice
+#      resumes over three segments
+#  51. a resume refuses, by name and before fastchess, a setting, no record,
+#      a moved digest, another kernel, BARE_FEN, a changed state, nine counts
+#      the PGN does not carry, a lock, an ended run, and SIGINT to fastchess
+#  52. a disconnect in a counted or an uncounted game voids a resumed run; a
+#      final state off the pooled PGN is refused
+#  53. a run that ends well ends on SPRT-RUN-DONE after a HUP passed on, and
+#      when the group empties between end_group's `kill -0` and its kill
 #
 # No game is played and no engine is compiled. `fastchess` is a stub on PATH,
 # the candidate and the reference are one-line shell scripts, and the whole run
@@ -182,13 +195,13 @@ fail()
 
 # Each part and its cases, in the order `all` runs them.
 fastchess_parts=(
-  "refs|1 2 3 4 5 6 7 8 9 10 11 44 47"
-  "builds|12 13 14 15 16 17 18 19 20 21 45 46 48"
-  "sides|22 23 24 25 26 27 28 29 30 31 42 43"
-  "bounds|32 33 34 35 36 37 38 39 40 41"
+  "refs|1 2 3 4 5 6 7 8 9 10 11 44 47 49 53"
+  "builds|12 13 14 15 16 17 18 19 20 21 45 46 48 50"
+  "sides|22 23 24 25 26 27 28 29 30 31 42 43 51"
+  "bounds|32 33 34 35 36 37 38 39 40 41 52"
 )
 # The highest case number; the split's guard and the summary read it.
-last_case=48
+last_case=53
 part_cases=""
 part_names=""
 for row in "${fastchess_parts[@]}"; do
@@ -1752,10 +1765,12 @@ relay_ref="$(git -C "$relay_dir" rev-parse --short HEAD~1)"
 # ending in a slash or holding two, with two. So the reference is expected
 # under the physical path as `pwd -P` prints it, derived apart from git (S418),
 # less the second of two leading slashes, which `pwd -P` keeps and git does not.
+# Since S363 the relay plays the reference's snapshot in OUT, byte-equal to it.
 relay_top="$(cd "$relay_dir" && pwd -P)"
 [[ "$relay_top" == //* && "$relay_top" != ///* ]] && relay_top="${relay_top#/}"
 relay_blob="$(git -C "$relay_dir" hash-object --no-filters "$relay_dir/tools/bare_fen_relay.py")"
 relay_snap="$(head -1 "$relay_dir/relay_calls" 2> /dev/null | cut -d' ' -f2)"
+relay_ref_snap="$(sed -n 's|^args=-I [^ ]* \([^ ]*/out/chesso-reference\.[A-Za-z0-9]*\)$|\1|p' "$relay_dir/fastchess_args" 2> /dev/null)"
 
 if ((relay_status != 0)); then
   fail "BARE_FEN=1: the script exited $relay_status"
@@ -1764,7 +1779,8 @@ elif [[ "$(grep -c -x -- "cmd=$relay_dir/stub/relay_python" "$relay_dir/fastches
   fail "BARE_FEN=1: fastchess was not handed RELAY_PYTHON as both sides' cmd="
   show "$relay_dir"
 elif ! grep -qE "^args=-I $relay_snap [^ ]*/chesso-candidate\.[A-Za-z0-9]+\$" "$relay_dir/fastchess_args" \
-  || ! grep -q -x -- "args=-I $relay_snap $relay_top/.ref-builds/$relay_ref/build/src/chesso" "$relay_dir/fastchess_args"; then
+  || ! grep -q -x -- "args=-I $relay_snap $relay_ref_snap" "$relay_dir/fastchess_args" \
+  || ! cmp -s "$relay_ref_snap" "$relay_top/.ref-builds/$relay_ref/build/src/chesso"; then
   fail "BARE_FEN=1: the args= are not -I, the relay snapshot and each side's own binary"
   show "$relay_dir"
 elif ! grep -q -x -- 'working-tree' "$relay_dir/fastchess_engines" \
@@ -1798,6 +1814,15 @@ elif [[ "$(grep -c -x -- "\[$relay_dir/out/relay_notes.txt\]" "$relay_dir/relay_
   show "$relay_dir"
 elif ! grep -q -x -- 'relay     0 position line(s) passed unrewritten' "$relay_dir/out.txt"; then
   fail "BARE_FEN=1: the census does not count the relay's notes"
+  show "$relay_dir"
+fi
+# A relative RELAY_PYTHON plays too: fastchess runs in OUT since S363, so the
+# script hands it the absolute path.
+rm -rf "$relay_dir/out" "$relay_dir/fastchess_engines"
+relay_status="$(BARE_FEN=1 RELAY_PYTHON=stub/relay_python run_sandbox "$relay_dir" HEAD~1)"
+if ((relay_status != 0)) || [[ "$(grep -c -x -- "cmd=$relay_dir/stub/relay_python" "$relay_dir/fastchess_args")" != 2 ]] \
+  || ! grep -q -x -- 'working-tree' "$relay_dir/fastchess_engines"; then
+  fail "BARE_FEN=1, RELAY_PYTHON relative: fastchess was not handed the python's absolute path, or the side did not run (exit $relay_status)"
   show "$relay_dir"
 fi
 
@@ -2127,12 +2152,15 @@ fi
 # mode block and fastchess invocation, and re-derived by running this file
 # against it: `git show 4e6ca63:fastchess.sh > <file>`, then
 # `tests/test_fastchess_script.sh <file>`, where this case holds and 33 to 39
-# fail. They move only when a change means to move a mode (DEC-142).
+# fail. They move only when a change means to move a mode (DEC-142). S363
+# moved one token on purpose: the reference's cmd= names its snapshot in OUT,
+# where 4e6ca63's named the .ref-builds binary, and the snapshot is checked
+# byte-equal to that binary.
 #
 # Token for token, because "unchanged" means a token added, dropped or moved
 # anywhere fails it. Three tokens are not the script's to fix and are not
-# compared as written: the candidate's snapshot is a fresh mktemp name and the
-# event carries the run's stamp, so each is replaced by a placeholder, and the
+# compared as written: the two snapshots are fresh mktemp names and the event
+# carries the run's stamp, so each is replaced by a placeholder, and the
 # concurrency is the machine's, so it is read the way the script reads it. The
 # seed is fixed through SRAND. The banner half is the line S284 touches: the
 # mode's bounds and no cap line.
@@ -2167,7 +2195,7 @@ for golden_mode in "" --fast --nonreg; do
   golden_status="$(SMOKE_MODE="$golden_mode" run_sandbox "$golden_dir" HEAD~1 "" 424242)"
   printf '%s\n' \
     -engine "cmd=<snapshot>" "name=cand-$golden_head" \
-    -engine "cmd=$golden_top/.ref-builds/$golden_ref/build/src/chesso" "name=ref-$golden_ref" \
+    -engine "cmd=<ref snapshot>" "name=ref-$golden_ref" \
     -openings "file=$golden_repo/books/noob_3moves.epd" format=epd order=random \
     -srand 424242 \
     -each tc=8+0.08 option.Hash=16 option.Threads=1 \
@@ -2182,7 +2210,9 @@ for golden_mode in "" --fast --nonreg; do
     -event "chesso $golden_tag <stamp> srand=424242" \
     -pgnout "file=$golden_dir/out/games.pgn" nodes=true timeleft=true \
     -log "file=$golden_dir/out/fastchess.log" > "$golden_dir/golden_args"
+  golden_ref_snap="$(sed -n "s|^cmd=\\($golden_dir/out/chesso-reference\\.[A-Za-z0-9]*\\)\$|\\1|p" "$golden_dir/fastchess_args")"
   sed -e 's|^cmd=.*/chesso-candidate\.[A-Za-z0-9]*$|cmd=<snapshot>|' \
+    -e "s|^cmd=$golden_dir/out/chesso-reference\\.[A-Za-z0-9]*\$|cmd=<ref snapshot>|" \
     -e 's|^chesso \([a-z]*\) [0-9]\{8\}_[0-9]\{6\} srand=|chesso \1 <stamp> srand=|' \
     "$golden_dir/fastchess_args" > "$golden_dir/played_args"
 
@@ -2192,6 +2222,8 @@ for golden_mode in "" --fast --nonreg; do
   elif ! diff -u "$golden_dir/golden_args" "$golden_dir/played_args" > "$golden_dir/args.diff"; then
     fail "$golden_label: fastchess was not handed the argv it was handed before S284: $(cat "$golden_dir/args.diff")"
     show "$golden_dir"
+  elif ! cmp -s "$golden_ref_snap" "$golden_top/.ref-builds/$golden_ref/build/src/chesso"; then
+    fail "$golden_label: the reference's snapshot [$golden_ref_snap] is not byte-equal to the binary 4e6ca63 played"
   elif ! grep -qxF "bounds     ${golden_pair[*]}" "$golden_dir/out.txt"; then
     fail "$golden_label: the banner's bounds line is not the mode's pair"
     show "$golden_dir"
@@ -2526,9 +2558,10 @@ elif ! grep -qxF "build      type Release  cxx $type_dir/stub/c++" "$type_dir/ou
   show "$type_dir"
 fi
 
-# Under CAND build/ is not played, so its build type refuses nothing.
+# Under CAND build/ is not played, so its build type refuses nothing. A new
+# output directory, since the control's records a run (S363).
 printf 'CHESSO_ARCH:STRING=native\nCHESSO_TUNE:BOOL=OFF\nCMAKE_BUILD_TYPE:STRING=Debug\n' > "$type_dir/build/CMakeCache.txt"
-rm -f "$type_dir/fastchess_invoked"
+rm -rf "$type_dir/fastchess_invoked" "$type_dir/out"
 type_status="$(CAND=HEAD~1 run_sandbox "$type_dir" HEAD)"
 if [[ ! -e "$type_dir/fastchess_invoked" ]] || ((type_status != 0)); then
   fail "45 (CAND): a Debug build/, which a CAND run does not play, refused the run (exit $type_status)"
@@ -2623,8 +2656,9 @@ if [[ ! -e "$docs_dir/fastchess_invoked" ]] || ((docs_status != 0)) \
   fail "47 (AA=1): the A/A asked for by name was not played as one (exit $docs_status)"
   show "$docs_dir"
 fi
-# The control: HEAD~2 differs in src/, so it plays.
-rm -f "$docs_dir/fastchess_invoked"
+# The control: HEAD~2 differs in src/, so it plays. A new output directory,
+# since the A/A's records a run (S363).
+rm -rf "$docs_dir/fastchess_invoked" "$docs_dir/out"
 stub_cmake "$docs_dir" ok
 docs_status="$(run_sandbox "$docs_dir" HEAD~2)"
 if [[ ! -e "$docs_dir/fastchess_invoked" ]] || ((docs_status != 0)); then
@@ -2680,8 +2714,471 @@ if [[ ! -e "$stale_dir/fastchess_invoked" ]] || ((stale_status != 0)); then
 fi
 fi
 
+# The resume (S363). Cases 49 to 52 play the script against model_fastchess, a
+# model of what S363 read off the installed fastchess: it saves config.json in
+# its working directory on SIGINT and at the end, counts a pair when its second
+# game ends, resumes with `-config file=` at the round after its count and
+# appends to the PGN. Results are a function of the seed and the game, so a
+# stopped and resumed run is held to an unbroken one game for game.
+# STUB_HOLD_AT is a game after which it waits for a signal, STUB_CRASH_AT a
+# game it ends by `disconnect`, STUB_SKEW a final save one win off. STUB_HUP_AT
+# is a game after which it waits for hup_sent, surviving a HUP; STUB_LEAVE
+# leaves a process in its group when it ends.
+model_fastchess()
+{
+  cat > "$1/stub/fastchess" << 'STUB'
+#!/bin/sh
+here="$(dirname "$0")/.."
+touch "$here/fastchess_invoked"
+printf '%s\n' "$@" > "$here/fastchess_args"
+pwd > "$here/fastchess_cwd"
+echo "$$" > "$here/fastchess_pid"
+[ -z "${STUB_HUP_AT:-}" ] || trap 'touch "$here/stub_hup"' HUP
+n1="" c1="" n2="" c2="" rounds=0 seed=0 pgn="" prev=""
+w=0 l=0 d=0 ww=0 wd=0 wl=0 dd=0 ld=0 ll=0
+str() { sed -n "s/^ *\"$1\": \"\(.*\)\",*\$/\1/p"; }
+num() { sed -n "s/^ *\"$1\": \([0-9]*\),*\$/\1/p"; }
+if [ "$1" = "-config" ]; then
+  cfg="${2#file=}"
+  seed="$(num seed < "$cfg")" rounds="$(num rounds < "$cfg")" pgn="$(str pgn < "$cfg")"
+  n1="$(str name < "$cfg" | sed -n 1p)" n2="$(str name < "$cfg" | sed -n 2p)"
+  c1="$(str cmd < "$cfg" | sed -n 1p)" c2="$(str cmd < "$cfg" | sed -n 2p)"
+  w="$(num wins < "$cfg")" l="$(num losses < "$cfg")" d="$(num draws < "$cfg")"
+  ww="$(num penta_WW < "$cfg")" wd="$(num penta_WD < "$cfg")" wl="$(num penta_WL < "$cfg")"
+  dd="$(num penta_DD < "$cfg")" ld="$(num penta_LD < "$cfg")" ll="$(num penta_LL < "$cfg")"
+else
+  for arg in "$@"; do
+    case "$prev" in
+      -rounds) rounds="$arg" ;;
+      -srand) seed="$arg" ;;
+    esac
+    case "$arg" in
+      cmd=*) if [ -z "$c1" ]; then c1="${arg#cmd=}"; else c2="${arg#cmd=}"; fi ;;
+      name=*) if [ -z "$n1" ]; then n1="${arg#name=}"; else n2="${arg#name=}"; fi ;;
+      file=*) [ "$prev" = "-pgnout" ] && pgn="${arg#file=}" ;;
+    esac
+    prev="$arg"
+  done
+fi
+"$c1" > "$here/fastchess_engines"
+"$c2" >> "$here/fastchess_engines"
+save()
+{
+  {
+    printf '{\n    "pgn": "%s",\n    "seed": %s,\n    "rounds": %s,\n' "$pgn" "$seed" "$rounds"
+    printf '    "engines": [\n        {\n            "name": "%s",\n            "cmd": "%s"\n        },\n' "$n1" "$c1"
+    printf '        {\n            "name": "%s",\n            "cmd": "%s"\n        }\n    ],\n' "$n2" "$c2"
+    printf '    "stats": {\n        "%s vs %s": {\n' "$n1" "$n2"
+    printf '            "wins": %d,\n            "losses": %d,\n            "draws": %d,\n' "$((w + ${1:-0}))" "$l" "$d"
+    printf '            "penta_WW": %d,\n            "penta_WD": %d,\n            "penta_WL": %d,\n' "$ww" "$wd" "$wl"
+    printf '            "penta_DD": %d,\n            "penta_LD": %d,\n            "penta_LL": %d\n        }\n    }\n}\n' "$dd" "$ld" "$ll"
+  } > config.json
+}
+# A python, because a shell cannot trap a SIGINT ignored at its entry, as INT
+# is under `... &` from a script.
+hold()
+{
+  save
+  mv config.json config.json.pending
+  exec python3 -I -c 'import os, signal, sys
+def stop(*_):
+    os.replace("config.json.pending", "config.json")
+    sys.exit(1)
+signal.signal(signal.SIGINT, stop)
+open(sys.argv[1], "w").close()
+while True:
+    signal.pause()' "$here/stub_holding"
+}
+games="$(grep -c '^\[Event ' "$pgn" 2> /dev/null)"
+games="${games:-0}"
+r=$(((w + l + d) / 2 + 1))
+while [ "$r" -le "$rounds" ]; do
+  for side in 1 2; do
+    v=$(((seed + 7 * r + 3 * side) % 5))
+    if [ "$v" -lt 2 ]; then cr=W; elif [ "$v" -eq 2 ]; then cr=D; else cr=L; fi
+    if [ "$side" = 1 ]; then white="$n1" black="$n2"; else white="$n2" black="$n1"; fi
+    case "$cr$side" in
+      W1 | L2) res="1-0" ;;
+      L1 | W2) res="0-1" ;;
+      *) res="1/2-1/2" ;;
+    esac
+    games=$((games + 1))
+    term=adjudication
+    [ "$games" = "${STUB_CRASH_AT:-0}" ] && term=disconnect
+    printf '[Event "e"]\n[Round "%d"]\n[White "%s"]\n[Black "%s"]\n[Result "%s"]\n[Termination "%s"]\n\n1. e4 e5 %s\n\n' \
+      "$r" "$white" "$black" "$res" "$term" "$res" >> "$pgn"
+    if [ "$side" = 1 ]; then
+      first="$cr"
+    else
+      for x in "$first" "$cr"; do
+        case "$x" in W) w=$((w + 1)) ;; L) l=$((l + 1)) ;; D) d=$((d + 1)) ;; esac
+      done
+      case "$first$cr" in
+        WW) ww=$((ww + 1)) ;;
+        WD | DW) wd=$((wd + 1)) ;;
+        WL | LW) wl=$((wl + 1)) ;;
+        DD) dd=$((dd + 1)) ;;
+        LD | DL) ld=$((ld + 1)) ;;
+        LL) ll=$((ll + 1)) ;;
+      esac
+    fi
+    [ "$games" = "${STUB_HOLD_AT:-0}" ] && hold
+    if [ "$games" = "${STUB_HUP_AT:-0}" ]; then
+      touch "$here/stub_holding"
+      polls=0
+      while [ ! -e "$here/hup_sent" ] && [ "$polls" -lt 200 ]; do sleep 0.1; polls=$((polls + 1)); done
+    fi
+  done
+  r=$((r + 1))
+done
+save "${STUB_SKEW:-0}"
+if [ -n "${STUB_LEAVE:-}" ]; then sleep 5 & fi
+exit 0
+STUB
+  chmod +x "$1/stub/fastchess"
+}
+
+# play_env <sandbox> <console> <VAR=value...>: the script run in the sandbox with
+# no setting it reads but those given, OUT included, as a resume is run.
+# launch_env does it in the background, in a process group of its own led by
+# the script, its PID in `launched`.
+unset_env=(-u REF -u CAND -u AA -u SRAND -u ROUNDS -u TC -u HASH -u BARE_FEN -u RELAY_PYTHON -u SPRT_BOUNDS
+  -u SPRT_ROUNDS -u RESUME -u OUT -u CONCURRENCY -u STUB_HOLD_AT -u STUB_CRASH_AT -u STUB_SKEW -u STUB_HUP_AT -u STUB_LEAVE
+  -u BASH_ENV)
+play_env()
+{
+  local tmp="$1" console="$2"
+  shift 2
+  rm -f "$tmp/fastchess_invoked"
+  (cd "$tmp" && exec env "${unset_env[@]}" PATH="$tmp/stub:$PATH" "$@" ./fastchess.sh) > "$console" 2>&1
+  echo $?
+}
+launch_env()
+{
+  local tmp="$1" console="$2"
+  shift 2
+  rm -f "$tmp/stub_holding"
+  set -m
+  (cd "$tmp" && exec env "${unset_env[@]}" PATH="$tmp/stub:$PATH" "$@" ./fastchess.sh > "$console" 2>&1) &
+  launched=$!
+  set +m
+}
+# hold_then <sandbox> <signal> <group|script|fastchess>: waits up to 20 s for
+# the model to hold, signals the run's group, the script or fastchess, and
+# waits up to 20 s for the script to end, its status in `launched_status`.
+hold_then()
+{
+  local tmp="$1" polls=0
+  while [[ ! -e "$tmp/stub_holding" ]] && ((polls < 200)); do sleep 0.1; polls=$((polls + 1)); done
+  case "$3" in
+    group) kill "-$2" -- "-$launched" ;;
+    script) kill "-$2" "$launched" ;;
+    fastchess) kill "-$2" "$(cat "$tmp/fastchess_pid")" ;;
+  esac
+  polls=0
+  while kill -0 "$launched" 2> /dev/null && ((polls < 200)); do sleep 0.1; polls=$((polls + 1)); done
+  if [[ ! -e "$tmp/stub_holding" ]] || kill -0 "$launched" 2> /dev/null; then
+    kill -KILL -- "-$launched" "-$(cat "$tmp/fastchess_pid")" 2> /dev/null
+    wait "$launched" 2> /dev/null
+    return 1
+  fi
+  wait "$launched" 2> /dev/null
+  launched_status=$?
+}
+sha256_hex()
+{
+  local d
+  d="$(sha256sum "$1" 2> /dev/null || shasum -a 256 "$1")"
+  echo "${d%% *}"
+}
+# One line a game, a side named by its role: each sandbox's shas are its own.
+game_lines()
+{
+  awk 'function tag(s) { s = $0; sub(/^[^"]*"/, "", s); sub(/"\][ \t\r]*$/, "", s); return s }
+       function side(s) { s = tag(); return s ~ /^cand-/ ? "cand" : s ~ /^ref-/ ? "ref" : s }
+       /^\[Round /{ r = tag() } /^\[White /{ w = side() } /^\[Black /{ b = side() } /^\[Result /{ x = tag() }
+       /^\[Termination /{ print r, w, b, x, tag() }' "$1" 2> /dev/null
+}
+census_of()
+{
+  sed -n -e "s|$2|<out>|g" -e '/^=== /,/^forfeits /p' "$1"
+}
+# The unbroken run, 6 rounds, seed 424242, REF=HEAD~1, made once.
+unbroken()
+{
+  [[ -z "${unbroken_dir:-}" ]] || return 0
+  unbroken_dir="$(make_sandbox "$script_under_test")"
+  model_fastchess "$unbroken_dir"
+  unbroken_status="$(play_env "$unbroken_dir" "$unbroken_dir/out.txt" REF=HEAD~1 SRAND=424242 ROUNDS=6 OUT="$unbroken_dir/out")"
+  if ((unbroken_status != 0)) || [[ "$(game_lines "$unbroken_dir/out/games.pgn" | grep -c '')" != 12 ]]; then
+    fail "resume precondition: the unbroken run did not play its 12 games (exit $unbroken_status)"
+    show "$unbroken_dir"
+  fi
+}
+# stopped <var> <hold at> <signal> <group|script|fastchess> [<VAR=value>...]:
+# a fresh sandbox, named in <var>, whose run of the unbroken shape is held
+# after that game and signalled; fails the case unless the run ended non-zero.
+stopped()
+{
+  local var="$1" at="$2" sig="$3" to="$4" tmp
+  shift 4
+  tmp="$(make_sandbox "$script_under_test")"
+  eval "$var=\$tmp"
+  model_fastchess "$tmp"
+  launch_env "$tmp" "$tmp/out.txt" REF=HEAD~1 SRAND=424242 ROUNDS=6 OUT="$tmp/out" STUB_HOLD_AT="$at" "$@"
+  if ! hold_then "$tmp" "$sig" "$to" || ((launched_status == 0)) \
+    || [[ "$(grep -c '^\[Event ' "$tmp/out/games.pgn")" != "$at" ]]; then
+    fail "$var precondition: the run was not held at game $at and ended by SIG$sig"
+    show "$tmp"
+    return 1
+  fi
+}
+stop_marker()
+{
+  echo "SPRT-RUN-FAILED: stopped by SIG$1; resume it with RESUME=$2/out ./fastchess.sh"
+}
+
+# 49. TERM to a run's group is a stop a resume takes, and the resumed run is
+#     the unbroken one game for game (S363, accepts (1) to (3)). The stop
+#     leaves both snapshots in OUT, their sha256 on the banner and in the
+#     record, fastchess's state saved at the stop and the record's `stopped`
+#     and `saved` lines; the marker, last, names the signal. With build/ and
+#     .ref-builds/ rebuilt meanwhile, the resume hands fastchess `-config
+#     file=<OUT>/config.json` alone, plays the snapshots, keeps the stopped PGN
+#     as games.stop1.pgn and plays game 7's round again.
+if in_part 49; then
+unbroken
+if stopped term_dir 7 TERM group; then
+  term_out="$term_dir/out"
+  term_cand="$(ls "$term_out"/chesso-candidate.*)"
+  term_ref="$(ls "$term_out"/chesso-reference.*)"
+  term_ref_sha="$(git -C "$term_dir" rev-parse --short HEAD~1)"
+  cp "$term_out/games.pgn" "$term_dir/stopped.pgn"
+  if [[ "$(tail -1 "$term_dir/out.txt")" != "$(stop_marker TERM "$term_dir")" ]] \
+    || ! grep -qE "^fastchess\.sh stopped TERM " "$term_out/preflight.txt" \
+    || ! grep -qxF "fastchess.sh saved config sha256 $(sha256_hex "$term_out/config.json") games sha256 $(sha256_hex "$term_out/games.pgn")" "$term_out/preflight.txt" \
+    || [[ "$(grep -c '"wins"' "$term_out/config.json")" != 1 ]]; then
+    fail "49: the stop did not end on its marker with the state saved and its digests recorded"
+    show "$term_dir"
+  fi
+  if ! cmp -s "$term_cand" "$term_dir/build/src/chesso" || ! cmp -s "$term_ref" "$term_dir/.ref-builds/$term_ref_sha/build/src/chesso"; then
+    fail "49: the stop did not leave both snapshots, byte-equal to what was built, in $term_out"
+  fi
+  for side in "cand candidate $term_cand" "ref reference $term_ref"; do
+    read -r short long path <<< "$side"
+    digest="$(sha256_hex "$path")"
+    if ! grep -qE "^sha256     $short +$digest  $path\$" "$term_dir/out.txt" \
+      || ! grep -qxF "fastchess.sh $long sha256 $digest $path" "$term_out/preflight.txt"; then
+      fail "49: the $long's sha256 is not on the banner and in the record"
+    fi
+  done
+  stub_engine "$term_dir/build/src/chesso" 0000000 rebuilt-tree
+  stub_engine "$term_dir/.ref-builds/$term_ref_sha/build/src/chesso" 0000000 rebuilt-ref
+  term_status="$(play_env "$term_dir" "$term_dir/resume.txt" RESUME="$term_out")"
+  if ((term_status != 0)) || [[ "$(tail -1 "$term_dir/resume.txt")" != "SPRT-RUN-DONE full $term_out" ]]; then
+    fail "49: the resume did not reach the run's marker (exit $term_status)"
+    sed 's/^/    /' "$term_dir/resume.txt" >&2
+  elif [[ "$(cat "$term_dir/fastchess_args")" != "-config"$'\n'"file=$term_out/config.json" ]] \
+    || [[ "$(cat "$term_dir/fastchess_cwd")" != "$term_out" ]]; then
+    fail "49: the resume did not run fastchess -config file=$term_out/config.json alone, in OUT"
+  elif ! grep -qx working-tree "$term_dir/fastchess_engines" || ! grep -qx "ref-build $term_ref_sha" "$term_dir/fastchess_engines"; then
+    fail "49: the resume did not play the snapshots: [$(tr '\n' ' ' < "$term_dir/fastchess_engines")]"
+  elif ! diff <(game_lines "$unbroken_dir/out/games.pgn") <(game_lines "$term_out/games.pgn") > "$term_dir/games.diff" \
+    || ! diff <(census_of "$unbroken_dir/out.txt" "$unbroken_dir/out") <(census_of "$term_dir/resume.txt" "$term_out") >> "$term_dir/games.diff"; then
+    fail "49: the pooled games or the census are not the unbroken run's: $(cat "$term_dir/games.diff")"
+  elif ! cmp -s "$term_dir/stopped.pgn" "$term_out/games.stop1.pgn" \
+    || ! grep -qx 'fastchess.sh stop 1 counted 6 pairs 3 rounds-twice none rounds-never none' "$term_out/preflight.txt" \
+    || ! grep -q '^fastchess\.sh segment 2 counted-before 6 started ' "$term_out/preflight.txt" \
+    || ! grep -q '^segments  2 after games.pgn.s games 0 6; counted 12 pairs 6,' "$term_dir/resume.txt"; then
+    fail "49: the stop's PGN, record lines or segment line are not as the stop left them"
+    sed 's/^/    /' "$term_out/preflight.txt" "$term_dir/resume.txt" >&2
+  fi
+fi
+fi
+
+# 50. TERM to the script's PID alone is the same stop, and a second stop and
+#     resume number the segments, the pooled run still the unbroken one.
+if in_part 50; then
+unbroken
+if stopped twice_dir 5 TERM script; then
+  launch_env "$twice_dir" "$twice_dir/resume1.txt" RESUME="$twice_dir/out" STUB_HOLD_AT=9
+  if ! hold_then "$twice_dir" TERM group || [[ "$(tail -1 "$twice_dir/resume1.txt")" != "$(stop_marker TERM "$twice_dir")" ]]; then
+    fail "50 precondition: the first resume was not held at game 9 and stopped"
+    sed 's/^/    /' "$twice_dir/resume1.txt" >&2
+  else
+    twice_status="$(play_env "$twice_dir" "$twice_dir/resume2.txt" RESUME="$twice_dir/out")"
+    if ((twice_status != 0)) || [[ "$(tail -1 "$twice_dir/resume2.txt")" != "SPRT-RUN-DONE full $twice_dir/out" ]]; then
+      fail "50: the second resume did not reach the marker (exit $twice_status)"
+      sed 's/^/    /' "$twice_dir/resume2.txt" >&2
+    elif ! diff <(game_lines "$unbroken_dir/out/games.pgn") <(game_lines "$twice_dir/out/games.pgn") > /dev/null \
+      || ! grep -qx 'fastchess.sh stop 2 counted 8 pairs 4 rounds-twice none rounds-never none' "$twice_dir/out/preflight.txt" \
+      || ! grep -q '^fastchess\.sh segment 3 counted-before 8 started ' "$twice_dir/out/preflight.txt" \
+      || [[ ! -s "$twice_dir/out/games.stop2.pgn" ]]; then
+      fail "50: three segments are not the unbroken run, or the second stop is not recorded as stop 2"
+      sed 's/^/    /' "$twice_dir/out/preflight.txt" >&2
+    fi
+  fi
+fi
+fi
+
+# 51. A resume refuses by name, before fastchess and with no file changed: a
+#     setting beside it, a directory with no record, a snapshot or the kernel
+#     moved, a BARE_FEN run, a state or PGN changed since the stop, a state
+#     whose nine counts are not the PGN's though its digest is re-recorded, a
+#     lock left, and a run that ended; each staging is undone and the same
+#     resume then reaches its marker. A run whose fastchess was sent SIGINT
+#     itself, which the script cannot tell from a fatal error, is void.
+if in_part 51; then
+if stopped refuse_dir 7 TERM group; then
+  refuse_out="$refuse_dir/out"
+  refuse_cand="$(ls "$refuse_out"/chesso-candidate.*)"
+  refuse_ref="$(ls "$refuse_out"/chesso-reference.*)"
+  mkdir -p "$refuse_dir/keep" "$refuse_dir/norecord"
+  cp -p "$refuse_cand" "$refuse_ref" "$refuse_out/config.json" "$refuse_out/preflight.txt" "$refuse_dir/keep/"
+  refusal()
+  {
+    local label="$1" words="$2" status before
+    shift 2
+    before="$(cd "$refuse_out" && cksum games.pgn config.json 2>&1)"
+    status="$(play_env "$refuse_dir" "$refuse_dir/refused.txt" RESUME="${resume_dir:-$refuse_out}" "$@")"
+    if [[ -e "$refuse_dir/fastchess_invoked" ]] || ((status == 0)) \
+      || ! grep -q "^SPRT-RUN-FAILED: .*$words" "$refuse_dir/refused.txt"; then
+      fail "51 ($label): not refused by [$words] before fastchess (exit $status)"
+      sed 's/^/    /' "$refuse_dir/refused.txt" >&2
+    elif [[ "$(cd "$refuse_out" && cksum games.pgn config.json 2>&1)" != "$before" ]]; then
+      fail "51 ($label): the refused resume changed games.pgn or config.json"
+    fi
+  }
+  refusal "a setting" "REF beside RESUME is refused" REF=HEAD~1
+  resume_dir="$refuse_dir/norecord" refusal "no record" "holds no single 'out' line"
+  printf 'x' >> "$refuse_cand"
+  refusal "the candidate" "the candidate $refuse_cand is not the one the run started with"
+  cp -p "$refuse_dir/keep/$(basename "$refuse_cand")" "$refuse_cand"
+  printf 'x' >> "$refuse_ref"
+  refusal "the reference" "the reference $refuse_ref is not the one the run started with"
+  cp -p "$refuse_dir/keep/$(basename "$refuse_ref")" "$refuse_ref"
+  printf '#!/bin/sh\n[ "$1" = -r ] && { echo 0.0.0-another; exit 0; }\nexec %s "$@"\n' "$(command -v uname)" > "$refuse_dir/stub/uname"
+  chmod +x "$refuse_dir/stub/uname"
+  refusal "the kernel" "the kernel reads '0.0.0-another'"
+  rm -f "$refuse_dir/stub/uname"
+  sed 's/ bare_fen 0$/ bare_fen 1/' "$refuse_dir/keep/preflight.txt" > "$refuse_out/preflight.txt"
+  refusal "BARE_FEN" "played BARE_FEN=1"
+  cp -p "$refuse_dir/keep/preflight.txt" "$refuse_out/preflight.txt"
+  echo >> "$refuse_out/config.json"
+  refusal "the state changed" "config.json or games.pgn in $refuse_out is not what the stop saved"
+  # A win made a loss, the totals kept and the digest re-recorded, so the
+  # comparison with the PGN is what answers.
+  awk '/"wins":/ { w = $2 + 0 } /"losses":/ { l = $2 + 0 } { line[NR] = $0 }
+       END { for (i = 1; i <= NR; i++) {
+               if (line[i] ~ /"wins":/) sub(/[0-9]+/, w > 0 ? w - 1 : w + 1, line[i])
+               if (line[i] ~ /"losses":/) sub(/[0-9]+/, w > 0 ? l + 1 : l - 1, line[i])
+               print line[i] } }' "$refuse_dir/keep/config.json" > "$refuse_out/config.json"
+  sed "s/^fastchess\.sh saved config sha256 [0-9a-f]*/fastchess.sh saved config sha256 $(sha256_hex "$refuse_out/config.json")/" \
+    "$refuse_dir/keep/preflight.txt" > "$refuse_out/preflight.txt"
+  if [[ "$(diff "$refuse_dir/keep/config.json" "$refuse_out/config.json" | grep -c '^>')" != 2 ]]; then
+    fail "51 (nine counts) precondition: a win was not made a loss"
+  fi
+  refusal "nine counts" "does not read consistent (DEC-362 (3)): games.pgn's counted games read"
+  cp -p "$refuse_dir/keep/config.json" "$refuse_dir/keep/preflight.txt" "$refuse_out/"
+  mkdir "$refuse_out/run.lock"
+  refusal "a lock" "run.lock exists"
+  rmdir "$refuse_out/run.lock"
+  refuse_status="$(play_env "$refuse_dir" "$refuse_dir/final.txt" RESUME="$refuse_out")"
+  if ((refuse_status != 0)) || [[ "$(tail -1 "$refuse_dir/final.txt")" != "SPRT-RUN-DONE full $refuse_out" ]]; then
+    fail "51 (control): with every staging undone the resume did not reach its marker (exit $refuse_status)"
+    sed 's/^/    /' "$refuse_dir/final.txt" >&2
+  else
+    refusal "ended" "the run in $refuse_out has ended (SPRT-RUN-DONE full $refuse_out)"
+  fi
+fi
+if stopped direct_dir 7 INT fastchess; then
+  direct_status="$(play_env "$direct_dir" "$direct_dir/resume.txt" RESUME="$direct_dir/out")"
+  if [[ -e "$direct_dir/fastchess_invoked" ]] || ((direct_status == 0)) \
+    || ! grep -q '^SPRT-RUN-FAILED: the run in .* was not stopped by this script' "$direct_dir/resume.txt"; then
+    fail "51 (SIGINT to fastchess): a run this script did not stop was resumed (exit $direct_status)"
+    sed 's/^/    /' "$direct_dir/resume.txt" >&2
+  fi
+fi
+fi
+
+# 52. A resumed run's void reads every segment: a disconnect in a game the
+#     stop's state counted, and one in game 7, which it did not and which
+#     games.stop1.uncounted.pgn keeps, each void it, and a final state one win
+#     off the pooled PGN fails it by name.
+if in_part 52; then
+for crash in 3 7; do
+  if stopped void_dir 7 TERM group STUB_CRASH_AT="$crash"; then
+    void_status="$(play_env "$void_dir" "$void_dir/resume.txt" RESUME="$void_dir/out")"
+    if ((void_status == 0)) || ! grep -q '^SPRT-RUN-INVALID: 1 crashes/disconnects' "$void_dir/resume.txt" \
+      || [[ "$(tail -1 "$void_dir/resume.txt")" != "SPRT-RUN-FAILED: the run is void: "* ]]; then
+      fail "52 (game $crash): a disconnect in segment 1 did not void the resumed run"
+      sed 's/^/    /' "$void_dir/resume.txt" >&2
+    fi
+    rm -rf "$void_dir"
+  fi
+done
+if stopped skew_dir 7 TERM group; then
+  skew_status="$(play_env "$skew_dir" "$skew_dir/resume.txt" RESUME="$skew_dir/out" STUB_SKEW=1)"
+  if ((skew_status == 0)) || ! grep -q "^SPRT-RUN-FAILED: the pooled games.pgn does not hold fastchess's final state: " "$skew_dir/resume.txt"; then
+    fail "52 (skew): a final state one win off the pooled games was not refused by name"
+    sed 's/^/    /' "$skew_dir/resume.txt" >&2
+  fi
+fi
+fi
+
+# 53. Neither a HUP passed on nor a kill that finds fastchess's group already
+#     empty fails a run that ends well (S363's round 3). The script is started
+#     with HUP at its default, so its trap is set; the model notes that the HUP
+#     reached it. The race is made certain by a BASH_ENV whose `kill` ends the
+#     group, then reports the failure a kill to an emptied group would.
+if in_part 53; then
+hup_dir="$(make_sandbox "$script_under_test")"
+model_fastchess "$hup_dir"
+set -m
+(cd "$hup_dir" && exec env "${unset_env[@]}" PATH="$hup_dir/stub:$PATH" REF=HEAD~1 SRAND=424242 ROUNDS=6 \
+  OUT="$hup_dir/out" STUB_HUP_AT=5 python3 -I -c 'import os, signal
+signal.signal(signal.SIGHUP, signal.SIG_DFL)
+os.execv("./fastchess.sh", ["./fastchess.sh"])' > "$hup_dir/out.txt" 2>&1) &
+launched=$!
+set +m
+polls=0
+while [[ ! -e "$hup_dir/stub_holding" ]] && ((polls < 200)); do sleep 0.1; polls=$((polls + 1)); done
+kill -HUP "$launched"
+sleep 0.5
+touch "$hup_dir/hup_sent"
+polls=0
+while kill -0 "$launched" 2> /dev/null && ((polls < 200)); do sleep 0.1; polls=$((polls + 1)); done
+kill -KILL -- "-$launched" 2> /dev/null
+wait "$launched" 2> /dev/null
+hup_status=$?
+if [[ ! -e "$hup_dir/stub_hup" ]]; then
+  fail "53 (HUP) precondition: the HUP was not passed on to fastchess"
+  show "$hup_dir"
+elif ((hup_status != 0)) || [[ "$(tail -1 "$hup_dir/out.txt")" != SPRT-RUN-DONE* ]]; then
+  fail "53 (HUP): a run that ended well after a HUP did not end on SPRT-RUN-DONE (exit $hup_status)"
+  sed 's/^/    /' "$hup_dir/out.txt" >&2
+fi
+race_dir="$(make_sandbox "$script_under_test")"
+model_fastchess "$race_dir"
+cat > "$race_dir/kill_env" << 'ENV'
+kill() {
+  if [[ "$1" == -TERM && "$2" == -- ]]; then builtin kill "$@"; : > "$BASH_ENV.fired"; return 1; fi
+  builtin kill "$@"
+}
+ENV
+race_status="$(play_env "$race_dir" "$race_dir/out.txt" REF=HEAD~1 SRAND=424242 ROUNDS=6 OUT="$race_dir/out" STUB_LEAVE=1 \
+  BASH_ENV="$race_dir/kill_env")"
+if [[ ! -e "$race_dir/kill_env.fired" ]]; then
+  fail "53 (race) precondition: end_group's kill was not reached with the group alive"
+  show "$race_dir"
+elif ((race_status != 0)) || [[ "$(tail -1 "$race_dir/out.txt")" != SPRT-RUN-DONE* ]]; then
+  fail "53 (race): a kill that found the group empty failed a run that ended well (exit $race_status)"
+  sed 's/^/    /' "$race_dir/out.txt" >&2
+fi
+fi
+
 # Each sandbox by name; a part made only its own cases' (S440).
-for sandbox in docs_dir stale_dir aa_note_dir type_dir short_dir stamp_dir reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
+for sandbox in hup_dir race_dir unbroken_dir term_dir twice_dir refuse_dir direct_dir void_dir skew_dir docs_dir stale_dir aa_note_dir type_dir short_dir stamp_dir reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
   relay_dir nochess_dir badfen_dir noted_dir \
   pad_dir pad_ref_dir pad_cand_dir \
   wt_dir clean_wt_dir untracked_dir \

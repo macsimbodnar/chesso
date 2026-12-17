@@ -100,9 +100,10 @@ set -euo pipefail
 # trap, so a run launched outside a git checkout died `fatal: not a git
 # repository` with no marker at all -- and the fallback watcher DEV_MANUAL.md
 # teaches breaks only on SPRT-RUN-(DONE|FAILED), so it would have spun until
-# its ceiling. The snapshot is guarded by `-n` rather than removed
+# its ceiling. Each scratch file is guarded by `-n` rather than removed
 # unconditionally: `rm -f ""` is itself an error on GNU coreutils, which would
-# make the trap fail on every path that exits before the snapshot exists.
+# make the trap fail on every path that exits before the file exists. The two
+# engine snapshots are kept since S363: a resume plays them.
 marked=0
 # Set beside SPRT-RUN-DONE at the end of the file. Read by the trap, which asks
 # whether the script reached that line rather than asking the shell how it died.
@@ -123,9 +124,9 @@ fail()
 # ceiling on that silence. Asking `completed` instead is version-independent.
 # S167.
 trap 'status=$?
-      [[ -n "${snapshot:-}" ]] && rm -f "$snapshot"
       [[ -n "${relay_tmpdir:-}" ]] && rm -rf "$relay_tmpdir"
       [[ -n "${tree_index:-}" ]] && rm -f "$tree_index"
+      [[ -n "${lock_dir:-}" ]] && rm -rf "$lock_dir"
       if ((marked == 0 && (status != 0 || completed == 0))); then
         echo "SPRT-RUN-FAILED: exited $status" >&2
         ((status != 0)) || status=1
@@ -156,6 +157,399 @@ git()
 {
   "$real_git" -C "$repo" "$@"
 }
+
+# A STOPPED RUN IS RESUMED BY `RESUME=<OUT> ./fastchess.sh` (S363, DEC-362).
+# The record is OUT/preflight.txt's lines starting `fastchess.sh `; a wrapper
+# may write its own lines there first. DEV_MANUAL.md, "A stopped run is resumed
+# by the script".
+sha256_of()
+{
+  if command -v sha256sum > /dev/null; then
+    sha256sum -- "$1" | awk '{ print $1 }'
+  else
+    shasum -a 256 -- "$1" | awk '{ print $1 }'
+  fi
+}
+record()
+{
+  printf 'fastchess.sh %s\n' "$*" >> "$record_file" || fail "cannot write $record_file"
+}
+# Sets `value` to the rest of the record's one line with this key.
+recorded()
+{
+  local lines nl=$'\n'
+  lines="$(grep "^fastchess\.sh $1 " "$record_file" 2> /dev/null || true)"
+  [[ -n "$lines" && "$lines" != *"$nl"* ]] || fail "$record_file holds no single '$1' line; the run cannot be resumed"
+  value="${lines#"fastchess.sh $1 "}"
+}
+# What DEC-362 (2) holds besides the binaries.
+machine()
+{
+  echo "kernel $(uname -r)"
+  echo "cores $(sysctl -n hw.physicalcpu 2> /dev/null || nproc)"
+  echo "governor $(cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor 2> /dev/null | sort -u | xargs)"
+}
+
+# pgn_pairs <pgn> <cand> <bounds> <pairs> [<out> <rest>]: the games a
+# state of <pairs> pairs counts. fastchess counts a pair, one Round's two
+# games, when it completes: in the last segment the first complete pairs in
+# file order, the earlier segments (each starting after a game in <bounds>)
+# being whole. This reproduced its report on seven concurrency-12 SPRT runs.
+# The PGN is the one fastchess left at a clean exit, so every game is whole.
+# It resumes at round <pairs>+1, so above concurrency 1 a few rounds are played
+# twice or never; they are printed. <out> takes the counted games, <rest> the
+# others. Exits 1 on a PGN that does not hold the state.
+pgn_pairs()
+{
+  local files=("$1")
+  [[ -z "${5:-}" ]] || files+=("$1")
+  awk -v cand="$2" -v bounds="$3" -v want="$4" -v out="${5:-}" -v rest="${6:-}" '
+    function hval(s) { sub(/^\[[A-Za-z]+ "/, "", s); sub(/"\][ \t\r]*$/, "", s); return s }
+    function seg(i,  j) { for (j = nb; j > 1; j--) if (i > cb[j]) return j; return 1 }
+    function cls(a, b) {
+      if (a == b) return a a
+      if (a == "W" || b == "W") return (a == "L" || b == "L") ? "WL" : "WD"
+      return "LD"
+    }
+    function take(i) {
+      counted[i] = 1; counted[mate[i]] = 1; pairs++; played[rnd[i]]++; if (rnd[i] + 0 > top) top = rnd[i] + 0
+      tally[pts[i]]++; tally[pts[mate[i]]]++; tally[cls(pts[i], pts[mate[i]])]++
+    }
+    function list(s) { return s == "" ? "none" : substr(s, 2) }
+    function report(  i, j, k, a, n, r, twice, never) {
+      reported = 1
+      for (i = 1; i <= g; i++) {
+        pts[i] = res[i] == "1/2-1/2" ? "D" : ((white[i] == cand) == (res[i] == "1-0")) ? "W" : "L"
+        j = seg(i)
+        k = j SUBSEP rnd[i]
+        if (k in open) { mate[i] = open[k]; mate[open[k]] = i; delete open[k]; order[j, ++made[j]] = i }
+        else open[k] = i
+      }
+      for (j = 1; j < nb; j++) for (n = 1; n <= made[j]; n++) take(order[j, n])
+      a = want - cb[nb] / 2
+      if (a < 0 || a > made[nb]) { print "the state counts " want " pairs, and games.pgn holds " pairs + made[nb]; exit 1 }
+      for (n = 1; n <= a; n++) take(order[nb, n])
+      for (r = 1; r <= top; r++) if (!(r in played) && r <= want + 0) never = never "," r
+      for (r = 1; r <= top; r++) if ((r in played) && (played[r] > 1 || r > want + 0)) twice = twice "," r
+      printf "counted %d pairs %d wins %d losses %d draws %d", 2 * pairs, pairs, tally["W"], tally["L"], tally["D"]
+      printf " penta_WW %d penta_WD %d penta_WL %d penta_DD %d penta_LD %d penta_LL %d", tally["WW"], tally["WD"], tally["WL"], tally["DD"], tally["LD"], tally["LL"]
+      printf " rounds-twice %s rounds-never %s\n", list(twice), list(never)
+    }
+    BEGIN { nb = split(bounds, cb, " ") }
+    FNR == NR {
+      if ($0 ~ /^\[Event /) g++
+      else if ($0 ~ /^\[White "/) white[g] = hval($0)
+      else if ($0 ~ /^\[Result "/) res[g] = hval($0)
+      else if ($0 ~ /^\[Round "/) rnd[g] = hval($0)
+      next
+    }
+    FNR == 1 { report(); h = 0 }
+    { if ($0 ~ /^\[Event /) h++; print > ((h in counted) ? out : rest) }
+    END { if (!reported) report() }' "${files[@]}"
+}
+# check_state <config.json> [<out> <rest>]: DEC-362 (3), the state's games are
+# twice its pairs and games.pgn's counted games carry its nine counts. Sets
+# `tallied`, or `state_why` and fails.
+check_state()
+{
+  local k n want="" pairs=0 games=0
+  for k in wins losses draws penta_WW penta_WD penta_WL penta_DD penta_LD penta_LL; do
+    n="$(sed -n "s/^[[:space:]]*\"$k\":[[:space:]]*\([0-9]*\),*[[:space:]]*\$/\1/p" "$1" 2> /dev/null | head -1)"
+    [[ -n "$n" ]] || { state_why="$1 has no $k"; return 1; }
+    want="$want $k $n"
+    case "$k" in
+      penta_*) pairs=$((pairs + n)) ;;
+      *) games=$((games + n)) ;;
+    esac
+  done
+  ((games == 2 * pairs)) || { state_why="its wins, losses and draws are $games games, its pairs $pairs"; return 1; }
+  if ! tallied="$(pgn_pairs "$pgnfile" "$cand_name" "$bounds" "$pairs" "${2:-}" "${3:-}")"; then
+    state_why="games.pgn does not hold it: $tallied"
+    return 1
+  fi
+  [[ " $(sed -e 's/^.* wins /wins /' -e 's/ rounds-twice .*//' <<< "$tallied")" == "$want" ]] \
+    || { state_why="games.pgn's counted games read '${tallied% rounds-twice*}', the state '${want# }'"; return 1; }
+}
+
+# FASTCHESS RUNS IN A PROCESS GROUP OF ITS OWN, AND WHAT IT LEAVES THERE IS
+# ENDED (S371). It ends its engines when it finishes, stops on an exception or
+# catches SIGINT, and on nothing else: on 2026-12-02 S152's third probe's
+# fastchess died of SIGPIPE and ten engines ran on into the next launch. They
+# keep its group. run_reaped makes that group with `set -m`, waits for
+# fastchess, then sends the group TERM, waits up to two seconds and sends KILL.
+# Only fastchess's descendants are in it -- not this script or a watcher --
+# and the kernel gives its id, fastchess's PID, to no new process while it has
+# a member. A KILL to this script's group does not reach it. rating.sh carries
+# end_group and S371's run_reaped.
+#
+# THE STOP (S363): TERM to this script or its group, or a Ctrl-C. fastchess
+# gets SIGINT, saves its state and ends its engines, within stop_wait seconds
+# (0.2 s measured, 2.2 s with an engine thinking past its clock); then the
+# state's and the PGN's digests are recorded. HUP is passed on, no stop.
+end_group()
+{
+  case "$1" in
+    "" | *[!0-9]* | 0 | 1) echo "end_group: '$1' is not fastchess's group" >&2; return 1 ;;
+  esac
+  kill -0 -- "-$1" 2> /dev/null || return 0
+  kill -TERM -- "-$1"
+  local polls=0
+  while kill -0 -- "-$1" 2> /dev/null && ((polls < 20)); do
+    sleep 0.1
+    polls=$((polls + 1))
+  done
+  if kill -0 -- "-$1" 2> /dev/null; then kill -KILL -- "-$1"; fi
+}
+stop_signal=""
+stop_wait=20
+stop_run()
+{
+  [[ -z "$stop_signal" ]] || return 0
+  stop_signal="$1"
+  record "stopped $1 $(date '+%Y-%m-%d %H:%M:%S %z')"
+  kill -INT "$group" 2> /dev/null || true
+}
+run_reaped()
+{
+  local status=0 polls=0
+  set -m
+  "$@" &
+  set +m
+  group=$!
+  trap 'stop_run INT' INT
+  trap 'stop_run TERM' TERM
+  # A kill that finds the group already empty is not a failure of the run.
+  trap 'kill -HUP -- "-$group" 2> /dev/null || true' HUP
+  # A trap ends the wait while fastchess still runs; the last wait's status is fastchess's.
+  while kill -0 "$group" 2> /dev/null; do
+    if [[ -z "$stop_signal" ]]; then
+      status=0
+      wait "$group" || status=$?
+    elif ((polls < stop_wait * 10)); then
+      sleep 0.1 || true
+      polls=$((polls + 1))
+    else
+      break
+    fi
+  done
+  trap - INT TERM HUP
+  if [[ -n "$stop_signal" ]]; then
+    kill -0 "$group" 2> /dev/null && status=124
+    end_group "$group" || true
+    ((status != 124)) || fail "stopped by SIG$stop_signal, and fastchess did not end within $stop_wait s of SIGINT, so it saved no state at the stop: the run is void"
+    [[ -s "$outdir/config.json" && -e "$pgnfile" ]] || fail "stopped by SIG$stop_signal before fastchess saved a state: the run is void"
+    record "saved config sha256 $(sha256_of "$outdir/config.json") games sha256 $(sha256_of "$pgnfile")"
+    fail "stopped by SIG$stop_signal; resume it with RESUME=$outdir ./fastchess.sh"
+  fi
+  end_group "$group" || true
+  return "$status"
+}
+# The invocation below stays the line `fastchess \`, which case 2 of
+# tests/test_fastchess_script.sh injects before; this runs it through
+# run_reaped.
+fastchess()
+{
+  run_reaped command fastchess "$@"
+}
+
+# WHAT THE RUN COST, READ FROM THE PGN AND NOT FROM THE LOG. `-log` is
+# WARN-and-above by default and comes back empty, and an empty log is
+# indistinguishable from one that was never written -- grepping it for time
+# losses passes for free (S089). The PGN is the record of what happened.
+#
+# On forfeits this census reports and does not void. Both sides here are
+# chesso, so a thin time-management margin costs both about equally and is
+# noise rather than bias; rating.sh voids on forfeits because there the margin
+# is the opponent's too. A forfeit rate that is not near zero is still a reason
+# to stop and look: 8+0.08 leaves MOVE_OVERHEAD_MS 50 about 2.5 times less room
+# per move than 10+0.2 did. A crash or a disconnect is a different matter and
+# after_match voids the run on it (S212, 2026-09-10_adversarial-F31).
+#
+# after_match serves a first launch and a resume (S363): games.pgn then holds
+# every segment's counted games, and the void reads the uncounted ones too.
+terminations()
+{
+  grep -h '^\[Termination' "$pgnfile" 2> /dev/null | sort | uniq -c | sort -rn
+}
+
+count()
+{
+  grep -hc "$1" "$pgnfile" 2> /dev/null || true
+}
+
+# A CRASH OR A DISCONNECT VOIDS THE RUN. A TIME FORFEIT DOES NOT, AND THE TWO
+# ARE NOT THE SAME KIND OF THING. A forfeit is a real game result -- the loser
+# ran out of clock and the points are genuinely the opponent's -- and here it
+# costs both sides about equally, because both sides are chesso. A crash does
+# not divide: only one side carries the change under test, and a run whose
+# games ended because an engine died measures the death. `rating.sh` has voided
+# on this since DEC-075 and this script only counted it, with a justification
+# that covered forfeits alone (2026-09-10 adversarial F31). Given the two
+# `position fen` crashes the same audit found, worth closing.
+#
+# The set of expected terminations is asserted rather than a guessed spelling
+# grepped for, exactly as rating.sh does it, so a failure cannot hide behind a
+# word nobody anticipated.
+#
+# THE MARKER STILL COMES LAST, AND THAT IS NOT DECORATION. Every watcher of a
+# detached run breaks on SPRT-RUN-(DONE|FAILED) and on nothing else (DEC-061,
+# AGENTS.md WATCHERS), so a void that printed INVALID and stopped there would
+# leave the watcher spinning to its ceiling -- the S167 and S177 failure,
+# reintroduced by the fix for a different finding. fail() prints the marker.
+#
+# UNDER BARE_FEN=1 A POSITION THE RELAY PASSED UNCHANGED reached its engine as
+# base plus moves, so the run was not wholly the regime its banner claims. The
+# relay passes only a line it cannot read -- an invalid FEN, an illegal move --
+# which fastchess does not send, so a note here is a relay defect, and the run
+# is void the way a crash voids it. S272.
+after_match()
+{
+  local games draws forfeits unexpected relay_notes f
+  local pgns=("$pgnfile")
+  for f in "$outdir"/games.stop*.uncounted.pgn; do
+    [[ ! -e "$f" ]] || pgns+=("$f")
+  done
+
+  # grep prints 0 and exits 1 when a pattern misses, which `|| true` absorbs; a
+  # missing file prints nothing at all, so the default is what makes that case
+  # read as zero games rather than as an empty arithmetic expression.
+  games="$(count '^\[Result ')"
+  draws="$(count '^\[Result "1/2-1/2"\]')"
+  forfeits="$(count '^\[Termination "time forfeit"\]')"
+  games="${games:-0}"
+  draws="${draws:-0}"
+  forfeits="${forfeits:-0}"
+
+  echo
+  echo "=== $games games in $pgnfile ==="
+  terminations || true
+  if ((games > 0)); then
+    # Decisive rate is reported for interpretation, not because the book is
+    # chosen to keep it high: Pohl's floor is about 45 % draws -- below that the
+    # opening is simply winning and the pair scores 1:1 with no signal in it --
+    # and chesso runs under that floor on every book measured so far, book
+    # choice included (S219, DEC-189).
+    awk -v g="$games" -v d="$draws" -v f="$forfeits" 'BEGIN {
+      printf "draws     %d of %d, %.1f %%\n", d, g, 100 * d / g
+      printf "decisive  %d of %d, %.1f %%\n", g - d, g, 100 * (g - d) / g
+      printf "forfeits  %d of %d, %.2f %%\n", f, g, 100 * f / g
+    }'
+  fi
+
+  unexpected="$(grep -h '^\[Termination' "${pgns[@]}" 2> /dev/null \
+    | grep -cvE '"(normal|adjudication|time forfeit)"' || true)"
+  unexpected="${unexpected:-0}"
+
+  if ((unexpected > 0)); then
+    echo
+    echo "SPRT-RUN-INVALID: $unexpected crashes/disconnects -- $unexpected game(s) ended"
+    echo "                  outside normal, adjudication and time forfeit. Only one"
+    echo "                  side carries the change, so this run measured the"
+    echo "                  failure and not the difference. Nothing is reported."
+    record "ended SPRT-RUN-FAILED: void"
+    fail "the run is void: $unexpected crash/disconnect termination(s) in ${pgns[*]}"
+  fi
+
+  if [[ -n "$bare_fen" ]]; then
+    relay_notes=0
+    if [[ -f "$relay_notes_file" ]]; then
+      relay_notes="$(grep -c '' "$relay_notes_file" || true)"
+    fi
+    echo "relay     $relay_notes position line(s) passed unrewritten"
+    if ((relay_notes > 0)); then
+      echo
+      echo "SPRT-RUN-INVALID: $relay_notes position line(s) reached an engine unrewritten"
+      echo "                  under BARE_FEN=1 ($relay_notes_file), so this run is not"
+      echo "                  the regime its banner claims. Nothing is reported."
+      record "ended SPRT-RUN-FAILED: void"
+      fail "the run is void: the relay passed $relay_notes position line(s) unchanged"
+    fi
+  fi
+
+  # DEC-363's bins and DEC-362 (4)'s comparison are read by hand, per segment.
+  if ((segments > 1)); then
+    check_state "$outdir/config.json" || fail "the pooled games.pgn does not hold fastchess's final state: $state_why"
+    echo "segments  $segments after games.pgn's games $bounds; ${tallied%% wins *}, as fastchess counts them"
+  fi
+
+  record "ended SPRT-RUN-DONE $tag $outdir"
+  completed=1
+  echo "SPRT-RUN-DONE $tag $outdir"
+}
+
+# THE RESUME takes a run ended by the script's stop, its state and PGN as
+# saved, and the binaries, book, script and machine of the record (DEC-362
+# (1), (2), (5)), and a state that holds the PGN (3). Anything else is refused
+# by name before a file changes.
+segments=1
+bounds=0
+if [[ -n "${RESUME:-}" ]]; then
+  for name in OUT REF CAND AA SRAND ROUNDS SPRT_BOUNDS SPRT_ROUNDS TC HASH BARE_FEN RELAY_PYTHON CONCURRENCY; do
+    [[ -z "${!name:-}" ]] || fail "$name beside RESUME is refused: a resume plays what config.json saved"
+  done
+  [[ -z "${1:-}" ]] || fail "$1 beside RESUME is refused: a resume plays what config.json saved"
+  record_file="$RESUME/preflight.txt"
+  recorded out
+  outdir="$value"
+  [[ "$(cd "$RESUME" && pwd -P)" == "$(cd "$outdir" 2> /dev/null && pwd -P)" ]] \
+    || fail "RESUME=$RESUME is not the directory its record names, $outdir"
+  pgnfile="$outdir/games.pgn"
+  ended="$(grep '^fastchess\.sh ended ' "$record_file" || true)"
+  [[ -z "$ended" ]] || fail "the run in $outdir has ended (${ended#fastchess.sh ended })"
+  recorded run
+  read -r _ tag _ cand_name _ _ _ bare_fen <<< "$value"
+  [[ "$bare_fen" == 0 ]] || fail "the run in $outdir played BARE_FEN=1, whose relay copy was in TMPDIR; it restarts from zero"
+  bare_fen=""
+
+  stop="$(awk '/^fastchess\.sh segment /{ s = "" } /^fastchess\.sh (stopped|saved) /{ s = s $0 "\n" } END { printf "%s", s }' "$record_file")"
+  [[ "$stop" == *"fastchess.sh stopped "* ]] \
+    || fail "the run in $outdir was not stopped by this script, so it ended by a KILL, a power cut, a crash or a signal to fastchess itself; DEC-362 keeps it void, and it restarts from zero in a new directory"
+  [[ "$stop" =~ fastchess\.sh\ saved\ config\ sha256\ ([0-9a-f]+)\ games\ sha256\ ([0-9a-f]+) ]] \
+    || fail "the run in $outdir was stopped, and fastchess saved no state at the stop; it is void"
+  [[ "$(sha256_of "$outdir/config.json" 2> /dev/null)" == "${BASH_REMATCH[1]}" \
+    && "$(sha256_of "$pgnfile" 2> /dev/null)" == "${BASH_REMATCH[2]}" ]] \
+    || fail "config.json or games.pgn in $outdir is not what the stop saved; the run is void"
+
+  for what in candidate reference fastchess book script; do
+    recorded "$what"
+    read -r _ want path <<< "$value"
+    case "$what" in
+      fastchess) path="$(type -P fastchess)" || fail "no fastchess on PATH" ;;
+      script) path="$repo/$(basename -- "$0")" ;;
+    esac
+    [[ "$(sha256_of "$path" 2> /dev/null)" == "$want" ]] \
+      || fail "the $what $path is not the one the run started with (sha256 $want); DEC-362 (2) voids the run"
+  done
+  while read -r key now; do
+    recorded "$key"
+    [[ "$now" == "$value" ]] || fail "the $key reads '$now', and the run started under '$value'"
+  done < <(machine)
+
+  mkdir "$outdir/run.lock" 2> /dev/null \
+    || fail "$outdir/run.lock exists: another resume runs, or one was killed; remove it by hand once nothing plays in $outdir"
+  lock_dir="$outdir/run.lock"
+  segments="$(grep -c '^fastchess\.sh segment ' "$record_file")"
+  bounds="$(sed -n 's/^fastchess\.sh segment [0-9]* counted-before \([0-9]*\) .*/\1/p' "$record_file" | xargs)"
+  rest="$outdir/games.stop$segments.uncounted.pgn"
+  rm -f "$pgnfile.cut" "$rest"
+  check_state "$outdir/config.json" "$pgnfile.cut" "$rest" \
+    || { rm -f "$pgnfile.cut" "$rest"; fail "the saved state does not read consistent (DEC-362 (3)): $state_why"; }
+  # The stopped PGN keeps a name of its own.
+  ln "$pgnfile" "$outdir/games.stop$segments.pgn"
+  [[ -e "$pgnfile.cut" ]] || : > "$pgnfile.cut"
+  mv "$pgnfile.cut" "$pgnfile"
+  cp "$outdir/config.json" "$outdir/config.stop$segments.json"
+  read -r _ counted _ <<< "$tallied"
+  record "stop $segments ${tallied%% wins *} rounds-twice${tallied##* rounds-twice}"
+  segments=$((segments + 1))
+  bounds="$bounds $counted"
+  record "segment $segments counted-before $counted started $(date '+%Y-%m-%d %H:%M:%S %z')"
+  echo "resume    segment $segments of $outdir, after ${tallied%% wins *}"
+  cd "$outdir"
+  fastchess -config file="$outdir/config.json"
+  after_match
+  exit 0
+fi
 
 # THE DEFAULT REFERENCE IS HEAD, AND THE BANNER PRINTS IT. It used to be the
 # fixed sha 7b4d9a4 -- the 2026-08-08 pre-achesso baseline, set that day and
@@ -253,6 +647,8 @@ case "$bare_fen" in
   *) fail "BARE_FEN must be 1 or unset, got '$bare_fen'" ;;
 esac
 relay_python="${RELAY_PYTHON:-$HOME/.venv/chess/bin/python}"
+# fastchess runs in OUT since S363, so a relative path would name another file.
+[[ "$relay_python" == /* ]] || relay_python="$PWD/$relay_python"
 relay_source="$repo/tools/bare_fen_relay.py"
 relay_tmpdir=""
 relay_snapshot=""
@@ -742,15 +1138,19 @@ esac
 # that. The directory is the run's evidence until the owner's archive takes it;
 # adocs/data/ takes the log the verdict names and the reading. DEC-235.
 outdir="${OUT:-$repo/.tuning/sprt_${tag}_${stamp}}"
+[[ "$outdir" == /* ]] || outdir="$PWD/$outdir"
 mkdir -p "$outdir"
 logfile="$outdir/fastchess.log"
 pgnfile="$outdir/games.pgn"
+record_file="$outdir/preflight.txt"
 
 # The stamp makes the default unique, but OUT is a name the caller chose and
 # can choose twice -- and that walks straight back into the trap above, since
 # fastchess appends. Refuse rather than mix two matches into one census.
 [[ ! -e "$pgnfile" ]] \
   || fail "$pgnfile already exists; fastchess appends, so this run's census would mix it with an earlier match"
+! grep -q '^fastchess\.sh ' "$record_file" 2> /dev/null \
+  || fail "$record_file already records a run; one run to a directory"
 
 [[ -r "$book" ]] || fail "no book at $book, fetch it with books/fetch_book.sh"
 
@@ -983,7 +1383,7 @@ else
   [[ -x "$candidate" ]] || fail "no candidate at $candidate, build it first"
 fi
 
-# Snapshot the candidate before playing a single game.
+# Snapshot both sides before playing a single game.
 #
 # fastchess spawns the engine binary once per game, so pointing it at build/
 # means a rebuild part way through silently swaps the engine under the match
@@ -997,35 +1397,29 @@ fi
 #
 # A CAND candidate is snapshotted too, deliberately: one code path, and a
 # `.ref-builds/` worktree rebuilt or removed during a run swaps the engine
-# under the match exactly as a `build/` rebuild does.
+# under the match exactly as a `build/` rebuild does. Since S363 the reference
+# too, both in OUT and kept for a resume.
 #
-# WHAT IS NOT SNAPSHOTTED, IN EITHER MODE, IS THE REFERENCE. It is played
-# straight from `.ref-builds/$ref_sha/build/src/chesso`, so clearing or
-# rebuilding *that* worktree while a match runs does swap the reference under
-# it. Nothing in this script does so -- `build_ref` skips a worktree whose
-# binary is already there -- and the exposure is an outside hand, which is why
-# a stale cached reference is cleared before a run starts and never during one.
-# Where the candidate was built, for the banner's padding line, and the tree it
+# Where each side was built, for the banner's padding line, and the tree it
 # was built from, for check_identity, read before the snapshot replaces the
 # path: build/ for the working tree, the commit's own worktree under CAND.
 cand_build_cache="${candidate%/src/chesso}/CMakeCache.txt"
 cand_tree="${candidate%/build/src/chesso}"
-
-snapshot="$(mktemp "${TMPDIR:-/tmp}/chesso-candidate.XXXXXX")"
+snapshot="$(mktemp "$outdir/chesso-candidate.XXXXXX")"
 cp "$candidate" "$snapshot"
 chmod +x "$snapshot"
-
-# The trap that removes this is armed at the top of the script, before the first
-# git call, and it saves and restores the status it was entered with: left to
-# itself it would end in a successful `rm -f` and report an abort as a clean
-# exit, which is how a broken harness went a commit unnoticed
-# (2026-08-13_adversarial-F01).
 candidate="$snapshot"
 
 reference="$(build_ref "$ref_sha")" \
   || fail "building the reference $ref_sha failed; its output is above"
 [[ -x "$reference" ]] \
   || fail "building the reference $ref_sha left no binary at '$reference'"
+ref_build_cache="${reference%/src/chesso}/CMakeCache.txt"
+ref_tree="${reference%/build/src/chesso}"
+snapshot="$(mktemp "$outdir/chesso-reference.XXXXXX")"
+cp "$reference" "$snapshot"
+chmod +x "$snapshot"
+reference="$snapshot"
 
 # The relay's snapshot, for the candidate's reason. fastchess splits `args=` on
 # spaces, so a path holding one would hand the relay the wrong engine; refused
@@ -1148,6 +1542,8 @@ if [[ -n "$diff_file" ]]; then
   echo "diff       $diff_file  blob $diff_hex"
 fi
 echo "reference  $ref_sha  $(commit_date "$ref_sha")"
+echo "sha256     cand $(sha256_of "$candidate")  $candidate"
+echo "sha256     ref  $(sha256_of "$reference")  $reference"
 # What the candidate was built as, which the reference is built to match. Two
 # shas say which commits were compared and nothing about whether the two
 # binaries were compiled for the same machine; this is the other half. The
@@ -1156,7 +1552,7 @@ echo "reference  $ref_sha  $(commit_date "$ref_sha")"
 # such as adocs/data/S126_boundary.sh match `config` whole.
 echo "config     arch $want_arch  tune $tune_label"
 echo "build      type $(cache_value "$cand_build_cache" CMAKE_BUILD_TYPE unrecorded)  cxx $(cache_value "$cand_build_cache" CMAKE_CXX_COMPILER unrecorded)"
-echo "padding    cand $(pad_state "$cand_build_cache")  ref $(pad_state "${reference%/src/chesso}/CMakeCache.txt")"
+echo "padding    cand $(pad_state "$cand_build_cache")  ref $(pad_state "$ref_build_cache")"
 echo "tc $tc  hash $hash  concurrency $concurrency of $all_cores cores"
 echo "book       $(basename "$book")"
 echo "seed       $seed"
@@ -1290,7 +1686,7 @@ check_identity()
 }
 
 check_identity "$candidate" "$cand_name" "${cand_sha:-$head_sha}" "$cand_tree"
-check_identity "$reference" "ref-$ref_sha" "$ref_sha" "${reference%/build/src/chesso}"
+check_identity "$reference" "ref-$ref_sha" "$ref_sha" "$ref_tree"
 echo
 
 # Each side's command: the binary, or the relay's python with the relay and the
@@ -1304,60 +1700,17 @@ if [[ -n "$bare_fen" ]]; then
   event="$event bare-fen"
 fi
 
-# FASTCHESS RUNS IN A PROCESS GROUP OF ITS OWN, AND WHAT IT LEAVES THERE IS
-# ENDED (S371). It ends its engines when it finishes, stops on an exception or
-# catches SIGINT, and on nothing else: on 2026-12-02 S152's third probe's
-# fastchess died of SIGPIPE and ten engines ran on into the next launch. They
-# keep its group. run_reaped makes that group with `set -m`, waits for
-# fastchess, then sends the group TERM, waits up to two seconds and sends KILL.
-# Only fastchess's descendants are in it -- not this script or a watcher --
-# and the kernel gives its id, fastchess's PID, to no new process while it has
-# a member. A Ctrl-C reaches run_reaped and not the group, so it passes INT,
-# TERM and HUP on. A KILL to this script's group does not reach it. rating.sh
-# carries the same two functions.
-end_group()
-{
-  case "$1" in
-    "" | *[!0-9]* | 0 | 1) echo "end_group: '$1' is not fastchess's group" >&2; return 1 ;;
-  esac
-  kill -0 -- "-$1" 2> /dev/null || return 0
-  kill -TERM -- "-$1"
-  local polls=0
-  while kill -0 -- "-$1" 2> /dev/null && ((polls < 20)); do
-    sleep 0.1
-    polls=$((polls + 1))
-  done
-  if kill -0 -- "-$1" 2> /dev/null; then kill -KILL -- "-$1"; fi
-}
-run_reaped()
-(
-  # The status is fastchess's, read by hand; a kill that finds the group
-  # already empty is not a failure of the run.
-  set +e
-  set -m
-  "$@" &
-  set +m
-  group=$!
-  trap 'kill -INT -- "-$group"' INT
-  trap 'kill -TERM -- "-$group"' TERM
-  trap 'kill -HUP -- "-$group"' HUP
-  wait "$group"
-  status=$?
-  # A trap ends the wait while fastchess still runs.
-  while kill -0 "$group" 2> /dev/null; do
-    wait "$group"
-    status=$?
-  done
-  end_group "$group"
-  exit "$status"
-)
-# The invocation below stays the line `fastchess \`, which case 2 of
-# tests/test_fastchess_script.sh injects before; this runs it through
-# run_reaped.
-fastchess()
-{
-  run_reaped command fastchess "$@"
-}
+# The record a resume reads, and fastchess in OUT, where it saves its state.
+fastchess_path="$(type -P fastchess)" || fail "no fastchess on PATH"
+record "out $outdir"
+record "run tag $tag cand $cand_name ref ref-$ref_sha bare_fen ${bare_fen:-0}"
+for what in "candidate $candidate" "reference $reference" "fastchess $fastchess_path" "book $book" \
+  "script $repo/$(basename -- "$0")"; do
+  record "${what%% *} sha256 $(sha256_of "${what#* }") ${what#* }"
+done
+while read -r key now; do record "$key $now"; done < <(machine)
+record "segment 1 counted-before 0 started $(date '+%Y-%m-%d %H:%M:%S %z')"
+cd "$outdir"
 
 fastchess \
   -engine "${cand_cmd[@]}" name="$cand_name" \
@@ -1376,105 +1729,4 @@ fastchess \
   -pgnout file="$pgnfile" nodes=true timeleft=true \
   -log file="$logfile"
 
-# WHAT THE RUN COST, READ FROM THE PGN AND NOT FROM THE LOG. `-log` is
-# WARN-and-above by default and comes back empty, and an empty log is
-# indistinguishable from one that was never written -- grepping it for time
-# losses passes for free (S089). The PGN is the record of what happened.
-#
-# On forfeits this census reports and does not void. Both sides here are
-# chesso, so a thin time-management margin costs both about equally and is
-# noise rather than bias; rating.sh voids on forfeits because there the margin
-# is the opponent's too. A forfeit rate that is not near zero is still a reason
-# to stop and look: 8+0.08 leaves MOVE_OVERHEAD_MS 50 about 2.5 times less room
-# per move than 10+0.2 did. A crash or a disconnect is a different matter and
-# the block below voids the run on it (S212, 2026-09-10_adversarial-F31).
-terminations()
-{
-  grep -h '^\[Termination' "$pgnfile" 2> /dev/null | sort | uniq -c | sort -rn
-}
-
-count()
-{
-  grep -hc "$1" "$pgnfile" 2> /dev/null || true
-}
-
-# grep prints 0 and exits 1 when a pattern misses, which `|| true` absorbs; a
-# missing file prints nothing at all, so the default is what makes that case
-# read as zero games rather than as an empty arithmetic expression.
-games="$(count '^\[Result ')"
-draws="$(count '^\[Result "1/2-1/2"\]')"
-forfeits="$(count '^\[Termination "time forfeit"\]')"
-games="${games:-0}"
-draws="${draws:-0}"
-forfeits="${forfeits:-0}"
-
-echo
-echo "=== $games games in $pgnfile ==="
-terminations || true
-if ((games > 0)); then
-  # Decisive rate is reported for interpretation, not because the book is
-  # chosen to keep it high: Pohl's floor is about 45 % draws -- below that the
-  # opening is simply winning and the pair scores 1:1 with no signal in it --
-  # and chesso runs under that floor on every book measured so far, book
-  # choice included (S219, DEC-189).
-  awk -v g="$games" -v d="$draws" -v f="$forfeits" 'BEGIN {
-    printf "draws     %d of %d, %.1f %%\n", d, g, 100 * d / g
-    printf "decisive  %d of %d, %.1f %%\n", g - d, g, 100 * (g - d) / g
-    printf "forfeits  %d of %d, %.2f %%\n", f, g, 100 * f / g
-  }'
-fi
-
-# A CRASH OR A DISCONNECT VOIDS THE RUN. A TIME FORFEIT DOES NOT, AND THE TWO
-# ARE NOT THE SAME KIND OF THING. A forfeit is a real game result -- the loser
-# ran out of clock and the points are genuinely the opponent's -- and here it
-# costs both sides about equally, because both sides are chesso. A crash does
-# not divide: only one side carries the change under test, and a run whose
-# games ended because an engine died measures the death. `rating.sh` has voided
-# on this since DEC-075 and this script only counted it, with a justification
-# that covered forfeits alone (2026-09-10 adversarial F31). Given the two
-# `position fen` crashes the same audit found, worth closing.
-#
-# The set of expected terminations is asserted rather than a guessed spelling
-# grepped for, exactly as rating.sh does it, so a failure cannot hide behind a
-# word nobody anticipated.
-#
-# THE MARKER STILL COMES LAST, AND THAT IS NOT DECORATION. Every watcher of a
-# detached run breaks on SPRT-RUN-(DONE|FAILED) and on nothing else (DEC-061,
-# AGENTS.md WATCHERS), so a void that printed INVALID and stopped there would
-# leave the watcher spinning to its ceiling -- the S167 and S177 failure,
-# reintroduced by the fix for a different finding. fail() prints the marker.
-unexpected="$(grep -h '^\[Termination' "$pgnfile" 2> /dev/null \
-  | grep -cvE '"(normal|adjudication|time forfeit)"' || true)"
-unexpected="${unexpected:-0}"
-
-if ((unexpected > 0)); then
-  echo
-  echo "SPRT-RUN-INVALID: $unexpected crashes/disconnects -- $unexpected game(s) ended"
-  echo "                  outside normal, adjudication and time forfeit. Only one"
-  echo "                  side carries the change, so this run measured the"
-  echo "                  failure and not the difference. Nothing is reported."
-  fail "the run is void: $unexpected crash/disconnect termination(s) in $pgnfile"
-fi
-
-# UNDER BARE_FEN=1 A POSITION THE RELAY PASSED UNCHANGED reached its engine as
-# base plus moves, so the run was not wholly the regime its banner claims. The
-# relay passes only a line it cannot read -- an invalid FEN, an illegal move --
-# which fastchess does not send, so a note here is a relay defect, and the run
-# is void the way a crash voids it. S272.
-if [[ -n "$bare_fen" ]]; then
-  relay_notes=0
-  if [[ -f "$relay_notes_file" ]]; then
-    relay_notes="$(grep -c '' "$relay_notes_file" || true)"
-  fi
-  echo "relay     $relay_notes position line(s) passed unrewritten"
-  if ((relay_notes > 0)); then
-    echo
-    echo "SPRT-RUN-INVALID: $relay_notes position line(s) reached an engine unrewritten"
-    echo "                  under BARE_FEN=1 ($relay_notes_file), so this run is not"
-    echo "                  the regime its banner claims. Nothing is reported."
-    fail "the run is void: the relay passed $relay_notes position line(s) unchanged"
-  fi
-fi
-
-completed=1
-echo "SPRT-RUN-DONE $tag $outdir"
+after_match

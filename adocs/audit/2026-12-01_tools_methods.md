@@ -242,7 +242,7 @@ directories were built and tested. Land them before S350 touches the script.
 
 ### 2026-12-01_tools_methods-F04 — medium — DEC-362's resume is a hand procedure against a harness that deletes the binary it needs and whose void checks do not run on the resumed part; no step gives the harness one
 
-Status: planned -- S363
+Status: closed -- S363, 2026-12-17; no audit has re-run it since. Previously: planned -- S363
 
 **Evidence (from the record and the script's text; no match was stopped).**
 
