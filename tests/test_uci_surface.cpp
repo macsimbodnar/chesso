@@ -132,6 +132,17 @@ static const std::vector<std::string> expected_refusal_templates = {
     "info string refused [position moves] <move>, not a legal move here",
     "info string refused [position moves] <move>, the move stack is full at " +
         std::to_string(POSITION_MAX_PLIES) + " plies",
+    // S460: a move of Black's from fullmove 65535, which took the 16-bit field
+    // to 0 and left a FEN the engine refuses to load. MANUAL.md and specs.md
+    // described it before this line was added (SURFACE). 65535 is the field's
+    // largest value, UINT16_MAX, not a number read off a run. The line, from
+    // the binary:
+    //   F='4k3/8/8/8/8/8/8/4K3 b - - 0 65535'
+    //   printf "position fen $F moves e8d8\nquit\n" | ./build/src/chesso
+    // The concrete lines are asserted verbatim in
+    // tests/test_audit_fen_numeric_fields.cpp.
+    "info string refused [position moves] <move>, the fullmove number would "
+    "pass 65535",
     // S210: the `go` numbers, which std::stoll read up to the first character
     // it could not use and reported through a macro that compiles to nothing
     // under NDEBUG -- the class S209 removed from `Hash`, one command along.

@@ -419,15 +419,17 @@ info string refused [position fen] <fen>, the side not to move is in check
 ```
 
 **The `moves` list follows the same rule** (S210). A token that does not parse,
-one that is not legal on the board it arrives at, and one the move history has
-no room for each **end the whole command**, with the engine on the position it
-had before the command — the moves already applied by this line included. The
-refusal is one `info string` line on stdout, in one of three shapes:
+one that is not legal on the board it arrives at, one the move history has no
+room for, and a move of Black's from a fullmove number of 65535 each **end the
+whole command**, with the engine on the position it had before the command —
+the moves already applied by this line included. The refusal is one `info
+string` line on stdout, in one of four shapes:
 
 ```
 info string refused [position moves] <move>, does not parse
 info string refused [position moves] <move>, not a legal move here
 info string refused [position moves] <move>, the move stack is full at 4871 plies
+info string refused [position moves] <move>, the fullmove number would pass 65535
 ```
 
 Until S210 such a token was skipped and the rest of the list applied over the
@@ -504,6 +506,18 @@ move history holds 5000 entries and the search needs `MAX_PLY` of them above
 whatever the command left, so a line that fills the history to the brim leaves
 a position the search cannot play a move in. 4871 plies is 2435 moves, several
 times the longest game the 75-move rule allows.
+
+**The fullmove number stops at 65535**, the largest a FEN loads. Black's move
+raises it, so from 65535 that move would take the 16-bit field back to 0 and
+`fen` would print a FEN the engine refuses to load. A `moves` list refuses that
+move instead, before it is tried: with Black to move at 65535, every move token
+is refused this way, a legal move or not, unless it does not parse or the
+history has no room for it, which are refused for that first. White's move from
+65535 plays and leaves the number where it is. No game reaches this: a `moves`
+list stops at 4871 plies, so only a FEN given a fullmove number near the limit
+can arrive there. A search from such a position is not affected: it reads no
+fullmove number, and every move it tries it takes back, so `fen` after `go`
+prints the FEN it had.
 
 The **halfmove clock saturates at 255** rather than wrapping, for the same
 class of input: a line of 256 or more reversible plies used to take the field

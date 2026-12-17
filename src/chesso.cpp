@@ -2034,8 +2034,9 @@ bool command_position(std::queue<std::string>& args)
 
       // Every token from here is a move and every one of them has to play. A
       // token that does not parse, one that is not legal on the board it
-      // arrives at, and one the history has no room for each end the command
-      // with the engine where it started.
+      // arrives at, one the history has no room for, and one that would take
+      // the fullmove number past 65535 each end the command with the engine
+      // where it started.
       while (!args.empty()) {
         const std::string move_str = args.front();
         args.pop();
@@ -2055,6 +2056,14 @@ bool command_position(std::queue<std::string>& args)
                                             STR(POSITION_MAX_PLIES) + " plies");
         }
 
+        // The fullmove number is 16 bits and Black's move raises it: from 65535
+        // it would wrap to 0, a number load_FEN() refuses.
+        if (game.board.active_color == BLACK &&
+            game.board.fullmove_counter == UINT16_MAX) {
+          return refuse_moves(
+              move_str, "the fullmove number would pass " + STR(UINT16_MAX));
+        }
+
         const uci_move_t move_candidate = parsing_result.value();
 
         unpacked_move_t move(0);
@@ -2062,9 +2071,9 @@ bool command_position(std::queue<std::string>& args)
         move.to = move_candidate.to;
         move.promoted_to = move_candidate.promotion;
 
-        // The guard above is what makes this unambiguous: make_move()'s only
-        // refusal is the full stack, so a false here means the move is not in
-        // this board's legal list.
+        // The stack guard above is what makes this unambiguous: make_move()'s
+        // only refusal is the full stack, so a false here means the move is not
+        // in this board's legal list.
         if (!try_move(&move)) {
           return refuse_moves(move_str, "not a legal move here");
         }

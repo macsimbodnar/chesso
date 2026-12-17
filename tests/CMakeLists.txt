@@ -421,7 +421,10 @@ add_doctest_target(test_audit_tab_separator)
 # cast into its 16-bit field, so 70000 loaded as 4464 without a word. S353 wrote
 # this file before the fix and observed it red at 59377168: the audit's case and
 # a table over every numeric field, each row through load_FEN() and `position
-# fen`. No dataset and no search, so it is a fast test like the rest.
+# fen`. S460 added the fullmove number at 65535: a Black move in a `moves` list
+# refused rather than wrapped to 0, written before its fix and observed red at
+# e6038d4a on 2026-12-17: 2 of 8 cases, 8 assertions. No dataset; two `go depth
+# 6` from the position after 1. e4, so it is a fast test like the rest.
 add_doctest_target(test_audit_fen_numeric_fields)
 
 # S190: INV-2 and INV-4 in the Release gate. Both gated builds are Release, so

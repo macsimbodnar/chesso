@@ -397,8 +397,8 @@ before the line has succeeded, so a refused command also leaves
 `initial_position` unmoved and the book flag `still_in_opening` as it was
 (`load_position()` loads, `commit_position_base()` commits once at the end).
 One `info string`
-line in three shapes (`MANUAL.md` has them). Before S210 such a token was
-skipped and the rest of the list applied over the hole, silently under
+line in four shapes, the fourth since S460 (`MANUAL.md` has them). Before S210
+such a token was skipped and the rest of the list applied over the hole, silently under
 `NDEBUG`, so `position` could end on a board the GUI never sent
 (2026-09-04_adversarial-F02). **A `moves` list is bounded at
 `POSITION_MAX_PLIES` = `HISTORY_MAX_SIZE - MAX_PLY - 1` = 4871** since the same
@@ -415,6 +415,13 @@ holds it in 16 bits and `load_FEN` cut a larger one to its low bits without
 a word, so 70000 loaded as 4464 (2026-12-01_adversarial-F07). The field is
 not widened, so no struct changes; both clocks are read as digits only, and a
 refusal is `position fen`'s `does not load`.
+**A `moves` list never takes the fullmove number past 65535, since S460**:
+`command_position()` refuses a move of Black's from 65535 before trying it,
+with S210's consequence, in a fourth shape, `the fullmove number would pass
+65535`, since `make_move`'s `++` would wrap the 16-bit field to 0, a number
+`load_FEN` refuses. `make_move` and `unmake_move` keep the plain `++` and
+`--`: the search undoes every move it makes and reads no counter, so a root
+at 65535 prints the same FEN after `go`.
 
 **A `moves` list is never applied to a board the line did not load, since
 2026-12-17, S351.** The bases are `startpos`, `fen` with its fields, and the

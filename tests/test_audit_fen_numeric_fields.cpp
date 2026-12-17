@@ -1,9 +1,11 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include <doctest.h>
+#include <cstdint>
 #include <string>
 #include <vector>
 #include "bitboard.hpp"
 #include "data_structures.hpp"
+#include "openings.hpp"
 #include "test_helpers.hpp"
 #include "uci.hpp"
 
@@ -27,7 +29,8 @@
 // digits summed, an en passant square no pawn can take cleared), so nothing
 // here is read off a run.
 //
-// No search and no dataset, so a fast test like the rest.
+// No dataset, and no search but S460's two `go depth 6` at the end, so a fast
+// test like the rest.
 
 // S351's helper. Everything a `position` writes into the game, as one string:
 // the FEN, the board's key, and every history entry.
@@ -261,5 +264,283 @@ TEST_SUITE("audit: FEN numeric fields (2026-12-01_adversarial-F07)")
     CHECK_EQ(generate_FEN(&uci_game()->board), KINGS + " w - - 0 1");
 
     uci_shutdown();
+  }
+}
+
+
+// S460. make_move() raises the 16-bit fullmove number with a plain ++ after
+// Black's move and unmake_move() lowers it with --, so from 65535 a move takes
+// it to 0 and the unmake back to 65535. Written before the fix and observed red
+// at e6038d4a on 2026-12-17: 2 of 8 cases, 8 assertions. There `position fen
+// <kings> b - - 0 65535 moves e8d8` played, and `fen` printed a FEN ending in
+// `1 0` that `position fen` refuses. The `moves` list now refuses that move in
+// S210's shape and puts the game back. The search is left to wrap and unwrap,
+// since it undoes every move it makes and reads no counter: the last two cases
+// show what it leaves. Every expected FEN below is python-chess's
+// (`Board.push_uci`, 1.11.2), the counter aside, which it does not wrap.
+//
+// datagen and pgn_to_positions start every game from the start position and
+// make_move() refuses a move once the history is full, so neither can raise the
+// counter past this.
+static_assert(1 + HISTORY_MAX_SIZE / 2 < UINT16_MAX,
+              "a game from the start position can reach the fullmove limit");
+
+
+// The one line `fen` prints.
+static std::string fen_reply()
+{
+  stdout_capture_t capture;
+  uci_process_line("fen");
+
+  const std::vector<std::string> lines = capture.lines();
+  REQUIRE_FALSE(lines.empty());
+
+  return lines.back();
+}
+
+
+// 65535 is UINT16_MAX, the field's largest value, not a number read off a run.
+static const std::string PAST_THE_LIMIT =
+    ", the fullmove number would pass 65535";
+
+
+struct searched_t
+{
+  uint64_t nodes;
+  std::string best;
+  std::string fen_before;
+  std::string fen_after;
+};
+
+
+// One cold `go depth 6` from `fen`: the last node count, the `bestmove` line,
+// and the board's FEN before and after. `ucinewgame` clears what one search
+// leaves for the next, so two calls compare the trees alone.
+static searched_t search_from(const std::string& fen)
+{
+  searched_t searched = {0, "", "", ""};
+
+  {
+    stdout_capture_t capture;
+    uci_process_line("ucinewgame");
+    uci_process_line("position fen " + fen);
+    REQUIRE_EQ(info_strings(capture), "");
+  }
+
+  searched.fen_before = fen_reply();
+
+  std::vector<std::string> lines;
+
+  {
+    stdout_capture_t capture;
+    uci_process_line("go depth 6");
+    uci_wait_for_search();
+    lines = capture.lines();
+  }
+
+  for (const std::string& line : lines) {
+    const size_t at = line.find(" nodes ");
+
+    if (line.rfind("info ", 0) == 0 && at != std::string::npos) {
+      searched.nodes = std::stoull(line.substr(at + 7));
+    }
+
+    if (line.rfind("bestmove ", 0) == 0) { searched.best = line; }
+  }
+
+  searched.fen_after = fen_reply();
+
+  return searched;
+}
+
+
+TEST_SUITE("the fullmove number at its largest (S460)")
+{
+  TEST_CASE("a Black move from fullmove 65535 is refused, not wrapped to 0")
+  {
+    uci_init();
+
+    // The precondition: the base loads on its own, so a refusal below is the
+    // move's and not the FEN's.
+    {
+      stdout_capture_t capture;
+      uci_process_line("position fen " + KINGS + " b - - 0 65535");
+
+      REQUIRE_EQ(info_strings(capture), "");
+    }
+
+    REQUIRE_EQ(fen_reply(), KINGS + " b - - 0 65535");
+
+    const std::string before = put_engine_after_e4();
+    std::string said;
+
+    {
+      stdout_capture_t capture;
+      uci_process_line("position fen " + KINGS + " b - - 0 65535 moves e8d8");
+      said = info_strings(capture);
+    }
+
+    const std::string printed = fen_reply();
+
+    // What the wrap printed: the king on d8, the clock 1, the fullmove 0.
+    CHECK_NE(printed, "3k4/8/8/8/8/8/8/4K3 w - - 1 0");
+    CHECK_EQ(said,
+             "info string refused [position moves] e8d8" + PAST_THE_LIMIT);
+    CHECK_EQ(game_state(), before);
+
+    // Whatever `fen` printed, the engine loads it back.
+    {
+      stdout_capture_t capture;
+      uci_process_line("position fen " + printed);
+
+      CHECK_EQ(info_strings(capture), "");
+    }
+
+    uci_shutdown();
+  }
+
+  TEST_CASE("the moves that keep the number at 65535 or below play")
+  {
+    struct row_t
+    {
+      std::string line;
+      std::string fen;
+      std::string title;
+    };
+
+    // clang-format off
+    const std::vector<row_t> rows = {
+      {KINGS + " w - - 0 65535 moves e1d1",
+       "4k3/8/8/8/8/8/8/3K4 b - - 1 65535", "White's move leaves 65535 as it is"},
+      {KINGS + " b - - 0 65534 moves e8d8",
+       "3k4/8/8/8/8/8/8/4K3 w - - 1 65535", "Black's move from 65534 reaches 65535"},
+      {KINGS + " b - - 0 65534 moves e8d8 e1d1",
+       "3k4/8/8/8/8/8/8/3K4 b - - 2 65535", "and White's move after it"},
+    };
+    // clang-format on
+
+    uci_init();
+
+    for (const row_t& row : rows) {
+      INFO(row.title << ": " << row.line);
+
+      put_engine_after_e4();
+      std::string said;
+
+      {
+        stdout_capture_t capture;
+        uci_process_line("position fen " + row.line);
+        said = info_strings(capture);
+      }
+
+      CHECK_EQ(said, "");
+      CHECK_EQ(fen_reply(), row.fen);
+    }
+
+    uci_shutdown();
+  }
+
+  // S210's rule: a refused token takes back what the line already played, and
+  // the engine stays on the board it had before the command.
+  TEST_CASE("the refusal names the move that would pass and undoes the line")
+  {
+    struct row_t
+    {
+      std::string line;
+      std::string refused;
+    };
+
+    const std::vector<row_t> rows = {
+        {KINGS + " b - - 0 65534 moves e8d8 e1d1 d8e8", "d8e8"},
+        {KINGS + " w - - 0 65535 moves e1d1 e8e7", "e8e7"},
+    };
+
+    uci_init();
+
+    for (const row_t& row : rows) {
+      INFO(row.line);
+
+      const std::string before = put_engine_after_e4();
+      std::string said;
+
+      {
+        stdout_capture_t capture;
+        uci_process_line("position fen " + row.line);
+        said = info_strings(capture);
+      }
+
+      CHECK_EQ(said, "info string refused [position moves] " + row.refused +
+                         PAST_THE_LIMIT);
+      CHECK_EQ(game_state(), before);
+    }
+
+    uci_shutdown();
+  }
+
+  // The search makes Black's moves from 65535 and undoes them. The root is the
+  // engine's own print of the start position after 1. e4, its fullmove number
+  // replaced: the same tree at 65535 and at 1 is a search that reads no
+  // counter, and the root's FEN after `go` is the one it had.
+  TEST_CASE("a search from fullmove 65535 leaves the root as it was")
+  {
+    uci_init();
+
+    {
+      stdout_capture_t capture;
+      uci_process_line("position startpos moves e2e4");
+
+      REQUIRE_EQ(info_strings(capture), "");
+    }
+
+    const std::string after_e4 = fen_reply();
+    REQUIRE_EQ(after_e4.substr(after_e4.rfind(' ')), " 1");
+
+    const std::string fields = after_e4.substr(0, after_e4.rfind(' ') + 1);
+
+    const searched_t high = search_from(fields + "65535");
+    const searched_t low = search_from(fields + "1");
+
+    REQUIRE_EQ(high.fen_before.substr(high.fen_before.rfind(' ')), " 65535");
+    REQUIRE_NE(high.fen_before.find(" b "), std::string::npos);
+    REQUIRE_GT(high.nodes, uint64_t{0});
+    REQUIRE_FALSE(high.best.empty());
+
+    CHECK_EQ(high.fen_after, high.fen_before);
+    CHECK_EQ(low.fen_after, low.fen_before);
+    CHECK_EQ(high.nodes, low.nodes);
+    CHECK_EQ(high.best, low.best);
+
+    uci_shutdown();
+  }
+
+  // make_move() itself still wraps; the refusal is the `moves` list's. What a
+  // tool that plays from a loaded FEN writes -- make_book's Polyglot key, the
+  // search's hash -- does not hold the counter, and unmake_move() restores it.
+  TEST_CASE("make_move wraps, unmake_move restores, no key holds the number")
+  {
+    game_t game = {};
+    initialize_game_const_data(&game);
+
+    REQUIRE(load_FEN(KINGS + " b - - 0 65535", &game));
+    REQUIRE(play_move(&game, str_to_index("e8"), str_to_index("d8")));
+
+    CHECK_EQ(int(game.board.fullmove_counter), 0);
+
+    const hash_t wrapped_hash = game.board.hash;
+    const uint64_t wrapped_key = get_key(&game.board);
+
+    unmake_move(&game);
+
+    CHECK_EQ(generate_FEN(&game.board), KINGS + " b - - 0 65535");
+
+    game_t twin = {};
+    initialize_game_const_data(&twin);
+
+    REQUIRE(load_FEN(KINGS + " b - - 0 1", &twin));
+    REQUIRE(play_move(&twin, str_to_index("e8"), str_to_index("d8")));
+
+    CHECK_EQ(generate_FEN(&twin.board), "3k4/8/8/8/8/8/8/4K3 w - - 1 2");
+    CHECK_EQ(twin.board.hash, wrapped_hash);
+    CHECK_EQ(get_key(&twin.board), wrapped_key);
   }
 }
