@@ -3759,6 +3759,46 @@ preconditions — without them a script that always fails, or a fixture that is
 not actually misformatted, would satisfy the rest by accident. See the `Format`
 section below for what the selection is (S054).
 
+**`test_document_size`**, `tests/test_document_size.py` (S434), holds
+`status.md`'s close section and the new decisions to the size and form the
+owner ruled. It reads the tree and fails when:
+
+* `adocs/status.md` holds more than one dated section, or none that reads
+  `## Last close: <date> ...`. A dated section is a heading carrying a
+  `YYYY-MM-DD` date; Parked's heading is not one, its date being its last
+  pruning. A close heading that loses its date or its words fails as "no close
+  section".
+* that close section runs past ten lines (DEC-409 (1)). A line is a line of
+  the file as wrapped, from the heading to the line before the next heading of
+  its level or higher, the heading and blank lines counted: the measure S419
+  gave the owner when he ruled the ten.
+* a decision from DEC-406 on is not in the short form (DEC-409 (4)): the
+  heading `## DEC-nnn  YYYY-MM-DD  title`, then `Tags:`, `Decision:` and
+  `Why:`, once each, in that order and no other field, and a `Why:` of one
+  sentence. Only a `**VOID` banner may stand before `Tags:`. An entry runs to
+  the next heading of level one or two, so a deeper heading or a `---` inside
+  it hides no field. A line opening with `#` that names a decision from
+  DEC-406 on in any other spelling fails, and after DEC-406's entry every
+  level one or two heading is an exact entry heading whose id, from DEC-406
+  on, no earlier entry holds: unused, not ascending, since a merge from the
+  second machine may append a lower free id. DEC-440 to DEC-445 are the only
+  exceptions to the short form (DEC-446 (4)).
+
+A sentence ends at `.`, `!` or `?` followed by white space and a character
+that is not a lower-case letter. Each code span reads as one capitalised word,
+and `e.g.`, `i.e.`, `cf.`, `vs.` and `viz.` end no sentence; so a decimal, a
+file name or an id such as `DEC-409 (4)` ends none. Each rule is first shown
+red on planted text beside its green twin.
+
+It does not hold the `Decision:` field's "by whom" or its length, the length
+of the one sentence, anything in `status.md` beyond the close section, any
+decision before DEC-406 (an id used twice there among them), or a second
+sentence that starts with a lower-case word. Nor does it hold how a manual
+paragraph changes: S434 proposes that a paragraph a change makes stale is
+rewritten in place, never followed by a "since S<nnn>" paragraph. That is a
+proposal, put to the owner in S437's second group; no decision rules it, and
+the test checks nothing of it.
+
 ### Mate safety: five instruments, and none of them substitutes for another
 
 Pruning that hides a mate is this engine's recurring bug — null move pruning hid

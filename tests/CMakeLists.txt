@@ -1382,6 +1382,17 @@ add_test(NAME test_plan_citation_freshness
 set_tests_properties(test_plan_citation_freshness
                      PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S434: adocs/status.md holds one dated section, the close, of at most ten
+# lines (DEC-409 (1)); every decision from DEC-406 on but DEC-440 to DEC-445
+# (DEC-446 (4)) is in the short form, its Why: one sentence (DEC-409 (4)), and
+# a heading naming one is spelt exactly, its id unused. Each rule is shown
+# red on planted text beside its green twin. Under 0.1 s, stdlib only, no git,
+# nothing built.
+add_test(NAME test_document_size
+         COMMAND python3 -I -B ${CMAKE_CURRENT_SOURCE_DIR}/test_document_size.py
+                 ${CMAKE_SOURCE_DIR})
+set_tests_properties(test_document_size PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # Perft. Not a doctest binary: it has its own main() and reports through the
 # process exit code. Minutes, not seconds, so it carries the "slow" label and
 # is skipped by `ctest -L fast`.

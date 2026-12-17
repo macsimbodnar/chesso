@@ -21,3 +21,57 @@ him apart and lands only on his named yes.
 
 After S433 and S434, whose hunks it carries, and after S423, which writes the code-style rule's text; before
 S391. Agent work and one page for the owner; it waits on his answer.
+
+## Amendment, 2026-12-17 (S434's lines, carried here by the coordinator)
+
+The hunks S434 drafted and did not apply. Nothing above is changed.
+
+**Group one, ruled (DEC-409 (1), DEC-409 (4); DEC-446 (4) for the exception).**
+
+"One sentence" is the step's reading of the owner's "one-line" `Why:` (DEC-409 (4), S434's accept (2)), to be named
+to him as a rewording when S437 shows the diff.
+
+The base bullet, reworded to the same words, in `## Keep the memory current`:
+
+```diff
+ - `decisions.md`: a choice a future reader would re-derive gets a `DEC-<nnn>`
+   entry when it is made, not after. Index on top, newest entry last, ids never
+-  reused. Format: heading, `Tags:`, `Decision:` (and by whom), `Why:` (one
+-  line). Decisions belong to the user; agents propose.
++  reused. Format: heading, `Tags:`, `Decision:` (and by whom), `Why:` (one
++  sentence). Decisions belong to the user; agents propose.
+```
+
+In `## Project rules`, after the DOCS bullet's last line `  DEC-017.` and before `- SURFACE:`, so a moltke upgrade
+re-applies it (DEC-109):
+
+```diff
+   a default or where output goes is traced to the code path producing it.
+   DEC-017.
++- MEMORY: **the closing routine keeps the memory small.** `status.md` holds
++  one section per close, at most ten lines, the newest only; the older ones
++  are in git (DEC-409 (1)). A decision from DEC-406 on is in the short form:
++  heading, `Tags:`, `Decision:` with by whom, and a `Why:` of one sentence,
++  no other field; DEC-440 to DEC-445 stay long (DEC-409 (4), DEC-446 (4)).
++  `tests/test_document_size.py` holds both.
+ - SURFACE: `test_uci_surface` is the golden guard over the UCI surface;
+```
+
+If S437 states each rule once, the MEMORY line keeps only "from DEC-406 on, no other field, DEC-440 to DEC-445 long"
+and points to the base bullet for the form. Which copy stays is S437's to settle with S438's "Index on top" line;
+either way both say "one sentence".
+
+**Group two, not ruled: lands only on a yes that names it.**
+
+At the end of the DOCS bullet:
+
+```diff
+   a default or where output goes is traced to the code path producing it.
+-  DEC-017.
++  DEC-017. A manual paragraph that a change makes stale is rewritten in
++  place, never followed by a "since S<nnn>" paragraph (S434's proposal).
+```
+
+On the owner's yes the parenthesis becomes the decision that records it, and `DEV_MANUAL.md`'s `test_document_size`
+paragraph drops "That is a proposal, put to the owner in S437's second group; no decision rules it" in the same
+commit. The test checks nothing of this line either way.

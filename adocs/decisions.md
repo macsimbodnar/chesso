@@ -1,19 +1,23 @@
 # Decisions
 
-Append only, newest last. Every entry has a stable id, topic tags, and its
-rejected options. A reversal marks the old entry `VOID`, dated, with a pointer
-to the superseding entry; it never deletes.
+Append only, newest last. Every entry has a stable id and topic tags. A
+reversal marks the old entry `VOID`, dated, with a pointer to the superseding
+entry; it never deletes.
 
-Entry format:
+Entry format, from DEC-406 on (DEC-409 (4)):
 
 ```
-## DEC-001  YYYY-MM-DD  short title
+## DEC-nnn  YYYY-MM-DD  short title
 Tags:         topic, topic
-Context:      what forced a choice
 Decision:     what was chosen, and by whom
-Rejected:     options not taken, each with the reason
-Consequences: what this now constrains
+Why:          one sentence
 ```
+
+An amendment or reversal is stated in the new entry's `Decision:`. The old
+entry, if from DEC-406 on, is marked by a `**VOID ...**` line before `Tags:`
+(`**VOID as to ...**` for a part), never by a field. Entries before DEC-406,
+and DEC-440 to DEC-445 (DEC-446 (4)), are in the older long form and stay in
+that form. `tests/test_document_size.py` holds the short form.
 
 ---
 
