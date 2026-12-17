@@ -563,11 +563,11 @@ def probe_nodes(engine, name, value, fen, go):
     reached the search. S137 made a *refused* option observable, which this does
     not replace: an accepted value still has no readback -- `uci` re-prints the
     compiled default -- so the node count stays the only evidence the search is
-    using it. DEV_MANUAL's own RfpMargin figures are this measurement."""
+    using it. DEV_MANUAL.md's "The tune build" gives this check by hand."""
     # Read to `bestmove` rather than piping the script in and closing stdin: the
     # engine takes EOF for `quit` and abandons the search part way, which
-    # reported 230 nodes at depth 9 against the 164302 DEV_MANUAL quotes and
-    # read as "setoption does not work" (2026-08-20). tools/search_bench.py
+    # reported 230 nodes at depth 9 against the 164302 a whole search counted
+    # then, and read as "setoption does not work" (2026-08-20). tools/search_bench.py
     # holds the pipe open for the same reason.
     proc = subprocess.Popen([engine], stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, text=True, bufsize=1)
@@ -619,8 +619,8 @@ def probe_nodes(engine, name, value, fen, go):
     return nodes
 
 
-# tools/search_bench.py's midgame position, which DEV_MANUAL's tune-build
-# paragraph already quotes node counts on, and its tactical one.
+# tools/search_bench.py's midgame position, the one DEV_MANUAL.md's "The tune
+# build" names for the same check by hand, and its tactical one.
 PROBE_FEN = "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10"
 PROBE_FEN_TACTICAL = "rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8"
 PROBE_DEPTH = 9

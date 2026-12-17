@@ -1,10 +1,25 @@
 # Developer manual
 
-Layout, build, test, and the exact commands. `README.md` is the owner's
-hand-written introduction and is not this file; `MANUAL.md` is for someone
-running the engine rather than changing it. Tool setup and the traps in each
-tool are in `TOOLCHAIN.md`. The rules that govern when a number is believable
-are in `CLAUDE.md`.
+How to build, test and format chesso, how to measure it, play it, rate it and
+tune it, and the tools around it: for each, the command, what it does, what it
+prints, what it costs, and the trap that has bitten before. `README.md` is the
+owner's hand-written introduction and is not this file; `MANUAL.md` is for
+someone running the engine rather than changing it. Tool setup and the traps in
+each tool are in `TOOLCHAIN.md`. The rules that govern when a number is
+believable are in `CLAUDE.md`, and the workflow is `AGENTS.md`.
+
+This file says what holds now. How a rule came to be is in the step files under
+`adocs/plan_done/` and in git: what this file said at a step is
+`git show <sha>:DEV_MANUAL.md`, at that step's commit. A step or decision id at
+the end of a sentence points at the reason. A number that moves with the search
+is re-measured before it is quoted.
+
+Three names recur. **The owner** is the person whose project this is: he rules
+the decisions in `adocs/decisions.md` and pushes; agents commit and never push
+(`AGENTS.md`). **The workstation** is the Linux machine the measurements here
+are taken on unless a sentence names another: Pop!_OS 24.04 on an i7-8700K, 6
+cores and 12 threads, g++ 13.3 (DEC-049). **The Mac** is the owner's MacBook
+Air M5: macOS, Apple clang, bash 3.2.
 
 ## Layout
 
@@ -13,292 +28,117 @@ are in `CLAUDE.md`.
 | `src/` | the engine. `bitboard.cpp` is move generation, make/unmake and SEE; `search.cpp` is the search; `evaluation.cpp` and `eval_tables.hpp` are the evaluation; `uci.hpp` and `chesso.cpp` are the protocol |
 | `tests/` | doctest suites plus `bench_movegen` and `bench_eval`, the generator and evaluation benchmarks |
 | `tools/` | measurement and analysis, not shipped with the engine |
-| `adocs/` | the workflow state: specs, plan, steps, decisions, testing ledger |
-| `adocs/data/` | raw output of runs a decision rests on, kept because regenerating it costs hours of reference search. `adocs/data/README.md` says what each file is |
-| `books/` | opening books for match play. `8moves_v3.pgn` is committed and is what `rating.sh` plays; the unbalanced book `fastchess.sh` plays is 175 MB, gitignored, and fetched by `books/fetch_book.sh` against a pinned digest. Every book here comes from `official-stockfish/books` (CC0-1.0) and every one of them, committed or fetched, is pinned by both digests in that script |
+| `adocs/` | the workflow state: specs, plan, steps, decisions, audits |
+| `adocs/data/` | raw output of runs a decision rests on, kept because regenerating it costs hours. `adocs/data/README.md` says what each file is |
+| `books/` | opening books for match play. `8moves_v3.pgn` is committed and is what `rating.sh` plays; `noob_3moves.epd`, which `fastchess.sh` plays, and the other books are gitignored and fetched by `books/fetch_book.sh` against a pinned digest. Every book here comes from `official-stockfish/books` (CC0-1.0), and that script pins every one of them, committed or fetched, by both digests |
 | `.ref-builds/` | git worktrees created by `fastchess.sh`, gitignored |
 | `.tuning/` | every run's outputs while the run is worked (`OUT` defaults here, DEC-235), gitignored but for the `.py` files `.gitignore` keeps (`!.tuning/*.py`); a finished run goes to the owner's archive, "Archive a finished run" below |
 | tool config | tracked when it describes the project, ignored when it describes a machine. `CLAUDE.md` and `.cursor/rules/moltke.mdc` are the two agent pointers at `AGENTS.md`, `.vscode/` is the editor setup; `.claude/settings.local.json` is the one exception and is gitignored. DEC-051 |
 
-Four build directories, all with `ccache` wired in: `build` (Release, the one
-that gets measured), `build-debug` (asserts on), `build-prof` (RelWithDebInfo),
-`build-tune` (Release with `-DCHESSO_TUNE=ON`, a tuning harness and **not** the
-binary anything is measured on — see "The tune build" below). `build_release.sh`
-adds `build-release-<arch>` per distributable target and `.pgo/` for the profile;
-both are gitignored and neither is what a local measurement runs.
-
-Every build directory also builds `chesso_engine_trace`, the engine's sources a
-second time with `CHESSO_TRACE` defined, so `evaluate()` records the
-coefficient of every weight it applies (S262, `src/eval_trace.hpp`). `tuner`,
-`feature_audit` and `truncation_scan` (S276), `test_eval_trace` and
-`test_tuner_gradient` link it; `chesso` never does, in any
-configuration, and `build_release.sh` and `fastchess.sh` build `--target chesso`
-alone. "What the tuner fits", under the tuner below, has the rest.
-
-Nothing may reconfigure `build` behind your back. VS Code's CMake Tools used to:
-it defaults to `${workspaceFolder}/build`, configures on open, and wrote Debug
-and `CMAKE_C_COMPILER=gcc-14` into it against the g++ 13.3 DEC-049 pins.
-`.vscode/settings.json` now points it at `build-debug`. DEC-052.
-
-## Code style of the engine (`src/`)
-
-Read this before editing `src/`. The owner ruled the refactor of the code that
-ends in the engine on 2026-12-10, tests excluded (DEC-408). His request:
-"tagliare via le parti morte o ridondanti", "renderlo piu compatto",
-"renderlo piu efficiente", "piu omogeneo e lineare da leggere". His rules, in
-his words: "lo stile del codice deve rispettare quello mio originale"; "deve
-essere data oriented dove e' possibile in modo da evitare branching";
-"evitare virtuosismi non necessari, keep it stupid, keep it simple"; "Ninete
-oggetti, interfacce e cose simili dove non necessario"; "la semplicita' e le
-performance sompra i virtuosismi e pattern e best practice"; "Ridurre i
-commenti e cercare di fare in modo che il codice sia semplice e auto
-esplicativo, commenti solo dove non e' immediatamente chiaro cosa succede";
-"Commenti -> sistemare insieme al codice". His reference is his own 2025
-lines on the branch `bitboard`: "uno spunto, una direzione", and "se lo
-riesci a migliorare e' meglio". Tests and tools do not end in the engine and
-are outside these rules. Rules 1 to 12 are the proposal's twelve as he accepted them; 13 to 15
-state his 2025 lines, his answers and his words. Each rule names one line of
-`src/` at `2f874677` that it keeps and one that it removes or changes;
-`adocs/data/S423_refactor_analysis.md` has the counts by file and the proof
-each class of change owes.
-
-1. **Format.** `.clang-format` and `./clang-format.sh --check` decide layout.
-   Keeps: `src/data_structures.hpp:34` `// clang-format off` above the FEN
-   constants (his, 2025). Removes: `src/eval_tables.hpp:77`, a second
-   `// clang-format off` while the one at line 15 is still open, and the extra
-   `on` at 206: directives that change nothing.
-2. **Names.** snake_case; types end in `_t`; enum values, macros and scalar
-   constants UPPER; tables lower; "color", never "colour".
-   Keeps: `src/bb_tables.hpp:192` `castling_rights =`. Removes:
-   `src/bitboard.hpp:127` `bb_t pinned_pieces(..., int colour);`.
-3. **Plain data.** A `struct` with public fields, and free functions. No
-   `class`, `virtual`, `namespace`, `enum class` or smart pointer, so a
-   file-local name is `static`.
-   Keeps: `src/bitboard.cpp:768` `struct castling_rook_t`. Removes:
-   `src/bitboard.hpp:203` `enum class repetition_kind_t`,
-   `src/transposition_table.cpp:14` `namespace`, and `src/log.hpp:52` `class
-   stopwatch_t` (his 2025 line; his words ask for no objects where none is
-   needed).
-4. **Pointers.** Engine state is passed by pointer.
-   Keeps: `src/bitboard.cpp:1897` `bool load_FEN(const std::string& FEN,
-   game_t* game, std::string* reason)`. Removes:
-   `src/transposition_table.cpp:123` `int tt_worth(const tt_entry_t& entry,
-   uint16_t now)`.
-5. **Tables over branches.** A table indexed by color, piece or square in
-   place of a branch, where the table is not slower; a template only where a
-   gain measured above DEC-266's floor needs it.
-   Keeps: `src/bitboard.cpp:1048` `board->castling &
-   castling_rights[move.from] & castling_rights[move.to]`. Removes:
-   `src/bitboard.cpp:31` `&board->bitboards[(color == WHITE) ? W_PAWN :
-   B_PAWN]`.
-6. **No lambda** but a thread's body.
-   Keeps: `src/chesso.cpp:2304` `search_thread = std::thread([search_options]()
-   {`. Removes: `src/evaluation.cpp:942` `const auto all = [pawns](bb_t need)
-   {`.
-7. **One loop form each**, over a bitboard and over the pieces. Over the
-   pieces it is his 2025 form.
-   Keeps: `src/bitboard.cpp:749` `for (int piece = W_PAWN; piece <= B_KING;
-   ++piece) {`. Removes: `src/bitboard.cpp:3264` `for (int piece = 0; piece <
-   12; ++piece) {`.
-8. **Errors.** Bad input is logged with `LOG_E` and refused; an invariant is
-   an `assert`; a check that no input reaches goes.
-   Keeps: `src/bitboard.cpp:1908` `LOG_E << "Bad FEN string: " << FEN <<
-   END_E;` (his, 2025). Removes: `src/bitboard.cpp:2128` `if
-   (half_move.size() < 1) {` (`split_string` yields no empty section).
-9. **Headers** hold declarations, structs, constants and inline hot helpers;
-   their comments follow rule 10.
-   Keeps: `src/bitboard.hpp:13` `const bb_tables_t* game_tables();` under its
-   three-line comment. Removes: the 94-line comment block at
-   `src/evaluation.hpp:870`.
-10. **Comments** say what the code cannot: an encoding, a format rule, a
-    hazard, a bound that is not obvious. One to three lines. No step,
-    decision or audit id, no history, no measurement, no Markdown, no
-    commented-out code; history lives in `adocs/`. The Polyglot table's
-    source and splitmix64's dedication, which the provenance record cites in
-    place, stay.
-    Keeps: `src/search.cpp:108` `0 is not "no previous move" to the index
-    arithmetic, it is the real (W_PAWN, a8) cell` (the `S222.` before it
-    goes). Removes: `src/utils.cpp:147` `// res += piece_to_char(piece);`.
-11. **Length.** A function over 150 lines is a search routine or a parser,
-    and reads as labelled stages. The evaluation's term functions keep their
-    structure until phase two.
-    Keeps: `src/bitboard.cpp:1897` `load_FEN`, a parser of 527 lines.
-    Removes: `src/search.cpp:1591` `negamax_at` as 1810 lines with no stage
-    labels.
-12. **Simple.** Simpler wins over cleverer; faster wins over plainer only
-    when measured (DEC-266).
-    Keeps: `src/bitboard.cpp:36` `if (tables->knight_attacks[index] &
-    pieces[1]) { return true; }`. Removes: `src/evaluation.cpp:3774`
-    `std::conditional_t<collect, king_danger_t, no_danger_t>`.
-13. **Constants.** A scalar constant is `constexpr` and UPPER, as his 2025
-    `static constexpr int MIN`; his `#define` move and bit macros stay.
-    Keeps: `src/data_structures.hpp:155` `#define MOVE_FROM(move)`. Removes:
-    `src/evaluation.cpp:207` `static constexpr bool trace_build = true;` (a
-    lower-case scalar).
-14. **The owner's answers.** Test- and tool-only code that moves cleanly
-    goes to a support library the tests and tools link; the evaluation's
-    and the search's probes stay in the engine. `data_structures.hpp` stays
-    one header. His dead debug helpers go; `print_nice_board` and
-    `print_move` stay. The zero-weight evaluation terms stay. No step alters
-    play.
-    Keeps: `src/search.cpp:283` `int search_lmr_reduction_probe(` and
-    `src/evaluation.cpp:308` `doubled_file_mg` (all zero). Removes:
-    `src/utils.cpp:160` `std::string print_bboard(bb_t board)`.
-15. **Comments move with their code.** A commit that changes code fixes the
-    comments on it in the same commit.
-    Keeps: `src/transposition_table.cpp:122` `// What replacement weighs an
-    entry at: its depth, less what its age costs.`, still true when rule 4
-    changes the line below it. Removes: `src/eval_tables.hpp:63` `A pawn
-    priced at 78`: the pawn is 84 at line 17; the value moved and its
-    comment did not.
-
-What each class of change proves before it lands -- object code
-byte-identical for a comment-only commit (`tools/object_identity.py`), INV-6
-for a behaviour-neutral change, DEC-266's floor for a speed claim -- is in
-`adocs/data/S423_refactor_analysis.md` under "The proofs".
-
-The comment-only proof, at `nice -n 19` (four builds of the engine):
-
-```bash
-python3 -B tools/object_identity.py --scratch .tuning/oi HEAD~1 HEAD
-python3 -B tools/object_identity.py --scratch .tuning/oi HEAD --worktree
-```
-
-`--scratch` names a directory that does not exist or is empty. Both sides are
-built at one path with no git repository visible, release and tune; exit 0
-and `OBJECT-IDENTITY: identical` when every object matches and every `src/`
-file whose text differs has the same tokens without its comments, 1 naming
-what differs, 2 when it cannot answer. Its docstring lists what it cannot
-see: the Debug build, where each `assert` carries its line. The fast test
-`test_object_identity` holds it to planted one-token changes and to a unit
-built on one side only.
-
 ## Build
 
-```bash
-cmake --build build -j12
-```
-
-**The tests build against `tests/doctest`, a submodule**, which a clone checks
-out with `git submodule update --init`; without it the test build stops at the
-missing `doctest.h` (GCC: `fatal error: doctest.h: No such file or directory`).
-`.gitmodules` names it by `https://github.com/doctest/doctest.git`, and
-`git submodule update --init` in a clone with no URL configured takes that one.
-S413 showed that the host lists the tag at the pinned commit to a client with
-no key (`git ls-remote`), and ran no fetch over that URL. A clone that
-initialised the submodule before S413 keeps the old
-`git@github.com:doctest/doctest.git` in its `.git/config` when the change
-arrives; one that never initialised it has no URL there, before or after. To
-follow the change, the first runs `git submodule sync`, which rewrites that URL
-and the checked-out submodule's `origin` to the https one, then
-`git submodule update --init` as usual; for the second, sync changes nothing and
-`git submodule update --init` alone takes the https URL. A clone that already
-holds the submodule needs neither to keep building: the build reads the
-checked-out files, and by default the pull fetches nothing into a submodule
-whose commit did not move. On the workstation `git submodule sync` would also
-replace the local path S254 configured, and the submodule line under "Mutation
-check" below would then ask GitHub for doctest.
-
-Configure a directory that does not exist yet, with ccache:
+Configure a directory that does not exist yet, once, with `ccache`, then
+build:
 
 ```bash
 cmake -S . -B build       -DCMAKE_BUILD_TYPE=Release       -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug         -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 cmake -S . -B build-prof  -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 cmake -S . -B build-tune  -DCMAKE_BUILD_TYPE=Release        -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCHESSO_TUNE=ON
+cmake --build build -j12
 ```
 
-Do not point CMake at Homebrew clang. Different compiler, different codegen, and
-every recorded benchmark becomes incomparable.
+| directory | what it is |
+|---|---|
+| `build/` | Release for this machine (`-march=native`): the binary every measurement runs |
+| `build-debug/` | asserts on |
+| `build-prof/` | RelWithDebInfo, for a profiler |
+| `build-tune/` | Release with `CHESSO_TUNE=ON`: the search parameters become UCI options. No strength number is taken on it ("The tune build" below) |
+| `build-release-<arch>/` | `build_release.sh`'s profile-guided binaries, their profiles under `.pgo/`. Gitignored, and not what a local measurement runs |
 
-**On the workstation, a `clang++-22` build is a compile check, never a measured
-binary** (S297). The same `-Wall -Wextra -Werror` catches different things in
-the two front ends: GCC 13 does not flag a variable that is only ever
-incremented, and clang does (`-Wunused-but-set-variable`). So the owner's macOS
-build, Apple clang, stopped in `tools/tuner_trace.hpp` while the workstation's
-GCC gate was green. **The check is stage 6 of `tools/gate_extra.sh`** (S298),
-so it runs weekly with the rest of that gate; "The extra gate" under Test has
-what it configures and how it picks its clang. It builds two scratch
-directories, `build-clang` and `build-clang-tune`, with clang, the project's
-own flags and libc++, the Mac's standard library. Release, because Debug turns
-the unused-* warnings off. Ninja and `-k 0`, so that every error shows at once.
-Then both fast suites. Run alone, and then, while fixing what it found, the two
-directories it leaves:
+`tools/gate.sh` refuses a `build/` or `build-tune/` that is not Release,
+configured from this checkout, with `CHESSO_TUNE` off in the first and on in
+the second (DEC-118). `fastchess.sh` and `rating.sh` refuse a `build/` that is
+not a plain Release build, which `not_plain_release()` in each reads from its
+`CMakeCache.txt`: `CMAKE_BUILD_TYPE` `Release` (or unrecorded), no
+`CMAKE_CXX_FLAGS`, `SANITIZER` off and `CHESSO_PGO` `off`. Each message points
+back here, to configure the directory as above.
+
+**The tests build against `tests/doctest`, a submodule.** Without it the test
+build stops at the missing header (GCC: `fatal error: doctest.h: No such file
+or directory`). `.gitmodules` names `https://github.com/doctest/doctest.git`,
+which lists its tags to a client with no key (`git ls-remote`; no fetch over it
+was run, S413). Before the first build of a clone, and after a pull, read the
+URL the clone has configured:
 
 ```bash
-export CLANG_FORMAT_MAJOR=22          # this machine only, DEC-146
-STAGES=clang tools/gate_extra.sh      # configures, builds and tests both
-cmake --build build-clang      -j12 -- -k 0 && ctest --test-dir build-clang      -L fast --output-on-failure
-cmake --build build-clang-tune -j12 -- -k 0 && ctest --test-dir build-clang-tune -L fast --output-on-failure
+git config --get submodule.tests/doctest.url
 ```
 
-The configure lines are the stage's own, in `clang_half()`, and nowhere else,
-so the directories are always configured one way. S297's recipe passed the
-compiler as `CC` and `CXX`, which a directory that already exists ignores; the
-stage passes it as `-DCMAKE_C_COMPILER` and `-DCMAKE_CXX_COMPILER` and then
-refuses a cache that holds anything but clang.
+- nothing printed (a fresh clone): `git submodule update --init`, which takes
+  the https URL;
+- `git@github.com:doctest/doctest.git`, the URL `.gitmodules` named before
+  S413: `git submodule sync`, which rewrites it and the submodule's `origin` to
+  the https one, then `git submodule update --init`;
+- the https URL: `git submodule update --init` if the submodule is not checked
+  out yet, else nothing.
 
-**A second thing clang refuses and GCC does not** (S340): a `static` function
-whose only callers sit under an `if constexpr` that is false in the engine
-library. S124's endgame family at its identity left `mopup_terms()` and
-`scaled_taper()` so, behind `mopup_live` and `endgame_scale_live` (since S369
-mop-up ships off zero, `mopup_live` is true and only `scaled_taper()` is left
-so), and clang stopped on `-Wunneeded-internal-declaration` in both directories. The form for
-it is `[[maybe_unused]]` on the definition, with a comment saying which build
-may not need the function, as `pawn_entry_of()` already had; no flag is added
-or turned off.
+A clone that already holds the submodule keeps building whatever its URL: the
+build reads the checked-out files, and by default a pull fetches nothing into a
+submodule whose commit did not move. **On the workstation the URL is a local
+path, `tests/doctest` of the main checkout (S254): do not run
+`git submodule sync` there**. It would replace that path, and the submodule
+line under "Mutation check" below would then ask GitHub for doctest.
 
-**A test population drawn by the standard library differs under libc++**
-(S341). The standard fixes what `std::mt19937` returns from a seed, but not the
-algorithm of `std::shuffle` or of any `std::*_distribution`, so one seed draws
-other positions under libstdc++ and libc++. A number pinned on such a draw holds
-under one library alone: `test_tuner_gradient`'s endgame factor case read green
-under GCC over 5717 rows and 4.70154e-6 under clang over 5696, the rows each
-library's draw left it. A population a
-golden rests on draws from the generator's raw output with arithmetic the tree
-states itself, as `tests/test_endgame_positions.hpp`'s `shuffle_squares()` and
-the coverage-row programs' `rng() % n` do; a draw whose test holds for any
-population may keep the library's. S341's step file has the inventory.
-`tools/datagen.cpp` keeps its `std::uniform_int_distribution` on purpose
-(DEC-359): a corpus seed replays its games only under the standard library its
-`datagen` was built against, and changing the draw would move what every
-recorded seed plays under GCC.
+**g++ 13.3 is the reference compiler on Linux** (DEC-049). On the Mac, do not
+point CMake at Homebrew clang: a different compiler is different codegen, and
+every recorded benchmark becomes incomparable. On the workstation a clang build
+is a compile check and never a measured binary ("A clang build" below).
 
-**The flags a Release unit compiles with**, as the build directory's
-`compile_commands.json` shows them: `-O3 -DNDEBUG` (CMake's own Release flags),
-`-std=gnu++20` (`CMAKE_CXX_STANDARD 20` in `CMakeLists.txt`, extensions left on),
-the arch flag (`-march=native` in `build/`, `cmake/arch.cmake`, below), the
-branch padding `-Wa,-mbranches-within-32B-boundaries` where the arch is `native`
-and the assembler takes it (`cmake/arch.cmake`, next paragraph) and
-`-Wall -Wextra -Werror` (`CMakeLists.txt`, which turns the three unused-*
-warnings off in Debug). `build-tune/` adds `-DCHESSO_TUNE` (`src/CMakeLists.txt`);
-`build_release.sh` adds the profile flags (`cmake/pgo.cmake`, below). The arch
-flag reaches every target, Debug builds included, and so does the padding, on
-the C++ units only (the one assembly file holds data).
+**Nothing may reconfigure `build/` behind your back.** VS Code's CMake Tools
+defaults to `${workspaceFolder}/build`, configures on open, and wrote Debug and
+`CMAKE_C_COMPILER=gcc-14` into it. `.vscode/settings.json` points it at
+`build-debug` and turns configuring on open and on edit off (DEC-052).
 
-**Branches are padded off 32-byte boundaries, and that is a measurement** (S273).
-GNU as pads conditional jumps, macro-fused compare-and-jumps and direct
-unconditional jumps (its `-malign-branch` default, `jcc+fused+jmp`) so none
+**Every build directory also builds `chesso_engine_trace`**, the engine's
+sources a second time with `CHESSO_TRACE` defined, so `evaluate()` records the
+coefficient of every weight it applies (`src/eval_trace.hpp`). The tools
+`tuner`, `feature_audit`, `truncation_scan` and `margin_census` and the tests
+`test_eval_trace`, `test_tuner_gradient` and `test_audit_design` link it;
+`chesso` never does, in any configuration, and `build_release.sh` and
+`fastchess.sh` build `--target chesso` alone. "What the tuner fits", under the
+tuner below, has the rest.
+
+### The flags a Release unit compiles with
+
+As the build directory's `compile_commands.json` shows them: `-O3 -DNDEBUG`
+(CMake's own Release flags); `-std=gnu++20` (`CMAKE_CXX_STANDARD 20` in
+`CMakeLists.txt`, extensions left on); the arch flag (`-march=native` in
+`build/`, from `cmake/arch.cmake`, below); the branch padding where the arch is
+`native` and the assembler takes it (below); and `-Wall -Wextra -Werror`
+(`CMakeLists.txt`, which turns the three unused-* warnings off in Debug).
+`build-tune/` adds `-DCHESSO_TUNE` (`src/CMakeLists.txt`); `build_release.sh`
+adds the profile flags (`cmake/pgo.cmake`). The arch flags are set directory
+wide before any target exists, so they reach every target, Debug builds, tests
+and benchmarks included: a benchmark built for another target would measure
+another binary. The padding reaches the C++ units only (the one assembly file
+holds data).
+
+**Branches are padded off 32-byte boundaries where the arch is `native`.** GNU
+as pads conditional jumps, macro-fused compare-and-jumps and direct
+unconditional jumps (its `-malign-branch` default, `jcc+fused+jmp`) so that none
 crosses or ends on a 32-byte boundary; calls, returns and indirect jumps are not
-padded. A jump crossing or ending on such a boundary is the trigger of the
-Skylake family's jump-conditional-code erratum, which the workstation's i7-8700K
-carries: with the microcode fix it is not kept in the decoded-uop cache. Padded against unpadded in the tree's layout
-and four perturbations of it (`-falign-functions=64`, a dummy function in every
-unit, the link order reversed, and S270's inline `game_tables()` diff applied),
-single-process timings read -1.5 to -3.7 % cycles for +0.5 % instructions, wall
-+1.50 to +3.11 %, every layout the same sign. A padded PGO `bmi2` build read
-the same sign at a similar size, in a run the machine disturbed. It also takes
-most of the layout out of a timing: an unrelated layout change moved cycles by
-up to 1.8 % unpadded and by 0.3 % at most padded, inside an A/A's own noise.
-**Only `native` takes it; the shipped `bmi2` binary is unpadded** (S274,
-DEC-267). `bmi2`'s x86-64-v3 parts include the Skylake family, but also
-Haswell, Broadwell, Ice Lake on and Zen3 on, which have no erratum; there the
-padding costs +0.8 to +0.9 % instructions and +3 % `.text` in the PGO build, and
-what that costs in time has not been measured. `avx2` and `portable` do not
-take it either, their parts having no erratum. Configure prints which you have,
-and a toolchain whose assembler rejects the flag builds without it and says so.
-clang 22 on Linux rejects the `-Wa,` form (it spells the flag without it); Apple
-clang on the M1 was not run, and the same guard covers it:
+padded. Such a jump is the trigger of the Skylake family's jump-conditional-code
+erratum, which the workstation's i7-8700K carries: with the microcode fix it is
+not kept in the decoded-uop cache. Padded against unpadded over five code
+layouts, single-process timings on the workstation read 1.5 to 3.7 % fewer
+cycles for 0.5 % more instructions, wall 1.5 to 3.1 % faster, every layout the
+same sign; padding also takes most of the layout out of a timing, an unrelated
+layout change moving cycles by 0.3 % at most padded against 1.8 % unpadded
+(S273, 2026-10-11, `adocs/data/S273_timing.txt`). Configure prints which you
+have, and a toolchain whose assembler rejects the flag builds without it and
+says so. clang 22 on Linux rejects the `-Wa,` form; Apple clang was not run, and
+the same guard covers it:
 
 ```
 -- Branch padding on (-Wa,-mbranches-within-32B-boundaries)
@@ -306,205 +146,205 @@ clang on the M1 was not run, and the same guard covers it:
 -- Branch padding off for bmi2
 ```
 
-**A Skylake-family build gains 1.5 to 3 %, and it is one edit away.** A
-Skylake-family part (Intel 6th to 10th generation desktop) gains 1.5 to 3 %
-wall from the flag, measured single-process on this machine (S273). On such a
-machine the default `build/` (`native`) has it already. For a distributable
-binary there is no CMake option: in `cmake/arch.cmake`, add
-`OR CHESSO_ARCH STREQUAL "bmi2"` to the `if()` that sets
+**The shipped `bmi2` binary is unpadded** (S274, DEC-267). `bmi2`'s x86-64-v3
+parts include the Skylake family, but also Haswell, Broadwell, Ice Lake on and
+Zen3 on, which have no erratum; there the padding costs 0.8 to 0.9 % more
+instructions and 3 % more `.text` in the PGO build, and what that costs in time
+has not been measured. `avx2` and `portable` are unpadded too, their parts
+having no erratum. To pad a distributable binary for a Skylake-family machine
+(Intel 6th to 10th generation desktop) there is no CMake option: in
+`cmake/arch.cmake`, add `OR CHESSO_ARCH STREQUAL "bmi2"` to the `if()` that sets
 `chesso_branch_pad_flag` (the identical `if()` above it prints the `Arch` line
 and is not the one), then run `./build_release.sh bmi2`. Configure then prints
 `Branch padding on`, `CHESSO_BRANCH_PAD` records `ON`, every C++ unit carries
 the flag, and the binary's `id name` carries `-dirty` from the edit
 (`cmake/build_info.cmake`). Passing the flag through `CXXFLAGS` instead reaches
-every C++ unit too, but `CHESSO_BRANCH_PAD` still records `OFF`, so the cache
-no longer says what was applied. What the flag costs on parts without the
-erratum is unmeasured, which is why it does not ship.
+every C++ unit too, but `CHESSO_BRANCH_PAD` still records `OFF`, so the cache no
+longer says what was applied.
 
-A `REF=<sha>` older than S273 builds unpadded, and `fastchess.sh`'s banner says
-so on its `padding` line. With `build/` configured `bmi2`, a side built from a
-commit from S273's up to but not including S274's own is padded and one from
-S274's commit on is not: the reference, and under `CAND` the candidate too,
-since `build_ref` builds both sides with `build/`'s arch. The banner says that
-too. The difference is about 1.5 to 3 % in single-process timings; a
-full-concurrency match was not measured. The readings are in
-`adocs/data/S273_timing.txt`.
+**Two sides of a match can differ in padding.** `fastchess.sh` builds the
+reference, and under `CAND` the candidate too, with `build/`'s arch, and a
+commit older than S273 builds unpadded. With `build/` configured `bmi2`, a side
+built from S273's commit up to but not including S274's is padded, and one from
+S274's commit on is not. The banner's `padding` line says which side has it.
+The difference is 1.5 to 3 % in single-process timings; a full-concurrency
+match was not measured.
 
-**No link-time optimization, and that is a measurement** (S270). CMake's
-`INTERPROCEDURAL_OPTIMIZATION`, which is `-flto=auto -fno-fat-lto-objects` under
-g++ 13.3, was node-identical and 1.59 % slower on the workstation (24
-interleaved pairs, CI -1.75 .. -1.44 %; +0.9 to +1.1 % instructions), the
-opposite of the M1's clang reading in the 2026-10-08 audit's F03. A full `-j12`
-build without ccache took 53.9 s with it and 46.1 s without. The CMake that
-enabled it is `adocs/data/S270_lto.diff`, and its comment has the one trap it
-carries: `-Werror` does not reach a warning raised at the link-time step unless
-the link line repeats it.
+**No link-time optimization** (S270). CMake's `INTERPROCEDURAL_OPTIMIZATION`,
+`-flto=auto -fno-fat-lto-objects` under g++ 13.3, was node-identical and 1.59 %
+slower on the workstation (2026-10-10). `adocs/data/S270_lto.diff` is the CMake
+that enables it, and its comment names the one trap it carries: `-Werror` does
+not reach a warning raised at the link step unless the link line repeats it.
 
-## The instruction set, and which binary ships
+### A clang build: a compile check, never a measured binary
 
-`-DCHESSO_ARCH=`, four values, and the default is the one that must never be
-distributed. `cmake/arch.cmake` is the table and every flag set in it is put to
-the compiler by `check_cxx_compiler_flag` before it is used — a silently dropped
-flag would leave a target named for an instruction set it does not target.
+The same `-Wall -Wextra -Werror` catches different things in the two front
+ends: clang flags a variable that is only ever incremented
+(`-Wunused-but-set-variable`) and GCC 13 does not, so the owner's Mac, which
+builds with Apple clang, can stop where the workstation's GCC gate is green
+(S297). **The check is stage 6 of `tools/gate_extra.sh`**, `clang`, so it runs
+weekly with the rest of that gate; "The extra gate" under Test has how it picks
+its clang. It configures two directories, `build-clang` and `build-clang-tune`,
+with clang, the project's own flags and libc++, the Mac's standard library;
+Release, because Debug turns the unused-* warnings off; Ninja and `-k 0`, so
+that every error shows at once. Then it runs both fast suites, and reads no
+bench total from either. Run the stage alone, and then, while fixing what it
+found, the two directories it leaves:
+
+```bash
+export CLANG_FORMAT_MAJOR=22          # the workstation only; see below
+STAGES=clang tools/gate_extra.sh      # configures, builds and tests both
+cmake --build build-clang      -j12 -- -k 0 && ctest --test-dir build-clang      -L fast --output-on-failure
+cmake --build build-clang-tune -j12 -- -k 0 && ctest --test-dir build-clang-tune -L fast --output-on-failure
+```
+
+The `export` is there because the stage runs the whole `fast` label, and
+`test_clang_format_script` in it needs the formatter's pinned major, which the
+workstation does not have ("Format" below). The configure lines are the
+stage's own, in `clang_half()`, and nowhere else,
+so the directories are always configured one way. A directory that already
+exists ignores `CC` and `CXX`, so the stage passes `-DCMAKE_C_COMPILER` and
+`-DCMAKE_CXX_COMPILER` and then refuses a cache that holds anything but clang.
+
+**clang also refuses a `static` function whose only callers sit under an
+`if constexpr` that is false in the engine library**
+(`-Wunneeded-internal-declaration`), and GCC does not. The form for it is
+`[[maybe_unused]]` on the definition, with a comment saying which build may not
+need the function, as `scaled_taper()` and `pawn_entry_of()` have; no flag is
+added or turned off (S340).
+
+**A draw from the standard library differs under libc++.** The standard fixes
+what `std::mt19937` returns from a seed, but not the algorithm of `std::shuffle`
+or of any `std::*_distribution`, so one seed draws other positions under
+libstdc++ and libc++, and a number pinned on such a draw holds under one library
+alone. A population a golden rests on draws from the generator's raw output with
+arithmetic the tree states itself, as `tests/test_endgame_positions.hpp`'s
+`shuffle_squares()` and the `rng() % n` of the coverage-row programs,
+`adocs/data/S*_coverage_rows.cpp`, do; a draw whose test holds for any
+population may keep the library's. `tools/datagen.cpp` keeps its
+`std::uniform_int_distribution` on purpose (DEC-359): a corpus seed replays its
+games only under the standard library its `datagen` was built against, and
+changing the draw would move what every recorded seed plays under GCC. S341's
+step file has the inventory.
+
+### The instruction set, and which binary ships
+
+`-DCHESSO_ARCH=` takes four values, and the default is the one that must never
+be distributed. `cmake/arch.cmake` is the table, and it puts every arch's flags
+to the compiler with `check_cxx_compiler_flag` before using it and stops
+configure when one is rejected: a silently dropped flag would leave a target
+named for an instruction set it does not target.
 
 | `CHESSO_ARCH` | flags | for |
 |---|---|---|
-| `bmi2` | `-march=x86-64-v3` | **the target that ships to a rating list.** Intel Haswell (2013) onward, AMD Zen3 (2020) onward. Unpadded (DEC-267): branch padding gains a Skylake-family part 1.5 to 3 % (S273), but its cost on the parts without that family's erratum (Haswell, Broadwell, Ice Lake on, Zen3 on) is not measured. A padded build is one edit of `cmake/arch.cmake` away (Build, above) |
-| `avx2` | `-march=x86-64-v3 -mno-bmi2` | Zen1 and Zen2, where PEXT and PDEP are microcoded at about 18 cycles against Intel's 3. `__BMI2__` is undefined here and that is the switch S032's magic path keys off |
+| `bmi2` | `-march=x86-64-v3` | **the target that ships to a rating list.** Intel Haswell (2013) onward, AMD Zen3 (2020) onward. Unpadded, above |
+| `avx2` | `-march=x86-64-v3 -mno-bmi2` | Zen1 and Zen2, where PEXT and PDEP are microcoded at about 18 cycles against Intel's 3. `__BMI2__` is undefined here. No source reads it yet: the PEXT lookup it would switch is S032, not built |
 | `portable` | `-march=x86-64-v2` | the fallback. SSE4.2 and POPCNT, so Nehalem (2008) and Bulldozer (2011) onward |
-| `native` | `-march=native`, branch padding | **this machine only, default, never distributed.** `build/` is the directory that gets measured and a local measurement wants the code the machine can run; the same file on anything older than this part raises SIGILL rather than running slowly. `build_release.sh` refuses the name |
+| `native` | `-march=native`, branch padding | **this machine only, default, never distributed.** `build/` is the directory that gets measured, and a local measurement wants the code the machine can run; the same file on anything older than this part raises SIGILL rather than running slowly. `build_release.sh` refuses the name |
 
-The step that added this is S104 and the reason it exists is one number: the
-release build carried **no** architecture flag, so `std::popcount` compiled to a
-software SWAR popcount and `objdump -d build/src/chesso | grep -c popcnt`
-returned **0** at `20d058a`. `count_bits` runs once per piece per evaluation in
-the mobility and king-safety loops, in `game_phase`, and throughout move
-generation. Configure time says which target you have:
+Without an arch flag `std::popcount` compiles to a software popcount, and
+`count_bits` runs once per piece per evaluation in the mobility and king-safety
+loops (S104). Configure says which target you have:
 
 ```
 -- Arch native (-march=native) -- THIS MACHINE ONLY, never distributed
 -- Arch bmi2 (-march=x86-64-v3)
 ```
 
-The arch flags are directory wide and set before any target exists, so the tests
-and the benchmarks are built for the same instruction set as the engine. A
-benchmark built for a different target is measuring a different binary.
-
-## The release build: profile-guided, one arch at a time
+### The release build: profile-guided, one arch at a time
 
 ```bash
 ./build_release.sh bmi2        # ships. Output: build-release-bmi2/src/chesso
 ./build_release.sh all         # bmi2, avx2, portable
 ```
 
-Three passes — instrumented build, workload, optimised build — in **one** build
-directory, over a profile under `.pgo/<arch>` which is gitignored and regenerated
-per build. A profile is a property of one workload run against one source tree and
-a stale one reads as provenance while being noise, so `-Wcoverage-mismatch` is
-left as the error `-Werror` makes it: a profile that does not match these sources
-stops the build rather than being corrected past. The flags are scoped to
-`chesso_engine` and `chesso` rather than added directory wide, so `ctest` and the
-tuner stay out of a two-pass build they gain nothing from.
+`native` and any other name exit 2. Each arch first **deletes
+`build-release-<arch>/` and `.pgo/<arch>`**, then runs three passes in that one
+directory: an instrumented build, the workload, an optimised build. Each pass
+builds `--target chesso` alone, so a release directory carries no test binary.
+The script then counts the binary's `popcnt` instructions and exits 1 if there
+are none. It does not run the binary's `bench`: a release binary's
+`chesso bench` total equals `build/`'s, and comparing the two by hand is how
+to check that it is the same engine (S302 read all three arches equal,
+2026-10-30). The profile flags are scoped to `chesso_engine` and `chesso`, so
+`ctest` and the tuner stay out of a two-pass build they gain nothing from.
+`-Wcoverage-mismatch` is left as the error `-Werror` makes it: a profile that
+does not match these sources stops the build rather than being corrected past.
 
 **One directory, and it is load bearing.** GCC names a `.gcda` by mangling the
-absolute path of the object that wrote it —
+absolute path of the object that wrote it --
 `#home#max#ws#chesso#build-release-bmi2#src#CMakeFiles#chesso_engine.dir#search.cpp.gcda`
-— and looks it up under the same name on the way back in. Two build directories
-give two different object paths, so every lookup misses, every translation unit
-compiles with no profile at all, and the binary is an ordinary `-O3` build wearing
-a PGO label. **That is not hypothetical: it is what the first version of this
-script did, and it measured as PGO being worth zero.** Pass 3 reconfigures the
-same directory.
+-- and looks it up under the same name on the way back in. Two build
+directories give two object paths, every lookup misses, and the binary is an
+ordinary `-O3` build wearing a PGO label, which measures as PGO being worth
+zero. Pass 3 reconfigures the same directory.
 
 **`-Wmissing-profile` is the check that catches it, so nothing silences it
-tree-wide.** Under `-Werror` a missing profile stops the build, which is the right
-outcome — a binary that quietly is not profile-guided is worse than one that does
-not build. Blanket-silencing it was the first version of `cmake/pgo.cmake` and it
-is what let the two-directory bug hide. Exactly two translation units are exempt,
-by name, because the engine binary references none of their symbols: the linker
-never pulls their objects out of the static library, their gcov constructors
-never run and no `.gcda` can be written for them by any workload. Every caller
-of `src/search_params.cpp` sits inside `#ifdef CHESSO_TUNE` (in `command_uci`
-and `command_setoption`, `src/chesso.cpp`); `src/leaf_walk.cpp` is called by
-`datagen` and `test_leaf_walk` and by no engine binary, though the `SRCS` glob
-compiles it into `chesso_engine`. Eight of the ten `.cpp` files in `src/` get a
-profile, the error stays live for all eight, and eight is the `profile files`
-count the script prints after its workload. A new file in `src/` that no engine
-binary links stops pass 3 the same way, and is exempted in `cmake/pgo.cmake`
-only for the same reason.
+tree-wide.** Under `-Werror` a missing profile stops the build: a binary that
+quietly is not profile-guided is worse than one that does not build. Exactly
+two translation units are exempt, by name in `cmake/pgo.cmake`, because no
+engine binary references their symbols, so no workload can write a `.gcda` for
+them: every caller of `src/search_params.cpp` sits inside `#ifdef CHESSO_TUNE`
+(in `command_uci` and `command_setoption`, `src/chesso.cpp`), and
+`src/leaf_walk.cpp` is called by `datagen` and `test_leaf_walk` alone, though
+the `SRCS` glob compiles it into `chesso_engine`. The other eight `.cpp` files
+in `src/` get a profile, and eight is the `profile files` count the script
+prints after its workload. A new file in `src/` that no engine binary links
+stops pass 3 the same way, and is exempted only for the same reason.
 
-**Release builds work again from S302 (2026-10-30).** From S082's commit, which
-added `src/leaf_walk.cpp`, until S302 named it beside `src/search_params.cpp`,
-pass 3 stopped on it with `-Werror=missing-profile` and no release binary could
-be built; S274's, 2026-10-12, is the last on record before the gap. S302 ran
-`portable`, `bmi2` and `avx2` through all three passes, and each binary's
-`chesso bench` total equals `build/`'s.
-
-**The workload is the part that decides whether PGO is worth anything.** It is a
-fixed-depth search — depth 10, `PGO_DEPTH` overrides — over **400 positions, 16
-from each of the 25 values of the phase column `adocs/data/S018_raw.tsv`
-recorded**, the engine's own `game_phase()` under that file's phase weights;
-the file is 13522 positions chesso actually reached in 210 of its own games.
-The script prints the workload's size as it runs: the
-sum over the positions of the last `info ... nodes` each search reports, and
-the instrumented pass's wall time. It moves with every change to the search;
-on 2026-10-12 at `298788b` (S274) it read 21219197 nodes in 20 s. Two things
-it is deliberately not:
+**The workload decides whether PGO is worth anything.** It is a fixed-depth
+search, depth 10 (`PGO_DEPTH`, default `10`), over 400 positions: the first 16
+in file order (`PGO_PER_PHASE`, default `16`) of each of the 25 values of the
+phase column `adocs/data/S018_raw.tsv` recorded, the engine's own `game_phase()`
+under that file's phase weights. The file is 13522 positions chesso reached in
+210 of its own games. The script prints the workload's size, the sum over the
+positions of the last `info ... nodes` each search reports, and the pass's wall
+time; both move with every change to the search. It is deliberately:
 
 - **not perft.** perft measures generate, make and unmake. It never evaluates,
   never orders a move and never probes the table, so a profile taken from it
   would tell the compiler that three quarters of the hot code is cold.
 - **not one position.** The branch that matters in an endgame is not the branch
-  that matters in a middlegame. Stratifying by phase is what stops the middlegame
-  answering for the endgame, the same sampling `adocs/data/S021_aspiration_sweep.py`
-  uses and for the same reason.
+  that matters in a middlegame. Stratifying by phase stops the middlegame
+  answering for the endgame, the same sampling
+  `adocs/data/S021_aspiration_sweep.py` uses for the same reason.
+- **serial, through one process**, against DEC-050's default: concurrent
+  instrumented processes would finish sooner, but `.gcda` merge-on-exit would
+  then depend on the scheduler and the profile would stop being a function of
+  the source tree. One process also leaves the transposition table warm across
+  positions, the regime a game's later moves search in.
 
-It runs serially through one process, which is a choice against DEC-050's
-default: twelve concurrent instrumented processes would finish in a twelfth of
-the time, but `.gcda` merge-on-exit would then depend on the scheduler and the
-profile would stop being a function of the source tree. One process also leaves
-the transposition table warm across positions, which is the regime a game's
-later moves search in.
+The driver waits for `bestmove` between positions, which is not optional:
+"Wait for `bestmove` when you script it" below.
 
-The driver waits for `bestmove` between positions and that is not optional — see
-"Wait for `bestmove` when you script it" below. The first version of it did not,
-and the 400-position workload finished in under a second having profiled a
-depth-1 tree.
+What it buys, measured on 2026-08-19 at `20d058a` (S104): on 400 positions the
+profile was not trained on, the arch flag made the search 12.6 % faster and the
+profile 5.0 % more, +18.22 % for the shipping build in all. Time a
+profile-guided binary on positions it was not trained on: a timing on its own
+workload is not a measurement of it. The same run over the 400 training
+positions read +18.65 %, so the overfit is 0.43 points. The node count is
+identical, so the two binaries play identical games and no SPRT is owed
+(DEC-083).
 
-**What it bought, measured 2026-08-19 against `20d058a`.** One interleaved run,
-10 rotating triples of base / arch-only / arch+PGO so a first-or-last bias
-cancels, each run 400 positions at depth 10 **that the profile was not trained
-on** — timing a profile-guided binary on its own workload is not a measurement of
-it:
-
-```
-base (no arch flag, no PGO)   median 17.409s   spread 6.70 %
-bmi2, no PGO                  median 15.432s   +12.62 %   CI +11.19 .. +14.06
-bmi2 + PGO, what ships        median 14.722s   +18.22 %   CI +16.19 .. +20.28
-```
-
-Ratio 0.8459 geometric mean, paired **t −21.90** over 10 pairs. The arch flag is
-+12.62 % and the profile the remaining **+4.98 %**. At the published 1.43 Elo per
-percent that is **+26.1 Elo — a conversion, not a verdict**, and DEC-083 is why no
-SPRT is owed: the node count is identical, so the two binaries play identical
-games and a match between them measures nothing but the clock.
-
-**The overfit is small and was checked rather than assumed.** The same run over
-the 400 *training* positions reads +18.65 % (CI +18.47 .. +18.83) for the shipping
-build against +18.22 % held out — 0.43 points. That run also shows what a quiet
-machine looks like: spread 0.45 % against 6.70 % on the held-out run an hour
-earlier. **The pairing is what carries the result, not the timer.**
-
-Machine resolution beside it, same session: `bench_movegen` **814.3 ms** for 12 M
-perft nodes, **resolution 0.2 %**, spread 0.5 %; `bench_eval` **53.90 ns a call,
-resolution 0.2 %**, spread 3.9 %.
-
-`build_release.sh` builds `--target chesso` and nothing else, so the release
-directories carry no test binaries. To run the suite against the binary that
-ships, build the rest of that directory first — the tests are not profile-guided,
-only `chesso_engine` and `chesso` are, so this adds nothing to what ships:
+To run the suite against the binary that ships, build the rest of that
+directory first. The tests are not profile-guided, only `chesso_engine` and
+`chesso` are, so this adds nothing to what ships:
 
 ```bash
 cmake --build build-release-bmi2 -j12 && ctest --test-dir build-release-bmi2 -L fast
 ```
 
-## The tune build
+### The tune build
 
-`-DCHESSO_TUNE=ON`. Every parameter in `src/search_params.hpp` stops being an
-`inline constexpr int` the compiler folds and becomes a variable settable over
-UCI. S073 built it so the hand-tunes then planned, S068 and S039, and the SPSA driver S084
-need one build rather than one build per point measured. S068 is done and used it
-for exactly one thing — node counts and suite runs, never a strength number,
-which is the rule immediately below. The sweeps in `adocs/data/S033_rfp_*.sh`
-recompiled per point with `-DRFP_MARGIN=$margin`, which
-`2026-08-16_plan_review-F04` found no longer builds; `setoption` replaces it and
-the scripts are historical evidence, not a method to re-run.
+`-DCHESSO_TUNE=ON`, `build-tune/`. Every parameter in `src/search_params.hpp`
+stops being an `inline constexpr int` the compiler folds and becomes a variable
+settable over UCI, so a sweep or an SPSA run needs one build, not one build per
+point.
 
 **It is not the release binary and no strength number is ever taken on it.** A
-constant the compiler folds is not the same code as a variable it must load, and
-the difference shows up in a timed match rather than in a node count. S085 is
-where a tuned value comes back and is measured by an SPRT of the **shipping**
-build carrying it.
+constant the compiler folds is not the same code as a variable it must load,
+and the difference shows in a timed match rather than in a node count. A tuned
+value comes back to the **shipping** build and is measured there by SPRT.
 
 ```bash
 cmake --build build-tune -j12
@@ -512,14 +352,16 @@ cmake --build build-tune -j12
 setoption name RfpMargin value 120
 ```
 
-The parameters, their defaults and their ranges are the table in `MANUAL.md`. An
-out-of-range value is refused rather than clamped
-(`src/search_params.hpp`, `search_param_set`), and so is a name that is not in
-the table.
+The parameters, their defaults and their ranges are the table in `MANUAL.md`.
+Configure says which build you have:
 
-**Both refusals are observable since S137, and this paragraph said otherwise
-twice before that.** Each one prints a single `info string` line on stdout, in
-the tune build only:
+```
+-- Tune build ON: the search parameters are UCI options. NOT the release binary
+-- Tune build OFF
+```
+
+**A refused search parameter is reported, in the tune build only**, as one
+`info string` line on stdout (DEC-093):
 
 ```
 info string refused [<name>] value <value>, outside [<min>, <max>]
@@ -527,63 +369,44 @@ info string refused [<name>] value <value>, not an integer, range [<min>, <max>]
 info string refused [<name>], unknown option
 ```
 
-A legal value prints nothing, which is what makes a line evidence rather than
-narration. The whole value has to be an integer: `0x50`, `120.9` and `12x` are
-refused rather than read up to the first character that does not fit, which is
-what `std::stoi` did until the review of S137's own diff. `Use Book`, `Hash` and
-`Threads` are outside all of this — their handlers are the release build's, so a
-bad value for one of them is still log-only, which under `NDEBUG` is nothing.
-`Book File` is the one exception S172 added: a book it cannot load is reported
-as `info string book [<path>] not loaded: <why>` in both builds, because the
-value is a path a person typed and silence there reads as success.
+An out-of-range value is refused rather than clamped (`src/search_params.hpp`,
+`search_param_set`). The whole value has to be an integer: `0x50`, `120.9` and
+`12x` are refused, not read up to the first character that does not fit. An
+option name is matched without case, so `rfpmargin` is `RfpMargin`. A legal
+value prints nothing, which is what makes a line evidence rather than narration.
+The five options that are not search parameters keep their handlers in both
+builds: `Hash` refuses a value that is not a whole integer, or that no `long
+long` holds (`info string refused [Hash] ...`), and clamps one outside its
+range; `Book File` reports a book it cannot load as `info string book [<path>]
+not loaded: <why>`; `OwnBook` and `Best Book Move` take `true` or `false`, in
+any case, and ignore anything else without a word; `Threads` other than 1 is
+logged only, which under `NDEBUG` is nothing. In the release build an unknown
+name is ignored without a word.
 
-Until S137 the refusal went to `LOG_W` — `if (false) std::clog` under `NDEBUG`
-(`src/log.hpp`), and `build-tune` is a Release build — so a tuner that sent an
-impossible value or misspelled a name played its games against a compiled
-default and could not tell. DEC-093.
-
-There is still **no readback**: `uci` re-prints each parameter's compiled
-default, not its live value.
+There is **no readback**: `uci` re-prints each parameter's compiled default,
+not its live value.
 
 ```
 setoption name RfpMargin value 120
-uci                     # still prints "default 75"
+uci                     # prints the compiled default, not 120
 ```
 
-So the confirmation a value was taken is the absence of a refusal line plus the
-node count below, not a query. `tools/spsa_driver.py` clamps every value itself
-regardless — a driver that depends on the engine refusing correctly has moved
-its own correctness into the thing it is measuring.
-
-It works, and this is the measurement rather than the claim. The midgame
-position of `tools/search_bench.py` at depth 9, driven over UCI on
-`build-tune`, **re-measured at S137's commit**: **164302 nodes at `RfpMargin`
-75, 223857 at 100, 474204 at 300, 742729 at 2000**, best move `c3d5`
-throughout, and 164302 again with no `setoption` sent at all. 164302 is what
-the release build reports, to the node — 75 is the shipping default since S068
-(2026-08-17), and the 100 figure was the one that matched before that step.
-
-**Those numbers move with the search and this paragraph has been stale once.**
-It read 213509 / 292313 / 549374 / 917971 from S068's completing commit until
-2026-08-19 — correct when written, and wrong by the time it was next read,
-because every step that changes the tree changes it and none of them came here.
-Which step first broke it is not recorded and was not dug out; S021 and S094
-both moved the release count. A number in this file is a claim about the
-current binary, so re-measure it rather than quote it, the same way
-`search_bench.py`'s own figures below carry the commit they were taken at.
+So the evidence that a value was taken is the absence of a refusal line plus a
+node count that moves. `tools/search_bench.py` sends no `setoption`, so the
+check is driven over UCI by hand: start `./build-tune/src/chesso`, send `uci`,
+the `setoption`, `position fen` of the midgame position in
+`tools/search_bench.py`'s `POSITIONS` and `go depth 9`, read up to `bestmove`
+and take the last `info ... nodes`; then the same with no `setoption`. With
+nothing sent the tune build counted the release build's nodes when S073 and S137
+measured it; no test holds that. `tools/spsa_driver.py` makes the same check per
+axis (`probe_nodes`), and clamps every value itself rather than depend on the
+engine refusing correctly.
 
 **Wait for `bestmove` when you script it.** `go` runs on its own thread, so
 `printf 'go depth 9\nquit\n' | ./build-tune/src/chesso` sends `quit` into a
-running search and reports the depth-1 count — 283 nodes on that position, from
-a search that was cut off rather than finished. `tools/search_bench.py` reads
-until `bestmove` and is the shape to copy.
-
-Configure time says which one you have:
-
-```
--- Tune build ON: the search parameters are UCI options. NOT the release binary
--- Tune build OFF
-```
+running search and reports the count of a search cut off part way, not
+finished. `tools/search_bench.py` reads until `bestmove` and is the shape to
+copy.
 
 Two things about it are held by tests rather than by care:
 
@@ -596,21 +419,18 @@ Two things about it are held by tests rather than by care:
   default to the value that ships, so a step that changes one says so in the
   same commit.
 - Every `setoption` rebuilds whatever was derived from a parameter.
-  `lmr_table` is built once from `LMR_BASE` and `LMR_DIVISOR`, so a setter that
+  `lmr_table` is built from `LMR_BASE` and `LMR_DIVISOR`, so a setter that
   moved a coefficient and left the table alone would report success and change
-  nothing; `search_lmr_reduction_probe()` exists in the tune build for the test
-  that would catch it.
+  nothing; the test reads the table through `search_lmr_reduction_probe()`.
 
-`test_uci_surface` grows one expected option line per parameter under
-`CHESSO_TUNE` and requires `MANUAL.md` to document every name, so a parameter
-added here cannot reach a tuner undocumented. The release build's three golden
-option lines are asserted to still be exactly three.
+`test_uci_surface` expects one option line per parameter under `CHESSO_TUNE`
+and requires `MANUAL.md` to document every name, so a parameter added here
+cannot reach a tuner undocumented. The release build's option lines are
+asserted to be exactly its five.
 
-Neutrality, measured at S073's commit against `e78faed`, all three positions at
-depth 9 and both configurations: **292313 / 1026739 / 103001 nodes, best moves
-`c3d5` / `e2a6` / `d7c8q`**, identical for `build` before the change, `build`
-after it, and `build-tune` with no `setoption` sent. That is INV-6 discharged;
-no SPRT is owed.
+`adocs/data/S033_rfp_*.sh` recompile per point with `-DRFP_MARGIN`, which no
+longer builds: they are evidence, not a method to re-run; `setoption` on this
+build replaces them.
 
 ## Tune search parameters with SPSA
 
@@ -4961,21 +4781,157 @@ its own guard with it.
 ./clang-format.sh --check   # dry run, non-zero if anything is unformatted
 ```
 
-Pins clang-format major version 23 and refuses to run on anything else,
-deliberately: clang-format changes its output between major versions and an
-unpinned formatter rewrites files nobody touched. Override with
-`CLANG_FORMAT_MAJOR=15 ./clang-format.sh --check`.
+Run it from the repository root. Any argument but `--check` prints the usage
+and **exits 0**, so a mistyped `--chek` reads green: check the spelling. It pins
+clang-format's major version, 23, and refuses to run on any other,
+deliberately: clang-format changes its output between major versions, and an
+unpinned formatter rewrites files nobody touched. `CLANG_FORMAT_MAJOR`
+overrides the pin. **The workstation has 22**, so there
+`export CLANG_FORMAT_MAJOR=22` first, also before `tools/gate.sh` and
+`tools/gate_extra.sh`, which do not override it; a detached run needs it
+exported in the command that starts it (DEC-146).
 
-Covers every `.c .cc .cpp .h .hpp .hh` file git reports as tracked **or
-untracked and not ignored** — `git ls-files --cached --others
---exclude-standard`. So a source file you have just written is checked before it
-is staged, which is the whole of S054: until then the selection was
-`git ls-files` with no flags, the index only, and a step that added a file got a
-vacuous pass for exactly the files it added. `--exclude-standard` is what keeps
-the generated sources under `build*/` and the checked-out engine copies under
-`.ref-builds/` out, so those stay unformatted; a file the index still names but
-the worktree no longer has is skipped rather than handed to clang-format, which
-cannot open it. `test_clang_format_script` holds all of that.
+It covers every `.c .cc .cpp .h .hpp .hh` file git reports as tracked **or
+untracked and not ignored**, `git ls-files --cached --others
+--exclude-standard`, so a source file you have just written is checked before it
+is staged (S054). `--exclude-standard` keeps the generated sources under
+`build*/` and the engine copies under `.ref-builds/` out. `adocs/` is never
+formatted, tracked or not: an emitted header kept there is evidence because it
+is byte for byte what the tool wrote (S075). Nor is `tests/third_party/`, a
+dependency's own release file whose sha256
+`tests/third_party/nlohmann/THIRD_PARTY.md` states (S229). A file the index
+still names but the worktree no longer has is skipped rather than handed to
+clang-format, which cannot open it. `test_clang_format_script` holds all of
+that.
+
+The root `.clang-format-ignore` holds no pattern, on purpose: clang-format reads
+only the nearest such file above each file it checks, so this one keeps one in
+a directory above the checkout from taking a file out of the check. Do not
+delete it as empty and add no pattern to it; case 70 of
+`tests/test_gate_script.sh` is red on either (S404).
+
+## Code style of the engine (`src/`)
+
+Read this before editing `src/`. These rules hold the code that ends in the
+engine; tests and tools do not end in it and are outside them. They are the
+owner's (DEC-408, which quotes his request and his rules in his words): rules 1
+to 12 are the refactor proposal's twelve as he accepted them, and 13 to 15
+state his 2025 lines on the branch `bitboard`, his answers and his words. His
+2025 lines are the reference, "uno spunto, una direzione", and "se lo riesci a
+migliorare e' meglio". Each rule names one line of `src/` at `2f874677` that it
+keeps and one that it removes or changes; `adocs/data/S423_refactor_analysis.md`
+has the counts by file and the proof each class of change owes.
+
+1. **Format.** `.clang-format` and `./clang-format.sh --check` decide layout.
+   Keeps: `src/data_structures.hpp:34` `// clang-format off` above the FEN
+   constants (his, 2025). Removes: `src/eval_tables.hpp:77`, a second
+   `// clang-format off` while the one at line 15 is still open, and the extra
+   `on` at 206: directives that change nothing.
+2. **Names.** snake_case; types end in `_t`; enum values, macros and scalar
+   constants UPPER; tables lower; "color", never "colour".
+   Keeps: `src/bb_tables.hpp:192` `castling_rights =`. Removes:
+   `src/bitboard.hpp:127` `bb_t pinned_pieces(..., int colour);`.
+3. **Plain data.** A `struct` with public fields, and free functions. No
+   `class`, `virtual`, `namespace`, `enum class` or smart pointer, so a
+   file-local name is `static`.
+   Keeps: `src/bitboard.cpp:768` `struct castling_rook_t`. Removes:
+   `src/bitboard.hpp:203` `enum class repetition_kind_t`,
+   `src/transposition_table.cpp:14` `namespace`, and `src/log.hpp:52` `class
+   stopwatch_t` (his 2025 line; his words ask for no objects where none is
+   needed).
+4. **Pointers.** Engine state is passed by pointer.
+   Keeps: `src/bitboard.cpp:1897` `bool load_FEN(const std::string& FEN,
+   game_t* game, std::string* reason)`. Removes:
+   `src/transposition_table.cpp:123` `int tt_worth(const tt_entry_t& entry,
+   uint16_t now)`.
+5. **Tables over branches.** A table indexed by color, piece or square in
+   place of a branch, where the table is not slower; a template only where a
+   gain measured above DEC-266's floor needs it.
+   Keeps: `src/bitboard.cpp:1048` `board->castling &
+   castling_rights[move.from] & castling_rights[move.to]`. Removes:
+   `src/bitboard.cpp:31` `&board->bitboards[(color == WHITE) ? W_PAWN :
+   B_PAWN]`.
+6. **No lambda** but a thread's body.
+   Keeps: `src/chesso.cpp:2304` `search_thread = std::thread([search_options]()
+   {`. Removes: `src/evaluation.cpp:942` `const auto all = [pawns](bb_t need)
+   {`.
+7. **One loop form each**, over a bitboard and over the pieces. Over the
+   pieces it is his 2025 form.
+   Keeps: `src/bitboard.cpp:749` `for (int piece = W_PAWN; piece <= B_KING;
+   ++piece) {`. Removes: `src/bitboard.cpp:3264` `for (int piece = 0; piece <
+   12; ++piece) {`.
+8. **Errors.** Bad input is logged with `LOG_E` and refused; an invariant is
+   an `assert`; a check that no input reaches goes.
+   Keeps: `src/bitboard.cpp:1908` `LOG_E << "Bad FEN string: " << FEN <<
+   END_E;` (his, 2025). Removes: `src/bitboard.cpp:2128` `if
+   (half_move.size() < 1) {` (`split_string` yields no empty section).
+9. **Headers** hold declarations, structs, constants and inline hot helpers;
+   their comments follow rule 10.
+   Keeps: `src/bitboard.hpp:13` `const bb_tables_t* game_tables();` under its
+   three-line comment. Removes: the 94-line comment block at
+   `src/evaluation.hpp:870`.
+10. **Comments** say what the code cannot: an encoding, a format rule, a
+    hazard, a bound that is not obvious. One to three lines. No step,
+    decision or audit id, no history, no measurement, no Markdown, no
+    commented-out code; history lives in `adocs/`. The Polyglot table's
+    source and splitmix64's dedication, which the provenance record cites in
+    place, stay.
+    Keeps: `src/search.cpp:108` `0 is not "no previous move" to the index
+    arithmetic, it is the real (W_PAWN, a8) cell` (the `S222.` before it
+    goes). Removes: `src/utils.cpp:147` `// res += piece_to_char(piece);`.
+11. **Length.** A function over 150 lines is a search routine or a parser,
+    and reads as labelled stages. The evaluation's term functions keep their
+    structure until phase two.
+    Keeps: `src/bitboard.cpp:1897` `load_FEN`, a parser of 527 lines.
+    Removes: `src/search.cpp:1591` `negamax_at` as 1810 lines with no stage
+    labels.
+12. **Simple.** Simpler wins over cleverer; faster wins over plainer only
+    when measured (DEC-266).
+    Keeps: `src/bitboard.cpp:36` `if (tables->knight_attacks[index] &
+    pieces[1]) { return true; }`. Removes: `src/evaluation.cpp:3774`
+    `std::conditional_t<collect, king_danger_t, no_danger_t>`.
+13. **Constants.** A scalar constant is `constexpr` and UPPER, as his 2025
+    `static constexpr int MIN`; his `#define` move and bit macros stay.
+    Keeps: `src/data_structures.hpp:155` `#define MOVE_FROM(move)`. Removes:
+    `src/evaluation.cpp:207` `static constexpr bool trace_build = true;` (a
+    lower-case scalar).
+14. **The owner's answers.** Test- and tool-only code that moves cleanly
+    goes to a support library the tests and tools link; the evaluation's
+    and the search's probes stay in the engine. `data_structures.hpp` stays
+    one header. His dead debug helpers go; `print_nice_board` and
+    `print_move` stay. The zero-weight evaluation terms stay. No step alters
+    play.
+    Keeps: `src/search.cpp:283` `int search_lmr_reduction_probe(` and
+    `src/evaluation.cpp:308` `doubled_file_mg` (all zero). Removes:
+    `src/utils.cpp:160` `std::string print_bboard(bb_t board)`.
+15. **Comments move with their code.** A commit that changes code fixes the
+    comments on it in the same commit.
+    Keeps: `src/transposition_table.cpp:122` `// What replacement weighs an
+    entry at: its depth, less what its age costs.`, still true when rule 4
+    changes the line below it. Removes: `src/eval_tables.hpp:63` `A pawn
+    priced at 78`: the pawn is 84 at line 17; the value moved and its
+    comment did not.
+
+What each class of change proves before it lands -- object code
+byte-identical for a comment-only commit (`tools/object_identity.py`), INV-6
+for a behaviour-neutral change, DEC-266's floor for a speed claim -- is in
+`adocs/data/S423_refactor_analysis.md` under "The proofs".
+
+The comment-only proof, at `nice -n 19` (four builds of the engine):
+
+```bash
+python3 -B tools/object_identity.py --scratch .tuning/oi HEAD~1 HEAD
+python3 -B tools/object_identity.py --scratch .tuning/oi HEAD --worktree
+```
+
+`--scratch` names a directory that does not exist or is empty. Both sides are
+built at one path with no git repository visible, release and tune; exit 0
+and `OBJECT-IDENTITY: identical` when every object matches and every `src/`
+file whose text differs has the same tokens without its comments, 1 naming
+what differs, 2 when it cannot answer. Its docstring lists what it cannot
+see: the Debug build, where each `assert` carries its line. The fast test
+`test_object_identity` holds it to planted one-token changes and to a unit
+built on one side only.
 
 ## Measure
 

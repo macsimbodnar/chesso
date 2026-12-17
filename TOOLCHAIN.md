@@ -539,7 +539,7 @@ way and 301620 with a driver that waits for `bestmove` — a factor of 228.
 
 **And that half was already written down**, which is the sharpest thing about
 this finding: `DEV_MANUAL.md`'s tune-build section has carried "Wait for
-`bestmove` when you script it" with its own 283-node example since S073. The
+`bestmove` when you script it" since S073. The
 trap was known for the engine being *measured* and unwritten for the oracle
 being *asked* — and the oracle is the one the agent is forbidden to
 second-guess, so a wrong answer from it is the one that survives. Two documents,

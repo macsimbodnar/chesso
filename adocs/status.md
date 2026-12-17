@@ -24,6 +24,8 @@ Updated: 2026-12-17, by hand, at S409's close.
   (`adocs/data/S426_sprt.sh`, DEC-447): one SPRT of 12 to 20 hours decides the weights. The match waits for Q1, since S457's fit was made under today's weights.
 - **S385**, the provenance audit before the version: (1) to (5) read at `7f54092`; (6) is owed at the commit S392
   names.
+- **S435**, `DEV_MANUAL.md` rewritten in the order a newcomer works, without per-step history (DEC-409 (2)): part one
+  of four is in the tree, the head, Build, Format and the code rules; then Test; Measure, Play, Rate; Tune, Tools.
 - **S403**, the gate on the MacBook's bash 3.2: owes items (13), S420's form and times, (14), `test_tuner_gradient`
   in Debug and Release on a tree holding S422, and (15), `test_ledger`'s time for S458. All need a day session on the
   MacBook.
