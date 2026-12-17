@@ -1444,7 +1444,7 @@ case's), the B1 paragraph of `S083_tuner_preconditions.cpp`, `S101_gradient_rows
 sentence that its section 2 read libstdc++'s draw), and `adocs/data/README.md`'s `S102_b1_reading.cpp` row.
 `S102_b1_reading.cpp` and its `.txt` keep "for the owner's ruling": that is what they were, and this file says what
 the ruling was. **`adocs/data/README.md` gains the two rows for `S102_clamp_options.cpp` and `.txt`**, the debt
-`status.md` named, a row for `S102_rebase_goldens.txt`, and a dated sentence on the phase 1 table's own heading.
+`git show a68d02b9:adocs/status.md` named, a row for `S102_rebase_goldens.txt`, and a dated sentence on the phase 1 table's own heading.
 
 ### Every golden, old against new, each by its own script (DEC-142)
 

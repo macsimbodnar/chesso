@@ -400,7 +400,7 @@ by full-batch Adam at lr 1 (`tools/tuner_optimiser.hpp` `adam_update`), reportin
 20 reports without a new held-out best or at the 20000-epoch cap, escalated to 80000 (DEC-345). Every step holds the
 seven gauges and, under `--hold-levels`, S121's eight mobility levels, and copies the ties (`tools/tuner_optimiser.hpp`
 `fit_step`); `tools/feature_audit.cpp` proves the design's rank and null space before a fit. A family's terms are
-screened on held-out loss and shipped by one SPRT (DEC-259). The latest run, S126's (*record*, `adocs/status.md`):
+screened on held-out loss and shipped by one SPRT (DEC-259). The latest run, S126's (*record*, `git show a68d02b9:adocs/status.md`, 2026-12-01 18:25 to 19:40):
 1131 free columns of rank 1084 on 6290136 rows of 137618 games, K 1.2240, two margin rounds (275, then 325), a
 patience stop at the best epoch 4000, held-out 0.084846 to 0.081738, in about an hour.
 
@@ -462,7 +462,7 @@ S134, "the better answer to a ridge than a penalty that biases every other colum
 S126's fit shows a second ridge"). Early stopping on the held-out set is the only brake on a direction the data does
 not determine, beside the ties, freezes, gauges and levels that remove the ones the audit names.
 
-**What the record now shows** (*record*, `adocs/status.md`, S126's movement report): 50 columns moved by 200 or more
+**What the record now shows** (*record*, `git show a68d02b9:adocs/status.md`, 2026-12-01 19:40, S126's movement report): 50 columns moved by 200 or more
 and 12 by 400 or more at flat held-out gain -- `mobility_queen_mg[25..27]` from 79 to 1502 and the endgame half from
 -22 to -980, a king square of the middlegame table from 661 to -55, `ks_curve_mg`'s constant from -96 to -670. These
 are thin cells (a queen attacking 25 or more squares) and near-collinear groups, walked by an optimiser that pays
@@ -505,7 +505,7 @@ once per corpus; S122's regenerated corpus's set has stopped every fit and decid
 re-run screen, S124's screens and parts, and S126's fit and its margin rounds. Since DEC-344 (1) and DEC-371 (1) a
 fresh sample of games is read beside it, deciding only as a guard.
 
-**What the record shows** (*record*, `adocs/status.md`, S126's guard reading): the refit's gain reads +0.002852 +/-
+**What the record shows** (*record*, `git show a68d02b9:adocs/status.md`, 2026-12-01 19:40, S126's guard reading): the refit's gain reads +0.002852 +/-
 0.000133 on the fixed set at its own K, +0.002197 +/- 0.000127 on HEAD's 12000 fresh games, and +0.002274 +/- 0.000123
 on S122's side sample, fresh games of the corpus's own engine. The two fresh sets agree; the fixed set reads 25 to
 30 % higher, and against HEAD's games the difference, 0.000655, is past the 0.000474 DEC-371 (1) allowed.

@@ -21,3 +21,13 @@ form (DEC-409 (1) and (4)); the manual-paragraph line is S419's proposal, put to
 
 After S432, whose file the test must read green; before S435, S436 and S437, whose rewrites it binds and whose
 diff carries its rule lines. Agent work: one fast test and a paragraph; no machine beyond the gate.
+
+## Amendment, 2026-12-16 (DEC-446 (4), by the coordinator)
+
+DEC-440 to DEC-445 were written in the long form after DEC-409 (4) set the short form from DEC-406 on, and stay
+as committed. For accept (2), as written, those six entries carry `Context:`, `Rejected:` or `Consequences:`
+fields and the test would fail on the tree. DEC-446 (4) names them as the test's only exceptions: the test lists
+the six ids at its site with DEC-446 as the decision that sets them, holds every other entry from DEC-406 on to
+the short form, and is red on a planted long entry numbered DEC-446 or later. Accept (2)'s wording is unchanged;
+the exception list is the reading DEC-446 gives it, and accept (3)'s "passes on the tree S432 leaves" is read
+with it.

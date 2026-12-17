@@ -638,7 +638,7 @@ measurement (R14).
 | R4 | step + rule generalising DEC-116, `anchors.py` committed | S192, DEC-142 |
 | R5 | one step | S193 |
 | R6 | step with an environment-variable seed | S194 |
-| R7 | **refused for this machine**: the workstation returns soon; the calibration is its first run | F10 `accepted`, DEC-139; parked in `status.md`; DEC-143 |
+| R7 | **refused for this machine**: the workstation returns soon; the calibration is its first run | F10 `accepted`, DEC-139; parked in `status.md` until S198 closed it; DEC-143 |
 | R8 | step; the keys join S179 | S195, S179 amended |
 | R9 | tool + TESTS-rule line | S196, DEC-141 |
 | R10 | script + cadence rule | S197, DEC-141 |
@@ -718,7 +718,7 @@ re-derivation (F03).
 it a golden and the script that re-derives it; `adocs/data/S154_floor_margin_sweep.py`
 is the pattern and DEC-116 the rule for one of them. (b) `.tuning/anchors.py`
 or its equivalent is committed, so the piece anchors are re-derivable from
-the repository (`status.md` has parked this since 2026-08-23) -- S192 committed
+the repository (`status.md` parked this from 2026-08-23) -- S192 committed
 it as `adocs/data/S192_anchors.py`. (c)
 `tests/test_engine.cpp` "the iteration loop scales its soft limit by the
 history it counted" asserts the scaling on a constructed stability history, not

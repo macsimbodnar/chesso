@@ -11,7 +11,7 @@ done:
 
 ## Why
 
-S102's phase-1 fast check, recorded in `status.md` and not acted on: `ADAGRAD_HOLD_STEP` and `CLAMP_PUSH` are
+S102's phase-1 fast check, recorded in `git show a68d02b9:adocs/status.md` (2026-12-01 02:30) and not acted on: `ADAGRAD_HOLD_STEP` and `CLAMP_PUSH` are
 rule-picked by their scripts with thin margins (the hold case's smallest plain walk 0.1133, 11 times its floor; the
 clamp case 1.72e-7 against 2e-7; the factor case 8.31e-7, 1.20 under its bound), and `tests/test_tuner_box.sh`
 hard-codes `tail -n 37` for the blocks appended after the factors, so the next block appended reads the wrong values.

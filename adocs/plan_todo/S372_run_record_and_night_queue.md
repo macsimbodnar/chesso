@@ -41,7 +41,7 @@ and then its harness SPRT. S152's two gauntlets, the third chain the study names
 ## Choices left open (DEC-265)
 
 **(a) What holds the runner. The coordinator's.** *Why asked:* the study names "a held compile lock
-(`.tuning/coord/NO_COMPILE`)" as a stop. That file is up for the whole of every match today (`adocs/status.md`,
+(`.tuning/coord/NO_COMPILE`)" as a stop. That file is up for the whole of every match today (`git show a68d02b9:adocs/status.md`,
 2026-12-02 18:01), and no tool reads it (`tools/`, `fastchess.sh`, `rating.sh`). Read literally, the runner would
 never start a chain's second stage. *Options:* **A**, a hold file of the runner's own, which the coordinator creates
 to stop the list after the stage in flight; NO_COMPILE keeps its meaning, up for the whole list. Costs one more file;
@@ -77,7 +77,7 @@ none are counted apart, and say whether the list rather than the queue is the li
 - **Price:** about 1.5 agent days, S347's day and half a day more; gates only on the machine, in compile windows
   (the study, section 15 and proposal 2).
 - **Class:** filler, agent-only. It owns no run; the runner's first launch is the coordinator's, with a real list.
-- **Not before** S152's last run has been read: no build, no suite and no commit until then (`adocs/status.md`,
+- **Not before** S152's last run has been read: no build, no suite and no commit until then (`git show a68d02b9:adocs/status.md`,
   2026-12-02 18:01). **Never lands while** a run that `fastchess.sh` or `rating.sh` serves is in flight, S126's SPRT
   first among them.
 - **Shares files** with S361, S363, S370 and S371 (`fastchess.sh`'s and `rating.sh`'s exit paths and launch form)

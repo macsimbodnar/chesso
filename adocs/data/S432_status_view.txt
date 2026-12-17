@@ -1,0 +1,141 @@
+commit a68d02b93f8816debd0f220cee13c31e983a7031
+S419 read 2f874677
+new the index
+
+## 1. The questions
+
+blocks asking the owner at a68d02b9: 109
+  read by S419 at 2f874677 (its inventory, section 6): 80
+  ruled here: 29, written after S419 read the file or asking only by the wider pattern
+
+line	section	ruling	target	why
+13	2026-12-16 22:28	open	Q1	whether S457 is played before the release, carried or dropped
+19	2026-12-16 22:28	open	Q2	chesso-s126r's removal waits for his word
+20	2026-12-16 22:28	open	Q1	Q1 and Q2; DEC-442 to DEC-445 on the line of reversible rulings; the push is his to do
+27	2026-12-11 23:35	reverse	DEC-444	the coordinator's, on the reversible line; what it leaves him is Q1
+33	2026-12-11 23:35	open	Q1	the same question
+39	2026-12-11 23:08	reverse	trap -p INT HUP	the trap advice corrected to bash 3.2's reading by the coordinator's ruling, no decision
+45	2026-12-11 23:08	todo	T1, T2	the MacBook session for S403 and the push
+51	2026-12-11 21:19	reverse	DEC-443	the coordinator's, his to reverse
+60	2026-12-11 20:07	reverse	DEC-442	the coordinator's, his to reverse
+63	2026-12-11 20:07	open	Q3	(1) the reversible line; (2) Q3; (3) his to do; (4) Q4 and the points of 2026-12-11 15:00
+74	2026-12-11 19:50	open	Q4	the pin Q4; the trap advice corrected since (the coordinator's ruling); test_ledger by DEC-446 (1); the Mac's local notes and its stash his to do
+83	2026-12-11 15:00	open	Q4	(1) Q4; (2) corrected since by the coordinator's ruling; (3) DEC-446 (1); (4) and (5) his to do
+84	2026-12-11 15:00	answered	DEC-440	its text holds: while the workstation works are independent of its sequence
+89	2026-12-11, on t	open	Q4	R9 answered by DEC-440 (5); the pin no machine runs is Q4
+91	2026-12-11, on t	answered	DEC-446	its text holds: still reads it above nine tenths of its limit
+92	2026-12-11, on t	answered	DEC-440	its text holds: while the workstation works are independent of its sequence
+98	2026-12-11 09:53	reverse	DEC-423	the coordinator's, his to reverse; the pin question it fed is DEC-424
+99	2026-12-11 09:53	answered	DEC-424	its text holds: risposta e' A ma rivalutare dopo
+100	2026-12-11 09:53	none	-	names the owner's archive as a place; asks nothing
+107	2026-12-11 03:24	later	L9	one mutation pass instead of two, at S388's start; S447 and S448 are L7
+127	2026-12-10 23:21	none	-	quotes the owner's words of DEC-408; asks nothing
+129	2026-12-10 23:21	later	L7	the checkpoint at S446
+131	2026-12-10 23:21	later	L7	tools/support/ is his to overturn at the checkpoint
+147	2026-12-10 21:38	later	L8	S437's second group lands only on a yes naming each
+148	2026-12-10 21:38	none	-	S419's own summary of its section 6, re-read as SECTION6
+158	2026-12-10 21:10	answered	DEC-440	its text holds: The reds are fixed first and the record is committed on the Mac after
+223	2026-12-09 04:45	todo	T5	the I/O pressure: no cause found, only if it comes back
+607	2026-12-06 14:44	none	-	a file under the run directory is left until the owner's word: the standing rule on removals (DEC-401 (4)), nothing asked
+2257	2026-11-12 06:10	answered	DEC-360	its text holds: Asked on 2026-11-11, the owner answered on 2026-11-12
+
+S419's rulings judged otherwise here:
+
+key	ruling	target	why
+Nothing is asked of the owner by S412.	later	L10	S419 ruled it by DEC-411 to DEC-413, none of which rules the perft sources' terms; S412's excludes leave them the owner's
+
+Later items whose source is a step file, at a68d02b9:
+
+L11	adocs/plan_todo/S392_the_cut.md	holds: the transition decision, drafted for the owner and recorded with his word
+
+S419's residue (section 6), re-read at a68d02b9:
+
+item	ruling	target	why
+1	answered	DEC-360	S267's early reading: he left it to the coordinator, which took it; S419 read no answer
+2 mop-up	answered	DEC-365	he left it to the coordinator, which kept mop-up at zero; DEC-381 reopened it and S369 shipped it
+2 replay	answered	DEC-446	never answered by him; ruled under his delegation, nothing being left to choose
+3 trainer	later	L1	phase two's first question (DEC-384 (5))
+3 C6n	later	L2	phase two's, beside the trainer (DEC-377 (6))
+4	later	L3	money or hardware, asked once at S389's pre-registration
+5 Mac session	todo	T2	S403's items (13) and (14)
+5 commit.cleanup	todo	T3	read unset on the Mac on 2026-12-10 (S403); kept unset
+5 S413	todo	T3	the doctest URL check after the pull, as the developer manual describes
+5 README	todo	T4	his file clones by an SSH URL
+5 I/O	todo	T5	no cause found; only if it comes back
+6	answered	DEC-446	the half-limit aim is no rule; the bar for any test or part is nine tenths of its limit
+7	answered	DEC-424	both pins kept
+7 again	later	L4	DEC-424 (2): looked at again after the next boundary that plays both
+8	later	L5	the bishop-and-knight term, with S431
+9	later	L6	S127's phase, when the first network ships
+S437	later	L8	the rule files' diff
+checkpoint	later	L7	the refactor's checkpoint, S446
+
+Decisions from DEC-406 on, as the new tree holds them:
+
+decision	role
+DEC-406	the owner's: S407's question and the flat clause (route 4)
+DEC-407	the owner's: an agent's model and effort outside coding
+DEC-408	the owner's: the refactor; its checkpoint is L7
+DEC-409	the owner's: documents and data; (1) is this step
+DEC-410	the owner's: the gate-test series ends
+DEC-411	the owner's: S385's questions 1, 2, 3, 5, 6 and D-a, D-b, D-d, D-e
+DEC-412	the owner's: S385's D-c and question 4
+DEC-413	the owner's: S385's question 7
+DEC-414	the owner's: S406's two questions
+DEC-415	the owner's: S380's question, the sixteen anchors
+DEC-416	the owner's: DEC-394 (9)'s three
+DEC-417	the owner's: S345's two questions; the bishop-and-knight term's place is L5
+DEC-418	the owner's: S373's choice (a)
+DEC-419	the owner's: DEC-398 to DEC-404 ratified
+DEC-420	the owner's: S416's proposal (a)
+DEC-421	the owner's: S418's proposals
+DEC-422	coordinator's, his to reverse
+DEC-423	coordinator's, his to reverse
+DEC-424	the owner's: the drift pins; looked at again is L4
+DEC-440	the owner's: S403's two questions of 2026-12-10 and four more; the pin is left open, Q4
+DEC-441	the owner's: S440's R7 and R11
+DEC-442	coordinator's, his to reverse; the rule for two machines is Q3
+DEC-443	coordinator's, his to reverse
+DEC-444	coordinator's, his to reverse; S457's start is Q1
+DEC-445	coordinator's, his to reverse; S457's start is Q1
+DEC-446	coordinator's, his to reverse; rules test_ledger's split, the half-limit aim and S124's part A; keeps DEC-440 to DEC-445 long
+
+The list in the new file (the index):
+
+id	kind	what
+Q1	open	S457: played before the release, carried to phase three, or dropped; if carried, its files
+Q2	open	the worktree chesso-s126r and its branch removed or kept
+Q3	open	how two machines give out step and decision ids
+Q4	open	the format check's pinned major, 23, which no machine runs
+L1	later	the network's trainer and its dependency, at phase two
+L2	later	the generation's node budget, at phase two
+L3	later	money or hardware for measurement, at S389's pre-registration
+L4	later	the two drift pins, after the next boundary that plays both
+L5	later	the bishop-and-knight term, with S431
+L6	later	S127's phase, when the first network ships
+L7	later	the refactor's checkpoint, S446
+L8	later	S437's diff and its second group
+L9	later	one full mutation pass instead of two, at S388's start
+L10	later	the terms of the perft fixtures' sources, with S385 (6) before the cut
+L11	later	S392's transition decision, recorded with his word
+T1	todo	the push
+T2	todo	the MacBook's day session: S403 (13), (14), S458's first reading
+T3	todo	the MacBook's stash, local notes, commit.cleanup and the doctest URL check
+T4	todo	his README's SSH URL
+T5	todo	the I/O pressure, only if it comes back
+R	reverse	DEC-422, DEC-423, DEC-442, DEC-443, DEC-444, DEC-445, DEC-446
+
+## 2. What the cut drops
+
+data: named by the old file 122, not by the new 120
+step: named by the old file 208, not by the new 162
+decision: named by the old file 139, not by the new 101
+hex: named by the old file 102, not by the new 67
+
+named by no other tracked file at a68d02b9: 4
+
+kind	name	class
+commit	18481a4f	commit of 2026-12-11: git log holds it
+commit	5489c25	commit of 2026-11-06: git log holds it
+commit	77ecb6f	commit of 2026-08-23: git log holds it
+commit	eed6817	commit of 2026-11-12: git log holds it

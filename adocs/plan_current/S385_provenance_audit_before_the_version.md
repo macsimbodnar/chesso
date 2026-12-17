@@ -13,7 +13,7 @@ done:
 
 The COPYING rule covers the whole tree, and the version is the first time the tree leaves the project as a named
 thing. No decision covers `tests/doctest`, `tests/third_party/nlohmann` or `UCI.txt` (found by the close-out's
-triage of 2026-12-02 and by `status.md` of 2026-12-03); the book's CC0 licence was checked by S146, S219's survey
+triage of 2026-12-02 and by `git show a68d02b9:adocs/status.md`'s sections of 2026-12-03); the book's CC0 licence was checked by S146, S219's survey
 and the 2026-09-10 audit, and DEC-131 records that every game is a draw and every line 16 plies deep, but no record
 states what the games' tags say (corrected by S385's second and third readings: this sentence first said the licence
 was nowhere checked, then that nobody had read what the games are); the list extracts under `adocs/data/` are

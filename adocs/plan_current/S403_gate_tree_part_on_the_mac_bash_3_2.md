@@ -577,3 +577,11 @@ at the merge. Nothing above is changed.
   GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1`, a form bash 3.2 has; no BSD tool is added. Each output and
   exit is recorded under `adocs/data/` beside the others and named in the step file. A red outcome, or a `gpg`
   start counted in (b), comes back to the coordinator before the Mac's next gated commit, as (4) does.
+
+## Amendment, 2026-12-17 (S432, DEC-446 (1), by the coordinator), placed after S420's (13)
+
+One item added for the next day session on the MacBook; nothing above is changed.
+
+- (15) for S458's accept (1) (DEC-446 (1)): (13)(c)'s `test_ledger` time in each build, read inside the fast
+  label as the gate runs it, with `pmset -g ps`'s power-source line beside each; every time at or below 54 s and
+  S458 closes on the reading. The commit count is S458's, taken on the workstation.

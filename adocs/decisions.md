@@ -20265,3 +20265,22 @@ Consequences: S457's step file lands in `plan_todo/` with these clauses cited by
               figures. `adocs/data/S358_hold.tsv`'s rows are re-worded in the commit that closes S126 and lands this
               decision: the `s126` row holds S126's run folder whole while S457 is open. The next decision is
               DEC-446.
+
+## DEC-446  2026-12-16  Three of the owner's open points ruled: `test_ledger` is split only if the MacBook still reads it near its limit, a test is split above nine tenths of its limit, part A is not replayed; DEC-440 to DEC-445 stay in the long form
+Tags:         tests, timeout, macbook, decisions, owner-delegation, s458, s415, s403, s420, s124, s434, s432, dec-440,
+              dec-363, dec-364, dec-409, dec-171
+Decision:     By the coordinator under the owner's delegation, 2026-12-16, and his to reverse; S432 took the three
+              points off his list. (1) `test_ledger`, read at 54.7 to 54.9 s of its 60 s on the MacBook on battery
+              (`adocs/data/S440_suite.txt`), is split into parts by the filler S458, as the owner chose for
+              `test_fastchess_script` (DEC-440 (3)), if the MacBook, in S403's next session and on a tree holding
+              S420, still reads it above nine tenths of its limit; otherwise S458 closes on that reading. No
+              `TIMEOUT` is raised. (2) S415's half-limit aim sets no rule; the bar for any test or part is nine
+              tenths of its limit, and one a machine reads above it is split, the trigger of (1).
+              (3) S124's part A is not replayed for the speed dip DEC-363 kept: S124 has closed (DEC-364) and the
+              evaluation has changed twice since, so a replay would measure an engine that no longer exists. (4)
+              DEC-440 to DEC-445 were written in the long form after DEC-409 (4) set the short form from DEC-406
+              on; they stay as committed, entries being append-only, S434's test names those six ids as its only
+              exceptions, and every entry from DEC-446 on is in the short form.
+Why:          Each point is a working rule inside the owner's delegation and his to reverse at sight: (1) and
+              (2) carry his split of `test_fastchess_script` (DEC-440 (3)) to a test a slow day can push past its
+              limit, and (3) and (4) follow from DEC-364 and the append-only rule.
