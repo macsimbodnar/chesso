@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S365's close.
+Updated: 2026-12-17, by hand, at S399's close.
 
-## Last close: 2026-12-17 11:00, S365
+## Last close: 2026-12-17 11:15, S399
 
-- **S365 closed** (`plan_done/S365_*`): the tuner refuses a number it cannot read whole, by name; audit finding F09
-  closed.
-- **Before it, 2026-12-17:** S455, S456, S398, S411, S461, S382, S383, S460, S459, S393, S348, S438, S353, S354, S433,
-  S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two things to know: a commit
-  that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the
-  MacBook's gate lists one entry as skipped.
+- **S399 closed** (`plan_done/S399_*`): the tuner's and `feature_audit`'s game blocks start where datagen's game id
+  changes; S464 filed.
+- **Before it, 2026-12-17:** S365, S455, S456, S398, S411, S461, S382, S383, S460, S459, S393, S348, S438, S353, S354,
+  S433, S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two things to know: a
+  commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only,
+  so the MacBook's gate lists one entry as skipped.
 
 ## In progress
 
@@ -33,7 +33,7 @@ Updated: 2026-12-17, by hand, at S365's close.
 - **On the machine:** S426's match, at night, after the answer to Q1. The tuner's and the tests' fillers go on beside it; the harness
   batch comes after the match, since it ends in an A/A.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
-- **Next free ids:** S465 and DEC-448; S464 is taken by S399's landing. DEC-425 to DEC-439 stay
+- **Next free ids:** S466 and DEC-448; S465 is taken by S395's landing. DEC-425 to DEC-439 stay
   unallocated (DEC-442).
 
 ## Blocked

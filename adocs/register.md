@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-440 step files, S001 to S463: 374 done, 3 current, 63 todo; 23 ids with no file. 50 done stamps open with no date.
+441 step files, S001 to S464: 375 done, 3 current, 63 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -851,7 +851,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S396 | done | 2026-12-05 | `adocs/data/S368_bounds.py --self-test` kills a model whose mop-up reach forgets the negative... |
 | S397 | done | 2026-12-05 | `adocs/data/S380_causes.py`'s `count` and `counts` refuse scripts that are not HEAD's blobs and... |
 | S398 | done | 2026-12-17 | `tests/test_s380_stage.py`'s `run_path` fails a named check when the launch it waits for never... |
-| S399 | todo | - | `game_starts()` starts the tuner's game blocks where datagen's game id changes as well as where... |
+| S399 | done | 2026-12-17 | `game_starts()` starts the tuner's game blocks where datagen's game id changes as well as where... |
 | S400 | done | 2026-12-06 | `tools/gate.sh` judges the tree a commit will hold: no file the build compiles escapes its tree... |
 | S401 | todo | - | the move picker returns, at every pick, the move it returns today -- the first highest score in... |
 | S402 | todo | - | each slider lookup reads one per-square entry holding its mask, its magic and its shift already... |
@@ -916,6 +916,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S461 | done | 2026-12-17 | `pgn_to_positions` writes a promotion's long-algebraic column with its piece letter, `a7a8q`, as... |
 | S462 | todo | - | `tools/error_profile.py --from-raw` bands a raw file on the phase total it was written under... |
 | S463 | todo | - | `tests/test_s380_stage.py` tells a stage refused by a `chesso` process started after its own... |
+| S464 | todo | - | `parse_line` in `tools/tuner_trace.hpp` reads a row's result and stored phase whole, a finite... |
 
 ## The 25 step ids with no file at 2f87467
 
@@ -947,7 +948,7 @@ Read once by S438 from `decisions.md` and `git log`; "today" is this tree.
 | S317 | no file | DEC-341 | DEC-341: "Their ids stay spent" |
 | S318 | no file | DEC-341 | DEC-341: "Their ids stay spent" |
 | S398 | done | none found | not retired: its file landed later, in 59377168 |
-| S399 | todo | none found | not retired: its file landed later, in d011b158 |
+| S399 | done | none found | not retired: its file landed later, in d011b158 |
 
 Ids with no file today beyond those: none.
 

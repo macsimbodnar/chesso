@@ -402,6 +402,10 @@ struct dataset_t
   std::vector<int16_t> score;
   // The ply each row stands at; the S066 split reads it and nothing else.
   std::vector<uint32_t> ply;
+  // datagen's game id a row, 0 without the column, for the split to cut where
+  // it changes. S399. Filled by load() alone: a dataset built row by row with
+  // append_row() leaves it empty, which game_starts() reads as no ids.
+  std::vector<uint32_t> game;
 
   // S124: the row's two candidate cells, 2 * row the cell if White is the
   // strong side and 2 * row + 1 if Black is, eval_trace::NO_CELL for none.
@@ -854,6 +858,7 @@ struct line_t
   float result = 0.0f;
   int16_t score = 0;
   uint32_t ply = 0;
+  uint32_t game = 0;
 };
 
 
@@ -893,6 +898,11 @@ inline bool parse_line(const std::string& text, line_t* out, std::string* error)
   // rather than guessed at. S066; datagen's ply column, S082.
   if (!tuner_split::row_ply(text, &out->ply)) {
     *error = "no usable ply: the FEN's move number, or datagen's ply column";
+    return false;
+  }
+
+  if (!tuner_split::row_game(text, &out->game)) {
+    *error = "unusable game id column";
     return false;
   }
 
@@ -1019,6 +1029,7 @@ inline bool load(const std::string& path,
 
       append_row(traces[i], parsed[i].result, parsed[i].score, parsed[i].ply,
                  data);
+      data->game.push_back(parsed[i].game);
 
       const size_t row = data->size() - 1;
 

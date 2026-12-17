@@ -9661,6 +9661,19 @@ from a merge. The FEN's move number on its own misses 148, 0.123 %, because a
 game ending with Black to move and the next starting at the same move number is
 no descent in the move number.
 
+**Since S399 a block also starts where `datagen`'s game id changes**, the fifth
+of the seven fields. The ply alone merged 3 pairs of games on S126's L2 corpus,
+132713 blocks for 132716 ids, and 4 on DEC-373's: each a game whose first kept
+row stood above the previous game's last. The id is read for its change only,
+never as a game's name: two pools joined in one file number their games from 0
+alike, so the ply still cuts where the id stays the same, as
+`tools/margin_census.cpp` reads a game. An id that is not a whole number of nine
+digits at most is refused, as the ply column is, and the FEN's move number is
+now read whole too (`test_tuner_split`, "two games under two ids are two blocks
+though the ply rises"). A row without the column reads as id 0, so a
+four-column corpus is cut on the ply alone, as above. The id costs 4 bytes a
+row: 24.3 MB on that corpus's 6064697 rows.
+
 A block is indivisible, so the held-out fraction overshoots `--validation` by up
 to the length of the last block taken: 1100388 rows against the 1100369 asked
 for at seed 1, 10.0002 % against 10 %. The run prints the game count and the

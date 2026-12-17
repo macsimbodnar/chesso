@@ -42,6 +42,13 @@
 //      the same rows are cut in two, which is the precondition
 //  12. the rows of a corpus standing on a position of a fixed held-out set are
 //      counted by position, whatever the clocks say (S082)
+//  13. two games under two ids are two blocks, though the ply rises across
+//      the join (S399)
+//  14. two games under one id are still cut by the ply, as two pools that
+//      number their games from 0 alike are (S399)
+//  15. the game id is read from datagen's fifth field, whole, and a row
+//      without it reads as id 0 (S399)
+//  16. the FEN's move number is read whole or the row refused (S399, for S353)
 //
 // Cases 1 and 2 are the non-vacuity guard. A fixture of one-row games, or one
 // small enough that a row-level split happened to miss every game, would let
@@ -732,6 +739,103 @@ TEST_CASE("a row carrying datagen's ply column is placed by it")
   // Six fields is no datagen row: there is no seventh, and the FEN decides.
   REQUIRE(tuner_split::row_ply(head + "20", &ply));
   CHECK(ply == 22);
+}
+
+
+// S399. A game whose first kept row stands above the previous game's last is
+// no boundary to the ply: 3 such joins on S126's L2 corpus. datagen's id says
+// where it is.
+TEST_CASE("two games under two ids are two blocks though the ply rises")
+{
+  const std::vector<uint32_t> ply = {8, 9, 10, 11};
+  const std::vector<uint32_t> game = {7, 7, 8, 8};
+
+  // The precondition: the ply alone sees one game.
+  std::vector<uint32_t> starts;
+  tuner_split::game_starts(ply, &starts);
+  REQUIRE(starts.size() == 1);
+
+  tuner_split::game_starts(ply, &starts, game);
+  REQUIRE_MESSAGE(starts.size() == 2, "blocks " << starts.size());
+  CHECK(starts[1] == 2);
+}
+
+
+// S399. The id is read for its change, never as a game's name: two pools joined
+// in one file number their games from 0 alike, as tools/margin_census.cpp says.
+TEST_CASE("two games under one id are still cut by the ply")
+{
+  const std::vector<uint32_t> ply = {8, 9, 8, 9};
+  const std::vector<uint32_t> game = {0, 0, 0, 0};
+
+  std::vector<uint32_t> starts;
+  tuner_split::game_starts(ply, &starts, game);
+  REQUIRE_MESSAGE(starts.size() == 2, "blocks " << starts.size());
+  CHECK(starts[1] == 2);
+}
+
+
+// S399. `fen result score phase game ply distance`: the phase and the distance
+// are the same on every row here, so an id read from either is one game.
+TEST_CASE("the game id is read from datagen's fifth field whole")
+{
+  const std::string fen =
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 5";
+  const std::vector<std::string> rows = {
+      fen + "\t1.0\t12\t18\t7\t8\t0", fen + "\t1.0\t12\t18\t7\t9\t0",
+      fen + "\t0.5\t12\t18\t8\t10\t0", fen + "\t0.5\t12\t18\t8\t11\t0"};
+
+  std::vector<uint32_t> ply(rows.size(), 0);
+  std::vector<uint32_t> game(rows.size(), 0);
+
+  for (size_t i = 0; i < rows.size(); ++i) {
+    REQUIRE(tuner_split::row_ply(rows[i], &ply[i]));
+    REQUIRE(tuner_split::row_game(rows[i], &game[i]));
+  }
+
+  CHECK_MESSAGE(
+      game == std::vector<uint32_t>({7, 7, 8, 8}),
+      "ids " << game[0] << " " << game[1] << " " << game[2] << " " << game[3]);
+
+  std::vector<uint32_t> starts;
+  tuner_split::game_starts(ply, &starts, game);
+  CHECK_MESSAGE(starts.size() == 2, "blocks " << starts.size());
+
+  // No column: the four-column format, and six fields, where row_ply() reads
+  // the FEN. Id 0, so the ply alone cuts.
+  uint32_t id = 99;
+  CHECK(tuner_split::row_game(fen + "\t1.0\t12\t18", &id));
+  CHECK(id == 0);
+  id = 99;
+  CHECK(tuner_split::row_game(fen + "\t1.0\t12\t18\t7\t8", &id));
+  CHECK(id == 0);
+
+  // Refused as the ply column is: a game cut on a misread id is cut wrong.
+  for (const std::string bad :
+       {"", "x", "7x", "-1", "+7", " 7", "1234567890"}) {
+    CHECK_MESSAGE(
+        !tuner_split::row_game(fen + "\t1.0\t12\t18\t" + bad + "\t8\t0", &id),
+        "taken: '" << bad << "'");
+  }
+}
+
+
+// S399, for S353. atoi() stopped at the first bad character, took a sign and is
+// undefined past INT_MAX; the move number is read whole now, as the ply column.
+TEST_CASE("a FEN move number is read whole or refused")
+{
+  const std::string head =
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 ";
+  uint32_t ply = 0;
+
+  // Nine digits, the most read.
+  REQUIRE(tuner_split::row_ply(head + "999999999\t1.0\t12\t18", &ply));
+  CHECK(ply == 1999999996u);
+
+  for (const std::string bad : {"5x", "+5", "1234567890", "99999999999"}) {
+    CHECK_MESSAGE(!tuner_split::row_ply(head + bad + "\t1.0\t12\t18", &ply),
+                  "taken: '" << bad << "'");
+  }
 }
 
 

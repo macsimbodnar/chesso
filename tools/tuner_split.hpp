@@ -11,8 +11,8 @@
 // measures memorisation, not generalisation.
 //
 // The split is cut between games instead. The cut needs to know where one game
-// ends and the next begins, and the corpus carries no game id, so the boundary
-// is reconstructed from the FEN: the ply a position stands at,
+// ends and the next begins, and the four-column corpus carries no game id, so
+// the boundary is reconstructed from the FEN: the ply a position stands at,
 // `2 * (fullmove - 1) + (black to move)`, **strictly increases** with every
 // move played, so within one game it can only go up. A row whose ply does not
 // advance on its predecessor cannot belong to the same game.
@@ -75,6 +75,16 @@
 // kept for every later fit and screen. The two must share no position, so
 // shared_positions() below counts the corpus rows standing on one of the
 // set's, and the tuner refuses a count above zero.
+//
+// AND THE GAME ID, S399. A row of datagen's carries its game's id as its
+// fifth field, and a block also starts where that id changes. The ply alone
+// merged 3 pairs of games on S126's L2 corpus, 132713 blocks for 132716 ids,
+// each a game whose first kept row stood above the previous game's last. The
+// id is read for its change and never as a game's name: two pools joined in
+// one file number their games from 0 alike, so the ply still cuts under one
+// id, as tools/margin_census.cpp reads a game. A row without the column reads
+// as id 0, so a corpus without ids is cut on the ply alone and the merge above
+// is still possible there.
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -98,24 +108,42 @@ inline uint32_t ply_index(uint32_t fullmove, bool black_to_move)
 { return 2 * (fullmove - 1) + (black_to_move ? 1 : 0); }
 
 
-// The sixth tab-separated field of a row that has at least seven: datagen's
-// `fen result score phase game ply distance` since S082, whose sixth is the
-// sampled position's ply. False for a shorter row, which carries no such
-// column.
-inline bool sampled_ply_field(const std::string& line, std::string* text)
+// Tab-separated field `column`, counted from 0, of a row that has at least
+// seven: datagen's `fen result score phase game ply distance` since S082,
+// whose fifth is the game id and sixth the sampled position's ply. False for a
+// shorter row, which carries neither column.
+inline bool datagen_field(const std::string& line,
+                          int column,
+                          std::string* text)
 {
+  if (std::count(line.begin(), line.end(), '\t') < 6) { return false; }
+
   size_t start = 0;
 
-  for (int field = 0; field < 5; ++field) {
-    const size_t tab = line.find('\t', start);
-    if (tab == std::string::npos) { return false; }
-    start = tab + 1;
+  for (int field = 0; field < column; ++field) {
+    start = line.find('\t', start) + 1;
   }
 
-  const size_t end = line.find('\t', start);
-  if (end == std::string::npos) { return false; }
+  *text = line.substr(start, line.find('\t', start) - start);
+  return true;
+}
 
-  *text = line.substr(start, end - start);
+
+// A whole decimal number. Nine digits at most: every ply, move number and game
+// id a corpus holds, and nothing that wraps. False on anything else, a sign or
+// a trailing character included, where atoi() read a prefix.
+inline bool whole_number(const std::string& text, uint32_t* number)
+{
+  if (text.empty() || text.size() > 9) { return false; }
+
+  uint32_t value = 0;
+
+  for (const char digit : text) {
+    if (digit < '0' || digit > '9') { return false; }
+    value = value * 10 + static_cast<uint32_t>(digit - '0');
+  }
+
+  *number = value;
   return true;
 }
 
@@ -127,7 +155,7 @@ inline bool sampled_ply_field(const std::string& line, std::string* text)
 // is not a whole decimal number: the FEN of such a row may be a leaf, plies
 // past where the game stood, and is no fallback. Any other row is placed by
 // its FEN's move number and side to move, the four-column format's only
-// reading of where it stood.
+// reading of where it stood, the move number read whole too (S399).
 //
 // The whole row is re-split here rather than taking the pieces load() already
 // parsed, so that the tuner and the test walk the same parser over the same
@@ -137,20 +165,7 @@ inline bool row_ply(const std::string& line, uint32_t* ply)
 {
   std::string column;
 
-  if (sampled_ply_field(line, &column)) {
-    // Nine digits at most: every ply a game reaches, and nothing that wraps.
-    if (column.empty() || column.size() > 9) { return false; }
-
-    uint32_t value = 0;
-
-    for (const char digit : column) {
-      if (digit < '0' || digit > '9') { return false; }
-      value = value * 10 + static_cast<uint32_t>(digit - '0');
-    }
-
-    *ply = value;
-    return true;
-  }
+  if (datagen_field(line, 5, &column)) { return whole_number(column, ply); }
 
   const size_t tab = line.find('\t');
   const std::string fen =
@@ -165,20 +180,36 @@ inline bool row_ply(const std::string& line, uint32_t* ply)
 
   if (field[1] != "w" && field[1] != "b") { return false; }
 
-  const int fullmove = atoi(field[5].c_str());
+  uint32_t fullmove = 0;
 
-  if (fullmove < 1) { return false; }
+  if (!whole_number(field[5], &fullmove) || fullmove < 1) { return false; }
 
-  *ply = ply_index(static_cast<uint32_t>(fullmove), field[1] == "b");
+  *ply = ply_index(fullmove, field[1] == "b");
+  return true;
+}
+
+
+// The game id of one row, datagen's fifth field, read whole as the ply column
+// beside it is; 0 for a row without the column. False on an id that is not a
+// whole number. S399.
+inline bool row_game(const std::string& line, uint32_t* game)
+{
+  std::string column;
+
+  if (datagen_field(line, 4, &column)) { return whole_number(column, game); }
+
+  *game = 0;
   return true;
 }
 
 
 // The first row of each block, in file order. A block is one game, or two
-// adjacent games the ply could not tell apart -- see the header comment for why
-// the second case is safe.
+// adjacent games under one id the ply could not tell apart -- see the header
+// comment for why the second case is safe. `game` holds a row's id, or is
+// empty, which cuts on the ply alone.
 inline void game_starts(const std::vector<uint32_t>& ply,
-                        std::vector<uint32_t>* starts)
+                        std::vector<uint32_t>* starts,
+                        const std::vector<uint32_t>& game = {})
 {
   starts->clear();
 
@@ -187,7 +218,9 @@ inline void game_starts(const std::vector<uint32_t>& ply,
   starts->push_back(0);
 
   for (size_t i = 1; i < ply.size(); ++i) {
-    if (ply[i] <= ply[i - 1]) { starts->push_back(static_cast<uint32_t>(i)); }
+    if (ply[i] <= ply[i - 1] || (!game.empty() && game[i] != game[i - 1])) {
+      starts->push_back(static_cast<uint32_t>(i));
+    }
   }
 }
 

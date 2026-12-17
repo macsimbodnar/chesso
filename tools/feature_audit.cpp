@@ -1899,7 +1899,7 @@ int main(int argc, char** argv)
     // S125 for its family's (adocs/data/S125_screen.py ties) under another.
     {
       std::vector<uint32_t> starts;
-      tuner_split::game_starts(data.ply, &starts);
+      tuner_split::game_starts(data.ply, &starts, data.game);
 
       const auto support = [&](uint32_t first, uint32_t last,
                                const char* heading) {

@@ -1206,7 +1206,7 @@ int main(int argc, char** argv)
   // nothing of the corpus is held out and every row trains; the blocks are
   // still counted, for the header.
   std::vector<uint32_t> starts;
-  tuner_split::game_starts(data.ply, &starts);
+  tuner_split::game_starts(data.ply, &starts, data.game);
 
   std::vector<uint32_t> index;
   size_t train_count = 0;
