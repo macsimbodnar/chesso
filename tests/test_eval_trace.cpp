@@ -1450,3 +1450,96 @@ TEST_CASE("a record the dataset cannot hold is refused and leaves nothing")
   eval_trace::sink = nullptr;
   refused_then_clean("a cell outside the factor's");
 }
+
+
+// S464. `fen result score phase game ply distance`, datagen's row. atof() read
+// the result's longest prefix and passed `nan` through the range test; atoi()
+// read the phase's. Each of the three is refused now, by a reason naming its
+// column.
+TEST_CASE("parse_line refuses a result or phase it cannot read whole")
+{
+  const std::string fen =
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  const auto refused = [&](const std::string& result, const std::string& phase,
+                           const std::string& column) {
+    const std::string row =
+        fen + "\t" + result + "\t17\t" + phase + "\t7\t12\t0";
+    tuner_trace::line_t out;
+    std::string error;
+    CHECK_MESSAGE(!tuner_trace::parse_line(row, &out, &error),
+                  "taken: result '" << result << "', phase '" << phase << "'");
+    CHECK_MESSAGE(error.find(column + " column") != std::string::npos,
+                  "result '" << result << "', phase '" << phase << "': error '"
+                             << error << "'");
+  };
+
+  refused("nan", "18", "result");
+  refused("1.0x", "18", "result");
+  refused("1.0", "18x", "phase");
+}
+
+
+// S464. The rest of what the two columns refuse. atof() took an empty result as
+// 0 and atoi() a phase of `+18` as 18; the phase's range is GAME_PHASE_MAX's.
+TEST_CASE("parse_line refuses a result or a phase out of range")
+{
+  const std::string fen =
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  tuner_trace::line_t out;
+  std::string error;
+
+  for (const std::string bad : {"", "inf", "1.5", "-0.5"}) {
+    error.clear();
+    CHECK_MESSAGE(!tuner_trace::parse_line(
+                      fen + "\t" + bad + "\t17\t18\t7\t12\t0", &out, &error),
+                  "taken: '" << bad << "'");
+    CHECK_MESSAGE(error.find("result column") != std::string::npos,
+                  "result '" << bad << "': error '" << error << "'");
+  }
+
+  for (const std::string& bad : std::vector<std::string>{
+           "", "-1", "+18", std::to_string(GAME_PHASE_MAX + 1)}) {
+    error.clear();
+    CHECK_MESSAGE(!tuner_trace::parse_line(
+                      fen + "\t0.5\t17\t" + bad + "\t7\t12\t0", &out, &error),
+                  "taken: '" << bad << "'");
+    CHECK_MESSAGE(error.find("phase column") != std::string::npos,
+                  "phase '" << bad << "': error '" << error << "'");
+  }
+}
+
+
+// S464. Datagen writes the result as `%.1f` and the phase as `%d`, so its rows
+// read as they did before: every field of the line, the phase at both ends of
+// its range.
+TEST_CASE("parse_line reads datagen's rows as before")
+{
+  const std::string fen =
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  struct case_t
+  {
+    std::string result;
+    float value;
+    int phase;
+  };
+
+  for (const case_t& c : {case_t{"1.0", 1.0f, GAME_PHASE_MAX},
+                          case_t{"0.5", 0.5f, 18}, case_t{"0.0", 0.0f, 0}}) {
+    CAPTURE(c.result);
+    CAPTURE(c.phase);
+    tuner_trace::line_t out;
+    std::string error;
+    const bool parsed =
+        tuner_trace::parse_line(fen + "\t" + c.result + "\t17\t" +
+                                    std::to_string(c.phase) + "\t7\t12\t0",
+                                &out, &error);
+    CHECK_MESSAGE(parsed, "refused: '" << error << "'");
+    if (!parsed) { continue; }
+
+    CHECK(out.fen == fen);
+    CHECK(out.result == c.value);
+    CHECK(out.score == 17);
+    CHECK(out.ply == 12);
+    CHECK(out.game == 7);
+  }
+}

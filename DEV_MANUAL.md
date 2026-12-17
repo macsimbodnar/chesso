@@ -9653,6 +9653,16 @@ at their low end: `datagen --opening-limit -1` discards every opening,
 `--games 0` plays none, and `margin_census --threads 0` is every hardware thread.
 `tests/test_corpus_tool_options.sh` (fast) holds a row per rule and per option.
 
+**A corpus row's result and stored phase are read whole too, since S464.** Until
+then `atof` read a result of `1.0x` as 1 and let `nan` through the range test,
+and `atoi` read a phase of `18x` as 18. Now a result that is not a number in
+[0, 1], or a phase that is not a whole number from 0 to `GAME_PHASE_MAX`, is
+refused, and the load with it, by a reason that names the column: `could not
+load <file>: unusable result column, not a number in [0, 1]: <row>`. `datagen`
+writes the result as `%.1f` and the phase as `%d`, so no corpus it wrote reads
+differently (`test_eval_trace`, "parse_line refuses a result or phase it cannot
+read whole").
+
 **The validation split is cut between games, not between rows.** Without
 `--holdout` (above, S082), `--validation F`
 holds out that fraction of the corpus and `--seed N` seeds the shuffle; what is

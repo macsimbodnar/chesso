@@ -877,12 +877,23 @@ inline bool parse_line(const std::string& text, line_t* out, std::string* error)
     return false;
   }
 
-  const double result = atof(result_text.c_str());
-  const int stored_phase = atoi(phase_text.c_str());
+  // Read whole, as the score is: atof() and atoi() read a prefix, `1.0x` as 1
+  // and `18x` as 18. The range test is written so that a NaN fails it, since
+  // every comparison with NaN is false and `nan` is a number to strtod(). S464.
+  char* end = nullptr;
+  const double result = std::strtod(result_text.c_str(), &end);
 
-  if (result < 0.0 || result > 1.0 || stored_phase < 0 ||
-      stored_phase > GAME_PHASE_MAX) {
-    *error = "result or phase out of range";
+  if (end == result_text.c_str() || *end != '\0' ||
+      !(result >= 0.0 && result <= 1.0)) {
+    *error = "unusable result column, not a number in [0, 1]";
+    return false;
+  }
+
+  uint32_t stored_phase = 0;
+  if (!tuner_split::whole_number(phase_text, &stored_phase) ||
+      stored_phase > static_cast<uint32_t>(GAME_PHASE_MAX)) {
+    *error = "unusable phase column, not a whole number in [0, " +
+             std::to_string(GAME_PHASE_MAX) + "]";
     return false;
   }
 
