@@ -448,7 +448,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-438 step files, S001 to S461: 367 done, 2 current, 69 todo; 23 ids with no file. 50 done stamps open with no date.
+438 step files, S001 to S461: 368 done, 2 current, 68 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -833,7 +833,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S379 | done | 2026-12-05 | where the gauntlet's games are lost, every chess statement from Stockfish or the tablebase: in a... |
 | S380 | done | 2026-12-05 | the nine anchors' disagreement, Cochran's Q 71.80 on 8 df at 10+0.2 and 42.89 at 30+0.6, is... |
 | S381 | done | 2026-12-05 | `tools/gate_extra.sh` takes `OUT` out of the environment once it has read it, so its documented... |
-| S382 | todo | - | `ks_curve_reach` counts the attackers a board `load_FEN` accepts can hold, up to fifteen of one... |
+| S382 | done | 2026-12-17 | `ks_curve_reach` counts the attackers a board `load_FEN` accepts can hold, up to fifteen of one... |
 | S383 | done | 2026-12-17 | `evaluate()`'s result on every board `load_FEN` accepts is either proved at compile time to fit... |
 | S384 | done | 2026-12-05 | `adocs/data/S368_bounds.py --self-test` plants its eight accept (3) headers on a fixed vector... |
 | S385 | current | - | before the version is cut, every file the tree tracks is traced to this project or to a named... |

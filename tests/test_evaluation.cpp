@@ -2459,6 +2459,45 @@ TEST_SUITE("evaluation: packed score")
     }
   }
 
+  // S382, beside psqt_reach's case, the other overflow proof read against
+  // what load_FEN accepts: fifteen men of one type beside a king, all fifteen
+  // counted by the curve as attackers of that type, where a game from the
+  // start holds at most ten knights, bishops or rooks and nine queens. This is
+  // the count `ks_curve_reach` in src/evaluation.cpp bounds the curve's x by.
+  // Counting constructions, each a black king on d5 and fifteen white men of
+  // one type round it whose attacks meet its zone; the incidences are a
+  // geometric count of the attacked zone squares, one piece at a time.
+  TEST_CASE_FIXTURE(eval_fixture_t,
+                    "fifteen men of one type are fifteen curve attackers")
+  {
+    const struct
+    {
+      const char* fen;
+      int type;
+      int incidences;
+    } rings[] = {
+        {"8/1NNNNN2/1N3N2/1N1k1N2/1N3N2/1NNNN3/8/7K b - - 0 1", 0, 30},
+        {"8/1BBBBB2/1B3B2/1B1k1B2/1B3B2/1BBBB3/8/7K b - - 0 1", 1, 30},
+        {"8/8/1RRRRR2/1RRkRR2/1RRRRR2/3R4/8/7K b - - 0 1", 2, 27},
+        {"8/1QQQQQ2/1Q3Q2/1Q1k1Q2/1Q3Q2/1QQQQ3/8/7K b - - 0 1", 3, 62}};
+
+    for (const auto& ring : rings) {
+      CAPTURE(ring.fen);
+      REQUIRE(load_FEN(ring.fen, &game));
+
+      king_danger_t family;
+      king_danger_counts(&game.board, &family);
+
+      for (int type = 0; type < 4; ++type) {
+        CAPTURE(type);
+        CHECK(family.curve[BLACK][KSC_KNIGHT_ATTACKERS + type] ==
+              ((type == ring.type) ? 15 : 0));
+        CHECK(family.curve[WHITE][KSC_KNIGHT_ATTACKERS + type] == 0);
+      }
+      CHECK(family.curve[BLACK][KSC_ZONE_ATTACKS] == ring.incidences);
+    }
+  }
+
   TEST_CASE(
       "addition and multiplication by a signed integer act on both halves")
   {

@@ -735,10 +735,11 @@ def candidate_lines(out, say, last, last_cap):
 
 def headroom_of(header, tree, wide=False):
     """src/evaluation.cpp's two asserts for the header's weights: king safety's
-    packed sum per half, and the curve's x per half. On P6's tree a king's zone
-    and its forward rank are up to 12 squares, so the incidences reach 15 x 12
-    = 180 and not 135 (S122_p6_wide_zone.patch moves the engine's bound the
-    same way; S122's fast check, finding 8)."""
+    packed sum per half, and the curve's x per half by S126_refit.py's
+    CURVE_MOST (15 attackers of a type, S382). On P6's tree a king's zone and
+    its forward rank are up to 12 squares, so the incidences reach 15 x 12 =
+    180 and not 135 (S122_p6_wide_zone.patch moved the engine's bound the same
+    way; S122's fast check, finding 8)."""
     weights = head_weights(tree)
     weights.update(weights_of(open(header).read()))
     for a in FAMILY:
@@ -755,7 +756,9 @@ def headroom_of(header, tree, wide=False):
                 9 * abs(weights[f"ks_defenders_{half}"][0]) +
                 3 * max(abs(v) for v in weights[f"ks_storm_{half}"]))
 
-    most = [1, 10, 10, 10, 9, 180 if wide else 135, 8, 13, 14, 27, 9, 9]
+    # S126_refit.py imports this module, so its counts are imported here, at the call.
+    from S126_refit import CURVE_MOST
+    most = [*CURVE_MOST[:5], 180 if wide else CURVE_MOST[5], *CURVE_MOST[6:]]
     out = {}
     packed = 2 * (16 * (1 + 9) + 4 * 8) * largest + 2 * max(
         family_half("mg"), family_half("eg"))

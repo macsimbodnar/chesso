@@ -1,0 +1,9 @@
+# S382's plants: one input of the curve's middlegame half weighted, every other 0, at the smallest
+# value whose x at fifteen attackers of that type passes 46340 (15 x 3090 = 46350), read by
+# ks_curve_reach's form before S382 (ten of a type, nine queens) and S382's (fifteen of a type).
+# The eg half is the tree's (11817 under S382's form). tree at ca5cc024, its working sources
+# name                          array           value  S382 form  before S382  expected
+curve_knight_between          ks_curve_mg[1]      3090      46350        30900  compiles before S382, fails under S382's form by name; sha256 f3d572ee01651cc13b6d69b8136ead2c6834ab5b652e7ecd80a102ee5a18147f
+curve_bishop_between          ks_curve_mg[2]      3090      46350        30900  compiles before S382, fails under S382's form by name; sha256 0ab0815072551bc3827657cf981e8e2d7adb2340b383bd1b44100ad627267251
+curve_rook_between            ks_curve_mg[3]      3090      46350        30900  compiles before S382, fails under S382's form by name; sha256 fad1f06795f9013c32928082685d1cd5bffe9ceb3fce5bc2845823c0d152e146
+curve_queen_between           ks_curve_mg[4]      3090      46350        27810  compiles before S382, fails under S382's form by name; sha256 b6258582531ee7d7dfde933ee4e8c05ae793b66f49360ba8e44cc7ab8c0f6772

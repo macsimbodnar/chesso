@@ -3255,16 +3255,12 @@ static_assert(2 * (16 * (1 + 9) + 4 * 8) *
                   32767,
               "king safety's packed sum can overflow a 16-bit half");
 
-// The curve's x in one half, one king's, by each input's largest count: the
-// constant 1; a side's 15 men beside its king as attackers, of which at most
-// 10 of a type; 15 attackers on at most 9 zone squares each; the checks'
-// squares as above; 9 weak and 9 defended squares. x is squared in an int, so
-// it has to stay under 46341; the taper's products, under 2^31, follow, the
-// square being at most 1048530 a side. adocs/data/S122_screen.py headroom
-// repeats this for a fitted header before it is pasted.
+// One king's curve x in one half, bounded by each input's largest count: 15
+// attackers of a type, 15 x 9 zone incidences, the checks' squares as above,
+// 9 weak and 9 defended squares.
 static constexpr int ks_curve_reach(const int (&w)[12])
 {
-  constexpr int most[12] = {1, 10, 10, 10, 9, 135, 8, 13, 14, 27, 9, 9};
+  constexpr int most[12] = {1, 15, 15, 15, 15, 135, 8, 13, 14, 27, 9, 9};
   int reach = 0;
   for (int i = 0; i < 12; ++i) {
     reach += most[i] * ((w[i] < 0) ? -w[i] : w[i]);
@@ -3272,6 +3268,9 @@ static constexpr int ks_curve_reach(const int (&w)[12])
   return reach;
 }
 
+// load_FEN accepts one king and 15 other men a color, any 15 of one type, and
+// no move adds a man. x is squared in an int, so it stays under 46341; the
+// square over the divisor, at most 1048533, keeps the taper under 2^31.
 static_assert(std::max(ks_curve_reach(ks_curve_mg),
                        ks_curve_reach(ks_curve_eg)) <= 46340,
               "the king safety curve's x can overflow its square");

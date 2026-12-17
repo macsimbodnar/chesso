@@ -379,6 +379,10 @@ def paste_check(args):
 HALF = 32767
 CURVE_LIMIT = 46340
 INT32 = 2 ** 31 - 1
+# ks_curve_reach's counts, read from the one line of source SNIPPETS holds them to: 15
+# attackers of a type, any 15 men load_FEN accepts beside a king (S382).
+CURVE_MOST_TEXT = "constexpr int most[12] = {1, 15, 15, 15, 15, 135, 8, 13, 14, 27, 9, 9};"
+CURVE_MOST = tuple(int(v) for v in re.findall(r"\d+", CURVE_MOST_TEXT.split("=", 1)[1]))
 SNIPPETS = (
     ("src/eval_tables.hpp", "for (int k = 0; k < 15; ++k) {"),
     ("src/eval_tables.hpp", "lowest[square] = std::max(lowest[square], -table[type][square]);"),
@@ -424,13 +428,12 @@ SNIPPETS = (
     ("src/evaluation.cpp", "static_assert(2 * (16 * (1 + 9) + 4 * 8) *\n"
                            "                          largest_weight(king_safety_mg, king_safety_eg) +\n"
                            "                      2 * std::max(ks_family_half(ks_checks_mg,"),
-    ("src/evaluation.cpp", "constexpr int most[12] = {1, 10, 10, 10, 9, 135, 8, 13, 14, 27, 9, 9};"),
+    ("src/evaluation.cpp", CURVE_MOST_TEXT),
     ("src/evaluation.cpp", "ks_curve_reach(ks_curve_eg)) <= 46340,"),
     ("src/evaluation.hpp", "inline constexpr int ENDGAME_SCALE_ONE = 128;"),
     ("src/evaluation.hpp", "#define GAME_PHASE_MAX 24"),
 )
 MOPUP_REACH = (6, 12, 7)
-CURVE_MOST = (1, 10, 10, 10, 9, 135, 8, 13, 14, 27, 9, 9)
 SCALE_ONE = 128
 PHASE_MAX = 24
 KS_PACKED = 2 * (16 * (1 + 9) + 4 * 8)
