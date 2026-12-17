@@ -1141,6 +1141,12 @@ machine lacks a tool, the code under test is not broken. A skip in the gate's ou
 therefore something to read, not to ignore. The relay test's session, `tests/assets/bare_fen_relay_session.txt`, is rewritten by
 `adocs/data/S272_relay_session.py` from a recorded fastchess log.
 
+**One fast test is Linux only**: `test_hash_allocation` makes the table's
+allocation fail by linking with `--wrap=mmap` and `--wrap=calloc`, which GNU ld
+and lld have and Apple's linker does not. Off Linux the binary is not built and
+its entry prints why and exits 77, so on the MacBook it is listed as skipped
+(S393).
+
 `test_perft`, one of the slow label's two entries with
 `test_tuner_gradient_plants_king_curve`, **exits non-zero on a missing or an
 unparseable asset** and on a mismatch in any of the **nine** columns it reads —

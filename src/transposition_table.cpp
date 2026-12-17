@@ -129,7 +129,7 @@ int tt_worth(const tt_entry_t& entry, uint16_t now)
 }  // namespace
 
 
-void tt_resize(transposition_table_t* tt, size_t megabytes)
+size_t tt_resize(transposition_table_t* tt, size_t megabytes)
 {
   assert(tt != nullptr);
 
@@ -137,38 +137,38 @@ void tt_resize(transposition_table_t* tt, size_t megabytes)
 
   tt_release(tt);
 
-  // Every megabyte asked for, as whole lines. A megabyte is 16384 of them, so
-  // nothing is rounded at all; until S119 the entry count was floored to a
-  // power of two, and Hash 16 used 12 MiB of 24-byte entries.
-  size_t count = (megabytes * 1024 * 1024) / sizeof(tt_cluster_t);
+  // A machine that cannot spare the requested size still has to play, so halve
+  // it in whole megabytes, a size Hash could be set to, and below the minimum
+  // run without a table.
+  size_t granted = megabytes;
 
-  // A machine that cannot spare the requested size still has to play, so keep
-  // halving rather than giving up on the table entirely.
-  while (count > 0) {
-    tt->clusters = static_cast<tt_cluster_t*>(
-        tt_allocate(tt, count * sizeof(tt_cluster_t)));
+  while (granted >= TT_MIN_MB) {
+    tt->clusters =
+        static_cast<tt_cluster_t*>(tt_allocate(tt, granted * 1024 * 1024));
 
     if (tt->clusters != nullptr) { break; }
 
-    LOG_W << "TT allocation of " << count << " clusters failed, halving"
-          << END_W;
-    count /= 2;
+    LOG_W << "TT allocation of " << granted << "MB failed, halving" << END_W;
+    granted /= 2;
   }
 
   if (tt->clusters == nullptr) {
     LOG_E << "Could not allocate a transposition table. Running without one."
           << END_E;
-    return;
+    return 0;
   }
+
+  // Every megabyte granted, as whole lines: a megabyte is 16384 of them.
+  const size_t count = (granted * 1024 * 1024) / sizeof(tt_cluster_t);
 
   tt->cluster_count = count;
   tt->entry_count = count * TT_CLUSTER_ENTRIES;
   tt->generation = 1;  // 1 makes it stable
 
   LOG_I << "TT sized to " << megabytes << "MB (" << count << " clusters, "
-        << tt->entry_count << " entries, "
-        << ((count * sizeof(tt_cluster_t)) / (1024 * 1024)) << "MB used)"
-        << END_I;
+        << tt->entry_count << " entries, " << granted << "MB used)" << END_I;
+
+  return granted;
 }
 
 

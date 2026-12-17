@@ -464,6 +464,25 @@ endforeach()
 # The surface guard reads MANUAL.md out of the source tree.
 add_doctest_target(test_uci_surface)
 
+# S393: a `setoption name Hash` the machine cannot allocate in full says so on
+# stdout. The linker makes the failure: --wrap sends the engine's mmap() and
+# calloc() to the test's own two, which refuse a request over a size the case
+# sets and pass every other to the real one, so the engine runs its shipped
+# code. Apple's linker has no --wrap, so off Linux the entry prints why and
+# exits 77, which ctest lists as skipped rather than passed. Four cases, the
+# largest table 256 MB mapped and never touched, one `go depth 3` and one
+# `go infinite` stopped at once, so it is a fast test like the rest.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+     add_doctest_target(test_hash_allocation)
+     target_link_options(test_hash_allocation PRIVATE
+                         -Wl,--wrap=mmap -Wl,--wrap=calloc)
+else()
+     add_test(NAME test_hash_allocation
+              COMMAND sh -c "echo 'test_hash_allocation: not built, this linker has no --wrap (S393, Linux only)' && exit 77")
+     set_tests_properties(test_hash_allocation PROPERTIES LABELS "fast"
+                          TIMEOUT 60 SKIP_RETURN_CODE 77)
+endif()
+
 # S156: the mined breadth set, scored as a count with a floor. It reads
 # adocs/data/S145_mined_set.tsv out of the source tree.
 #

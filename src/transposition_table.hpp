@@ -68,7 +68,8 @@ inline uint32_t tt_key_of(uint64_t hash)
 
 // Allocates (or reallocates) the table. Must be called before any probe or
 // store; everything else tolerates an unallocated table by doing nothing.
-void tt_resize(transposition_table_t* tt, size_t megabytes);
+// Returns the MB granted, halved from the clamped request, or 0 for none.
+size_t tt_resize(transposition_table_t* tt, size_t megabytes);
 
 void tt_free(transposition_table_t* tt);
 

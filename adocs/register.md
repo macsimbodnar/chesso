@@ -448,7 +448,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-438 step files, S001 to S461: 363 done, 2 current, 73 todo; 23 ids with no file. 50 done stamps open with no date.
+438 step files, S001 to S461: 364 done, 2 current, 72 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -844,7 +844,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S390 | todo | - | `MANUAL.md` opens with the release's notes: what 1.0.0 is, the engine commit and bench, its... |
 | S391 | todo | - | what phase one cost and bought is written in one document whose every figure a script re-derives... |
 | S392 | todo | - | phase one is closed: the release commit carries the local annotated tag `v1.0.0` for the owner... |
-| S393 | todo | - | a `setoption name Hash` inside the advertised range that the machine cannot allocate in full is... |
+| S393 | done | 2026-12-17 | a `setoption name Hash` inside the advertised range that the machine cannot allocate in full is... |
 | S394 | todo | - | the tuner fixture's thin-margin goldens are re-derived by their own scripts on the tree S126... |
 | S395 | todo | - | `datagen`, `feature_audit` and `margin_census` refuse a number they cannot read whole, as S365... |
 | S396 | done | 2026-12-05 | `adocs/data/S368_bounds.py --self-test` kills a model whose mop-up reach forgets the negative... |

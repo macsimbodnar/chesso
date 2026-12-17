@@ -109,6 +109,14 @@ static const std::vector<std::string> expected_refusal_templates = {
     // them before these lines were added (SURFACE).
     "info string refused [Hash] <value>, not an integer",
     "info string refused [Hash] <value>, out of range",
+    // S393: a whole `Hash` value the machine cannot allocate in full, the
+    // table halved or none. MANUAL.md and specs.md described them before these
+    // lines were added (SURFACE). The concrete lines are asserted verbatim in
+    // tests/test_hash_allocation.cpp.
+    "info string refused [Hash] <value>, <asked> MB could not be allocated. "
+    "Using <granted> MB",
+    "info string refused [Hash] <value>, <asked> MB could not be allocated. "
+    "Playing without a transposition table",
     // S176: `position fen` refusals. MANUAL.md and specs.md described them
     // before these lines were added (SURFACE).
     "info string refused [position fen] <fen>, fewer than four fields",

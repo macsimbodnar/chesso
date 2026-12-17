@@ -736,6 +736,27 @@ compiled default and read it as success. There is still no readback: `uci`
 re-prints each parameter's compiled default, not its live value.
 (2026-08-20, S137, DEC-093.)
 
+**A whole `Hash` value the machine cannot allocate in full answers with one
+`info string` line, in both builds, since S393**: `info string refused [Hash]
+<value>, <asked> MB could not be allocated. Using <granted> MB` when a smaller
+table was allocated, and `..., <asked> MB could not be allocated. Playing
+without a transposition table` when none was. `<value>` is the token as sent
+and `<asked>` that value clamped into 1-4096. `src/transposition_table.cpp`
+`tt_resize` halves the size in whole megabytes until an allocation succeeds,
+plays without a table when even 1 MB fails, and returns the megabytes granted,
+0 for none; `command_setoption` in `src/chesso.cpp` prints the line after it
+returns, behind `stop_and_join_search()`, so a running search's `bestmove`
+comes before the line and the reply to the next command after it. A size
+allocated in full prints nothing and is the same table as before, so play,
+`bench` and `tools/search_bench.py` are unchanged. Two shortfalls are still not reported:
+the default table `uci_init()` allocates before any line is read, and an
+allocation the system grants by overcommit and cannot back when the search
+touches its pages (`MANUAL.md`, "Known bugs and limitations").
+`tests/test_hash_allocation.cpp` makes the allocation fail by linking with
+`--wrap=mmap` and `--wrap=calloc`, so no hook is in the engine; it is Linux
+only, and off Linux its ctest entry prints why and is skipped (exit 77).
+(2026-12-17, S393, DEC-171, DEC-394.)
+
 **An option name is compared without regard to case, and so is a check option's
 value.** The protocol requires it -- `UCI.txt`: the name and value of the option
 "should not be case sensitive" -- and until S209 `command_setoption` compared

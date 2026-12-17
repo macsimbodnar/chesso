@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S348's close.
+Updated: 2026-12-17, by hand, at S393's close.
 
-## Last close: 2026-12-17 04:48, S348
+## Last close: 2026-12-17 05:08, S393
 
-- **S348 closed** (`plan_done/S348_*`): the SAN parser returns only the one legal move a token names, or a reason
-  (2026-12-01_adversarial-F01 and F03); 51730 recorded games replayed, none read differently; S461 filed.
-- **Before it, the same night:** S438, `adocs/register.md`, the generated index a commit regenerates when it moves a step
-  or adds a decision; S353 and S354, what the engine reads in a FEN and on a UCI line (S459, S460 filed); S433 and S434,
-  tests that hold the manuals' facts and the size of this section; S428; S351; S432 (DEC-446, S458); S420 (S456).
-  `gate_extra.sh` is owed once over part II's `src/` fillers. S126 closed on 2026-12-16 (DEC-444); S457 waits for Q1.
+- **S393 closed** (`plan_done/S393_*`): a `Hash` the machine cannot allocate in full is reported in one `info string`
+  line; bench 4299093. Its test is Linux only, so the MacBook's gate lists one entry as skipped.
+- **Before it, the same night:** S348, the SAN parser returns only a legal move it names (S461 filed); S438,
+  `adocs/register.md`, the generated index a commit regenerates when it moves a step or adds a decision; S353 and S354,
+  what the engine reads in a FEN and on a UCI line (S459, S460 filed); S433, S434, S428, S351, S432 (DEC-446, S458), S420
+  (S456). `gate_extra.sh` is owed once over part II's `src/` fillers. S126 closed on 2026-12-16 (DEC-444).
 
 ## In progress
 
@@ -28,7 +28,7 @@ Updated: 2026-12-17, by hand, at S348's close.
 
 ## Next
 
-- **On the machine:** part II's `src/` fillers in the Open list's order, S393 first, then the gate's. No strength run is
+- **On the machine:** part II's `src/` fillers in the Open list's order, S459 first, then the gate's. No strength run is
   scheduled.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
 - **Next free ids:** S462 and DEC-447. DEC-425 to DEC-439 stay unallocated (DEC-442).

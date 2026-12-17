@@ -1757,7 +1757,19 @@ bool command_setoption(std::queue<std::string>& args)
       //
       // Reallocating under a live search would free the table it is probing.
       stop_and_join_search();
-      tt_resize(&tt, static_cast<size_t>(std::max<long long>(megabytes, 0)));
+
+      const size_t asked = static_cast<size_t>(
+          std::clamp<long long>(megabytes, TT_MIN_MB, TT_MAX_MB));
+      const size_t granted = tt_resize(&tt, asked);
+      const std::string refused = "info string refused [Hash] " + option_value +
+                                  ", " + STR(asked) +
+                                  " MB could not be allocated. ";
+
+      if (granted == 0) {
+        uci_reply(refused + "Playing without a transposition table");
+      } else if (granted < asked) {
+        uci_reply(refused + "Using " + STR(granted) + " MB");
+      }
     }
   }
 

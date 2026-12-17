@@ -72,7 +72,7 @@ the one it labelled that side with.
 | `OwnBook` | check | `false` | — | play from the engine's own opening book when the position is in it. Only `true` and `false` are recognised; any other value leaves the setting unchanged. Was `Use Book` until S172 |
 | `Book File` | string | `<embedded>` | — | which book. `<embedded>` and an empty value both mean the book compiled into the binary — see "The book it ships with" below; anything else is a path to a Polyglot `.bin`, loaded when the option is set. A file that does not open, is not a whole number of 16-byte entries, or whose keys are not sorted is **refused**, and the engine then plays with no book at all rather than falling back to the built-in one — the refusal and its reason are printed as `info string book [<path>] not loaded: <why>. Playing without a book`. The value runs to the end of the line, so a path with spaces in it needs no quoting; each run of white space in it, a tab included, reads as one space (see "Commands") |
 | `Best Book Move` | check | `false` | — | `false` draws among the position's book moves in proportion to their Polyglot weight; `true` always plays the heaviest entry. Before S172 the draw was uniform and the weight was never read |
-| `Hash` | spin | 16 | 1 to 4096 | transposition table size in MB, clamped into range. Every megabyte is used, as 16384 cache-line clusters of three entries each (S119; until then the entry count was rounded down to a power of two). Not guaranteed when memory is refused — see known bugs. A value that is not an integer in full is **refused** on the UCI channel in every build, and the table keeps the size it had — `0x40`, `64abc` and `12.5` are refused rather than read as 0, 64 and 12, which is what they bought until S209 |
+| `Hash` | spin | 16 | 1 to 4096 | transposition table size in MB, clamped into range. Every megabyte is used, as 16384 cache-line clusters of three entries each (S119; until then the entry count was rounded down to a power of two). When the machine cannot allocate it in full the table is halved in whole megabytes until it can, or dropped when even 1 MB fails, and the engine says so in one `info string` line — see below and known bugs. A value that is not an integer in full is **refused** on the UCI channel in every build, and the table keeps the size it had — `0x40`, `64abc` and `12.5` are refused rather than read as 0, 64 and 12, which is what they bought until S209 |
 | `Threads` | spin | 1 | 1 to 1 | present so GUIs that insist on setting it do not fail. **The search is single-threaded**; any value other than `1` is ignored with a warning in the log |
 
 **An option name is not case sensitive, and neither is a check option's value.**
@@ -102,6 +102,26 @@ those cases are silent; build without `NDEBUG` and they go to stderr. **These
 three options are log-only in every build, including the tune build** — the code
 that handles them is the release build's, and S137 did not touch it. The tune
 build's own options, below, are the exception and answer over UCI.
+
+**A whole `Hash` value the machine cannot allocate in full is reported**, in both
+builds. The engine halves the size in whole megabytes until an allocation
+succeeds and plays with that table; when even 1 MB fails it plays without one.
+Either way the `setoption` prints one line, in one of two shapes:
+
+```
+info string refused [Hash] <value>, <asked> MB could not be allocated. Using <granted> MB
+info string refused [Hash] <value>, <asked> MB could not be allocated. Playing without a transposition table
+```
+
+`<value>` is the token as sent and `<asked>` is that value clamped into 1–4096,
+so `value 100000` on a machine that can map 256 MB but not 512 MB prints `info
+string refused [Hash] 100000, 4096 MB could not be allocated. Using 256 MB`. The
+line is printed before the `setoption` returns, so an `isready` sent after it is
+answered after it; a search running when the `setoption` arrives is stopped
+first, so its `bestmove` comes before the line. A size allocated in full prints
+nothing. `ucinewgame`, `clean-tt` and `bench` clear the table in place and
+allocate nothing. Two shortfalls are not reported — the table allocated at
+start-up and Linux's overcommit — see known bugs.
 
 ### The book it ships with
 
@@ -795,11 +815,17 @@ against d4 and e4 against e5.
   **not** been re-measured against any of these constants. The shape of the
   warning is what to keep: the typical move is close, the tail is wide, and a
   pawn endgame score deserves suspicion.
-- **`Hash` is not honoured when memory is refused.** The value is clamped to
-  1–4096 MB and used whole since S119 (it used to be rounded down to a power
-  of two of entries, so Hash 16 bought 12 MiB). If the allocation fails the
-  engine halves the cluster count and retries, and if every size fails it runs
-  **without a transposition table** rather than refusing to play. Nothing is
-  reported back over UCI in any of these cases; the log records them. A value
-  that is not an integer in full is the one case that *is* reported, since
-  S209 — see the two lines under "Options" above.
+- **`Hash` is not always honoured in full, and two shortfalls are not
+  reported.** The value is clamped to 1–4096 MB and used whole since S119 (it
+  used to be rounded down to a power of two of entries, so Hash 16 bought 12
+  MiB). If the allocation fails the engine halves the size in whole megabytes
+  and retries, and if even 1 MB fails it runs **without a transposition table**
+  rather than refusing to play. A `setoption name Hash` that ends either way
+  says so in one `info string` line (see "Options"). Two cases are still not
+  reported. The 16 MB table allocated at start-up, before any command is read,
+  is halved or dropped the same way without a line on stdout. And an
+  allocation the system grants but cannot back is not a failure the engine
+  sees: Linux overcommits, so a mapping can succeed and run out of memory only
+  when the search touches its pages, and then the out-of-memory killer ends a
+  process instead of the table shrinking. A value that is not an integer in
+  full is reported since S209 — see the two lines under "Options" above.
