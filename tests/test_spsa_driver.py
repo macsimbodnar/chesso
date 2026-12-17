@@ -40,6 +40,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -1143,6 +1144,231 @@ class TestCrashVoid(FakeMatch):
         self.assertIn("trajectory.tsv, engine.snapshot", error)
         self.assert_ends_on(
             drive(["run", self.cfg, "--out", self.out + "_new"]), "SPSA-DONE", 0)
+
+
+# ---------------------------------------------------------------------- S378
+#
+# fastchess ends its engines when it finishes, fails or catches SIGINT, and on
+# nothing else (S371). This fastchess starts two engines, copies of `sleep`
+# named s378-engine, the second deaf to INT, TERM and HUP, then waits to be
+# stopped. It notes every INT, TERM and HUP it gets, and dies of each but an
+# INT under S378_DEAF_INT. Its engines write to /dev/null, as a real engine's
+# stderr goes to fastchess under -log and not to the driver's pipe.
+STUB_FASTCHESS = r'''#!/usr/bin/env python3
+import os, signal, subprocess, time
+rec = os.environ["S378_REC"]
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+def note(signum, frame):
+    with open(os.path.join(rec, "signals"), "a") as fh:
+        fh.write(signal.Signals(signum).name + "\n")
+    if signum == signal.SIGINT and os.environ.get("S378_DEAF_INT"):
+        return
+    signal.signal(signum, signal.SIG_DFL)
+    os.kill(os.getpid(), signum)
+def deaf():
+    for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(s, signal.SIG_IGN)
+for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+    signal.signal(s, note)
+engines = [subprocess.Popen([os.environ["S378_ENGINE"], "300"],
+                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, preexec_fn=f)
+           for f in (None, deaf)]
+with open(os.path.join(rec, "pids.tmp"), "w") as fh:
+    fh.write(" ".join(str(p) for p in [os.getpid()] + [e.pid for e in engines]))
+os.replace(os.path.join(rec, "pids.tmp"), os.path.join(rec, "pids"))
+while True:
+    time.sleep(1)
+'''
+
+ENGINE = "s378-engine"
+
+
+def ps_field(pid, field):
+    return subprocess.run(["ps", "-o", f"{field}=", "-p", str(pid)],
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                          text=True).stdout.strip()
+
+
+def running_as(pid, name):
+    """Alive, no zombie, and still the program `name`, not a PID reused since.
+    The kernel's name for it and not its arguments, which any process sets."""
+    state = ps_field(pid, "stat")
+    return (bool(state) and not state.startswith("Z")
+            and os.path.basename(ps_field(pid, "comm")) == name)
+
+
+class TestTheIterationEndsItsEngines(FakeMatch):
+    """No engine of an iteration's match outlives the driver's marker: not when
+    fastchess dies of a signal, not when the driver is stopped, not when the
+    iteration ends in an error. Each run has a bystander, an s378-engine the
+    test starts in the driver's own process group, deaf to the Ctrl-C that
+    group is sent: it outlives every run, so nothing outside fastchess's group
+    is signalled and nothing is found by its name."""
+
+    def setUp(self):
+        super().setUp()
+        with open(os.path.join(self.dir, "bin", "fastchess"), "w") as fh:
+            fh.write(STUB_FASTCHESS)
+        self.engine_bin = os.path.join(self.dir, "engines", ENGINE)
+        os.makedirs(os.path.dirname(self.engine_bin))
+        shutil.copy(shutil.which("sleep"), self.engine_bin)
+        self.started = []
+        self.children = []
+        self.runs = 0
+
+    def tearDown(self):
+        # What a failing case leaves, by the PIDs it recorded and its name.
+        for pid in self.started:
+            if running_as(pid, ENGINE) or self.stub_runs(pid):
+                os.kill(pid, signal.SIGKILL)
+        for proc in self.children:
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait(timeout=30)
+            if proc.stdout:
+                proc.stdout.close()
+        super().tearDown()
+
+    def stub_runs(self, pid):
+        state = ps_field(pid, "stat")
+        return (bool(state) and not state.startswith("Z")
+                and os.path.join(self.dir, "bin", "fastchess") in ps_field(pid, "args"))
+
+    def start(self, timeout_s=None, **env):
+        """The driver, its fastchess's two engines seen running, a bystander."""
+        self.runs += 1
+        self.out = os.path.join(self.dir, f"run{self.runs}")
+        self.rec = os.path.join(self.dir, f"rec{self.runs}")
+        os.makedirs(self.rec)
+        cfg = self.match_config()
+        if timeout_s:
+            cfg["match"]["timeout_s"] = timeout_s
+        with open(self.cfg, "w") as fh:
+            json.dump(cfg, fh)
+
+        def own_group():
+            os.setpgrp()
+            signal.signal(signal.SIGHUP, signal.SIG_DFL)
+
+        driver = subprocess.Popen(
+            [sys.executable, DRIVER, "run", self.cfg, "--out", self.out],
+            env=dict(self.env, S378_REC=self.rec, S378_ENGINE=self.engine_bin,
+                     **env),
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            preexec_fn=own_group)
+
+        def join_driver():
+            signal.signal(signal.SIGINT, signal.SIG_IGN)
+            os.setpgid(0, driver.pid)
+
+        bystander = subprocess.Popen(
+            [self.engine_bin, "300"], stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            preexec_fn=join_driver)
+        self.children += [driver, bystander]
+        self.started.append(bystander.pid)
+
+        pids = os.path.join(self.rec, "pids")
+        deadline = time.time() + 30
+        while not os.path.exists(pids) and driver.poll() is None \
+                and time.time() < deadline:
+            time.sleep(0.01)
+        self.assertTrue(os.path.exists(pids), "the stub fastchess never started "
+                        "its engines: " + (driver.communicate()[0]
+                                           if driver.poll() is not None else ""))
+        with open(pids) as fh:
+            stub, *engines = [int(x) for x in fh.read().split()]
+        self.started += [stub] + engines
+        # The precondition: S371's first cases passed on engines that never ran.
+        deadline = time.time() + 5
+        while time.time() < deadline and not all(
+                running_as(p, ENGINE) for p in engines + [bystander.pid]):
+            time.sleep(0.05)
+        seen = [p for p in engines + [bystander.pid] if running_as(p, ENGINE)]
+        self.assertEqual(seen, engines + [bystander.pid],
+                         f"not all of {engines} and the bystander {bystander.pid} "
+                         f"were seen running as {ENGINE}, so the case shows nothing")
+        return driver, stub, engines, bystander
+
+    def finish(self, driver):
+        out, _ = driver.communicate(timeout=60)
+        return subprocess.CompletedProcess(driver.args, driver.returncode, out)
+
+    def assert_nothing_left(self, stub, engines, bystander):
+        left = [p for p in engines if running_as(p, ENGINE)]
+        self.assertEqual(left, [], f"engine(s) {left} started by the iteration's "
+                         "fastchess still run after the driver's marker")
+        self.assertFalse(self.stub_runs(stub),
+                         f"fastchess {stub} still runs after the driver's marker")
+        self.assertTrue(running_as(bystander.pid, ENGINE),
+                        f"the bystander {ENGINE} {bystander.pid}, outside the "
+                        "match, did not survive it")
+
+    def signals(self):
+        path = os.path.join(self.rec, "signals")
+        if not os.path.exists(path):
+            return []
+        with open(path) as fh:
+            return fh.read().split()
+
+    def assert_int_first(self):
+        """SIGINT is the one stop on which a real fastchess ends its own
+        engines and saves its state, so a stop of the driver sends it first."""
+        self.assertEqual(self.signals()[:1], ["SIGINT"], self.signals())
+
+    def test_fastchess_dead_of_a_signal(self):
+        for signum in (signal.SIGPIPE, signal.SIGTERM):
+            with self.subTest(signal.Signals(signum).name):
+                driver, stub, engines, bystander = self.start()
+                os.kill(stub, signum)
+                error = self.assert_failed_with(self.finish(driver), "RunError")
+                self.assertIn(f"fastchess exited {-signum}", error)
+                self.assert_nothing_left(stub, engines, bystander)
+
+    def test_the_driver_stopped_by_term_or_hup(self):
+        for signum in (signal.SIGTERM, signal.SIGHUP):
+            with self.subTest(signal.Signals(signum).name):
+                driver, stub, engines, bystander = self.start()
+                os.kill(driver.pid, signum)
+                error = self.assert_failed_with(self.finish(driver), "Terminated",
+                                                status=128 + signum)
+                self.assertIn(signal.Signals(signum).name, error)
+                self.assert_nothing_left(stub, engines, bystander)
+                self.assert_int_first()
+
+    def test_the_driver_stopped_by_ctrl_c(self):
+        # A terminal's Ctrl-C goes to its foreground process group, which is
+        # the driver's.
+        driver, stub, engines, bystander = self.start()
+        os.killpg(driver.pid, signal.SIGINT)
+        self.assert_failed_with(self.finish(driver), "KeyboardInterrupt",
+                                status=130)
+        self.assert_nothing_left(stub, engines, bystander)
+        self.assert_int_first()
+
+    def test_a_second_ctrl_c_does_not_cut_the_ending_short(self):
+        """A fastchess that does not stop on the first SIGINT keeps the driver
+        ending the group for seconds; a second Ctrl-C in them must not leave
+        the group running, now that the terminal's Ctrl-C reaches the driver
+        and no longer fastchess."""
+        driver, stub, engines, bystander = self.start(S378_DEAF_INT="1")
+        os.killpg(driver.pid, signal.SIGINT)
+        deadline = time.time() + 10
+        while "SIGINT" not in self.signals() and time.time() < deadline:
+            time.sleep(0.01)
+        self.assertIn("SIGINT", self.signals(), "fastchess got no SIGINT")
+        os.killpg(driver.pid, signal.SIGINT)
+        self.assert_failed_with(self.finish(driver), "KeyboardInterrupt",
+                                status=130)
+        self.assert_nothing_left(stub, engines, bystander)
+
+    def test_an_iteration_over_its_timeout(self):
+        driver, stub, engines, bystander = self.start(timeout_s=2)
+        error = self.assert_failed_with(self.finish(driver), "RunError")
+        self.assertIn("did not finish inside 2 s", error)
+        self.assert_nothing_left(stub, engines, bystander)
+        self.assert_int_first()
 
 
 if __name__ == "__main__":

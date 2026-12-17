@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S361's close.
+Updated: 2026-12-17, by hand, at S378's close.
 
-## Last close: 2026-12-17 15:25, S361
+## Last close: 2026-12-17 15:52, S378
 
-- **S361 closed** (`plan_done/S361_*`): `fastchess.sh` and `rating.sh` refuse a build that is not plain Release or is
-  older than its sources, and two sides with the same code are an A/A whatever else differs.
-- **Before it, 2026-12-17:** S356, S425, S468, S377, S371, S465, S464, S430, S463, S424, S395, S399, S365 and S455,
-  each in its `plan_done/` file; the older ones are in `git log`. Two things to know: a commit that moves a step or
-  adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the MacBook's gate lists
-  one entry as skipped.
+- **S378 closed** (`plan_done/S378_*`): `tools/spsa_driver.py` ends its match's engines on every way out; stop a lane
+  with TERM or Ctrl-C, never KILL.
+- **Before it, 2026-12-17:** S361, S356, S425, S468, S377, S371, S465, S464, S430, S463, S424, S395, S399, S365 and
+  S455, each in its `plan_done/` file; the older ones are in `git log`. Two things to know: a commit that moves a step
+  or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the MacBook's gate
+  lists one entry as skipped.
 
 ## In progress
 

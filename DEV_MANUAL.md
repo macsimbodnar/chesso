@@ -849,9 +849,8 @@ load, a disk that fills -- prints `ERROR: <type>: <message>`, then
 exited non-zero: that `RunError` carries up to 2000 characters of fastchess's
 stderr on the lines after it, and the marker is still last. SIGTERM and SIGHUP
 (`STOP_SIGNALS`) print `ERROR: Terminated: stopped by SIGTERM` or `SIGHUP` and
-`SPSA-FAILED`, exit 143 or 129, with fastchess killed and reaped and the
-checkpoint at the last whole iteration; fastchess's engines are not signalled by
-the driver, and real ones end on the pipe that closes with it. A SIGHUP the
+`SPSA-FAILED`, exit 143 or 129, with the match ended as below and the
+checkpoint at the last whole iteration. A SIGHUP the
 process inherited ignored, as under `nohup`, stays ignored. Ctrl-C prints `ERROR: KeyboardInterrupt` and the marker, exit
 130. What cannot be caught prints nothing: SIGKILL, a power cut, the
 `--crash-after` test hook (`_exit(9)` on purpose), and a bad command line, which
@@ -860,6 +859,23 @@ marker or end in a traceback: a stop signal inside `failed()` after an
 exception, a SIGHUP between the two restores in `main()`'s `finally`, and any
 stop signal after the `finally` and before `SPSA-DONE`. A watcher still needs
 its process-death exit for all of those (WATCHERS).
+
+**No engine of an iteration outlives it (S378).** fastchess ends its engines
+only when it finishes, fails or catches SIGINT (S371), so the driver starts it
+as a session of its own, which its engines inherit, and ends that group by its
+id, fastchess's PID, never by a name. On every way out of an iteration --
+fastchess done, dead of a signal, over `timeout_s`, or the driver stopped by
+Ctrl-C, TERM or HUP -- `end_match` sends the group SIGINT if fastchess still
+runs, the one stop on which it ends its engines itself, and waits up to two
+seconds; then TERM, two seconds, KILL, as `rating.sh`'s `end_group`. The marker
+comes after the group is empty, so a stop can take up to six seconds. A second
+Ctrl-C or TERM in that time is held and acted on after. A terminal's Ctrl-C
+reaches the driver alone and the driver passes it on. What it cannot end: a KILL
+to the driver, or to its group, leaves fastchess and its engines running in
+their own session, where before S378 a KILL to the group took them with it; stop
+a run with TERM or Ctrl-C, never KILL. `tests/test_spsa_driver.py`'s
+`TestTheIterationEndsItsEngines` holds each way out, with a bystander of the
+engines' name that must outlive the run.
 
 ```bash
 nohup tools/spsa_driver.py run <config.json> --out .spsa/<name> > .spsa/<name>.log 2>&1 &
@@ -1051,7 +1067,7 @@ UHO-class book, `UHO_4060_v3.epd`, for exactly this: the run tunes on it and
 
 ### What decides whether it worked
 
-`tests/test_spsa_driver.py`, in the fast suite, 55 cases and about five
+`tests/test_spsa_driver.py`, in the fast suite, 60 cases and about thirty
 seconds. It plays no games: the objective is a noisy quadratic with a known
 optimum, because a driver tested by playing games cannot tell a bug in itself
 from noise in the objective at any budget this machine can afford — a sign error

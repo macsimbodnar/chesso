@@ -321,6 +321,55 @@ class SimObjective:
         return Result(wins, losses, draws, ptnml)
 
 
+# fastchess ends its engines when it finishes, fails or catches SIGINT, and on
+# nothing else: dead of any other signal it leaves them running (S371). So it
+# leads a session of its own, which its engines inherit, and the driver ends
+# that group by its id once fastchess is done, as rating.sh's end_group does.
+# Nothing else is in the group, and the kernel gives its id to no new process
+# while it has a member. A terminal's Ctrl-C reaches the driver and not
+# fastchess, so end_match passes SIGINT on.
+END_WAIT = 2.0  # seconds for each stop before the next, end_group's two
+
+
+def signal_group(group, signum):
+    """False once the group has no live member left to signal."""
+    try:
+        os.killpg(group, signum)
+    # macOS answers EPERM, not ESRCH, for a group of zombies alone (XNU's
+    # killpg1); rating.sh's `kill -0` reads any refusal as gone too.
+    except (ProcessLookupError, PermissionError):
+        return False
+    return True
+
+
+def end_match(proc, group):
+    """fastchess and every process in its group gone, on every way out."""
+    # A stop arriving now would cut this short with the engines running; it
+    # waits, and is raised once the group is gone.
+    held = signal.pthread_sigmask(signal.SIG_BLOCK,
+                                  (signal.SIGINT,) + STOP_SIGNALS)
+    try:
+        if proc.poll() is None:
+            # The one stop on which fastchess ends its engines and saves.
+            signal_group(group, signal.SIGINT)
+            try:
+                proc.wait(timeout=END_WAIT)
+            except subprocess.TimeoutExpired:
+                pass
+        for signum in (signal.SIGTERM, signal.SIGKILL):
+            if not signal_group(group, signum):
+                break
+            deadline = time.monotonic() + END_WAIT
+            while time.monotonic() < deadline:
+                proc.poll()  # fastchess's zombie would hold the group open
+                if not signal_group(group, 0):
+                    break
+                time.sleep(0.1)
+        proc.wait()
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, held)
+
+
 class MatchObjective:
     """One short fastchess match per iteration: theta+ against theta-.
 
@@ -423,15 +472,20 @@ class MatchObjective:
         # fastchess appends to games.pgn, so this iteration's games are the
         # bytes past its old end.
         seen = os.path.getsize(self.pgn) if os.path.exists(self.pgn) else 0
-        try:
-            proc = subprocess.run(cmd, capture_output=True, text=True,
-                                  timeout=self._timeout(pairs))
-        except subprocess.TimeoutExpired:
-            raise RunError(f"fastchess did not finish inside "
-                           f"{self._timeout(pairs)} s: {' '.join(cmd)}")
+        with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True, start_new_session=True) as proc:
+            # A session leader's group id is its PID, read before it can die.
+            group = proc.pid
+            try:
+                stdout, stderr = proc.communicate(timeout=self._timeout(pairs))
+            except subprocess.TimeoutExpired:
+                raise RunError(f"fastchess did not finish inside "
+                               f"{self._timeout(pairs)} s: {' '.join(cmd)}")
+            finally:
+                end_match(proc, group)
         if proc.returncode != 0:
-            raise RunError(f"fastchess exited {proc.returncode}:\n{proc.stderr[-2000:]}")
-        result = parse_match(proc.stdout)
+            raise RunError(f"fastchess exited {proc.returncode}:\n{stderr[-2000:]}")
+        result = parse_match(stdout)
         with open(self.pgn, "rb") as fh:
             fh.seek(seen)
             void_unless_counted(fh.read().decode("utf-8", "replace"), pairs)
