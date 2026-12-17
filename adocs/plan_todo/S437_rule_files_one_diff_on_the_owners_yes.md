@@ -75,3 +75,49 @@ At the end of the DOCS bullet:
 On the owner's yes the parenthesis becomes the decision that records it, and `DEV_MANUAL.md`'s `test_document_size`
 paragraph drops "That is a proposal, put to the owner in S437's second group; no decision rules it" in the same
 commit. The test checks nothing of this line either way.
+
+## Amendment, 2026-12-17 (S433's hunks, carried here by the coordinator)
+
+S419's items 1, 6 and 7, drafted by S433 and not applied. Nothing above is changed.
+
+Group one, each ruled by DEC-409 (3). The check found no other false statement in the two files: over
+`AGENTS.md`, `CLAUDE.md` and `README.md` it reads 34 paths, no flag, variable or option statement, and none false.
+
+**CLAUDE.md, the fit behind the piece-square tables (S419 item 1).**
+
+Code path: `src/eval_tables.hpp`'s comment, "Which fit, and on what, is recorded in the provenance record's row
+for this file"; `adocs/data/S385_provenance.py` `file_row('src/eval_tables.hpp'` names S126's T0 fit (6064697
+qs-leaf rows), S083's before `d011b158`, S028's first.
+
+```diff
+-ones were available and refused, and have since been fitted by this project's
+-own tuner over its own self-play (S028, 1490839 quiet positions from 20000
+-games); no published table seeded them (DEC-105). Running another engine's
+-*binary* as a tool creates no derivative work and is encouraged. DEC-016.
++ones were available and refused, and have since been fitted by this project's
++own tuner over its own self-play, first at S028; the fit they carry now is the
++one the provenance record's row for `src/eval_tables.hpp` names
++(`adocs/data/S385_provenance.py`); no published table seeded them (DEC-105).
++Running another engine's *binary* as a tool creates no derivative work and is
++encouraged. DEC-016.
+```
+
+**AGENTS.md TESTS, `-j8` (S419 item 6).**
+
+Code path: `.moltke.local.md` describes the workstation as "6 physical cores / 12 threads"; `-j8` matches neither.
+The command itself is untouched, so `--gate`'s byte-equal copies stay equal.
+
+```diff
+-  (`-j8`, the core count of the machine `.moltke.local.md` describes). The tune
++  (`-j8` is a fixed job count, not a core count; `.moltke.local.md` gives each
++  machine's cores). The tune
+```
+
+**CLAUDE.md, the done-step file pattern (S419 item 7).**
+
+Code path: `adocs/plan_done/` holds ids past S099 (S422, S428); `S0nn` names only S000 to S099.
+
+```diff
+-| what a completed change cost and bought | `adocs/plan_done/S0nn_*.md` |
++| what a completed change cost and bought | `adocs/plan_done/S<nnn>_*.md` |
+```

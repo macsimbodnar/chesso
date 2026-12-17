@@ -1345,6 +1345,15 @@ add_test(NAME test_plan_gate
                          --gate)
 set_tests_properties(test_plan_gate PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S433: tools/doc_statement_check.py over DEV_MANUAL.md, MANUAL.md, TOOLCHAIN.md
+# and adocs/specs.md -- a flag in a fenced command, a backticked path, a script
+# variable's stated default, a UCI option's stated default, each against the
+# tree -- and the planted cases that show each form flags a false statement.
+# The test clears the caller's git variables itself. About 1.5 s, stdlib only.
+add_test(NAME test_doc_statements
+         COMMAND python3 -B ${CMAKE_CURRENT_SOURCE_DIR}/test_doc_statements.py)
+set_tests_properties(test_doc_statements PROPERTIES LABELS "fast" TIMEOUT 60)
+
 # S187: the planted-case gate on `--citations` itself. Not a check over the
 # plan -- that is test_plan_citations' sibling below -- but a check that the
 # checker still recognises a citation. Each case writes one step file into a

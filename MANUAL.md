@@ -55,7 +55,8 @@ id name Chesso <sha>[-dirty] <arch>[ tune]
   (`git diff --quiet HEAD`). Untracked files do not set it; `fastchess.sh`
   counts them as a change to the candidate, since the build globs `*.cpp`.
 - `<arch>` is the instruction set the binary targets: `bmi2`, `avx2`,
-  `portable` or `native` — the same four `build_release.sh` takes.
+  `portable` or `native` — the four `CHESSO_ARCH` takes. `build_release.sh`
+  takes the first three and refuses `native`, which is `build/`'s default.
 - ` tune` is appended only by the tuning build, which exposes every search
   parameter as a UCI option and is never the binary a result is taken from.
 

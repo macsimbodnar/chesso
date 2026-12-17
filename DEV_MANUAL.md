@@ -1128,15 +1128,16 @@ ctest --test-dir build -L fast    # correctness, must stay green, about 80 s
 ctest --test-dir build -L slow    # deep perft, minutes
 ```
 
-**One fast test needs python-chess**: `test_bare_fen_relay`, because the relay
-it tests imports it. The interpreter is the CMake cache variable
+**Three fast tests need python-chess**: `test_bare_fen_relay`, because the relay
+it tests imports it, and `test_s379_oracle` and `test_s379_classify`, because
+their scripts import it. The interpreter is the CMake cache variable
 `CHESSO_CHESS_PYTHON`, `~/.venv/chess/bin/python` by default (TOOLCHAIN.md);
 pass `-DCHESSO_CHESS_PYTHON=<python>` at configure on a machine that keeps it
-elsewhere. The system `python3` starts the test and it re-runs itself under
+elsewhere. The system `python3` starts each test and it re-runs itself under
 that interpreter; when neither imports python-chess it prints why and exits
 77, which ctest lists as **skipped** (`SKIP_RETURN_CODE`), not failed: the
-machine lacks a tool, the relay is not broken. A skip in the gate's output is
-therefore something to read, not to ignore. Its session, `tests/assets/bare_fen_relay_session.txt`, is rewritten by
+machine lacks a tool, the code under test is not broken. A skip in the gate's output is
+therefore something to read, not to ignore. The relay test's session, `tests/assets/bare_fen_relay_session.txt`, is rewritten by
 `adocs/data/S272_relay_session.py` from a recorded fastchess log.
 
 `test_perft`, one of the slow label's two entries with
@@ -3521,6 +3522,29 @@ rule picks two new pairs in its rounds, and with them the case reads
 program reproducing its pairs (`adocs/data/S126_goldens.txt`), both in the
 difference before S422; in S422's row-by-row form, at S126's landing, the case
 reads 1.07075e-8 at 484 (`adocs/data/S126_goldens.txt` section 15).
+
+`tools/doc_statement_check.py` holds four forms of statement in this file,
+`MANUAL.md`, `TOOLCHAIN.md` and `adocs/specs.md` (not its "Open items")
+against the tree: a flag in a fenced command against the tool's source, a
+backticked path against the tracked files, a script variable's stated default
+against the script's `${VAR:-default}`, a UCI option's stated default against
+the option lines `tests/test_uci_surface.cpp` holds. It is
+`test_doc_statements` in the fast suite. A statement of those forms that is not
+about the tree -- a planted example, a path narrated as gone -- goes into its
+`NOT_ABOUT_THE_TREE` with the reason; an entry that stops matching, or a form
+that matches nothing, is red too. Its docstring lists what it skips by rule and
+what it does not check. A default stated apart from its variable's name is one:
+"The defaults — `8+0.08` and `16` MB —" below, for `TC` and `HASH`, is not read.
+A path is the machine's only by a tracked `.gitignore`: the caller's git
+configuration and excludes file are not read, but `.git/info/exclude` is and
+cannot be turned off, so a directory pattern there (`books/`) shadows the
+tracked one and a path under it reads false. The check needs a git checkout,
+exiting 2 in an export.
+
+```bash
+python3 -B tools/doc_statement_check.py          # the four documents, counts per form
+python3 -B tools/doc_statement_check.py --list   # every statement and its verdict
+```
 
 `tools/plan_prose_check.py` carries five plan-hygiene checks. Four of the
 five -- `--touches`, `--params`, `--citations` and `--gate` -- are in the fast

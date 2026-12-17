@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S434's close.
+Updated: 2026-12-17, by hand, at S433's close.
 
-## Last close: 2026-12-17 03:02, S434
+## Last close: 2026-12-17 03:24, S433
 
-- **S434 closed** (`plan_done/S434_*`): `test_document_size` holds this section to ten lines and every decision from
-  DEC-406 on to the short form; the header of `decisions.md` follows; the `AGENTS.md` lines wait for S437.
-- **Before it, the same night:** S428, the comment study without the leaked prompts (DEC-411 (5)); S351, a `position`
-  line that loads no base is refused, bench 4299093, `gate_extra.sh` owed once over part II's `src/` fillers; S432, this
-  file is the view (DEC-446, S458); S420, the fast suite's sandboxes read no git configuration of their caller (S456).
-  S126 closed on 2026-12-16 (DEC-444); S457, the density fit, waits for Q1.
+- **S433 closed** (`plan_done/S433_*`): `test_doc_statements` holds the manuals' flags, paths and stated defaults to the
+  tree; two false statements fixed; three hunks for `AGENTS.md` and `CLAUDE.md` wait in S437's file.
+- **Before it, the same night:** S434, this section and new decisions held to their size by a test; S428, the comment
+  study without the leaked prompts; S351, a `position` line that loads no base is refused, bench 4299093, `gate_extra.sh`
+  owed once over part II's `src/` fillers; S432, this file is the view (DEC-446, S458); S420, no git configuration of
+  the caller in the sandboxes (S456). S126 closed on 2026-12-16 (DEC-444); S457, the density fit, waits for Q1.
 
 ## In progress
 
@@ -30,7 +30,7 @@ Updated: 2026-12-17, by hand, at S434's close.
 
 - **On the machine:** part II's `src/` fillers in the Open list's order, S354 first, then the gate's. No strength run is
   scheduled.
-- **Agent work:** part III's clean-up in the Open list's order, S433 first.
+- **Agent work:** part III's clean-up in the Open list's order, S438 first.
 - **Next free ids:** S459 and DEC-447. DEC-425 to DEC-439 stay unallocated (DEC-442).
 
 ## Blocked
