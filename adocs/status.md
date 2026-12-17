@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S424's close.
+Updated: 2026-12-17, by hand, at S463's close.
 
-## Last close: 2026-12-17 12:06, S424
+## Last close: 2026-12-17 12:27, S463
 
-- **S424 closed** (`plan_done/S424_*`): S358's archive table reads your rulings from a tracked file; Q6 below asks for
-  the removal it allows.
-- **Before it, 2026-12-17:** S395, S399, S365, S455, S456, S398, S411, S461, S382, S383, S460, S459, S393, S348, S438,
-  S353, S354, S433, S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two things
-  to know: a commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is
-  Linux only, so the MacBook's gate lists one entry as skipped.
+- **S463 closed** (`plan_done/S463_*`): S380's stage tests skip, naming it, when a `chesso` process another run
+  started stops them.
+- **Before it, 2026-12-17:** S424, S395, S399, S365, S455, S456, S398, S411, S461, S382, S383, S460, S459, S393, S348,
+  S438, S353, S354, S433, S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two
+  things to know: a commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's
+  test is Linux only, so the MacBook's gate lists one entry as skipped.
 
 ## In progress
 

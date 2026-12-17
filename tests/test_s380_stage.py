@@ -11,7 +11,8 @@ unless one failed (a partial run is never a pass); `paths` is the part of `run` 
 Needs this machine's kind: Linux with /proc, md5sum, nproc answering 12 and uname -r the pinned kernel (the stage
 checks both), git, ordo on PATH, and the opening book at /home/max/ws/chesso/books/8moves_v3.pgn (or the path given);
 it skips (77) without the book, without /proc or md5sum, on another core count or kernel, or while anything the
-stage's orphan check matches is alive.
+stage's orphan check matches is alive. A check whose stage refused on such a process started later, or that comes
+after such a refusal, is skipped and names the process (S463); a failure before it still fails the test.
 
 A planted git repository holds the stage, its scripts and a step file with a method; references.tsv names stub
 engines (small Python scripts answering `uci` with an `id name` and the option lines given below); a stub fastchess
@@ -56,6 +57,29 @@ COPY = ('rating.sh', 'adocs/data/S380_causes.py', 'adocs/data/S380_stage.sh', 'a
         'tools/ccrl_rating.py', 'tools/forfeit_report.py', 'adocs/data/S380_probes.tsv',
         'adocs/data/S152_anchor_ratings_2026-11-28.tsv',
         'adocs/data/S375_ccrl_window_2026-11-28.tsv')
+
+
+# The stage's refusal on a live process, `orphans()`'s list in `S380_stage.sh`: "processes of an earlier run are alive;
+# end them by PID first: <list>" before anything, "before <stage>:<unit>, processes are alive: <list>" before a unit,
+# the list `ps -eo pid,args` lines each ended by ';'.
+REFUSED = re.compile(r'^S380-STAGE-FAILED .*?processes (?:of an earlier run )?are alive(?:; end them by PID first)?: '
+                     r'(.*)$', re.M)
+
+
+def skip_foreign(name, t, skipped, text=None):
+    """Skips the check `name` when a stage refused on a process this test did not start, and says so (S463).
+    main() checks the orphan pattern once, so a process started after it -- another agent's `chesso bench`,
+    2026-12-17 -- made a later launch refuse, and the checks after it failed on a cause they did not name. The
+    test's own processes run from its directory `t`. `text` is the stage's output; by default every console in `t`,
+    since a refusal leaves the later checks of that run on a state it did not make."""
+    if text is None:
+        text = ''.join(open(os.path.join(t, f)).read() for f in sorted(os.listdir(t)) if f.endswith('.console'))
+    seen = list(dict.fromkeys(p.strip() for m in REFUSED.finditer(text) for p in m.group(1).split(';')
+                              if p.strip() and not p.split(None, 1)[-1].startswith(t + os.sep)))
+    if seen:
+        print('skip  %s: the stage refused on a process this test did not start: %s' % (name, '; '.join(seen)))
+        skipped.append(name)
+    return bool(seen)
 
 
 def next_second():
@@ -197,11 +221,13 @@ SEVEN = ('Inanis 1.5.0', 'Drofa 3.1.0', 'Marvin 3.5.0', 'Altair', 'Counter 3.7',
 LAUNCH_WAIT = 90
 
 
-def run_path(book, fails):
+def run_path(book, fails, skipped):
     import signal
     import time as _t
 
     def check(name, ok, detail=''):
+        if skip_foreign(name, t, skipped):
+            return
         print('%s  %s%s' % ('ok  ' if ok else 'FAIL', name, '' if ok else ': ' + detail[-300:]))
         if not ok:
             fails.append(name)
@@ -237,6 +263,8 @@ def run_path(book, fails):
             return (got[-1][-1] if got[-1][2] == 'VOID' else got[-1][3].rstrip(';')) if got else None
 
         def plant(out, con, foreign=False, mode=''):
+            if out is None:   # a launch refused before its OUT; the read after it fails by name (S463)
+                return
             pre = open(os.path.join(out, 'preflight.txt')).read()
             pid = int(pre.split('run pids    ')[1].split()[0])
             t0 = float(pre.split('launched    ')[1].split()[0])
@@ -246,8 +274,8 @@ def run_path(book, fails):
         def read(stage_name, out, con, where=None, reader=()):
             """The stage's read; `reader` is what the sheet passes on to S380_causes.py after the method sha."""
             rt, st, en = (where or (root, stage, env))[:3]
-            return subprocess.run([st, 'read', stage_name, out, con, sha if where is None else where[3]] + list(reader),
-                                  capture_output=True, text=True, env=en, cwd=rt)
+            return subprocess.run([st, 'read', stage_name, out or t, con, sha if where is None else where[3]] +
+                                  list(reader), capture_output=True, text=True, env=en, cwd=rt)
 
         def unit_cli(args, rt=None, sh=None, en=None):
             return subprocess.run(['python3', '-I', causes if rt is None else os.path.join(rt, 'adocs', 'data',
@@ -287,16 +315,19 @@ def run_path(book, fails):
               out is not None and all(ledger('e1-nine:%s' % h)[-1] == 'played' for h in
                                       ('Leorik 2.1', 'Puffin 5.0', 'Blunder 8.5.5', 'Weiss 1.1', 'FabChess v1.16 BMI2')),
               open(con).read())
+        # A launch refused leaves its units no row, so a unit's last row is read as [-1:]: an IndexError there would
+        # end the test before any check could say why (S463).
         plant(out, con, mode='garbled')
         r_ = read('e1-nine', out, con)
         check('a census the reader gives no verdict on (a traceback) ends the read with an error and no event (F1)',
-              r_.returncode != 0 and ledger('e1-nine:Puffin 5.0')[-1] == 'played', r_.stdout + r_.stderr)
+              r_.returncode != 0 and ledger('e1-nine:Puffin 5.0')[-1:] == ['played'], r_.stdout + r_.stderr)
         plant(out, con)
         planted_claim = os.path.join(t, 'planted_claim')
         r_ = read('e1-nine', out, con, reader=['--set', 'nine', '--run', 'claim=' + planted_claim,
                                                '--out', os.path.join(t, 'e1_nine.txt')])
         check('a standing census records every played hub valid, and the read goes on to the reader',
-              ledger('e1-nine:Puffin 5.0')[-1] == 'valid' and 'S380-READ-PARTIAL' not in r_.stdout, r_.stdout + r_.stderr)
+              ledger('e1-nine:Puffin 5.0')[-1:] == ['valid'] and 'S380-READ-PARTIAL' not in r_.stdout,
+              r_.stdout + r_.stderr)
         # The read's last line hands S380_causes.py the sheet's arguments. On 2026-12-05 it was `exec causes ...`, and
         # `causes` is a shell function, so the verb died there with status 127 at e1-nine, e1-seven and e2. The planted
         # tree holds none of the ten probes, so the reader, reached, writes its intent and refuses on the fixed list.
@@ -313,7 +344,7 @@ def run_path(book, fails):
         r_ = read('e1-seven', out, con)
         q = unit_cli(['--unit', 'e1-seven:Stash v30.0', '--event', 'query'])
         check('an empty census records every played hub void, launchable once more (F1)',
-              ledger('e1-seven:Stash v30.0')[-1] == 'void' and 'S380-READ-PARTIAL' in r_.stdout and
+              ledger('e1-seven:Stash v30.0')[-1:] == ['void'] and 'S380-READ-PARTIAL' in r_.stdout and
               'may be launched' in q.stdout, r_.stdout + r_.stderr + q.stdout)
         p, con = launch(['run', 'e1-seven', sha])
         out = out_of(con)
@@ -340,11 +371,12 @@ def run_path(book, fails):
             pass
         check('a process left alive by one hub stops the stage before the next', 'processes are alive' in open(con).read(),
               open(con).read()[-400:])
-        out = os.path.join(root2, '.tuning', 's380', sorted(d for d in os.listdir(os.path.join(root2, '.tuning', 's380'))
-                                                           if d.startswith('e1-nine_'))[-1])
+        s380 = os.path.join(root2, '.tuning', 's380')   # absent when the stage refused before its OUT (S463)
+        runs = sorted(d for d in os.listdir(s380) if d.startswith('e1-nine_')) if os.path.isdir(s380) else []
+        out = os.path.join(s380, runs[-1]) if runs else None
         r_ = read('e1-nine', out, con, two)
         check('a census never taken (its file absent) records the played hub void (F1)',
-              ledger('e1-nine:Leorik 2.1', root2)[-1] == 'void', r_.stdout + r_.stderr)
+              ledger('e1-nine:Leorik 2.1', root2)[-1:] == ['void'], r_.stdout + r_.stderr)
         pidfile = os.path.join(t, 'stub.pid')
         started = _t.time()
         p, con = launch(['run', 'e1-nine', sha2], {'S380_STUB_SLEEP': '60', 'S380_STUB_PIDFILE': pidfile}, wait=False,
@@ -455,6 +487,8 @@ def paths_path(book, fails, skipped):
     starts. Nothing is played and no Stockfish is started; E2 and E3 ask the claim's binary its `id name`, as their
     check does, and are skipped, named in `skipped`, when it is not on this machine."""
     def check(name, ok, detail=''):
+        if skip_foreign(name, t, skipped):
+            return
         print('%s  %s%s' % ('ok  ' if ok else 'FAIL', name, '' if ok else ': ' + detail[-400:]))
         if not ok:
             fails.append(name)
@@ -614,12 +648,12 @@ def main(argv):
     if alive:
         print('skip: a real engine, Stockfish or fastchess is alive; the stage\'s orphan check would refuse first')
         return SKIP
-    fails = []
+    fails, skipped = [], []
     if part in ('run', 'paths'):
-        skipped = []   # only the checks that need the claim's binary; every other check runs without it
+        # skipped: the checks that need the claim's binary, and those a foreign process stopped (S463)
         paths_path(book, fails, skipped)
         if part == 'run':
-            run_path(book, fails)
+            run_path(book, fails, skipped)
         print('%d failure(s)%s' % (len(fails), '; skipped: %s' % ', '.join(skipped) if skipped else ''))
         return 1 if fails else SKIP if skipped else 0
     with tempfile.TemporaryDirectory() as t:
@@ -659,6 +693,8 @@ def main(argv):
         def check_stage(name, args, want, extra=None):
             next_second()
             p = subprocess.run([stage] + args, capture_output=True, text=True, env=dict(env, **(extra or {})), cwd=root)
+            if skip_foreign(name, t, skipped, p.stdout + p.stderr):
+                return
             got = (p.stdout + p.stderr).strip().splitlines()
             hit = any(want in l for l in got)
             print('%s  %s%s' % ('ok  ' if hit else 'FAIL', name, '' if hit else ': ' + (got[-1] if got else '')))
@@ -712,8 +748,8 @@ def main(argv):
             p.kill()
             p.wait()
 
-    print('%d failure(s)' % len(fails))
-    return 1 if fails else 0
+    print('%d failure(s)%s' % (len(fails), '; skipped: %s' % ', '.join(skipped) if skipped else ''))
+    return 1 if fails else SKIP if skipped else 0
 
 
 if __name__ == '__main__':
