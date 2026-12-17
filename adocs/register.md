@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-440 step files, S001 to S463: 373 done, 3 current, 64 todo; 23 ids with no file. 50 done stamps open with no date.
+440 step files, S001 to S463: 374 done, 3 current, 63 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -817,7 +817,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S362 | done | 2026-12-01 | `tools/gate.sh`'s own test fails when the gate stops doing its job, and the gate asks what it is... |
 | S363 | todo | - | a match stopped under DEC-362 is resumed by the harness, with the binaries it started with and... |
 | S364 | done | 2026-12-05 | `tools/spsa_driver.py run` never continues another run's trajectory or engine by accident, and... |
-| S365 | todo | - | the tuner refuses a number it cannot read whole, where today a mistyped option fits silently at... |
+| S365 | done | 2026-12-17 | the tuner refuses a number it cannot read whole, where today a mistyped option fits silently at... |
 | S366 | todo | - | `build_release.sh` proves the binaries it ships are the commit it was run at, and is known to... |
 | S367 | done | 2026-12-01 | the owner has a ranked, costed list of improvements to the methods the project measures, tunes... |
 | S368 | done | 2026-12-04 | the compile-time overflow proofs of stage one and mobility are tightened to what a board... |

@@ -1,6 +1,12 @@
 // Fits chesso's evaluation constants to self-play game outcomes. S028.
 //
 //   build/tools/tuner --data data.tsv --out tuned_tables.hpp
+//       --freeze endgame_scale --hold-levels
+//
+// --hold-levels holds an endgame mobility level only with every endgame_scale
+// factor frozen at F, 128, where they ship. The fit that landed, S126's, froze
+// ten more groups and terms; its command is run_fit() in
+// adocs/data/S126_refit.sh.
 //
 // Reads what tools/datagen writes, `fen result score phase`, and fits the
 // constants that evaluate() already uses -- piece_value[0..4], psqt_mg[6][64]
@@ -64,7 +70,9 @@
 // training. Either way the constants come back to be measured by SPRT like any
 // other change.
 #include <algorithm>
+#include <cfloat>
 #include <cinttypes>
+#include <climits>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -77,6 +85,7 @@
 #include <vector>
 #include "chesso_build_info.hpp"
 #include "corpus_hash.hpp"
+#include "option_number.hpp"
 #include "tuner_groups.hpp"
 #include "tuner_layout.hpp"
 #include "tuner_optimiser.hpp"
@@ -792,37 +801,52 @@ void usage()
       "                   sum by projection, where every cell and square of\n"
       "                   one is free; without it a free set that frees both\n"
       "                   sides of a level, --only all among them, is refused\n"
-      "  --k VALUE        sigmoid scale; 0 fits it from the data, against\n"
-      "                   the game result whatever --lambda says\n"
+      "  --k VALUE        sigmoid scale, 0 or more; 0 fits it from the data,\n"
+      "                   against the game result whatever --lambda says\n"
       "  --lambda F       fit against F * sigma(K * score) + (1 - F) *\n"
       "                   result, F in [0, 1]. 0, the default, is the game\n"
       "                   outcome alone and is the fit before S075. Two\n"
       "                   lambdas are compared on held-out error against\n"
       "                   the game result, never on the training error\n"
       "  --optimiser NAME adam (default) or adagrad\n"
-      "  --lr VALUE       step size (default: 1.0 for adam, %.1f for\n"
-      "                   adagrad)\n"
-      "  --epochs N       maximum full-batch steps (default 20000)\n"
-      "  --report N       report and checkpoint every N epochs (100)\n"
-      "  --patience N     stop after this many reports without a new best\n"
-      "  --validation F   held-out fraction, whole games (default 0.1)\n"
+      "  --lr VALUE       step size, above 0 (default: 1.0 for adam, %.1f\n"
+      "                   for adagrad)\n"
+      "  --epochs N       maximum full-batch steps, 0 to 2147483646 (default\n"
+      "                   20000); 0 takes none and writes the start, the\n"
+      "                   zero-epoch K probe\n"
+      "  --report N       report and checkpoint every N epochs, 1 or more\n"
+      "                   (default 100)\n"
+      "  --patience N     stop after this many reports without a new best,\n"
+      "                   1 or more (default 20)\n"
+      "  --validation F   held-out fraction, whole games, F in [0, 1)\n"
+      "                   (default 0.1)\n"
       "  --holdout FILE   the fixed validation set: fit on every row of\n"
       "                   --data and read held-out error on FILE instead of\n"
       "                   a split, --validation and --seed unused; refused\n"
       "                   when the two share a position\n"
-      "  --threads N      worker threads (default: every hardware thread)\n"
-      "  --seed N         seed the game-level split shuffles (default 1)\n"
+      "  --threads N      worker threads, 1 to 1024 (default: every hardware\n"
+      "                   thread)\n"
+      "  --seed N         seed the game-level split shuffles, 0 to 2^64 - 1\n"
+      "                   (default 1)\n"
       "  --vector FILE    S122: also write the emitted vector, one integer\n"
       "                   a line in the layout's order, with K and the margin\n"
       "  --margin M       S122, the tune build only: the stage-two clamp's\n"
-      "                   margin, LazyEvalMargin, for the load's identity,\n"
-      "                   the fit and the header; the default build refuses\n"
-      "                   it\n",
+      "                   margin, LazyEvalMargin, in its range, for the\n"
+      "                   load's identity, the fit and the header; the\n"
+      "                   default build refuses it\n"
+      "Every number is read whole and in its range or refused (S365).\n",
       GROUP_LIST, tuner_groups::PLACEMENT_TERM_LIST,
       tuner_groups::CURVE_TERM_LIST, tuner_groups::SCALE_TERM_LIST,
       tuner_groups::OUTPOST_SPACE_TERM_LIST,
       tuner_groups::KING_SAFETY_TERM_LIST, tuner_optimiser::ADAGRAD_DEFAULT_LR);
 }
+
+// The options main() reads a value for, space-delimited, so a value missing at
+// the end of the line is named only for one of them. S365.
+const std::string VALUE_OPTIONS =
+    " --data --out --only --freeze --tie --k --lambda --optimiser --lr "
+    "--epochs --report --patience --validation --holdout --threads --seed "
+    "--vector --margin ";
 
 }  // namespace
 
@@ -845,12 +869,30 @@ int main(int argc, char** argv)
       continue;
     }
 
+    // Named only when it is an option that takes one: an unknown word at the
+    // end of the line gets the usage alone, as an unknown word anywhere does.
     if (i + 1 >= argc) {
+      if (VALUE_OPTIONS.find(" " + arg + " ") != std::string::npos) {
+        fprintf(stderr, "%s: no value follows it\n", arg.c_str());
+      }
       usage();
       return 1;
     }
 
     const std::string value = argv[++i];
+
+    // S365: every number read whole and in its range, or refused here by name
+    // with the text it was given (tools/option_number.hpp), before any file
+    // is opened. A range is the one stated for the option or, where none was,
+    // the widest the code below takes without crashing or misreporting.
+    const auto whole = [&](uint64_t low, uint64_t high, auto* out) {
+      return option_number::whole(arg.c_str(), value.c_str(), low, high, out);
+    };
+    const auto real = [&](double low, double high, const char* range,
+                          double* out) {
+      return option_number::real(arg.c_str(), value.c_str(), low, high, range,
+                                 out);
+    };
 
     if (arg == "--data") {
       opts.data = value;
@@ -863,9 +905,11 @@ int main(int argc, char** argv)
     } else if (arg == "--tie") {
       opts.tie = value;
     } else if (arg == "--k") {
-      opts.k = atof(value.c_str());
+      // Below 0 refused: 0 is "fit K", and a negative K meant it in silence.
+      if (!real(0.0, DBL_MAX, "[0, +inf)", &opts.k)) { return 1; }
     } else if (arg == "--lambda") {
-      opts.lambda = atof(value.c_str());
+      // Outside [0, 1] is not a blend of two labels. S075.
+      if (!real(0.0, 1.0, "[0, 1]", &opts.lambda)) { return 1; }
     } else if (arg == "--optimiser") {
       if (!tuner_optimiser::parse_kind(value, &opts.optimiser)) {
         fprintf(stderr, "unknown --optimiser '%s': adam or adagrad\n",
@@ -873,26 +917,40 @@ int main(int argc, char** argv)
         return 1;
       }
     } else if (arg == "--lr") {
-      opts.lr = atof(value.c_str());
+      // A step of 0 never moves, and a run that never moves still emits a
+      // table.
+      if (!real(std::nextafter(0.0, 1.0), DBL_MAX, "(0, +inf)", &opts.lr)) {
+        return 1;
+      }
       opts.lr_given = true;
     } else if (arg == "--epochs") {
-      opts.epochs = atoi(value.c_str());
+      // 0 is the recorded zero-epoch K probe; the top is one under INT_MAX,
+      // where the epoch loop's ++epoch would overflow.
+      if (!whole(0, INT_MAX - 1, &opts.epochs)) { return 1; }
     } else if (arg == "--report") {
-      opts.report = atoi(value.c_str());
+      // 0 divided the epoch by zero: SIGFPE.
+      if (!whole(1, INT_MAX, &opts.report)) { return 1; }
     } else if (arg == "--patience") {
-      opts.patience = atoi(value.c_str());
+      if (!whole(1, INT_MAX, &opts.patience)) { return 1; }
     } else if (arg == "--validation") {
-      opts.validation = atof(value.c_str());
+      // At 1 the whole corpus is asked for, which tuner_split's clamp turns
+      // into every game but the last.
+      if (!real(0.0, std::nextafter(1.0, 0.0), "[0, 1)", &opts.validation)) {
+        return 1;
+      }
     } else if (arg == "--holdout") {
       opts.holdout = value;
     } else if (arg == "--threads") {
-      opts.threads = static_cast<unsigned>(atoi(value.c_str()));
+      // 1024 is a cap S365 chose: no bound was stated, and a count the system
+      // cannot start makes std::thread throw and the run abort.
+      if (!whole(1, 1024, &opts.threads)) { return 1; }
     } else if (arg == "--seed") {
-      opts.seed = strtoull(value.c_str(), nullptr, 10);
+      if (!whole(0, UINT64_MAX, &opts.seed)) { return 1; }
     } else if (arg == "--vector") {
       opts.vector = value;
     } else if (arg == "--margin") {
-      opts.margin = atoi(value.c_str());
+      // LazyEvalMargin's own range is search_param_set's, below.
+      if (!whole(0, INT_MAX, &opts.margin)) { return 1; }
     } else {
       usage();
       return 1;
@@ -924,24 +982,12 @@ int main(int argc, char** argv)
 #endif
   }
 
-  // Each optimiser's own default step, unless --lr named one. A step that is
-  // not positive is refused: `atof` answers 0.0 for a value it cannot read,
-  // and a run that never moves, or moves uphill, would still emit a table.
+  // Each optimiser's own default step, unless --lr named one; a named one was
+  // refused above unless it is above 0.
   if (!opts.lr_given) {
     opts.lr = (opts.optimiser == tuner_optimiser::ADAM)
                   ? 1.0
                   : tuner_optimiser::ADAGRAD_DEFAULT_LR;
-  } else if (!(opts.lr > 0.0)) {
-    fprintf(stderr, "--lr must be a positive number\n");
-    return 1;
-  }
-
-  // Refused rather than clamped: a lambda outside [0, 1] is not a blend of two
-  // labels, and `atof` answers 0.0 for a value it cannot read -- which is the
-  // pure game outcome and would look like a run that worked. S075.
-  if (!tuner_target::valid_lambda(opts.lambda)) {
-    fprintf(stderr, "--lambda must be in [0, 1]\n");
-    return 1;
   }
 
   std::vector<uint8_t> mask;

@@ -1,0 +1,44 @@
+ok      --epochs 0  30 sites, first S101_screen.sh:391
+ok      --epochs 200  1 sites, first S075_lambda_fine_grid.sh:74
+ok      --epochs 20000  3 sites, first S122_screen.sh:607
+ok      --epochs 5000  10 sites, first S075_lambda_sweep.sh:90
+ok      --k 1.3083  1 sites, first S126_close_density.log:23
+ok      --lambda 0  14 sites, first S076_dedupe_fit.sh:83
+ok      --lambda 0.0  2 sites, first S075_lambda_fine_grid.sh:74
+ok      --lambda 0.25  2 sites, first S075_lambda_fine_grid.sh:74
+ok      --lambda 0.5  2 sites, first S075_lambda_fine_grid.sh:74
+ok      --lambda 0.7  2 sites, first S075_lambda_fine_grid.sh:74
+ok      --lambda 0.85  2 sites, first S075_lambda_fine_grid.sh:74
+ok      --lambda 1.0  2 sites, first S075_lambda_fine_grid.sh:74
+ok      --lr 1  2 sites, first S126_close_density.log:23
+ok      --margin 275  5 sites, first S122_kcheck.sh:68
+ok      --margin 300  1 sites, first S126_close_density.log:23
+ok      --patience 20  15 sites, first S075_lambda_sweep.sh:90
+ok      --patience 40  1 sites, first S075_lambda_fine_grid.sh:74
+ok      --report 100  15 sites, first S075_lambda_sweep.sh:90
+ok      --report 5  1 sites, first S075_lambda_fine_grid.sh:74
+ok      --seed 1  14 sites, first S075_lambda_fine_grid.sh:74
+ok      --threads 12  46 sites, first S075_lambda_fine_grid.sh:74
+ok      --validation 0.1  3 sites, first S075_lambda_fine_grid.sh:74
+not fed, a run's own value: S101_screen.sh:517 --k "$k"
+not fed, a run's own value: S121_screen.sh:575 --k "$k"
+not fed, a run's own value: S122_screen.sh:512 --margin "$M"
+not fed, a run's own value: S122_screen.sh:564 --margin "$margin"
+not fed, a run's own value: S122_screen.sh:607 --margin "$m"
+not fed, a run's own value: S122_screen.sh:607 --k "$(cat
+not fed, a run's own value: S122_screen.sh:642 --margin "$m"
+not fed, a run's own value: S122_screen.sh:642 --k "$(cat
+not fed, a run's own value: S122_screen.sh:713 --margin "$M"
+not fed, a run's own value: S122_screen.sh:713 --k "$k"
+not fed, a run's own value: S122_screen.sh:713 --epochs $cap
+not fed, a run's own value: S122_screen.sh:997 --margin "$M"
+not fed, a run's own value: S122_screen.sh:1168 --margin "$M"
+not fed, a run's own value: S123_screen.sh:492 --k "$k"
+not fed, a run's own value: S124_screen.sh:463 --k "$k"
+not fed, a run's own value: S125_screen.sh:532 --k "$k"
+not fed, a run's own value: S126_close_readings.sh:409 --margin "$2"
+not fed, a run's own value: S126_refit.sh:1107 --k "$k"
+not fed, a run's own value: S126_refit.sh:1107 --margin "$m"
+not fed, a run's own value: S126_refit.sh:1107 --epochs "$epochs"
+not fed, a run's own value: S126_refit.sh:1315 --margin "$m"
+S365 recorded values: 22 pairs fed, 0 refused, 21 not fed

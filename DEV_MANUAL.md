@@ -9610,6 +9610,17 @@ out by hand as a linear function of its constants and held to the engine by
 `--report` epochs and keeps the best one, prints a warning if the fit never
 beats the constants it started from, and writes a header to paste in.
 
+**Every number the tuner reads is read whole and in its range, or refused**
+(S365, `2026-12-01_tools_methods-F09`). Until S365 `atoi` and `atof` read a
+prefix or 0, so `--lambda O.5` fitted at lambda 0 and `--epochs 200x` ran 200
+epochs, both exiting 0. Now a value with anything after the number, an empty
+one, a space before it, a minus before a count, `nan`, `inf` or a number out of
+range ends the run with exit 1 before any file is opened, naming the option and the text:
+`--lambda: cannot read 'O.5' as a finite number in [0, 1]`. `--help` states each
+option's range. `--epochs 0` is still read, the zero-epoch K probe the screens
+record. `tests/test_audit_tuner_options.sh` (fast, both builds) holds a row per
+rule and per option.
+
 **The validation split is cut between games, not between rows.** Without
 `--holdout` (above, S082), `--validation F`
 holds out that fraction of the corpus and `--seed N` seeds the shuffle; what is
@@ -10002,8 +10013,13 @@ margin it was read at (`// margin`).
 ```bash
 build/tools/tuner --data .tuning/selfplay_v2.tsv \
     --out .tuning/tuned_v2_frozen.hpp --threads 12 --epochs 5000 \
-    --freeze tempo,piece_placement
+    --freeze tempo,piece_placement,endgame_scale --hold-levels
 ```
+
+Since S126 a fit that frees a mobility row and its piece-square table must hold
+the level with `--hold-levels`, which needs `endgame_scale` frozen, so S065's
+`--freeze tempo,piece_placement` alone is refused now (S365). The run lines
+quoted below are S065's.
 
 `--freeze LIST` is the inverse and the two compose. It takes a comma-separated
 subset of the same group names, holds each of them at what the engine ships, and
@@ -10309,7 +10325,7 @@ in the test header is what lets a test catch the engine miscounting it.
 ```bash
 build/tools/tuner --data .tuning/selfplay_v2.tsv --lambda 0.7 \
     --out .tuning/tuned_l07.hpp --threads 12 --epochs 5000 \
-    --freeze tempo,piece_placement
+    --freeze tempo,piece_placement,endgame_scale --hold-levels
 ```
 
 S075. The label every row is fitted against is

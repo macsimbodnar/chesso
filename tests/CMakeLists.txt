@@ -176,6 +176,18 @@ add_test(NAME test_tuner_box
                       $<TARGET_FILE:tuner>)
 set_tests_properties(test_tuner_box PROPERTIES LABELS "fast" TIMEOUT 60)
 
+# S365, 2026-12-01_tools_methods-F09: the tuner reads every number whole and in
+# its range or refuses it by name, before any file is opened. The audit's four
+# cases and one row per rule and option on an eight-row corpus, each run
+# stopped at its first report; the second argument names the build, whose
+# `--margin` rows differ.
+add_test(NAME test_audit_tuner_options
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_audit_tuner_options.sh
+                      $<TARGET_FILE:tuner>
+                      $<IF:$<BOOL:${CHESSO_TUNE}>,tune,default>)
+set_tests_properties(test_audit_tuner_options PROPERTIES LABELS "fast"
+                     TIMEOUT ${CHESSO_TEST_TIMEOUT})
+
 # S331: datagen plays on past the second occurrence of a position, and its
 # closing `repetition:` line and `--games-out` file are the games and rows it
 # actually wrote -- the counts the rule before S331 is read by. Six games at

@@ -428,7 +428,7 @@ change.
 
 ### 2026-12-01_tools_methods-F09 — low — the tuner reads its numbers with `atof`/`atoi`; `--lambda O.5` fits at lambda 0, `--report 0` dies on SIGFPE
 
-Status: planned -- S365
+Status: closed -- S365, 2026-12-17; no audit has re-run it since. Previously: planned -- S365
 
 **Evidence (`bbe2cec` line numbers).** `tools/tuner.cpp:866` `--lambda` and
 `:883` `--validation` are `atof`; `:877` `--epochs`, `:879` `--report`,
