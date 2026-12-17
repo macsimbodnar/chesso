@@ -2,7 +2,7 @@
 #
 # Smoke test for fastchess.sh. S035, closing 2026-08-13_adversarial-F01.
 #
-# Forty-one properties. The second is the one that stops F01 recurring; 3 to 8
+# Forty-three properties. The second is the one that stops F01 recurring; 3 to 8
 # are the default reference and the A/A guard -- the trap S160 disarmed and the
 # defects its own first attempt shipped, each one reproduced before it was
 # fixed; 9 to 11 are S198's seed, PGN fields and fixed-rounds mode; 12 to 15
@@ -14,7 +14,7 @@
 # in that order; 27 to 29 are S256's candidate name; 30 and 31 are S272's
 # bare-FEN relay; 32 is S273's branch padding; 33 to 40 are S284's pair and
 # cap from the environment; 41 is S371's engines left by a fastchess killed by
-# a signal:
+# a signal; 42 and 43 are S356's build stamp, held as rating.sh holds its own:
 #
 #   1. the script reaches the `fastchess` invocation
 #   2. a script that aborts before that point exits non-zero
@@ -103,6 +103,12 @@
 #      included -- while a bystander of the engine's name and a watcher, in
 #      the run's own process group, live on, and the console and the log
 #      keep their last lines; red on 1fb4e1ba's script (S371)
+#  42. a side whose stamp is empty or under 7 characters is refused, on either
+#      side; HEAD's full sha plays (S356)
+#  43. a side's `-dirty` is held to `git diff --quiet HEAD`, the stamp's own
+#      test, either way: a `-dirty` binary beside an untracked file only, and
+#      a clean binary beside a tracked edit, are refused; a staged edit with a
+#      `-dirty` binary plays (S356)
 #
 # No game is played and no engine is compiled. `fastchess` is a stub on PATH,
 # the candidate and the reference are one-line shell scripts, and the whole run
@@ -120,8 +126,8 @@
 #
 # The part is all (the default), refs, builds, sides or bounds. Four ctest
 # entries share this file, one a part, each under the fast label's 60 s:
-# `refs` runs cases 1 to 11, `builds` 12 to 21, `sides` 22 to 31, `bounds` 32
-# to 41, each part keeping its cases' order. S440 split it so, as S415 split
+# `refs` runs cases 1 to 11, `builds` 12 to 21, `sides` 22 to 31, 42 and 43,
+# `bounds` 32 to 41, each part keeping its cases' order. S440 split it so, as S415 split
 # the gate test, because the whole file took 85 to 89 s on the MacBook, with
 # its sandbox commits signed, against the entry's 60 (S403's R4). Case 1's run
 # is read by cases 12, 13, 18, 23, 30 and 32 as well, so a part that runs one
@@ -157,9 +163,11 @@ fail()
 fastchess_parts=(
   "refs|1 2 3 4 5 6 7 8 9 10 11"
   "builds|12 13 14 15 16 17 18 19 20 21"
-  "sides|22 23 24 25 26 27 28 29 30 31"
+  "sides|22 23 24 25 26 27 28 29 30 31 42 43"
   "bounds|32 33 34 35 36 37 38 39 40 41"
 )
+# The highest case number; the split's guard and the summary read it.
+last_case=43
 part_cases=""
 part_names=""
 for row in "${fastchess_parts[@]}"; do
@@ -183,14 +191,14 @@ self="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]
 owners=()
 for row in "${fastchess_parts[@]}"; do
   for n in ${row#*|}; do
-    if [[ ! "$n" =~ ^[1-9][0-9]*$ ]] || ((n > 41)); then
-      fail "the split: part ${row%%|*} names [$n], which is no case of 1 to 41"
+    if [[ ! "$n" =~ ^[1-9][0-9]*$ ]] || ((n > last_case)); then
+      fail "the split: part ${row%%|*} names [$n], which is no case of 1 to $last_case"
       continue
     fi
     owners[n]="${owners[n]:-}${owners[n]:+ and }${row%%|*}"
   done
 done
-for ((n = 1; n <= 41; n++)); do
+for ((n = 1; n <= last_case; n++)); do
   if [[ -z "${owners[n]:-}" ]]; then
     fail "the split: case $n is in no part, so no ctest entry runs it"
   elif [[ "${owners[n]}" == *" and "* ]]; then
@@ -203,8 +211,8 @@ for ((n = 1; n <= 41; n++)); do
     fail "the split: case $n's line [if in_part $n; then] is not once in $self"
   fi
 done
-if [[ "$(grep -c -E '^if in_part [0-9]+; then$' "$self")" != 41 ]]; then
-  fail "the split: $self holds $(grep -c -E '^if in_part [0-9]+; then$' "$self") case lines, not 41"
+if [[ "$(grep -c -E '^if in_part [0-9]+; then$' "$self")" != "$last_case" ]]; then
+  fail "the split: $self holds $(grep -c -E '^if in_part [0-9]+; then$' "$self") case lines, not $last_case"
 fi
 # Each case's line comes after its own header and before the next one's.
 misplaced="$(awk '/^# [0-9]+\. / { h = $2; sub(/\.$/, "", h) }
@@ -356,9 +364,9 @@ STUB
   # Each also answers `uci` with the `id name` line the real engine carries
   # since S212 -- `Chesso <sha> <arch>` -- because the script asks both sides
   # who they are before the first game and refuses a mismatch (case 24). The
-  # working-tree stub answers HEAD's sha undecorated: `-dirty` is allowed
-  # there and not required, so a clean answer passes on a dirty tree, which is
-  # what cases 3 and 14 need.
+  # working-tree stub answers HEAD's sha undecorated, as a build of the clean
+  # tree does; a case that edits a tracked file and plays the tree plants it
+  # again `-dirty`, as the rebuild would stamp it (cases 3 and 27, S356).
   head_sha="$(git -C "$tmp" rev-parse --short HEAD)"
   stub_engine "$tmp/build/src/chesso" "$head_sha" working-tree
 
@@ -597,6 +605,24 @@ show()
   echo "--- end ---" >&2
 }
 
+# expect_refused <label> <sandbox> <status> <words>: a refusal before the
+# first game -- fastchess never reached, a non-zero exit, and the marker
+# carrying the refusal's own words, so another refusal cannot stand in for it
+# (cases 42 and 43).
+expect_refused()
+{
+  if [[ -e "$2/fastchess_invoked" ]]; then
+    fail "$1: fastchess was invoked"
+    show "$2"
+  elif (($3 == 0)); then
+    fail "$1: exited 0 without playing"
+    show "$2"
+  elif ! grep -q "SPRT-RUN-FAILED: .*$4" "$2/out.txt"; then
+    fail "$1: refused, but not with [$4]"
+    show "$2"
+  fi
+}
+
 # A case about a directory outside any git checkout first proves it is outside
 # one (S416). Every sandbox lies under TMPDIR, and steps' briefs put TMPDIR
 # under .tuning/, inside a checkout. From a directory with no .git of its own,
@@ -724,8 +750,9 @@ fi
 if in_part 3; then
 default_dir="$(make_sandbox "$script_under_test")"
 echo change >> "$default_dir/tracked.txt"
-default_status="$(run_sandbox "$default_dir")"
 default_sha="$(git -C "$default_dir" rev-parse --short HEAD)"
+stub_engine "$default_dir/build/src/chesso" "$default_sha-dirty" working-tree
+default_status="$(run_sandbox "$default_dir")"
 date_re='[0-9]{4}-[0-9]{2}-[0-9]{2}'
 
 if ((default_status != 0)); then
@@ -1526,8 +1553,9 @@ if in_part 27; then
 wt_dir="$(make_sandbox "$script_under_test")"
 echo change >> "$wt_dir/tracked.txt"
 echo "int untracked_source = 1;" > "$wt_dir/untracked_source.cpp"
-wt_status="$(run_sandbox "$wt_dir")"
 wt_head="$(git -C "$wt_dir" rev-parse --short HEAD)"
+stub_engine "$wt_dir/build/src/chesso" "$wt_head-dirty" working-tree
+wt_status="$(run_sandbox "$wt_dir")"
 wt_name="$(grep -E '^name=cand-' "$wt_dir/fastchess_args" | head -1 || true)"
 wt_hex="${wt_name#name=cand-"$wt_head"+}"
 wt_diff="$wt_dir/out/candidate.diff"
@@ -2239,8 +2267,103 @@ for signal in PIPE TERM; do
 done
 fi
 
+# 42. A stamp names a commit only at 7 characters or more (S356).
+#
+# check_identity compared the stamp with the label as prefixes, either way, so
+# an empty stamp -- `Chesso  native`, or `Chesso -dirty native` -- and one of
+# one to six characters each passed as a prefix of the label. rating.sh has
+# refused both since S349. The bare `Chesso` of a build before S212 is not
+# one of them: it still plays, with its line (case 24). Each refusal is pinned
+# to its own words, so another refusal cannot stand in for it, and fastchess
+# is never reached. REF=HEAD~1 keeps the A/A guard out of the way.
+if in_part 42; then
+short_dir="$(make_sandbox "$script_under_test")"
+short_head="$(git -C "$short_dir" rev-parse --short HEAD)"
+short_full="$(git -C "$short_dir" rev-parse HEAD)"
+for stamp in "" "${short_head:0:1}" "${short_head:0:6}"; do
+  rm -f "$short_dir/fastchess_invoked"
+  stub_engine "$short_dir/build/src/chesso" "$stamp" working-tree
+  short_status="$(run_sandbox "$short_dir" HEAD~1)"
+  expect_refused "42 (candidate stamp [$stamp])" "$short_dir" "$short_status" "under 7 characters"
+done
+# `-dirty` and nothing before it, on a tree whose tracked edit makes `-dirty`
+# the right suffix, so only the empty sha is left to refuse it.
+echo change >> "$short_dir/tracked.txt"
+rm -f "$short_dir/fastchess_invoked"
+stub_engine "$short_dir/build/src/chesso" "-dirty" working-tree
+short_status="$(run_sandbox "$short_dir" HEAD~1)"
+expect_refused "42 (candidate stamp [-dirty])" "$short_dir" "$short_status" "under 7 characters"
+git -C "$short_dir" checkout -q -- tracked.txt
+
+# The reference side, the same way.
+short_ref="$(git -C "$short_dir" rev-parse --short HEAD~1)"
+stub_engine "$short_dir/build/src/chesso" "$short_head" working-tree
+stub_engine "$short_dir/.ref-builds/$short_ref/build/src/chesso" "${short_ref:0:3}" "ref-build $short_ref"
+rm -f "$short_dir/fastchess_invoked"
+short_status="$(run_sandbox "$short_dir" HEAD~1)"
+expect_refused "42 (reference stamp [${short_ref:0:3}])" "$short_dir" "$short_status" "under 7 characters"
+
+# The control: HEAD's full sha is a longer spelling of the label and plays.
+stub_engine "$short_dir/.ref-builds/$short_ref/build/src/chesso" "$short_ref" "ref-build $short_ref"
+stub_engine "$short_dir/build/src/chesso" "$short_full" working-tree
+rm -f "$short_dir/fastchess_invoked"
+short_status="$(run_sandbox "$short_dir" HEAD~1)"
+if [[ ! -e "$short_dir/fastchess_invoked" ]] || ((short_status != 0)); then
+  fail "42 (control): a candidate stamped with HEAD's full sha was refused (exit $short_status)"
+  show "$short_dir"
+fi
+fi
+
+# 43. A side's `-dirty` is held to the stamp's own test, either way (S356).
+#
+# cmake/build_info.cmake appends `-dirty` when `git diff --quiet HEAD` fails:
+# tracked files, staged or not, and never an untracked one. check_identity
+# allowed `-dirty` whenever the `git add -A` tree differed from HEAD's, and
+# never required it, so a `-dirty` binary beside an untracked file alone --
+# built from edits no longer on disk -- played, and so did a clean binary on
+# a tree whose tracked edit it was built without. rating.sh separated the two
+# readings at S349. Each sub-case states its precondition on the sandbox
+# first, so a refusal is about the state it names.
+if in_part 43; then
+stamp_dir="$(make_sandbox "$script_under_test")"
+stamp_head="$(git -C "$stamp_dir" rev-parse --short HEAD)"
+
+# An untracked source only: the `git add -A` tree differs, `git diff HEAD` not.
+echo "int only_untracked = 1;" > "$stamp_dir/untracked_source.cpp"
+stub_engine "$stamp_dir/build/src/chesso" "$stamp_head-dirty" working-tree
+if ! git -C "$stamp_dir" diff --quiet HEAD \
+   || [[ "$(git -C "$stamp_dir" status --porcelain)" != "?? untracked_source.cpp" ]]; then
+  fail "43 precondition: the sandbox is not one untracked file on a clean tracked tree"
+fi
+stamp_status="$(run_sandbox "$stamp_dir" HEAD~1)"
+expect_refused "43 (-dirty beside an untracked file only)" "$stamp_dir" "$stamp_status" \
+  "says '$stamp_head-dirty', but 'git diff HEAD' in .*, the test its stamp is made by, finds nothing uncommitted"
+rm -f "$stamp_dir/untracked_source.cpp" "$stamp_dir/fastchess_invoked"
+
+# A tracked edit the clean binary was built without.
+echo change >> "$stamp_dir/tracked.txt"
+stub_engine "$stamp_dir/build/src/chesso" "$stamp_head" working-tree
+if git -C "$stamp_dir" diff --quiet HEAD; then
+  fail "43 precondition: the tracked edit does not make 'git diff --quiet HEAD' fail"
+fi
+stamp_status="$(run_sandbox "$stamp_dir" HEAD~1)"
+expect_refused "43 (clean beside a tracked edit)" "$stamp_dir" "$stamp_status" \
+  "says '$stamp_head', but 'git diff HEAD' in .*, the test its stamp is made by, finds uncommitted changes it was built without; rebuild it with 'cmake --build build'"
+
+# The control: the same edit staged, which `git diff HEAD` reads, and a
+# `-dirty` binary, plays.
+git -C "$stamp_dir" add tracked.txt
+rm -f "$stamp_dir/fastchess_invoked"
+stub_engine "$stamp_dir/build/src/chesso" "$stamp_head-dirty" working-tree
+stamp_status="$(run_sandbox "$stamp_dir" HEAD~1)"
+if [[ ! -e "$stamp_dir/fastchess_invoked" ]] || ((stamp_status != 0)); then
+  fail "43 (control): a -dirty binary on a staged edit was refused (exit $stamp_status)"
+  show "$stamp_dir"
+fi
+fi
+
 # Each sandbox by name; a part made only its own cases' (S440).
-for sandbox in reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
+for sandbox in short_dir stamp_dir reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
   relay_dir nochess_dir badfen_dir noted_dir \
   pad_dir pad_ref_dir pad_cand_dir \
   wt_dir clean_wt_dir untracked_dir \
@@ -2261,7 +2384,7 @@ if ((failures > 0)); then
 fi
 
 if [[ "$part" != all ]]; then
-  echo "$script_under_test: part $part, cases${part_cases% } of the 41 properties hold"
+  echo "$script_under_test: part $part, cases${part_cases% } of the $last_case properties hold"
   exit 0
 fi
-echo "$script_under_test: 41 properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, with neither set hands fastchess the argv it was handed before S284 in every mode, and leaves no engine of a fastchess killed by a signal running"
+echo "$script_under_test: $last_case properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, with neither set hands fastchess the argv it was handed before S284 in every mode, leaves no engine of a fastchess killed by a signal running, and refuses a stamp under 7 characters or a -dirty its own test does not bear out"

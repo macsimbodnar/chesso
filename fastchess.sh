@@ -841,10 +841,11 @@ fi
 # it. Nothing in this script does so -- `build_ref` skips a worktree whose
 # binary is already there -- and the exposure is an outside hand, which is why
 # a stale cached reference is cleared before a run starts and never during one.
-# Where the candidate was built, for the banner's padding line, read before the
-# snapshot replaces the path: build/ for the working tree, the commit's own
-# worktree under CAND.
+# Where the candidate was built, for the banner's padding line, and the tree it
+# was built from, for check_identity, read before the snapshot replaces the
+# path: build/ for the working tree, the commit's own worktree under CAND.
 cand_build_cache="${candidate%/src/chesso}/CMakeCache.txt"
+cand_tree="${candidate%/build/src/chesso}"
 
 snapshot="$(mktemp "${TMPDIR:-/tmp}/chesso-candidate.XXXXXX")"
 cp "$candidate" "$snapshot"
@@ -1034,17 +1035,19 @@ echo
 #     refusing would make `REF=<any older sha>` unrunnable, which is a worse
 #     instrument than one that says what it could not verify.
 #
-#   anything else                            refused.
+#   anything else                            refused: a stamp under 7
+#     characters, empty included, which names no commit, or one that is not
+#     the label's commit or whose `-dirty` its own test does not bear out.
 #
-# `-dirty` is ALLOWED on the candidate side when the banner printed
-# `+ uncommitted changes`, and never on the reference -- a `.ref-builds/<sha>`
-# worktree is a clean detached checkout, and a dirty one was rebuilt above.
-# Allowed and not required, deliberately: the dirty flag is raised by any
-# tracked file, `adocs/` included, so requiring it would refuse a run whose
-# binary is correct because a step file was edited after the build. The
-# converse is refused on both sides -- a clean tree and a `-dirty` binary means
-# that binary was built from a state that no longer exists on disk, and nothing
-# can say what is in it.
+# `-dirty` IS HELD TO THE STAMP'S OWN TEST, EITHER WAY, IN THE TREE THAT SIDE
+# WAS BUILT FROM: build/'s checkout for the working tree, `.ref-builds/<sha>`
+# otherwise. cmake/build_info.cmake appends it when `git diff --quiet HEAD`
+# fails -- tracked files, staged or not, never an untracked one -- so a
+# `-dirty` binary where that finds nothing was built from edits no longer on
+# disk, and a clean one where it finds something was built without them. A
+# rebuild clears either. This used to key on the `git add -A` reading above,
+# which counts untracked files, and allowed `-dirty` without requiring it;
+# rating.sh separated the two readings at S349, and this follows it (S356).
 #
 # The probe is rating.sh's, guard for guard, including why `|| true` is the
 # point rather than a swallowed error: not every engine exits on `quit`, so
@@ -1068,8 +1071,8 @@ engine_id()
 
 check_identity()
 {
-  local binary="$1" label="$2" want="$3" allow_dirty="$4"
-  local got name rest token bare
+  local binary="$1" label="$2" want="$3" tree="$4"
+  local got name rest token bare redo stamp_status=0
 
   got="$(engine_id "$binary")"
   [[ -n "$got" ]] \
@@ -1081,20 +1084,23 @@ check_identity()
   [[ "$name" == "Chesso" ]] \
     || fail "the $label says 'id name $got', which is not this engine"
 
-  rest="${got#"$name"}"
-  rest="${rest# }"
-  token="${rest%% *}"
-
-  if [[ -z "$token" ]]; then
+  if [[ "$got" == "Chesso" ]]; then
     echo "           ^ no build stamp: every commit before S212 answers the bare"
     echo "             literal, so what this binary holds cannot be checked here."
     return 0
   fi
 
+  rest="${got#"$name"}"
+  rest="${rest# }"
+  token="${rest%% *}"
   bare="${token%-dirty}"
-  if [[ "$bare" != "$token" ]] && ((allow_dirty == 0)); then
-    fail "the $label says '$token', but nothing is uncommitted on that side, so it was built from a state that no longer exists; rebuild it -- 'cmake --build build -j12' for the working tree, 'git worktree remove --force .ref-builds/<sha>' and rerun for a cached reference"
+  redo="clear it with 'git worktree remove --force $tree' and run again, which rebuilds it"
+  if [[ "$tree" == "$repo" ]]; then
+    redo="rebuild it with 'cmake --build build' and run again"
   fi
+
+  ((${#bare} >= 7)) \
+    || fail "the $label says 'id name $got', whose stamp '$bare' is under 7 characters, too short to name a commit; $redo"
 
   # An abbreviation against an abbreviation: the engine's comes from
   # `git rev-parse --short` at build time and the label's from the same command
@@ -1104,14 +1110,19 @@ check_identity()
   if [[ "$bare" != "$want"* && "$want" != "$bare"* ]]; then
     fail "the $label says it was built from '$bare', but this run labelled that side '$want' -- the binary is not the commit the banner claims"
   fi
+
+  git -C "$tree" diff --quiet HEAD || stamp_status=$?
+  case "$stamp_status" in
+    0) [[ "$bare" == "$token" ]] \
+      || fail "the $label says '$token', but 'git diff HEAD' in $tree, the test its stamp is made by, finds nothing uncommitted, so it was built from edits no longer on disk; $redo" ;;
+    1) [[ "$bare" != "$token" ]] \
+      || fail "the $label says '$token', but 'git diff HEAD' in $tree, the test its stamp is made by, finds uncommitted changes it was built without; $redo, or revert them" ;;
+    *) fail "git diff --quiet HEAD exited $stamp_status in $tree, so whether the $label's stamp should read -dirty is unknown" ;;
+  esac
 }
 
-if [[ -n "$cand_sha" ]]; then
-  check_identity "$candidate" "$cand_name" "$cand_sha" 0
-else
-  check_identity "$candidate" "$cand_name" "$head_sha" "$((diff_status != 0))"
-fi
-check_identity "$reference" "ref-$ref_sha" "$ref_sha" 0
+check_identity "$candidate" "$cand_name" "${cand_sha:-$head_sha}" "$cand_tree"
+check_identity "$reference" "ref-$ref_sha" "$ref_sha" "${reference%/build/src/chesso}"
 echo
 
 # Each side's command: the binary, or the relay's python with the relay and the

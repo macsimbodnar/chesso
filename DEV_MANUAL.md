@@ -3386,6 +3386,9 @@ fastchess is handed `cand-<HEAD>+<hex>`, the saved `candidate.diff` hashes to
 the hex, applies to a checkout of `HEAD` and rebuilds the tree an untracked
 source file included, and the real index is left as it was; on a clean tree the
 name is `cand-<HEAD>` and no diff is saved.
+Cases 42 and 43 (S356) refuse a side whose stamp is under 7 characters, empty
+included, and a `-dirty`, or its absence, that `git diff --quiet HEAD` in that
+side's tree does not bear out; each states its precondition first.
 Case 8's sandbox and the extract case 27 applies its diff in have no `.git` of
 their own, so each is used under `GIT_CEILING_DIRECTORIES` set to its parent's
 physical path, any inherited list kept after it, and is first shown, under
@@ -3412,8 +3415,8 @@ exited 0.
 Since S440 the file runs as four fast entries, one a part, as S415 split the
 gate test: its second argument, after the path of the script under test, is
 the part, `refs` (cases 1 to 11, the entry `test_fastchess_script`), `builds`
-(12 to 21, `test_fastchess_builds`), `sides` (22 to 31,
-`test_fastchess_sides`) or `bounds` (32 to 41, `test_fastchess_bounds`), and
+(12 to 21, `test_fastchess_builds`), `sides` (22 to 31, 42
+and 43, `test_fastchess_sides`) or `bounds` (32 to 41, `test_fastchess_bounds`), and
 `all`, the default, runs every case, which is the form to run by hand
 against a past revision. The whole file took 85 to 89 s on the MacBook with
 its sandbox commits signed, against the entry's 60; in S440's final suite
@@ -6354,23 +6357,24 @@ could not close on itself (`2026-09-10_adversarial-F05`). Three answers:
 - `Chesso` with nothing after it — plays, with a line saying the check did not
   happen. Every commit before S212 answers the bare literal and most of what
   `REF` exists to reach is one of them;
-- anything else — `SPRT-RUN-FAILED`, before a game.
+- anything else — `SPRT-RUN-FAILED`, before a game. That includes a stamp
+  under 7 characters, empty included, which names no commit (S356).
 
-`-dirty` is allowed on the candidate when the banner shows `+ uncommitted
-changes` and never on the reference, whose worktree is a clean detached
-checkout. It is allowed and not required: the dirty flag is raised by any
-tracked file, `adocs/` included, so requiring it would refuse a run whose
-binary is perfectly good because a step file was edited after the build. A
-`-dirty` binary against a clean tree is refused on both sides — that binary was
-built from a state that no longer exists on disk.
+`-dirty` is held to the stamp's own test, `git diff --quiet HEAD`, in the tree
+that side was built from, either way (S356, as `rating.sh` since S349): the
+checkout for the working tree, `.ref-builds/<sha>` otherwise. That test reads
+tracked files, staged or not, `adocs/` included, and never an untracked one. A
+`-dirty` binary where it finds nothing was built from edits no longer on disk;
+a clean binary where it finds something was built without them. Both are
+refused, and the message says how to rebuild. An untracked note does not need
+a rebuild; an edit to a tracked document does.
 
-**One consequence to know before it surprises you: rebuild after a commit.**
-`build/src/chesso` built from a dirty tree answers `<parent>-dirty`; commit,
-and `HEAD` is a new sha the binary has never heard of, so the run is refused
-until `cmake --build build -j12` has run — about ten seconds, and the check is
-right to ask for it. The binary that plays has to be the code being measured,
-which is the whole of DEC-020. The bare `--fast` form on a dirty tree, which is
-most runs, is unaffected.
+**One consequence to know before it surprises you: rebuild after a commit, and
+after any edit to a tracked file.** `build/src/chesso` built from a dirty tree
+answers `<parent>-dirty`; commit, and `HEAD` is a new sha the binary has never
+heard of, so the run is refused until `cmake --build build` has run — about
+ten seconds, and the check is right to ask for it. The binary that plays has to
+be the code being measured, which is the whole of DEC-020.
 
 Three consequences of `CAND` the banner and the PGN show:
 

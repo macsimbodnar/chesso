@@ -626,7 +626,7 @@ target_include_directories(test_conversion PRIVATE ../tools)
 # S440: four entries, one a part, as S415 split the gate test, because the
 # whole file took 85 to 89 s on the MacBook against its 60 (S403's R4, 88
 # sandbox commits signed there). `refs` runs cases 1 to 11, `builds` 12 to
-# 21, `sides` 22 to 31, `bounds` 32 to 41; a guard in every part fails when a
+# 21, `sides` 22 to 31, 42 and 43, `bounds` 32 to 41; a guard in every part fails when a
 # case is in no part or two, or a part is not registered here once. Under
 # ctest on the MacBook, signing on, 2026-12-11: `refs` 18.2 and 21.1 s
 # (build, build-tune), `builds` 23.7 and 23.2, `sides` 28.1 and 25.9,

@@ -7,16 +7,17 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S425's close.
+Updated: 2026-12-17, by hand, at S356's close.
 
-## Last close: 2026-12-17 14:52, S425
+## Last close: 2026-12-17 15:08, S356
 
-- **S425 closed** (`plan_done/S425_*`): the non-binary files of S119's and S101's scratch folders are in the owner's
-  archive, verified file by file; nothing deleted.
-- **Before it, 2026-12-17:** S468, S377, S371, S465, S464, S430, S463, S424, S395, S399, S365, S455, S456, S398, S411,
-  S461, S382, S383, S460, S459, S393, S348, S438, S353, S354, S433, S434, S428, S351, S432 (DEC-446, S458) and S420
-  (S456), each in its `plan_done/` file. Two things to know: a commit that moves a step or adds a decision regenerates
-  `adocs/register.md` (S438), and S393's test is Linux only, so the MacBook's gate lists one entry as skipped.
+- **S356 closed** (`plan_done/S356_*`): `fastchess.sh` refuses a build stamp too short to name a commit, and a
+  `-dirty` mark that disagrees with the tree it was built from.
+- **Before it, 2026-12-17:** S425, S468, S377, S371, S465, S464, S430, S463, S424, S395, S399, S365, S455, S456, S398,
+  S411, S461, S382, S383, S460, S459, S393, S348, S438, S353, S354, S433, S434, S428, S351, S432 (DEC-446, S458) and
+  S420 (S456), each in its `plan_done/` file. Two things to know: a commit that moves a step or adds a decision
+  regenerates `adocs/register.md` (S438), and S393's test is Linux only, so the MacBook's gate lists one entry as
+  skipped.
 
 ## In progress
 
