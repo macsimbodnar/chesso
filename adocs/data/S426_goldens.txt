@@ -1,0 +1,75 @@
+# S426: every golden the phase weights move, each with its script (DEC-142), and the ones read unmoved. Part one,
+# 2026-12-17, worktree /home/max/ws/chesso-s426, rebased the same day onto S411's tree on e3d8f988: the neutral
+# change (one definition, bench 4299093 expected), the weights change on top of it (phase_value {0, 2, 2, 3, 6, 0},
+# GAME_PHASE_MAX 40). Nothing was built
+# in part one: what is derived here is what a script derives without a build. The rest is listed with its script and
+# derived after the H1, as S126's were ("the landing's preparation after the H1"); part two's suite run names which
+# of them go red on the candidate (S426's step file, "The goldens").
+#
+# MOVED, derived here: S192's anchors (the bishop on c1 314 -> 316, the rook on d1 777 -> 765, its cheap score
+# 814 -> 804, the queen on d1 1347 -> 1314, Re8 271 -> 258, Kh7 -628 -> -621, the quiet evasion -679 -> -667, its
+# leaves -699 -679 -800 -763 -> -688 -667 -787 -749, Ke1-d2 the best by 21) and the lazy bound 514 -> 504
+# (804 - LAZY_EVAL_MARGIN 300). HELD by S192's script: the pawn on e2 106, the knight on b1 254, the bare kings 0.
+# MOVED by definition, written from src/evaluation.hpp's text and not from a run: the phases of "weights the pieces
+# the tables expect" (1, 1, 2, 4, 8 -> 2, 2, 3, 6, 12), the walk's PHASE_UNITS, the cells of KBNvKR (White P0_D0 ->
+# P0_D1) and KQvKBN (White P0_D2 -> P0_D1) in test_eval_model's endgame_cases.
+
+== 1. S192_anchors.py, at the old weights first, then on the weights tree; re-run on the rebased trees, same output
+-- the neutral tree (git archive of the neutral change's tree, src/ and the script beside it, the script's anchors
+   as they stood): 10 of 10 reproduced.
+   bishop on c1           evaluate 314 vs 314 OK             positional   -35 tempo    0 mobility    4 safety     0  E1   306 cell -
+   rook on d1             evaluate 777 vs 777 OK, cheap 814 vs 814 OK positional   289 tempo    0 mobility  -19 safety   -18  E1   717 cell -
+   queen on d1            evaluate 1347 vs 1347 OK           positional   229 tempo    0 mobility   56 safety    51  E1   930 cell -
+   black in check, Re8    evaluate 271 vs 271 OK             positional    20 tempo    0 mobility   25 safety   -58  E1   -43 cell -
+   black a rook down, Kh7 evaluate -628 vs -628 OK           positional   133 tempo    0 mobility  -16 safety   -14  E1   618 cell -
+   white in check, Re8    quiesce -679 vs -679 OK            (leaves -699, -679, -800, -763)
+-- the weights tree, the script reading phase_value and GAME_PHASE_MAX from src/ since this step, before the anchors
+   were edited: 3 of 10 reproduced (pawn, knight, bare kings); after: 10 of 10 reproduced.
+   pawn on e2             evaluate 106 vs 106 OK             positional    25 tempo    0 mobility    0 safety   -18  E1   124 cell -
+   knight on b1           evaluate 254 vs 254 OK             positional   -88 tempo    0 mobility  -34 safety     0  E1   284 cell -
+   bishop on c1           evaluate 316 vs 316 OK             positional   -34 tempo    0 mobility    5 safety     0  E1   306 cell -
+   rook on d1             evaluate 765 vs 765 OK, cheap 804 vs 804 OK positional   279 tempo    0 mobility  -20 safety   -19  E1   717 cell -
+   queen on d1            evaluate 1314 vs 1314 OK           positional   198 tempo    0 mobility   56 safety    49  E1   930 cell -
+   bare kings cancel      evaluate 0 vs 0 OK                 positional     0 tempo    0 mobility    0 safety     0  E1     0 cell -
+   black in check, Re8    evaluate 258 vs 258 OK             positional    39 tempo    0 mobility   17 safety   -56  E1   -43 cell -
+   black a rook down, Kh7 evaluate -621 vs -621 OK           positional   129 tempo    0 mobility  -17 safety   -16  E1   618 cell -
+     after Ke1-d1           evaluate   688  -> root  -688
+     after Ke1-d2           evaluate   667  -> root  -667
+     after Ke1-f1           evaluate   787  -> root  -787
+     after Ke1-f2           evaluate   749  -> root  -749
+   white in check, Re8    quiesce -667 vs -667 OK
+   Sites edited to them: tests/test_evaluation.cpp "each piece is worth what the tables say"; tests/test_search.cpp
+   QUIET_ROOK_EVAL, QUIET_ROOK_EVAL_CHEAP, "a side in check may not stand pat", "a quiet evasion is a legal answer
+   to a check", "a stand pat that is itself a bound is still capped" (504) and "the losing side takes an available
+   repetition"; DEV_MANUAL.md's golden table, the six rows.
+
+== 2. To derive after the H1, each by its script (the S126 and S369 lists' method); prediction before any build
+   truncation_positions, "the pinned positions reach the truncation bound"     S083_truncation_pick.py over
+     tools/truncation_scan --min 2.8 on S083's corpus: MOVES -- the lattice is 1/40, the maximum 117/40 = 2.925
+   "the smooth score is within the truncation bound of the exact one", worst > 2.8   moves with the four above
+   cell_truncation_positions, worst_scaled > plain_bound                      S124_phase1_plants.sh's forced build,
+     truncation_scan --min <3 x 39/40>: MOVES -- the off-F maximum is 2 x 39/40 + 5119/5120 = 2.950
+   the coverage blocks of S121, S123, S125, S101, S124, S102 and S126          S1nn_coverage_rows.cpp, each over
+     S083's corpus: MAY MOVE -- the eligibility reads the phase (1 to GAME_PHASE_MAX - 1), the 800 cp and the lazy
+     clamp, and every tapered row's score moves; their comments' "phase 1 to 23" become "1 to 39" with them
+   the fixture's goldens (DEC-316's pair, DEC-356's pairs, CLAMP_PUSH, ADAGRAD_HOLD_STEP, the gauge walk)
+     S126_goldens.txt section 5's scripts: MAY MOVE
+   test_tuner_gradient's plant budgets (threats' 96000 epochs, the endgame plant's 32000)   budgets, read by the
+     suite: MAY MOVE -- the threat_king pawn cell's row at phase 2 of 24 stands at 3 or 4 of 40
+   EXACT_FLOOR, MATE_IN_THREE_FLOOR                                            S136_overlay_run.py: MAY MOVE
+   short_line_ceiling, the S170 grid                                           S203_case_sweep.sh: MAY MOVE
+   capture_mates depths and labels                                             S230_mine_r01_row.py: MAY MOVE
+   mate_probcut_hides                                                          S277_mine_mate_row.py: MAY MOVE
+   the aborted-line cell                                                       S294_fallback_cell.py: MAY MOVE
+   the ply-2 clause's first_exact                                              S126_rfp_ply2.py: MAY MOVE
+   first-mate's rows                                                           S369_first_mate_mine.py: MAY MOVE
+   LATE_CAPTURE_POS and its depths                                             S261_mine_late_capture.py: MAY MOVE
+   the node budget, the killer fence, DRIVE_DEPTH, ALPHA                       S126_goldens.txt section 9: MAY MOVE
+   test_conversion's two positions                                             S369_conversion_guard.py: MAY MOVE
+   mate_the_extra_ply_hides' depth                                             read: MAY MOVE
+   test_s368_bounds: S126_refit.py's SNIPPETS hold '#define GAME_PHASE_MAX 24' and PHASE_MAX = 24, the endgame
+     factor's numerator 128 T (2 x 29612 + 15 x 1011): MOVES, 228523008 -> 380871680, under INT32_MAX; two lines
+     edited, then S368_bounds.py --self-test (found red at part two's W1, missed by this list in part one)
+   the bench signature (Bench: in the commit)                                  chesso bench: MOVES
+   HELD, nothing they read moves: golden_defaults (no parameter changes), LazyEvalMargin's census pick, the book's
+   goldens, the UCI surface, the perft and walk census floors.

@@ -20288,3 +20288,16 @@ Decision:     By the coordinator under the owner's delegation, 2026-12-16, and h
 Why:          Each point is a working rule inside the owner's delegation and his to reverse at sight: (1) and
               (2) carry his split of `test_fastchess_script` (DEC-440 (3)) to a test a slow day can push past its
               limit, and (3) and (4) follow from DEC-364 and the append-only rule.
+
+## DEC-447  2026-12-17  The phase weights are `{0, 2, 2, 3, 6, 0}` over 40, the derivation's, and 24 is not held
+Tags:         evaluation, phase, constants, provenance, sprt, s426, dec-413, dec-134
+Decision:     By the coordinator, under the owner's delegation and his to reverse, 2026-12-17: S426 takes its
+              design's recommendation, `phase_value {0, 2, 2, 3, 6, 0}` and `GAME_PHASE_MAX` 40, written as
+              literals whose origin is `adocs/data/S426_phase.py` (each man's share of the start's fitted worth, at
+              the smallest total that holds every count of men within one step); holding the total at 24 is
+              refused, because 24 is the sum of the vector under question and DEC-134 exempts no unit by name; the
+              rule for the total was stated after the scan was seen, so the whole scan is printed; the half read
+              decides the result, the mean of the two halves giving 40, mg alone 18 and eg alone 22, and the mean
+              is the one taken; the script's docstring says both. S426 lands in three commits: the neutral change,
+              the documents, then the weights, played as one `{-5, 0}` SPRT against the neutral commit (DEC-413).
+Why:          A total kept because it was the old vector's sum would carry the unstated origin DEC-413 removes.

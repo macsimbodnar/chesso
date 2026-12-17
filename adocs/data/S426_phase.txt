@@ -1,0 +1,543 @@
+S426: the game-phase weights derived from the engine's own fitted values
+tree       /home/max/ws/chesso, HEAD e3d8f988
+source     src/ read at e3d8f988 by git show
+phase      phase_value {0, 1, 1, 2, 4, 0}, men_in_phase_units {0, 1, 1, 2, 4, 0} (its own literals), GAME_PHASE_MAX 24, start sum 24, tools/error_profile.py's copy 24
+header     pre-S126 start             /home/max/ws/chesso/.tuning/s126/l2/pre/k/k.hpp
+header     S126 landed (r2 m300)      /home/max/ws/chesso/.tuning/s126/l2/fit/r2_m300/e20000/fit.hpp
+header     S126 r1 m275               /home/max/ws/chesso/.tuning/s126/l2/fit/r1_m275/e20000/fit.hpp
+header     S126 lambda 0.5 trial      /home/max/ws/chesso/.tuning/s126/l2/trial_lambda_half/r1_m300/e20000/fit.hpp
+header     S457 density fit           /home/max/ws/chesso/.tuning/s126/close/density/fit/fit.hpp
+header     S126 first corpus r2 m325  /home/max/ws/chesso/.tuning/s126/fit/r2_m325/e20000/fit.hpp
+positions  /home/max/ws/chesso/.tuning/s126/l2/corpus/fixed_qs.tsv, sha256 bc41d9ae308489440deec6f1f9451aecde0102f3e0bc465f8b09ac11d7e19296
+           every 64th row: 20055 positions, 359619 men; stored phase against the tree's weights: 0 disagree
+           men by type: pawn 176945, knight 33090, bishop 38003, rook 52487, queen 18984, king 40110
+
+== 1. A man's worth, the parts (centipawns; cell and mobility means)
+
+tree
+  type    define | cell.u mg cell.u eg  mob.u mg  mob.u eg | cell.o mg cell.o eg  mob.o mg  mob.o eg
+  pawn        99 |      70.9      16.4       0.0       0.0 |      -2.4       7.2       0.0       0.0
+  knight     376 |      11.7     -41.4      63.9     -51.0 |      19.9     -44.1      64.2     -42.0
+  bishop     345 |      40.1     -20.7      86.8     -17.7 |      53.4     -28.4      76.8     -22.8
+  rook       525 |     -24.3      80.9     131.1     -51.1 |     -25.7      68.0     122.9     -55.1
+  queen     1011 |     419.5    -133.2      93.0     -15.6 |     439.3    -180.8      43.7       9.2
+  V                    pawn   knight   bishop     rook    queen
+  P                          99.0    376.0    345.0    525.0   1011.0
+  P+cell.uni mg             169.9    387.7    385.1    500.7   1430.5
+  P+cell.uni eg             115.4    334.6    324.3    605.9    877.8
+  P+cell.uni mean           142.6    361.1    354.7    553.3   1154.2
+  P+cell.uni swing           54.5     53.0     60.7   -105.2    552.8
+  P+cell.occ mg              96.6    395.9    398.4    499.3   1450.3
+  P+cell.occ eg             106.2    331.9    316.6    593.0    830.2
+  P+cell.occ mean           101.4    363.9    357.5    546.1   1140.3
+  P+cell.occ swing           -9.6     64.0     81.8    -93.7    620.1
+  P+cell+mob.uni mg         169.9    451.5    471.8    631.8   1523.5
+  P+cell+mob.uni eg         115.4    283.6    306.6    554.8    862.2
+  P+cell+mob.uni mean       142.6    367.6    389.2    593.3   1192.9
+  P+cell+mob.uni swing       54.5    167.9    165.2     77.0    661.3
+  P+cell+mob.occ mg          96.6    460.1    475.2    622.2   1494.0
+  P+cell+mob.occ eg         106.2    289.9    293.8    537.9    839.4
+  P+cell+mob.occ mean       101.4    375.0    384.5    580.1   1166.7
+  P+cell+mob.occ swing       -9.6    170.2    181.4     84.4    654.6
+
+pre-S126 start
+  type    define | cell.u mg cell.u eg  mob.u mg  mob.u eg | cell.o mg cell.o eg  mob.o mg  mob.o eg
+  pawn        84 |      28.2      59.0       0.0       0.0 |      -1.6      26.0       0.0       0.0
+  knight     371 |       5.2     -35.0      17.9      -5.0 |      12.9     -37.4      17.5       3.2
+  bishop     352 |      32.5     -13.1      52.4      16.6 |      49.4     -20.5      40.5      11.9
+  rook       519 |     -39.7      96.1      65.9      14.1 |     -40.6      79.1      57.2      10.2
+  queen      983 |     388.9    -102.5      23.0      54.6 |     402.9    -149.9       2.1      64.1
+  V                    pawn   knight   bishop     rook    queen
+  P                          84.0    371.0    352.0    519.0    983.0
+  P+cell.uni mg             112.2    376.2    384.5    479.3   1371.9
+  P+cell.uni eg             143.0    336.0    338.9    615.1    880.5
+  P+cell.uni mean           127.6    356.1    361.7    547.2   1126.2
+  P+cell.uni swing          -30.8     40.1     45.6   -135.8    491.4
+  P+cell.occ mg              82.4    383.9    401.4    478.4   1385.9
+  P+cell.occ eg             110.0    333.6    331.5    598.1    833.1
+  P+cell.occ mean            96.2    358.7    366.5    538.2   1109.5
+  P+cell.occ swing          -27.6     50.3     69.9   -119.7    552.7
+  P+cell+mob.uni mg         112.2    394.0    436.9    545.2   1395.0
+  P+cell+mob.uni eg         143.0    331.0    355.6    629.2    935.1
+  P+cell+mob.uni mean       127.6    362.5    396.2    587.2   1165.0
+  P+cell+mob.uni swing      -30.8     63.0     81.3    -83.9    459.9
+  P+cell+mob.occ mg          82.4    401.4    441.9    535.6   1388.0
+  P+cell+mob.occ eg         110.0    336.8    343.4    608.3    897.2
+  P+cell+mob.occ mean        96.2    369.1    392.6    571.9   1142.6
+  P+cell+mob.occ swing      -27.6     64.6     98.5    -72.7    490.7
+
+S126 landed (r2 m300)
+  type    define | cell.u mg cell.u eg  mob.u mg  mob.u eg | cell.o mg cell.o eg  mob.o mg  mob.o eg
+  pawn        99 |      70.9      16.4       0.0       0.0 |      -2.4       7.2       0.0       0.0
+  knight     376 |      11.7     -41.4      63.9     -51.0 |      19.9     -44.1      64.2     -42.0
+  bishop     345 |      40.1     -20.7      86.8     -17.7 |      53.4     -28.4      76.8     -22.8
+  rook       525 |     -24.3      80.9     131.1     -51.1 |     -25.7      68.0     122.9     -55.1
+  queen     1011 |     419.5    -133.2      93.0     -15.6 |     439.3    -180.8      43.7       9.2
+  V                    pawn   knight   bishop     rook    queen
+  P                          99.0    376.0    345.0    525.0   1011.0
+  P+cell.uni mg             169.9    387.7    385.1    500.7   1430.5
+  P+cell.uni eg             115.4    334.6    324.3    605.9    877.8
+  P+cell.uni mean           142.6    361.1    354.7    553.3   1154.2
+  P+cell.uni swing           54.5     53.0     60.7   -105.2    552.8
+  P+cell.occ mg              96.6    395.9    398.4    499.3   1450.3
+  P+cell.occ eg             106.2    331.9    316.6    593.0    830.2
+  P+cell.occ mean           101.4    363.9    357.5    546.1   1140.3
+  P+cell.occ swing           -9.6     64.0     81.8    -93.7    620.1
+  P+cell+mob.uni mg         169.9    451.5    471.8    631.8   1523.5
+  P+cell+mob.uni eg         115.4    283.6    306.6    554.8    862.2
+  P+cell+mob.uni mean       142.6    367.6    389.2    593.3   1192.9
+  P+cell+mob.uni swing       54.5    167.9    165.2     77.0    661.3
+  P+cell+mob.occ mg          96.6    460.1    475.2    622.2   1494.0
+  P+cell+mob.occ eg         106.2    289.9    293.8    537.9    839.4
+  P+cell+mob.occ mean       101.4    375.0    384.5    580.1   1166.7
+  P+cell+mob.occ swing       -9.6    170.2    181.4     84.4    654.6
+
+S126 r1 m275
+  type    define | cell.u mg cell.u eg  mob.u mg  mob.u eg | cell.o mg cell.o eg  mob.o mg  mob.o eg
+  pawn       100 |      71.7      15.6       0.0       0.0 |      -2.8       6.8       0.0       0.0
+  knight     376 |      11.7     -41.4      63.9     -51.2 |      19.7     -44.0      64.2     -42.2
+  bishop     345 |      40.0     -20.7      86.8     -17.7 |      53.3     -28.4      76.8     -22.8
+  rook       525 |     -24.4      80.9     131.1     -51.0 |     -25.7      68.1     122.9     -55.0
+  queen     1011 |     419.8    -133.4      93.6     -15.9 |     439.7    -180.9      43.2       9.4
+  V                    pawn   knight   bishop     rook    queen
+  P                         100.0    376.0    345.0    525.0   1011.0
+  P+cell.uni mg             171.7    387.7    385.0    500.6   1430.8
+  P+cell.uni eg             115.6    334.6    324.3    605.9    877.6
+  P+cell.uni mean           143.6    361.2    354.7    553.3   1154.2
+  P+cell.uni swing           56.0     53.1     60.7   -105.3    553.1
+  P+cell.occ mg              97.2    395.7    398.3    499.3   1450.7
+  P+cell.occ eg             106.8    332.0    316.6    593.1    830.1
+  P+cell.occ mean           102.0    363.8    357.5    546.2   1140.4
+  P+cell.occ swing           -9.6     63.8     81.7    -93.8    620.7
+  P+cell+mob.uni mg         171.7    451.6    471.8    631.7   1524.3
+  P+cell+mob.uni eg         115.6    283.4    306.6    554.9    861.7
+  P+cell+mob.uni mean       143.6    367.5    389.2    593.3   1193.0
+  P+cell+mob.uni swing       56.0    168.2    165.2     76.8    662.6
+  P+cell+mob.occ mg          97.2    459.9    475.1    622.2   1493.9
+  P+cell+mob.occ eg         106.8    289.7    293.8    538.0    839.5
+  P+cell+mob.occ mean       102.0    374.8    384.4    580.1   1166.7
+  P+cell+mob.occ swing       -9.6    170.2    181.3     84.1    654.5
+
+S126 lambda 0.5 trial
+  type    define | cell.u mg cell.u eg  mob.u mg  mob.u eg | cell.o mg cell.o eg  mob.o mg  mob.o eg
+  pawn        90 |      51.0      36.3       0.0       0.0 |      -3.8      17.5       0.0       0.0
+  knight     363 |       6.4     -36.2      26.2     -13.4 |      12.4     -39.7      26.3      -5.9
+  bishop     333 |      32.9     -13.4      53.9      15.0 |      44.3     -20.2      45.3      10.5
+  rook       502 |     -37.3      93.7      75.9       4.1 |     -37.7      79.0      69.9      -0.2
+  queen      963 |     378.0     -91.6      -1.9      79.5 |     393.4    -134.2     -36.9      93.7
+  V                    pawn   knight   bishop     rook    queen
+  P                          90.0    363.0    333.0    502.0    963.0
+  P+cell.uni mg             141.0    369.4    365.9    464.7   1341.0
+  P+cell.uni eg             126.3    326.8    319.6    595.7    871.4
+  P+cell.uni mean           133.7    348.1    342.7    530.2   1106.2
+  P+cell.uni swing           14.6     42.6     46.3   -131.0    469.6
+  P+cell.occ mg              86.2    375.4    377.3    464.3   1356.4
+  P+cell.occ eg             107.5    323.3    312.8    581.0    828.8
+  P+cell.occ mean            96.9    349.3    345.1    522.6   1092.6
+  P+cell.occ swing          -21.3     52.1     64.5   -116.7    527.6
+  P+cell+mob.uni mg         141.0    395.6    419.8    540.6   1339.1
+  P+cell+mob.uni eg         126.3    313.4    334.6    599.8    950.9
+  P+cell+mob.uni mean       133.7    354.5    377.2    570.2   1145.0
+  P+cell+mob.uni swing       14.6     82.3     85.2    -59.1    388.3
+  P+cell+mob.occ mg          86.2    401.7    422.6    534.2   1319.5
+  P+cell+mob.occ eg         107.5    317.4    323.3    580.8    922.4
+  P+cell+mob.occ mean        96.9    359.6    372.9    557.5   1121.0
+  P+cell+mob.occ swing      -21.3     84.3     99.3    -46.6    397.1
+
+S457 density fit
+  type    define | cell.u mg cell.u eg  mob.u mg  mob.u eg | cell.o mg cell.o eg  mob.o mg  mob.o eg
+  pawn        92 |      89.0      -1.9       0.0       0.0 |       6.3      -1.9       0.0       0.0
+  knight     344 |      18.0     -47.7     109.0     -96.2 |      25.8     -50.2     109.3     -87.2
+  bishop     312 |      49.8     -30.3     131.8     -62.8 |      61.9     -37.5     122.1     -66.4
+  rook       477 |      -6.9      63.3     205.9    -125.9 |      -8.8      51.8     197.4    -129.0
+  queen      918 |     478.0    -191.5     226.5    -148.9 |     494.1    -230.9     176.7    -121.2
+  V                    pawn   knight   bishop     rook    queen
+  P                          92.0    344.0    312.0    477.0    918.0
+  P+cell.uni mg             181.0    362.0    361.8    470.1   1396.0
+  P+cell.uni eg              90.1    296.3    281.7    540.3    726.5
+  P+cell.uni mean           135.5    329.1    321.7    505.2   1061.2
+  P+cell.uni swing           90.8     65.7     80.1    -70.2    669.5
+  P+cell.occ mg              98.3    369.8    373.9    468.2   1412.1
+  P+cell.occ eg              90.1    293.8    274.5    528.8    687.1
+  P+cell.occ mean            94.2    331.8    324.2    498.5   1049.6
+  P+cell.occ swing            8.2     76.0     99.4    -60.6    725.0
+  P+cell+mob.uni mg         181.0    471.0    493.6    676.0   1622.4
+  P+cell+mob.uni eg          90.1    200.1    218.9    414.4    577.6
+  P+cell+mob.uni mean       135.5    335.5    356.2    545.2   1100.0
+  P+cell+mob.uni swing       90.8    270.9    274.7    261.6   1044.8
+  P+cell+mob.occ mg          98.3    479.1    496.0    665.6   1588.8
+  P+cell+mob.occ eg          90.1    206.7    208.1    399.8    566.0
+  P+cell+mob.occ mean        94.2    342.9    352.1    532.7   1077.4
+  P+cell+mob.occ swing        8.2    272.4    287.9    265.9   1022.8
+
+S126 first corpus r2 m325
+  type    define | cell.u mg cell.u eg  mob.u mg  mob.u eg | cell.o mg cell.o eg  mob.o mg  mob.o eg
+  pawn        96 |      80.6       6.6       0.0       0.0 |       7.0       4.9       0.0       0.0
+  knight     366 |      17.4     -47.2     104.7     -92.0 |      25.9     -48.7     104.8     -81.7
+  bishop     335 |      49.5     -30.0     129.7     -60.7 |      62.5     -36.6     118.5     -62.8
+  rook       515 |     -11.6      67.9     185.9    -105.9 |     -13.7      55.7     176.7    -109.4
+  queen     1025 |     527.5    -241.2     339.9    -262.2 |     548.4    -290.1     158.2    -147.3
+  V                    pawn   knight   bishop     rook    queen
+  P                          96.0    366.0    335.0    515.0   1025.0
+  P+cell.uni mg             176.6    383.4    384.5    503.4   1552.5
+  P+cell.uni eg             102.6    318.8    305.0    582.9    783.8
+  P+cell.uni mean           139.6    351.1    344.8    543.2   1168.2
+  P+cell.uni swing           74.0     64.6     79.4    -79.5    768.7
+  P+cell.occ mg             103.0    391.9    397.5    501.3   1573.4
+  P+cell.occ eg             100.9    317.3    298.4    570.7    734.9
+  P+cell.occ mean           101.9    354.6    347.9    536.0   1154.2
+  P+cell.occ swing            2.1     74.6     99.2    -69.5    838.4
+  P+cell+mob.uni mg         176.6    488.1    514.2    689.3   1892.4
+  P+cell+mob.uni eg         102.6    226.8    244.3    477.1    521.6
+  P+cell+mob.uni mean       139.6    357.4    379.3    583.2   1207.0
+  P+cell+mob.uni swing       74.0    261.3    269.9    212.3   1370.8
+  P+cell+mob.occ mg         103.0    496.7    516.1    678.0   1731.6
+  P+cell+mob.occ eg         100.9    235.6    235.6    461.3    587.6
+  P+cell+mob.occ mean       101.9    366.1    375.8    569.7   1159.6
+  P+cell+mob.occ swing        2.1    261.1    280.5    216.6   1144.0
+
+== 2. Every candidate on the tree: ratios pawn..queen, weights, total, the ratio nearest a rounding boundary
+  value                  scaling  |   pawn knight bishop   rook  queen | weights          total | nearest boundary
+  P                      u_minor  |   0.27   1.04   0.96   1.46   2.80 | {0, 1, 1, 1, 3, 0}    18 | rook 0.04 from x.5
+  P                      u_knight |   0.26   1.00   0.92   1.40   2.69 | {0, 1, 1, 1, 3, 0}    18 | rook 0.10 from x.5
+  P                      u_small  |   0.29   1.09   1.00   1.52   2.93 | {0, 1, 1, 2, 3, 0}    22 | rook 0.02 from x.5
+  P                      t24      |   0.34   1.29   1.18   1.80   3.46 | {0, 1, 1, 2, 3, 0}    22 | queen 0.04 from x.5
+  P                      t40      |   0.57   2.15   1.97   3.00   5.77 | {0, 2, 2, 3, 6, 0}    40 | queen 0.27 from x.5
+  P+cell.uni mg          u_minor  |   0.44   1.00   1.00   1.30   3.70 | {0, 1, 1, 1, 4, 0}    20 | queen 0.20 from x.5
+  P+cell.uni mg          u_knight |   0.44   1.00   0.99   1.29   3.69 | {0, 1, 1, 1, 4, 0}    20 | queen 0.19 from x.5
+  P+cell.uni mg          u_small  |   0.44   1.01   1.00   1.30   3.72 | {0, 1, 1, 1, 4, 0}    20 | rook 0.20 from x.5
+  P+cell.uni mg          t24      |   0.51   1.17   1.16   1.51   4.32 | {0, 1, 1, 2, 4, 0}    24 | rook 0.01 from x.5
+  P+cell.uni mg          t40      |   0.85   1.95   1.94   2.52   7.19 | {0, 2, 2, 3, 7, 0}    42 | rook 0.02 from x.5
+  P+cell.uni eg          u_minor  |   0.35   1.02   0.98   1.84   2.66 | {0, 1, 1, 2, 3, 0}    22 | queen 0.16 from x.5
+  P+cell.uni eg          u_knight |   0.34   1.00   0.97   1.81   2.62 | {0, 1, 1, 2, 3, 0}    22 | queen 0.12 from x.5
+  P+cell.uni eg          u_small  |   0.36   1.03   1.00   1.87   2.71 | {0, 1, 1, 2, 3, 0}    22 | queen 0.21 from x.5
+  P+cell.uni eg          t24      |   0.41   1.18   1.14   2.13   3.09 | {0, 1, 1, 2, 3, 0}    22 | knight 0.32 from x.5
+  P+cell.uni eg          t40      |   0.68   1.96   1.90   3.56   5.15 | {0, 2, 2, 4, 5, 0}    42 | rook 0.06 from x.5
+  P+cell.uni mean        u_minor  |   0.40   1.01   0.99   1.55   3.22 | {0, 1, 1, 2, 3, 0}    22 | rook 0.05 from x.5
+  P+cell.uni mean        u_knight |   0.39   1.00   0.98   1.53   3.20 | {0, 1, 1, 2, 3, 0}    22 | rook 0.03 from x.5
+  P+cell.uni mean        u_small  |   0.40   1.02   1.00   1.56   3.25 | {0, 1, 1, 2, 3, 0}    22 | rook 0.06 from x.5
+  P+cell.uni mean        t24      |   0.46   1.17   1.15   1.80   3.75 | {0, 1, 1, 2, 4, 0}    24 | queen 0.25 from x.5
+  P+cell.uni mean        t40      |   0.77   1.96   1.92   3.00   6.25 | {0, 2, 2, 3, 6, 0}    40 | queen 0.25 from x.5
+  P+cell.uni swing       u_minor  | refused: a unit or a weight below zero (0.96 0.93 1.07 -1.85 9.72)
+  P+cell.uni swing       u_knight | refused: a unit or a weight below zero (1.03 1.00 1.14 -1.98 10.42)
+  P+cell.uni swing       u_small  | refused: a unit or a weight below zero (unit <= 0)
+  P+cell.uni swing       t24      | refused: a unit or a weight below zero (1.15 1.12 1.28 -2.22 11.64)
+  P+cell.uni swing       t40      | refused: a unit or a weight below zero (1.91 1.86 2.13 -3.69 19.40)
+  P+cell.occ mg          u_minor  |   0.24   1.00   1.00   1.26   3.65 | {0, 1, 1, 1, 4, 0}    20 | queen 0.15 from x.5
+  P+cell.occ mg          u_knight |   0.24   1.00   1.01   1.26   3.66 | {0, 1, 1, 1, 4, 0}    20 | queen 0.16 from x.5
+  P+cell.occ mg          u_small  |   0.24   1.00   1.01   1.26   3.66 | {0, 1, 1, 1, 4, 0}    20 | queen 0.16 from x.5
+  P+cell.occ mg          t24      |   0.29   1.18   1.18   1.48   4.31 | {0, 1, 1, 1, 4, 0}    20 | rook 0.02 from x.5
+  P+cell.occ mg          t40      |   0.48   1.96   1.97   2.47   7.18 | {0, 2, 2, 2, 7, 0}    38 | rook 0.03 from x.5
+  P+cell.occ eg          u_minor  |   0.33   1.02   0.98   1.83   2.56 | {0, 1, 1, 2, 3, 0}    22 | queen 0.06 from x.5
+  P+cell.occ eg          u_knight |   0.32   1.00   0.95   1.79   2.50 | {0, 1, 1, 2, 3, 0}    22 | queen 0.00 from x.5
+  P+cell.occ eg          u_small  |   0.34   1.05   1.00   1.87   2.62 | {0, 1, 1, 2, 3, 0}    22 | queen 0.12 from x.5
+  P+cell.occ eg          t24      |   0.38   1.20   1.15   2.15   3.01 | {0, 1, 1, 2, 3, 0}    22 | knight 0.30 from x.5
+  P+cell.occ eg          t40      |   0.64   2.00   1.91   3.58   5.01 | {0, 2, 2, 4, 5, 0}    42 | rook 0.08 from x.5
+  P+cell.occ mean        u_minor  |   0.28   1.01   0.99   1.51   3.16 | {0, 1, 1, 2, 3, 0}    22 | rook 0.01 from x.5
+  P+cell.occ mean        u_knight |   0.28   1.00   0.98   1.50   3.13 | {0, 1, 1, 2, 3, 0}    22 | rook 0.00 from x.5
+  P+cell.occ mean        u_small  |   0.28   1.02   1.00   1.53   3.19 | {0, 1, 1, 2, 3, 0}    22 | rook 0.03 from x.5
+  P+cell.occ mean        t24      |   0.33   1.19   1.17   1.78   3.72 | {0, 1, 1, 2, 4, 0}    24 | queen 0.22 from x.5
+  P+cell.occ mean        t40      |   0.55   1.98   1.95   2.97   6.20 | {0, 2, 2, 3, 6, 0}    40 | queen 0.30 from x.5
+  P+cell.occ swing       u_minor  | refused: a unit or a weight below zero (-0.13 0.88 1.12 -1.28 8.50)
+  P+cell.occ swing       u_knight | refused: a unit or a weight below zero (-0.15 1.00 1.28 -1.46 9.69)
+  P+cell.occ swing       u_small  | refused: a unit or a weight below zero (unit <= 0)
+  P+cell.occ swing       t24      | refused: a unit or a weight below zero (-0.16 1.06 1.36 -1.55 10.27)
+  P+cell.occ swing       t40      | refused: a unit or a weight below zero (-0.27 1.77 2.26 -2.59 17.12)
+  P+cell+mob.uni mg      u_minor  |   0.37   0.98   1.02   1.37   3.30 | {0, 1, 1, 1, 3, 0}    18 | rook 0.13 from x.5
+  P+cell+mob.uni mg      u_knight |   0.38   1.00   1.04   1.40   3.37 | {0, 1, 1, 1, 3, 0}    18 | rook 0.10 from x.5
+  P+cell+mob.uni mg      u_small  |   0.38   1.00   1.04   1.40   3.37 | {0, 1, 1, 1, 3, 0}    18 | rook 0.10 from x.5
+  P+cell+mob.uni mg      t24      |   0.44   1.17   1.22   1.64   3.95 | {0, 1, 1, 2, 4, 0}    24 | rook 0.14 from x.5
+  P+cell+mob.uni mg      t40      |   0.73   1.95   2.04   2.73   6.58 | {0, 2, 2, 3, 7, 0}    42 | queen 0.08 from x.5
+  P+cell+mob.uni eg      u_minor  |   0.39   0.96   1.04   1.88   2.92 | {0, 1, 1, 2, 3, 0}    22 | rook 0.38 from x.5
+  P+cell+mob.uni eg      u_knight |   0.41   1.00   1.08   1.96   3.04 | {0, 1, 1, 2, 3, 0}    22 | bishop 0.42 from x.5
+  P+cell+mob.uni eg      u_small  |   0.41   1.00   1.08   1.96   3.04 | {0, 1, 1, 2, 3, 0}    22 | bishop 0.42 from x.5
+  P+cell+mob.uni eg      t24      |   0.44   1.08   1.17   2.11   3.28 | {0, 1, 1, 2, 3, 0}    22 | queen 0.22 from x.5
+  P+cell+mob.uni eg      t40      |   0.73   1.80   1.95   3.52   5.47 | {0, 2, 2, 4, 5, 0}    42 | rook 0.02 from x.5
+  P+cell+mob.uni mean    u_minor  |   0.38   0.97   1.03   1.57   3.15 | {0, 1, 1, 2, 3, 0}    22 | rook 0.07 from x.5
+  P+cell+mob.uni mean    u_knight |   0.39   1.00   1.06   1.61   3.25 | {0, 1, 1, 2, 3, 0}    22 | rook 0.11 from x.5
+  P+cell+mob.uni mean    u_small  |   0.39   1.00   1.06   1.61   3.25 | {0, 1, 1, 2, 3, 0}    22 | rook 0.11 from x.5
+  P+cell+mob.uni mean    t24      |   0.44   1.13   1.20   1.83   3.68 | {0, 1, 1, 2, 4, 0}    24 | queen 0.18 from x.5
+  P+cell+mob.uni mean    t40      |   0.73   1.89   2.00   3.05   6.13 | {0, 2, 2, 3, 6, 0}    40 | queen 0.37 from x.5
+  P+cell+mob.uni swing   u_minor  |   0.33   1.01   0.99   0.46   3.97 | {0, 1, 1, 0, 4, 0}    16 | rook 0.04 from x.5
+  P+cell+mob.uni swing   u_knight |   0.32   1.00   0.98   0.46   3.94 | {0, 1, 1, 0, 4, 0}    16 | rook 0.04 from x.5
+  P+cell+mob.uni swing   u_small  |   0.71   2.18   2.15   1.00   8.59 | {0, 2, 2, 1, 9, 0}    38 | queen 0.09 from x.5
+  P+cell+mob.uni swing   t24      |   0.44   1.36   1.34   0.62   5.36 | {0, 1, 1, 1, 5, 0}    22 | rook 0.12 from x.5
+  P+cell+mob.uni swing   t40      |   0.74   2.27   2.23   1.04   8.93 | {0, 2, 2, 1, 9, 0}    38 | knight 0.23 from x.5
+  P+cell+mob.occ mg      u_minor  |   0.21   0.98   1.02   1.33   3.19 | {0, 1, 1, 1, 3, 0}    18 | rook 0.17 from x.5
+  P+cell+mob.occ mg      u_knight |   0.21   1.00   1.03   1.35   3.25 | {0, 1, 1, 1, 3, 0}    18 | rook 0.15 from x.5
+  P+cell+mob.occ mg      u_small  |   0.21   1.00   1.03   1.35   3.25 | {0, 1, 1, 1, 3, 0}    18 | rook 0.15 from x.5
+  P+cell+mob.occ mg      t24      |   0.25   1.20   1.24   1.62   3.89 | {0, 1, 1, 2, 4, 0}    24 | rook 0.12 from x.5
+  P+cell+mob.occ mg      t40      |   0.42   2.00   2.06   2.70   6.48 | {0, 2, 2, 3, 6, 0}    40 | queen 0.02 from x.5
+  P+cell+mob.occ eg      u_minor  |   0.36   0.99   1.01   1.84   2.88 | {0, 1, 1, 2, 3, 0}    22 | rook 0.34 from x.5
+  P+cell+mob.occ eg      u_knight |   0.37   1.00   1.01   1.86   2.90 | {0, 1, 1, 2, 3, 0}    22 | rook 0.36 from x.5
+  P+cell+mob.occ eg      u_small  |   0.37   1.00   1.01   1.86   2.90 | {0, 1, 1, 2, 3, 0}    22 | rook 0.36 from x.5
+  P+cell+mob.occ eg      t24      |   0.41   1.13   1.14   2.09   3.27 | {0, 1, 1, 2, 3, 0}    22 | queen 0.23 from x.5
+  P+cell+mob.occ eg      t40      |   0.69   1.88   1.91   3.49   5.45 | {0, 2, 2, 3, 5, 0}    38 | rook 0.01 from x.5
+  P+cell+mob.occ mean    u_minor  |   0.27   0.99   1.01   1.53   3.07 | {0, 1, 1, 2, 3, 0}    22 | rook 0.03 from x.5
+  P+cell+mob.occ mean    u_knight |   0.27   1.00   1.03   1.55   3.11 | {0, 1, 1, 2, 3, 0}    22 | rook 0.05 from x.5
+  P+cell+mob.occ mean    u_small  |   0.27   1.00   1.03   1.55   3.11 | {0, 1, 1, 2, 3, 0}    22 | rook 0.05 from x.5
+  P+cell+mob.occ mean    t24      |   0.32   1.17   1.20   1.81   3.64 | {0, 1, 1, 2, 4, 0}    24 | queen 0.14 from x.5
+  P+cell+mob.occ mean    t40      |   0.53   1.95   2.00   3.02   6.07 | {0, 2, 2, 3, 6, 0}    40 | queen 0.43 from x.5
+  P+cell+mob.occ swing   u_minor  |  -0.05   0.97   1.03   0.48   3.72 | {0, 1, 1, 0, 4, 0}    16 | rook 0.02 from x.5
+  P+cell+mob.occ swing   u_knight |  -0.06   1.00   1.07   0.50   3.85 | {0, 1, 1, 0, 4, 0}    16 | rook 0.00 from x.5
+  P+cell+mob.occ swing   u_small  |  -0.11   2.02   2.15   1.00   7.76 | {0, 2, 2, 1, 8, 0}    36 | queen 0.26 from x.5
+  P+cell+mob.occ swing   t24      |  -0.08   1.34   1.43   0.66   5.15 | {0, 1, 1, 1, 5, 0}    22 | bishop 0.07 from x.5
+  P+cell+mob.occ swing   t40      |  -0.13   2.23   2.38   1.11   8.58 | {0, 2, 2, 1, 9, 0}    38 | queen 0.08 from x.5
+  gauge-invariant: P no: the material/table gauge moves it; P+cell.uni no: the mobility levels move it; P+cell.occ no: the mobility levels move it; P+cell+mob.uni yes; P+cell+mob.occ yes
+
+== 3. Stability: the same formulas on every header
+
+  P, u_minor
+    tree                       ratios N 1.043 B 0.957 R 1.456 Q 2.804 (pawn 0.275) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.04 from x.5
+    pre-S126 start             ratios N 1.026 B 0.974 R 1.436 Q 2.719 (pawn 0.232) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.06 from x.5
+    S126 landed (r2 m300)      ratios N 1.043 B 0.957 R 1.456 Q 2.804 (pawn 0.275) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.04 from x.5
+    S126 r1 m275               ratios N 1.043 B 0.957 R 1.456 Q 2.804 (pawn 0.277) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.04 from x.5
+    S126 lambda 0.5 trial      ratios N 1.043 B 0.957 R 1.443 Q 2.767 (pawn 0.259) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.06 from x.5
+    S457 density fit           ratios N 1.049 B 0.951 R 1.454 Q 2.799 (pawn 0.280) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.05 from x.5
+    S126 first corpus r2 m325  ratios N 1.044 B 0.956 R 1.469 Q 2.924 (pawn 0.274) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.03 from x.5
+
+  P, t24
+    tree                       ratios N 1.288 B 1.182 R 1.798 Q 3.463 (pawn 0.339) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.04 from x.5
+    pre-S126 start             ratios N 1.284 B 1.218 R 1.796 Q 3.402 (pawn 0.291) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.10 from x.5
+    S126 landed (r2 m300)      ratios N 1.288 B 1.182 R 1.798 Q 3.463 (pawn 0.339) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.04 from x.5
+    S126 r1 m275               ratios N 1.288 B 1.182 R 1.798 Q 3.463 (pawn 0.343) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.04 from x.5
+    S126 lambda 0.5 trial      ratios N 1.297 B 1.190 R 1.793 Q 3.440 (pawn 0.322) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.06 from x.5
+    S457 density fit           ratios N 1.296 B 1.176 R 1.798 Q 3.460 (pawn 0.347) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.04 from x.5
+    S126 first corpus r2 m325  ratios N 1.270 B 1.163 R 1.788 Q 3.558 (pawn 0.333) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.06 from x.5
+
+  P+cell.uni mean, u_minor
+    tree                       ratios N 1.009 B 0.991 R 1.546 Q 3.225 (pawn 0.398) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    pre-S126 start             ratios N 0.992 B 1.008 R 1.525 Q 3.138 (pawn 0.356) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.02 from x.5
+    S126 landed (r2 m300)      ratios N 1.009 B 0.991 R 1.546 Q 3.225 (pawn 0.398) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 r1 m275               ratios N 1.009 B 0.991 R 1.546 Q 3.225 (pawn 0.401) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 lambda 0.5 trial      ratios N 1.008 B 0.992 R 1.535 Q 3.203 (pawn 0.387) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.04 from x.5
+    S457 density fit           ratios N 1.011 B 0.989 R 1.552 Q 3.261 (pawn 0.417) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 first corpus r2 m325  ratios N 1.009 B 0.991 R 1.561 Q 3.358 (pawn 0.401) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.06 from x.5
+
+  P+cell.uni mean, t24
+    tree                       ratios N 1.174 B 1.153 R 1.798 Q 3.751 (pawn 0.464) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.25 from x.5
+    pre-S126 start             ratios N 1.169 B 1.187 R 1.796 Q 3.696 (pawn 0.419) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.20 from x.5
+    S126 landed (r2 m300)      ratios N 1.174 B 1.153 R 1.798 Q 3.751 (pawn 0.464) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.25 from x.5
+    S126 r1 m275               ratios N 1.174 B 1.153 R 1.798 Q 3.751 (pawn 0.467) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.25 from x.5
+    S126 lambda 0.5 trial      ratios N 1.177 B 1.159 R 1.793 Q 3.741 (pawn 0.452) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.24 from x.5
+    S457 density fit           ratios N 1.171 B 1.144 R 1.797 Q 3.775 (pawn 0.482) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.28 from x.5
+    S126 first corpus r2 m325  ratios N 1.155 B 1.135 R 1.788 Q 3.845 (pawn 0.459) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.29 from x.5
+
+  P+cell+mob.uni mean, u_minor
+    tree                       ratios N 0.971 B 1.029 R 1.568 Q 3.152 (pawn 0.377) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.07 from x.5
+    pre-S126 start             ratios N 0.956 B 1.044 R 1.548 Q 3.071 (pawn 0.336) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 landed (r2 m300)      ratios N 0.971 B 1.029 R 1.568 Q 3.152 (pawn 0.377) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.07 from x.5
+    S126 r1 m275               ratios N 0.971 B 1.029 R 1.568 Q 3.153 (pawn 0.380) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.07 from x.5
+    S126 lambda 0.5 trial      ratios N 0.969 B 1.031 R 1.559 Q 3.130 (pawn 0.365) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.06 from x.5
+    S457 density fit           ratios N 0.970 B 1.030 R 1.576 Q 3.180 (pawn 0.392) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.08 from x.5
+    S126 first corpus r2 m325  ratios N 0.970 B 1.030 R 1.583 Q 3.277 (pawn 0.379) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.08 from x.5
+
+  P+cell+mob.uni mean, t24
+    tree                       ratios N 1.133 B 1.200 R 1.829 Q 3.677 (pawn 0.440) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.18 from x.5
+    pre-S126 start             ratios N 1.128 B 1.233 R 1.827 Q 3.625 (pawn 0.397) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.12 from x.5
+    S126 landed (r2 m300)      ratios N 1.133 B 1.200 R 1.829 Q 3.677 (pawn 0.440) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.18 from x.5
+    S126 r1 m275               ratios N 1.133 B 1.200 R 1.829 Q 3.677 (pawn 0.443) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.18 from x.5
+    S126 lambda 0.5 trial      ratios N 1.135 B 1.207 R 1.825 Q 3.665 (pawn 0.428) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.17 from x.5
+    S457 density fit           ratios N 1.127 B 1.196 R 1.831 Q 3.693 (pawn 0.455) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.19 from x.5
+    S126 first corpus r2 m325  ratios N 1.115 B 1.183 R 1.819 Q 3.765 (pawn 0.435) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.27 from x.5
+
+  P+cell+mob.occ mg, u_minor
+    tree                       ratios N 0.984 B 1.016 R 1.331 Q 3.195 (pawn 0.206) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.17 from x.5
+    pre-S126 start             ratios N 0.952 B 1.048 R 1.270 Q 3.292 (pawn 0.195) -> {0, 1, 1, 1, 3, 0} total  18, queen 0.21 from x.5
+    S126 landed (r2 m300)      ratios N 0.984 B 1.016 R 1.331 Q 3.195 (pawn 0.206) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.17 from x.5
+    S126 r1 m275               ratios N 0.984 B 1.016 R 1.331 Q 3.196 (pawn 0.208) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.17 from x.5
+    S126 lambda 0.5 trial      ratios N 0.975 B 1.025 R 1.296 Q 3.201 (pawn 0.209) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.20 from x.5
+    S457 density fit           ratios N 0.983 B 1.017 R 1.365 Q 3.259 (pawn 0.202) -> {0, 1, 1, 1, 3, 0} total  18, rook 0.13 from x.5
+    S126 first corpus r2 m325  ratios N 0.981 B 1.019 R 1.339 Q 3.420 (pawn 0.203) -> {0, 1, 1, 1, 3, 0} total  18, queen 0.08 from x.5
+
+  P+cell+mob.occ mg, t24
+    tree                       ratios N 1.198 B 1.237 R 1.620 Q 3.890 (pawn 0.251) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.12 from x.5
+    pre-S126 start             ratios N 1.162 B 1.279 R 1.550 Q 4.018 (pawn 0.238) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.05 from x.5
+    S126 landed (r2 m300)      ratios N 1.198 B 1.237 R 1.620 Q 3.890 (pawn 0.251) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.12 from x.5
+    S126 r1 m275               ratios N 1.198 B 1.237 R 1.620 Q 3.890 (pawn 0.253) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.12 from x.5
+    S126 lambda 0.5 trial      ratios N 1.194 B 1.256 R 1.588 Q 3.923 (pawn 0.256) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.09 from x.5
+    S457 density fit           ratios N 1.180 B 1.222 R 1.640 Q 3.915 (pawn 0.242) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.14 from x.5
+    S126 first corpus r2 m325  ratios N 1.166 B 1.211 R 1.591 Q 4.064 (pawn 0.242) -> {0, 1, 1, 2, 4, 0} total  24, rook 0.09 from x.5
+
+  P+cell+mob.occ eg, u_minor
+    tree                       ratios N 0.993 B 1.007 R 1.843 Q 2.876 (pawn 0.364) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.34 from x.5
+    pre-S126 start             ratios N 0.990 B 1.010 R 1.789 Q 2.638 (pawn 0.323) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.14 from x.5
+    S126 landed (r2 m300)      ratios N 0.993 B 1.007 R 1.843 Q 2.876 (pawn 0.364) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.34 from x.5
+    S126 r1 m275               ratios N 0.993 B 1.007 R 1.844 Q 2.878 (pawn 0.366) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.34 from x.5
+    S126 lambda 0.5 trial      ratios N 0.991 B 1.009 R 1.813 Q 2.879 (pawn 0.336) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.31 from x.5
+    S457 density fit           ratios N 0.997 B 1.003 R 1.928 Q 2.729 (pawn 0.434) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.23 from x.5
+    S126 first corpus r2 m325  ratios N 1.000 B 1.000 R 1.958 Q 2.494 (pawn 0.428) -> {0, 1, 1, 2, 2, 0} total  20, queen 0.01 from x.5
+
+  P+cell+mob.occ eg, t24
+    tree                       ratios N 1.129 B 1.144 R 2.094 Q 3.268 (pawn 0.413) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.23 from x.5
+    pre-S126 start             ratios N 1.163 B 1.186 R 2.101 Q 3.099 (pawn 0.380) -> {0, 1, 1, 2, 3, 0} total  22, bishop 0.31 from x.5
+    S126 landed (r2 m300)      ratios N 1.129 B 1.144 R 2.094 Q 3.268 (pawn 0.413) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.23 from x.5
+    S126 r1 m275               ratios N 1.128 B 1.144 R 2.094 Q 3.268 (pawn 0.416) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.23 from x.5
+    S126 lambda 0.5 trial      ratios N 1.132 B 1.153 R 2.071 Q 3.289 (pawn 0.383) -> {0, 1, 1, 2, 3, 0} total  22, queen 0.21 from x.5
+    S457 density fit           ratios N 1.130 B 1.138 R 2.186 Q 3.094 (pawn 0.493) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.31 from x.5
+    S126 first corpus r2 m325  ratios N 1.153 B 1.153 R 2.257 Q 2.875 (pawn 0.493) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.24 from x.5
+
+  P+cell+mob.occ mean, u_minor
+    tree                       ratios N 0.987 B 1.013 R 1.528 Q 3.072 (pawn 0.267) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.03 from x.5
+    pre-S126 start             ratios N 0.969 B 1.031 R 1.502 Q 3.000 (pawn 0.253) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.00 from x.5
+    S126 landed (r2 m300)      ratios N 0.987 B 1.013 R 1.528 Q 3.072 (pawn 0.267) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.03 from x.5
+    S126 r1 m275               ratios N 0.987 B 1.013 R 1.528 Q 3.073 (pawn 0.269) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.03 from x.5
+    S126 lambda 0.5 trial      ratios N 0.982 B 1.018 R 1.522 Q 3.061 (pawn 0.265) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.02 from x.5
+    S457 density fit           ratios N 0.987 B 1.013 R 1.533 Q 3.101 (pawn 0.271) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.03 from x.5
+    S126 first corpus r2 m325  ratios N 0.987 B 1.013 R 1.536 Q 3.126 (pawn 0.275) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.04 from x.5
+
+  P+cell+mob.occ mean, t24
+    tree                       ratios N 1.170 B 1.200 R 1.810 Q 3.641 (pawn 0.316) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.14 from x.5
+    pre-S126 start             ratios N 1.163 B 1.237 R 1.801 Q 3.599 (pawn 0.303) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.10 from x.5
+    S126 landed (r2 m300)      ratios N 1.170 B 1.200 R 1.810 Q 3.641 (pawn 0.316) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.14 from x.5
+    S126 r1 m275               ratios N 1.170 B 1.200 R 1.810 Q 3.641 (pawn 0.318) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.14 from x.5
+    S126 lambda 0.5 trial      ratios N 1.166 B 1.209 R 1.808 Q 3.635 (pawn 0.314) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.13 from x.5
+    S457 density fit           ratios N 1.165 B 1.196 R 1.810 Q 3.660 (pawn 0.320) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.16 from x.5
+    S126 first corpus r2 m325  ratios N 1.161 B 1.192 R 1.807 Q 3.679 (pawn 0.323) -> {0, 1, 1, 2, 4, 0} total  24, queen 0.18 from x.5
+
+  P+cell+mob.occ mean, u_knight
+    tree                       ratios N 1.000 B 1.025 R 1.547 Q 3.111 (pawn 0.270) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    pre-S126 start             ratios N 1.000 B 1.064 R 1.550 Q 3.096 (pawn 0.261) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 landed (r2 m300)      ratios N 1.000 B 1.025 R 1.547 Q 3.111 (pawn 0.270) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 r1 m275               ratios N 1.000 B 1.026 R 1.548 Q 3.113 (pawn 0.272) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 lambda 0.5 trial      ratios N 1.000 B 1.037 R 1.550 Q 3.118 (pawn 0.269) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S457 density fit           ratios N 1.000 B 1.027 R 1.554 Q 3.142 (pawn 0.275) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 first corpus r2 m325  ratios N 1.000 B 1.027 R 1.556 Q 3.167 (pawn 0.278) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.06 from x.5
+
+  P+cell+mob.occ mean, u_small
+    tree                       ratios N 1.000 B 1.025 R 1.547 Q 3.111 (pawn 0.270) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    pre-S126 start             ratios N 1.000 B 1.064 R 1.550 Q 3.096 (pawn 0.261) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 landed (r2 m300)      ratios N 1.000 B 1.025 R 1.547 Q 3.111 (pawn 0.270) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 r1 m275               ratios N 1.000 B 1.026 R 1.548 Q 3.113 (pawn 0.272) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 lambda 0.5 trial      ratios N 1.000 B 1.037 R 1.550 Q 3.118 (pawn 0.269) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S457 density fit           ratios N 1.000 B 1.027 R 1.554 Q 3.142 (pawn 0.275) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.05 from x.5
+    S126 first corpus r2 m325  ratios N 1.000 B 1.027 R 1.556 Q 3.167 (pawn 0.278) -> {0, 1, 1, 2, 3, 0} total  22, rook 0.06 from x.5
+
+== 4. The resolution: P+cell+mob.occ mean (uniform if no positions), w = round(T x share), T = 12..64
+  share of the start's piece worth, a man of each type, by input:
+    tree                       pawn 0.01318 knight 0.04875 bishop 0.04999 rook 0.07541 queen 0.15169
+    pre-S126 start             pawn 0.01262 knight 0.04844 bishop 0.05153 rook 0.07506 queen 0.14995
+    S126 landed (r2 m300)      pawn 0.01318 knight 0.04875 bishop 0.04999 rook 0.07541 queen 0.15169
+    S126 r1 m275               pawn 0.01327 knight 0.04873 bishop 0.04999 rook 0.07543 queen 0.15170
+    S126 lambda 0.5 trial      pawn 0.01309 knight 0.04858 bishop 0.05038 rook 0.07532 queen 0.15144
+    S457 density fit           pawn 0.01333 knight 0.04853 bishop 0.04983 rook 0.07540 queen 0.15249
+    S126 first corpus r2 m325  pawn 0.01347 knight 0.04839 bishop 0.04968 rook 0.07530 queen 0.15327
+  a T passes when, on every input, the rounded weights sum to T at the start (consistent), are one vector (same), and put every count of pieces up to the start's within one step, 1/T, of its exact share (all-counts max); nearest = the smallest distance of any ratio from x.5 over every input; sample = mean and max |phi - phi*| over the positions, the tree's shares
+  T 12  {0, 1, 1, 1, 2, 0} total 16  consistent no  same yes nearest 0.08  all-counts max 0.1077 vs 1/T 0.0833   sample 0.0240 0.1050
+  T 13  {0, 1, 1, 1, 2, 0} total 16  consistent no  same yes nearest 0.13  all-counts max 0.1077 vs 1/T 0.0769   sample 0.0240 0.1050
+  T 14  {0, 1, 1, 1, 2, 0} total 16  consistent no  same yes nearest 0.18  all-counts max 0.1077 vs 1/T 0.0714   sample 0.0240 0.1050
+  T 15  {0, 1, 1, 1, 2, 0} total 16  consistent no  same yes nearest 0.20  all-counts max 0.1077 vs 1/T 0.0667   sample 0.0240 0.1050
+  T 16  {0, 1, 1, 1, 2, 0} total 16  consistent yes same yes nearest 0.05  all-counts max 0.1077 vs 1/T 0.0625   sample 0.0240 0.1050
+  T 17  {0, 1, 1, 1, 3, 0} total 18  consistent no  same yes nearest 0.05  all-counts max 0.0795 vs 1/T 0.0588   sample 0.0231 0.0794
+  T 18  {0, 1, 1, 1, 3, 0} total 18  consistent yes same yes nearest 0.14  all-counts max 0.0795 vs 1/T 0.0556   sample 0.0231 0.0794
+  T 19  {0, 1, 1, 1, 3, 0} total 18  consistent no  same yes nearest 0.07  all-counts max 0.0795 vs 1/T 0.0526   sample 0.0231 0.0794
+  T 20  {0, 1, 1, 2, 3, 0} total 22  consistent no  same yes nearest 0.00  all-counts max 0.0634 vs 1/T 0.0500   sample 0.0183 0.0658
+  T 21  {0, 1, 1, 2, 3, 0} total 22  consistent no  same yes nearest 0.08  all-counts max 0.0634 vs 1/T 0.0476   sample 0.0183 0.0658
+  T 22  {0, 1, 1, 2, 3, 0} total 22  consistent yes same yes nearest 0.13  all-counts max 0.0634 vs 1/T 0.0455   sample 0.0183 0.0658
+  T 23  {0, 1, 1, 2, 3, 0} total 22  consistent no  same no  nearest 0.01  all-counts max 0.0634 vs 1/T 0.0435   sample 0.0183 0.0658
+  T 24  {0, 1, 1, 2, 4, 0} total 24  consistent yes same yes nearest 0.10  all-counts max 0.0665 vs 1/T 0.0417   sample 0.0141 0.0616
+  T 25  {0, 1, 1, 2, 4, 0} total 24  consistent no  same yes nearest 0.21  all-counts max 0.0665 vs 1/T 0.0400   sample 0.0141 0.0616
+  T 26  {0, 1, 1, 2, 4, 0} total 24  consistent no  same yes nearest 0.16  all-counts max 0.0665 vs 1/T 0.0385   sample 0.0141 0.0616
+  T 27  {0, 1, 1, 2, 4, 0} total 24  consistent no  same yes nearest 0.11  all-counts max 0.0665 vs 1/T 0.0370   sample 0.0141 0.0616
+  T 28  {0, 1, 1, 2, 4, 0} total 24  consistent no  same yes nearest 0.06  all-counts max 0.0665 vs 1/T 0.0357   sample 0.0141 0.0616
+  T 29  {0, 1, 1, 2, 4, 0} total 24  consistent no  same yes nearest 0.01  all-counts max 0.0665 vs 1/T 0.0345   sample 0.0141 0.0616
+  T 30  {0, 1, 1, 2, 5, 0} total 26  consistent no  same no  nearest 0.00  all-counts max 0.0956 vs 1/T 0.0333   sample 0.0248 0.1509
+  T 31  {0, 2, 2, 2, 5, 0} total 34  consistent no  same yes nearest 0.00  all-counts max 0.0783 vs 1/T 0.0323   sample 0.0208 0.0756
+  T 32  {0, 2, 2, 2, 5, 0} total 34  consistent no  same yes nearest 0.05  all-counts max 0.0783 vs 1/T 0.0312   sample 0.0208 0.0756
+  T 33  {0, 2, 2, 2, 5, 0} total 34  consistent no  same yes nearest 0.01  all-counts max 0.0783 vs 1/T 0.0303   sample 0.0208 0.0756
+  T 34  {0, 2, 2, 3, 5, 0} total 38  consistent no  same yes nearest 0.05  all-counts max 0.0434 vs 1/T 0.0294   sample 0.0125 0.0778
+  T 35  {0, 2, 2, 3, 5, 0} total 38  consistent no  same yes nearest 0.13  all-counts max 0.0434 vs 1/T 0.0286   sample 0.0125 0.0778
+  T 36  {0, 2, 2, 3, 5, 0} total 38  consistent no  same no  nearest 0.01  all-counts max 0.0418 vs 1/T 0.0278   sample 0.0125 0.0778
+  T 37  {0, 2, 2, 3, 6, 0} total 40  consistent no  same yes nearest 0.05  all-counts max 0.0077 vs 1/T 0.0270   sample 0.0013 0.0067
+  T 38  {0, 2, 2, 3, 6, 0} total 40  consistent no  same yes nearest 0.20  all-counts max 0.0077 vs 1/T 0.0263   sample 0.0013 0.0067
+  T 39  {0, 2, 2, 3, 6, 0} total 40  consistent no  same yes nearest 0.35  all-counts max 0.0077 vs 1/T 0.0256   sample 0.0013 0.0067
+  T 40  {0, 2, 2, 3, 6, 0} total 40  consistent yes same yes nearest 0.37  all-counts max 0.0077 vs 1/T 0.0250 PASS  sample 0.0013 0.0067
+  T 41  {0, 2, 2, 3, 6, 0} total 40  consistent no  same yes nearest 0.22  all-counts max 0.0077 vs 1/T 0.0244   sample 0.0013 0.0067
+  T 42  {0, 2, 2, 3, 6, 0} total 40  consistent no  same yes nearest 0.06  all-counts max 0.0077 vs 1/T 0.0238   sample 0.0013 0.0067
+  T 43  {0, 2, 2, 3, 7, 0} total 42  consistent no  same no  nearest 0.01  all-counts max 0.0304 vs 1/T 0.0233   sample 0.0095 0.0575
+  T 44  {0, 2, 2, 3, 7, 0} total 42  consistent no  same yes nearest 0.10  all-counts max 0.0334 vs 1/T 0.0227   sample 0.0095 0.0575
+  T 45  {0, 2, 2, 3, 7, 0} total 42  consistent no  same yes nearest 0.11  all-counts max 0.0334 vs 1/T 0.0222   sample 0.0095 0.0575
+  T 46  {0, 2, 2, 3, 7, 0} total 42  consistent no  same yes nearest 0.03  all-counts max 0.0334 vs 1/T 0.0217   sample 0.0095 0.0575
+  T 47  {0, 2, 2, 4, 7, 0} total 46  consistent no  same yes nearest 0.03  all-counts max 0.0520 vs 1/T 0.0213   sample 0.0138 0.0471
+  T 48  {0, 2, 2, 4, 7, 0} total 46  consistent no  same yes nearest 0.03  all-counts max 0.0520 vs 1/T 0.0208   sample 0.0138 0.0471
+  T 49  {0, 2, 2, 4, 7, 0} total 46  consistent no  same no  nearest 0.01  all-counts max 0.0589 vs 1/T 0.0204   sample 0.0138 0.0471
+  T 50  {0, 2, 2, 4, 8, 0} total 48  consistent no  same no  nearest 0.00  all-counts max 0.0616 vs 1/T 0.0200   sample 0.0141 0.0616
+  T 51  {0, 2, 3, 4, 8, 0} total 52  consistent no  same yes nearest 0.01  all-counts max 0.0412 vs 1/T 0.0196   sample 0.0087 0.0515
+  T 52  {0, 3, 3, 4, 8, 0} total 56  consistent no  same yes nearest 0.02  all-counts max 0.0363 vs 1/T 0.0192   sample 0.0078 0.0336
+  T 53  {0, 3, 3, 4, 8, 0} total 56  consistent no  same yes nearest 0.06  all-counts max 0.0363 vs 1/T 0.0189   sample 0.0078 0.0336
+  T 54  {0, 3, 3, 4, 8, 0} total 56  consistent no  same yes nearest 0.11  all-counts max 0.0363 vs 1/T 0.0185   sample 0.0078 0.0336
+  T 55  {0, 3, 3, 4, 8, 0} total 56  consistent no  same yes nearest 0.07  all-counts max 0.0363 vs 1/T 0.0182   sample 0.0078 0.0336
+  T 56  {0, 3, 3, 4, 8, 0} total 56  consistent no  same no  nearest 0.00  all-counts max 0.0337 vs 1/T 0.0179   sample 0.0078 0.0336
+  T 57  {0, 3, 3, 4, 9, 0} total 58  consistent no  same yes nearest 0.05  all-counts max 0.0259 vs 1/T 0.0175   sample 0.0075 0.0258
+  T 58  {0, 3, 3, 4, 9, 0} total 58  consistent yes same yes nearest 0.13  all-counts max 0.0259 vs 1/T 0.0172   sample 0.0075 0.0258
+  T 59  {0, 3, 3, 4, 9, 0} total 58  consistent no  same yes nearest 0.05  all-counts max 0.0259 vs 1/T 0.0169   sample 0.0075 0.0258
+  T 60  {0, 3, 3, 5, 9, 0} total 62  consistent no  same yes nearest 0.00  all-counts max 0.0224 vs 1/T 0.0167   sample 0.0063 0.0277
+  T 61  {0, 3, 3, 5, 9, 0} total 62  consistent no  same yes nearest 0.08  all-counts max 0.0224 vs 1/T 0.0164   sample 0.0063 0.0277
+  T 62  {0, 3, 3, 5, 9, 0} total 62  consistent no  same no  nearest 0.00  all-counts max 0.0224 vs 1/T 0.0161   sample 0.0063 0.0277
+  T 63  {0, 3, 3, 5, 10, 0} total 64  consistent no  same no  nearest 0.04  all-counts max 0.0224 vs 1/T 0.0159   sample 0.0046 0.0200
+  T 64  {0, 3, 3, 5, 10, 0} total 64  consistent yes same yes nearest 0.10  all-counts max 0.0249 vs 1/T 0.0156   sample 0.0046 0.0200
+  the tree's {0, 1, 1, 2, 4, 0} / 24: all-counts max 0.0616 vs 1/T 0.0417, sample 0.0141 0.0616
+  the smallest T that passes: 40
+  in minor units / k (k = 1..4), on every input: weights, the ratio nearest x.5, the pawn's ratio
+    k 1: {0, 1, 1, 2, 3, 0} rook 0.03 pawn 0.27 | {0, 1, 1, 2, 3, 0} rook 0.00 pawn 0.25 | {0, 1, 1, 2, 3, 0} rook 0.03 pawn 0.27 | {0, 1, 1, 2, 3, 0} rook 0.03 pawn 0.27 | {0, 1, 1, 2, 3, 0} rook 0.02 pawn 0.26 | {0, 1, 1, 2, 3, 0} rook 0.03 pawn 0.27 | {0, 1, 1, 2, 3, 0} rook 0.04 pawn 0.27
+    k 2: {0, 2, 2, 3, 6, 0} queen 0.36 pawn 0.53 | {0, 2, 2, 3, 6, 0} knight 0.44 pawn 0.51 | {0, 2, 2, 3, 6, 0} queen 0.36 pawn 0.53 | {0, 2, 2, 3, 6, 0} queen 0.35 pawn 0.54 | {0, 2, 2, 3, 6, 0} queen 0.38 pawn 0.53 | {0, 2, 2, 3, 6, 0} queen 0.30 pawn 0.54 | {0, 2, 2, 3, 6, 0} queen 0.25 pawn 0.55
+    k 3: {0, 3, 3, 5, 9, 0} rook 0.08 pawn 0.80 | {0, 3, 3, 5, 9, 0} rook 0.00 pawn 0.76 | {0, 3, 3, 5, 9, 0} rook 0.08 pawn 0.80 | {0, 3, 3, 5, 9, 0} rook 0.08 pawn 0.81 | {0, 3, 3, 5, 9, 0} rook 0.07 pawn 0.79 | {0, 3, 3, 5, 9, 0} rook 0.10 pawn 0.81 | {0, 3, 3, 5, 9, 0} rook 0.11 pawn 0.82
+    k 4: {0, 4, 4, 6, 12, 0} queen 0.21 pawn 1.07 | {0, 4, 4, 6, 12, 0} knight 0.38 pawn 1.01 | {0, 4, 4, 6, 12, 0} queen 0.21 pawn 1.07 | {0, 4, 4, 6, 12, 0} queen 0.21 pawn 1.08 | {0, 4, 4, 6, 12, 0} queen 0.26 pawn 1.06 | {0, 4, 4, 6, 12, 0} queen 0.10 pawn 1.08 | {0, 4, 4, 6, 13, 0} queen 0.00 pawn 1.10
+
+== 5. RESULT, the recommended derivation (P+cell+mob.occ mean, smallest passing T)
+  shares N 0.04875 B 0.04999 R 0.07541 Q 0.15169; T 40; T x share N 1.950 B 2.000 R 3.017 Q 6.068
+  RESULT phase_value {0, 2, 2, 3, 6, 0}, GAME_PHASE_MAX 40 (the tree: {0, 1, 1, 2, 4, 0}, 24)
+  the uniform form, which --check reads: {0, 2, 2, 3, 6, 0}, GAME_PHASE_MAX 40
+
+== 6. The score change at the tree's tables, the tree's phase to each distinct derived vector
+  |psqt + mobility pair's mg - eg| on the sample, the swing the phase weighs: median 98, p90 286, p99 571, max 1436
+
+  {0, 1, 1, 2, 3, 0} total 22, 30 of the candidates above (e.g. P mg u_small)
+    phase fraction moved on 17257 of 20055 positions; |change| cp: mean 2.7, median 1.4, p90 6.9, p99 16.2, max 66.2; >= 10 cp 4.7 %, >= 25 cp 0.2 %
+    by the tree's phase band: 0-4: n 4181 mean 1.4 p90 3.3, 5-9: n 4801 mean 4.2 p90 9.2, 10-14: n 2841 mean 5.2 p90 11.6, 15-19: n 2035 mean 3.9 p90 8.4, 20-24: n 6197 mean 0.7 p90 2.1
+
+  {0, 1, 1, 1, 3, 0} total 18, 8 of the candidates above (e.g. P mg u_minor)
+    phase fraction moved on 15995 of 20055 positions; |change| cp: mean 4.5, median 2.4, p90 11.8, p99 28.7, max 82.8; >= 10 cp 13.3 %, >= 25 cp 1.6 %
+    by the tree's phase band: 0-4: n 4181 mean 4.1 p90 9.9, 5-9: n 4801 mean 5.8 p90 14.4, 10-14: n 2841 mean 5.9 p90 13.9, 15-19: n 2035 mean 6.3 p90 17.3, 20-24: n 6197 mean 2.4 p90 7.4
+
+  {0, 1, 1, 1, 4, 0} total 20, 7 of the candidates above (e.g. P+cell.uni mg u_minor)
+    phase fraction moved on 16991 of 20055 positions; |change| cp: mean 5.3, median 2.6, p90 13.9, p99 35.3, max 104.2; >= 10 cp 16.2 %, >= 25 cp 2.9 %
+    by the tree's phase band: 0-4: n 4181 mean 4.3 p90 10.0, 5-9: n 4801 mean 8.9 p90 20.7, 10-14: n 2841 mean 9.0 p90 21.5, 15-19: n 2035 mean 5.2 p90 11.8, 20-24: n 6197 mean 1.6 p90 4.8
+
+  {0, 1, 1, 2, 4, 0} total 24: the tree's weights, 7 of the candidates above
+
+  {0, 2, 2, 3, 6, 0} total 40, 6 of the candidates above (e.g. P mg t40)
+    phase fraction moved on 14170 of 20055 positions; |change| cp: mean 2.1, median 1.0, p90 5.7, p99 14.9, max 36.4; >= 10 cp 3.1 %, >= 25 cp 0.1 %
+    by the tree's phase band: 0-4: n 4181 mean 1.7 p90 4.3, 5-9: n 4801 mean 2.0 p90 5.6, 10-14: n 2841 mean 2.5 p90 6.5, 15-19: n 2035 mean 4.5 p90 11.1, 20-24: n 6197 mean 1.4 p90 4.3
+
+  {0, 1, 1, 0, 4, 0} total 16, 4 of the candidates above (e.g. P+cell+mob.uni swing u_minor)
+    phase fraction moved on 16991 of 20055 positions; |change| cp: mean 13.3, median 6.5, p90 34.7, p99 88.3, max 260.6; >= 10 cp 39.4 %, >= 25 cp 16.2 %
+    by the tree's phase band: 0-4: n 4181 mean 10.8 p90 25.0, 5-9: n 4801 mean 22.2 p90 51.8, 10-14: n 2841 mean 22.4 p90 53.7, 15-19: n 2035 mean 13.0 p90 29.6, 20-24: n 6197 mean 3.9 p90 11.9
+
+  {0, 2, 2, 4, 5, 0} total 42, 3 of the candidates above (e.g. P+cell.uni eg t40)
+    phase fraction moved on 17257 of 20055 positions; |change| cp: mean 4.2, median 2.2, p90 10.9, p99 25.4, max 104.0; >= 10 cp 11.5 %, >= 25 cp 1.0 %
+    by the tree's phase band: 0-4: n 4181 mean 2.3 p90 5.2, 5-9: n 4801 mean 6.6 p90 14.5, 10-14: n 2841 mean 8.2 p90 18.2, 15-19: n 2035 mean 6.1 p90 13.3, 20-24: n 6197 mean 1.1 p90 3.3
+
+  {0, 2, 2, 1, 9, 0} total 38, 3 of the candidates above (e.g. P+cell+mob.uni swing u_small)
+    phase fraction moved on 17267 of 20055 positions; |change| cp: mean 9.3, median 4.4, p90 24.8, p99 63.5, max 181.1; >= 10 cp 29.4 %, >= 25 cp 9.8 %
+    by the tree's phase band: 0-4: n 4181 mean 7.2 p90 17.0, 5-9: n 4801 mean 16.3 p90 37.3, 10-14: n 2841 mean 17.1 p90 40.0, 15-19: n 2035 mean 8.4 p90 19.1, 20-24: n 6197 mean 2.2 p90 6.4
+
+  {0, 2, 2, 3, 7, 0} total 42, 2 of the candidates above (e.g. P+cell.uni mg t40)
+    phase fraction moved on 15995 of 20055 positions; |change| cp: mean 1.9, median 1.0, p90 5.1, p99 12.3, max 35.5; >= 10 cp 2.0 %, >= 25 cp 0.0 %
+    by the tree's phase band: 0-4: n 4181 mean 1.8 p90 4.3, 5-9: n 4801 mean 2.5 p90 6.2, 10-14: n 2841 mean 2.5 p90 6.0, 15-19: n 2035 mean 2.7 p90 7.4, 20-24: n 6197 mean 1.0 p90 3.2
+
+  {0, 1, 1, 1, 5, 0} total 22, 2 of the candidates above (e.g. P+cell+mob.uni swing t24)
+    phase fraction moved on 17267 of 20055 positions; |change| cp: mean 6.6, median 2.6, p90 18.1, p99 45.9, max 132.4; >= 10 cp 21.7 %, >= 25 cp 5.6 %
+    by the tree's phase band: 0-4: n 4181 mean 4.5 p90 11.4, 5-9: n 4801 mean 12.1 p90 26.9, 10-14: n 2841 mean 13.3 p90 30.1, 15-19: n 2035 mean 5.8 p90 13.2, 20-24: n 6197 mean 0.9 p90 2.4
+
+  {0, 2, 2, 2, 7, 0} total 38, 1 of the candidates above (e.g. P+cell.occ mg t40)
+    phase fraction moved on 17267 of 20055 positions; |change| cp: mean 4.8, median 2.5, p90 12.3, p99 30.6, max 93.3; >= 10 cp 14.0 %, >= 25 cp 2.0 %
+    by the tree's phase band: 0-4: n 4181 mean 4.2 p90 9.8, 5-9: n 4801 mean 7.3 p90 17.2, 10-14: n 2841 mean 7.1 p90 17.1, 15-19: n 2035 mean 5.5 p90 13.4, 20-24: n 6197 mean 2.0 p90 6.0
+
+  {0, 2, 2, 3, 5, 0} total 38, 1 of the candidates above (e.g. P+cell+mob.occ eg t40)
+    phase fraction moved on 17267 of 20055 positions; |change| cp: mean 3.1, median 1.3, p90 8.5, p99 22.2, max 76.6; >= 10 cp 7.5 %, >= 25 cp 0.7 %
+    by the tree's phase band: 0-4: n 4181 mean 1.9 p90 4.9, 5-9: n 4801 mean 3.2 p90 8.2, 10-14: n 2841 mean 4.8 p90 11.9, 15-19: n 2035 mean 6.9 p90 15.9, 20-24: n 6197 mean 1.8 p90 5.7
+
+  {0, 2, 2, 1, 8, 0} total 36, 1 of the candidates above (e.g. P+cell+mob.occ swing u_small)
+    phase fraction moved on 16991 of 20055 positions; |change| cp: mean 8.8, median 4.4, p90 23.1, p99 58.9, max 173.8; >= 10 cp 28.7 %, >= 25 cp 8.7 %
+    by the tree's phase band: 0-4: n 4181 mean 7.2 p90 16.7, 5-9: n 4801 mean 14.8 p90 34.5, 10-14: n 2841 mean 15.0 p90 35.8, 15-19: n 2035 mean 8.7 p90 19.8, 20-24: n 6197 mean 2.6 p90 7.9

@@ -13,7 +13,7 @@ DEC-033, DEC-067, DEC-075, DEC-082, DEC-125, DEC-138, DEC-185, DEC-190, DEC-197,
 
 ## Decisions
 
-426 entries, DEC-001 to DEC-446: 388 in force, 21 in force + amended, 3 in force + part void, 14 void.
+427 entries, DEC-001 to DEC-447: 389 in force, 21 in force + amended, 3 in force + part void, 14 void.
 
 No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
@@ -445,10 +445,11 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | DEC-444 | 2026-12-11 | in force | S126's density finding: the landed refit stays, S126 closes on it, and the... | evaluation, tuning, refit, density, corpus... |  |
 | DEC-445 | 2026-12-12 | in force | S457's design: the margin held at 300 and no fit, the weighting readings as... | evaluation, tuning, refit, density, guard... |  |
 | DEC-446 | 2026-12-16 | in force | Three of the owner's open points ruled: `test_ledger` is split only if the... | tests, timeout, macbook, decisions... |  |
+| DEC-447 | 2026-12-17 | in force | The phase weights are `{0, 2, 2, 3, 6, 0}` over 40, the derivation's, and 24... | evaluation, phase, constants, provenance... |  |
 
 ## Steps
 
-439 step files, S001 to S463: 372 done, 3 current, 64 todo; 24 ids with no file. 50 done stamps open with no date.
+440 step files, S001 to S463: 372 done, 3 current, 65 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -913,7 +914,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S459 | done | 2026-12-17 | a lone carriage return ends a UCI line as a newline does, as the protocol text allows |
 | S460 | done | 2026-12-17 | a move played from a fullmove number of 65535 with Black to move never leaves the counter at 0... |
 | S461 | done | 2026-12-17 | `pgn_to_positions` writes a promotion's long-algebraic column with its piece letter, `a7a8q`, as... |
-| S462 | no file | - | retirement: none found |
+| S462 | todo | - | `tools/error_profile.py --from-raw` bands a raw file on the phase total it was written under... |
 | S463 | todo | - | `tests/test_s380_stage.py` tells a stage refused by a `chesso` process started after its own... |
 
 ## The 25 step ids with no file at 2f87467
@@ -948,7 +949,7 @@ Read once by S438 from `decisions.md` and `git log`; "today" is this tree.
 | S398 | done | none found | not retired: its file landed later, in 59377168 |
 | S399 | todo | none found | not retired: its file landed later, in d011b158 |
 
-Ids with no file today beyond those: S462.
+Ids with no file today beyond those: none.
 
 ## Anomalies
 

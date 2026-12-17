@@ -20,8 +20,8 @@ Updated: 2026-12-17, by hand, at S456's close.
 
 ## In progress
 
-- **S426**, the game-phase weights: the neutral change is in the tree; the pre-registration lands next, then one match of
-  12 to 20 hours decides the weights. The match waits for Q1, since S457's fit was made under today's weights.
+- **S426**, the game-phase weights: the neutral change is in the tree (`eb042c43`) and the match is pre-registered
+  (`adocs/data/S426_sprt.sh`, DEC-447): one SPRT of 12 to 20 hours decides the weights. The match waits for Q1, since S457's fit was made under today's weights.
 - **S385**, the provenance audit before the version: (1) to (5) read at `7f54092`; (6) is owed at the commit S392
   names.
 - **S403**, the gate on the MacBook's bash 3.2: owes items (13), S420's form and times, (14), `test_tuner_gradient`
@@ -30,10 +30,10 @@ Updated: 2026-12-17, by hand, at S456's close.
 
 ## Next
 
-- **On the machine:** S426's pre-registration, then its match. The tuner's and the tests' fillers go on beside it; the harness
+- **On the machine:** S426's match, at night, after the answer to Q1. The tuner's and the tests' fillers go on beside it; the harness
   batch comes after the match, since it ends in an A/A.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
-- **Next free ids:** S464 and DEC-447; S462 is taken by S426's next landing. DEC-425 to DEC-439 stay
+- **Next free ids:** S465 and DEC-448; S464 is taken by S399's landing. DEC-425 to DEC-439 stay
   unallocated (DEC-442).
 
 ## Blocked
