@@ -1174,23 +1174,25 @@ set_tests_properties(test_s152_load_census PROPERTIES LABELS "fast" TIMEOUT 60)
 # four sidecar failures, the threshold edge and the `coord/` split, the hold
 # list over an archived unit, markers, open steps, records through a path, a
 # bare name, a `_files` alias and a glob with the near misses refused, reads by
-# Python and shell code against docstrings, comments and consoles, reads
-# through a data file a fixed list names (S258_reread.py's form) against names
-# only concatenated, a test's paths under its planted root, links into an
-# entry, whole against in part, runs against hand-back material, `--verify` on
-# a file changed in place and on a short file held at another path, a unit's
-# spelling and its real path, a unit through any symlink, the restore commands,
-# and `main()` and `render()` driven end to end on the planted folders.
-# 151 checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
+# Python and shell code against docstrings, comments and consoles, reads through
+# a data file a fixed list names (S258_reread.py's form) against names only
+# concatenated, a test's paths under its planted root, links into an entry,
+# whole against in part, runs against hand-back material, `--verify` on a file
+# changed in place and on a short file held at another path, a unit's spelling
+# and its real path, a unit through any symlink, the restore commands, the
+# owner's rulings on readings, which release a hold whole or not at all (a
+# ruling for another script, a second holder and a kept ruling release nothing),
+# and `main()` and `render()` driven end to end on the planted folders. 161
+# checks, ~0.4 s, stdlib only, nothing built; every write of the test's own
 # helpers checked to lie in its temporary directory, which is its working
 # directory while it runs; git, the test's and the script's, in an environment
 # built from nothing (the caller's PATH, a planted home, the user's and the
 # system's configuration shut out, the search for a repository stopped at the
-# temporary directory), stopped before it runs if any other variable is set;
-# the test's own git run in the temporary directory, a path outside refused in
-# four forms (absolute, after --option=, climbing, an existing name); a new
-# name under the test's link `up` gets through, which only an added call can
-# make, no cut, and which reaches TMPDIR's top.
+# temporary directory), stopped before it runs if any other variable is set; the
+# test's own git run in the temporary directory, a path outside refused in four
+# forms (absolute, after --option=, climbing, an existing name); a new name
+# under the test's link `up` gets through, which only an added call can make, no
+# cut, and which reaches TMPDIR's top.
 add_test(NAME test_s358_archive_table
          COMMAND python3 -I -B ${CMAKE_SOURCE_DIR}/adocs/data/S358_archive_table.py --self-test)
 set_tests_properties(test_s358_archive_table PROPERTIES LABELS "fast" TIMEOUT 60)

@@ -1,0 +1,30 @@
+# The owner's rulings on finished readings, which `S358_archive_table.py --rulings` reads (S424).
+# One line each, `holder<TAB>unit<TAB>ruling<TAB>decision`: the holder a script's tracked path, or `links from
+# <entry>` for the symlinks in that entry; the unit relative to `.tuning/`, as the table names it; `final` or
+# `kept`; the decision's id. A unit's hold is dropped only when every reason the table finds is a read or a
+# link that a `final` line names for that unit, and no `kept` line names the same pair. A hold-list line, an
+# open step or a marker is no reading and stands. The lines are S406's proposals in `S406_rulings.md`, every
+# one final but `S124_adjudication.py`, kept, as the owner ruled them on 2026-12-10 (DEC-414).
+adocs/data/S347_machine_hours.py	coord/S101	final	DEC-414
+adocs/data/S347_machine_hours.py	coord/S263_files	final	DEC-414
+adocs/data/S347_machine_hours.py	spsa_s261_20261013_123913	final	DEC-414
+adocs/data/S347_machine_hours.py	sprt_s136_20261028_003559	final	DEC-414
+adocs/data/S347_machine_hours.py	sprt_s292_20261022_232728	final	DEC-414
+adocs/data/S347_machine_hours.py	sprt_s296_20261027_000443	final	DEC-414
+adocs/data/S258_reread.py	sprt_s097_v1_20260921_045106	final	DEC-414
+adocs/data/S258_reread.py	sprt_s236_v2_20260923_180311	final	DEC-414
+adocs/data/S379_census.py	s152_second_20261202_175610	final	DEC-414
+adocs/data/S379_census.py	s375_ext_10_0.2_20261203_125817	final	DEC-414
+adocs/data/S379_census.py	s152_gauntlet_20261202_133616	final	DEC-414
+adocs/data/S152_gauntlet_reading.py	s152_gauntlet_20261202_133616	final	DEC-414
+adocs/data/S375_reading.sh	s152_gauntlet_20261202_133616	final	DEC-414
+adocs/data/S380_causes.py	s380	final	DEC-414
+adocs/data/S380_stage.sh	s380	final	DEC-414
+adocs/data/S335_findings.sh	s335	final	DEC-414
+adocs/data/S336_records.sh	s335	final	DEC-414
+adocs/data/S124_adjudication.py	sprt_s124_20261112_060554	kept	DEC-414
+adocs/data/S124_partA_segments.py	sprt_s124_20261112_060554	final	DEC-414
+adocs/data/S121_sprt_mate_pvs.py	sprt_s296_20261027_000443	final	DEC-414
+adocs/data/S296_sprt_mate_pvs.py	sprt_s296_20261027_000443	final	DEC-414
+adocs/data/S267_gauntlet_reading.py	s267_gauntlet_20261201_070037	final	DEC-414
+links from coord/S152	s267_gauntlet_20261201_070037	final	DEC-414

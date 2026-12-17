@@ -1,182 +1,203 @@
-# S358: adocs/data/S358_script_mutants.py's 174 cuts of adocs/data/S358_archive_table.py
-# script sha256 6aa45d6734979581a1dae484ef38dfe65b4e9db8868ed9630a051bbbb7df8e7b, python 3.12.3
+# S358: adocs/data/S358_script_mutants.py's 195 cuts of adocs/data/S358_archive_table.py
+# script sha256 926892888863407567011a19f9a5fb5456c9a1b7dd18ac8a68c02bb15d4f3d7c, python 3.12.3
 # a cut is killed when its --self-test exits non-zero; "git N": the git processes its test started;
 # each ran in a decoy repository of its own, its working directory and TMPDIR inside it, with HOME
 # and an inherited GIT_DIR, GIT_INDEX_FILE and GIT_WORK_TREE of its own; the uncut test passed so,
-# git 25, nothing moved; the last column is the first check that failed, or the words the test
+# git 39, nothing moved; the last column is the first check that failed, or the words the test
 # died with
-M01 split threshold not strict                                     killed   git 25 FAIL split threshold is strict
-M02 top-level threshold not strict                                 killed   git 25 FAIL units
+M01 split threshold not strict                                     killed   git 39 FAIL split threshold is strict
+M02 top-level threshold not strict                                 killed   git 39 FAIL units
 M03 no split                                                       killed   git 10 dies: KeyError
 M04 .tuning/ prefix kept                                           killed   git 15 dies: ValueError
-M05 content match for short files                                  killed   git 25 FAIL s901 by content
+M05 content match for short files                                  killed   git 39 FAIL s901 by content
 M06 no content match                                               killed   git 15 dies: ValueError
-M07 size only, no digest                                           killed   git 25 FAIL s900 held
-M08 sidecar name unchecked                                         killed   git 25 FAIL sidecar path
-M09 sidecar digest unchecked                                       killed   git 25 FAIL sidecar digest
-M10 missing sidecar passes                                         killed   git 25 FAIL sidecar missing
-M11/R22 bare right edge allows .ext                                killed   git 25 FAIL near misses and own output
-M12 bare left edge dropped                                         killed   git 25 FAIL near misses and own output
-M13 path ancestors without slash                                   killed   git 25 FAIL near misses and own output
-M14 trailing period kept                                           killed   git 25 FAIL trailing period, short name
-M15 bare glob names all                                            killed   git 25 FAIL trailing period, short name
-M16 no alias                                                       killed   git 25 FAIL alias
-M17 alias over a real folder                                       killed   git 25 FAIL glob inside a unit, no alias over a real folder
-M18 own output counted                                             killed   git 25 FAIL near misses and own output
-M19 commits not read                                               killed   git 25 FAIL coord records
-M20 hold sibling prefix                                            killed   git 25 FAIL hold sibling
-M21 hold within ignored                                            killed   git 25 FAIL hold within
-M22 hold not first                                                 killed   git 25 FAIL a read through a data file holds
-M23/R23 open plan_todo ignored                                     killed   git 25 FAIL coord open
-M24 marker ignored                                                 killed   git 25 FAIL marker
-M25 sidecar status ignored                                         killed   git 25 FAIL one failing archive among two
-M26 step state todo as done                                        killed   git 25 FAIL step not started
-M27 tree by CMakeLists alone                                       killed   git 25 FAIL manifest takes
-M28 no .git tree                                                   killed   git 25 FAIL manifest takes
-M29 binary magic ar dropped                                        killed   git 25 FAIL manifest takes
-M30 manifest takes held                                            killed   git 25 FAIL manifest takes
-M31 manifest hold ignored                                          killed   git 25 FAIL manifest hold
-M32 step regex any digits                                          killed   git 25 FAIL step in name
-M33 disk usage counts hard links twice                             killed   git 25 FAIL units
-M34 normalise not normpath                                         killed   git 25 FAIL normalise
-R01 top-level threshold on apparent size                           killed   git 25 FAIL hard link once
-R02 split children share no inode set                              killed   git 25 FAIL units
-R03 split remainder drops the directory's own blocks               killed   git 25 FAIL split remainder
-R04 split follows a symlinked directory                            killed   git 25 FAIL split directory as a symlink
-R05 same path and size, digest ignored                             killed   git 25 FAIL changed in place, same path and size
+M07 size only, no digest                                           killed   git 39 FAIL s900 held
+M08 sidecar name unchecked                                         killed   git 39 FAIL sidecar path
+M09 sidecar digest unchecked                                       killed   git 39 FAIL sidecar digest
+M10 missing sidecar passes                                         killed   git 39 FAIL sidecar missing
+M11/R22 bare right edge allows .ext                                killed   git 39 FAIL near misses and own output
+M12 bare left edge dropped                                         killed   git 39 FAIL near misses and own output
+M13 path ancestors without slash                                   killed   git 39 FAIL near misses and own output
+M14 trailing period kept                                           killed   git 39 FAIL trailing period, short name
+M15 bare glob names all                                            killed   git 39 FAIL trailing period, short name
+M16 no alias                                                       killed   git 39 FAIL alias
+M17 alias over a real folder                                       killed   git 39 FAIL glob inside a unit, no alias over a real folder
+M18 own output counted                                             killed   git 39 FAIL near misses and own output
+M19 commits not read                                               killed   git 39 FAIL coord records
+M20 hold sibling prefix                                            killed   git 39 FAIL hold sibling
+M21 hold within ignored                                            killed   git 39 FAIL hold within
+M22 hold not first                                                 killed   git 39 FAIL a read through a data file holds
+M23/R23 open plan_todo ignored                                     killed   git 39 FAIL coord open
+M24 marker ignored                                                 killed   git 39 FAIL marker
+M25 sidecar status ignored                                         killed   git 39 FAIL one failing archive among two
+M26 step state todo as done                                        killed   git 39 FAIL step not started
+M27 tree by CMakeLists alone                                       killed   git 39 FAIL manifest takes
+M28 no .git tree                                                   killed   git 39 FAIL manifest takes
+M29 binary magic ar dropped                                        killed   git 39 FAIL manifest takes
+M30 manifest takes held                                            killed   git 39 FAIL manifest takes
+M31 manifest hold ignored                                          killed   git 39 FAIL manifest hold
+M32 step regex any digits                                          killed   git 39 FAIL step in name
+M33 disk usage counts hard links twice                             killed   git 39 FAIL units
+M34 normalise not normpath                                         killed   git 39 FAIL normalise
+R01 top-level threshold on apparent size                           killed   git 39 FAIL hard link once
+R02 split children share no inode set                              killed   git 39 FAIL units
+R03 split remainder drops the directory's own blocks               killed   git 39 FAIL split remainder
+R04 split follows a symlinked directory                            killed   git 39 FAIL split directory as a symlink
+R05 same path and size, digest ignored                             killed   git 39 FAIL changed in place, same path and size
 R06 an empty file is never held                                    killed   git 15 dies: ValueError
 R07 content floor 1024 not inclusive                               killed   git 15 dies: ValueError
-R08 loose file looked up as unit/                                  killed   git 25 FAIL small loose file held at its own path
+R08 loose file looked up as unit/                                  killed   git 39 FAIL small loose file held at its own path
 R09 symlinked file read as a regular file                          killed   git  8 dies: FileNotFoundError
-R10 sidecar of several lines judged by its first                   killed   git 25 FAIL sidecar of two lines
-R11 sidecar digest compared on 16 hex                              killed   git 25 FAIL sidecar digest, last digit
-R12 one failing archive among several passes                       killed   git 25 FAIL one failing archive among two
-R13 hold only when nothing is archived                             killed   git 25 FAIL held and archived
-R14 open only when nothing is archived                             killed   git 25 FAIL open and archived
-R15 marker only when nothing is archived                           killed   git 25 FAIL marker and archived
-R16 hold that contains: prefix without slash                       killed   git 25 FAIL hold within, sibling
-R17 not archived needs a file                                      killed   git 25 FAIL no regular file
-R18 bare names from four characters                                killed   git 25 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
-R19 bare names from eleven characters                              killed   git 25 FAIL ten-character bare name
-R20 S358 step file counted as a record                             killed   git 25 FAIL near misses and own output
-R21 a path without its dot                                         killed   git 25 FAIL near misses and own output
-R24 table prints unit MB as held MB                                killed   git 25 FAIL render, held MB apart from MB
-R25 --manifest ignores the hold list                               killed   git 25 FAIL main, manifest with the hold list
-N01 shell comment lines read as code                               killed   git 25 FAIL shell comment only mentions
-N02 docstrings read as code                                        killed   git 25 FAIL docstring and comment only mention
+R10 sidecar of several lines judged by its first                   killed   git 39 FAIL sidecar of two lines
+R11 sidecar digest compared on 16 hex                              killed   git 39 FAIL sidecar digest, last digit
+R12 one failing archive among several passes                       killed   git 39 FAIL one failing archive among two
+R13 hold only when nothing is archived                             killed   git 39 FAIL held and archived
+R14 open only when nothing is archived                             killed   git 39 FAIL open and archived
+R15 marker only when nothing is archived                           killed   git 39 FAIL marker and archived
+R16 hold that contains: prefix without slash                       killed   git 39 FAIL hold within, sibling
+R17 not archived needs a file                                      killed   git 39 FAIL no regular file
+R18 bare names from four characters                                killed   git 39 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
+R19 bare names from eleven characters                              killed   git 39 FAIL ten-character bare name
+R20 S358 step file counted as a record                             killed   git 39 FAIL near misses and own output
+R21 a path without its dot                                         killed   git 39 FAIL near misses and own output
+R24 table prints unit MB as held MB                                killed   git 39 FAIL render, held MB apart from MB
+R25 --manifest ignores the hold list                               killed   git 39 FAIL main, manifest with the hold list
+N01 shell comment lines read as code                               killed   git 39 FAIL shell comment only mentions
+N02 docstrings read as code                                        killed   git 39 FAIL docstring and comment only mention
 N03 literals of a line not joined                                  killed   git  0 dies: IndentationError
-N04 no read through an output                                      killed   git 25 FAIL read through its output
-N05 relative paths in an output ignored                            killed   git 25 FAIL read through its output
-N06 a script in any directory                                      killed   git 25 FAIL script outside the script directories
-N07 no top-level script                                            killed   git 25 FAIL script places
-N08 a read holds nothing                                           killed   git 25 FAIL a read through a data file holds
-N09 a link holds nothing                                           killed   git 25 FAIL linked into, absolute
-N10 a relative link read from TUNING                               killed   git 25 FAIL linked into, relative
-N11 a link inside its own entry holds it                           killed   git 25 FAIL a symlink is not a file and not held
-N12 verify refuses a renamed copy                                  killed   git 25 FAIL verify whole
-N13 verify: changed and differing swapped                          killed   git 25 FAIL verify changed and differing
-N14 verify ignores --allow-binaries                                killed   git 25 FAIL verify binary
-N15 verify passes a symlink                                        killed   git 25 FAIL verify symlink
-N16 verify trusts a failing sidecar                                killed   git 25 FAIL verify failing sidecar only
-N17 verify always exits 0                                          killed   git 25 FAIL main, verify
-N18 a symlink does not make a unit partial                         killed   git 25 FAIL a symlink is not a file and not held
+N04 no read through an output                                      killed   git 39 FAIL read through its output
+N05 relative paths in an output ignored                            killed   git 39 FAIL read through its output
+N06 a script in any directory                                      killed   git 39 FAIL script outside the script directories
+N07 no top-level script                                            killed   git 39 FAIL script places
+N08 a read holds nothing                                           killed   git 39 FAIL a read through a data file holds
+N09 a link holds nothing                                           killed   git 39 FAIL linked into, absolute
+N10 a relative link read from TUNING                               killed   git 39 FAIL linked into, relative
+N11 a link inside its own entry holds it                           killed   git 39 FAIL a symlink is not a file and not held
+N12 verify refuses a renamed copy                                  killed   git 39 FAIL verify whole
+N13 verify: changed and differing swapped                          killed   git 39 FAIL verify changed and differing
+N14 verify ignores --allow-binaries                                killed   git 39 FAIL verify binary
+N15 verify passes a symlink                                        killed   git 39 FAIL verify symlink
+N16 verify trusts a failing sidecar                                killed   git 39 FAIL verify failing sidecar only
+N17 verify always exits 0                                          killed   git 39 FAIL main, verify
+N18 a symlink does not make a unit partial                         killed   git 39 FAIL a symlink is not a file and not held
 N19 binaries make a unit partial                                   killed   git 15 dies: ValueError
-N20 any console is a run                                           killed   git 25 FAIL runs and hand-back material
-N21 a console read whole                                           killed   git 25 FAIL a console is read for its first 64 KiB
-N22 no `not a run`                                                 killed   git 25 FAIL a link inside its own entry or out of TUNING holds nothing
-N23 candidates: A1 takes the binaries                              killed   git 25 FAIL main, candidates, the checks before removal
+N20 any console is a run                                           killed   git 39 FAIL runs and hand-back material
+N21 a console read whole                                           killed   git 39 FAIL a console is read for its first 64 KiB
+N22 no `not a run`                                                 killed   git 39 FAIL a link inside its own entry or out of TUNING holds nothing
+N23 candidates: A1 takes the binaries                              killed   git 39 FAIL main, candidates, the checks before removal
 N24 split entries under the threshold dropped                      killed   git 10 dies: KeyError
 N25 top-level entries under the threshold dropped                  killed   git 10 dies: KeyError
-N26 empty directories not reported                                 killed   git 25 FAIL no regular file
-N27 a loose symlink entry is no odd entry                          killed   git 25 FAIL a loose symlink entry
-N28 the A2 check without --allow-binaries                          killed   git 25 FAIL main, candidates, the checks before removal
-N29 S358's own scripts read                                        killed   git 25 FAIL no record
-N30 verify: a binary counted as missing                            killed   git 25 FAIL verify binary
-N31 consoles beside a script read                                  killed   git 25 FAIL shell comment only mentions
-N32 a PGN symlink is a run                                         killed   git 25 FAIL runs and hand-back material
-N33 verify: empty directories fail                                 killed   git 25 FAIL verify empty directories
-N34 candidates take an in-part unit                                killed   git 25 FAIL main, candidates, the checks before removal
-N35 an entry under the threshold can be a candidate                killed   git 25 FAIL main, candidates, the checks before removal
-N36 the gate prefix ignored                                        killed   git 25 FAIL runs and hand-back material
-N37 top level: matches only                                        killed   git 25 FAIL runs and hand-back material
-N38 coord: any log a run                                           killed   git 25 FAIL runs and hand-back material
-N39 a symlinked log at the top level is a run                      killed   git 25 FAIL a link inside its own entry or out of TUNING holds nothing
-F09 verify: a changed file is no loss                              killed   git 25 FAIL verify, changed and nothing else
-F11 verify: short files matched by content                         killed   git 25 FAIL verify, a short file held only at another path
-F15 f-string text not read                                         killed   git 25 FAIL read through an f-string path
-T01 list join: f-string text after a field not a suffix            killed   git 25 FAIL read through a data file a fixed list and an f-string name
-T02 list join: a literal after + not a suffix                      killed   git 25 FAIL read through a fixed list joined by +, and by a %s template
-T03 list join: a %s template not a suffix                          killed   git 25 FAIL read through a fixed list joined by +, and by a %s template
-T04 list join: a list holding a name is fixed                      killed   git 25 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
-T05 list join: any literal an element                              killed   git 25 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
-T06 list join: any literal a suffix                                killed   git 25 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
-T07 a made name tied in any directory                              killed   git 25 FAIL no read: a name the list does not make, the made name in another directory
-T08 a whole literal ties its file                                  killed   git 25 FAIL no read: a whole literal names a file (its own output), shell is not joined
-T09 a test's literals joined                                       killed   git 25 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
-T10 a test reads nothing                                           killed   git 25 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
-T11 list join: adjacent literals not one element                   killed   git 25 FAIL list joins
-T12 list join: a bracketed literal without a comma is a list       killed   git 25 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
-T13 f-string text before the first field a suffix                  killed   git 25 FAIL f-string parts before Python 3.12
-T14 restore: a .tuning/ root restored under -C .tuning             killed   git 25 FAIL restore commands
-T15 restore: several roots, the first taken                        killed   git 25 FAIL restore commands
-T16 archive roots not taken from the names                         killed   git 25 FAIL archive roots
-T17 candidates: no restore line                                    killed   git 25 FAIL main, candidates, who names a unit and its restore
-T18 a unit kept as spelled                                         killed   git 25 FAIL main, verify: ./unit, unit/ and unit are one
-T19 a path out of TUNING accepted                                  killed   git 25 FAIL main, verify: a path out of TUNING is refused
+N26 empty directories not reported                                 killed   git 39 FAIL no regular file
+N27 a loose symlink entry is no odd entry                          killed   git 39 FAIL a loose symlink entry
+N28 the A2 check without --allow-binaries                          killed   git 39 FAIL main, candidates, the checks before removal
+N29 S358's own scripts read                                        killed   git 39 FAIL no record
+N30 verify: a binary counted as missing                            killed   git 39 FAIL verify binary
+N31 consoles beside a script read                                  killed   git 39 FAIL shell comment only mentions
+N32 a PGN symlink is a run                                         killed   git 39 FAIL runs and hand-back material
+N33 verify: empty directories fail                                 killed   git 39 FAIL verify empty directories
+N34 candidates take an in-part unit                                killed   git 39 FAIL main, candidates, the checks before removal
+N35 an entry under the threshold can be a candidate                killed   git 39 FAIL main, candidates, the checks before removal
+N36 the gate prefix ignored                                        killed   git 39 FAIL runs and hand-back material
+N37 top level: matches only                                        killed   git 39 FAIL runs and hand-back material
+N38 coord: any log a run                                           killed   git 39 FAIL runs and hand-back material
+N39 a symlinked log at the top level is a run                      killed   git 39 FAIL a link inside its own entry or out of TUNING holds nothing
+F09 verify: a changed file is no loss                              killed   git 39 FAIL verify, changed and nothing else
+F11 verify: short files matched by content                         killed   git 39 FAIL verify, a short file held only at another path
+F15 f-string text not read                                         killed   git 39 FAIL read through an f-string path
+T01 list join: f-string text after a field not a suffix            killed   git 39 FAIL read through a data file a fixed list and an f-string name
+T02 list join: a literal after + not a suffix                      killed   git 39 FAIL read through a fixed list joined by +, and by a %s template
+T03 list join: a %s template not a suffix                          killed   git 39 FAIL read through a fixed list joined by +, and by a %s template
+T04 list join: a list holding a name is fixed                      killed   git 39 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T05 list join: any literal an element                              killed   git 39 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T06 list join: any literal a suffix                                killed   git 39 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T07 a made name tied in any directory                              killed   git 39 FAIL no read: a name the list does not make, the made name in another directory
+T08 a whole literal ties its file                                  killed   git 39 FAIL no read: a whole literal names a file (its own output), shell is not joined
+T09 a test's literals joined                                       killed   git 39 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
+T10 a test reads nothing                                           killed   git 39 FAIL a test joins under a planted root, a tool does not, a whole literal in a test reads
+T11 list join: adjacent literals not one element                   killed   git 39 FAIL list joins
+T12 list join: a bracketed literal without a comma is a list       killed   git 39 FAIL no read: a literal outside a list, a list holding a name, a literal not in a suffix's place
+T13 f-string text before the first field a suffix                  killed   git 39 FAIL f-string parts before Python 3.12
+T14 restore: a .tuning/ root restored under -C .tuning             killed   git 39 FAIL restore commands
+T15 restore: several roots, the first taken                        killed   git 39 FAIL restore commands
+T16 archive roots not taken from the names                         killed   git 39 FAIL archive roots
+T17 candidates: no restore line                                    killed   git 39 FAIL main, candidates, who names a unit and its restore
+T18 a unit kept as spelled                                         killed   git 39 FAIL main, verify: ./unit, unit/ and unit are one
+T19 a path out of TUNING accepted                                  killed   git 39 FAIL main, verify: a path out of TUNING is refused
 T20 the self-test's git reads a global configuration               killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_GLOBAL
 T21 the self-test's git environment keeps the caller's variables   killed   git  0 dies: self-test: refused to run git with a variable not planted
-C01 list join: a nested display does not spoil its parent          killed   git 25 FAIL a nested display spoils its list: the inner one ties, the outer does not
-C02 a made name only in the script's own directory                 killed   git 25 FAIL a tools/ script ties a name it makes in adocs/data/
-C03 list join: a {} literal not a suffix                           killed   git 25 FAIL a literal starting {} is a suffix
-C04 list join: f-string text anywhere a suffix                     killed   git 25 FAIL f-string text before its first field is no suffix
-C05 restore: only a bare .tuning/ root names its members whole     killed   git 25 FAIL candidates, an archive named from ./.tuning/: its members named as it names them
-C06 candidates: a restore for the first archive only               killed   git 25 FAIL candidates, a unit held across two archives: a restore from each
+C01 list join: a nested display does not spoil its parent          killed   git 39 FAIL a nested display spoils its list: the inner one ties, the outer does not
+C02 a made name only in the script's own directory                 killed   git 39 FAIL a tools/ script ties a name it makes in adocs/data/
+C03 list join: a {} literal not a suffix                           killed   git 39 FAIL a literal starting {} is a suffix
+C04 list join: f-string text anywhere a suffix                     killed   git 39 FAIL f-string text before its first field is no suffix
+C05 restore: only a bare .tuning/ root names its members whole     killed   git 39 FAIL candidates, an archive named from ./.tuning/: its members named as it names them
+C06 candidates: a restore for the first archive only               killed   git 39 FAIL candidates, a unit held across two archives: a restore from each
 C07 the self-test's git reads the planted home's configuration     killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_GLOBAL
-C08 a unit: a trailing .. not normalised                           killed   git 25 FAIL main, verify: a unit spelt with a trailing x/.. is the unit
+C08 a unit: a trailing .. not normalised                           killed   git 39 FAIL main, verify: a unit spelt with a trailing x/.. is the unit
 U01 the self-test's HOME not planted                               killed   git  0 dies: self-test: refused to run git with HOME
 U02 the self-test's XDG_CONFIG_HOME not planted                    killed   git  0 dies: self-test: refused to run git with XDG_CONFIG_HOME
 U03 the self-test's GIT_CONFIG_SYSTEM not planted                  killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_SYSTEM
 U04 the self-test's GIT_CONFIG_NOSYSTEM not planted                killed   git  0 dies: self-test: refused to run git with GIT_CONFIG_NOSYSTEM
 U05 the self-test's GIT_ATTR_NOSYSTEM not planted                  killed   git  0 dies: self-test: refused to run git with GIT_ATTR_NOSYSTEM
-U06 the write guard lets anything through                          killed   git 25 FAIL the self-test writes only under its temporary directory
-U07 the write guard reads the path as written only                 killed   git 25 FAIL the self-test writes only under its temporary directory
-U08 a unit's real path not checked                                 killed   git 25 FAIL main: a unit whose real path leaves TUNING is refused
-U09 a unit's real path read without its links                      killed   git 25 FAIL main: a unit whose real path leaves TUNING is refused
-U10 the archives read before the units are refused                 killed   git 25 FAIL main, verify: a unit under TUNING, its archives read
-U11 candidates end with a blank line                               killed   git 25 FAIL main, candidates: one newline ends the output, no blank line
+U06 the write guard lets anything through                          killed   git 39 FAIL the self-test writes only under its temporary directory
+U07 the write guard reads the path as written only                 killed   git 39 FAIL the self-test writes only under its temporary directory
+U08 a unit's real path not checked                                 killed   git 39 FAIL main: a unit whose real path leaves TUNING is refused
+U09 a unit's real path read without its links                      killed   git 39 FAIL main: a unit whose real path leaves TUNING is refused
+U10 the archives read before the units are refused                 killed   git 39 FAIL main, verify: a unit under TUNING, its archives read
+U11 candidates end with a blank line                               killed   git 39 FAIL main, candidates: one newline ends the output, no blank line
 K07 the self-test's git environment drops GIT_CONFIG* alone        killed   git  0 dies: self-test: refused to run git with a variable not planted
-V01 a unit: a link to TUNING, or one inside it, taken              killed   git 25 FAIL main: a unit through a link that stays in TUNING, or a link to TUNING, is refused
-V02 a unit: TUNING's own path not resolved                         killed   git 25 FAIL main, verify: TUNING reached through a link of its own takes its units
-V04 candidates: every restore by the first archive's roots         killed   git 25 FAIL candidates, a unit across a top-rooted and a ./.tuning/-rooted archive: each by its own roots
-W01 a unit: a link that stays in TUNING taken (round four's rule)  killed   git 25 FAIL main: a unit through a link that stays in TUNING, or a link to TUNING, is refused
-W02 the git guard lets a variable not planted through              killed   git 30 FAIL the git guard: a variable not planted stops git, the planted environment runs it
-W03 the test's own git calls unguarded                             killed   git 33 FAIL the git guard: a variable not planted stops git, the planted environment runs it
-W04 a hard link's source not checked                               killed   git 25 FAIL the self-test hard-links only from under its temporary directory
-W05 the plan's shared views read as records                        killed   git 25 FAIL near misses and own output
+V01 a unit: a link to TUNING, or one inside it, taken              killed   git 39 FAIL main: a unit through a link that stays in TUNING, or a link to TUNING, is refused
+V02 a unit: TUNING's own path not resolved                         killed   git 39 FAIL main, verify: TUNING reached through a link of its own takes its units
+V04 candidates: every restore by the first archive's roots         killed   git 39 FAIL candidates, a unit across a top-rooted and a ./.tuning/-rooted archive: each by its own roots
+W01 a unit: a link that stays in TUNING taken (round four's rule)  killed   git 39 FAIL main: a unit through a link that stays in TUNING, or a link to TUNING, is refused
+W02 the git guard lets a variable not planted through              killed   git 44 FAIL the git guard: a variable not planted stops git, the planted environment runs it
+W03 the test's own git calls unguarded                             killed   git 47 FAIL the git guard: a variable not planted stops git, the planted environment runs it
+W04 a hard link's source not checked                               killed   git 39 FAIL the self-test hard-links only from under its temporary directory
+W05 the plan's shared views read as records                        killed   git 39 FAIL near misses and own output
 D1 the test's first add loses its -C                               killed   git  2 dies: subprocess.CalledProcessError
 D2 the test's first commit loses its -C                            killed   git  3 dies: subprocess.CalledProcessError
 D3 the test's first git init dropped                               killed   git  1 dies: subprocess.CalledProcessError
-F2 the views' exclusion unanchored at its end                      killed   git 25 FAIL the plan, status and decisions views are no record
+F2 the views' exclusion unanchored at its end                      killed   git 39 FAIL the plan, status and decisions views are no record
 F3 the self-test's PATH not the caller's                           killed   git  0 dies: self-test: refused to run git with PATH
-X01 the test's git run in the process's working directory          killed   git 25 FAIL git runs in the temporary directory, whatever the working directory
-X02 the test's git: a path outside let through                     killed   git 29 FAIL git refuses a path outside its temporary directory, as written or through a link
-X03 the test's git: an absolute path not read                      killed   git 27 FAIL git refuses a path outside its temporary directory, as written or through a link
-X04 the test's git: a path after --option= not read                killed   git 26 FAIL git refuses a path outside its temporary directory, as written or through a link
-X05 the test's git: a climbing path not read                       killed   git 26 FAIL git refuses a path outside its temporary directory, as written or through a link
-X06 the test's git: an existing name not resolved                  killed   git 26 FAIL git refuses a path outside its temporary directory, as written or through a link
+X01 the test's git run in the process's working directory          killed   git 39 FAIL git runs in the temporary directory, whatever the working directory
+X02 the test's git: a path outside let through                     killed   git 43 FAIL git refuses a path outside its temporary directory, as written or through a link
+X03 the test's git: an absolute path not read                      killed   git 41 FAIL git refuses a path outside its temporary directory, as written or through a link
+X04 the test's git: a path after --option= not read                killed   git 40 FAIL git refuses a path outside its temporary directory, as written or through a link
+X05 the test's git: a climbing path not read                       killed   git 40 FAIL git refuses a path outside its temporary directory, as written or through a link
+X06 the test's git: an existing name not resolved                  killed   git 40 FAIL git refuses a path outside its temporary directory, as written or through a link
 X07 the self-test's ceiling not planted                            killed   git  0 dies: self-test: refused to run git with GIT_CEILING_DIRECTORIES
-X08 the git guard's ceiling check dropped                          killed   git 27 FAIL the git guard: a ceiling other than the temporary directory's parent, or a PATH other than the caller's, stops git
-X09 the git guard's PATH check dropped                             killed   git 26 FAIL the git guard: a ceiling other than the temporary directory's parent, or a PATH other than the caller's, stops git
-X10 the test's working directory left the caller's                 killed   git 25 FAIL the test runs in its temporary directory
+X08 the git guard's ceiling check dropped                          killed   git 41 FAIL the git guard: a ceiling other than the temporary directory's parent, or a PATH other than the caller's, stops git
+X09 the git guard's PATH check dropped                             killed   git 40 FAIL the git guard: a ceiling other than the temporary directory's parent, or a PATH other than the caller's, stops git
+X10 the test's working directory left the caller's                 killed   git 39 FAIL the test runs in its temporary directory
 X11 the script's ls-files loses its -C                             killed   git  7 dies: subprocess.CalledProcessError
 X12 the script's log loses its -C                                  killed   git  8 dies: subprocess.CalledProcessError
 X13 the script's HEAD read loses its -C                            killed   git 13 dies: subprocess.CalledProcessError
-Y01 S406's step file read as a record                              killed   git 25 FAIL near misses and own output
-Y02 S406's data files read as no record                            killed   git 25 FAIL S406's step file is no record, its data files and near names are
-Y03 S406's exclusion unanchored at its start                       killed   git 25 FAIL S406's step file is no record, its data files and near names are
-Y04 S406's exclusion without its underscore                        killed   git 25 FAIL S406's step file is no record, its data files and near names are
-Y05 S406's exclusion widened to its sibling steps                  killed   git 25 FAIL S406's step file is no record, its data files and near names are
-Z01 S438's register read as a record                               killed   git 25 FAIL S438's register is no record, its script and near names are
-Z02 the register's exclusion unanchored at its start               killed   git 25 FAIL S438's register is no record, its script and near names are
-Z03 the register's exclusion unanchored at its end                 killed   git 25 FAIL S438's register is no record, its script and near names are
-S358-MUTANTS 174/174 killed; no cut moved its home, its trap or its decoy
+Y01 S406's step file read as a record                              killed   git 39 FAIL near misses and own output
+Y02 S406's data files read as no record                            killed   git 39 FAIL S406's step file is no record, its data files and near names are
+Y03 S406's exclusion unanchored at its start                       killed   git 39 FAIL S406's step file is no record, its data files and near names are
+Y04 S406's exclusion without its underscore                        killed   git 39 FAIL S406's step file is no record, its data files and near names are
+Y05 S406's exclusion widened to its sibling steps                  killed   git 39 FAIL S406's step file is no record, its data files and near names are
+Z01 S438's register read as a record                               killed   git 39 FAIL S438's register is no record, its script and near names are
+Z02 the register's exclusion unanchored at its start               killed   git 39 FAIL S438's register is no record, its script and near names are
+Z03 the register's exclusion unanchored at its end                 killed   git 39 FAIL S438's register is no record, its script and near names are
+L01 a ruling releases a read by another script                     killed   git 39 FAIL rulings: a ruling for a script that does not read the unit releases nothing
+L02 one reason ruled final releases the unit                       killed   git 39 FAIL rulings: a unit with a second holder, a reader no ruling names or a hold-list line, releases nothing
+L03 a kept ruling ignored                                          killed   git 39 FAIL rulings: S124_adjudication.py kept, under a planted final line for the same pair, releases nothing
+L04 a kept ruling read as final                                    killed   git 39 FAIL rulings: S124_adjudication.py kept, under a planted final line for the same pair, releases nothing
+L05 a ruling matched by its unit's prefix                          killed   git 39 FAIL rulings: kept wins in either order; a ruling names its unit exactly, not one under it
+L06 a hold-list reason passed over when the unit has a ruling      killed   git 39 FAIL rulings: a unit with a second holder, a reader no ruling names or a hold-list line, releases nothing
+L07 the holder of a read through a tied file not recognised        killed   git 39 FAIL rulings: every reason ruled final releases the hold, and says by which ruling
+L08 the holder of links not recognised                             killed   git 39 FAIL rulings: every reason ruled final releases the hold, and says by which ruling
+L09 the release not applied                                        killed   git 39 FAIL rulings: every reason ruled final releases the hold, and says by which ruling
+L10 a ruling neither final nor kept taken                          killed   git 39 FAIL rulings: a line that is not one ruling stops the table
+L11 a decision not DEC-<n> taken                                   killed   git 39 FAIL rulings: a line that is not one ruling stops the table
+L12 a holder neither a script nor links taken                      killed   git 39 FAIL rulings: a line that is not one ruling stops the table
+L13 a line of five fields taken                                    killed   git 27 dies: ValueError
+L14 the candidates' released lines dropped                         killed   git 39 FAIL main, candidates with rulings: the released units, each with the rulings that released it
+L15 the released note of a unit that is no candidate dropped       killed   git 39 FAIL main, candidates with rulings: a unit archived in part only loses its hold
+L16 the table's released lines dropped                             killed   git 39 FAIL main, the table with rulings: a unit released, an entry released
+L17 section 2's released entries dropped                           killed   git 39 FAIL main, the table with rulings: a unit released, an entry released
+L18 the header's rulings line dropped                              killed   git 39 FAIL main, candidates with rulings: the released units, each with the rulings that released it
+L19 main does not pass the rulings                                 killed   git 39 FAIL main, candidates with rulings: the released units, each with the rulings that released it
+L20 a comment or a blank line in the rulings read as a ruling      killed   git 39 FAIL rulings: a line that is not one ruling stops the table
+L21 a unit's trailing slash kept                                   killed   git 39 FAIL rulings: a line that is not one ruling stops the table
+S358-MUTANTS 195/195 killed; no cut moved its home, its trap or its decoy

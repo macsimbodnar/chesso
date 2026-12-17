@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-442 step files, S001 to S465: 376 done, 3 current, 63 todo; 23 ids with no file. 50 done stamps open with no date.
+442 step files, S001 to S465: 377 done, 3 current, 62 todo; 23 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -876,7 +876,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S421 | done | 2026-12-10 | the gate test holds the `adocs/` flag rule for a file carrying both flags and for a flagged file... |
 | S422 | done | 2026-12-10 | `check_differences()` in `tests/test_tuner_gradient.cpp` forms each column's difference row by... |
 | S423 | done | 2026-12-10 | the refactor of the engine's code starts from a record: the owner's rules written down, the... |
-| S424 | todo | - | S358's archive table reads the owner's rulings on finished readings from a tracked list, so the... |
+| S424 | done | 2026-12-17 | S358's archive table reads the owner's rulings on finished readings from a tracked list, so the... |
 | S425 | todo | - | the files of `.tuning/coord/S119_files` and `.tuning/coord/S101` that are not binaries are in... |
 | S426 | current | - | the game-phase weights are derived from the engine's own fitted material values, at one... |
 | S427 | todo | - | the eight rampart fixtures under `tests/assets/test_jsons/` are upstream's current MIT files... |

@@ -7749,7 +7749,8 @@ in its output is 1000000 bytes:
 
 ```bash
 python3 -I adocs/data/S358_archive_table.py .tuning "$ARCHIVE" \
-    --hold adocs/data/S358_hold.tsv --cache .tuning/archive_index.json > table.txt
+    --hold adocs/data/S358_hold.tsv --rulings adocs/data/S424_rulings.tsv \
+    --cache .tuning/archive_index.json > table.txt
 ```
 
 An entry is a top-level entry of `.tuning/`, directory or loose file, except
@@ -7774,7 +7775,7 @@ inside the folder; and a status, the first that applies:
 
 | status | when |
 |---|---|
-| `hold` | on `--hold`, read by a tracked script, or linked into by a symlink elsewhere under `.tuning/` |
+| `hold` | on `--hold`, read by a tracked script, or linked into by a symlink elsewhere under `.tuning/`, unless a ruling released it (below) |
 | `open` | the step in the name is not done, or a step file in `plan_current/` or `plan_todo/` names it |
 | `marker` | a `RUNNING.md` or `NO_COMPILE` inside |
 | `not a run` | second section only. Under `coord/`, the coordinator's hand-back area, it neither is nor holds a `.pgn` or a console fastchess wrote (`Started game`, `Finished game` or `fastchess --- ` in its first 64 KiB): diffs, reviews, binaries, gate, suite, bench and mutation logs. At the top level it holds no `.pgn`, `.log`, `.console` or `.out`, or its name starts `gate` or `mutation` |
@@ -7811,6 +7812,21 @@ tied to the script, nor a script elsewhere (`.tuning/*.py`,
 `books/fetch_book.sh`), in another language or untracked. For those the
 candidates file lists, per unit, the tracked files that name it.
 
+**A ruling releases a read.** `--rulings adocs/data/S424_rulings.tsv` is the
+owner's rulings on finished readings (DEC-414, S424), one line each,
+`holder<TAB>unit<TAB>ruling<TAB>decision`: the holder a script's tracked path,
+or `links from <entry>` for the symlinks in that entry; the unit as the table
+names it; `final` or `kept`; the decision's id. A unit's hold is dropped only
+when every reason is a read or a link that a `final` line names for that unit
+and no `kept` line names the same pair. One reason left keeps them all: a
+hold-list line, a reader added after the ruling, a `kept` ruling. `open` and
+`marker` stand whatever the rulings say. The unit's section and its candidate
+block print each released reason with the decision that released it, and a
+unit released but not a candidate says so beside its status. A line that is
+not four fields, or names another ruling, a decision not `DEC-<n>` or a holder
+that is neither, stops the table. A new ruling is a new line with its
+decision; without `--rulings` nothing is released.
+
 Each unit's section gives every hold reason, its records and readers in full,
 what each archive holds of it, the binaries no archive holds, the other files
 no archive holds (how many, their bytes and the largest eight), how many
@@ -7827,7 +7843,7 @@ the cache.
 entry that is, lies under or contains a held path is held. `.tuning/` is
 gitignored except the `.py` files `.gitignore` keeps (`!.tuning/*.py`). After
 any edit to the script, `python3 -I adocs/data/S358_script_mutants.py >
-adocs/data/S358_script_mutants.txt` runs the uncut test and then its 174
+adocs/data/S358_script_mutants.txt` runs the uncut test and then its 195
 single-site cuts against `--self-test`, each in a temporary copy inside a decoy
 repository of its own (a commit, a staged and an unstaged change), its working
 directory and `TMPDIR` inside that decoy, with a home and an inherited
@@ -7900,7 +7916,8 @@ console in the same `--manifest` as its directory. Then the table again.
 read `archived whole`: A1, every regular file held, and A2, held but for their
 binaries, each with its bytes, its archives and their sha256, the units over the
 threshold that are not candidates and why, the check to run before a removal,
-and per unit the tracked files that name it and its restore command. S358's is
+and per unit the tracked files that name it, the rulings that released it and
+its restore command. S358's is
 `adocs/data/S358_removal_candidates.txt`, and its question to the owner is in
 S358's step file.
 

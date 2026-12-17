@@ -80,6 +80,14 @@ The sets:
     to its sibling steps' files (Y05).
   Z01 to Z03: S438's rule, its register read as no record: the exclusion
     dropped (Z01), unanchored at its start (Z02) or at its end (Z03).
+  L01 to L21: S424's rulings (DEC-414): a ruling for a script that does not
+    read the unit (L01), a unit with a second holder, a reader no ruling
+    names (L02) or a hold-list line (L06), and a kept ruling, ignored (L03) or read as final
+    (L04), each releasing; a ruling matched by a unit's prefix (L05); the
+    holder of a read through a tied file (L07) or of links (L08) not
+    recognised; the release not applied (L09); a line that is not one ruling
+    taken (L10 to L13, L20, L21); the released lines and the header dropped
+    (L14 to L18); main not passing the rulings (L19).
 
 Not cut, and why:
   - the git guard's call where the planted environment is set up, and its
@@ -647,6 +655,73 @@ MUTANTS = [
     ("Z03 the register's exclusion unanchored at its end",
      "EXCLUDE += (re.compile(r'^adocs/register\\.md$'),)",
      "EXCLUDE += (re.compile(r'^adocs/register\\.md'),)"),
+    ('L01 a ruling releases a read by another script',
+     '        h = holder_of(r)\n',
+     '        h = holder_of(r) and next(iter(final), None)\n'),
+    ('L02 one reason ruled final releases the unit',
+     "        if h not in final or h in kept:\n            return reasons, []\n"
+     "        released.append('%s, ruled final by %s' % (r, ', '.join(sorted(final[h]))))\n    return [], released",
+     "        if h in final and h not in kept:\n"
+     "            released.append('%s, ruled final by %s' % (r, ', '.join(sorted(final[h]))))\n"
+     "    return ([], released) if released else (reasons, [])"),
+    ('L03 a kept ruling ignored',
+     "            if ruling == 'kept':\n                kept.add(holder)",
+     "            if ruling == 'kept':\n                pass"),
+    ('L04 a kept ruling read as final',
+     "            if ruling == 'kept':\n                kept.add(holder)",
+     "            if False:\n                kept.add(holder)"),
+    ("L05 a ruling matched by its unit's prefix",
+     '        if u == unit:\n',
+     "        if unit == u or unit.startswith(u + '/'):\n"),
+    ('L06 a hold-list reason passed over when the unit has a ruling',
+     '        if h not in final or h in kept:\n            return reasons, []',
+     '        if h is None and final:\n            continue\n        if h not in final or h in kept:\n'
+     '            return reasons, []'),
+    ('L07 the holder of a read through a tied file not recognised',
+     "        return reason[len('read by '):].split(' (through ', 1)[0]",
+     "        return reason[len('read by '):]"),
+    ('L08 the holder of links not recognised',
+     "    return 'links from ' + m.group(1) if m else None",
+     '    return None'),
+    ('L09 the release not applied',
+     '            reasons, released = release(u, reasons, rulings)\n',
+     '            released = []\n'),
+    ('L10 a ruling neither final nor kept taken',
+     "            if ruling not in ('final', 'kept'):",
+     '            if False:'),
+    ('L11 a decision not DEC-<n> taken',
+     "            if not re.fullmatch(r'DEC-\\d+', decision):",
+     '            if False:'),
+    ('L12 a holder neither a script nor links taken',
+     "            if not (is_script(holder) or holder.startswith('links from ')):",
+     '            if False:'),
+    ('L13 a line of five fields taken',
+     '            if len(fields) != 4:',
+     '            if len(fields) < 4:'),
+    ("L14 the candidates' released lines dropped",
+     "or 'nothing'))\n        for x in r['released']:\n            w('- released: %s' % x)\n",
+     "or 'nothing'))\n"),
+    ("L15 the released note of a unit that is no candidate dropped",
+     "(' (released: ' + '; '.join(r['released']) + ')') if r['released'] else ''",
+     "''"),
+    ("L16 the table's released lines dropped",
+     "        for x in r['released']:\n            w('- released: %s' % x)\n        if r['open']:",
+     "        if r['open']:"),
+    ("L17 section 2's released entries dropped",
+     "    released = [r for r in smalls if r['released']]",
+     '    released = []'),
+    ("L18 the header's rulings line dropped",
+     "            'rulings %s' % (args.rulings or '(none)'),\n",
+     ''),
+    ('L19 main does not pass the rulings',
+     'read_rulings(args.rulings))',
+     '())'),
+    ('L20 a comment or a blank line in the rulings read as a ruling',
+     "            if not ln.strip() or ln.startswith('#'):\n                continue\n            fields",
+     '            if False:\n                continue\n            fields'),
+    ("L21 a unit's trailing slash kept",
+     "out.append((holder, unit.rstrip('/'), ruling, decision))",
+     'out.append((holder, unit, ruling, decision))'),
 ]
 
 

@@ -2,7 +2,7 @@
 """What under `.tuning/` is large, who names and reads it, and whether the owner's archive holds it.
 
     python3 -I adocs/data/S358_archive_table.py TUNING ARCHIVE [--repo DIR] [--hold FILE]
-        [--split NAME]... [--min-bytes N] [--cache FILE]
+        [--rulings FILE] [--split NAME]... [--min-bytes N] [--cache FILE]
         [--candidates | --manifest ENTRY... | --verify UNIT... [--allow-binaries]]
     python3 -I adocs/data/S358_archive_table.py --self-test
 
@@ -66,6 +66,17 @@ lies in another entry holds that entry: removing it would leave the link
 dangling. A unit that holds a symlink is never `archived whole` (below), so a
 link always sits in an entry that stays.
 
+THE RULINGS. `--rulings FILE` is the owner's rulings on finished readings,
+one line each, `holder<TAB>unit<TAB>ruling<TAB>decision`: the holder a
+script's tracked path or `links from <entry>`, the unit as the table names it,
+`final` or `kept`, and the decision's id (`adocs/data/S424_rulings.tsv`,
+DEC-414). A unit's hold is dropped only when every reason is a read or a link
+that a `final` line names for that unit and no `kept` line names the same
+pair (`release`); one reason left keeps every reason. A hold-list line is no
+reading, and `open` and `marker` stand whatever the rulings say. A line that
+is not four fields, or names another ruling, a decision not `DEC-<n>` or a
+holder that is neither, stops the table.
+
 HELD. A regular file is held when an archive in ARCHIVE holds a regular member
 with its size and sha256 at its own path, rooted at `.tuning/` or bare, or,
 from 1024 bytes up, at any path (some archives hold renamed copies; short files
@@ -74,9 +85,9 @@ checked as `sha256sum -c` reads it inside the folder: one line, the file named
 bare, its digest. An archive holds files: empty directories are not restored.
 
 THE STATUS, the first that applies: `hold` (the `--hold` list, a read, a
-link), `open` (the step in its name is not done, or a step file in
-`plan_current/` or `plan_todo/` names it), `marker` (a `RUNNING.md` or
-`NO_COMPILE` inside), `not a run` (second section only, `is_run`: under `coord/`
+link, unless released by `--rulings`), `open` (the step in its name is not
+done, or a step file in `plan_current/` or `plan_todo/` names it), `marker` (a
+`RUNNING.md` or `NO_COMPILE` inside), `not a run` (second section only, `is_run`: under `coord/`
 no `.pgn` and no console fastchess wrote, so hand-back material, gate, suite,
 bench and mutation logs; at the top level no `.pgn`, `.log`, `.console` or
 `.out`, or a name starting `gate` or `mutation`), `no record`, `not archived`
@@ -88,13 +99,13 @@ an executable or library by its first bytes, ELF, Mach-O or ar).
 THE MODES. The table, by default. `--candidates`: the units that read
 `archived whole`, every file held (A1) and binaries apart (A2), each with its
 archives and their sha256, the check to run before a removal, and per unit the
-tracked files that name it and its restore (`restore_command`): from the
-checkout's root, `tar -xJf "$ARCHIVE/NAME" -C .tuning UNIT` for an archive
-whose members are named from `.tuning/`'s top, `tar -xJf "$ARCHIVE/NAME"
-.tuning/UNIT` for one that names them `.tuning/...` (`./.tuning/UNIT` for
-`./.tuning/...`); tar takes a directory's name for every member under it, and
-a unit held across several archives gets one restore from each. A restore puts
-back files only. `--manifest ENTRY`: what an archive of the entry takes, for
+tracked files that name it, the rulings that released it and its restore
+(`restore_command`): from the checkout's root, `tar -xJf "$ARCHIVE/NAME" -C
+.tuning UNIT` for an archive whose members are named from `.tuning/`'s top,
+`tar -xJf "$ARCHIVE/NAME" .tuning/UNIT` for one that names them
+`.tuning/...` (`./.tuning/UNIT` for `./.tuning/...`); tar takes a directory's
+name for every member under it, and a unit held across several archives gets
+one restore from each. A restore puts back files only. `--manifest ENTRY`: what an archive of the entry takes, for
 `tar -T`. `--verify UNIT` (`./UNIT` and `UNIT/` are the same unit; a path out
 of TUNING, or one that passes through a symlink at all, is refused with exit 2,
 as by `--manifest`, and every unit is refused or found before any archive is
@@ -952,6 +963,63 @@ def hold_of(unit, hold):
     return None
 
 
+# ------------------------------------------------------------------------------- the rulings
+
+def read_rulings(path):
+    """(holder, unit, ruling, decision) per line, `#` lines and blanks skipped; a line that is not one
+    ruling stops the table, so a typo never reads as no ruling at all."""
+    out = []
+    if not path:
+        return out
+    with open(path, 'r', encoding='utf-8') as f:
+        for n, ln in enumerate(f, 1):
+            ln = ln.rstrip('\n')
+            if not ln.strip() or ln.startswith('#'):
+                continue
+            fields = [x.strip() for x in ln.split('\t')]
+            if len(fields) != 4:
+                raise SystemExit('%s:%d: not holder<TAB>unit<TAB>ruling<TAB>decision' % (path, n))
+            holder, unit, ruling, decision = fields
+            if not (is_script(holder) or holder.startswith('links from ')):
+                raise SystemExit('%s:%d: the holder %s is neither a script nor `links from <entry>`'
+                                 % (path, n, holder))
+            if ruling not in ('final', 'kept'):
+                raise SystemExit('%s:%d: the ruling %s is neither final nor kept' % (path, n, ruling))
+            if not re.fullmatch(r'DEC-\d+', decision):
+                raise SystemExit('%s:%d: the decision %s is not DEC-<n>' % (path, n, decision))
+            out.append((holder, unit.rstrip('/'), ruling, decision))
+    return out
+
+
+def holder_of(reason):
+    """The holder a hold's reason names, as a ruling names it: the script of a read, through a tied file
+    or not, or `links from <entry>`; None for a hold-list reason."""
+    if reason.startswith('read by '):
+        return reason[len('read by '):].split(' (through ', 1)[0]
+    m = re.fullmatch(r'linked into from (.+) \(\d+ links\)', reason)
+    return 'links from ' + m.group(1) if m else None
+
+
+def release(unit, reasons, rulings):
+    """(the reasons that hold the unit, the reasons released with their decisions). Whole or not at all:
+    released only when every reason is a read or a link a `final` ruling names for this unit, and no
+    `kept` ruling names the same pair."""
+    final, kept = {}, set()
+    for holder, u, ruling, decision in rulings:
+        if u == unit:
+            if ruling == 'kept':
+                kept.add(holder)
+            else:
+                final.setdefault(holder, set()).add(decision)
+    released = []
+    for r in reasons:
+        h = holder_of(r)
+        if h not in final or h in kept:
+            return reasons, []
+        released.append('%s, ruled final by %s' % (r, ', '.join(sorted(final[h]))))
+    return [], released
+
+
 # ------------------------------------------------------------------------------- the table
 
 def status_of(row):
@@ -974,7 +1042,7 @@ def status_of(row):
     return 'archived whole'
 
 
-def build_rows(tuning, archive_folder, repo, hold, split, min_bytes, cache):
+def build_rows(tuning, archive_folder, repo, hold, split, min_bytes, cache, rulings=()):
     units, smalls, rests = entries_of(tuning, min_bytes, split)
     archives, others = index_archive(archive_folder, cache)
     sidecars = {a['name']: a['sidecar'] for a in archives}
@@ -1017,6 +1085,7 @@ def build_rows(tuning, archive_folder, repo, hold, split, min_bytes, cache):
                 reasons.append(listed)
             reasons += ['read by ' + r for r in readers.get(u, [])]
             reasons += ['linked into from %s (%d links)' % (s, n) for s, n in sorted(linked.get(u, {}).items())]
+            reasons, released = release(u, reasons, rulings)
             row = {
                 'unit': u, 'kind': kind, 'bytes': b,
                 'files': len(held) + len(unheld),
@@ -1024,6 +1093,7 @@ def build_rows(tuning, archive_folder, repo, hold, split, min_bytes, cache):
                 'records': records[u],
                 'readers': readers.get(u, []),
                 'hold': reasons,
+                'released': released,
                 'open': '; '.join(opened),
                 'marker': has_marker(full),
                 'run': None if kind == 'unit' else is_run(tuning, u, split),
@@ -1050,6 +1120,7 @@ def header(args, head, what):
             'ARCHIVE %s' % args.archive,
             'repo    %s at %s' % (args.repo, head),
             'hold    %s' % (args.hold or '(none)'),
+            'rulings %s' % (args.rulings or '(none)'),
             'split   %s; threshold %d bytes' % (', '.join(args.split), args.min_bytes),
             'read    %s' % datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z'), '']
 
@@ -1101,6 +1172,8 @@ def render(rows, rests, archives, others, args, head):
             r['bytes'], r['files'], r['step'] or '-', r['state'] or '-', r['status']))
         for h in r['hold']:
             w('- hold: %s' % h)
+        for x in r['released']:
+            w('- released: %s' % x)
         if r['open']:
             w('- open: %s' % r['open'])
         if r['marker']:
@@ -1143,6 +1216,12 @@ def render(rows, rests, archives, others, args, head):
         w('Held, and why:')
         for r in held:
             w('- %s: %s' % (r['unit'], '; '.join(r['hold'])))
+    released = [r for r in smalls if r['released']]
+    if released:
+        w('')
+        w('Released by a ruling, and by which:')
+        for r in released:
+            w('- %s: %s' % (r['unit'], '; '.join(r['released'])))
     return '\n'.join(out) + '\n'
 
 
@@ -1174,8 +1253,9 @@ def render_candidates(rows, args, head):
     w('')
     for r in rows:
         if r['kind'] == 'unit' and r['status'] != 'archived whole':
-            w('- `%s`, %d bytes: %s%s' % (r['unit'], r['bytes'], r['status'],
-                                         (' (' + '; '.join(r['hold']) + ')') if r['hold'] else ''))
+            w('- `%s`, %d bytes: %s%s%s' % (r['unit'], r['bytes'], r['status'],
+                                           (' (' + '; '.join(r['hold']) + ')') if r['hold'] else '',
+                                           (' (released: ' + '; '.join(r['released']) + ')') if r['released'] else ''))
     w('')
     w('## The check just before a removal, on exactly the units to be removed')
     w('')
@@ -1204,6 +1284,8 @@ def render_candidates(rows, args, head):
         w('- named by %s%s: %s' % (count(len(files), 'tracked file'),
                                    (' and ' + count(len(commits), 'commit message')) if commits else '',
                                    ', '.join('`%s`' % x for x in files + commits) or 'nothing'))
+        for x in r['released']:
+            w('- released: %s' % x)
         for a in r['archives']:
             cmd = restore_command(r['unit'], args.archive_by_name[a])
             roots = ' and '.join('`%s`' % (x or '(top)') for x in args.archive_by_name[a]['roots'])
@@ -1248,6 +1330,7 @@ def main(argv):
     p.add_argument('archive', nargs='?')
     p.add_argument('--repo', default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     p.add_argument('--hold')
+    p.add_argument('--rulings', help="the owner's rulings on readings: holder<TAB>unit<TAB>ruling<TAB>decision")
     p.add_argument('--split', action='append')
     p.add_argument('--min-bytes', type=int, default=MIN_BYTES)
     p.add_argument('--cache')
@@ -1297,7 +1380,8 @@ def main(argv):
     head = subprocess.run(['git', '-C', args.repo, 'rev-parse', '--short', 'HEAD'], check=True,
                           capture_output=True, text=True).stdout.strip()
     rows, rests, archives, others = build_rows(args.tuning, args.archive, args.repo,
-                                               read_hold(args.hold), args.split, args.min_bytes, args.cache)
+                                               read_hold(args.hold), args.split, args.min_bytes, args.cache,
+                                               read_rulings(args.rulings))
     if args.candidates:
         args.archive_sha = {a['name']: a['sha256'] for a in archives}
         args.archive_by_name = {a['name']: a for a in archives}
@@ -2095,7 +2179,8 @@ def self_test():
               [(x['unit'], x['status'], x['held_bytes']) for x in rows])
 
         # The table, the candidates and the three modes through main(), on the planted folders only.
-        ns = argparse.Namespace(tuning=tun, archive=arc, repo=repo, hold=hold, split=SPLIT, min_bytes=10000)
+        ns = argparse.Namespace(tuning=tun, archive=arc, repo=repo, hold=hold, rulings=None, split=SPLIT,
+                                min_bytes=10000)
         text = render(rows, rests, archives, others, ns, 'abc')
         r = by['sprt_s900_20260101_000000']
         check('render, a unit row',
@@ -2291,6 +2376,119 @@ def self_test():
             except SystemExit as e:
                 return e.code
         check('main, verify: a unit spelt with a trailing x/.. is the unit', verify_out(two + '/x/..'), verify_out(two))
+
+        # The rulings (S424). A hold is released whole when every reason is a read or a link that a `final`
+        # ruling names for that unit: two reads, one through a tied file; a link; a unit archived in part, which
+        # only loses its hold; an entry under the threshold. Three plants release nothing: a ruling for a script
+        # that does not read the unit, a unit with a second holder (a reader no ruling names, a hold-list line),
+        # and `S124_adjudication.py`, kept, under a planted `final` line for the same pair, as DEC-414 rules it.
+        w4 = os.path.join(tmp, 'w4')
+        tun4, arc4, repo4 = (os.path.join(w4, d) for d in ('tuning', 'archive', 'repo'))
+        runs4 = {k: 'sprt_s%d_202604%02d_000000' % (k, k - 970) for k in (980, 981, 983, 984, 985, 986, 987)}
+        for k, name in runs4.items():
+            write(os.path.join(tun4, name, 'games.pgn'), bytes([k % 256]) * 20000)
+        write(os.path.join(tun4, runs4[987], 'unheld.log'), b'u' * 20000)
+        write(os.path.join(tun4, 'coord', 'S988_small', 'games.pgn'), b'[Event "s988"]\n')
+        mkdirs(os.path.join(tun4, 'coord', 'S982_keep'))
+        link(os.path.join('..', '..', runs4[981], 'games.pgn'), os.path.join(tun4, 'coord', 'S982_keep', 'link.log'))
+        mkdirs(arc4)
+        c1 = 'chesso_S980_x_2026-04-10.tar.xz'
+        write(os.path.join(arc4, c1 + '.sha256'), ('%s  %s\n' % (pack(os.path.join(arc4, c1), [
+            (runs4[k] + '/games.pgn', bytes([k % 256]) * 20000) for k in runs4]), c1)).encode())
+        for name, text in (
+                ('adocs/plan_done/S980_a.md', ' '.join('.tuning/' + n for n in runs4.values()) + '\n'),
+                ('adocs/data/S980_a.py', 'P = ".tuning/%s/games.pgn"\n' % runs4[980]),
+                ('adocs/data/S980_b.py', 'import os\n'),
+                ('adocs/data/S980_b.txt', 'PGN .tuning/%s/games.pgn\n' % runs4[980]),
+                ('adocs/data/S983_r.py', 'P = ".tuning/%s"\n' % runs4[983]),
+                ('adocs/data/S984_a.py', 'P = ".tuning/%s"\n' % runs4[984]),
+                ('adocs/data/S984_b.py', 'P = ".tuning/%s"\n' % runs4[984]),
+                ('adocs/data/S985_r.py', 'P = ".tuning/%s"\n' % runs4[985]),
+                ('adocs/data/S124_adjudication.py', 'import sys\n'),
+                ('adocs/data/S124_adjudication.txt', 'PGN .tuning/%s/games.pgn\n' % runs4[986]),
+                ('adocs/data/S124_partA_segments.py', 'import sys\n'),
+                ('adocs/data/S124_partA_segments.txt', 'PGN .tuning/%s/games.pgn\n' % runs4[986]),
+                ('adocs/data/S987_r.py', 'P = ".tuning/%s"\n' % runs4[987]),
+                ('adocs/data/S988_r.py', 'P = ".tuning/coord/S988_small"\n')):
+            write(os.path.join(repo4, name), text.encode())
+        git('init', '-q', inside(repo4))
+        git('-C', repo4, 'add', '-A')
+        git('-C', repo4, 'commit', '-q', '-m', 'four')
+        hold4, rul4 = os.path.join(w4, 'hold.tsv'), os.path.join(w4, 'rulings.tsv')
+        write(hold4, ('%s\tcorpus, DEC-372 (4)\n' % runs4[985]).encode())
+        write(rul4, ''.join('%s\t%s\t%s\t%s\n' % x for x in (
+            ('adocs/data/S980_a.py', runs4[980], 'final', 'DEC-414'),
+            ('adocs/data/S980_b.py', runs4[980], 'final', 'DEC-414'),
+            ('links from coord/S982_keep', runs4[981], 'final', 'DEC-414'),
+            ('adocs/data/S983_other.py', runs4[983], 'final', 'DEC-414'),
+            ('adocs/data/S984_a.py', runs4[984], 'final', 'DEC-414'),
+            ('adocs/data/S985_r.py', runs4[985], 'final', 'DEC-414'),
+            ('adocs/data/S124_partA_segments.py', runs4[986], 'final', 'DEC-414'),
+            ('adocs/data/S124_adjudication.py', runs4[986], 'final', 'DEC-999'),
+            ('adocs/data/S124_adjudication.py', runs4[986], 'kept', 'DEC-414'),
+            ('adocs/data/S987_r.py', runs4[987], 'final', 'DEC-414'),
+            ('adocs/data/S988_r.py', 'coord/S988_small', 'final', 'DEC-414'))).encode())
+        rows4, _, _, _ = build_rows(tun4, arc4, repo4, read_hold(hold4), SPLIT, 10000, None, read_rulings(rul4))
+        by4 = {r['unit']: r for r in rows4}
+        got = [(by4[runs4[k]]['hold'], by4[runs4[k]]['released'], by4[runs4[k]]['status']) for k in (980, 981, 987)]
+        check('rulings: every reason ruled final releases the hold, and says by which ruling', got, [
+            ([], ['read by adocs/data/S980_a.py, ruled final by DEC-414',
+                  'read by adocs/data/S980_b.py (through adocs/data/S980_b.txt), ruled final by DEC-414'],
+             'archived whole'),
+            ([], ['linked into from coord/S982_keep (1 links), ruled final by DEC-414'], 'archived whole'),
+            ([], ['read by adocs/data/S987_r.py, ruled final by DEC-414'], 'archived in part')])
+        check('rulings: a ruling for a script that does not read the unit releases nothing',
+              (by4[runs4[983]]['hold'], by4[runs4[983]]['released'], by4[runs4[983]]['status']),
+              (['read by adocs/data/S983_r.py'], [], 'hold'))
+        check('rulings: a unit with a second holder, a reader no ruling names or a hold-list line, releases nothing',
+              [(by4[runs4[k]]['hold'], by4[runs4[k]]['released']) for k in (984, 985)],
+              [(['read by adocs/data/S984_a.py', 'read by adocs/data/S984_b.py'], []),
+               (['corpus, DEC-372 (4)', 'read by adocs/data/S985_r.py'], [])])
+        check('rulings: S124_adjudication.py kept, under a planted final line for the same pair, releases nothing',
+              (by4[runs4[986]]['hold'], by4[runs4[986]]['released'], by4[runs4[986]]['status']),
+              (['read by adocs/data/S124_adjudication.py (through adocs/data/S124_adjudication.txt)',
+                'read by adocs/data/S124_partA_segments.py (through adocs/data/S124_partA_segments.txt)'], [], 'hold'))
+        fin, kep = ('a.py', 's99', 'final', 'DEC-1'), ('a.py', 's99', 'kept', 'DEC-2')
+        check('rulings: kept wins in either order; a ruling names its unit exactly, not one under it',
+              [release('s99', ['read by a.py'], r) for r in ([fin, kep], [kep, fin])]
+              + [release('s99/x', ['read by a.py'], [fin]), release('s99', ['read by a.py'], [fin])],
+              [(['read by a.py'], [])] * 3 + [([], ['read by a.py, ruled final by DEC-1'])])
+        verdicts = []
+        for n, ln in enumerate((b'a.py\ts99\tfinal\n', b'a.py\ts99\tfinal\tDEC-1\tx\n', b'a.py\ts99\tmaybe\tDEC-1\n',
+                                b'a.py\ts99\tfinal\tdec-1\n', b'notes.txt\ts99\tfinal\tDEC-1\n',
+                                b'# a comment\n\nadocs/data/a.py\ts99/\tfinal\tDEC-1\n')):
+            bad = os.path.join(w4, 'bad%d.tsv' % n)
+            write(bad, ln)
+            try:
+                verdicts.append(read_rulings(bad))
+            except SystemExit:
+                verdicts.append('stops')
+        check('rulings: a line that is not one ruling stops the table', verdicts,
+              ['stops'] * 5 + [[('adocs/data/a.py', 's99', 'final', 'DEC-1')]])
+        rc, out = run_main([tun4, arc4, '--repo', repo4, '--hold', hold4, '--rulings', rul4, '--min-bytes', '10000',
+                            '--candidates'])
+        lines = out.splitlines()
+        a1_4 = [r['unit'] for r in rows4 if r['unit'] in (runs4[980], runs4[981])]
+        check('main, candidates with rulings: the released units, each with the rulings that released it',
+              (rc, 'rulings ' + rul4 in lines,
+               [ln.split(' TUNING ARCHIVE ')[-1] for ln in lines if ' TUNING ARCHIVE ' in ln],
+               [lines[lines.index('### `%s`' % u) + 3] if '### `%s`' % u in lines else None for u in a1_4]),
+              (0, True, ['--verify ' + ' '.join(a1_4)],
+               [{runs4[980]: '- released: read by adocs/data/S980_a.py, ruled final by DEC-414',
+                 runs4[981]: '- released: linked into from coord/S982_keep (1 links), ruled final by DEC-414'}[u]
+                for u in a1_4]))
+        check('main, candidates with rulings: a unit archived in part only loses its hold',
+              ['- `%s`, %d bytes: archived in part (released: read by adocs/data/S987_r.py, ruled final by DEC-414)'
+               % (runs4[987], by4[runs4[987]]['bytes']) in lines], [True])
+        rc, out = run_main([tun4, arc4, '--repo', repo4, '--hold', hold4, '--rulings', rul4, '--min-bytes', '10000'])
+        lines = out.splitlines()
+        check('main, the table with rulings: a unit released, an entry released',
+              (rc, '- released: read by adocs/data/S980_a.py, ruled final by DEC-414' in lines,
+               '- coord/S988_small: read by adocs/data/S988_r.py, ruled final by DEC-414' in lines), (0, True, True))
+        rc, out = run_main([tun4, arc4, '--repo', repo4, '--hold', hold4, '--min-bytes', '10000', '--candidates'])
+        lines = out.splitlines()
+        check('main, without rulings nothing is released', (rc, 'rulings (none)' in lines, any(
+            ln.startswith('- released') or ' TUNING ARCHIVE --verify' in ln for ln in lines)), (0, True, False))
 
         # The write guard itself: outside the temporary directory, as written or through a link, refused.
         link(os.path.dirname(tmp), os.path.join(tmp, 'up'))

@@ -3,72 +3,85 @@
 Written by `adocs/data/S358_archive_table.py`; nothing moved or deleted. MB is 1000000 bytes.
 TUNING  /home/max/ws/chesso/.tuning
 ARCHIVE /home/max/Synckeeper/Chesso Archive
-repo    /home/max/ws/chesso-s406 at ed693f8
+repo    /home/max/ws/chesso-s424 at eb042c43
 hold    adocs/data/S358_hold.tsv
+rulings adocs/data/S424_rulings.tsv
 split   coord; threshold 100000000 bytes
-read    2026-12-06 19:26 CET
+read    2026-12-17 10:43 CET
 
-## A1, every regular file held: 10 units, 1419927552 bytes
+## A1, every regular file held: 19 units, 2816880640 bytes
 
 | unit | bytes | files held | archives, sha256 |
 |---|---:|---:|---|
+| `sprt_s236_v2_20260923_180311` | 234119168 | 2 of 2 | `chesso_S236_v2_sprt_2026-09-23.tar.xz` `2e0ba6258063687a087ccdb615462d4686e7d02ba4d3264371893af09d19fa7b` |
+| `s380` | 229273600 | 75 of 75 | `chesso_S380_runs_2026-12-05.tar.xz` `1c5b0f20e5b72c43f540de48bb099c5d960a41b477c33b32d1c5c31e6112225c` |
 | `sprt_s238_20260926_145434` | 189169664 | 2 of 2 | `chesso_S238_sprt_2026-09-26.tar.xz` `1b86965d09263102fd0d77d4d3c01b575a7e7c9056a49621ca960ca281945269` |
+| `spsa_s261_20261013_123913` | 183042048 | 6 of 6 | `chesso_S261_spsa_lane_2026-10-13.tar.xz` `69082449e911997dcd3ac5be30eba18c33dc40315be87b2bd1e1b9291e64c9ec` |
 | `sprt_s210_f22_20260913_205758` | 158867456 | 2 of 2 | `chesso_S210_f22_sprt_2026-09-13.tar.xz` `18a368c293c8ab5c1cedbc33c105dba5b3d9d8443cd021ef72df0249a691a55c` |
 | `coord/s210_debug_selfplay40.log` | 157741056 | 1 of 1 | `chesso_S210_debug_selfplay_2026-09-13.tar.xz` `0b5eb2d11b3595da6a93de402c075fbf8fafdaee13759effc7b7612b85e9d089` |
 | `s375_ext_30_0.6_20261203_204017` | 156594176 | 46 of 46 | `chesso_S375_extension_2026-12-04.tar.xz` `778c2a52992d0a754853c34c2b71a77d098df4df574e8e3d7e4abde265ea4f05` |
 | `coord/s210b_debug_selfplay80.log` | 147345408 | 1 of 1 | `chesso_S210_debug_selfplay_2026-09-13.tar.xz` `0b5eb2d11b3595da6a93de402c075fbf8fafdaee13759effc7b7612b85e9d089` |
+| `s335` | 146374656 | 851 of 851 | `chesso_S335_smoke_2026-11-06.tar.xz` `3599476163f898ab9f7a395d720e3764300c28948e18f8248436e5240b25ed04` |
+| `sprt_s292_20261022_232728` | 145539072 | 2 of 2 | `chesso_S292_sprt_2026-10-23.tar.xz` `4354aaecf0316bca4f48201e5800eb8f0686af4e05bec6eb16c82ca93745d4aa` |
 | `rating_S240r2_20260927_093311` | 133726208 | 11 of 11 | `chesso_S240_rating_runs_2026-09-27.tar.xz` `98525c70286a0bcef8257573001fb0a0f572d2139dbab178d50cab7b9135ca55` |
 | `rating_S240_20260927_062718` | 129507328 | 4 of 4 | `chesso_S240_rating_runs_2026-09-27.tar.xz` `98525c70286a0bcef8257573001fb0a0f572d2139dbab178d50cab7b9135ca55` |
+| `sprt_s136_20261028_003559` | 128708608 | 3 of 3 | `chesso_S136_sprt_2026-10-28.tar.xz` `b0a0777de6e92227432c36d17a9d58ea5f59b115ed5bf34f99fedc4fda4d0ac5` |
 | `sprt_s369_20261201_232531` | 122114048 | 3 of 3 | `chesso_S369_sprt_2026-12-01.tar.xz` `89d919e479e4c508947c136b2e5486c715990a9748e152f60d0f2eb32efbc3ed` |
 | `sprt_s234_20260924_160533` | 116785152 | 2 of 2 | `chesso_S234_sprt_2026-09-24.tar.xz` `9073a132d16c11ca25288d8d0c8bebf2df494b2521cd83221a9ec09657a31d97` |
+| `sprt_s097_v1_20260921_045106` | 115494912 | 2 of 2 | `chesso_S097_v1_sprt_2026-09-21.tar.xz` `e680dd47199c61c7257be2025fdde5c8e0a8d2ef785d19ace8436f0c50cbea69` |
+| `sprt_s296_20261027_000443` | 113258496 | 2 of 2 | `chesso_S296_sprt_2026-10-27.tar.xz` `bc34c13e30af3f08af9d3ab81f97a8e0f07099f2b898c074b94eb31503fa3979` |
 | `s267_gauntlet_20261201_025232` | 108077056 | 9 of 9 | `chesso_S267_reading_2026-12-01.tar.xz` `1a09a4a0020f67dc9286be2a383bb2c017e839c9e6f79cffa890fcb94d8276f0` |
+| `s267_gauntlet_20261201_070037` | 101142528 | 9 of 9 | `chesso_S267_reading_2026-12-01.tar.xz` `1a09a4a0020f67dc9286be2a383bb2c017e839c9e6f79cffa890fcb94d8276f0` |
 
-## A2, every regular file held but its binaries: 3 units, 513224704 bytes
+## A2, every regular file held but its binaries: 4 units, 709296128 bytes
 
 | unit | bytes | files held | archives, sha256 | binaries no archive holds |
 |---|---:|---:|---|---|
+| `coord/S263_files` | 196071424 | 429 of 444 | `chesso_S263_files_2026-10-13.tar.xz` `cd0d793e6e2f2d62257f8bd60437460166870c404755357604e2d0e9bc4eed8e` | `bin/cand/bench_eval` 186168, `bin/cand/chesso` 3122168, `bin/cand/evaluation.cpp.o` 14864, `bin/parent/bench_eval` 186240, `bin/parent/bench_eval_copy` 186240, `bin/parent/chesso` 3122240, `bin/parent/chesso_copy` 3122240, `bin/parent/evaluation_build.o` 15424, `bin/parent/perf_counters` 16968, `dump/cand_libchesso_engine.a` 3326296, `dump/eval_dump_cand` 181480, `dump/eval_dump_mut` 181480, `dump/eval_dump_parent` 181552, `dump/mut_lib.a` 3326256, `dump/parent_libchesso_engine.a` 3326856 |
 | `spsa_s231_20260919_184156` | 172498944 | 5 of 6 | `chesso_S231_spsa_lane_2026-09-19.tar.xz` `863bf9c8289733cf6edfa5d4f7c36edfbd541680d43543319d9a856861e030b9` | `engine.snapshot` 3110088 |
 | `spsa_s098v1_20260915_114938` | 170663936 | 5 of 6 | `chesso_S098_v1_spsa_lane_2026-09-15.tar.xz` `67ce8fbfd8c1863cdcd26a857bd1171cb35851760724ea4685069f71c3444572` | `engine.snapshot` 3105520 |
 | `spsa_s222_20260914_180558` | 170061824 | 5 of 6 | `chesso_S222_spsa_lane_2026-09-14.tar.xz` `c4bb67c3385f6017851f3309a91ce55c4504993b0f7fce495eda06714520d6fb` | `engine.snapshot` 3105496 |
 
 ## The units over the threshold that are not candidates
 
-- `s122`, 15576494080 bytes: hold (S122's corpus, the one S126 trains on (DEC-371 (1)); DEC-372 (4): no corpus archived, moved or listed; read by adocs/data/S102_census.sh; read by adocs/data/S102_census.sh (through adocs/data/S102_census.txt); read by adocs/data/S122_census.sh; read by adocs/data/S122_census.sh (through adocs/data/S122_census.txt); read by adocs/data/S122_cost.sh; read by adocs/data/S122_cost_masks.sh; read by adocs/data/S122_generate.sh; read by adocs/data/S122_kcheck.sh; read by adocs/data/S122_kcheck.sh (through adocs/data/S122_kcheck.txt); read by adocs/data/S122_screen.sh; read by adocs/data/S122_sprt.sh; read by adocs/data/S124_census.sh; read by adocs/data/S124_census.sh (through adocs/data/S124_census.txt); read by adocs/data/S124_kcheck.sh; read by adocs/data/S124_kcheck.sh (through adocs/data/S124_kcheck.txt); read by adocs/data/S124_phase2_plants.sh; read by adocs/data/S124_screen.sh; read by adocs/data/S126_filter.py (through adocs/data/S126_filter.txt); read by adocs/data/S126_l2_filter.py (through adocs/data/S126_l2_filter.txt); read by adocs/data/S266_census.sh; read by adocs/data/S266_census.sh (through adocs/data/S266_census.txt); read by adocs/data/S332_opening_subset.sh; read by adocs/data/S332_opening_subset.sh (through adocs/data/S332_opening_subset.txt); read by adocs/data/S333_guards.sh; read by adocs/data/S333_guards.sh (through adocs/data/S333_guards.txt); read by adocs/data/S336_records.sh; read by adocs/data/S336_records.sh (through adocs/data/S336_records.txt); read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt); read by adocs/data/S352_count.py (through adocs/data/S352_count.txt); linked into from s122p2 (15 links); linked into from s333 (13 links); linked into from s336 (13 links))
+- `s122`, 15576494080 bytes: hold (S122's corpus, the one S126 trains on (DEC-371 (1)); DEC-372 (4): no corpus archived, moved or listed; read by adocs/data/S102_census.sh; read by adocs/data/S102_census.sh (through adocs/data/S102_census.txt); read by adocs/data/S122_census.sh; read by adocs/data/S122_census.sh (through adocs/data/S122_census.txt); read by adocs/data/S122_cost.sh; read by adocs/data/S122_cost_masks.sh; read by adocs/data/S122_generate.sh; read by adocs/data/S122_kcheck.sh; read by adocs/data/S122_kcheck.sh (through adocs/data/S122_kcheck.txt); read by adocs/data/S122_screen.sh; read by adocs/data/S122_sprt.sh; read by adocs/data/S124_census.sh; read by adocs/data/S124_census.sh (through adocs/data/S124_census.txt); read by adocs/data/S124_kcheck.sh; read by adocs/data/S124_kcheck.sh (through adocs/data/S124_kcheck.txt); read by adocs/data/S124_phase2_plants.sh; read by adocs/data/S124_screen.sh; read by adocs/data/S126_filter.py (through adocs/data/S126_filter.txt); read by adocs/data/S126_l2_filter.py (through adocs/data/S126_l2_filter.txt); read by adocs/data/S266_census.sh; read by adocs/data/S266_census.sh (through adocs/data/S266_census.txt); read by adocs/data/S332_opening_subset.sh; read by adocs/data/S332_opening_subset.sh (through adocs/data/S332_opening_subset.txt); read by adocs/data/S333_guards.sh; read by adocs/data/S333_guards.sh (through adocs/data/S333_guards.txt); read by adocs/data/S336_records.sh; read by adocs/data/S336_records.sh (through adocs/data/S336_records.txt); read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt); read by adocs/data/S352_count.py (through adocs/data/S352_count.txt); read by adocs/data/S357_count.py (through adocs/data/S357_count.txt); linked into from s122p2 (15 links); linked into from s333 (13 links); linked into from s336 (13 links))
 - `s082`, 9835466752 bytes: hold (S082's pool (`pool.tsv.*`, its train and validation views); DEC-372 (4); read by adocs/data/S082_recipe.sh; read by adocs/data/S083_corpus.sh; read by adocs/data/S101_screen.sh; read by adocs/data/S121_screen.sh; read by adocs/data/S122_census.sh; read by adocs/data/S122_census.sh (through adocs/data/S122_census.txt); read by adocs/data/S123_screen.sh; read by adocs/data/S125_screen.sh; read by adocs/data/S135_screen.sh; read by adocs/data/S136_screen.sh; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt); read by adocs/data/S352_count.py (through adocs/data/S352_count.txt))
-- `s126`, 2403463168 bytes: hold (S126 is in progress, its landing prepared and held (status.md, 2026-12-06); read by adocs/data/S126_filter.py (through adocs/data/S126_filter.txt); read by adocs/data/S126_l2_filter.py (through adocs/data/S126_l2_filter.txt); read by adocs/data/S126_phase1_plants.sh; read by adocs/data/S126_phase1_plants.sh (through adocs/data/S126_phase1_plants.txt); read by adocs/data/S126_phase5_fit.py (through adocs/data/S126_phase5_fit.txt); read by adocs/data/S126_refit.sh; read by adocs/data/S126_sprt.sh; read by adocs/data/S126_ties.py (through adocs/data/S126_ties.txt))
+- `s126`, 3519328256 bytes: hold (S126 is done (2026-12-12) and its folder is held whole while S457 is open: DEC-444 (5) keeps `close/density/` until S457 closes or is dropped, and S457 reads `l2/corpus/`, `l2/fit/` (the frozen tools, T0's fit, the guard's records) and `l2/pre/` (S457's step file); read by adocs/data/S126_filter.py (through adocs/data/S126_filter.txt); read by adocs/data/S126_l2_filter.py (through adocs/data/S126_l2_filter.txt); read by adocs/data/S126_phase1_plants.sh; read by adocs/data/S126_phase1_plants.sh (through adocs/data/S126_phase1_plants.txt); read by adocs/data/S126_phase5_fit.py (through adocs/data/S126_phase5_fit.txt); read by adocs/data/S126_refit.sh; read by adocs/data/S126_sprt.sh; read by adocs/data/S126_ties.py (through adocs/data/S126_ties.txt); read by adocs/data/S357_count.py (through adocs/data/S357_count.txt))
 - `s083`, 2365431808 bytes: hold (S083's corpus and its candidates (`curve/s0/cand_*.tsv`), which the screens of S121 to S136 sampled; DEC-372 (4); read by adocs/data/S083_corpus.sh; read by adocs/data/S101_screen.sh; read by adocs/data/S102_census.sh; read by adocs/data/S102_census.sh (through adocs/data/S102_census.txt); read by adocs/data/S102_phase1_plants.sh; read by adocs/data/S121_screen.sh; read by adocs/data/S122_census.sh; read by adocs/data/S122_census.sh (through adocs/data/S122_census.txt); read by adocs/data/S123_screen.sh; read by adocs/data/S124_census.sh; read by adocs/data/S124_census.sh (through adocs/data/S124_census.txt); read by adocs/data/S124_phase1_plants.sh; read by adocs/data/S125_screen.sh; read by adocs/data/S135_screen.sh; read by adocs/data/S136_screen.sh; read by adocs/data/S266_census.sh; read by adocs/data/S266_census.sh (through adocs/data/S266_census.txt); read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt); read by adocs/data/S352_count.py (through adocs/data/S352_count.txt))
-- `coord/S126`, 1952075776 bytes: hold (S126 is in progress; its hand-backs and the landing's material; read by adocs/data/S126_l2_filter.py (through adocs/data/S126_l2_filter.txt); read by adocs/data/S126_phase5_fit.py (through adocs/data/S126_phase5_fit.txt); read by adocs/data/S126_ties.py (through adocs/data/S126_ties.txt))
-- `coord/S101`, 1043001344 bytes: hold (read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
-- `coord/S119_files`, 828116992 bytes: archived in part
+- `coord/S126`, 2050662400 bytes: hold (S126's own folder (S126 done 2026-12-12): its hand-backs, the landing's material and the close's gate and proof logs, which its step file cites by sha256; read by adocs/data/S126_l2_filter.py (through adocs/data/S126_l2_filter.txt); read by adocs/data/S126_phase5_fit.py (through adocs/data/S126_phase5_fit.txt); read by adocs/data/S126_ties.py (through adocs/data/S126_ties.txt))
+- `coord/S433`, 1915957248 bytes: archived in part
+- `coord/S101`, 1043001344 bytes: open (released: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt), ruled final by DEC-414)
+- `coord/S119_files`, 828116992 bytes: open
 - `selfplay_v2.tsv`, 715415552 bytes: hold (S065's corpus (DEC-372 (4)); in the archive since 2026-09-11, listed for removal by no step; read by adocs/data/S075_lambda_fine_grid.sh; read by adocs/data/S075_lambda_sweep.sh; read by adocs/data/S076_dedupe_fit.sh; read by adocs/data/S330_dedup_digests.sh (through adocs/data/S330_dedup_digests.txt))
 - `selfplay_v2_dedup.tsv`, 706088960 bytes: hold (the deduplicated view of S065's corpus (S076); DEC-372 (4); read by adocs/data/S076_dedupe_fit.sh; read by adocs/data/S206_truncation_drift.sh)
 - `s136`, 683487232 bytes: hold (holds s136/screen: S136's screen: quarter samples of S083's corpus beside its fits; DEC-372 (4); read by adocs/data/S136_screen.sh; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
+- `coord/S438`, 671604736 bytes: no record
 - `s135`, 667365376 bytes: hold (holds s135/screen: S135's screen: quarter samples of S083's corpus beside its fits; DEC-372 (4); read by adocs/data/S135_cost.sh; read by adocs/data/S135_screen.sh)
+- `coord/S411`, 631382016 bytes: no record
+- `coord/S426`, 629620736 bytes: open
 - `s125`, 620695552 bytes: hold (holds s125/samples: the same for S125's screen; DEC-372 (4); read by adocs/data/S125_cost.sh; read by adocs/data/S125_screen.sh; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
 - `s121`, 619225088 bytes: hold (holds s121/samples: quarter samples of S083's corpus that S121's screen fitted on; corpus rows, DEC-372 (4); read by adocs/data/S121_cells.py (through adocs/data/S121_cells.txt); read by adocs/data/S121_cost.sh; read by adocs/data/S121_screen.sh; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
 - `s123`, 619167744 bytes: hold (holds s123/samples: the same for S123's screen; DEC-372 (4); read by adocs/data/S123_cells.py (through adocs/data/S123_cells.txt); read by adocs/data/S123_cost.sh; read by adocs/data/S123_screen.sh; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
+- `coord/S417`, 354492416 bytes: no record
+- `coord/S383`, 330153984 bytes: no record
+- `coord/S348`, 324538368 bytes: hold (read by adocs/data/S348_replay.py (through adocs/data/S348_replay.txt))
+- `coord/S382`, 316739584 bytes: archived in part
+- `coord/S459`, 312295424 bytes: archived in part
+- `coord/S460`, 312074240 bytes: archived in part
+- `coord/S393`, 311861248 bytes: archived in part
 - `coord/S124`, 278073344 bytes: hold (holds coord/S124/keep/s124p2/screen/guard: S124's screen guard rows (`guard.tsv`, 17 MB of labelled positions in the tuner's row format); corpus rows, DEC-372 (4); read by adocs/data/S124_adjudication.py (through adocs/data/S124_adjudication.txt); read by adocs/data/S124_partA_segments.py (through adocs/data/S124_partA_segments.txt); read by adocs/data/S124_partB_segments.py (through adocs/data/S124_partB_segments.txt); read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
-- `sprt_s236_v2_20260923_180311`, 234119168 bytes: hold (read by adocs/data/S258_reread.py (through adocs/data/S236_v2_sprt_pairs.txt))
-- `s152_second_20261202_175610`, 234065920 bytes: hold (read by adocs/data/S379_census.py)
-- `s380`, 229273600 bytes: hold (read by adocs/data/S380_causes.py; read by adocs/data/S380_stage.sh)
+- `s152_second_20261202_175610`, 234065920 bytes: hold (read by adocs/data/S348_replay.py (through adocs/data/S348_replay.txt); read by adocs/data/S379_census.py)
 - `coord/S152`, 200790016 bytes: hold (holds coord/S152/anchors: the anchor engines' downloads, unpacked binaries and provenance, from which `/home/max/ws/engines/` was filled; S389 plays them, and the owner keeps the engines (DEC-392 (6)); read by adocs/data/S152_reading.sh)
-- `coord/S263_files`, 196071424 bytes: hold (read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
-- `s152_gauntlet_20261202_133616`, 185393152 bytes: hold (read by adocs/data/S152_gauntlet_reading.py (through adocs/data/S152_gauntlet_reading.txt); read by adocs/data/S375_reading.sh; read by adocs/data/S379_census.py)
-- `spsa_s261_20261013_123913`, 183042048 bytes: hold (read by adocs/data/S347_machine_hours.py; read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
+- `coord/S418`, 197455872 bytes: no record
+- `s152_gauntlet_20261202_133616`, 185393152 bytes: hold (read by adocs/data/S152_gauntlet_reading.py (through adocs/data/S152_gauntlet_reading.txt); read by adocs/data/S348_replay.py (through adocs/data/S348_replay.txt); read by adocs/data/S375_reading.sh; read by adocs/data/S379_census.py)
 - `sprt_s124_20261112_060554`, 154206208 bytes: hold (read by adocs/data/S124_adjudication.py (through adocs/data/S124_adjudication.txt); read by adocs/data/S124_partA_segments.py (through adocs/data/S124_partA_segments.txt))
-- `s335`, 146374656 bytes: hold (read by adocs/data/S335_findings.sh; read by adocs/data/S335_findings.sh (through adocs/data/S335_findings.txt); read by adocs/data/S336_records.sh (through adocs/data/S336_records.txt))
-- `sprt_s292_20261022_232728`, 145539072 bytes: hold (read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
-- `s375_ext_10_0.2_20261203_125817`, 142233600 bytes: hold (read by adocs/data/S379_census.py)
-- `sprt_s136_20261028_003559`, 128708608 bytes: hold (read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
-- `sprt_s097_v1_20260921_045106`, 115494912 bytes: hold (read by adocs/data/S258_reread.py (through adocs/data/S097_v1_sprt_pairs.txt))
-- `sprt_s296_20261027_000443`, 113258496 bytes: hold (read by adocs/data/S121_sprt_mate_pvs.py (through adocs/data/S121_sprt_mate_pvs.txt); read by adocs/data/S296_sprt_mate_pvs.py (through adocs/data/S296_sprt_mate_pvs.txt); read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt))
-- `s267_gauntlet_20261201_070037`, 101142528 bytes: hold (read by adocs/data/S267_gauntlet_reading.py (through adocs/data/S267_gauntlet_reading.txt); linked into from coord/S152 (5 links))
+- `s375_ext_10_0.2_20261203_125817`, 142233600 bytes: hold (read by adocs/data/S348_replay.py (through adocs/data/S348_replay.txt); read by adocs/data/S379_census.py)
 
 ## The check just before a removal, on exactly the units to be removed
 
 ```
-python3 -I adocs/data/S358_archive_table.py TUNING ARCHIVE --verify sprt_s238_20260926_145434 sprt_s210_f22_20260913_205758 coord/s210_debug_selfplay40.log s375_ext_30_0.6_20261203_204017 coord/s210b_debug_selfplay80.log rating_S240r2_20260927_093311 rating_S240_20260927_062718 sprt_s369_20261201_232531 sprt_s234_20260924_160533 s267_gauntlet_20261201_025232
-python3 -I adocs/data/S358_archive_table.py TUNING ARCHIVE --allow-binaries --verify spsa_s231_20260919_184156 spsa_s098v1_20260915_114938 spsa_s222_20260914_180558
+python3 -I adocs/data/S358_archive_table.py TUNING ARCHIVE --verify sprt_s236_v2_20260923_180311 s380 sprt_s238_20260926_145434 spsa_s261_20261013_123913 sprt_s210_f22_20260913_205758 coord/s210_debug_selfplay40.log s375_ext_30_0.6_20261203_204017 coord/s210b_debug_selfplay80.log s335 sprt_s292_20261022_232728 rating_S240r2_20260927_093311 rating_S240_20260927_062718 sprt_s136_20261028_003559 sprt_s369_20261201_232531 sprt_s234_20260924_160533 sprt_s097_v1_20260921_045106 sprt_s296_20261027_000443 s267_gauntlet_20261201_025232 s267_gauntlet_20261201_070037
+python3 -I adocs/data/S358_archive_table.py TUNING ARCHIVE --allow-binaries --verify coord/S263_files spsa_s231_20260919_184156 spsa_s098v1_20260915_114938 spsa_s222_20260914_180558
 ```
 
 It reads every archive whole (no `--cache`), hashes every file, and exits 1 on anything no archive holds.
@@ -80,10 +93,30 @@ A reading that takes its run directory as an argument is found by no search of t
 unit, and re-running any of them over a removed unit needs the unit restored first. Each restore runs
 from the checkout's root, ARCHIVE the folder, and puts back files only.
 
+### `sprt_s236_v2_20260923_180311`
+
+- named by 7 tracked files: `adocs/plan_done/S236_fixed_point_lmr_block.md`, `adocs/data/S236_v2_sprt.log`, `adocs/data/S236_v2_sprt_pairs.txt`, `adocs/data/S258_reread_pairs.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`, `DEV_MANUAL.md`
+- released: read by adocs/data/S258_reread.py (through adocs/data/S236_v2_sprt_pairs.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S236_v2_sprt_2026-09-23.tar.xz" -C .tuning sprt_s236_v2_20260923_180311`
+
+### `s380`
+
+- named by 14 tracked files: `adocs/plan_done/S380_why_the_anchors_disagree.md`, `adocs/plan_done/S381_gate_extra_out_reaches_the_stages.md`, `adocs/plan_done/S397_s380_count_checks_its_scripts_and_writes_the_ledger.md`, `adocs/plan_done/S398_s380_stage_run_waits_through_check.md`, `adocs/data/README.md`, `adocs/data/S380_causes.py`, `adocs/data/S380_count.txt`, `adocs/data/S380_e1_nine.txt`, `adocs/data/S380_e1_sixteen.txt`, `adocs/data/S380_e2.txt`, `adocs/data/S380_ledger.tsv`, `adocs/data/S380_o.txt`, `adocs/data/S380_stage.sh`, `adocs/data/S406_rulings.md`
+- released: read by adocs/data/S380_causes.py, ruled final by DEC-414
+- released: read by adocs/data/S380_stage.sh, ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S380_runs_2026-12-05.tar.xz" -C .tuning s380`
+
 ### `sprt_s238_20260926_145434`
 
 - named by 2 tracked files: `adocs/data/S238_sprt.log`, `adocs/data/S238_sprt_pairs.txt`
 - restore: `tar -xJf "$ARCHIVE/chesso_S238_sprt_2026-09-26.tar.xz" -C .tuning sprt_s238_20260926_145434`
+
+### `spsa_s261_20261013_123913`
+
+- named by 8 tracked files: `adocs/plan_done/S261_search_block_spsa_lane.md`, `adocs/plan_done/S364_spsa_driver_refuses_a_used_directory_and_always_ends_on_a_marker.md`, `adocs/data/S261_sprt.sh`, `adocs/data/S261_spsa.log`, `adocs/data/S347_machine_hours.py`, `adocs/data/S347_machine_hours.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`
+- released: read by adocs/data/S347_machine_hours.py, ruled final by DEC-414
+- released: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S261_spsa_lane_2026-10-13.tar.xz" -C .tuning spsa_s261_20261013_123913`
 
 ### `sprt_s210_f22_20260913_205758`
 
@@ -105,6 +138,20 @@ from the checkout's root, ARCHIVE the folder, and puts back files only.
 - named by 1 tracked file: `adocs/plan_done/S210_protocol_and_rules_edge_cases.md`
 - restore: `tar -xJf "$ARCHIVE/chesso_S210_debug_selfplay_2026-09-13.tar.xz" -C .tuning coord/s210b_debug_selfplay80.log`
 
+### `s335`
+
+- named by 6 tracked files: `adocs/plan_done/S335_merge_reader_low_findings.md`, `adocs/plan_done/S336_prepared_records_and_seeds.md`, `adocs/data/S335_findings.sh`, `adocs/data/S335_findings.txt`, `adocs/data/S336_records.txt`, `adocs/data/S406_rulings.md`
+- released: read by adocs/data/S335_findings.sh, ruled final by DEC-414
+- released: read by adocs/data/S335_findings.sh (through adocs/data/S335_findings.txt), ruled final by DEC-414
+- released: read by adocs/data/S336_records.sh (through adocs/data/S336_records.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S335_smoke_2026-11-06.tar.xz" -C .tuning s335`
+
+### `sprt_s292_20261022_232728`
+
+- named by 4 tracked files: `adocs/data/S292_sprt.log`, `adocs/data/S347_machine_hours.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`
+- released: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S292_sprt_2026-10-23.tar.xz" -C .tuning sprt_s292_20261022_232728`
+
 ### `rating_S240r2_20260927_093311`
 
 - named by 4 tracked files: `adocs/plan_done/S267_evaluation_block_checkpoint.md`, `adocs/plan_done/S349_rating_script_identifies_its_candidate.md`, `adocs/data/S240_rating_report.txt`, `adocs/data/rating_2026-09-27_S240_ccrl_blitz.md`
@@ -114,6 +161,12 @@ from the checkout's root, ARCHIVE the folder, and puts back files only.
 
 - named by 1 tracked file: `adocs/data/S240_rating_run1_INVALID_report.txt`
 - restore: `tar -xJf "$ARCHIVE/chesso_S240_rating_runs_2026-09-27.tar.xz" -C .tuning rating_S240_20260927_062718`
+
+### `sprt_s136_20261028_003559`
+
+- named by 6 tracked files: `adocs/plan_done/S136_unfreeze_tempo.md`, `adocs/data/S136_sprt.log`, `adocs/data/S136_sprt_mate_pvs.txt`, `adocs/data/S347_machine_hours.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`
+- released: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S136_sprt_2026-10-28.tar.xz" -C .tuning sprt_s136_20261028_003559`
 
 ### `sprt_s369_20261201_232531`
 
@@ -125,14 +178,41 @@ from the checkout's root, ARCHIVE the folder, and puts back files only.
 - named by 4 tracked files: `adocs/plan_done/S234_tt_bounded_static_estimate.md`, `adocs/data/S234_sprt.log`, `adocs/data/S234_sprt_pairs.txt`, `DEV_MANUAL.md`
 - restore: `tar -xJf "$ARCHIVE/chesso_S234_sprt_2026-09-24.tar.xz" -C .tuning sprt_s234_20260924_160533`
 
+### `sprt_s097_v1_20260921_045106`
+
+- named by 6 tracked files: `adocs/plan_done/S097_singular_extensions.md`, `adocs/data/S097_v1_sprt.log`, `adocs/data/S097_v1_sprt_pairs.txt`, `adocs/data/S258_reread_pairs.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`
+- released: read by adocs/data/S258_reread.py (through adocs/data/S097_v1_sprt_pairs.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S097_v1_sprt_2026-09-21.tar.xz" -C .tuning sprt_s097_v1_20260921_045106`
+
+### `sprt_s296_20261027_000443`
+
+- named by 8 tracked files: `adocs/plan_done/S296_mated_fail_soft_after_skipped_moves.md`, `adocs/data/S121_sprt_mate_pvs.txt`, `adocs/data/S124_sprt_mate_pvs.txt`, `adocs/data/S296_sprt.log`, `adocs/data/S296_sprt_mate_pvs.txt`, `adocs/data/S347_machine_hours.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`
+- released: read by adocs/data/S121_sprt_mate_pvs.py (through adocs/data/S121_sprt_mate_pvs.txt), ruled final by DEC-414
+- released: read by adocs/data/S296_sprt_mate_pvs.py (through adocs/data/S296_sprt_mate_pvs.txt), ruled final by DEC-414
+- released: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S296_sprt_2026-10-27.tar.xz" -C .tuning sprt_s296_20261027_000443`
+
 ### `s267_gauntlet_20261201_025232`
 
 - named by 5 tracked files: `adocs/plan_done/S267_evaluation_block_checkpoint.md`, `adocs/plan_done/S347_measurement_capacity_priced.md`, `adocs/data/S267_gauntlet_forfeit_signatures.txt`, `adocs/data/S267_gauntlet_rerun_prereg.md`, `adocs/data/S267_gauntlet_run1_VOID_preflight.txt`
 - restore: `tar -xJf "$ARCHIVE/chesso_S267_reading_2026-12-01.tar.xz" -C .tuning s267_gauntlet_20261201_025232`
 
+### `s267_gauntlet_20261201_070037`
+
+- named by 10 tracked files: `adocs/plan_done/S152_rating_checkpoint_after_search_block.md`, `adocs/plan_done/S267_evaluation_block_checkpoint.md`, `adocs/plan_done/S347_measurement_capacity_priced.md`, `adocs/data/S152_anchor_ratings_2026-11-28.tsv`, `adocs/data/S267_gauntlet_forfeit_signatures.txt`, `adocs/data/S267_gauntlet_preflight.txt`, `adocs/data/S267_gauntlet_reading.txt`, `adocs/data/S267_gauntlet_report.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`
+- released: read by adocs/data/S267_gauntlet_reading.py (through adocs/data/S267_gauntlet_reading.txt), ruled final by DEC-414
+- released: linked into from coord/S152 (5 links), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S267_reading_2026-12-01.tar.xz" -C .tuning s267_gauntlet_20261201_070037`
+
+### `coord/S263_files`
+
+- named by 5 tracked files: `adocs/plan_done/S263_shared_attack_sets.md`, `adocs/data/S347_machine_hours.txt`, `adocs/data/S406_rulings.md`, `adocs/data/S424_rulings.tsv`, `DEV_MANUAL.md`
+- released: read by adocs/data/S347_machine_hours.py (through adocs/data/S347_machine_hours.txt), ruled final by DEC-414
+- restore: `tar -xJf "$ARCHIVE/chesso_S263_files_2026-10-13.tar.xz" -C .tuning coord/S263_files`
+
 ### `spsa_s231_20260919_184156`
 
-- named by 2 tracked files and 1 commit message: `adocs/plan_done/S231_two_ply_continuation_history.md`, `adocs/data/S231_spsa.log`, `commit e5618d4`
+- named by 2 tracked files and 1 commit message: `adocs/plan_done/S231_two_ply_continuation_history.md`, `adocs/data/S231_spsa.log`, `commit e5618d45`
 - restore: `tar -xJf "$ARCHIVE/chesso_S231_spsa_lane_2026-09-19.tar.xz" -C .tuning spsa_s231_20260919_184156`
 
 ### `spsa_s098v1_20260915_114938`

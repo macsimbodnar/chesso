@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S395's close.
+Updated: 2026-12-17, by hand, at S424's close.
 
-## Last close: 2026-12-17 11:33, S395
+## Last close: 2026-12-17 12:06, S424
 
-- **S395 closed** (`plan_done/S395_*`): `datagen`, `feature_audit` and `margin_census` read their numbers whole or
-  refuse; S465 filed.
-- **Before it, 2026-12-17:** S399, S365, S455, S456, S398, S411, S461, S382, S383, S460, S459, S393, S348, S438, S353,
-  S354, S433, S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two things to
-  know: a commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is Linux
-  only, so the MacBook's gate lists one entry as skipped.
+- **S424 closed** (`plan_done/S424_*`): S358's archive table reads your rulings from a tracked file; Q6 below asks for
+  the removal it allows.
+- **Before it, 2026-12-17:** S395, S399, S365, S455, S456, S398, S411, S461, S382, S383, S460, S459, S393, S348, S438,
+  S353, S354, S433, S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its `plan_done/` file. Two things
+  to know: a commit that moves a step or adds a decision regenerates `adocs/register.md` (S438), and S393's test is
+  Linux only, so the MacBook's gate lists one entry as skipped.
 
 ## In progress
 
@@ -132,6 +132,18 @@ Italian with the two exact diffs; nothing is committed.
   how to check on Linux; (2) a paragraph of a manual that went stale is rewritten, never extended below; (3) a decision
   that changes another says so in words the generated register can read.
 - *On a no:* the two files stay as they are for that row or proposal, the false statements included.
+
+**Q6. May thirteen finished run folders under `.tuning/` be removed, 2.15 GB?** Sent to you on 2026-12-17 as one page in
+Italian.
+- *Recommended: yes to all thirteen.*
+- *Why it is asked:* you ruled their readings finished and kept the removal for a second word, on the list itself
+  [DEC-414, DEC-401 (2)]. Ten (1593 MB) the table now releases by your ruling. Three (562 MB: S152's gauntlet, its second
+  frame, S375's extension) it still holds, because S348's replay read their games after you ruled; that replay is done
+  and its output is committed, but a ruling on it is yours.
+- *Yes:* S439 removes them after a fresh check that the archive holds every file. Each comes back in minutes with the
+  command the list gives; 15 binaries of S263's folder do not, and are rebuilt from the commit.
+- *Yes to the ten only:* the three stay. *No:* nothing is removed, and the disk keeps 2.15 GB less.
+- *What could go wrong:* the archive folder is on the same disk, so until it is copied elsewhere a disk failure takes it.
 
 ### Later, each when its moment comes
 
