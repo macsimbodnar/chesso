@@ -397,6 +397,15 @@ add_doctest_target(test_audit_go_infinite)
 # and two `go infinite` stopped at once, so it is a fast test like the rest.
 add_doctest_target(test_audit_position_unknown_base)
 
+# S354: a tab, or any run of white space, separates two tokens as a space does.
+# 2026-12-01_adversarial-F08 wrote this file at d10092f and observed it red --
+# `position<TAB>startpos` was one token, named no command and was dropped --
+# and left it out of this file for the fix to register. No dataset; its
+# searches are shallow (`go depth 1`, `go nodes 2000`, `go depth 6`, `test 1`,
+# `bench 1`) and `go infinite` stopped at once, a few per form, and one stop
+# waits out a 3 s rescue by design, so it is a fast test like the rest.
+add_doctest_target(test_audit_tab_separator)
+
 # S190: INV-2 and INV-4 in the Release gate. Both gated builds are Release, so
 # the assert(squares_match_bitboards) / assert(eval_accumulators_match) pairs in
 # src/bitboard.cpp are dead in the only builds the gate runs, and neither

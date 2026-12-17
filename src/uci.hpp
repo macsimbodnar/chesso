@@ -90,8 +90,14 @@ std::vector<std::string> uci_command_names();
 
 //-#############################  UCI INTERNALS  ############################-//
 // Exposed so the test binaries can drive them directly. Not part of any
-// protocol contract.
-std::queue<std::string> tokenize_input(std::string string, std::string delim);
+// protocol contract, but for the white-space set the protocol defines.
+
+// UCI.txt: "arbitrary white space between tokens is allowed". The six bytes
+// std::isspace() takes in the C locale, the set trim_whitespace() strips.
+inline constexpr const char* UCI_WHITE_SPACE = " \t\n\v\f\r";
+
+std::queue<std::string> tokenize_input(std::string string,
+                                       std::string delimiters);
 std::string trim_whitespace(const std::string& str);
 
 // The whole token has to be an integer, or it is refused on the UCI channel and

@@ -281,10 +281,8 @@ std::ostream& operator<<(std::ostream& os, std::queue<std::string> q)
 }
 
 
-// The predicate takes an unsigned char because std::isspace() on a negative
-// char is undefined, and this trims a line a GUI wrote -- any byte above 127 is
-// negative on a platform with a signed char. Same defect and same fix as
-// fold_case() below, S209. S213.
+// The predicate takes an unsigned char: std::isspace() on a negative char is
+// undefined, and text from a GUI or a file may hold bytes above 127.
 std::string trim_whitespace(const std::string& str)
 {
   const auto is_space = [](unsigned char c) { return std::isspace(c) != 0; };
@@ -598,25 +596,21 @@ void try_load_opening_book()
 }
 
 
+// Every character of `delimiters` separates, and a run of them is one
+// separator, at either end of the line as between two tokens.
 std::queue<std::string> tokenize_input(const std::string string,
-                                       const std::string delimiter)
+                                       const std::string delimiters)
 {
-  const std::string s = trim_whitespace(string);
-  size_t pos_start = 0, pos_end, delim_len = delimiter.length();
-  std::string token;
-  std::queue<std::string> res;
+  std::queue<std::string> tokens;
+  size_t start = string.find_first_not_of(delimiters);
 
-  while ((pos_end = s.find(delimiter, pos_start)) != std::string::npos) {
-    token = s.substr(pos_start, pos_end - pos_start);
-    pos_start = pos_end + delim_len;
-
-    if (token.size() > 0) { res.push((token)); }
+  while (start != std::string::npos) {
+    const size_t end = string.find_first_of(delimiters, start);
+    tokens.push(string.substr(start, end - start));
+    start = string.find_first_not_of(delimiters, end);
   }
 
-  const std::string remaining = s.substr(pos_start);
-  if (remaining.length() > 0) { res.push(remaining); }
-
-  return res;
+  return tokens;
 }
 
 
@@ -1674,13 +1668,8 @@ bool command_setoption(std::queue<std::string>& args)
     if (!args.empty() && args.front() == "value") {
       args.pop();  // remove "value"
 
-      // Everything left, not the first token. UCI says a value runs to the end
-      // of the line, and `Book File` is the first option here whose value can
-      // contain a space: reading one token turned
-      // `/Users/max/My Books/x.bin` into `/Users/max/My` and reported nothing.
-      // The single space is what tokenize_input() split on, so this rebuilds
-      // the line as sent for every value that does not have repeated spaces in
-      // it. S172.
+      // A value runs to the end of the line and a path may hold a space. Each
+      // run of white space between its tokens reads back as one space.
       while (!args.empty()) {
         if (!option_value.empty()) { option_value += " "; }
 
@@ -2727,7 +2716,7 @@ std::vector<std::string> uci_command_names()
 
 void uci_process_line(const std::string& input)
 {
-  std::queue<std::string> tokens = tokenize_input(input, " ");
+  std::queue<std::string> tokens = tokenize_input(input, UCI_WHITE_SPACE);
 
   if (tokens.size() == 0) {
     LOG_W << "No tokens in string" << END_W;

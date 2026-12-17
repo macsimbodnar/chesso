@@ -7,16 +7,16 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S433's close.
+Updated: 2026-12-17, by hand, at S354's close.
 
-## Last close: 2026-12-17 03:24, S433
+## Last close: 2026-12-17 03:41, S354
 
-- **S433 closed** (`plan_done/S433_*`): `test_doc_statements` holds the manuals' flags, paths and stated defaults to the
-  tree; two false statements fixed; three hunks for `AGENTS.md` and `CLAUDE.md` wait in S437's file.
-- **Before it, the same night:** S434, this section and new decisions held to their size by a test; S428, the comment
-  study without the leaked prompts; S351, a `position` line that loads no base is refused, bench 4299093, `gate_extra.sh`
-  owed once over part II's `src/` fillers; S432, this file is the view (DEC-446, S458); S420, no git configuration of
-  the caller in the sandboxes (S456). S126 closed on 2026-12-16 (DEC-444); S457, the density fit, waits for Q1.
+- **S354 closed** (`plan_done/S354_*`): a UCI line splits on any run of white space, so tabs read as spaces
+  (2026-12-01_adversarial-F08); bench 4299093. A lone carriage return as a line end is filed as S459.
+- **Before it, the same night:** S433 and S434, tests that hold the manuals' flags, paths and defaults, this section's
+  size and the decisions' short form; S428, the comment study without the leaked prompts; S351, a `position` line that
+  loads no base is refused; S432, this file is the view (DEC-446, S458); S420 (S456). `gate_extra.sh` is owed once over
+  part II's `src/` fillers. S126 closed on 2026-12-16 (DEC-444); S457, the density fit, waits for Q1.
 
 ## In progress
 
@@ -28,10 +28,10 @@ Updated: 2026-12-17, by hand, at S433's close.
 
 ## Next
 
-- **On the machine:** part II's `src/` fillers in the Open list's order, S354 first, then the gate's. No strength run is
+- **On the machine:** part II's `src/` fillers in the Open list's order, S353 first, then the gate's. No strength run is
   scheduled.
 - **Agent work:** part III's clean-up in the Open list's order, S438 first.
-- **Next free ids:** S459 and DEC-447. DEC-425 to DEC-439 stay unallocated (DEC-442).
+- **Next free ids:** S461 and DEC-447 (S460 is S353's). DEC-425 to DEC-439 stay unallocated (DEC-442).
 
 ## Blocked
 

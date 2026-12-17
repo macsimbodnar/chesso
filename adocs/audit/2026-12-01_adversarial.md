@@ -391,7 +391,7 @@ the halfmove clock is refused, or widen the read and saturate, and say which.
 
 ### 2026-12-01_adversarial-F08 — low — tokens separated by a tab are read as one token, so the whole line is dropped
 
-Status: planned -- S354
+Status: closed -- S354, 2026-12-17: a line splits on any run of the six white-space bytes; tests/test_audit_tab_separator.cpp, red at `59377168` in 4 of 4 cases, green. Previously: planned -- S354
 
 **Evidence.** `src/chesso.cpp:2696`: `uci_process_line()` splits its line with
 `tokenize_input(input, " ")`, and `tokenize_input()` (`:601-620`) splits on

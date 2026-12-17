@@ -70,7 +70,7 @@ the one it labelled that side with.
 | name | type | default | range | effect |
 |---|---|---|---|---|
 | `OwnBook` | check | `false` | — | play from the engine's own opening book when the position is in it. Only `true` and `false` are recognised; any other value leaves the setting unchanged. Was `Use Book` until S172 |
-| `Book File` | string | `<embedded>` | — | which book. `<embedded>` and an empty value both mean the book compiled into the binary — see "The book it ships with" below; anything else is a path to a Polyglot `.bin`, loaded when the option is set. A file that does not open, is not a whole number of 16-byte entries, or whose keys are not sorted is **refused**, and the engine then plays with no book at all rather than falling back to the built-in one — the refusal and its reason are printed as `info string book [<path>] not loaded: <why>. Playing without a book`. The value runs to the end of the line, so a path with spaces in it needs no quoting |
+| `Book File` | string | `<embedded>` | — | which book. `<embedded>` and an empty value both mean the book compiled into the binary — see "The book it ships with" below; anything else is a path to a Polyglot `.bin`, loaded when the option is set. A file that does not open, is not a whole number of 16-byte entries, or whose keys are not sorted is **refused**, and the engine then plays with no book at all rather than falling back to the built-in one — the refusal and its reason are printed as `info string book [<path>] not loaded: <why>. Playing without a book`. The value runs to the end of the line, so a path with spaces in it needs no quoting; each run of white space in it, a tab included, reads as one space (see "Commands") |
 | `Best Book Move` | check | `false` | — | `false` draws among the position's book moves in proportion to their Polyglot weight; `true` always plays the heaviest entry. Before S172 the draw was uniform and the weight was never read |
 | `Hash` | spin | 16 | 1 to 4096 | transposition table size in MB, clamped into range. Every megabyte is used, as 16384 cache-line clusters of three entries each (S119; until then the entry count was rounded down to a power of two). Not guaranteed when memory is refused — see known bugs. A value that is not an integer in full is **refused** on the UCI channel in every build, and the table keeps the size it had — `0x40`, `64abc` and `12.5` are refused rather than read as 0, 64 and 12, which is what they bought until S209 |
 | `Threads` | spin | 1 | 1 to 1 | present so GUIs that insist on setting it do not fail. **The search is single-threaded**; any value other than `1` is ignored with a warning in the log |
@@ -296,6 +296,19 @@ of a refusal is the only confirmation the value was taken.
 
 Standard UCI: `uci`, `debug`, `isready`, `setoption`, `register`, `ucinewgame`,
 `position`, `go`, `stop`, `ponderhit`, `quit`.
+
+**Tokens are separated by any run of white space**, as UCI allows ("arbitrary
+white space between tokens is allowed"): a space, a tab, or any of `\n`, `\v`,
+`\f` and `\r`, the six bytes C's `isspace` counts, and a run at either end of a
+line is dropped. `go<TAB>depth<TAB>5` is `go depth 5`, and the `\r` of a Windows
+line end is never part of the last token. A command that reads several tokens
+as one text -- `setoption`'s name and value, `position fen`'s fields -- puts
+them back together with one space each, so a run of white space inside it, a
+tab included, reads as one space: `setoption name Book File value
+/a/My<TAB>Books/x.bin` names `/a/My Books/x.bin`. Until S354 only a space
+separated two tokens and a tab joined them into one, so `go<TAB>depth<TAB>5`
+named no command and was dropped without a word, and a tab inside a value was
+kept as a tab (2026-12-01_adversarial-F08).
 
 `ucinewgame` **joins any running search, puts the board back on the start
 position with an empty move history, clears the transposition table and the

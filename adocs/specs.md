@@ -307,6 +307,27 @@ rule about which directories an agent may write to is neither. (2026-08-21, S140
 Chesso is a UCI engine. The protocol surface is the product surface; `MANUAL.md`
 documents it and `test_uci_surface` (S017) makes it checkable.
 
+**A line's tokens are separated by any run of white space, since 2026-12-17,
+S354.** `uci_process_line()` splits every line with `tokenize_input()` on
+`UCI_WHITE_SPACE` (`src/uci.hpp`): the space, the tab, `\n`, `\v`, `\f` and
+`\r`, the six bytes `std::isspace` takes in the C locale and the set
+`trim_whitespace()` strips. A run counts as one separator and a run at either
+end of a line is dropped, so a Windows line end's `\r` is never part of the last
+token, as before. UCI.txt allows it: "arbitrary white space between tokens is
+allowed". A byte above 127 is not white space. It is the one place a line
+becomes tokens: every command passes through it, and so does every line read
+while a search runs. A command that reads several tokens as one text --
+`setoption`'s name and value, `position fen`'s fields -- joins them with one
+space, so a run of white space inside a value, a tab included, reads as one
+space, as a run of spaces has since S172, and a FEN's fields keep their
+meaning. Before S354 only the space separated: a tab joined its two neighbours
+into one token, so `go<TAB>depth<TAB>1` named no command and was dropped with no
+reply, and a tab inside a value was kept as a tab
+(2026-12-01_adversarial-F08). `tests/test_audit_tab_separator.cpp` reads every
+command in three forms -- single spaces, tabs, runs of mixed white space with a
+run at each end -- and compares the tokens, and the answers wherever a command
+prints or changes something.
+
 **`id name` says which build answered, since 2026-09-13, S212.** The reply is
 `id name Chesso <sha>[-dirty] <arch>[ tune]`: the short commit the binary was
 compiled from, `-dirty` when tracked files were modified at build time, the
