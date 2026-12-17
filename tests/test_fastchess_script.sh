@@ -2,7 +2,7 @@
 #
 # Smoke test for fastchess.sh. S035, closing 2026-08-13_adversarial-F01.
 #
-# Forty properties. The second is the one that stops F01 recurring; 3 to 8
+# Forty-one properties. The second is the one that stops F01 recurring; 3 to 8
 # are the default reference and the A/A guard -- the trap S160 disarmed and the
 # defects its own first attempt shipped, each one reproduced before it was
 # fixed; 9 to 11 are S198's seed, PGN fields and fixed-rounds mode; 12 to 15
@@ -13,7 +13,8 @@
 # finding of the 2026-09-10 audit's harness set -- F04, F06, F05, F31 and F32
 # in that order; 27 to 29 are S256's candidate name; 30 and 31 are S272's
 # bare-FEN relay; 32 is S273's branch padding; 33 to 40 are S284's pair and
-# cap from the environment:
+# cap from the environment; 41 is S371's engines left by a fastchess killed by
+# a signal:
 #
 #   1. the script reaches the `fastchess` invocation
 #   2. a script that aborts before that point exits non-zero
@@ -97,6 +98,11 @@
 #      handed it before S284, token for token, and prints the mode's bounds
 #      line and no cap line -- the one case of 33 to 40 that holds at
 #      4e6ca63 as well (S284)
+#  41. a fastchess that dies of SIGPIPE, or of SIGTERM, leaves none of its
+#      engines running after the run's marker -- one that ignores TERM
+#      included -- while a bystander of the engine's name and a watcher, in
+#      the run's own process group, live on, and the console and the log
+#      keep their last lines; red on 1fb4e1ba's script (S371)
 #
 # No game is played and no engine is compiled. `fastchess` is a stub on PATH,
 # the candidate and the reference are one-line shell scripts, and the whole run
@@ -115,7 +121,7 @@
 # The part is all (the default), refs, builds, sides or bounds. Four ctest
 # entries share this file, one a part, each under the fast label's 60 s:
 # `refs` runs cases 1 to 11, `builds` 12 to 21, `sides` 22 to 31, `bounds` 32
-# to 40, each part keeping its cases' order. S440 split it so, as S415 split
+# to 41, each part keeping its cases' order. S440 split it so, as S415 split
 # the gate test, because the whole file took 85 to 89 s on the MacBook, with
 # its sandbox commits signed, against the entry's 60 (S403's R4). Case 1's run
 # is read by cases 12, 13, 18, 23, 30 and 32 as well, so a part that runs one
@@ -152,7 +158,7 @@ fastchess_parts=(
   "refs|1 2 3 4 5 6 7 8 9 10 11"
   "builds|12 13 14 15 16 17 18 19 20 21"
   "sides|22 23 24 25 26 27 28 29 30 31"
-  "bounds|32 33 34 35 36 37 38 39 40"
+  "bounds|32 33 34 35 36 37 38 39 40 41"
 )
 part_cases=""
 part_names=""
@@ -177,14 +183,14 @@ self="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]
 owners=()
 for row in "${fastchess_parts[@]}"; do
   for n in ${row#*|}; do
-    if [[ ! "$n" =~ ^[1-9][0-9]*$ ]] || ((n > 40)); then
-      fail "the split: part ${row%%|*} names [$n], which is no case of 1 to 40"
+    if [[ ! "$n" =~ ^[1-9][0-9]*$ ]] || ((n > 41)); then
+      fail "the split: part ${row%%|*} names [$n], which is no case of 1 to 41"
       continue
     fi
     owners[n]="${owners[n]:-}${owners[n]:+ and }${row%%|*}"
   done
 done
-for ((n = 1; n <= 40; n++)); do
+for ((n = 1; n <= 41; n++)); do
   if [[ -z "${owners[n]:-}" ]]; then
     fail "the split: case $n is in no part, so no ctest entry runs it"
   elif [[ "${owners[n]}" == *" and "* ]]; then
@@ -197,8 +203,8 @@ for ((n = 1; n <= 40; n++)); do
     fail "the split: case $n's line [if in_part $n; then] is not once in $self"
   fi
 done
-if [[ "$(grep -c -E '^if in_part [0-9]+; then$' "$self")" != 40 ]]; then
-  fail "the split: $self holds $(grep -c -E '^if in_part [0-9]+; then$' "$self") case lines, not 40"
+if [[ "$(grep -c -E '^if in_part [0-9]+; then$' "$self")" != 41 ]]; then
+  fail "the split: $self holds $(grep -c -E '^if in_part [0-9]+; then$' "$self") case lines, not 41"
 fi
 # Each case's line comes after its own header and before the next one's.
 misplaced="$(awk '/^# [0-9]+\. / { h = $2; sub(/\.$/, "", h) }
@@ -2118,8 +2124,123 @@ for golden_mode in "" --fast --nonreg; do
 done
 fi
 
+# 41. A fastchess killed by a signal leaves no engine running (S371).
+#
+# fastchess ends its engines when it finishes, stops on an exception or
+# catches SIGINT, and on nothing else: on 2026-12-02 a probe's fastchess died
+# of SIGPIPE and ten engines ran on into the next run. This fastchess starts a
+# fake engine, a copy of `sleep` named s371-engine, with its stdout on a pipe
+# of its own as fastchess gives it, writes a last line to its console and its
+# log, and dies of the signal `die_by` names. Under SIGTERM it also starts an
+# engine that ignores TERM, so the KILL after it is needed. Beside the run
+# stand a bystander of the same name and a watcher of the marker, each in the
+# run's own process group and neither its descendant; both must outlive it.
+# tests/test_rating_script.sh cases 22 and 23 hold rating.sh and S152's
+# probe stage the same way.
+if in_part 41; then
+reap_dir="$(make_sandbox "$script_under_test")"
+cp "$(command -v sleep)" "$reap_dir/s371-engine"
+cat > "$reap_dir/stub/fastchess" << 'STUB'
+#!/bin/sh
+here="$(dirname "$0")/.."
+log=""
+prev=""
+for arg in "$@"; do
+  [ "$prev" = "-log" ] && log="${arg#file=}"
+  prev="$arg"
+done
+# An engine's PID is recorded only once `ps` reads it running under the fake
+# engine's name: a `sleep` that is a wrapper or a multicall binary never does,
+# and the case then fails instead of passing on an engine it never saw.
+named()
+{
+  n=0
+  while [ "$n" -lt 20 ]; do
+    case "$(ps -o comm= -p "$1" 2> /dev/null)" in
+      *s371-engine) echo "$1" >> "$here/engine_pids"; return 0 ;;
+    esac
+    sleep 0.05
+    n=$((n + 1))
+  done
+}
+: > "$here/engine_pids"
+"$here/s371-engine" 30 > /dev/null &
+named "$!"
+if [ "$(cat "$here/die_by")" = TERM ]; then
+  sh -c 'trap "" TERM; exec "$0" 30' "$here/s371-engine" > /dev/null &
+  named "$!"
+fi
+echo "S371 log, last line" >> "$log"
+echo "S371 console, last line"
+kill -s "$(cat "$here/die_by")" $$
+sleep 5
+exit 97
+STUB
+chmod +x "$reap_dir/stub/fastchess"
+# The PIDs given that still run as the fake engine: not gone, not a zombie
+# waiting to be reaped, and not a PID handed to another program since.
+s371_alive()
+{
+  local pid st comm
+  for pid in "$@"; do
+    read -r st comm <<< "$(ps -o stat=,comm= -p "$pid" 2> /dev/null)"
+    [[ -n "$st" && "$st" != Z* && "$comm" == *s371-engine ]] && echo "$pid"
+  done
+}
+for signal in PIPE TERM; do
+  label="41 (SIG$signal)"
+  died=141
+  [[ "$signal" == TERM ]] && died=143
+  echo "$signal" > "$reap_dir/die_by"
+  rm -rf "$reap_dir/engine_pids" "$reap_dir/out"
+  : > "$reap_dir/out.txt"
+  "$reap_dir/s371-engine" 30 > /dev/null 2>&1 &
+  bystander=$!
+  (
+    n=0
+    until grep -q '^SPRT-RUN-' "$reap_dir/out.txt"; do
+      ((n < 300)) || exit 124
+      sleep 0.1
+      n=$((n + 1))
+    done
+  ) &
+  watcher=$!
+  reap_status="$(run_sandbox "$reap_dir" HEAD~1)"
+  watched=0
+  wait "$watcher" || watched=$?
+  if ((reap_status == 0)) || ! grep -q -x "SPRT-RUN-FAILED: exited $died" "$reap_dir/out.txt"; then
+    fail "$label: fastchess did not die of SIG$signal before the marker, or no marker (exit $reap_status)"
+    show "$reap_dir"
+  fi
+  want=1
+  [[ "$signal" == TERM ]] && want=2
+  if [[ "$(grep -c '' "$reap_dir/engine_pids" 2> /dev/null)" != "$want" ]]; then
+    fail "$label: $(grep -c '' "$reap_dir/engine_pids" 2> /dev/null) of $want engine(s) were seen running as s371-engine, so the case shows nothing"
+    show "$reap_dir"
+  fi
+  left="$(s371_alive $(cat "$reap_dir/engine_pids" 2> /dev/null))"
+  if [[ -n "$left" ]]; then
+    fail "$label: engine(s) $(echo $left) started by the run's fastchess still run after its marker"
+    kill -KILL $left 2> /dev/null
+  fi
+  if [[ -z "$(s371_alive "$bystander")" ]]; then
+    fail "$label: the bystander s371-engine $bystander, outside the run, did not survive it"
+  fi
+  kill -KILL "$bystander" 2> /dev/null
+  wait "$bystander" 2> /dev/null
+  if ((watched != 0)); then
+    fail "$label: the watcher ended $watched, not 0 on the marker"
+  fi
+  if ! grep -q -x 'S371 console, last line' "$reap_dir/out.txt" \
+     || [[ "$(tail -1 "$reap_dir/out/fastchess.log" 2> /dev/null)" != "S371 log, last line" ]]; then
+    fail "$label: the console or the log lost its last line"
+    show "$reap_dir"
+  fi
+done
+fi
+
 # Each sandbox by name; a part made only its own cases' (S440).
-for sandbox in env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
+for sandbox in reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
   relay_dir nochess_dir badfen_dir noted_dir \
   pad_dir pad_ref_dir pad_cand_dir \
   wt_dir clean_wt_dir untracked_dir \
@@ -2140,7 +2261,7 @@ if ((failures > 0)); then
 fi
 
 if [[ "$part" != all ]]; then
-  echo "$script_under_test: part $part, cases${part_cases% } of the 40 properties hold"
+  echo "$script_under_test: part $part, cases${part_cases% } of the 41 properties hold"
   exit 0
 fi
-echo "$script_under_test: 40 properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, and with neither set hands fastchess the argv it was handed before S284 in every mode"
+echo "$script_under_test: 41 properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, with neither set hands fastchess the argv it was handed before S284 in every mode, and leaves no engine of a fastchess killed by a signal running"

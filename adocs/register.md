@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 381 done, 3 current, 60 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 382 done, 3 current, 59 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -823,7 +823,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S368 | done | 2026-12-04 | the compile-time overflow proofs of stage one and mobility are tightened to what a board... |
 | S369 | done | 2026-12-02 | the engine wins the elementary won endings when nobody adjudicates |
 | S370 | done | 2026-12-03 | `rating.sh`'s `identify()`, and S152's `ask_id` and its `options.txt` capture, send `quit` only... |
-| S371 | todo | - | `rating.sh`, `fastchess.sh` and `adocs/data/S152_reading.sh`'s probe stage end the engines their... |
+| S371 | done | 2026-12-17 | `rating.sh`, `fastchess.sh` and `adocs/data/S152_reading.sh`'s probe stage end the engines their... |
 | S372 | todo | - | every machine run leaves a row of its hours, and a runner the coordinator launches starts each... |
 | S373 | done | 2026-12-06 | the SPRT's stopping rule is priced on the project's own record -- hours from the committed logs'... |
 | S374 | done | 2026-12-11 | at the next block boundary the drift series gains one 1000-pair point against `81db9a3`, S267's... |

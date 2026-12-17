@@ -3413,7 +3413,7 @@ Since S440 the file runs as four fast entries, one a part, as S415 split the
 gate test: its second argument, after the path of the script under test, is
 the part, `refs` (cases 1 to 11, the entry `test_fastchess_script`), `builds`
 (12 to 21, `test_fastchess_builds`), `sides` (22 to 31,
-`test_fastchess_sides`) or `bounds` (32 to 40, `test_fastchess_bounds`), and
+`test_fastchess_sides`) or `bounds` (32 to 41, `test_fastchess_bounds`), and
 `all`, the default, runs every case, which is the form to run by hand
 against a past revision. The whole file took 85 to 89 s on the MacBook with
 its sandbox commits signed, against the entry's 60; in S440's final suite
@@ -6846,6 +6846,36 @@ way — only one side carries the change under test — and `rating.sh` has void
 on it since DEC-075 while this script only counted it
 (`2026-09-10_adversarial-F31`, S212).
 
+**A fastchess that dies of a signal takes its engines with it (S371).**
+fastchess ends its engines when it finishes, stops on an exception or catches
+SIGINT, and on nothing else: killed by SIGPIPE, TERM or KILL it leaves them
+running, and on 2026-12-02 ten engines of an S152 probe ran on at full speed
+into the next launch. So `fastchess.sh` and `rating.sh` run it through
+`run_reaped`, as a job of its own process group (`set -m` in a subshell),
+which its engines inherit. When fastchess exits, for any reason, whatever is
+left in that group gets TERM, up to two seconds, then KILL, before the run's
+marker. Nothing else is in the group -- not the script, `rating.sh`'s console
+filter, a watcher or another run -- and the group is named by its id,
+fastchess's PID, never by a process name; the kernel gives that id to no new
+process while the group has a member.
+
+**To stop a run so it can be resumed, `kill -INT <fastchess's PID>`**, S267's
+procedure: fastchess saves `config.json`, ends its engines and exits, and the
+script prints its marker. Any TERM ends fastchess without that save, so DEC-362
+cannot resume it; TERM to the script's group is the stop for a void run, and
+`run_reaped` passes it on, as it passes INT (a Ctrl-C) and HUP. Not passed on:
+a signal the script started with ignored (INT under `... &` from a script, HUP
+under `nohup`); a signal to the script's PID alone, which ends the script and,
+as before S371, not fastchess; and a KILL to the script's group, which before
+S371 took fastchess with it and now leaves it playing the match on, unwatched,
+when its output is a file. On a TERM to the script's group the marker can come
+up to two seconds before the last engine is gone. A run started at a terminal
+with `stty tostop` stops at fastchess's first line with no marker, its group
+not the terminal's, so a run is launched detached.
+`tests/test_fastchess_script.sh` case 41 and `tests/test_rating_script.sh`
+cases 22 and 23 hold the ending, each with a bystander of the engine's name
+and a watcher that must outlive the run.
+
 **The pairs reading comes after the marker, and the run does not take it.**
 The reading recorded beside a verdict (`adocs/data/<step>_sprt_pairs.txt`)
 takes the pairs out of the run's PGN with
@@ -7629,6 +7659,15 @@ over the forfeit rate: `tools/forfeit_report.py` prints them on one line,
 on ", " (a manifest name holding ", " is refused), since 2026-12-02 (DEC-383).
 Where `/proc/stat` is not readable (the MacBook) the test exits 77, which ctest
 reads as skipped, so its 14 checks run on Linux only (S440, DEC-441).
+
+**A probe's fastchess is still the stage's child, in a process group of its
+own** (`set -m`, S371). After it exits the stage ends that group -- TERM, up to
+two seconds, KILL -- before the census and the marker, and its exit trap does
+the same when the stage is stopped first; a TERM to the stage's group thus
+reaches fastchess through that trap and no longer directly. The gauntlets
+`exec` `rating.sh`, which does the same ("What the run prints when it ends").
+The pre-launch `ps` check stays (DEC-383 (4)). `tests/test_rating_script.sh`
+case 23 runs the stage from its "THE PROBE" line with a fake fastchess.
 
 ### S375: anchors past the nine, and the interval at both controls
 

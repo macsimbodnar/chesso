@@ -57,6 +57,16 @@
 #      printed before the probe's limit ended it
 #  21. given a reference rating.sh as the third argument, the fastchess
 #      command line is the reference's byte for byte, in both modes
+#  22. a fastchess that dies of SIGPIPE, or of SIGTERM, leaves none of its
+#      engines running after the run's marker -- one that ignores TERM
+#      included -- while a bystander of the engine's name and a watcher, in
+#      the run's own process group, live on; the console, the log and the
+#      report keep their last lines
+#  23. the same two of adocs/data/S152_reading.sh's probe stage
+#
+# 2026-12-17, S371: cases 22 and 23 were red on 1fb4e1ba's two scripts, each
+# fake engine found running by its PID after the marker, and every other
+# case green there.
 #
 # 2026-12-02, S370: case 19 is Asymptote 0.8's and Daydreamer 2.0.0-pre2's
 # habit, met at S152's install. It was red on 0178dd8's script, which sent
@@ -710,6 +720,188 @@ if [[ -n "$reference_script" ]]; then
   chmod +x "$tmp/rating.sh"
 fi
 
+# Cases 22 and 23 (S371). fastchess ends its engines when it finishes, stops
+# on an exception or catches SIGINT, and on nothing else: on 2026-12-02 a
+# probe's fastchess died of SIGPIPE and ten engines ran on into the next run.
+# This fastchess starts a fake engine, a copy of `sleep` named s371-engine,
+# with its stdout on a pipe of its own as fastchess gives it, writes a last
+# line to its console and its log, and dies of the signal `die_by` names.
+# With `deaf` in the sandbox it starts a second engine that ignores TERM, so
+# the KILL after it is needed. Beside the run stand a bystander of the same
+# name and a watcher of the marker, each in the run's own process group and
+# neither its descendant; both must outlive the run.
+cp "$(command -v sleep)" "$tmp/s371-engine"
+cat > "$tmp/s371_fastchess" << 'STUB'
+#!/bin/sh
+here="$(dirname "$0")/.."
+log=""
+prev=""
+for arg in "$@"; do
+  [ "$prev" = "-log" ] && log="${arg#file=}"
+  prev="$arg"
+done
+printf '%s\n' "$@" > "$here/fastchess_args"
+# An engine's PID is recorded only once `ps` reads it running under the fake
+# engine's name: a `sleep` that is a wrapper or a multicall binary never does,
+# and the case then fails instead of passing on an engine it never saw.
+named()
+{
+  n=0
+  while [ "$n" -lt 20 ]; do
+    case "$(ps -o comm= -p "$1" 2> /dev/null)" in
+      *s371-engine) echo "$1" >> "$here/engine_pids"; return 0 ;;
+    esac
+    sleep 0.05
+    n=$((n + 1))
+  done
+}
+: > "$here/engine_pids"
+"$here/s371-engine" 30 > /dev/null &
+named "$!"
+if [ -e "$here/deaf" ]; then
+  sh -c 'trap "" TERM; exec "$0" 30' "$here/s371-engine" > /dev/null &
+  named "$!"
+fi
+echo "S371 log, last line" >> "$log"
+echo "S371 console, last line"
+kill -s "$(cat "$here/die_by")" $$
+sleep 5
+exit 97
+STUB
+chmod +x "$tmp/s371_fastchess"
+
+# The PIDs given that still run as the fake engine: not gone, not a zombie
+# waiting to be reaped, and not a PID handed to another program since.
+s371_alive()
+{
+  local pid st comm
+  for pid in "$@"; do
+    read -r st comm <<< "$(ps -o stat=,comm= -p "$pid" 2> /dev/null)"
+    [[ -n "$st" && "$st" != Z* && "$comm" == *s371-engine ]] && echo "$pid"
+  done
+}
+
+# Runs `$1` (a command that runs the script under test in the sandbox and
+# writes out.txt) with fastchess dying of `$2`, then checks: the marker `$3`
+# and the dying status `$4` in out.txt, no engine the run started left, the
+# bystander and the watcher alive, the console's and the log's last lines
+# whole in the files `$5` and `$6`. Labels its failures `$7`.
+s371_case()
+{
+  local run="$1" signal="$2" marker="$3" died="$4" console_file="$5" log_file="$6" label="$7"
+  local bystander watcher watched left want=1
+  [[ -e "$tmp/deaf" ]] && want=2
+  echo "$signal" > "$tmp/die_by"
+  rm -f "$tmp/engine_pids"
+  : > "$tmp/out.txt"
+  "$tmp/s371-engine" 30 > /dev/null 2>&1 &
+  bystander=$!
+  (
+    n=0
+    until grep -q -- "$marker" "$tmp/out.txt"; do
+      ((n < 300)) || exit 124
+      sleep 0.1
+      n=$((n + 1))
+    done
+  ) &
+  watcher=$!
+  "$run"
+  watched=0
+  wait "$watcher" || watched=$?
+  if ! grep -q -- "$marker" "$tmp/out.txt" || ! grep -q -- "$died" "$tmp/out.txt"; then
+    fail "$label: fastchess did not die of SIG$signal before the marker [$marker], or no marker"; show
+  fi
+  if [[ "$(grep -c '' "$tmp/engine_pids" 2> /dev/null)" != "$want" ]]; then
+    fail "$label: $(grep -c '' "$tmp/engine_pids" 2> /dev/null) of $want engine(s) were seen running as s371-engine, so the case shows nothing"; show
+  fi
+  left="$(s371_alive $(cat "$tmp/engine_pids" 2> /dev/null))"
+  if [[ -n "$left" ]]; then
+    fail "$label: engine(s) $(echo $left) started by the run's fastchess still run after its marker"
+    kill -KILL $left 2> /dev/null
+  fi
+  if [[ -z "$(s371_alive "$bystander")" ]]; then
+    fail "$label: the bystander s371-engine $bystander, outside the run, did not survive it"
+  fi
+  kill -KILL "$bystander" 2> /dev/null
+  wait "$bystander" 2> /dev/null
+  if ((watched != 0)); then
+    fail "$label: the watcher ended $watched, not 0 on the marker"
+  fi
+  if [[ "$(tail -1 "$console_file" 2> /dev/null)" != "S371 console, last line" ]]; then
+    fail "$label: $console_file does not end on the console's last line"; show
+  fi
+  if [[ "$(tail -1 "$log_file" 2> /dev/null)" != "S371 log, last line" ]]; then
+    fail "$label: $log_file does not end on the log's last line"; show
+  fi
+}
+
+# 22. rating.sh: the fake fastchess dies of SIGPIPE, then of SIGTERM with a
+#     deaf engine beside; the run fails on its marker and no engine is left.
+#     The filter is not cut short: the report holds the console's last line
+#     and ends on the summary trim_console.py writes at its end.
+cp "$tmp/s371_fastchess" "$tmp/stub/fastchess"
+rating_run() { run_sandbox > /dev/null; }
+for signal in PIPE TERM; do
+  rm -f "$tmp/deaf"
+  [[ "$signal" == TERM ]] && : > "$tmp/deaf"
+  died=141
+  [[ "$signal" == TERM ]] && died=143
+  s371_case rating_run "$signal" "RATING-RUN-FAILED" "exited $died" \
+    "$tmp/out/run/console.txt" "$tmp/out/run/fastchess.log" "22 (SIG$signal)"
+  if ! grep -q -x 'S371 console, last line' "$tmp/out/run/report.txt" 2> /dev/null \
+     || [[ "$(tail -1 "$tmp/out/run/report.txt" 2> /dev/null)" != '  total: 0 blocks, 0 lines' ]]; then
+    fail "22 (SIG$signal): the report does not hold the console's last line and end on the filter's summary"; show
+  fi
+done
+rm -f "$tmp/deaf"
+
+# 23. adocs/data/S152_reading.sh's probe stage, the same two runs. The stage
+#     is run from its first line, "# THE PROBE: ...", to the end of the file,
+#     after a prelude that sets what the stages before it set: the checks
+#     before that line need the workstation's pins, the anchors and the day's
+#     list. The sampler is a stub; forfeit_report.py is the tree's.
+s152_script="$(dirname "$rating_script")/adocs/data/S152_reading.sh"
+s152_stage="$(sed -n '/^# THE PROBE: the candidate against the two bridges/,$p' "$s152_script" 2> /dev/null)"
+if [[ "$s152_stage" != *'fastchess "${engine_args[@]}"'* ]]; then
+  fail "23: no probe stage starting '# THE PROBE: the candidate against the two bridges' in $s152_script"
+else
+  s152="$tmp/s152"
+  mkdir -p "$s152/adocs/data" "$s152/tools" "$s152/books" "$s152/out"
+  echo 'import sys' > "$s152/adocs/data/S152_probe.py"
+  cp "$(dirname "$rating_script")/tools/forfeit_report.py" "$s152/tools/forfeit_report.py"
+  chmod +x "$s152/tools/forfeit_report.py"
+  : > "$s152/books/8moves_v3.pgn"
+  for name in alpha bravo charlie; do
+    printf '%s\t%s\n' "$name" "$tmp/engine_$name" >> "$s152/out/manifest.tsv"
+  done
+  {
+    echo 'set -uo pipefail'
+    grep -E '^(cores|probe_rounds|adjudication)=' "$s152_script"
+    echo "repo='$s152' out='$s152/out' cand_uci=alpha cand_bin='$tmp/engine_alpha'"
+    echo 'bridges=(bravo charlie) record="$out/preflight.txt"'
+    echo 'note() { echo "$*" | tee -a "$record"; }'
+    echo 'cd "$out" || exit 1'
+    printf '%s\n' "$s152_stage"
+  } > "$tmp/s152_stage.sh"
+  ln -sf "$(command -v nohup)" "$tmp/stub/nohup"
+  s152_run()
+  {
+    rm -f "$s152/out/console.txt" "$s152/out/fastchess.log"
+    (
+      export PATH="$tmp/stub"
+      bash "$tmp/s152_stage.sh"
+    ) > "$tmp/out.txt" 2>&1
+  }
+  for signal in PIPE TERM; do
+    rm -f "$tmp/deaf"
+    [[ "$signal" == TERM ]] && : > "$tmp/deaf"
+    died=141
+    [[ "$signal" == TERM ]] && died=143
+    s371_case s152_run "$signal" "S152-PROBE-RUN-DONE INVALID" "fastchess exited $died" \
+      "$s152/out/console.txt" "$s152/out/fastchess.log" "23 (SIG$signal)"
+  done
+  rm -f "$tmp/deaf" "$tmp/stub/nohup"
+fi
 # 5. Static: no bare nproc, and both scripts parse.
 for script in "$rating_script" "$release_script"; do
   # Code only: the comments in both scripts name the old form on purpose.

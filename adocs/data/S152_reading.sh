@@ -597,7 +597,28 @@ fi
 
 # THE PROBE: the candidate against the two bridges, chesso absent, rating.sh's own settings.
 marked=0
-trap 'if ((marked == 0)); then echo "S152-PROBE-RUN-FAILED: exited before the probe could report $out"; fi' EXIT
+# FASTCHESS'S ENGINES ARE ENDED WITH IT (S371). It ends them when it finishes, stops on an exception or catches
+# SIGINT, and on nothing else: the third probe's fastchess died of SIGPIPE on 2026-12-02 and ten engines ran on into
+# the next launch. They keep its process group, made its own by `set -m` below, so only its descendants are in it, and
+# end_group sends that group TERM, waits up to two seconds and sends KILL: after fastchess exits, and from the exit
+# trap when this stage is stopped first. rating.sh's end_group, the same lines.
+fc_group=""
+end_group()
+{
+  case "$1" in
+    "" | *[!0-9]* | 0 | 1) echo "end_group: '$1' is not fastchess's group" >&2; return 1 ;;
+  esac
+  kill -0 -- "-$1" 2> /dev/null || return 0
+  kill -TERM -- "-$1"
+  local polls=0
+  while kill -0 -- "-$1" 2> /dev/null && ((polls < 20)); do
+    sleep 0.1
+    polls=$((polls + 1))
+  done
+  if kill -0 -- "-$1" 2> /dev/null; then kill -KILL -- "-$1"; fi
+}
+trap 'if [[ -n "$fc_group" ]]; then end_group "$fc_group"; fi
+      if ((marked == 0)); then echo "S152-PROBE-RUN-FAILED: exited before the probe could report $out"; fi' EXIT
 engine_args=()
 while IFS=$'\t' read -r uci bin _rest; do engine_args+=(-engine "cmd=$bin" "name=$uci"); done < "$out/manifest.tsv"
 {
@@ -607,14 +628,18 @@ while IFS=$'\t' read -r uci bin _rest; do engine_args+=(-engine "cmd=$bin" "name
   echo "book        8moves_v3.pgn"
   echo "output      $out"
 }
-# $adjudication is split into its words on purpose, as rating.sh splits its own.
+# $adjudication is split into its words on purpose, as rating.sh splits its own. `< /dev/null` is what a background
+# job's stdin was before `set -m`.
+set -m
 # shellcheck disable=SC2086
 fastchess "${engine_args[@]}" -tournament gauntlet -seeds 1 \
   -openings "file=$repo/books/8moves_v3.pgn" format=pgn order=random \
   -each "tc=10+0.2" "option.Hash=128" $adjudication -rounds "$probe_rounds" -games 2 -repeat \
   -concurrency "$cores" -recover -pgnout "file=$out/games.pgn" -log "file=$out/fastchess.log" \
-  > "$out/console.txt" 2>&1 &
+  > "$out/console.txt" 2>&1 < /dev/null &
 fc_pid=$!
+set +m
+fc_group=$fc_pid
 # The sampler watches fastchess, not this stage, and is waited for: its S152-THREADS summary is in
 # threads.txt before the marker. Watching the stage, it wrote the summary up to 20 s after the
 # marker, and the smoke's `read probe` at the marker read A4 as "not sampled" (2026-12-02).
@@ -624,6 +649,8 @@ sampler_pid=$!
 note "sampler     pid $sampler_pid -> $out/threads.txt"
 wait "$fc_pid"
 fc_status=$?
+end_group "$fc_group"
+fc_group=""
 wait "$sampler_pid"
 sampler_status=$?
 unexpected="$(grep -h '^\[Termination' "$out/games.pgn" 2> /dev/null | grep -cvE '"(normal|adjudication|time forfeit)"' || true)"

@@ -1119,6 +1119,61 @@ if [[ -n "$bare_fen" ]]; then
   event="$event bare-fen"
 fi
 
+# FASTCHESS RUNS IN A PROCESS GROUP OF ITS OWN, AND WHAT IT LEAVES THERE IS
+# ENDED (S371). It ends its engines when it finishes, stops on an exception or
+# catches SIGINT, and on nothing else: on 2026-12-02 S152's third probe's
+# fastchess died of SIGPIPE and ten engines ran on into the next launch. They
+# keep its group. run_reaped makes that group with `set -m`, waits for
+# fastchess, then sends the group TERM, waits up to two seconds and sends KILL.
+# Only fastchess's descendants are in it -- not this script or a watcher --
+# and the kernel gives its id, fastchess's PID, to no new process while it has
+# a member. A Ctrl-C reaches run_reaped and not the group, so it passes INT,
+# TERM and HUP on. A KILL to this script's group does not reach it. rating.sh
+# carries the same two functions.
+end_group()
+{
+  case "$1" in
+    "" | *[!0-9]* | 0 | 1) echo "end_group: '$1' is not fastchess's group" >&2; return 1 ;;
+  esac
+  kill -0 -- "-$1" 2> /dev/null || return 0
+  kill -TERM -- "-$1"
+  local polls=0
+  while kill -0 -- "-$1" 2> /dev/null && ((polls < 20)); do
+    sleep 0.1
+    polls=$((polls + 1))
+  done
+  if kill -0 -- "-$1" 2> /dev/null; then kill -KILL -- "-$1"; fi
+}
+run_reaped()
+(
+  # The status is fastchess's, read by hand; a kill that finds the group
+  # already empty is not a failure of the run.
+  set +e
+  set -m
+  "$@" &
+  set +m
+  group=$!
+  trap 'kill -INT -- "-$group"' INT
+  trap 'kill -TERM -- "-$group"' TERM
+  trap 'kill -HUP -- "-$group"' HUP
+  wait "$group"
+  status=$?
+  # A trap ends the wait while fastchess still runs.
+  while kill -0 "$group" 2> /dev/null; do
+    wait "$group"
+    status=$?
+  done
+  end_group "$group"
+  exit "$status"
+)
+# The invocation below stays the line `fastchess \`, which case 2 of
+# tests/test_fastchess_script.sh injects before; this runs it through
+# run_reaped.
+fastchess()
+{
+  run_reaped command fastchess "$@"
+}
+
 fastchess \
   -engine "${cand_cmd[@]}" name="$cand_name" \
   -engine "${ref_cmd[@]}" name="ref-$ref_sha" \

@@ -7,13 +7,14 @@ filesystem beats it: on disagreement `plan_current/` wins. Nothing generates it 
 **Its history is in git, not here** (DEC-409 (1), S432): every older dated section and every closed Parked item is
 read with `git log -p -- adocs/status.md`; the last whole copy before the cut is `git show a68d02b9:adocs/status.md`.
 
-Updated: 2026-12-17, by hand, at S465's close.
+Updated: 2026-12-17, by hand, at S371's close.
 
-## Last close: 2026-12-17 13:18, S465
+## Last close: 2026-12-17 13:43, S371
 
-- **S465 closed** (`plan_done/S465_*`): `margin_census` reads a row's game id whole or refuses the corpus.
-- **Before it, 2026-12-17:** S464, S430, S463, S424, S395, S399, S365, S455, S456, S398, S411, S461, S382, S383, S460,
-  S459, S393, S348, S438, S353, S354, S433, S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its
+- **S371 closed** (`plan_done/S371_*`): The match scripts run fastchess in a process group of its own and end every
+  engine it leaves; a stop by KILL no longer reaches fastchess.
+- **Before it, 2026-12-17:** S465, S464, S430, S463, S424, S395, S399, S365, S455, S456, S398, S411, S461, S382, S383,
+  S460, S459, S393, S348, S438, S353, S354, S433, S434, S428, S351, S432 (DEC-446, S458) and S420 (S456), each in its
   `plan_done/` file. Two things to know: a commit that moves a step or adds a decision regenerates `adocs/register.md`
   (S438), and S393's test is Linux only, so the MacBook's gate lists one entry as skipped.
 
@@ -29,8 +30,8 @@ Updated: 2026-12-17, by hand, at S465's close.
 
 ## Next
 
-- **On the machine:** S426's match, at night, after the answer to Q1. The tuner's and the tests' fillers go on beside it; the harness
-  batch comes after the match, since it ends in an A/A.
+- **On the machine:** S426's match, at night, after the answer to Q1. The harness batch
+  goes on meanwhile: that match plays its own reference's `fastchess.sh`, and the batch's A/A comes after its last step.
 - **Agent work:** part III's clean-up in the Open list's order, S439 first.
 - **Next free ids:** S469 and DEC-448. DEC-425 to DEC-439 stay
   unallocated (DEC-442).

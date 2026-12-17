@@ -451,7 +451,56 @@ done
 # broken-instrument check below reads fastchess's log, not the report. Under
 # `pipefail` fastchess's status still decides the pipeline: the filter and
 # both tees exit 0 whenever fastchess ran at all. DEC-235.
-fastchess \
+#
+# FASTCHESS RUNS IN A PROCESS GROUP OF ITS OWN, AND WHAT IT LEAVES THERE IS
+# ENDED (S371). It ends its engines when it finishes, stops on an exception or
+# catches SIGINT, and on nothing else: on 2026-12-02 S152's third probe's
+# fastchess died of SIGPIPE and ten engines ran on into the next launch. They
+# keep its group. run_reaped makes that group with `set -m`, waits for
+# fastchess, then sends the group TERM, waits up to two seconds and sends KILL.
+# Only fastchess's descendants are in it -- not this script, the filter or a
+# watcher -- and the kernel gives its id, fastchess's PID, to no new process
+# while it has a member. A Ctrl-C reaches run_reaped and not the group, so it
+# passes INT, TERM and HUP on. A KILL to this script's group does not reach it.
+# fastchess.sh carries the same two functions.
+end_group()
+{
+  case "$1" in
+    "" | *[!0-9]* | 0 | 1) echo "end_group: '$1' is not fastchess's group" >&2; return 1 ;;
+  esac
+  kill -0 -- "-$1" 2> /dev/null || return 0
+  kill -TERM -- "-$1"
+  local polls=0
+  while kill -0 -- "-$1" 2> /dev/null && ((polls < 20)); do
+    sleep 0.1
+    polls=$((polls + 1))
+  done
+  if kill -0 -- "-$1" 2> /dev/null; then kill -KILL -- "-$1"; fi
+}
+run_reaped()
+(
+  # The status is fastchess's, read by hand; a kill that finds the group
+  # already empty is not a failure of the run.
+  set +e
+  set -m
+  "$@" &
+  set +m
+  group=$!
+  trap 'kill -INT -- "-$group"' INT
+  trap 'kill -TERM -- "-$group"' TERM
+  trap 'kill -HUP -- "-$group"' HUP
+  wait "$group"
+  status=$?
+  # A trap ends the wait while fastchess still runs.
+  while kill -0 "$group" 2> /dev/null; do
+    wait "$group"
+    status=$?
+  done
+  end_group "$group"
+  exit "$status"
+)
+
+run_reaped fastchess \
   "${engine_args[@]}" \
   -tournament gauntlet -seeds 1 \
   -openings "file=$book" format=pgn order=random \
