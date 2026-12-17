@@ -349,6 +349,66 @@ if ((!cand_dirty && tracked_dirty)); then
   fail "the candidate says '$cand_token', but 'git diff HEAD', the test its stamp is made by, finds uncommitted changes it was built without; rebuild it -- 'cmake --build build' -- to rate them, or revert them, and run again"
 fi
 
+# WHAT build/ WAS CONFIGURED AS, read from its cache with fastchess.sh's two
+# functions (S361, 2026-12-01_tools_methods-F02). The stamp names the commit
+# and the arch, and nothing here read the build type, so a Debug, `-pg` or
+# sanitized build/ was rated as that commit. A setting that is not plain
+# Release is refused by name; the banner prints the build type and the
+# compiler, `unrecorded` when build/ has no cache.
+cache_value()
+{
+  if [[ ! -r "$1" ]]; then
+    echo "${3-}"
+    return 0
+  fi
+  awk -v key="$2" -v absent="${3-}" 'index($0, key ":") == 1 {
+                     sub(/^[^=]*=/, "", $0); print $0; found = 1; exit
+                   }
+                   END { if (!found) print absent }' "$1" 2> /dev/null || true
+}
+not_plain_release()
+{
+  local type flags sanitizer pgo why=""
+  type="$(cache_value "$1" CMAKE_BUILD_TYPE unrecorded)"
+  case "$type" in
+    Release | unrecorded) ;;
+    *) why="CMAKE_BUILD_TYPE '$type'" ;;
+  esac
+  flags="$(cache_value "$1" CMAKE_CXX_FLAGS)"
+  [[ -z "$flags" ]] || why="$why${why:+, }CMAKE_CXX_FLAGS '$flags'"
+  sanitizer="$(cache_value "$1" SANITIZER)"
+  case "$(printf '%s' "$sanitizer" | tr '[:lower:]' '[:upper:]')" in
+    "" | OFF | NO | FALSE | N | 0) ;;
+    *) why="$why${why:+, }SANITIZER '$sanitizer'" ;;
+  esac
+  pgo="$(cache_value "$1" CHESSO_PGO)"
+  case "$pgo" in
+    "" | off) ;;
+    *) why="$why${why:+, }CHESSO_PGO '$pgo'" ;;
+  esac
+  echo "$why"
+}
+cand_cache="${candidate%/src/chesso}/CMakeCache.txt"
+cand_why="$(not_plain_release "$cand_cache")"
+[[ -z "$cand_why" ]] \
+  || fail "build/ is configured $cand_why ($cand_cache), and a rating is taken on a plain Release build; remove build/ and configure it as DEV_MANUAL.md's Build section gives, rebuild and run again"
+# A binary older than a source is not the tree's, whatever its stamp says, as
+# fastchess.sh asks it, with its words: --clean-first, since Ninja relinks
+# nothing for a newer cmake/ file and the refusal would recur.
+stale_paths=()
+for path in src cmake CMakeLists.txt; do
+  [[ ! -e "$repo/$path" ]] || stale_paths+=("$repo/$path")
+done
+newer=""
+if ((${#stale_paths[@]} > 0)); then
+  newer="$(find "${stale_paths[@]}" -type f -newer "$candidate")" \
+    || fail "find failed, so whether a source is newer than $candidate is unknown"
+fi
+nl=$'\n'
+[[ -z "$newer" ]] \
+  || fail "${newer%%"$nl"*} is newer than $candidate, so the binary may not hold the tree's change; rebuild it with 'cmake --build build --clean-first' and run again"
+cand_config="type $(cache_value "$cand_cache" CMAKE_BUILD_TYPE unrecorded)  cxx $(cache_value "$cand_cache" CMAKE_CXX_COMPILER unrecorded)"
+
 # The candidate's name in the PGN, ordo's tables and fastchess's console: the
 # binary's own stamp, so a PGN separated from its report still says what
 # played. Prefixed `chesso-` so the solve loop's `chesso` match below holds.
@@ -419,6 +479,7 @@ done
   echo "mode        $mode"
   echo "candidate   $cand_id"
   echo "pgn name    $cand_name"
+  echo "build       $cand_config"
   if [[ -n "$diff_file" ]]; then
     if [[ -s "$diff_file" ]]; then
       echo "diff        candidate.diff beside this report, blob $diff_blob: HEAD against the tree at launch"

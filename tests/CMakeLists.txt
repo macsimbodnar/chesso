@@ -625,9 +625,10 @@ target_include_directories(test_conversion PRIVATE ../tools)
 #
 # S440: four entries, one a part, as S415 split the gate test, because the
 # whole file took 85 to 89 s on the MacBook against its 60 (S403's R4, 88
-# sandbox commits signed there). `refs` runs cases 1 to 11, `builds` 12 to
-# 21, `sides` 22 to 31, 42 and 43, `bounds` 32 to 41; a guard in every part fails when a
-# case is in no part or two, or a part is not registered here once. Under
+# sandbox commits signed there). `refs` runs cases 1 to 11, 44 and 47,
+# `builds` 12 to 21, 45, 46 and 48, `sides` 22 to 31, 42 and 43, `bounds` 32
+# to 41; a guard in every part fails when a case is in no part or two, or a
+# part is not registered here once. Under
 # ctest on the MacBook, signing on, 2026-12-11: `refs` 18.2 and 21.1 s
 # (build, build-tune), `builds` 23.7 and 23.2, `sides` 28.1 and 25.9,
 # `bounds` 21.1 and 22.4.
@@ -647,6 +648,16 @@ add_test(NAME test_fastchess_bounds
          COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_fastchess_script.sh
                       ${CMAKE_SOURCE_DIR}/fastchess.sh bounds)
 set_tests_properties(test_fastchess_bounds PROPERTIES LABELS "fast" TIMEOUT 60)
+
+# 2026-12-01_tools_methods wrote this file and observed its cases 1, 2 and 4
+# red at e6037c2 -- HEAD played HEAD as an SPRT beside an untracked note or an
+# edited document (F01), and a Debug build/ played a Release reference with no
+# word of it (F02) -- and left it out of this file for the fix to register.
+# S361 registers it as the audit wrote it. Its own sandbox, nothing built.
+add_test(NAME test_audit_fastchess_candidate
+         COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_audit_fastchess_candidate.sh
+                      ${CMAKE_SOURCE_DIR}/fastchess.sh)
+set_tests_properties(test_audit_fastchess_candidate PROPERTIES LABELS "fast" TIMEOUT 60)
 
 # The format check is one of the three commands in .moltke.json's
 # step-completion gate, and until S054 it selected tracked files only -- so a

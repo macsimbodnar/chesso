@@ -80,7 +80,7 @@ a hand procedure, and the tool it protects does not have it.
 
 ### 2026-12-01_tools_methods-F01 — medium — `fastchess.sh`'s A/A guard asks whether the tree is HEAD's, not whether the build is: one document edit and HEAD plays HEAD as an SPRT
 
-Status: planned -- S361
+Status: closed -- S361, 2026-12-17; no audit has re-run it since. Previously: planned -- S361
 
 **Evidence.** `fastchess.sh:496-499` states the guard: "CANDIDATE AND REFERENCE
 AT THE SAME COMMIT, NOTHING UNCOMMITTED, ARE THE SAME ENGINE. An SPRT between
@@ -153,7 +153,7 @@ test.
 
 ### 2026-12-01_tools_methods-F02 — medium — `fastchess.sh` matches two of the candidate's build settings and reads no other; a `build/` that is not Release plays a Release reference unannounced
 
-Status: planned -- S361
+Status: closed -- S361, 2026-12-17; no audit has re-run it since. Previously: planned -- S361
 
 **Evidence.** `fastchess.sh:656-663` reads `CHESSO_ARCH` and `CHESSO_TUNE` from
 `build/CMakeCache.txt`. `:789-791` configures every reference

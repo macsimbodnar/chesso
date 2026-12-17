@@ -63,6 +63,17 @@
 #      the run's own process group, live on; the console, the log and the
 #      report keep their last lines
 #  23. the same two of adocs/data/S152_reading.sh's probe stage
+#  24. a candidate whose build/ is not a plain Release build -- another build
+#      type, an empty one, extra CMAKE_CXX_FLAGS, SANITIZER or CHESSO_PGO -- is
+#      refused before fastchess, the setting named; a plain one plays with its
+#      build type and compiler on the banner, and a build/ with no cache reads
+#      `unrecorded` there (S361, 2026-12-01_tools_methods-F02)
+#  25. a candidate older than a file under src/, cmake/ or CMakeLists.txt is
+#      refused, with `cmake --build build --clean-first` in the words (S361)
+#
+# 2026-12-17, S361: case 24 was red on S356's rating.sh, every refusal played
+# and no `build` line, and every other case green there; case 25 red on the
+# rating.sh of S361's second round, which played the older binary.
 #
 # 2026-12-17, S371: cases 22 and 23 were red on 1fb4e1ba's two scripts, each
 # fake engine found running by its PID after the marker, and every other
@@ -124,7 +135,7 @@ mkdir -p "$tmp/stub" "$tmp/build/src" "$tmp/books" "$tmp/tools" "$tmp/out"
 
 # The utilities rating.sh needs up to and through its checks, linked in by name.
 for util in bash sh dirname basename date mkdir mktemp cp chmod rm ps awk sed \
-            head tr cat tee grep sort uniq git env sleep printf python3; do
+            head tr cat tee grep sort uniq git env sleep printf python3 find; do
   path="$(command -v "$util")" || { echo "FAIL: no $util on this machine" >&2; exit 1; }
   ln -s "$path" "$tmp/stub/$util"
 done
@@ -719,6 +730,61 @@ if [[ -n "$reference_script" ]]; then
   cp "$rating_script" "$tmp/rating.sh"
   chmod +x "$tmp/rating.sh"
 fi
+
+# 24. The candidate's build/ is a plain Release build, or the run is refused
+#     before a game, the setting named (S361). rating.sh read nothing of
+#     build/'s cache, so a Debug or `-pg` build was rated as the commit its
+#     stamp names (2026-12-01_tools_methods-F02). Every case above runs with no
+#     cache in build/, which reads `unrecorded` and refuses nothing.
+plant_candidate "Chesso $head_sha smoke"
+if [[ -n "$(git -C "$tmp" status --porcelain)" ]] || [[ -e "$tmp/build/CMakeCache.txt" ]]; then
+  fail "24 precondition: the tree is not clean, or build/ already holds a cache"; show
+fi
+for entry in "CMAKE_BUILD_TYPE:STRING=Debug|CMAKE_BUILD_TYPE 'Debug'" \
+  "CMAKE_BUILD_TYPE:STRING=RelWithDebInfo|CMAKE_BUILD_TYPE 'RelWithDebInfo'" \
+  "CMAKE_BUILD_TYPE:STRING=|CMAKE_BUILD_TYPE ''" \
+  "CMAKE_CXX_FLAGS:STRING=-pg|CMAKE_CXX_FLAGS '-pg'" \
+  "SANITIZER:BOOL=ON|SANITIZER 'ON'" \
+  "CHESSO_PGO:STRING=use|CHESSO_PGO 'use'"; do
+  printf '%s\n' "${entry%%|*}" > "$tmp/build/CMakeCache.txt"
+  expect_refused "24 (${entry%%|*})" "build/ is configured ${entry#*|}"
+done
+printf 'CMAKE_BUILD_TYPE:STRING=Release\nCMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-13\nCMAKE_CXX_FLAGS:STRING=\nSANITIZER:BOOL=OFF\nCHESSO_PGO:STRING=off\n' \
+  > "$tmp/build/CMakeCache.txt"
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x 'build       type Release  cxx /usr/bin/g++-13' "$tmp/out.txt"; then
+  fail "24 (control): a plain Release build/ did not play with its build type and compiler on the banner"; show
+fi
+rm -f "$tmp/build/CMakeCache.txt" "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" ]] \
+   || ! grep -q -x 'build       type unrecorded  cxx unrecorded' "$tmp/out.txt"; then
+  fail "24 (no cache): build/ with no cache did not play with 'unrecorded' on the banner"; show
+fi
+
+# 25. A candidate older than a file under src/, cmake/ or CMakeLists.txt is
+#     refused before a game, with the command that clears it under Ninja
+#     (S361): built, then edited, its stamp and `git diff HEAD` agree, as an
+#     ignored or untracked source leaves them. Times set outright, in order.
+plant_candidate "Chesso $head_sha smoke"
+mkdir -p "$tmp/src"
+echo "int edited = 1;" > "$tmp/src/edited.cpp"
+touch -t 202201010000 "$tmp/build/src/chesso"
+touch -t 202301010000 "$tmp/src/edited.cpp"
+if [[ ! "$tmp/src/edited.cpp" -nt "$tmp/build/src/chesso" ]]; then
+  fail "25 precondition: the source is not newer than the binary"
+fi
+expect_refused "25 (a source newer than the binary)" \
+  "src/edited.cpp is newer than .*; rebuild it with 'cmake --build build --clean-first' and run again"
+touch -t 202401010000 "$tmp/build/src/chesso"
+rm -f "$tmp/fastchess_args"
+status="$(run_sandbox)"
+if [[ ! -r "$tmp/fastchess_args" ]]; then
+  fail "25 (control): a binary newer than every source did not play"; show
+fi
+rm -rf "$tmp/src"
 
 # Cases 22 and 23 (S371). fastchess ends its engines when it finishes, stops
 # on an exception or catches SIGINT, and on nothing else: on 2026-12-02 a

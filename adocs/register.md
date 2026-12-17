@@ -449,7 +449,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 
 ## Steps
 
-444 step files, S001 to S468: 386 done, 3 current, 55 todo; 24 ids with no file. 50 done stamps open with no date.
+444 step files, S001 to S468: 387 done, 3 current, 54 todo; 24 ids with no file. 50 done stamps open with no date.
 
 | id | state | done | goal |
 |---|---|---|---|
@@ -813,7 +813,7 @@ No entry: DEC-336 to DEC-340, DEC-425 to DEC-439 (20 ids).
 | S358 | done | 2026-12-06 | every finished run under `.tuning/` that a record names is in the owner's archive under DEC-235... |
 | S359 | done | 2026-12-06 | `tools/gate.sh` refuses the commit after a verdict until `plan.md`'s standing and cost sections... |
 | S360 | todo | - | the network's agent lane has its steps: each building step of the proposal's section 6 is a step... |
-| S361 | todo | - | `fastchess.sh` decides "this is an A/A" from what reaches the binary and refuses a candidate... |
+| S361 | done | 2026-12-17 | `fastchess.sh` decides "this is an A/A" from what reaches the binary and refuses a candidate... |
 | S362 | done | 2026-12-01 | `tools/gate.sh`'s own test fails when the gate stops doing its job, and the gate asks what it is... |
 | S363 | todo | - | a match stopped under DEC-362 is resumed by the harness, with the binaries it started with and... |
 | S364 | done | 2026-12-05 | `tools/spsa_driver.py run` never continues another run's trajectory or engine by accident, and... |

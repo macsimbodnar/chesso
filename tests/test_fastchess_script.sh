@@ -2,7 +2,7 @@
 #
 # Smoke test for fastchess.sh. S035, closing 2026-08-13_adversarial-F01.
 #
-# Forty-three properties. The second is the one that stops F01 recurring; 3 to 8
+# Forty-eight properties. The second is the one that stops F01 recurring; 3 to 8
 # are the default reference and the A/A guard -- the trap S160 disarmed and the
 # defects its own first attempt shipped, each one reproduced before it was
 # fixed; 9 to 11 are S198's seed, PGN fields and fixed-rounds mode; 12 to 15
@@ -14,7 +14,9 @@
 # in that order; 27 to 29 are S256's candidate name; 30 and 31 are S272's
 # bare-FEN relay; 32 is S273's branch padding; 33 to 40 are S284's pair and
 # cap from the environment; 41 is S371's engines left by a fastchess killed by
-# a signal; 42 and 43 are S356's build stamp, held as rating.sh holds its own:
+# a signal; 42 and 43 are S356's build stamp, held as rating.sh holds its own;
+# 44 to 46 are S361's: what makes HEAD against HEAD an A/A, and the build
+# settings a side is played with:
 #
 #   1. the script reaches the `fastchess` invocation
 #   2. a script that aborts before that point exits non-zero
@@ -109,6 +111,25 @@
 #      test, either way: a `-dirty` binary beside an untracked file only, and
 #      a clean binary beside a tracked edit, are refused; a staged edit with a
 #      `-dirty` binary plays (S356)
+#  44. with REF unset, a tree whose change reaches no binary -- an untracked
+#      note, an edited tracked document -- is refused as the A/A it is, and
+#      AA=1 plays it as one; a change under src/, cmake/ or CMakeLists.txt,
+#      tracked or not, plays (S361)
+#  45. a working-tree candidate whose build/ is not a plain Release build --
+#      another build type, an empty one, extra CMAKE_CXX_FLAGS, SANITIZER or
+#      CHESSO_PGO -- is refused by name; a plain one plays with its build type
+#      and compiler on the `build` line; under CAND build/ is not asked; a
+#      refused run leaves no output directory (S361)
+#  46. a cached reference whose cache is not a plain Release build, names
+#      another compiler or release flags than the candidate's, or whose
+#      compiler's version line is absent or changed, is rebuilt, configured
+#      Release with the candidate's compiler and flags (S361)
+#  47. two sides whose commits differ only outside src/, cmake/ and
+#      CMakeLists.txt are an A/A for every REF, CAND or not (S361)
+#  48. a working-tree candidate older than a file under src/, cmake/ or
+#      CMakeLists.txt is refused before anything is written, even where its
+#      stamp and `git diff HEAD` agree, with a command that clears it under
+#      Ninja whatever the file is (S361)
 #
 # No game is played and no engine is compiled. `fastchess` is a stub on PATH,
 # the candidate and the reference are one-line shell scripts, and the whole run
@@ -126,8 +147,8 @@
 #
 # The part is all (the default), refs, builds, sides or bounds. Four ctest
 # entries share this file, one a part, each under the fast label's 60 s:
-# `refs` runs cases 1 to 11, `builds` 12 to 21, `sides` 22 to 31, 42 and 43,
-# `bounds` 32 to 41, each part keeping its cases' order. S440 split it so, as S415 split
+# `refs` runs cases 1 to 11 and 44, `builds` 12 to 21, 45 and 46, `sides` 22
+# to 31, 42 and 43, `bounds` 32 to 41, each part keeping its cases' order. S440 split it so, as S415 split
 # the gate test, because the whole file took 85 to 89 s on the MacBook, with
 # its sandbox commits signed, against the entry's 60 (S403's R4). Case 1's run
 # is read by cases 12, 13, 18, 23, 30 and 32 as well, so a part that runs one
@@ -161,13 +182,13 @@ fail()
 
 # Each part and its cases, in the order `all` runs them.
 fastchess_parts=(
-  "refs|1 2 3 4 5 6 7 8 9 10 11"
-  "builds|12 13 14 15 16 17 18 19 20 21"
+  "refs|1 2 3 4 5 6 7 8 9 10 11 44 47"
+  "builds|12 13 14 15 16 17 18 19 20 21 45 46 48"
   "sides|22 23 24 25 26 27 28 29 30 31 42 43"
   "bounds|32 33 34 35 36 37 38 39 40 41"
 )
 # The highest case number; the split's guard and the summary read it.
-last_case=43
+last_case=48
 part_cases=""
 part_names=""
 for row in "${fastchess_parts[@]}"; do
@@ -316,8 +337,9 @@ STUB
 
   # Two commits over one tracked file, and a reference build for each.
   #
-  # Tracked, because case 3 needs a working tree that differs from HEAD and the
-  # script asks `git diff --quiet HEAD`, which untracked files never answer.
+  # Tracked, because a case needs a working tree that differs from HEAD in a
+  # way `git diff --quiet HEAD`, the stamp's test, answers; untracked files
+  # never answer it.
   #
   # Two of them, because case 5 needs a reference whose commit date differs from
   # HEAD's -- with every case at ref == HEAD, printing HEAD's date on the
@@ -336,19 +358,28 @@ STUB
   # repositories, with git's warning, where the real run never sees them.
   git -C "$tmp" init -q
   : > "$tmp/tracked.txt"
+  # A tracked source under src/, one of the paths fastchess.sh reads as
+  # reaching the binary: a case that plays HEAD's own tree against HEAD edits
+  # it, since a change elsewhere is an A/A (S361).
+  mkdir -p "$tmp/src"
+  echo "int engine = 1;" > "$tmp/src/engine.cpp"
   printf 'build\n.ref-builds\n' > "$tmp/.gitignore"
   # Everything the harness itself writes at the top of the sandbox -- the
   # script copy, stubs, book, out.txt, the stubs' records -- is untracked, and
   # since S256's fast check an untracked file makes the tree dirty, as it makes
   # the build differ. Excluded locally, so only what a case creates on purpose
-  # (a `*.cpp`) counts, and `.gitignore` itself stays the real one's shape.
-  printf '/*\n!/.gitignore\n!/tracked.txt\n!/*.cpp\n' > "$tmp/.git/info/exclude"
-  git -C "$tmp" add tracked.txt .gitignore
+  # (a `*.cpp`, or a file under src/) counts, and `.gitignore` itself stays the
+  # real one's shape.
+  printf '/*\n!/.gitignore\n!/tracked.txt\n!/*.cpp\n!/src/\n' > "$tmp/.git/info/exclude"
+  git -C "$tmp" add tracked.txt .gitignore src/engine.cpp
   GIT_COMMITTER_DATE="2020-01-02T03:04:05 +0000" \
     git -C "$tmp" -c user.email=smoke@example.invalid -c user.name=smoke \
       commit -q -m "smoke, parent"
+  # The second commit changes src/ too, so a run of HEAD against HEAD~1 has a
+  # change that reaches the binary and is not an A/A (case 47).
   echo second >> "$tmp/tracked.txt"
-  git -C "$tmp" add tracked.txt
+  echo "int second = 2;" >> "$tmp/src/engine.cpp"
+  git -C "$tmp" add tracked.txt src/engine.cpp
   git -C "$tmp" -c user.email=smoke@example.invalid -c user.name=smoke \
     commit -q -m "smoke, head"
 
@@ -472,14 +503,21 @@ fi
 # script hands it the candidate's CHESSO_ARCH and CHESSO_TUNE, and a rebuilt
 # worktree that did not record them would be judged stale again on the next
 # run -- a rebuild every time. Case 21 reads this file back.
+# Case 46 reads the build type, the compiler and its release flags back too.
 arch=native
 tune=OFF
+type=""
+cxx=""
+flags_release=""
 build=""
 prev=""
 for arg in "$@"; do
   case "$arg" in
     -DCHESSO_ARCH=*) arch="${arg#-DCHESSO_ARCH=}" ;;
     -DCHESSO_TUNE=*) tune="${arg#-DCHESSO_TUNE=}" ;;
+    -DCMAKE_BUILD_TYPE=*) type="${arg#-DCMAKE_BUILD_TYPE=}" ;;
+    -DCMAKE_CXX_COMPILER=*) cxx="${arg#-DCMAKE_CXX_COMPILER=}" ;;
+    -DCMAKE_CXX_FLAGS_RELEASE=*) flags_release="${arg#-DCMAKE_CXX_FLAGS_RELEASE=}" ;;
   esac
   [ "$prev" = "-B" ] && build="$arg"
   prev="$arg"
@@ -488,6 +526,9 @@ if [ -n "$build" ]; then
   mkdir -p "$build"
   printf 'CHESSO_ARCH:STRING=%s\nCHESSO_TUNE:BOOL=%s\n' "$arch" "$tune" \
     > "$build/CMakeCache.txt"
+  [ -z "$type" ] || printf 'CMAKE_BUILD_TYPE:STRING=%s\n' "$type" >> "$build/CMakeCache.txt"
+  [ -z "$cxx" ] || printf 'CMAKE_CXX_COMPILER:FILEPATH=%s\n' "$cxx" >> "$build/CMakeCache.txt"
+  [ -z "$flags_release" ] || printf 'CMAKE_CXX_FLAGS_RELEASE:STRING=%s\n' "$flags_release" >> "$build/CMakeCache.txt"
 fi
 exit 0
 STUB
@@ -501,6 +542,14 @@ exit 1
 STUB
   fi
   chmod +x "$tmp/stub/cmake"
+}
+
+# A compiler that answers `--version` with the line given, at stub/c++, and
+# nothing else: what ref_cache_ok asks of a cache's compiler (cases 45, 46).
+stub_cxx()
+{
+  printf '#!/bin/sh\necho "%s"\necho "second line"\n' "$2" > "$1/stub/c++"
+  chmod +x "$1/stub/c++"
 }
 
 # Runs the sandboxed script and prints its exit status. Output lands in
@@ -745,11 +794,12 @@ fi
 # the banner is all a run's reader has, and it pins the commit date beside each
 # sha -- a sha pair alone never showed how far apart the two sides were.
 #
-# The tracked file is modified first: REF unset on a clean tree is case 4's
-# refusal, so without a real diff this case would assert on the wrong path.
+# A tracked source is modified first: REF unset on a clean tree is case 4's
+# refusal, and since S361 so is a change that reaches no binary (case 44), so
+# without a real diff under src/ this case would assert on the wrong path.
 if in_part 3; then
 default_dir="$(make_sandbox "$script_under_test")"
-echo change >> "$default_dir/tracked.txt"
+echo change >> "$default_dir/src/engine.cpp"
 default_sha="$(git -C "$default_dir" rev-parse --short HEAD)"
 stub_engine "$default_dir/build/src/chesso" "$default_sha-dirty" working-tree
 default_status="$(run_sandbox "$default_dir")"
@@ -1551,8 +1601,8 @@ fi
 # src/CMakeLists.txt globs `*.cpp` and an untracked file is in the build.
 if in_part 27; then
 wt_dir="$(make_sandbox "$script_under_test")"
-echo change >> "$wt_dir/tracked.txt"
-echo "int untracked_source = 1;" > "$wt_dir/untracked_source.cpp"
+echo change >> "$wt_dir/src/engine.cpp"
+echo "int untracked_source = 1;" > "$wt_dir/src/untracked_source.cpp"
 wt_head="$(git -C "$wt_dir" rev-parse --short HEAD)"
 stub_engine "$wt_dir/build/src/chesso" "$wt_head-dirty" working-tree
 wt_status="$(run_sandbox "$wt_dir")"
@@ -1575,7 +1625,7 @@ elif [[ "$(git hash-object --no-filters "$wt_diff")" != "$wt_hex"* ]]; then
 elif ! grep -qF "$wt_diff" "$wt_dir/out.txt"; then
   fail "dirty working tree: the banner does not say where the diff is"
   show "$wt_dir"
-elif git -C "$wt_dir" ls-files --error-unmatch untracked_source.cpp > /dev/null 2>&1; then
+elif git -C "$wt_dir" ls-files --error-unmatch src/untracked_source.cpp > /dev/null 2>&1; then
   fail "dirty working tree: taking the diff staged a file in the real index"
   show "$wt_dir"
 else
@@ -1591,9 +1641,9 @@ else
     fail "dirty working tree: the extract the diff is applied in is inside a git checkout, git finds $wt_found from $wt_apply"
   elif ! (cd "$wt_apply" && GIT_CEILING_DIRECTORIES="$wt_ceiling" git apply --binary "$wt_diff") > "$wt_apply.err" 2>&1; then
     fail "dirty working tree: the saved diff does not apply to HEAD: $(cat "$wt_apply.err")"
-  elif ! cmp -s "$wt_apply/tracked.txt" "$wt_dir/tracked.txt"; then
+  elif ! cmp -s "$wt_apply/src/engine.cpp" "$wt_dir/src/engine.cpp"; then
     fail "dirty working tree: the saved diff does not rebuild the tracked change"
-  elif ! cmp -s "$wt_apply/untracked_source.cpp" "$wt_dir/untracked_source.cpp"; then
+  elif ! cmp -s "$wt_apply/src/untracked_source.cpp" "$wt_dir/src/untracked_source.cpp"; then
     fail "dirty working tree: the saved diff leaves out an untracked source file"
   fi
   rm -rf "$wt_apply" "$wt_apply.err"
@@ -1625,9 +1675,12 @@ fi
 #     `cand-<HEAD>` -- a sha that is not what played (S256 fast check).
 if in_part 29; then
 untracked_dir="$(make_sandbox "$script_under_test")"
-echo "int only_untracked = 1;" > "$untracked_dir/untracked_source.cpp"
-untracked_status="$(run_sandbox "$untracked_dir")"
+echo "int only_untracked = 1;" > "$untracked_dir/src/untracked_source.cpp"
 untracked_head="$(git -C "$untracked_dir" rev-parse --short HEAD)"
+# Rebuilt after the file, as case 48 requires; the stamp's test does not see
+# an untracked file, so it stays clean.
+stub_engine "$untracked_dir/build/src/chesso" "$untracked_head" working-tree
+untracked_status="$(run_sandbox "$untracked_dir")"
 
 if ((untracked_status != 0)); then
   fail "untracked-only tree: the script exited $untracked_status"
@@ -1635,7 +1688,7 @@ if ((untracked_status != 0)); then
 elif ! grep -qE "^name=cand-$untracked_head\+[0-9a-f]{12}\$" "$untracked_dir/fastchess_args"; then
   fail "untracked-only tree: the engine is not named cand-$untracked_head+<12 hex>"
   show "$untracked_dir"
-elif ! grep -q 'untracked_source.cpp' "$untracked_dir/out/candidate.diff" 2> /dev/null; then
+elif ! grep -q 'src/untracked_source.cpp' "$untracked_dir/out/candidate.diff" 2> /dev/null; then
   fail "untracked-only tree: the saved diff does not carry the untracked source"
   show "$untracked_dir"
 fi
@@ -2362,8 +2415,273 @@ if [[ ! -e "$stamp_dir/fastchess_invoked" ]] || ((stamp_status != 0)); then
 fi
 fi
 
+# 44. HEAD against HEAD is an A/A whatever else the tree holds (S361).
+#
+# The guard asked whether the tree was HEAD's, so one file that reaches no
+# binary -- an untracked note, an edited document -- stood it down, and HEAD
+# played HEAD as an SPRT named `cand-<HEAD>+<hex>`
+# (2026-12-01_tools_methods-F01). It now asks whether the change touches
+# src/, cmake/ or CMakeLists.txt. REF is unset throughout; each sandbox's
+# exclude lets adocs/, cmake/ and CMakeLists.txt be seen, as in the tree.
+if in_part 44; then
+aa_note_dir="$(make_sandbox "$script_under_test")"
+printf '!/adocs/\n!/cmake/\n!/CMakeLists.txt\n' >> "$aa_note_dir/.git/info/exclude"
+mkdir -p "$aa_note_dir/adocs"
+echo note > "$aa_note_dir/adocs/note.md"
+if [[ "$(git -C "$aa_note_dir" status --porcelain)" != "?? adocs/" ]]; then
+  fail "44 precondition: the sandbox is not one untracked note on HEAD"
+fi
+aa_note_status="$(run_sandbox "$aa_note_dir")"
+expect_refused "44 (an untracked note)" "$aa_note_dir" "$aa_note_status" \
+  "which reach no binary: adocs/note.md, so both sides are the same build"
+if [[ -e "$aa_note_dir/out" ]]; then
+  fail "44 (an untracked note): the refused run created its output directory"
+fi
+
+# A tracked document edited and build/ rebuilt after it, so the stamp reads
+# `-dirty` and S356's check passes it: the audit's case 2.
+rm -rf "$aa_note_dir/adocs"
+echo change >> "$aa_note_dir/tracked.txt"
+aa_note_head="$(git -C "$aa_note_dir" rev-parse --short HEAD)"
+stub_engine "$aa_note_dir/build/src/chesso" "$aa_note_head-dirty" working-tree
+if git -C "$aa_note_dir" diff --quiet HEAD; then
+  fail "44 precondition: the tracked edit does not make the tree dirty"
+fi
+aa_note_status="$(run_sandbox "$aa_note_dir")"
+expect_refused "44 (an edited document)" "$aa_note_dir" "$aa_note_status" \
+  "which reach no binary: tracked.txt, so both sides are the same build"
+
+# AA=1 plays it, and says why it is one.
+aa_note_status="$(run_sandbox "$aa_note_dir" "" 1)"
+if [[ ! -e "$aa_note_dir/fastchess_invoked" ]] || ((aa_note_status != 0)); then
+  fail "44 (AA=1): an A/A asked for by name was refused (exit $aa_note_status)"
+  show "$aa_note_dir"
+elif ! grep -q 'A/A CALIBRATION: both sides are .* with no change that reaches the binary' "$aa_note_dir/out.txt"; then
+  fail "44 (AA=1): the run does not say its tree's change reaches no binary"
+  show "$aa_note_dir"
+fi
+
+# The controls: one new file in each path the list names, untracked, plays.
+for input in src/extra.cpp cmake/extra.cmake CMakeLists.txt; do
+  rm -rf "$aa_note_dir/fastchess_invoked" "$aa_note_dir/out" "$aa_note_dir/src/extra.cpp" \
+    "$aa_note_dir/cmake" "$aa_note_dir/CMakeLists.txt"
+  mkdir -p "$aa_note_dir/cmake"
+  echo "# $input" > "$aa_note_dir/$input"
+  stub_engine "$aa_note_dir/build/src/chesso" "$aa_note_head-dirty" working-tree
+  aa_note_status="$(run_sandbox "$aa_note_dir")"
+  if [[ ! -e "$aa_note_dir/fastchess_invoked" ]] || ((aa_note_status != 0)); then
+    fail "44 (control, $input): a change that reaches the binary was refused (exit $aa_note_status)"
+    show "$aa_note_dir"
+  fi
+done
+fi
+
+# 45. The candidate is a plain Release build, or the run is refused (S361).
+#
+# The reference is configured Release with build/'s arch and tune, and nothing
+# read build/'s build type, flags, sanitizer or PGO, so a build/ that was not
+# Release played a Release reference with nothing on the banner
+# (2026-12-01_tools_methods-F02). A RelWithDebInfo or a `-pg` moves speed by a
+# few percent, the size of effect {0, 5} decides. Each setting is refused by
+# its name; a cache that records none of them reads `unrecorded` (case 23).
+if in_part 45; then
+type_dir="$(make_sandbox "$script_under_test")"
+# A tree with a change under src/, built: a run that got past the refusal
+# would make its output directory and write candidate.diff into it.
+echo "int third = 3;" >> "$type_dir/src/engine.cpp"
+stub_engine "$type_dir/build/src/chesso" "$(git -C "$type_dir" rev-parse --short HEAD)-dirty" working-tree
+for entry in "CMAKE_BUILD_TYPE:STRING=Debug|CMAKE_BUILD_TYPE 'Debug'" \
+  "CMAKE_BUILD_TYPE:STRING=RelWithDebInfo|CMAKE_BUILD_TYPE 'RelWithDebInfo'" \
+  "CMAKE_BUILD_TYPE:STRING=|CMAKE_BUILD_TYPE ''" \
+  "CMAKE_CXX_FLAGS:STRING=-pg|CMAKE_CXX_FLAGS '-pg'" \
+  "SANITIZER:BOOL=ON|SANITIZER 'ON'" \
+  "CHESSO_PGO:STRING=use|CHESSO_PGO 'use'"; do
+  printf 'CHESSO_ARCH:STRING=native\nCHESSO_TUNE:BOOL=OFF\n%s\n' "${entry%%|*}" > "$type_dir/build/CMakeCache.txt"
+  rm -rf "$type_dir/fastchess_invoked" "$type_dir/out"
+  type_status="$(run_sandbox "$type_dir" HEAD~1)"
+  expect_refused "45 (${entry%%|*})" "$type_dir" "$type_status" "build/ is configured ${entry#*|}"
+  if [[ -e "$type_dir/out" ]]; then
+    fail "45 (${entry%%|*}): the refused run left its output directory"
+  fi
+done
+
+# The control: a plain Release build names its type and compiler. The cached
+# references record the same compiler and its version, so neither is rebuilt
+# (case 46).
+stub_cxx "$type_dir" "stub c++ 1.0"
+printf 'CHESSO_ARCH:STRING=native\nCHESSO_TUNE:BOOL=OFF\nCMAKE_BUILD_TYPE:STRING=Release\nCMAKE_CXX_COMPILER:FILEPATH=%s\nCMAKE_CXX_FLAGS:STRING=\nSANITIZER:BOOL=OFF\nCHESSO_PGO:STRING=off\n' \
+  "$type_dir/stub/c++" > "$type_dir/build/CMakeCache.txt"
+for type_ref in "$type_dir"/.ref-builds/*/build; do
+  echo "CMAKE_CXX_COMPILER:FILEPATH=$type_dir/stub/c++" >> "$type_ref/CMakeCache.txt"
+  echo "stub c++ 1.0" > "$type_ref/chesso_cxx_version.txt"
+done
+rm -rf "$type_dir/fastchess_invoked" "$type_dir/out"
+type_status="$(run_sandbox "$type_dir" HEAD~1)"
+if [[ ! -e "$type_dir/fastchess_invoked" ]] || ((type_status != 0)); then
+  fail "45 (control): a plain Release build/ was refused (exit $type_status)"
+  show "$type_dir"
+elif ! grep -qxF "build      type Release  cxx $type_dir/stub/c++" "$type_dir/out.txt" \
+  || ! grep -qx 'config     arch native  tune off' "$type_dir/out.txt"; then
+  fail "45 (control): the build line does not name the build type and the compiler, or config changed"
+  show "$type_dir"
+fi
+
+# Under CAND build/ is not played, so its build type refuses nothing.
+printf 'CHESSO_ARCH:STRING=native\nCHESSO_TUNE:BOOL=OFF\nCMAKE_BUILD_TYPE:STRING=Debug\n' > "$type_dir/build/CMakeCache.txt"
+rm -f "$type_dir/fastchess_invoked"
+type_status="$(CAND=HEAD~1 run_sandbox "$type_dir" HEAD)"
+if [[ ! -e "$type_dir/fastchess_invoked" ]] || ((type_status != 0)); then
+  fail "45 (CAND): a Debug build/, which a CAND run does not play, refused the run (exit $type_status)"
+  show "$type_dir"
+fi
+fi
+
+# 46. A cached reference is asked what the candidate is asked (S361).
+#
+# ref_cache_ok judged a cached reference on arch and tune alone. It now also
+# rebuilds one whose cache is not a plain Release build, names another compiler
+# or release flags than build/'s, or whose compiler no longer answers the
+# version line kept beside the build, and build_ref configures it with build/'s
+# compiler and flags and keeps the line, so the judgement holds on the next
+# run. Each cache below differs from the control by one thing.
+if in_part 46; then
+ref_plain='CHESSO_ARCH:STRING=native\nCHESSO_TUNE:BOOL=OFF\nCMAKE_BUILD_TYPE:STRING=Release\nCMAKE_CXX_FLAGS:STRING=\nSANITIZER:BOOL=OFF\nCHESSO_PGO:STRING=off\n'
+for entry in "" "CMAKE_BUILD_TYPE:STRING=Debug" "CMAKE_CXX_FLAGS:STRING=-pg" \
+  "SANITIZER:BOOL=ON" "CHESSO_PGO:STRING=generate" "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/clang++" \
+  "CMAKE_CXX_FLAGS_RELEASE:STRING=-O2" "version changed" "version absent"; do
+  ref_type_dir="$(make_sandbox "$script_under_test")"
+  stub_cmake "$ref_type_dir" ok
+  stub_cxx "$ref_type_dir" "stub c++ 1.0"
+  ref_type_cxx="$ref_type_dir/stub/c++"
+  ref_type_sha="$(git -C "$ref_type_dir" rev-parse --short HEAD~1)"
+  ref_type_build="$ref_type_dir/.ref-builds/$ref_type_sha/build"
+  ref_type_cache="$ref_type_build/CMakeCache.txt"
+  printf 'CMAKE_CXX_COMPILER:FILEPATH=%s\nCMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG\n' "$ref_type_cxx" \
+    >> "$ref_type_dir/build/CMakeCache.txt"
+  # The entry first: the cache's first line for a key is the one read.
+  {
+    [[ "$entry" != *:* ]] || echo "$entry"
+    printf "$ref_plain"
+    printf 'CMAKE_CXX_COMPILER:FILEPATH=%s\nCMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG\n' "$ref_type_cxx"
+  } > "$ref_type_cache"
+  echo "stub c++ 1.0" > "$ref_type_build/chesso_cxx_version.txt"
+  ref_type_line="stub c++ 1.0"
+  if [[ "$entry" == "version changed" ]]; then
+    stub_cxx "$ref_type_dir" "stub c++ 2.0"
+    ref_type_line="stub c++ 2.0"
+  elif [[ "$entry" == "version absent" ]]; then
+    rm "$ref_type_build/chesso_cxx_version.txt"
+  fi
+  ref_type_status="$(run_sandbox "$ref_type_dir" HEAD~1)"
+  if [[ -z "$entry" ]]; then
+    if ((ref_type_status != 0)) || [[ -e "$ref_type_dir/cmake_invoked" ]]; then
+      fail "46 (control): a plain Release reference with the candidate's compiler was rebuilt, or the run failed (exit $ref_type_status)"
+      show "$ref_type_dir"
+    fi
+  elif ((ref_type_status != 0)); then
+    fail "46 ($entry): the script exited $ref_type_status"
+    show "$ref_type_dir"
+  elif ! grep -q -x -- "fresh-build $ref_type_sha" "$ref_type_dir/fastchess_engines"; then
+    fail "46 ($entry): a cached reference built so was played unrebuilt"
+    show "$ref_type_dir"
+  elif ! grep -q -x 'CMAKE_BUILD_TYPE:STRING=Release' "$ref_type_cache" \
+    || ! grep -q -x -F "CMAKE_CXX_COMPILER:FILEPATH=$ref_type_cxx" "$ref_type_cache" \
+    || ! grep -q -x 'CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG' "$ref_type_cache" \
+    || [[ "$(cat "$ref_type_build/chesso_cxx_version.txt" 2> /dev/null)" != "$ref_type_line" ]]; then
+    fail "46 ($entry): the rebuilt reference was not configured Release with the candidate's compiler and flags, or does not keep its version line"
+    show "$ref_type_dir"
+  fi
+  rm -rf "$ref_type_dir"
+done
+fi
+
+# 47. Two sides that differ only outside build_inputs are an A/A for every REF
+#     (S361). The guard read the paths only when REF was HEAD, so a clean tree
+#     against REF=HEAD~1, with only a document committed between them, played
+#     the same code as an SPRT; so did CAND=HEAD REF=HEAD~1.
+if in_part 47; then
+docs_dir="$(make_sandbox "$script_under_test")"
+echo "a pre-registration" >> "$docs_dir/tracked.txt"
+git -C "$docs_dir" add tracked.txt
+git -C "$docs_dir" -c user.email=smoke@example.invalid -c user.name=smoke \
+  commit -q -m "smoke, a document"
+docs_head="$(git -C "$docs_dir" rev-parse --short HEAD)"
+stub_engine "$docs_dir/build/src/chesso" "$docs_head" working-tree
+if ! git -C "$docs_dir" diff --quiet HEAD~1 HEAD -- src cmake CMakeLists.txt \
+  || git -C "$docs_dir" diff --quiet HEAD~1 HEAD || [[ -n "$(git -C "$docs_dir" status --porcelain)" ]]; then
+  fail "47 precondition: HEAD~1 and HEAD do not differ in tracked.txt alone, or the tree is not clean"
+fi
+docs_status="$(run_sandbox "$docs_dir" HEAD~1)"
+expect_refused "47 (REF=HEAD~1, a clean tree)" "$docs_dir" "$docs_status" \
+  "the working tree and reference .* differ only in paths outside build_inputs .*: tracked.txt, so both sides are the same build"
+docs_status="$(CAND=HEAD run_sandbox "$docs_dir" HEAD~1)"
+expect_refused "47 (CAND=HEAD REF=HEAD~1)" "$docs_dir" "$docs_status" \
+  "candidate $docs_head and reference .* differ only in paths outside build_inputs .*: tracked.txt, so both sides are the same build"
+docs_status="$(run_sandbox "$docs_dir" HEAD~1 1)"
+if [[ ! -e "$docs_dir/fastchess_invoked" ]] || ((docs_status != 0)) \
+  || ! grep -q "A/A CALIBRATION: both sides are .* with no change that reaches the binary" "$docs_dir/out.txt"; then
+  fail "47 (AA=1): the A/A asked for by name was not played as one (exit $docs_status)"
+  show "$docs_dir"
+fi
+# The control: HEAD~2 differs in src/, so it plays.
+rm -f "$docs_dir/fastchess_invoked"
+stub_cmake "$docs_dir" ok
+docs_status="$(run_sandbox "$docs_dir" HEAD~2)"
+if [[ ! -e "$docs_dir/fastchess_invoked" ]] || ((docs_status != 0)); then
+  fail "47 (control, REF=HEAD~2): a reference that differs in src/ was refused (exit $docs_status)"
+  show "$docs_dir"
+fi
+fi
+
+# 48. A working-tree binary older than a build input is refused (S361). Built
+#     `-dirty`, then a second edit and no rebuild: the stamp and `git diff
+#     HEAD` agree, so S356's check passes it, and it played under a
+#     candidate.diff it does not hold. The command printed is --clean-first,
+#     the one a newer file that relinks nothing under Ninja still clears.
+if in_part 48; then
+stale_dir="$(make_sandbox "$script_under_test")"
+stale_head="$(git -C "$stale_dir" rev-parse --short HEAD)"
+echo "int first_edit = 1;" >> "$stale_dir/src/engine.cpp"
+stub_engine "$stale_dir/build/src/chesso" "$stale_head-dirty" working-tree
+touch -t 202001010000 "$stale_dir/build/src/chesso"
+echo "int second_edit = 2;" >> "$stale_dir/src/engine.cpp"
+if git -C "$stale_dir" diff --quiet HEAD || [[ ! "$stale_dir/src/engine.cpp" -nt "$stale_dir/build/src/chesso" ]]; then
+  fail "48 precondition: the tree is not dirty, or the source is not newer than the binary"
+fi
+stale_status="$(run_sandbox "$stale_dir" HEAD~1)"
+expect_refused "48 (a source newer than the binary)" "$stale_dir" "$stale_status" \
+  "src/engine.cpp is newer than .*; rebuild it with 'cmake --build build --clean-first' and run again"
+if [[ -e "$stale_dir/out" ]]; then
+  fail "48: the refused run left its output directory"
+fi
+# The rebuild clears it.
+stub_engine "$stale_dir/build/src/chesso" "$stale_head-dirty" working-tree
+stale_status="$(run_sandbox "$stale_dir" HEAD~1)"
+if [[ ! -e "$stale_dir/fastchess_invoked" ]] || ((stale_status != 0)); then
+  fail "48 (control): the rebuilt binary was refused (exit $stale_status)"
+  show "$stale_dir"
+fi
+# A newer file under cmake/ is refused the same way, and a binary made newer
+# than it, as --clean-first leaves it, plays. Times set outright, in order.
+mkdir -p "$stale_dir/cmake"
+echo "# a module" > "$stale_dir/cmake/extra.cmake"
+touch -t 202101010000 "$stale_dir/src/engine.cpp"
+touch -t 202201010000 "$stale_dir/build/src/chesso"
+touch -t 202301010000 "$stale_dir/cmake/extra.cmake"
+rm -rf "$stale_dir/fastchess_invoked" "$stale_dir/out"
+stale_status="$(run_sandbox "$stale_dir" HEAD~1)"
+expect_refused "48 (a cmake/ file newer than the binary)" "$stale_dir" "$stale_status" \
+  "cmake/extra.cmake is newer than .*; rebuild it with 'cmake --build build --clean-first' and run again"
+touch -t 202401010000 "$stale_dir/build/src/chesso"
+stale_status="$(run_sandbox "$stale_dir" HEAD~1)"
+if [[ ! -e "$stale_dir/fastchess_invoked" ]] || ((stale_status != 0)); then
+  fail "48 (control, cmake/): a binary newer than every build input was refused (exit $stale_status)"
+  show "$stale_dir"
+fi
+fi
+
 # Each sandbox by name; a part made only its own cases' (S440).
-for sandbox in short_dir stamp_dir reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
+for sandbox in docs_dir stale_dir aa_note_dir type_dir short_dir stamp_dir reap_dir env_bounds_dir env_cap_dir s283_dir refusal_dir golden_dir \
   relay_dir nochess_dir badfen_dir noted_dir \
   pad_dir pad_ref_dir pad_cand_dir \
   wt_dir clean_wt_dir untracked_dir \
@@ -2387,4 +2705,4 @@ if [[ "$part" != all ]]; then
   echo "$script_under_test: part $part, cases${part_cases% } of the $last_case properties hold"
   exit 0
 fi
-echo "$script_under_test: $last_case properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, with neither set hands fastchess the argv it was handed before S284 in every mode, leaves no engine of a fastchess killed by a signal running, and refuses a stamp under 7 characters or a -dirty its own test does not bear out"
+echo "$script_under_test: $last_case properties hold -- reaches fastchess, aborts non-zero, defaults REF to HEAD, dates each side from its own commit, refuses a clean-tree A/A however the ref is spelled, honours AA=1, marks an abort with no git, prints and passes the seed, records nodes and time left, runs fixed rounds without an SPRT, passes TC and HASH through to the engines with their defaults intact, plays CAND's own build undecorated, refuses CAND at REF on a dirty tree, builds an uncached commit on either side, stops on a failed build before a game is played, adjudicates resignation two-sided, rebuilds a cached reference that is dirty, moved or configured differently while playing a valid one unbuilt, prints and propagates the candidate's configuration, refuses a side whose id name is another commit, voids a run on a crash and still marks it, reads the load average, names a working-tree candidate by HEAD and the blob of the diff it saved, plays both sides through a snapshot of the bare-FEN relay only when BARE_FEN=1, refuses that run without python-chess or with another value, voids it when the relay passed a position unrewritten, prints whether each side pads its branches, plays SPRT_BOUNDS and SPRT_ROUNDS as the pair and the cap of a run with no mode argument and prints both, refuses either beside a mode, beside ROUNDS or malformed, with neither set hands fastchess the argv it was handed before S284 in every mode, leaves no engine of a fastchess killed by a signal running, refuses a stamp under 7 characters or a -dirty its own test does not bear out, refuses HEAD against a tree whose change reaches no binary, refuses a candidate that is not a plain Release build and prints its build type and compiler, rebuilds a reference that is not one or whose compiler changed, refuses an A/A across commits that differ in nothing that reaches the binary, and refuses a binary older than a source"

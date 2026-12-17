@@ -499,10 +499,27 @@ if [[ -z "$cand_sha" ]]; then
   [[ "$wt_tree" == "$(git rev-parse 'HEAD^{tree}')" ]] || diff_status=1
 fi
 
-# CANDIDATE AND REFERENCE AT THE SAME COMMIT, NOTHING UNCOMMITTED, ARE THE SAME
-# ENGINE. An SPRT between identical engines does not return zero: it
-# random-walks until a bound is crossed by luck, and at --fast alpha 0.10 that
-# is one run in ten reporting a gain that does not exist.
+# CANDIDATE AND REFERENCE AT THE SAME COMMIT, NOTHING UNCOMMITTED THAT REACHES
+# THE BINARY, ARE THE SAME ENGINE. An SPRT between identical engines does not
+# return zero: it random-walks until a bound is crossed by luck, and at --fast
+# alpha 0.10 that is one run in ten reporting a gain that does not exist.
+#
+# WHAT REACHES THE BINARY is `build_inputs`: src/ (the embedded book,
+# src/openings.bin, included), cmake/ and CMakeLists.txt. The two sides' trees
+# -- the reference commit's, and the candidate commit's or the tree
+# candidate.diff is made of -- are compared path by path before anything is
+# written, for every REF, and when they differ in none of those paths the run
+# is an A/A whatever else differs. The sha equality is only the short way.
+# Until S361 any change stood the guard down: an untracked note, or a document
+# edited and the binary rebuilt `-dirty`, played HEAD against HEAD as an SPRT
+# named `cand-<HEAD>+<hex>` (2026-12-01_tools_methods-F01), and so did a
+# clean tree against REF=HEAD~1 with only a pre-registration commit between
+# them. Read from the trees and not by building here:
+# a build inside the script would make a launch a compile and race one in
+# progress, and it would not decide the question, since a document's edit
+# builds a `-dirty` binary of HEAD's code. A path the list misses refuses a
+# real change by name and costs a relaunch; a missed A/A costs a night and
+# records a false H0.
 #
 # The test is on state, not on who chose the reference. S160 asked whether REF
 # was passed, which let REF=<HEAD's own sha>, REF=master and REF=$(git rev-parse
@@ -516,31 +533,175 @@ fi
 # whatever the working tree holds, so a dirty tree must not rescue the run --
 # under the working-tree guard it would, and the run would be an unannounced
 # A/A between two copies of one commit.
+build_inputs="src cmake CMakeLists.txt"
 same_build=0
-if [[ -n "$cand_sha" ]]; then
-  if [[ "$cand_sha" == "$ref_sha" ]]; then
-    same_build=1
-  fi
-elif [[ "$ref_sha" == "$head_sha" ]] && ((diff_status == 0)); then
+aa_why=""
+aa_hint=""
+aa_sides="the commit $ref_sha"
+if [[ -n "$cand_sha" && "$cand_sha" == "$ref_sha" ]]; then
   same_build=1
+  aa_why="candidate $cand_sha and reference $ref_sha are the same commit"
+elif [[ -z "$cand_sha" && "$ref_sha" == "$head_sha" ]] && ((diff_status == 0)); then
+  same_build=1
+  aa_why="reference $ref_sha is HEAD and the tree is clean"
+  aa_sides="$ref_sha with a clean tree"
+else
+  if [[ -n "$cand_sha" ]]; then
+    cand_side_tree="$cand_sha"
+    cand_side="candidate $cand_sha"
+  else
+    cand_side_tree="$wt_tree"
+    cand_side="the working tree"
+  fi
+  # A path not in the list that does reach the binary is refused by name
+  # below, never played as an A/A unannounced; the failure branch is unread
+  # by the tests, which have no git that fails here alone.
+  reach_status=0
+  git diff-tree --quiet -r "$ref_sha" "$cand_side_tree" -- $build_inputs || reach_status=$?
+  case "$reach_status" in
+    0) same_build=1 ;;
+    1) ;;
+    *) fail "git diff-tree exited $reach_status, so whether the two sides differ in what reaches the binary is unknown" ;;
+  esac
+  if ((same_build == 1)); then
+    changed="$(git diff-tree -r --name-only "$ref_sha" "$cand_side_tree" \
+      | awk 'NR <= 3 { printf "%s%s", (NR > 1 ? ", " : ""), $0 } END { if (NR > 3) printf " and %d more", NR - 3 }')" \
+      || fail "git diff-tree failed, so the paths the two sides differ in are unknown"
+    aa_why="$cand_side and reference $ref_sha differ only in paths outside build_inputs ($build_inputs), which reach no binary: $changed"
+    aa_hint="; a path named here that does reach the binary belongs in build_inputs in fastchess.sh"
+    aa_sides="$ref_sha's build, with no change that reaches the binary"
+  fi
 fi
 
 if ((same_build == 1)); then
-  if [[ -n "$cand_sha" ]]; then
-    aa_why="candidate $cand_sha and reference $ref_sha are the same commit"
-  else
-    aa_why="reference $ref_sha is HEAD and the tree is clean"
-  fi
   [[ -n "${AA:-}" ]] \
-    || fail "$aa_why, so both sides are the same build and there is nothing to measure; change something, or set AA=1 to calibrate the harness against itself on purpose"
-  if [[ -n "$cand_sha" ]]; then
-    echo "A/A CALIBRATION: both sides are the commit $ref_sha, so this run"
-  else
-    echo "A/A CALIBRATION: both sides are $ref_sha with a clean tree, so this run"
-  fi
+    || fail "$aa_why, so both sides are the same build and there is nothing to measure; change something, or set AA=1 to calibrate the harness against itself on purpose$aa_hint"
+  echo "A/A CALIBRATION: both sides are $aa_sides, so this run"
   echo "                 measures the harness and not the engine. AA is set."
   echo
 fi
+
+# WHAT THE CANDIDATE WAS CONFIGURED AS, AND WHAT THE REFERENCE IS CONFIGURED
+# WITH. `build/` is whatever it was last configured as; the reference used to
+# be configured with bare defaults and never compared. They agreed by luck and
+# not by check -- cmake/arch.cmake defaults CHESSO_ARCH to `native`, so both
+# got -march=native on this machine -- and 11 of the 30 cached worktrees on
+# disk predate S104 and hold binaries with no hardware popcount, which S104
+# measured at +12.62 % nps on its own (2026-09-10 adversarial F06).
+#
+# One pair is read here and used twice: the banner prints it, and `build_ref`
+# both configures with it and judges a cached worktree against it. Configuring
+# with it is what keeps the judgement from looping -- a reference configured
+# with bare defaults and judged against `build/`'s would be stale on every run
+# and rebuilt on every run.
+#
+# The fallback is cmake's own default rather than a refusal, because `build/`
+# does not have to exist: under CAND neither side is the working tree.
+#
+# cache_value <cache> <key> [<absent>]: the entry's value, or <absent> when the
+# cache, or the entry, is not there. A cache cmake wrote records every key
+# below, an empty value included; the tests' stub caches record only some.
+cache_value()
+{
+  if [[ ! -r "$1" ]]; then
+    echo "${3-}"
+    return 0
+  fi
+  awk -v key="$2" -v absent="${3-}" 'index($0, key ":") == 1 {
+                     sub(/^[^=]*=/, "", $0); print $0; found = 1; exit
+                   }
+                   END { if (!found) print absent }' "$1" 2> /dev/null || true
+}
+
+# IS A BUILD A PLAIN RELEASE BUILD (S361, 2026-12-01_tools_methods-F02). The
+# reference is configured Release, and arch and tune were the only settings of
+# build/ anything read, so a Debug, RelWithDebInfo, `-pg` or sanitized build/
+# played a Release reference with nothing on the banner. A RelWithDebInfo or a
+# `-pg` moves speed by a few percent, which is the size of effect {0, 5}
+# decides. Prints what in the cache given is not plain Release -- the build
+# type, CMAKE_CXX_FLAGS, SANITIZER read as CMake reads a boolean, CHESSO_PGO --
+# and nothing when all four are, or are not recorded. tools/gate.sh asks
+# build/ the build type the same way; rating.sh carries this function too.
+not_plain_release()
+{
+  local type flags sanitizer pgo why=""
+  type="$(cache_value "$1" CMAKE_BUILD_TYPE unrecorded)"
+  case "$type" in
+    Release | unrecorded) ;;
+    *) why="CMAKE_BUILD_TYPE '$type'" ;;
+  esac
+  flags="$(cache_value "$1" CMAKE_CXX_FLAGS)"
+  [[ -z "$flags" ]] || why="$why${why:+, }CMAKE_CXX_FLAGS '$flags'"
+  sanitizer="$(cache_value "$1" SANITIZER)"
+  case "$(printf '%s' "$sanitizer" | tr '[:lower:]' '[:upper:]')" in
+    "" | OFF | NO | FALSE | N | 0) ;;
+    *) why="$why${why:+, }SANITIZER '$sanitizer'" ;;
+  esac
+  pgo="$(cache_value "$1" CHESSO_PGO)"
+  case "$pgo" in
+    "" | off) ;;
+    *) why="$why${why:+, }CHESSO_PGO '$pgo'" ;;
+  esac
+  echo "$why"
+}
+
+want_arch="native"
+want_tune="OFF"
+cand_cache="$repo/build/CMakeCache.txt"
+if [[ -r "$cand_cache" ]]; then
+  cache_arch="$(cache_value "$cand_cache" CHESSO_ARCH)"
+  cache_tune="$(cache_value "$cand_cache" CHESSO_TUNE)"
+  if [[ -n "$cache_arch" ]]; then want_arch="$cache_arch"; fi
+  if [[ -n "$cache_tune" ]]; then want_tune="$cache_tune"; fi
+fi
+# The compiler and its release flags are configured into the reference and
+# judged in it when build/ records them; empty, each commit's CMake picks its
+# own.
+want_cxx="$(cache_value "$cand_cache" CMAKE_CXX_COMPILER)"
+want_flags_release="$(cache_value "$cand_cache" CMAKE_CXX_FLAGS_RELEASE)"
+
+# The first line of `<compiler> --version`, which a built reference keeps
+# beside its cache: the path alone names no compiler once a package upgrade
+# replaces what it points at. No pipe, so no SIGPIPE under pipefail.
+cxx_version_file="chesso_cxx_version.txt"
+cxx_version()
+{
+  local out="" nl=$'\n'
+  out="$("$1" --version 2> /dev/null)" || out=""
+  echo "${out%%"$nl"*}"
+}
+
+# Asked of build/ only when build/ is what plays: under CAND a cached commit is
+# asked the same by ref_cache_ok, and a fresh one is configured plain Release.
+if [[ -z "$cand_sha" ]]; then
+  cand_why="$(not_plain_release "$cand_cache")"
+  [[ -z "$cand_why" ]] \
+    || fail "build/ is configured $cand_why ($cand_cache), and the reference is a plain Release build, so the two would differ by the build and not the change; remove build/ and configure it as DEV_MANUAL.md's Build section gives, rebuild and run again"
+
+  # A BINARY OLDER THAN A SOURCE IS NOT THE TREE'S, whatever its stamp says:
+  # built `-dirty`, then a second edit, and the stamp and `git diff HEAD` still
+  # agree while candidate.diff holds an edit the binary does not. As
+  # adocs/data/S426_sprt.sh asks it. A missing binary is refused below.
+  # --clean-first: Ninja relinks nothing for a newer cmake/ file, so it recurs.
+  if [[ -x "$candidate" ]]; then
+    stale_paths=()
+    for path in $build_inputs; do
+      [[ ! -e "$repo/$path" ]] || stale_paths+=("$repo/$path")
+    done
+    if ((${#stale_paths[@]} > 0)); then
+      newer="$(find "${stale_paths[@]}" -type f -newer "$candidate")" \
+        || fail "find failed, so whether a source is newer than $candidate is unknown"
+      nl=$'\n'
+      [[ -z "$newer" ]] \
+        || fail "${newer%%"$nl"*} is newer than $candidate, so the binary may not hold the tree's change; rebuild it with 'cmake --build build --clean-first' and run again"
+    fi
+  fi
+fi
+
+tune_label="off"
+case "$want_tune" in
+  [Oo][Nn] | 1 | [Tt][Rr][Uu][Ee] | [Yy][Ee][Ss]) tune_label="on" ;;
+esac
 
 stamp="$(date +%Y%m%d_%H%M%S)"
 
@@ -636,44 +797,6 @@ else
   cand_name="cand-$head_sha+$diff_hex"
 fi
 
-# WHAT THE CANDIDATE WAS CONFIGURED AS, AND WHAT THE REFERENCE IS CONFIGURED
-# WITH. `build/` is whatever it was last configured as; the reference used to
-# be configured with bare defaults and never compared. They agreed by luck and
-# not by check -- cmake/arch.cmake defaults CHESSO_ARCH to `native`, so both
-# got -march=native on this machine -- and 11 of the 30 cached worktrees on
-# disk predate S104 and hold binaries with no hardware popcount, which S104
-# measured at +12.62 % nps on its own (2026-09-10 adversarial F06).
-#
-# One pair is read here and used twice: the banner prints it, and `build_ref`
-# both configures with it and judges a cached worktree against it. Configuring
-# with it is what keeps the judgement from looping -- a reference configured
-# with bare defaults and judged against `build/`'s would be stale on every run
-# and rebuilt on every run.
-#
-# The fallback is cmake's own default rather than a refusal, because `build/`
-# does not have to exist: under CAND neither side is the working tree.
-cache_value()
-{
-  awk -v key="$2" 'index($0, key ":") == 1 {
-                     sub(/^[^=]*=/, "", $0); print $0; exit
-                   }' "$1" 2> /dev/null || true
-}
-
-want_arch="native"
-want_tune="OFF"
-cand_cache="$repo/build/CMakeCache.txt"
-if [[ -r "$cand_cache" ]]; then
-  cache_arch="$(cache_value "$cand_cache" CHESSO_ARCH)"
-  cache_tune="$(cache_value "$cand_cache" CHESSO_TUNE)"
-  if [[ -n "$cache_arch" ]]; then want_arch="$cache_arch"; fi
-  if [[ -n "$cache_tune" ]]; then want_tune="$cache_tune"; fi
-fi
-
-tune_label="off"
-case "$want_tune" in
-  [Oo][Nn] | 1 | [Tt][Rr][Uu][Ee] | [Yy][Ee][Ss]) tune_label="on" ;;
-esac
-
 # IS A CACHED WORKTREE STILL THE THING IT IS NAMED AFTER. It used to be played
 # whenever its binary existed, and nothing asked anything else of it: not that
 # the worktree is still at that commit, not that it is clean, not that it was
@@ -688,7 +811,8 @@ esac
 #   1. is it a worktree at all, and is it clean -- `git status --porcelain`
 #      empty, which `build/` does not disturb because .gitignore covers it;
 #   2. is it at <sha>;
-#   3. was it configured like the candidate.
+#   3. was it configured like the candidate: arch, tune and compiler, and a
+#      plain Release build (S361).
 #
 # Every reason goes to stderr: the caller captures this function's stdout, and
 # `build_ref`'s is the binary path.
@@ -701,7 +825,7 @@ ref_cache_ok()
 {
   local dir="$1" sha="$2"
   local cache="$dir/build/CMakeCache.txt"
-  local at cached_arch cached_tune
+  local at cached_arch cached_tune cached_why cached_cxx cached_flags kept_version now_version
 
   if ! git -C "$dir" rev-parse --is-inside-work-tree > /dev/null 2>&1; then
     echo "Cached reference $sha: $dir is not a git worktree." >&2
@@ -729,6 +853,39 @@ ref_cache_ok()
   if [[ "$cached_arch" != "$want_arch" || "$cached_tune" != "$want_tune" ]]; then
     echo "Cached reference $sha: built arch '$cached_arch' tune '$cached_tune', candidate is arch '$want_arch' tune '$want_tune'." >&2
     return 1
+  fi
+
+  cached_why="$(not_plain_release "$cache")"
+  if [[ -n "$cached_why" ]]; then
+    echo "Cached reference $sha: built $cached_why, not a plain Release build." >&2
+    return 1
+  fi
+
+  cached_cxx="$(cache_value "$cache" CMAKE_CXX_COMPILER)"
+  if [[ -n "$want_cxx" && "$cached_cxx" != "$want_cxx" ]]; then
+    echo "Cached reference $sha: built with '$cached_cxx', candidate with '$want_cxx'." >&2
+    return 1
+  fi
+
+  cached_flags="$(cache_value "$cache" CMAKE_CXX_FLAGS_RELEASE)"
+  if [[ -n "$want_flags_release" && "$cached_flags" != "$want_flags_release" ]]; then
+    echo "Cached reference $sha: built with release flags '$cached_flags', candidate with '$want_flags_release'." >&2
+    return 1
+  fi
+
+  # Asked only of a cache that names its compiler, as every cache cmake
+  # writes does; the tests' stub caches name none.
+  if [[ -n "$cached_cxx" ]]; then
+    if [[ ! -r "$dir/build/$cxx_version_file" ]]; then
+      echo "Cached reference $sha: no record of its compiler's version." >&2
+      return 1
+    fi
+    kept_version="$(< "$dir/build/$cxx_version_file")"
+    now_version="$(cxx_version "$cached_cxx")"
+    if [[ -z "$now_version" || "$kept_version" != "$now_version" ]]; then
+      echo "Cached reference $sha: built by '$kept_version', '$cached_cxx' is now '$now_version'." >&2
+      return 1
+    fi
   fi
 
   return 0
@@ -762,7 +919,7 @@ ref_cache_ok()
 build_ref()
 {
   local sha="$1"
-  local dir binary
+  local dir binary built_cxx
   dir="$(git rev-parse --show-toplevel)/.ref-builds/$sha" || return 1
   binary="$dir/build/src/chesso"
 
@@ -783,8 +940,9 @@ build_ref()
   if [[ ! -x "$binary" ]]; then
     echo "Building reference $sha ..." >&2
     git worktree add --detach "$dir" "$sha" > /dev/null || return 1
-    # Configured with the candidate's own arch and tune rather than with bare
-    # defaults, so the two sides of the match do not differ by those. They can
+    # Configured with the candidate's own arch, tune, compiler and release
+    # flags rather than with bare defaults, so the two sides of the match do not
+    # differ by those. They can
     # still differ by the build: each commit's own CMake decides the rest, and
     # a commit before S273 builds without the branch padding a later one
     # applies (cmake/arch.cmake) -- 1.5 to 3 % in single-process timings on the
@@ -794,6 +952,8 @@ build_ref()
     # there too.
     cmake -S "$dir" -B "$dir/build" -G Ninja \
       -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+      ${want_cxx:+"-DCMAKE_CXX_COMPILER=$want_cxx"} \
+      ${want_flags_release:+"-DCMAKE_CXX_FLAGS_RELEASE=$want_flags_release"} \
       -DCHESSO_ARCH="$want_arch" -DCHESSO_TUNE="$want_tune" > /dev/null \
       || return 1
     cmake --build "$dir/build" --target chesso \
@@ -802,6 +962,10 @@ build_ref()
     # exits 1, and it is the one a wrong target name or a moved output path
     # gives.
     [[ -x "$binary" ]] || return 1
+    built_cxx="$(cache_value "$dir/build/CMakeCache.txt" CMAKE_CXX_COMPILER)"
+    if [[ -n "$built_cxx" ]]; then
+      cxx_version "$built_cxx" > "$dir/build/$cxx_version_file" || return 1
+    fi
   fi
 
   echo "$binary"
@@ -955,7 +1119,7 @@ commit_date()
 # Whether a side's build pads branches off 32-byte boundaries, from the
 # CHESSO_BRANCH_PAD entry cmake/arch.cmake records in that build's cache since
 # S273. The padding alone moved single-process timings 1.5 to 3 % on the
-# workstation, and `config` above matches only arch and tune, so two sides can
+# workstation, and `config` above does not match the padding, so two sides can
 # differ in it -- a reference before S273 does -- and this is where that shows.
 # A cache with no entry is a commit whose CMake never padded.
 pad_state()
@@ -986,8 +1150,12 @@ fi
 echo "reference  $ref_sha  $(commit_date "$ref_sha")"
 # What the candidate was built as, which the reference is built to match. Two
 # shas say which commits were compared and nothing about whether the two
-# binaries were compiled for the same machine; this is the other half.
+# binaries were compiled for the same machine; this is the other half. The
+# `build` line is the candidate's own cache's build type and compiler,
+# `unrecorded` when it holds none (S361); a line of its own, because scripts
+# such as adocs/data/S126_boundary.sh match `config` whole.
 echo "config     arch $want_arch  tune $tune_label"
+echo "build      type $(cache_value "$cand_build_cache" CMAKE_BUILD_TYPE unrecorded)  cxx $(cache_value "$cand_build_cache" CMAKE_CXX_COMPILER unrecorded)"
 echo "padding    cand $(pad_state "$cand_build_cache")  ref $(pad_state "${reference%/src/chesso}/CMakeCache.txt")"
 echo "tc $tc  hash $hash  concurrency $concurrency of $all_cores cores"
 echo "book       $(basename "$book")"

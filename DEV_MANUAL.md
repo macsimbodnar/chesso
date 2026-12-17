@@ -3388,7 +3388,17 @@ source file included, and the real index is left as it was; on a clean tree the
 name is `cand-<HEAD>` and no diff is saved.
 Cases 42 and 43 (S356) refuse a side whose stamp is under 7 characters, empty
 included, and a `-dirty`, or its absence, that `git diff --quiet HEAD` in that
-side's tree does not bear out; each states its precondition first.
+side's tree does not bear out; each states its precondition first. Case 44
+(S361) refuses `HEAD` against a tree whose change reaches no binary and plays
+one new file under each of `src/`, `cmake/` and `CMakeLists.txt`; case 45
+refuses a `build/` that is not a plain Release build, setting by setting, and
+leaves no output directory; case 46 rebuilds a cached reference that is not
+one, names another compiler or release flags, or whose compiler's version line
+is absent or changed; case 47 refuses commits that differ only outside
+`build_inputs` for `REF=HEAD~1` and `CAND=HEAD`; case 48 refuses a binary older
+than a source its stamp cannot see, `src/` or `cmake/`, naming `--clean-first`.
+`test_audit_fastchess_candidate`, the audit's own test of F01 and F02, runs
+beside the four parts as it was written.
 Case 8's sandbox and the extract case 27 applies its diff in have no `.git` of
 their own, so each is used under `GIT_CEILING_DIRECTORIES` set to its parent's
 physical path, any inherited list kept after it, and is first shown, under
@@ -3414,8 +3424,8 @@ exited 0.
 
 Since S440 the file runs as four fast entries, one a part, as S415 split the
 gate test: its second argument, after the path of the script under test, is
-the part, `refs` (cases 1 to 11, the entry `test_fastchess_script`), `builds`
-(12 to 21, `test_fastchess_builds`), `sides` (22 to 31, 42
+the part, `refs` (cases 1 to 11, 44 and 47, the entry `test_fastchess_script`),
+`builds` (12 to 21, 45, 46 and 48, `test_fastchess_builds`), `sides` (22 to 31, 42
 and 43, `test_fastchess_sides`) or `bounds` (32 to 41, `test_fastchess_bounds`), and
 `all`, the default, runs every case, which is the form to run by hand
 against a past revision. The whole file took 85 to 89 s on the MacBook with
@@ -6210,6 +6220,7 @@ candidate  eaad88b  2026-08-22  + uncommitted changes
 diff       <repo>/.tuning/sprt_fast_20260822_101500/candidate.diff  blob 3f1c09d2a7b4
 reference  eaad88b  2026-08-22
 config     arch native  tune off
+build      type Release  cxx /usr/bin/c++
 padding    cand on  ref on
 ...
 id name    cand-eaad88b+3f1c09d2a7b4  Chesso eaad88b-dirty native
@@ -6231,13 +6242,24 @@ H1 in minutes whatever the change under test was, which is DEC-020 armed in the
 default of the per-change instrument: S160, closing
 `2026-08-22_adversarial-F02`. Two consequences worth knowing:
 
-- **Whenever the reference resolves to `HEAD` and nothing is uncommitted** both
-  sides are the same build, and the run is refused rather than played. An SPRT
-  between identical engines does not return zero; it random-walks until a bound
-  is crossed by luck, which at `--fast` alpha 0.10 is one run in ten reporting a
-  gain that does not exist. The test is on that state, not on whether `REF` was
-  passed: `REF=$(git rev-parse HEAD)`, `REF=master` and a saved runner script
-  that pins the sha it was written at all reach it.
+- **Whenever the two sides differ in nothing that reaches the binary** they are
+  the same build, and the run is refused rather than played. An SPRT between
+  identical engines does not return zero; it random-walks until a bound is
+  crossed by luck, which at `--fast` alpha 0.10 is one run in ten reporting a
+  gain that does not exist. The test is on that state, not on how `REF` or
+  `CAND` was spelled: `REF=$(git rev-parse HEAD)`, `REF=master` and a saved
+  runner script that pins the sha it was written at all reach it. What reaches
+  the binary is `build_inputs` in the script: `src/` (the embedded book
+  `src/openings.bin` with it), `cmake/` and `CMakeLists.txt`. The reference
+  commit's tree is compared with the candidate commit's, or with the tree
+  `candidate.diff` is made of, tracked and untracked alike, for every `REF`.
+  So an untracked note or an edited document beside `HEAD` is an A/A, and so is
+  a clean tree against `REF=HEAD~1` with only a pre-registration commit
+  between them; the refusal names up to three of the paths (S361,
+  `2026-12-01_tools_methods-F01`). Until S361 any change stood the guard down,
+  and HEAD played HEAD as an SPRT named `cand-<HEAD>+<hex>`. A path that
+  reaches the binary and is missing from the list is refused by name; add it to
+  `build_inputs`.
 - `AA=1` is how that match is asked for on purpose, and the run prints
   `A/A CALIBRATION` before the banner. It measures the harness — pairing,
   adjudication, forfeit rate, the variance floor concurrency leaves — and never
@@ -6332,17 +6354,47 @@ worktree and rebuilds it:
 - is it a git worktree, and is `git status --porcelain` empty (`build/` does
   not disturb that — `.gitignore` covers it);
 - is it at `<sha>`;
-- does its `CMakeCache.txt` carry the same `CHESSO_ARCH` and `CHESSO_TUNE` as
-  `build/`'s.
+- does its `CMakeCache.txt` carry the same `CHESSO_ARCH`, `CHESSO_TUNE` and,
+  when `build/` records them, `CMAKE_CXX_COMPILER` and `CMAKE_CXX_FLAGS_RELEASE`
+  as `build/`'s, and is it a plain Release build: `CMAKE_BUILD_TYPE`
+  `Release`, no `CMAKE_CXX_FLAGS`, `SANITIZER` off, `CHESSO_PGO` `off`; and
+  when its cache names a compiler, does that compiler still answer the first
+  line of `--version` kept beside the build in `chesso_cxx_version.txt`. A
+  build with no such file, every one before S361, is rebuilt once (S361).
 
 The third is also what the reference is *configured* with, which is what keeps
-the check from looping: `build_ref` passes `build/`'s pair through to `cmake`,
-so a reference built for a candidate configured `bmi2` is `bmi2` too, and it
-answers the same question green on the next run. A commit predating the options
-takes them as unused `-D`s and keeps them in its cache, so it is stable there
-as well. The banner's `config` line is the pair both sides were built with;
-with no `build/` to read it falls back to cmake's own defaults, `native` and
-`OFF`.
+the check from looping: `build_ref` passes `build/`'s arch, tune, compiler and
+release flags through to `cmake` with `Release`, and writes the version line
+after the build, so a reference built for a candidate
+configured `bmi2` is `bmi2` too, and it answers the same question green on the
+next run. A commit predating the options takes them as unused `-D`s and keeps
+them in its cache, so it is stable there as well. With no `build/` to read the
+arch and tune fall back to cmake's own defaults, `native` and `OFF`, and the
+compiler to the one each commit's CMake finds.
+
+**The working-tree candidate is asked the same before anything is written**,
+before the output directory and `candidate.diff` (S361,
+`2026-12-01_tools_methods-F02`): a `build/` whose cache records another build
+type, an empty one included, extra `CMAKE_CXX_FLAGS`, `SANITIZER` on or
+`CHESSO_PGO` other than `off` is refused, the setting named, with
+`SPRT-RUN-FAILED: build/ is configured <setting> (<cache>), and the reference
+is a plain Release build, ...; remove build/ and configure it as DEV_MANUAL.md's
+Build section gives, rebuild and run again`. A RelWithDebInfo or a `-pg` moves
+speed by a few percent, the size of effect `{0, 5}` decides, and until S361
+nothing read them. Then a file under `build_inputs` newer than
+`build/src/chesso` is refused with `<file> is newer than <binary>, so the
+binary may not hold the tree's change; rebuild it with 'cmake --build build
+--clean-first' and run again`: built `-dirty` and edited again, the stamp and
+`git diff HEAD` still agree, and the binary would play under a `candidate.diff`
+it does not hold. Plain `--build` is not enough: for a newer `cmake/` file, or
+a header `chesso` does not read, Ninja reruns cmake or nothing and does not
+relink, so the binary stays older and the refusal recurs. A `git checkout`
+across commits moves those times. `rating.sh` asks the same, in the same
+words. Under `CAND` `build/` is not played and not asked. The banner's `config`
+line is the arch and tune both sides were built with, as before; the `build`
+line under it is the candidate's own build type and compiler, `unrecorded` for
+a key its cache does not hold, as a stub's does; a cache cmake wrote holds
+every one.
 
 **Both sides are asked `uci` before the first game, and a mismatch refuses the
 run.** The engine answers `id name Chesso <sha>[-dirty] <arch>[ tune]`, stamped
@@ -7383,11 +7435,20 @@ what the binary said and what `HEAD` is:
   built before those edits;
 - in a rated run, the tune build, whose `id name` ends ` tune`, e.g.
   `Chesso d10092f native tune`: its search parameters are UCI options, a
-  different program (DEC-118). A bracket run plays it as `chesso-<sha>-tune`.
+  different program (DEC-118). A bracket run plays it as `chesso-<sha>-tune`;
+- a binary older than a file under `src/`, `cmake/` or `CMakeLists.txt`, with
+  `cmake --build build --clean-first` in the words, as `fastchess.sh` asks it;
+- a `build/` that is not a plain Release build, read from its cache as
+  `fastchess.sh` reads its own: another build type, an empty one included,
+  extra `CMAKE_CXX_FLAGS`, `SANITIZER` on or `CHESSO_PGO` other than `off`,
+  the setting named (S361, `2026-12-01_tools_methods-F02`). The banner's
+  `build` line prints the build type and the compiler, `unrecorded` when
+  `build/` has no cache.
 
-Every refusal but the tune one is cleared by `cmake --build build` and a
-rerun, because the rebuild stamps by the same test; a clean build refused for
-tracked edits can also be cleared by reverting them. So a `-dirty` build plays
+Every refusal but the tune one and the build settings is cleared by
+`cmake --build build`, `--clean-first` for the older binary, and a rerun,
+because the rebuild stamps by the same test; a clean build refused for tracked
+edits can also be cleared by reverting them. So a `-dirty` build plays
 only on a tree whose tracked files differ from `HEAD`, and the stamp proves it
 was built from some such state, never which: the run saves `HEAD` against the
 tree at launch as `candidate.diff` beside the report, by the plumbing
